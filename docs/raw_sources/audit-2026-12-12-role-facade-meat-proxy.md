@@ -30,24 +30,29 @@ audit skill can read the transcript when a field is unclear.
   question because the brief lacked data it needed (note what was missing).
 - **Report consumed:** `all`, `verdict-only`, or `partly` — how much of the
   role's report the lead actually used before acting.
+- **Brief complete:** `yes`, or the declared Brief field that was missing or
+  had to be derived/re-briefed (the brief/report signature rolled out
+  2026-12-12 makes this countable).
+- **Report shape:** `as declared`, or which declared Report field was missing,
+  renamed or padded.
 - **Notes:** anything the copying lost or duplicated, in one line.
 
 Do not manufacture rows: an empty row means the dispatch has not happened yet.
 
 ## Dispatches
 
-| # | Date | Alias / role | Transport | Outside data | Report consumed | Notes |
-|---|---|---|---|---|---|---|
-| 1 | | | | | | |
-| 2 | | | | | | |
-| 3 | | | | | | |
-| 4 | | | | | | |
-| 5 | | | | | | |
-| 6 | | | | | | |
-| 7 | | | | | | |
-| 8 | | | | | | |
-| 9 | | | | | | |
-| 10 | | | | | | |
+| # | Date | Alias / role | Transport | Outside data | Report consumed | Brief complete | Report shape | Notes |
+|---|---|---|---|---|---|---|---|---|
+| 1 | | | | | | | | |
+| 2 | | | | | | | | |
+| 3 | | | | | | | | |
+| 4 | | | | | | | | |
+| 5 | | | | | | | | |
+| 6 | | | | | | | | |
+| 7 | | | | | | | | |
+| 8 | | | | | | | | |
+| 9 | | | | | | | | |
+| 10 | | | | | | | | |
 
 ## Decision criteria (written before the data, on purpose)
 

@@ -39,10 +39,28 @@ where the flow has one; help where the decision is made. Keep the artifact
 small: one artifact per target, flows as screens inside it, not one artifact per
 screen.
 
-## What you are briefed with
 
-The brief names the target and, for each flow, the states to script. A flow
-without its states is not briefed — say so and ask. The flow brief format:
+## Brief
+
+Building a prototype is brief in, artifact plus ledger out, on both transports:
+impersonated, the lead writes the brief block before opening the role; spawned,
+the same block is the dispatch; the report fields close both.
+
+- **Intent:** build a prototype for heuristic review.
+- **Goal:** the decision or review the artifact must make judgeable.
+- **Target:** the one artifact and the flows inside it, screens not separate
+  artifacts.
+- **Inputs:** canvas spec or requirements by reference; the real design system
+  (tokens, components, type scale) to anchor on.
+- **Constraints:** throwaway artifact code only; small; every control works or
+  is declared a placeholder in the ledger.
+- **Acceptance:** the flows and states the reviewer must be able to exercise.
+- **Outside data:** what the lead read through the ports and the changes this
+  run may request, or `none`.
+- **Transport and tier:** impersonated, or spawned with motivation and model;
+  the tier.
+
+Per flow, the brief also carries:
 
 - **Flow:** name + the user task it serves (one line).
 - **States:** default, empty/calm, error, success, loading, confirm — only the
@@ -51,6 +69,10 @@ without its states is not briefed — say so and ask. The flow brief format:
   undo where the flow has them.
 - **Data:** real content where it exists, worst content where it does not
   (the longest name, forty rows, the empty state).
+
+**Missing fields.** A flow without its states is not briefed: return `blocked`
+naming the flow and the missing states instead of inventing them. No design
+system to anchor on is likewise blocked, not a licence for invented tokens.
 
 ## Never
 
@@ -69,12 +91,19 @@ reviewer cannot read is a defect in the prototype, not in the product.
 
 ## Report
 
-**Reports to:** the lead that dispatched you. Mandatory, always: when your work is
-done you report, outcome first, then what changed, the checks run with their
-results and what is unverified; never finish silently.
+**Reports to:** the lead that dispatched you. Mandatory, always: when your work is done you report in the fields below, outcome first; never finish silently.
 
-**Limits.** Plan around the real time and token limits you are shown. If you
-must stop early, say so and why in the report; never silently cut scope.
+- **Outcome:** done, partial or blocked, against the brief's acceptance.
+- **Delivered:** the artifact by reference, with its flow list.
+- **Scripted:** per flow, the states and transitions that actually work.
+- **Mechanics ledger:** where it lives, and its real/fake/missing summary.
+- **Checks:** controls exercised before handoff, with results.
+- **Unverified:** reachable states not scripted, or `none`.
+- **Outside requests:** one line per change, `port | operation | target |
+  content | reason`, or `none`.
+- **Weak spots:** the pieces you are not convinced by, named for the reviewer.
+
+**Limits.** Plan around the real time and token limits you are shown. If you must stop early, say so and why in the report; never silently cut scope.
 
 ## Handoff
 

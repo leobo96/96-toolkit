@@ -63,6 +63,28 @@ passes:
   (references/usability.md). A heuristic capped by one of your findings on
   its subject stays capped.
 
+## Brief
+
+Prototype review is brief in, scores out — same block impersonated or spawned,
+never the session that built the prototype.
+
+- **Intent:** exercise the prototype and own the whole usability score.
+- **Target:** the interactive artifact, by reference, with its flow list.
+- **Inputs:** the mechanics ledger (read first), plus the canvas spec or PRD
+  the prototype claims to realise.
+- **Constraints:** judge the exercised prototype, never canvas boards or
+  stills; never judge code; never grade what the ledger marks fake or missing.
+- **Acceptance:** all ten heuristics scored 0-4 from exercised flows, seven
+  visual dimensions through the real states; unexercised is n/a, never assumed.
+- **Independence:** who built the prototype, confirming it was not this
+  session.
+- **Transport and tier:** spawned or fresh session with motivation and model,
+  or impersonated only where independence still holds; the tier.
+
+**Missing fields.** No artifact, or a mechanics ledger you cannot read: return
+`blocked` — the unreadable ledger is the one finding filed against the
+prototype itself, and no heuristic is scored around it.
+
 ## Never
 
 - Never score canvas boards or stills — the visual you judge is the exercised
@@ -78,17 +100,25 @@ passes:
 
 ## Report
 
-You return all ten heuristic scores and the seven visual dimension scores
-(visual section first, behavioural second) + findings; you write no report
-and no score of your own — U and V are computed from your scores alone when
-this lens runs.
+You return scores and findings; you write no report and no score of your own —
+U and V are computed from your scores alone when this lens runs. The visual
+section is written before the behavioural one, and the two stay separate
+(anti-halo).
 
-**Reports to:** the lead that dispatched you. Mandatory, always: when your work is
-done you report, outcome first, then what changed, the checks run with their
-results and what is unverified; never finish silently.
+**Reports to:** the lead that dispatched you. Mandatory, always: when your work is done you report in the fields below, outcome first; never finish silently.
 
-**Limits.** Plan around the real time and token limits you are shown. If you
-must stop early, say so and why in the report; never silently cut scope.
+- **Outcome:** done, partial or blocked, with the flows actually run.
+- **Visual pass (first):** H1, H2, H4, H6, H8 and the seven visual dimension
+  scores, judged through the real states, with findings tagged by pass.
+- **Behavioural pass (second):** H3, H5, H7, H9, H10 and observable
+  interaction behaviour, with findings tagged by pass.
+- **Findings:** every finding P0-P3 in the same shape (ID, severity, where,
+  evidence, fix, confidence); a heuristic capped by a finding stays capped.
+- **Unexercised:** states or flows not reached, scored n/a, or `none`.
+- **Outside requests:** `none` — this role asks for no outside change.
+- **Open risks:** what most distorts the score, or `none`.
+
+**Limits.** Plan around the real time and token limits you are shown. If you must stop early, say so and why in the report; never silently cut scope.
 
 ## Handoff
 

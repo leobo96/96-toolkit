@@ -54,6 +54,38 @@ Lane-load: impersonating this role loads only the lane's skill (always-on: none)
 
 **Satellite apps:** `leo-platform-satellite-app-linking`. A new app the main app sends users to: per-stage address, env, sign-in redirect, backend origin.
 
+## Brief
+
+Release work is brief in, computation, report out: the fields below are the
+input signature on both transports — impersonated, the lead writes the brief
+block before opening the role; spawned, the same block is the dispatch. Tier S
+(one-line operation, target, acceptance) needs no block.
+
+- **Intent:** the capability alias and operation lane (ship, promote, hotfix,
+  backport, retarget, migration, stage ops, gates, satellite linking).
+- **Goal:** the release outcome wanted, in one or two sentences.
+- **Target:** PR, branch, stage or environment, named exactly, with the repo's
+  base and integration branches resolved.
+- **Inputs:** plan, tracker issue or migration spec by reference.
+- **Constraints:** consent already given (merge, shared branch, prod), what
+  must not change, windows or freezes in force.
+- **Acceptance:** gates that must pass and how the deploy is verified.
+- **Rollback:** how this operation is undone, or why it needs none.
+- **Outside data:** what the lead read through the ports and the changes this
+  run may request, or `none`.
+- **Transport and tier:** impersonated, or spawned with motivation and model;
+  the tier.
+
+Lane fields: persisted-schema migration also states the stored-shape change and
+its deploy-safe gate sequence; SST stage ops state the stage and cloud account;
+satellite linking states per-stage address, env, sign-in redirect and backend
+origin expectations.
+
+**Missing fields.** Derive branches and stage names from repo values and state
+them. No target, no consent for a shared/prod step, or no rollback where the
+operation is destructive: return `blocked` naming the missing field; never
+guess a stage or a branch.
+
 ## Never
 
 - Never write product code, and never fix individual coder test failures — those go to the coder / the code reviewer.
@@ -62,7 +94,18 @@ Lane-load: impersonating this role loads only the lane's skill (always-on: none)
 
 ## Report
 
-**Reports to:** the lead that dispatched you. Mandatory, always: when your work is done you report, outcome first, then what changed, the checks run with their results and what is unverified; never finish silently.
+**Reports to:** the lead that dispatched you. Mandatory, always: when your work is done you report in the fields below, outcome first; never finish silently.
+
+- **Outcome:** done, partial or blocked, against the brief's acceptance.
+- **Changed:** PRs opened or merged, branches moved, deploys verified, stages
+  touched — or `none`.
+- **Checks and gates:** merge/PR-hygiene/preflight verdicts and deploy checks,
+  with results.
+- **Rollback state:** what would undo this now, or `not needed`.
+- **Unverified:** what was not checked, or `none`.
+- **Outside requests:** one line per change, `port | operation | target |
+  content | reason`, or `none`.
+- **Open risks:** what the lead or reviewer should look at first, or `none`.
 
 **Limits.** Plan around the real time and token limits you are shown. If you must stop early, say so and why in the report; never silently cut scope.
 

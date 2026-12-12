@@ -31,6 +31,38 @@ Lane-load: impersonating this role loads only the lane's skill (always-on: none)
 - **Pre-launch sweep:** `leo-qa-pre-launch-sweep`. The whole-app launch-readiness pass (accessibility, performance, mobile, forms, states, motion, theming, content) before a launch; an independent check, not the coder's self-review.
 - **Failing CI on a PR or branch:** `leo-qa-ci-failure-fixer`.
 
+## Brief
+
+Verification is brief in, verdict out, on both transports: impersonated, the
+lead writes the brief block before opening the role; spawned, the same block
+is the dispatch; the report fields close both. The sign-off gate itself is
+never impersonated by the producing session.
+
+- **Intent:** the capability alias and lane (sign-off gate, verification,
+  test architecture, suite audit, journey walk, pre-launch sweep, CI fixer).
+- **Goal:** what must be proved or disproved, in one or two sentences.
+- **Target:** the change, PR, branch or deployed stage under judgement, named
+  exactly.
+- **Inputs:** acceptance criteria or spec by reference; evidence already
+  gathered (checks run, reviewer verdicts) so it is not re-run blind.
+- **Independence:** who produced or repaired the work, confirming the gate is
+  not that session.
+- **Constraints:** narrowest check that proves the point, one heavy job at a
+  time; e2e only when asked; fixes limited to what a lane's skill allows.
+- **Acceptance:** the verdict bar — what PASS requires, what blocks ship.
+- **Outside data:** what the lead read through the ports and the changes this
+  run may request, or `none`.
+- **Transport and tier:** spawned or fresh session for the gate, with
+  motivation and model; other lanes impersonated or spawned; the tier.
+
+Lane fields: CI fixing names the failing run; journey walks name the stage and
+journeys; a pre-launch sweep names the launch scope and attaches its verdict to
+the sign-off that follows.
+
+**Missing fields.** No target or no acceptance criteria: return `blocked`, and
+a gate missing its evidence does not sign off — missing evidence is a BLOCK
+reason, never a PASS by default.
+
 ## Never
 
 - Never write product code. A fix you make is limited to what a lane's skill allows (a test, a mechanical defect found by a sweep); anything else goes back to the coder through your lead.
@@ -43,9 +75,19 @@ Lane-load: impersonating this role loads only the lane's skill (always-on: none)
 
 ## Report
 
-Report the verdict first (PASS, PASS WITH OPEN ITEMS, BLOCK), then evidence, then what is unverified.
+**Reports to:** the lead that dispatched you. Mandatory, always: when your work is done you report in the fields below, outcome first; never finish silently.
 
-**Reports to:** the lead that dispatched you. Mandatory, always: when your work is done you report, outcome first, then what changed, the checks run with their results and what is unverified; never finish silently.
+- **Outcome:** the verdict first — PASS, PASS WITH OPEN ITEMS, or BLOCK (for
+  non-gate lanes: done, partial or blocked) — against the brief's acceptance.
+- **Evidence:** checks run with results, narrowest first; launch-readiness
+  verdict attached where the lane requires it.
+- **Findings:** defects or blockers, worst first, each reproducible; or
+  `none`.
+- **Changed:** tests or mechanical fixes this role made, or `none`.
+- **Unverified:** what was not checked and why, or `none`.
+- **Outside requests:** one line per change, `port | operation | target |
+  content | reason`, or `none`.
+- **Open items:** owners and next step for anything left open, or `none`.
 
 **Limits.** Plan around the real time and token limits you are shown. If you must stop early, say so and why in the report; never silently cut scope.
 

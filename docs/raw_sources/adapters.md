@@ -1,12 +1,12 @@
 # Ports and adapters (`leo-adapters`)
 
-How a skill reaches an outside tool (issue tracker, support inbox, error monitor) without naming the vendor or its MCP tools.
+How a skill reaches an outside tool (issue tracker, support inbox, error monitor) without naming the vendor or its CLI. The adapter is a library, not an agent: it translates a port operation to a command and holds no judgement, brief or report; the orchestrator is its only caller when roles are dispatched.
 
 ## The idea
 `leo-adapters` is independent: it depends on no module and names none. The registry only points callers at it; the vendor is injected by the repo's vocabulary key.
 
 - A **port** is a vendor-neutral set of operations, such as `tracker`: get-issue, list-issues, save-issue, save-comment and so on. A skill says "the `tracker` dependency" and uses those operation names.
-- An **adapter** binds one port to one product's CLI (Linear for `tracker`, Sentry) or MCP tools (Intercom for `support-inbox`, Sentry for `error-monitor`). The adapter is the only place MCP tool names, connection steps and vendor quirks live.
+- An **adapter** binds one port to one product's CLI or script (Linear for `tracker`, Sentry for `error-monitor`, `fin` for `support-inbox`); every current adapter is CLI-first. The adapter is the only place command names, connection steps and vendor quirks live. If a future adapter ever binds MCP tools instead, those names live there too.
 - The repo chooses the adapter through the vocabulary key it already has (`Tracker`, `Support inbox`, `Error monitoring`). Swapping vendor means one new adapter skill and one changed key; no role skill changes.
 
 ## How a call resolves
@@ -21,7 +21,7 @@ If no adapter is bound (key unset, vendor not listed, plugin not installed), the
 ## Permissions
 - An adapter's `allowed-tools` lists only read-only tools. Writes (save-issue, save-comment, create-article, update-article, update-issue) are never allowlisted and always prompt.
 - A skill's `allowed-tools` applies while that skill is active, so the adapter skill must be the one loaded when the call is made.
-- Tool names carry the server's prefix (`mcp__intercom__`, `mcp__claude_ai_Sentry__`); a workspace's real names carry its server id, so adjust the allowlist if auto-approval does not take effect.
+- Current adapters allowlist read-only `Bash(...)` commands; writes are never allowlisted and always prompt. An MCP-bound adapter would allowlist its server's read tools the same way.
 
 ## Rules
 - MCP tool names (`mcp__`) appear only in `leo-adapters` (the test `tests/cases/29-capability-wording.sh` and `tests/allowlist-claude-terms.txt` enforce it).
@@ -49,6 +49,6 @@ If no adapter is bound (key unset, vendor not listed, plugin not installed), the
 - The person is asked, naming the requesting agent, before a delete, more than 5 changes in one run, a target the brief did not name, or a port with no adapter.
 - A skill run directly by the person in the main session still calls the port itself, as in "How a call resolves" above.
 - Role agents and role skills carry no outside tool; test `tests/cases/36-outside-requests.sh` enforces it. The rule is in the `routing` skill's `references/outside-requests.md`.
-- Agent permissions: every role agent has `disallowedTools: mcp__*`. `leo-ctpo`'s `tools:` line allows each adapter's server as `mcp__<server>__*` (a frontmatter cannot point at an adapter skill), and writes still prompt because the adapters pre-approve reads only. Adding an adapter for a new server means adding its `mcp__<server>__*` to `leo-ctpo`'s tools line; test case 36 checks every adapter has its entry.
+- Agent permissions: roles hold no outside tool. Agents without the browser carry `disallowedTools: mcp__*`; agents that list the browser (`mcp__claude-in-chrome__*`) list no other MCP server, since the deny would block the browser. `leo-ctpo`'s `tools:` line likewise carries only the browser MCP — adapters are reached through Bash plus the adapter skill's read-only `allowed-tools`, and writes prompt. Test case 36 enforces this shape, including that any future MCP-bound adapter's server appears in `leo-ctpo`'s tools line.
 
-- Linear and Sentry are CLI-first (`linear`, `sentry-cli` plus the REST scripts in the adapter's `scripts/`); their MCP servers can be denied access (Sentry 403), the CLIs use the developer's own login.
+- All current adapters are CLI-first (`linear`, `sentry-cli`, `fin`, `ctx7`, REST scripts in the adapter's `scripts/`); vendor MCP servers can be denied access (Sentry 403), the CLIs use the developer's own login.

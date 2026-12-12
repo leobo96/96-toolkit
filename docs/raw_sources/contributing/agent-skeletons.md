@@ -1,11 +1,16 @@
 # Agent skeletons
 
 Every agent file is the interface of its module: a caller depends on the role, not on the
-module's skills, and the skills are the role's private implementation. The same interface
-has two transports — a lead **impersonates** the role in its own session, or **spawns** it
-as a subagent. This skeleton is the contract both transports read. `tests/cases/38`
-checks that every agent file carries the mandatory sections; it checks, it does not
-generate.
+module's skills, and the skills are the role's private implementation. The role is a
+function — **brief (input) -> computation -> report (output)** — and the agent file is its
+signature: what it owns, how it routes, what it needs, what it never does, what it returns,
+who consumes it. The same signature has two transports — a lead **impersonates** the role in
+its own session, or **spawns** it as a subagent; impersonation writes the same brief block
+before opening the role and the same report block at close, so the flow of communication
+between agents is predictable on both. This skeleton is the contributing contract;
+`tests/cases/38` checks that every agent file carries the mandatory sections. The runtime
+protocol (when to impersonate, how to open and close a role) lives in the `role-playing`
+dependency; each agent file declares its own fields.
 
 ## Frontmatter
 
@@ -34,15 +39,30 @@ can bring; the caller declares the intent, the role picks the lane. Lane-load li
 impersonating this role loads only the lane's skill, plus the always-on skills named
 here (or "none"); the skills: preload is for a spawned session.
 
+## Brief
+The input signature, owned by the callee — never invented by the caller. A common
+envelope with consistent field names where meaning is the same (Intent, Goal, Inputs by
+reference, Constraints, Acceptance, Outside data, Transport and tier), plus role- or
+lane-specific fields only where the work truly needs more (a reviewer's target and
+independence, a gate's evidence, a platform operation's rollback). State the
+missing-field behaviour: derive what the repo answers and say what was derived; a
+required field that is absent and underivable returns a `blocked` report naming it —
+no guessing, no partial work on an undefined scope. Tier S is a one-line brief
+(intent, goal, acceptance) with no block. The brief also states the transport:
+impersonated, or spawned with its motivation and model.
+
 ## Never
 The prohibitions that define the role: what it must never do, write, review, sign off
 or dispatch. Independence preconditions live here (a gate never signs off work the same
 session produced).
 
 ## Report
-The output contract: verdict or outcome first, evidence, what is unverified — and the
-mandatory **Reports to:** line naming who receives it. Limits (stop early, say so,
-never silently cut scope) close the section.
+The output contract as a declared field list — the return type. Outcome or verdict
+first, then the role's fields (changed, checks or evidence, findings, unverified,
+outside requests, open risks), each with its `none` form where empty is valid, so a
+consumer can rely on the shape. A `blocked` report uses the same fields, missing
+field named under Outcome. The mandatory **Reports to:** line names who receives it;
+Limits (stop early, say so, never silently cut scope) close the section.
 
 ## Handoff
 Who consumes the output and what they do with it: the doer who fixes the findings, the
@@ -50,9 +70,9 @@ reviewer who audits the work, the lead who routes the next step. When work stops
 items open, the handoff note for the next owner.
 ```
 
-Extra sections are allowed between the mandatory ones (a brief format, a mechanics
-ledger, routing rules) when the role needs them; the five above are always present, in
-this order.
+Extra sections are allowed between the mandatory ones (a mechanics ledger, routing
+rules, testing notes) when the role needs them; the six above — Scope, Lanes, Brief,
+Never, Report, Handoff — are always present, in this order.
 
 ## One rule, one home
 

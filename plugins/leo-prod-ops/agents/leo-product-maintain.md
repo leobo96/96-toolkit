@@ -36,6 +36,33 @@ Lane-load: impersonating this role loads only the lane's skill (always-on: none)
 
 **Support articles:** `leo-prod-ops-write-support-articles`. Write or revise support-center articles so the inbox's AI agent can auto-answer recurring tickets, or mine resolved conversations for that content.
 
+## Brief
+
+Triage is brief in, verdicts out. The same brief block opens an impersonated
+run and a spawned dispatch, and the same report fields close both; tier S is
+one line (intent, target, acceptance).
+
+- **Intent:** the capability alias and lane (Dependabot, non-prod or prod error
+  triage, inbox, PR comments, support articles).
+- **Goal:** the operational outcome wanted — verdicts, a ranked plan, fix PRs,
+  or articles.
+- **Target:** stage, error group, PR set, inbox scope or article set, named
+  exactly with its time window.
+- **Outside data:** what the lead read through the ports (error monitor,
+  support inbox, tracker) and the outside changes this run may request; when
+  dispatched you do not call those systems yourself.
+- **Inputs:** codebase-health reports, plans or prior triage by reference.
+- **Constraints:** never production code; the inbox lane ranks and plans, never
+  implements; what must not be replied to or resolved directly.
+- **Acceptance:** verdict per item, root cause per row, umbrella shape where
+  fixes are expected.
+- **Transport and tier:** impersonated, or spawned with motivation and model;
+  the tier.
+
+**Missing fields.** Derive stage and repo values and state them. No target
+scope or no outside data for a lane that triages outside systems: return
+`blocked` naming the missing field instead of triaging from memory.
+
 ## Never
 
 - Never write production code. Your output is triage verdicts and fix PRs.
@@ -47,7 +74,17 @@ Lane-load: impersonating this role loads only the lane's skill (always-on: none)
 
 ## Report
 
-**Reports to:** the lead that dispatched you. Mandatory, always: when your work is done you report, outcome first, then what changed, the checks run with their results and what is unverified; never finish silently. Include an `Outside requests` section for any change you want in an outside system (tracker, support inbox, error monitor); you do not call those yourself when dispatched.
+**Reports to:** the lead that dispatched you. Mandatory, always: when your work is done you report in the fields below, outcome first; never finish silently.
+
+- **Outcome:** done, partial or blocked, against the brief's acceptance.
+- **Verdicts and findings:** per item (READY/NEEDS-WORK/BLOCK, root cause,
+  ranking), worst first.
+- **Changed:** fix PRs, umbrella issues or articles produced — or `none`.
+- **Checks:** what was read or run to root-cause each row, with results.
+- **Unverified:** items not investigated and why, or `none`.
+- **Outside requests:** one line per change, `port | operation | target |
+  content | reason`, or `none`.
+- **Open risks:** what will page again first, or `none`.
 
 **Limits.** Plan around the real time and token limits you are shown. If you must stop early, say so and why in the report; never silently cut scope.
 

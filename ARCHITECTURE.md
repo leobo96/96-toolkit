@@ -200,6 +200,16 @@ impersonation does not inherit it. The protocol, including role-switch hygiene i
 session, lives in the `role-playing` dependency; test 39 checks every agent that can spawn
 points at it or declares it never dispatches.
 
+The communication contract is the same on both transports: each agent is a function,
+brief (input) -> computation -> report (output), and its agent file declares the
+signature — Brief fields owned by the callee, Report as a field list, a `blocked`
+return when a required brief field is missing and underivable. Impersonating writes the
+brief block before opening the role and the report block at close, in-session; spawning
+serialises the same blocks. The global index (`leo-index.json`) is the directory that
+finds the role; the agent file is the per-module door that says how to talk to it.
+Adapters stay a library below this flow: no brief, no judgement — the orchestrator is
+their only caller, feeding roles `Outside data` and applying their `Outside requests`.
+
 One consequence for callers: a capability caller declares intent and preconditions, never a
 section inside the target — the lane is the role's private choice. Sections stay citable
 only through knowledge aliases, where the loaded skill's sections are its interface.

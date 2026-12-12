@@ -7,11 +7,13 @@ description: Use when a lead must carry a role's work, when choosing between imp
 
 A role is reached through its capability alias: the alias names the intent, the
 registry resolves it to the role's agent, and the agent file is the interface —
-scope, lanes, prohibitions, report format. The same interface has two
-transports. **Impersonate** is the default: the lead does the role's work in its
-own session. **Spawn** hands it to a subagent and is the motivated exception.
-This skill is the one home of that choice and of the impersonation method; it
-names no role.
+a function signature: brief (input) -> computation -> report (output), declared
+in its Scope, Lanes, Brief, Never, Report and Handoff sections. The same
+signature has two transports. **Impersonate** is the default: the lead does the
+role's work in its own session. **Spawn** hands it to a subagent and is the
+motivated exception. This skill is the one home of that choice and of the
+communication flow between agents; it names no role and repeats no agent's
+fields — each agent file owns its own.
 
 ## Impersonate by default
 
@@ -37,25 +39,32 @@ named on every dispatch; both rules live with the routing rules, not here.
 
 1. **Resolve the intent** through the registry to the role's agent definition.
    A role with no row is not installed; say so instead of improvising it.
-2. **Declare the role** in the first line of the work: which role, which intent.
+2. **Write the brief block** in the fields the agent file's Brief section
+   declares, before opening the role — the same block a spawn would carry as
+   its dispatch prompt, transport stated. Tier S is the one-line form the agent
+   file allows. A required field you cannot fill or derive means the run does
+   not start: that is the role's `blocked` report, not a guess.
 3. **Lane-load.** Load only the skill of the lane the agent file routes the
    intent to, plus the always-on skills its lane-load line names. The `skills:`
    preload is for a spawned session; loading it all in-process pays the spawn
    cost without the isolation.
-4. **Adopt the contract**: the role's scope, its Never list, its report format
-   and its handoff. Work that falls outside the scope goes back to the lead,
-   not into a neighbouring role's lane.
-5. **Close with the role's report**, outcome first, then hand the result to
-   whoever the agent file names — reviewer, sign-off or the lead.
+4. **Adopt the contract**: the role's scope, its Never list and its handoff.
+   Work that falls outside the scope goes back to the lead, not into a
+   neighbouring role's lane.
+5. **Close with the report block** in the fields the agent file's Report
+   section declares, outcome first, then hand the result to whoever the agent
+   file names — reviewer, sign-off or the lead. Spawning changes only the
+   transport: the dispatch carries the same brief fields and the return is
+   read against the same report fields.
 
 ## Switching roles in one session
 
 One role at a time. Loaded lane skills stay in context after a switch; the
 hygiene is in what you declare, not in pretending they are gone.
 
-- **Close the role** before opening another: its report in its format, the
-  decisions taken as that role, and what stays open.
-- **Open the next role** with its declaration line, and treat the previous
+- **Close the role** before opening another: its report block in its declared
+  fields, the decisions taken as that role, and what stays open.
+- **Open the next role** with its brief block, and treat the previous
   role's decisions as cited inputs — named, quoted where they bind — never as
   silent constraints the new role merely inherits.
 - **No blending.** Do not merge two roles' decisions into one undifferentiated
