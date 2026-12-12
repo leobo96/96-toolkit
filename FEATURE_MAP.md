@@ -21,7 +21,7 @@ Each entry is verified at its own commit. An entry whose paths changed since the
 - **Backend:** `plugins/leo-repo-shared/skills/*` (4 skills).
 - **Specs:** `tests/cases/21-one-home-per-core-rule.sh`, `tests/cases/26-vocabulary.sh`.
 - **Terms:** vocabulary key: a named repo value such as Base branch.
-- **Entry points:** `plugins/leo-agentic-manager-entry/skills/leo-entry-repo-concepts/SKILL.md`, `plugins/leo-repo-shared/skills/leo-shared-agent-behavior-rules/SKILL.md`.
+- **Entry points:** `plugins/leo-agentic-manager-entry/skills/leo-entry-port-vocabulary/SKILL.md`, `plugins/leo-repo-adapters/skills/leo-repo-adapters-vocabulary/SKILL.md`, `plugins/leo-repo-shared/skills/leo-shared-agent-behavior-rules/SKILL.md`.
 - **Verified:** 61ff795d · 2026-12-08 · confidence medium
 
 ## Guard hooks

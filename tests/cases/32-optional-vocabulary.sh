@@ -1,6 +1,6 @@
 # sourced by tests/run.sh; uses its helpers and variables
 echo "== optional vocabulary keys (harness names)"
-CONCEPTS="$(sk leo-entry-repo-concepts)/references/concepts.md"
+CONCEPTS="$(sk leo-entry-port-vocabulary)/references/concepts.md"
 OPTIONAL_KEYS=("Ask-user tool" "Cheap model" "Standard model" "Strong model")
 optional_section="$(awk '/^## Optional keys/{found=1} found' "$CONCEPTS")"
 for key in "${OPTIONAL_KEYS[@]}"; do

@@ -178,13 +178,21 @@ Entry shell and tech lead: holds the session tools and permissions, sizes and ro
 
 - agent `leo-entry`
 - skill `leo-entry`
-- skill `leo-entry-repo-concepts`
+- skill `leo-entry-port-vocabulary`
 - skill `leo-entry-port-tracker`
 - skill `leo-entry-port-support-inbox`
 - skill `leo-entry-port-error-monitor`
 - skill `leo-entry-port-library-docs`
 
 Depends on: none (independent; the composition root every other module depends on)
+
+## `leo-repo-adapters-vocabulary` (library)
+
+Adapter vocabulary for outside systems: adapter-specific concept keys (Linear project key, Sentry org slug, Intercom workspace id) that the repo binds to tools or values once, so each adapter skill works in any repo. Linked to leo-repo-adapters; leo-agentic-manager-entry remains the only caller of outside ports.
+
+- skill `leo-repo-adapters-vocabulary`
+
+Depends on: `leo-agentic-manager-entry`
 
 ## `leo-agentic-security` (role)
 

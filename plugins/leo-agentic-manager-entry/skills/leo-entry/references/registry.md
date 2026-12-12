@@ -46,7 +46,8 @@ The only place an alias is bound to a plugin. A plugin's text says "the `<alias>
 | `quality-assurance` | capability | `leo-agentic-qa` | `leo-qa` | optional |
 | `quality-gate` | capability | `leo-agentic-qa` | `leo-qa` | optional |
 | `registry` | knowledge | `leo-agentic-manager-entry` | `leo-entry` | required |
-| `repo-vocabulary` | knowledge | `leo-agentic-manager-entry` | `leo-entry-repo-concepts` | required |
+| `repo-vocabulary` | knowledge | `leo-agentic-manager-entry` | `leo-entry-port-vocabulary` | required |
+| `adapters-vocabulary` | knowledge | `leo-repo-adapters` | `leo-repo-adapters-vocabulary` | optional |
 | `role-playing` | knowledge | `leo-repo-management` | `leo-shared-impersonate-role` | optional |
 | `router` | capability | `leo-agentic-manager-entry` | `leo-entry` | optional |
 | `routing` | knowledge | `leo-repo-management` | `leo-shared-routing` | optional |

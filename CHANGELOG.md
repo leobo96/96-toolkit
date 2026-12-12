@@ -1,4 +1,8 @@
 # Changelog
+## Unreleased: repo-vocabulary → leo-entry-port-vocabulary, adapters-vocabulary
+
+`leo-entry-repo-concepts` renamed to `leo-entry-port-vocabulary` (lives in `leo-agentic-manager-entry/skills/`). New `leo-repo-adapters-vocabulary` skill lives in `leo-repo-adapters/skills/` and maps adapter-specific concept keys (Linear project key, Sentry org slug, Intercom workspace id) that the repo binds once via `.claude/repo-values.json`. Registry alias `repo-vocabulary` now resolves to `leo-entry-port-vocabulary`; new alias `adapters-vocabulary` resolves to `leo-repo-adapters-vocabulary`. Both are knowledge aliases: `repo-vocabulary` is required, `adapters-vocabulary` is optional.
+
 ## Unreleased: prod-ops → leo-repo-prod-ops, librarian → leo-repo-documentation, skill naming convention
 
 `leo-agentic-prod-ops` renamed to `leo-repo-prod-ops`; all its skills renamed to `leo-repo-prod-ops-*` convention. `leo-repo-librarian` renamed to `leo-repo-documentation`; all its skills renamed to `leo-repo-documentation-*`. All eval directories renamed to match skill names. All skills across the repo now follow the `[plugin-name]-[skill-name]` naming convention.

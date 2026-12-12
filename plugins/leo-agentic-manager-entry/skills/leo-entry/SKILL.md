@@ -5,7 +5,7 @@ description: Use when you meet "the `<alias>` dependency" in any leo plugin and 
 
 # Composition root
 
-A **module is a plugin**. A module refers only to itself and depends only on this registry. When one of its skills or agents needs something from another module, it says "the `<alias>` dependency", and the alias is defined in exactly one place: the registry table in `references/registry.md`. That table maps the alias to the other module and the skill or agent used, and says whether it is required or optional. The repo vocabulary (`leo-entry-repo-concepts`) lives in this plugin too, so the one required alias, `repo-vocabulary`, resolves here.
+A **module is a plugin**. A module refers only to itself and depends only on this registry. When one of its skills or agents needs something from another module, it says "the `<alias>` dependency", and the alias is defined in exactly one place: the registry table in `references/registry.md`. That table maps the alias to the other module and the skill or agent used, and says whether it is required or optional. The repo vocabulary (`leo-entry-port-vocabulary`) lives in this plugin too, so the one required alias, `repo-vocabulary`, resolves here.
 
 This skill is the map of the whole: `references/modules.md` describes what every module provides, and `references/registry.md` resolves aliases. It holds no rule of its own about any module.
 

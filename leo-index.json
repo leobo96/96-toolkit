@@ -470,10 +470,20 @@
       "type": "knowledge",
       "plugin": "leo-agentic-manager-entry",
       "module_kind": "role",
-      "target": "leo-entry-repo-concepts",
+      "target": "leo-entry-port-vocabulary",
       "target_kind": "skill",
-      "target_path": "plugins/leo-agentic-manager-entry/skills/leo-entry-repo-concepts/SKILL.md",
+      "target_path": "plugins/leo-agentic-manager-entry/skills/leo-entry-port-vocabulary/SKILL.md",
       "need": "required"
+    },
+    {
+      "alias": "adapters-vocabulary",
+      "type": "knowledge",
+      "plugin": "leo-repo-adapters",
+      "module_kind": "library",
+      "target": "leo-repo-adapters-vocabulary",
+      "target_kind": "skill",
+      "target_path": "plugins/leo-repo-adapters/skills/leo-repo-adapters-vocabulary/SKILL.md",
+      "need": "optional"
     },
     {
       "alias": "role-playing",
@@ -813,11 +823,11 @@
       "path": "plugins/leo-agentic-manager-entry/skills/leo-entry-port-tracker/SKILL.md"
     },
     {
-      "name": "leo-entry-repo-concepts",
+      "name": "leo-entry-port-vocabulary",
       "description": "Use when a skill or agent names a repo-specific concept such as the base branch, tracker, error-monitoring tool, typecheck command or a policy key, or when a key it needs is not defined in the repo's CLAUDE.md.",
       "plugin": "leo-agentic-manager-entry",
       "kind": "skill",
-      "path": "plugins/leo-agentic-manager-entry/skills/leo-entry-repo-concepts/SKILL.md"
+      "path": "plugins/leo-agentic-manager-entry/skills/leo-entry-port-vocabulary/SKILL.md"
     },
     {
       "name": "leo-product-design-canvas-spec",
@@ -1224,6 +1234,13 @@
       "plugin": "leo-repo-adapters",
       "kind": "skill",
       "path": "plugins/leo-repo-adapters/skills/leo-repo-adapter-slack/SKILL.md"
+    },
+    {
+      "name": "leo-repo-adapters-vocabulary",
+      "description": "Use when a skill or agent names an adapter-specific concept such as the Linear CLI command, the Sentry API endpoint, the Intercom access token, or any adapter-specific key, or when a key it needs is not defined in the adapter vocabulary.",
+      "plugin": "leo-repo-adapters",
+      "kind": "skill",
+      "path": "plugins/leo-repo-adapters/skills/leo-repo-adapters-vocabulary/SKILL.md"
     },
     {
       "name": "leo-admin-preferences",
