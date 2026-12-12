@@ -39,6 +39,10 @@ Product work, done by the main session (not coders). Page text in the repo's `Is
 - Check access and permissions for every user type in the spec (active, ex-customer, Roadmap-only, lead): route gates, roles, entitlements. Missing access is the most common hidden requirement.
 - Respect the domain rules in the repo's `Domains` key and the team memories (which service owns which data, where internal views live).
 
+## AI features: the callable surface comes first
+
+Before any chat UI is designed, the spec answers what the user's own agent can call instead: an authenticated API, an MCP server, a CLI, or an experimental in-page surface where the user is already authenticated — with auth scopes, idempotency and an audit log for agent-initiated writes. An in-app agent is allowed only with its justification on record (proprietary context, measured efficiency, a regulatory or trust boundary, or an onboarding surface with the callable interface underneath). Every AI feature carries this as a standing decision card in the decisions tab, so skipping it is a visible choice. Read `references/agent-interface.md` before writing that part of the spec.
+
 ## 3. Research (when the feature follows a known pattern)
 
 One background `general-purpose` agent on the `standard model`: how 6–10 established products handle the pattern, a comparison table, standard practices, recommendations for this product, source URLs, unverified claims marked. Its findings become options and recommendations on the cards, and one paragraph in the page (the versions row or a research section).
@@ -69,4 +73,4 @@ End every run that changed the page with one line: the new page version, what ch
 
 - [prd-page.template.html](prd-page.template.html): page with the document skeleton, styles, tabs and the decisions engine (shared database, open and decided tabs, reopen, owner filter).
 - [marketer-interview-prompt.md](marketer-interview-prompt.md): prompt for Marketing or PM to run in claude.ai to turn an idea into a PRD draft.
-- **Spec quality (14 criteria):** read `references/spec-quality.md`. **Pressure-testing demand:** read `references/forcing-questions.md`.
+- **Agent interface for AI features:** read `references/agent-interface.md`. **Spec quality (14 criteria):** read `references/spec-quality.md`. **Pressure-testing demand:** read `references/forcing-questions.md`.

@@ -17,6 +17,15 @@ A local-path marketplace serves the working tree, so uncommitted edits go live; 
 ## Try it
 `claude --plugin-dir plugins/<name>`
 
+## For an agent outside Claude Code and Hermes
+`leo-index.json` at the repo root is the generated, machine-readable projection of the registry: every alias (capability or knowledge), module kind, skill, command and agent, with paths. It is never edited by hand; `scripts/leo-build-index.py` regenerates it and `--check` fails when it is stale. Read it through the thin CLI:
+
+```
+python3 scripts/leo.py list [--type capability|knowledge] [--json]
+python3 scripts/leo.py resolve <alias> [--json]
+python3 scripts/leo.py show <alias-or-skill-or-agent> [--content]
+```
+
 ## Docs
 - [Wiki](docs/wiki/README.md): curated, guided reading path (start here)
 - [Feature map](FEATURE_MAP.md): every capability, its files and specs
