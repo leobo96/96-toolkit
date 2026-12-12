@@ -128,9 +128,7 @@ Rough order: preflight, then PR hygiene, then ship, with merge-gate and promote 
   `leo-shared-impersonate-role`, `leo-shared-superpowers-stand-ins`, `leo-shared-agent-behavior-rules`,
   `leo-admin-preferences`.
 - Registry: `leo-entry`, `leo-entry-repo-concepts`.
-- Adapters (tracker, error monitor, support inbox, and their Linear / Sentry / Intercom
-  implementations): `leo-adapters-tracker`, `-error-monitor`, `-support-inbox`, `-linear`, `-sentry`,
-  `-intercom`.
+- Adapters (tracker, error monitor, support inbox, library docs, and their Linear / Sentry / Intercom / LaunchDarkly / Slack / Airtable implementations): `leo-entry-port-tracker`, `-port-support-inbox`, `-port-error-monitor`, `-port-library-docs` in `leo-agentic-entry`; `leo-repo-adapter-linear`, `-intercom`, `-sentry`, `-launchdarkly`, `-slack`, `-airtable` in `leo-repo-adapters`.
 - One `-dependencies` skill per plugin (11): resolves "the `<alias>` dependency".
 
 ## Naming issues resolved (#179, 2026-12-10)

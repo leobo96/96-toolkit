@@ -182,7 +182,7 @@ the one home of the classification, and test 34 reads it from there.
   multi-agent case: it has no single facade, the interface is the sub-role's agent
   (`leo-pm`, `leo-design`, `leo-eng`, and their reviewers), and `leo-repo-dev-ex` pairs its
   doer with a read-only reviewer agent.
-- **Library** (`leo-repo-shared`, `leo-adapters`, `leo-agentic-entry`, `leo-repo-comms`, `leo-repo-admin`,
+- **Library** (`leo-repo-shared`, `leo-repo-adapters`, `leo-agentic-entry`, `leo-repo-comms`, `leo-repo-admin`,
   `leo-repo-librarian`, `leo-repo-copywriter`, `leo-repo-visual`): no agent facade, fake or otherwise. The interface is
   the skill or port an alias names — a procedure to load, a port to call, a command to
   invoke — and a capability alias into a library module resolves to that skill.
