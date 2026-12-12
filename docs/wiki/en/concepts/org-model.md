@@ -1,6 +1,6 @@
 # Org model
 
-The fifteen plugins model a small software company laid out as a star. The charts below explain who does what; words serve the charts.
+The fifteen plugins are a small software company laid out as a star. The charts below explain who does what; words serve the charts.
 
 ```mermaid
 flowchart TB
@@ -51,23 +51,7 @@ flowchart TB
     classDef t3 fill:#e3f2fd,stroke:#1565c0,stroke-width:2px
 ```
 
-## What it does
-
-When you ask an agent for a change, it does not do everything itself. It acts like a company with roles. A tech lead decides how big the change is and who should do it. A product team turns ideas into specs, designs and code. Independent checkers sign off before anything ships. Each role has one job and a fixed set of skills, so a reviewer never grades its own work and a designer never writes production code.
-
-One rule shapes everything else: **workers do not know each other.** The PM does not send work to the designer, a reviewer does not send fixes to the coder, and the platform plugin does not know a QA skill exists. Each worker knows only its own plugin and the shared rules, and reports to the tech lead, which decides who acts next.
-
-## How it is built
-
-Every plugin is a module of one of three kinds. In role modules the agent is the interface: a caller declares an intent, for example "quality gate", and the registry alias resolves it to the role's agent, never to one of its skills. Skills are the role's private implementation, reached through the lanes its agent file declares. In library modules there is no agent facade: the interface is the skill, port or command the alias names. `leo-repo-guardians` is the enforced case: hooks and lint rules that act on their own and expose nothing to call.
-
-The same role interface has two transports. Impersonation is the default: the tech lead resolves the intent through the registry, loads only the lane's skill plus the role's always-on skills, adopts its contract and closes with its report. Spawning a subagent is the motivated exception, only for independence, real parallelism, context protection, or tool restrictions the harness must enforce. A reviewer or gate is never impersonated by the session that produced the work it judges.
-
-## Flows
-
-### A feature from idea to ship
-
-The entry flow is use-case driven: a new feature is routed to the manager-product (leo-pm + flow-coordination skill), which runs the product flow. A bugfix instead goes directly to QA, skipping the manager-product. Then come security and documentation — each a Tier 3 independent pillar reporting to the tech lead.
+One rule shapes the rest: workers do not know each other. The PM does not send work to the designer, a reviewer does not send fixes to the coder, and the platform plugin does not know a QA skill exists. Each worker knows only its own plugin and the shared rules, and reports to the tech lead.
 
 ```mermaid
 flowchart TD
@@ -94,21 +78,21 @@ flowchart TD
     classDef route fill:#e8f5e9,stroke:#2e7d32,stroke-width:2px
 ```
 
-The product flow of the manager-product follows ten steps, each with brief in and report + artifact out:
+The manager-product's product flow: every step is brief in, report + artifact out. The manager writes briefs, collects reports, and never does the step's work. Bugfixes do not enter the product flow: they go directly to QA.
 
 ```mermaid
 flowchart LR
     subgraph Flow ["Product flow — brief in, report + artifact out"]
-        S1["1. Specs<br/>leo-pm<br/>idea / bugfix → PRD"]:::step
-        S2["2. Specs review<br/>leo-pm-reviewer<br/>PRD → audit report"]:::step
-        S3["3. Visual-design completeness<br/>leo-design-reviewer<br/>PRD → completeness verdict"]:::step
-        S4["4. Design canvas<br/>leo-design<br/>PRD → canvas spec"]:::step
-        S5["5. Design canvas review<br/>leo-design-reviewer<br/>canvas → audit report"]:::step
-        S6["6. Design prototype<br/>leo-design-prototype-builder<br/>canvas → artifact + ledger"]:::step
-        S7["7. Design prototype review<br/>leo-design-prototype-reviewer<br/>artifact → usability scores"]:::step
-        S8["8. Code<br/>leo-eng<br/>canvas → implemented code"]:::step
-        S9["9. Code review<br/>leo-eng-reviewer<br/>diff → convention + speed findings"]:::step
-        S10["10. Ship gate<br/>QA → platform<br/>verdict → release"]:::step
+        S1["1. Specs<br/>leo-pm"]:::step
+        S2["2. Specs review<br/>leo-pm-reviewer"]:::step
+        S3["3. Visual-design completeness<br/>leo-design-reviewer"]:::step
+        S4["4. Design canvas<br/>leo-design"]:::step
+        S5["5. Design canvas review<br/>leo-design-reviewer"]:::step
+        S6["6. Design prototype<br/>leo-design-prototype-builder"]:::step
+        S7["7. Design prototype review<br/>leo-design-prototype-reviewer"]:::step
+        S8["8. Code<br/>leo-eng"]:::step
+        S9["9. Code review<br/>leo-eng-reviewer"]:::step
+        S10["10. Ship gate<br/>QA → platform"]:::step
     end
 
     M[("Manager<br/>leo-pm +<br/>flow-coordination<br/>skill")]:::mgr
@@ -139,23 +123,15 @@ flowchart LR
     classDef mgr fill:#7b1fa2,stroke:#4a148c,stroke-width:3px
 ```
 
-Every step is a function: brief in, report + artifact out. The manager owns the flow, routes each step to its role, and never does the step's work itself. Bugfixes do not enter the product flow: they go directly to QA from the entry shell, then security and documentation.
+**Every step:** brief in (Intent, Goal, Inputs, Constraints, Acceptance, Outside data, Transport and tier), report out (Outcome, Artifact, Changed, Checks, Unverified, Outside requests, Open needs). Missing goal or input artifact → `blocked`.
 
-**Brief contract** (every step receives before opening): Intent, Goal, Inputs (previous step's artifact by reference), Constraints, Acceptance, Outside data, Transport and tier. Missing goal or missing input artifact where the step needs one: return `blocked` naming the missing field.
+**Manager:** sizes, routes, writes briefs, collects reports. Zero peer-to-peer between roles; every handoff goes through the manager.
 
-**Report contract** (every step returns at close): Outcome, Artifact, Changed, Checks, Unverified, Outside requests, Open needs.
-
-**Manager responsibilities:** size and route, write briefs, collect reports, zero peer-to-peer (roles never call each other; every handoff goes through the manager), never does the work.
-
-**Independence:** review steps (specs-review, design-canvas-review, design-prototype-review, coder-review) are spawned or fresh session, never impersonated by the session that produced the work they judge. The manager dispatches them with motivation stated.
+**Independence:** review steps run spawned or in a fresh session, never impersonated by the session that produced the work.
 
 ## Where the code lives
 
-- `plugins/leo-agentic-manager-entry/agents/leo-agentic-manager-entry.md`: routing, tiers and the agent budget
-- `plugins/leo-repo-management/skills/leo-repo-management-assign-issue/`: issue assignment
-- `plugins/leo-repo-management/skills/leo-repo-management-routing/`: routing and tiers
-- `plugins/leo-agentic-manager-product/agents/`: the eight product agents
-- `plugins/leo-agentic-manager-product/skills/leo-agentic-manager-product-flow-coordination/`: flow coordination skill
-- `plugins/leo-agentic-librarian/agents/`: librarian builder and reviewer
-- `plugins/leo-agentic-librarian/skills/`: wiki curation and docs governance skills
-- `ARCHITECTURE.md`, sections "Org model", "Product flow" and "Entry flow"
+- `plugins/leo-agentic-manager-entry/agents/leo-agentic-manager-entry.md`
+- `plugins/leo-agentic-manager-product/skills/leo-agentic-manager-product-flow-coordination/`
+- `plugins/leo-agentic-librarian/agents/`
+- `ARCHITECTURE.md`

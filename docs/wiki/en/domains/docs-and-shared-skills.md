@@ -2,15 +2,7 @@
 
 Three plugins every role leans on: the constitution holds the always-on behavior rules and the repo vocabulary, soft skills hold everyday helpers, and the librarian keeps the docs and this wiki.
 
-## What it does
-
-Some knowledge is not a role. How an agent should behave (ask before costly work, keep replies short, reflect at the end) applies to everyone. So do the repo's vocabulary, the feature map that tells an agent where things live, and the docs that explain the repo to people. These plugins hold that shared layer. Nothing depends on the librarian; it only reads.
-
-## How it is built
-
-The constitution, leo-shared, has four skills. The agent behavior rules cover ambiguity, chat replies, helper agents, cost, scheduled work, and when to add a rule. Repo concepts is the vocabulary described in [Repo vocabulary](../concepts/repo-vocabulary.md). Engineer roles explains product and platform engineers, and the superpowers stand-ins cover for that plugin when it is absent.
-
-Soft skills, leo-shared, has seven. Every plugin also carries a generated skill that lists its dependencies, which these counts leave out. The feature map skill maintains `FEATURE_MAP.md` at the repo root, listing each feature's routes, modules, data, specs and terms. The rest are handoff, what's next, slide decks, dev servers, team messages and how to impersonate a role instead of spawning it.
+Some knowledge is not a role. How an agent should behave (ask before costly work, keep replies short, reflect at the end) applies to everyone. Nothing depends on the librarian; it only reads.
 
 The librarian, `leo-agentic-librarian`, has two skills and two agents (builder and reviewer), and they decide where every document lives:
 
@@ -34,11 +26,9 @@ flowchart TD
     classDef viewer fill:#f3e5f5,stroke:#7b1fa2,stroke-width:2px
 ```
 
-Docs governance puts every document in `docs/raw_sources/`, which is committed, or `.docs/`, which holds work in progress and is ignored by git. It also checks whether a raw source changed after the wiki page built from it, by commit order. Curate wiki reads the raw sources and the skills, proposes page changes, writes only after approval, and rebuilds the viewer with every page embedded so it opens from disk.
+Docs governance puts every document in `docs/raw_sources/` (committed) or `.docs/` (work in progress, gitignored). It checks whether a raw source changed after the wiki page built from it, by commit order. Curate wiki reads the raw sources, proposes page changes, writes only after approval, and rebuilds the viewer with every page embedded so it opens from disk.
 
 The librarian builder (`leo-agentic-librarian-builder`) drafts documents from raw sources; the librarian reviewer (`leo-agentic-librarian-reviewer`) audits them against governance rules. Neither grades its own work.
-
-## Flows
 
 ### Curating the wiki
 
@@ -51,4 +41,3 @@ The librarian builder (`leo-agentic-librarian-builder`) drafts documents from ra
 - `plugins/leo-agentic-librarian/agents/`: librarian builder and reviewer
 - `plugins/leo-agentic-librarian/skills/`: wiki curation and docs governance skills
 - `plugins/leo-agentic-librarian/skills/leo-agentic-librarian-curate-wiki/scripts/leo-build-wiki-viewer.py`: the viewer build
-- `FEATURE_MAP.md`, `docs/raw_sources/` and `docs/wiki/`: what they maintain
