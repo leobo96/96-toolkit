@@ -5,28 +5,28 @@
   },
   "plugins": [
     {
-      "name": "leo-guardians",
-      "source": "./plugins/leo-guardians",
+      "name": "leo-repo-guardians",
+      "source": "./plugins/leo-repo-guardians",
       "description": "Leo's guard plugin: SessionStart/PreToolUse/Stop hooks, workflow guards, and Biome GritQL lint plugins.",
       "version": "0.4.3"
     },
     {
-      "name": "leo-agentic-entry",
-      "source": "./plugins/leo-agentic-entry",
+      "name": "leo-agentic-manager-entry",
+      "source": "./plugins/leo-agentic-manager-entry",
       "description": "Entry shell and tech lead: holds the session tools and permissions, sizes and routes the person's request, is the only outside-system caller, and coordinates code review and QA sign-off. Hosts the composition root (alias table, modules map, repo vocabulary) and port skills for outside systems; links to leo-repo-adapters for real adapters.",
       "version": "0.14.0"
     },
     {
       "name": "leo-repo-adapters",
       "source": "./plugins/leo-repo-adapters",
-      "description": "Real adapter skills for outside systems: one adapter per product (Linear, Intercom, Sentry, LaunchDarkly, Slack, Airtable) that binds a port CLI to that product's commands. Linked to leo-agentic-entry; leo-agentic-entry is the only caller.",
+      "description": "Real adapter skills for outside systems: one adapter per product (Linear, Intercom, Sentry, LaunchDarkly, Slack, Airtable) that binds a port CLI to that product's commands. Linked to leo-agentic-manager-entry; leo-agentic-manager-entry is the only caller.",
       "version": "0.1.0"
     },
     {
-      "name": "leo-repo-comms",
-      "source": "./plugins/leo-repo-comms",
-      "description": "Communication skills: write a handoff note for a human teammate, draft team-channel messages and transactional email copy, and build slide decks as Claude artifacts (audience, message and mechanics; slide design consumed via the slide-design dependency).",
-      "version": "0.2.0"
+      "name": "leo-repo-shared",
+      "source": "./plugins/leo-repo-shared",
+      "description": "Shared rules and conventions that apply to every plugin: engineer roles, dev servers, feature map, what's next.",
+      "version": "0.11.0"
     },
     {
       "name": "leo-repo-librarian",
@@ -41,8 +41,8 @@
       "version": "0.7.0"
     },
     {
-      "name": "leo-agentic-product",
-      "source": "./plugins/leo-agentic-product",
+      "name": "leo-agentic-manager-product",
+      "source": "./plugins/leo-agentic-manager-product",
       "description": "Product team skills: leo-pm (idea to PRD to tracker), leo-pm-reviewer (PRD review), leo-design (canvas specs, UI motion, prototypes, user journeys, UX rules), leo-design-reviewer (leo-design critique), leo-eng (backend and frontend code), leo-eng-reviewer (convention audit, frontend load speed).",
       "version": "0.13.0"
     },
@@ -87,12 +87,6 @@
       "source": "./plugins/leo-repo-visual",
       "description": "Visual design foundations shared by every surface, as a library: visual foundations (hierarchy, spacing, surfaces, icons), color rules (OKLCH, contrast, dark mode) and typography rules (type scale, leading, fonts). Web design rules for landing, pricing, docs, blog and portfolio and slide design rules for decks and presentations build on these foundations, judged by the parallel visual reviewer, the shared visual critique base every surface consumes; product review adds its Operate lens on top; DESIGN.md init records a project's visual identity from its real code.",
       "version": "0.6.0"
-    },
-    {
-      "name": "leo-repo-shared",
-      "source": "./plugins/leo-repo-shared",
-      "description": "Shared rules and conventions that apply to every plugin: agent behavior rules (moved to leo-repo-management), engineer roles, dev servers, feature map, what's next.",
-      "version": "0.11.0"
     },
     {
       "name": "leo-repo-management",

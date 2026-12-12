@@ -8,7 +8,7 @@ Most rules live in skills, and the agent follows them. A few mistakes are so cos
 
 ## How it is built
 
-The guard scripts live in the leo-guardians plugin. The plugin does not wire them itself: the settings installer registers them in your settings from `hooks.settings.json`, resolving each script's path to this checkout. They are grouped here by the moment they run.
+The guard scripts live in the leo-repo-guardians plugin. The plugin does not wire them itself: the settings installer registers them in your settings from `hooks.settings.json`, resolving each script's path to this checkout. They are grouped here by the moment they run.
 
 ### When a session starts
 The prerequisites check reports what the repo is missing. No rules are injected at session start: rules live in skills, and the tech lead's agent prompt carries the harness mapping.
@@ -43,7 +43,7 @@ Each guard reads one JSON payload on standard input and answers with exit 0 to a
 
 *Verify against the live tree; this may be stale.*
 
-- `plugins/leo-guardians/hooks/hooks.settings.json` and `scripts/setup/leo-install-settings.py`: the wiring and its installer
-- `plugins/leo-guardians/hooks/guards/`: one script per guard, each with a `.md` explaining it
-- `plugins/leo-guardians/hooks/leo-lib.sh` and `leo-guard-contract.md`: the library and the contract
+- `plugins/leo-repo-guardians/hooks/hooks.settings.json` and `scripts/setup/leo-install-settings.py`: the wiring and its installer
+- `plugins/leo-repo-guardians/hooks/guards/`: one script per guard, each with a `.md` explaining it
+- `plugins/leo-repo-guardians/hooks/leo-lib.sh` and `leo-guard-contract.md`: the library and the contract
 - `tests/cases/11-git-and-workflow-guards.sh` and `12-shared-hook-scripts.sh`: the checks

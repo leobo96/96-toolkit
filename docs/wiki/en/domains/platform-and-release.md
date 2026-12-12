@@ -52,4 +52,4 @@ Product ops owns hotfixes ([Product ops](product-ops.md)); each one ends with a 
 
 - `plugins/leo-agentic-platform/agents/leo-platform.md` and `plugins/leo-agentic-platform/skills/`: the agent and its skills
 - `plugins/leo-repo-admin/commands/`: the ship, promote, backport and retarget slash commands
-- `plugins/leo-guardians/hooks/guards/leo-guard-force-push.sh` and `leo-merge-ci-gate.sh`: the hook backstops
+- `plugins/leo-repo-guardians/hooks/guards/leo-guard-force-push.sh` and `leo-merge-ci-gate.sh`: the hook backstops

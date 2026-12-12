@@ -47,8 +47,8 @@ Chosen by the owner in conversation: A.
 
 | Rank | Coupling | Spread |
 |---|---|---|
-| 1 | `CLAUDE.md` and `.claude/` paths | `scripts/setup`, `leo-guardians`, `leo-dev-ex`, `leo-product`, `leo-soft-skills` and others; no file mentions `AGENTS.md` |
-| 2 | Hooks via `hooks.json` and `${CLAUDE_PLUGIN_ROOT}` | `leo-guardians`, `scripts/setup`, `leo-dev-ex` |
+| 1 | `CLAUDE.md` and `.claude/` paths | `scripts/setup`, `leo-repo-guardians`, `leo-dev-ex`, `leo-product`, `leo-soft-skills` and others; no file mentions `AGENTS.md` |
+| 2 | Hooks via `hooks.json` and `${CLAUDE_PLUGIN_ROOT}` | `leo-repo-guardians`, `scripts/setup`, `leo-dev-ex` |
 | 3 | Claude tool names (`AskUserQuestion`, `Agent`, `mcp__*`) | 12 plugins |
 | 4 | Claude model tiers (haiku, sonnet, opus) | `leo-soft-skills`, `leo-qa`, `leo-constitution` and others |
 | 5 | `superpowers:` references | 5 plugins |
@@ -60,7 +60,7 @@ Counts are file matches only; individual hits may be incidental (comments, chang
 
 1. **Vocabulary lookup.** Resolution order becomes `AGENTS.md` `## Orchestrator`, then `CLAUDE.md`, then `.claude/repo-values.json`. `leo-lib.sh`, `scripts/setup` and the skills and docs that cite the paths are updated together. `setup` writes new keys to the same place it does today unless told otherwise.
 2. **Capability wording.** Skill and agent text replaces `AskUserQuestion`, `Agent` and model names with capability words ("ask the user", "delegate", "cheap, standard or strong model"). One mapping doc, `docs/raw_sources/harness-mapping.md`, carries a Claude Code column filled in and other columns marked unmapped.
-3. **Hook seam.** Guard logic stays in `plugins/leo-guardians/hooks/guards/*.sh`. Claude wiring stays in `hooks.json`. A doc lists each guard's event, matcher, input and decision contract so another harness can wire it. Guards that read Claude-specific hook JSON get the parsing isolated in one helper.
+3. **Hook seam.** Guard logic stays in `plugins/leo-repo-guardians/hooks/guards/*.sh`. Claude wiring stays in `hooks.json`. A doc lists each guard's event, matcher, input and decision contract so another harness can wire it. Guards that read Claude-specific hook JSON get the parsing isolated in one helper.
 4. **superpowers dependency.** Remove `superpowers:` references that are hard requirements; keep `leo-constitution-superpowers-stand-ins` as the fallback.
 5. **Packaging note.** Document that `marketplace.json` is the Claude install path and that skills are plain `SKILL.md` for manual use elsewhere. No second manifest.
 

@@ -8,7 +8,7 @@ Plugins cannot carry permissions, model or theme, so this sets just the leaf key
 as permissions.allow survive). Keys outside the template are never touched. A no-op run and
 --dry-run write nothing and create no backup. A real change backs the file up first, then
 writes through a temp file in the same directory and an atomic rename.
---hooks also registers the guard hooks from `plugins/leo-guardians/hooks/hooks.settings.json` (script paths resolved to this
+--hooks also registers the guard hooks from `plugins/leo-repo-guardians/hooks/hooks.settings.json` (script paths resolved to this
 checkout), adding only commands the target does not already register. Use `--target .claude/settings.local.json` for one repo.
 Default target: ~/.claude/settings.json.
 """
@@ -81,7 +81,7 @@ def describe(path, have, wanted):
 
 
 def load_hook_template():
-    hooks_dir = os.path.join(os.path.dirname(os.path.dirname(SETUP)), "plugins", "leo-guardians", "hooks")
+    hooks_dir = os.path.join(os.path.dirname(os.path.dirname(SETUP)), "plugins", "leo-repo-guardians", "hooks")
     with open(os.path.join(hooks_dir, "hooks.settings.json")) as handle:
         text = handle.read().replace("${LEO_HOOKS_DIR}", hooks_dir).replace("${LEO_SETUP_DIR}", SETUP)
     return json.loads(text)["hooks"]

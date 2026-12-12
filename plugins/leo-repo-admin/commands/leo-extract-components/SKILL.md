@@ -8,7 +8,7 @@ disable-model-invocation: true
 
 This command is an alias for the `leo-product-eng-extract-components` skill. All rules, steps and output are defined there:
 
-- `plugins/leo-agentic-product/skills/leo-product-eng-extract-components/SKILL.md` — policy, guard rails, steps, output
-- `plugins/leo-agentic-product/skills/leo-product-eng-extract-components/references/` — execution mechanics
+- `plugins/leo-agentic-manager-product/skills/leo-product-eng-extract-components/SKILL.md` — policy, guard rails, steps, output
+- `plugins/leo-agentic-manager-product/skills/leo-product-eng-extract-components/references/` — execution mechanics
 
 Invoke the `leo-product-eng-extract-components` skill directly rather than this alias when possible.

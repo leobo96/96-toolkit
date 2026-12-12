@@ -8,7 +8,7 @@ disable-model-invocation: true
 
 This command is an alias for the `leo-product-pm-create-tracker-issue` skill. All rules, steps and output are defined there:
 
-- `plugins/leo-agentic-product/skills/leo-product-pm-create-tracker-issue/SKILL.md` — policy, guard rails, steps, output
-- `plugins/leo-agentic-product/skills/leo-product-pm-create-tracker-issue/references/` — execution mechanics
+- `plugins/leo-agentic-manager-product/skills/leo-product-pm-create-tracker-issue/SKILL.md` — policy, guard rails, steps, output
+- `plugins/leo-agentic-manager-product/skills/leo-product-pm-create-tracker-issue/references/` — execution mechanics
 
 Invoke the `leo-product-pm-create-tracker-issue` skill directly rather than this alias when possible.

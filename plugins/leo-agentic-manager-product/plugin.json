@@ -1,0 +1,15 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "leo-agentic-manager-product",
+  "version": "0.13.0",
+  "description": "Product team skills: leo-pm (idea to PRD to tracker, PRODUCT.md context init), leo-pm-reviewer (PRD review), leo-design (canvas specs, UI motion, prototypes, user journeys, UX rules), leo-design-reviewer (leo-design critique), leo-design-prototype-builder (interactive prototypes), leo-design-prototype-reviewer (visual through states + behavioural heuristics), leo-eng (backend and frontend code), leo-eng-reviewer (convention audit, frontend load speed).",
+  "author": {
+    "name": "Leo"
+  },
+  "license": "MIT",
+  "extensions": {
+    "com.nousresearch.hermes": {
+      "skills": "skills"
+    }
+  }
+}

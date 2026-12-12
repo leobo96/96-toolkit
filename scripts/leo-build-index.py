@@ -6,8 +6,8 @@ Usage:
   leo-build-index.py --check  exit 1 if leo-index.json is stale or a target does not resolve
 
 Sources (the index is a projection, never a second home):
-  plugins/leo-agentic-entry/skills/leo-entry/references/registry.md  alias table
-  plugins/leo-agentic-entry/skills/leo-entry/references/modules.md   module kinds
+  plugins/leo-agentic-manager-entry/skills/leo-entry/references/registry.md  alias table
+  plugins/leo-agentic-manager-entry/skills/leo-entry/references/modules.md   module kinds
   plugins/*/skills/*/SKILL.md, plugins/*/commands/*/SKILL.md        skill frontmatter
   plugins/*/agents/*.md                                             agent frontmatter
 Read it back with scripts/leo.py.
@@ -16,8 +16,8 @@ import json, os, re, sys
 
 REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT = os.path.join(REPO, "leo-index.json")
-REGISTRY = "plugins/leo-agentic-entry/skills/leo-entry/references/registry.md"
-MODULES = "plugins/leo-agentic-entry/skills/leo-entry/references/modules.md"
+REGISTRY = "plugins/leo-agentic-manager-entry/skills/leo-entry/references/registry.md"
+MODULES = "plugins/leo-agentic-manager-entry/skills/leo-entry/references/modules.md"
 
 
 def read(rel):
@@ -105,7 +105,7 @@ def collect():
             "sources": [REGISTRY, MODULES, "plugins/*/skills/*/SKILL.md",
                         "plugins/*/commands/*/SKILL.md", "plugins/*/agents/*.md"],
             "note": "Alias names are intent names for the repo owner, not a stable public API. "
-                    "Hooks and the enforced module (leo-guardians) are not callable through this "
+                    "Hooks and the enforced module (leo-repo-guardians) are not callable through this "
                     "index: reading the rules is not the guards running.",
             "reader": "scripts/leo.py list|resolve|show",
         },

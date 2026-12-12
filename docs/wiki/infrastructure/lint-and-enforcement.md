@@ -33,7 +33,7 @@ Le regole vengono dagli audit di copertura delle regole backend e frontend di Pl
 
 *Verifica sull’albero attuale; potrebbe non essere aggiornato.*
 
-- `plugins/leo-guardians/biome-plugins/`: le regole, le loro fixture e un README
+- `plugins/leo-repo-guardians/biome-plugins/`: le regole, le loro fixture e un README
 - `scripts/leo-enforcement-map.py` e `docs/raw_sources/enforcement.md`: il generatore e la mappa
 - `tests/cases/17-rule-to-enforcer-map.sh` e `18-grit-rules.sh`: i controlli
 - `docs/raw_sources/coverage/`: gli audit da cui vengono le regole

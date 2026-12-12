@@ -1,6 +1,6 @@
 # Skills and agents
 
-Agents (preloaded skills per agent are in each plugin's `agents/` folder): `leo-entry` (`plugins/leo-agentic-entry/agents/leo-entry.md`, org-wide Tech Lead / EM orchestrator); `leo-pm`, `leo-pm-reviewer`, `leo-design`, `leo-design-reviewer`, `leo-eng`, `leo-eng-reviewer` (`plugins/leo-agentic-product/agents/` — product team; `leo-entry` dispatches each product role directly); `leo-platform` (`plugins/leo-agentic-platform/agents/leo-platform.md`, release manager / DevOps); `leo-dev-ex` and `leo-dev-ex-reviewer` (`plugins/leo-repo-dev-ex/agents/`, DevEx and its reviewer sidecar); `leo-product-maintain` (`plugins/leo-agentic-prod-ops/agents/leo-product-maintain.md`).
+Agents (preloaded skills per agent are in each plugin's `agents/` folder): `leo-entry` (`plugins/leo-agentic-manager-entry/agents/leo-entry.md`, org-wide Tech Lead / EM orchestrator); `leo-pm`, `leo-pm-reviewer`, `leo-design`, `leo-design-reviewer`, `leo-eng`, `leo-eng-reviewer` (`plugins/leo-agentic-manager-product/agents/` — product team; `leo-entry` dispatches each product role directly); `leo-platform` (`plugins/leo-agentic-platform/agents/leo-platform.md`, release manager / DevOps); `leo-dev-ex` and `leo-dev-ex-reviewer` (`plugins/leo-repo-dev-ex/agents/`, DevEx and its reviewer sidecar); `leo-product-maintain` (`plugins/leo-agentic-prod-ops/agents/leo-product-maintain.md`).
 
 ## Skill → plugin → role mapping
 
@@ -75,10 +75,10 @@ Agents (preloaded skills per agent are in each plugin's `agents/` folder): `leo-
 | `leo-comms-write-team-messages` | leo-comms | Communication |
 | `leo-comms-create-slides-artifact` | leo-comms | Communication |
 | `leo-dev-ex-dependencies` | leo-dev-ex | Dependencies |
-| `leo-entry-port-tracker` | leo-agentic-entry | Adapters |
-| `leo-entry-port-support-inbox` | leo-agentic-entry | Adapters |
-| `leo-entry-port-error-monitor` | leo-agentic-entry | Adapters |
-| `leo-entry-port-library-docs` | leo-agentic-entry | Adapters |
+| `leo-entry-port-tracker` | leo-agentic-manager-entry | Adapters |
+| `leo-entry-port-support-inbox` | leo-agentic-manager-entry | Adapters |
+| `leo-entry-port-error-monitor` | leo-agentic-manager-entry | Adapters |
+| `leo-entry-port-library-docs` | leo-agentic-manager-entry | Adapters |
 | `leo-repo-adapter-airtable` | leo-repo-adapters | Adapters |
 | `leo-repo-adapter-intercom` | leo-repo-adapters | Adapters |
 | `leo-repo-adapter-launchdarkly` | leo-repo-adapters | Adapters |
@@ -138,7 +138,7 @@ Every command in `plugins/leo-repo-admin/commands/` is a thin alias of a skill. 
 - **Git flow by repo roles:** `leo-platform-preflight-checks` (report-only checks before a ticket), `leo-platform-hotfix`, `leo-platform-backport` (merges the base into the integration branch); they read the base, integration and release branches and the tool keys from the repo's vocabulary (concepts in `leo-entry-repo-concepts`).
 - **Generalized:** `leo-platform-ship` (ship a PR end to end by repo roles), `leo-prod-ops-prod-error-triage`, `leo-prod-ops-nonprod-error-triage`, `leo-prod-ops-triage-dependabot`, `leo-dev-ex-analytics-tracking-audit`, `leo-product-pm-idea-to-prd`, `leo-product-pm-prd-to-tracker-work`, `leo-prod-ops-write-support-articles`, `leo-qa-test-suite-audit`, `leo-platform-persisted-schema-migration` (also PR split and release sequencing), `leo-platform-sst-stage-ops` (CloudFormation export removal, secret fixes, full stage wipe); each reads its tools and paths from the repo's vocabulary keys.
 - **New apps:** `leo-platform-satellite-app-linking`.
-- **Shell and environment:** `plugins/leo-guardians/hooks/guards/` (`leo-guard-prod-curl-pkill.sh`, `leo-guard-aws-stripe-destructive.sh`, `leo-guard-lockfiles.sh`, `leo-guard-worktree-rm.sh`, `leo-guard-test-invocation.sh`).
+- **Shell and environment:** `plugins/leo-repo-guardians/hooks/guards/` (`leo-guard-prod-curl-pkill.sh`, `leo-guard-aws-stripe-destructive.sh`, `leo-guard-lockfiles.sh`, `leo-guard-worktree-rm.sh`, `leo-guard-test-invocation.sh`).
 - **Working style:** `leo-product-eng-coding-principles`, `leo-qa-debug-bug-fix-verification` (QA), `leo-shared-agent-behavior-rules`, `leo-dev-ex-monorepo-health-check` (dev-ex), `leo-shared-engineer-roles`.
 - **Session:** capture learnings (see `leo-shared-agent-behavior-rules` for session reflection).
 - **Feature work:** `leo-product-design-ui-prototype-design` (after `leo-product-pm-idea-to-prd`, before `leo-product-pm-prd-to-tracker-work`).

@@ -33,7 +33,7 @@ The rules came from coverage audits of the Plannix backend and frontend rules, w
 
 *Verify against the live tree; this may be stale.*
 
-- `plugins/leo-guardians/biome-plugins/`: the rules, their fixtures and a README
+- `plugins/leo-repo-guardians/biome-plugins/`: the rules, their fixtures and a README
 - `scripts/leo-enforcement-map.py` and `docs/raw_sources/enforcement.md`: the generator and the map
 - `tests/cases/17-rule-to-enforcer-map.sh` and `18-grit-rules.sh`: the checks
 - `docs/raw_sources/coverage/`: the audits the rules came from

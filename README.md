@@ -2,14 +2,14 @@
 
 Leo's agent plugins: role agents (tech lead, product, platform, QA, security, prod-ops, DevEx), the skills they load, guard hooks and Biome GritQL lint rules.
 
-Sixteen plugins in one marketplace (`leo-agent-plugins`), each in `plugins/<name>/`: `leo-registry`, `leo-ctpo`, `leo-shared`, `leo-comms`, `leo-guardians`, `leo-librarian`, `leo-product`, `leo-qa`, `leo-security`, `leo-platform`, `leo-prod-ops`, `leo-dev-ex`, `leo-admin`, `leo-repo-adapters` (real adapter skills for outside systems: one adapter per product). What each one holds: [FEATURE_MAP.md](FEATURE_MAP.md). Settings and installers live in `scripts/setup/`. Repo values live in each repo (Plannix: `.claude/skills/leo-working-with-plannix/`), defined against the concepts in `leo-registry-repo-concepts`.
+Sixteen plugins in one marketplace (`leo-agent-plugins`), each in `plugins/<name>/`: `leo-registry`, `leo-ctpo`, `leo-shared`, `leo-comms`, `leo-repo-guardians`, `leo-librarian`, `leo-product`, `leo-qa`, `leo-security`, `leo-platform`, `leo-prod-ops`, `leo-dev-ex`, `leo-admin`, `leo-repo-adapters` (real adapter skills for outside systems: one adapter per product). What each one holds: [FEATURE_MAP.md](FEATURE_MAP.md). Settings and installers live in `scripts/setup/`. Repo values live in each repo (Plannix: `.claude/skills/leo-working-with-plannix/`), defined against the concepts in `leo-registry-repo-concepts`.
 
 The `superpowers` plugin is required: the routing, debugging and verification steps invoke its skills directly (no fallback copies ship here).
 
 ## Install from the local checkout
 ```
 claude plugin marketplace add <path-to-this-repo>
-claude plugin install leo-guardians@leo-agent-plugins --scope user   # repeat per plugin
+claude plugin install leo-repo-guardians@leo-agent-plugins --scope user   # repeat per plugin
 ```
 Or install and enable all of them for a repo: `python3 scripts/setup/leo-setup.py apply --root <repo> --install-plugin all`.
 A local-path marketplace serves the working tree, so uncommitted edits go live; do not combine it with `--plugin-dir` for the same plugin.

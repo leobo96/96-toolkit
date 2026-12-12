@@ -109,11 +109,11 @@ table is in [docs/raw_sources/layout.md](docs/raw_sources/layout.md); the shape 
 
 | Layer | When | Where |
 |---|---|---|
-| Always loaded | every session | the repo's `CLAUDE.md`/`AGENTS.md`, plus the `leo-prereqs.py session` SessionStart hook (`plugins/leo-guardians/hooks/hooks.settings.json`); longer rules live in skills |
+| Always loaded | every session | the repo's `CLAUDE.md`/`AGENTS.md`, plus the `leo-prereqs.py session` SessionStart hook (`plugins/leo-repo-guardians/hooks/hooks.settings.json`); longer rules live in skills |
 | On demand | a skill is invoked | `skills/<name>/SKILL.md` |
 | Mechanic | the skill needs it | `skills/<name>/references/`, `skills/<name>/scripts/` |
 | Event-driven | SessionStart, PreToolUse, PostToolUse, Stop, UserPromptSubmit | `hooks/` |
-| Enforced | on a tool call, lint or test | `plugins/leo-guardians/hooks/guards/`, `plugins/leo-guardians/biome-plugins/` |
+| Enforced | on a tool call, lint or test | `plugins/leo-repo-guardians/hooks/guards/`, `plugins/leo-repo-guardians/biome-plugins/` |
 
 A rule has exactly one home (`tests/cases/21`). When two places seem to need the same
 rule, one of them is wrong: it is a reference, not a second copy.
@@ -137,7 +137,7 @@ skills/leo-qa-ci-failure-fixer/
   script enforces a decision the policy already made.
 - **Renaming the plugin is not a manifest edit.** It also touches the marketplace entry,
   `tests/lib.sh` (the suite points at the plugin folder), the vendored-copy detection in
-  `scripts/setup/leo-prereqs.py` and `plugins/leo-guardians/hooks/leo-lib.sh`, and any plugin that depends on it. The
+  `scripts/setup/leo-prereqs.py` and `plugins/leo-repo-guardians/hooks/leo-lib.sh`, and any plugin that depends on it. The
   row in `scripts/leo-renames.tsv` makes the vendored copies in other repos update with
   one script run.
 - **The frontmatter constraint is a real constraint.** A colon in a description is not a
@@ -149,11 +149,11 @@ skills/leo-qa-ci-failure-fixer/
 Plugins are independent units, and a **module is a plugin**. A module refers only to itself.
 When one of its skills or agents needs something from another module, it says "the `<alias>`
 dependency", and the alias is defined in exactly one place: the registry table in
-`leo-agentic-entry`. A **capability** alias names an intent another module serves; a **knowledge**
+`leo-agentic-manager-entry`. A **capability** alias names an intent another module serves; a **knowledge**
 alias names rules the caller loads into its own context. The table maps each alias to the
 other module and the interface that serves it, and says whether it is required or optional.
 
-How the modules compose lives in one place, the `leo-agentic-entry` plugin
+How the modules compose lives in one place, the `leo-agentic-manager-entry` plugin
 (`plugins/leo-registry/`): for every plugin, its kind (below), what it provides and which
 modules it depends on. It is installed with the others so skills and agents can read it at
 runtime, and this file does not repeat it (a rule has one home). A test (`tests/cases/33`)
@@ -170,7 +170,7 @@ on plugins.
 Every module is one of three kinds, declared in its `modules.md` heading — that heading is
 the one home of the classification, and test 34 reads it from there.
 
-- **Role** (`leo-agentic-entry`, `leo-agentic-product`, `leo-agentic-qa`, `leo-agentic-security`, `leo-agentic-platform`,
+- **Role** (`leo-agentic-manager-entry`, `leo-agentic-manager-product`, `leo-agentic-qa`, `leo-agentic-security`, `leo-agentic-platform`,
   `leo-agentic-prod-ops`, `leo-repo-dev-ex`): **the agent is the interface**. A capability alias into a
   role module names the intent and resolves to the role's agent, never to one of its
   skills; the skills are the role's private implementation, reached through the lanes the
@@ -178,15 +178,15 @@ the one home of the classification, and test 34 reads it from there.
   the contract — scope, lanes, prohibitions, report, handoff; the template is
   [agent-skeletons.md](docs/raw_sources/contributing/agent-skeletons.md) and test 38
   checks every agent file carries it. Several intent aliases may resolve to the same
-  agent: the alias stays the rebinding point per capability. `leo-agentic-product` is the
+  agent: the alias stays the rebinding point per capability. `leo-agentic-manager-product` is the
   multi-agent case: it has no single facade, the interface is the sub-role's agent
   (`leo-pm`, `leo-design`, `leo-eng`, and their reviewers), and `leo-repo-dev-ex` pairs its
   doer with a read-only reviewer agent.
-- **Library** (`leo-repo-shared`, `leo-repo-adapters`, `leo-agentic-entry`, `leo-repo-comms`, `leo-repo-admin`,
+- **Library** (`leo-repo-shared`, `leo-repo-adapters`, `leo-agentic-manager-entry`, `leo-repo-shared`, `leo-repo-admin`,
   `leo-repo-librarian`, `leo-repo-copywriter`, `leo-repo-visual`): no agent facade, fake or otherwise. The interface is
   the skill or port an alias names — a procedure to load, a port to call, a command to
   invoke — and a capability alias into a library module resolves to that skill.
-- **Enforced** (`leo-guardians`): hooks and lint rules that act on their own. It exposes
+- **Enforced** (`leo-repo-guardians`): hooks and lint rules that act on their own. It exposes
   nothing to call, no alias resolves into it, and it names no other plugin.
 
 The same role interface has **two transports**, chosen for cost and isolation, not for
@@ -216,18 +216,18 @@ only through knowledge aliases, where the loaded skill's sections are its interf
 
 ## Org model: tiered roles
 
-The repo's roles follow a tiered organigram. Every role is separate. `leo-agentic-entry` is Tier 0 and directs all Tier 3 pillars and the product roles.
+The repo's roles follow a tiered organigram. Every role is separate. `leo-agentic-manager-entry` is Tier 0 and directs all Tier 3 pillars and the product roles.
 
 ### Tiers
 
 | Tier | Role | Responsibility |
 |------|------|----------------|
-| Tier 0 | `leo-agentic-entry` | Entry shell and tech lead of every session: holds the session's tools and permissions, sizes and routes the request, is the only outside-system caller, judges the domain, coordinates review and QA. |
-| Tier 1 | `leo-repo-comms` (library) | Handoff notes, team messages and slide decks. Depends only on `leo-agentic-entry`; reached through the optional `handoff` and `team-messaging` knowledge aliases. |
-| Tier 1 | `leo-repo-librarian` (library) | Docs governance and wiki curation. Depends only on `leo-agentic-entry`; its capability aliases resolve to its skills, not to an agent. |
-| Tier 1 | `leo-guardians` (enforced) | Session and tool hooks, workflow guards, Biome lint plugins. Independent: no alias resolves into it, no other plugin named. |
+| Tier 0 | `leo-agentic-manager-entry` | Entry shell and tech lead of every session: holds the session's tools and permissions, sizes and routes the request, is the only outside-system caller, judges the domain, coordinates review and QA. |
+| Tier 1 | `leo-repo-shared` (library) | Handoff notes, team messages and slide decks. Depends only on `leo-agentic-manager-entry`; reached through the optional `handoff` and `team-messaging` knowledge aliases. |
+| Tier 1 | `leo-repo-librarian` (library) | Docs governance and wiki curation. Depends only on `leo-agentic-manager-entry`; its capability aliases resolve to its skills, not to an agent. |
+| Tier 1 | `leo-repo-guardians` (enforced) | Session and tool hooks, workflow guards, Biome lint plugins. Independent: no alias resolves into it, no other plugin named. |
 | Tier 3 | `leo-agentic-qa` | Independent verification, pre-launch sweep, sign-off gate. |
-| Tier 3 | `leo-agentic-security` | Independent security verification, sign-off gate after QA. Outside `leo-agentic-product`, like QA. |
+| Tier 3 | `leo-agentic-security` | Independent security verification, sign-off gate after QA. Outside `leo-agentic-manager-product`, like QA. |
 | Tier 3 | `leo-agentic-platform` | CI/CD, git flow, SST ops, release & infra. |
 | Tier 3 | `leo-agentic-prod-ops` | Triage, Dependabot, Sentry, live product ops (`leo-product-maintain` agent). |
 
@@ -239,14 +239,14 @@ The repo's roles follow a tiered organigram. Every role is separate. `leo-agenti
 | Design | `leo-design`, `leo-design-reviewer`, `leo-design-prototype-builder`, `leo-design-prototype-reviewer` |
 | Eng | `leo-eng`, `leo-eng-reviewer` |
 
-`leo-agentic-entry` reaches each product role directly, one at a time — impersonating it by default,
+`leo-agentic-manager-entry` reaches each product role directly, one at a time — impersonating it by default,
 spawning it when a motivation applies — and each reports back to it.
 **Zero direct peer-to-peer edges** exist among product roles: leo-pm never dispatches
 leo-design, leo-eng never dispatches leo-design-reviewer, etc.
 
 Outside the tiers: `leo-repo-dev-ex` (role; agent capabilities and codebase health), and the
 libraries `leo-repo-shared` (helpers every role uses), `leo-repo-admin` (user-only command aliases),
-`leo-agentic-entry` (the composition root and repo vocabulary), `leo-adapters` (tracker,
+`leo-agentic-manager-entry` (the composition root and repo vocabulary), `leo-adapters` (tracker,
 support-inbox and error-monitor ports; depends on nothing, callers reach its ports through
 the registry) and `leo-repo-copywriter` (personal copy builder/reviewer split for the site and
 work notes; housed here for now, intended to move to its own repository later).
@@ -271,4 +271,4 @@ Report the verdict to the dispatching lead when review is complete.
 
 
 ### Dependency layers
-The module graph is a star: every plugin depends on `leo-agentic-entry` and on nothing else, except `leo-guardians`, which depend on nothing, and the registry depends on nothing (tested). ... Who directs whom is unchanged: `leo-agentic-entry` delegates to the role modules `leo-repo-dev-ex`, `leo-agentic-platform`, `leo-agentic-qa`, `leo-agentic-security`, `leo-agentic-product` and `leo-agentic-prod-ops` — impersonating their agents by default — and reaches the `leo-repo-librarian` library through its skill aliases, while `leo-repo-admin` holds the commands and preferences the person uses. The constitution and soft-skills content now lives in `leo-repo-shared`, reached through registry aliases.
+The module graph is a star: every plugin depends on `leo-agentic-manager-entry` and on nothing else, except `leo-repo-guardians`, which depend on nothing, and the registry depends on nothing (tested). ... Who directs whom is unchanged: `leo-agentic-manager-entry` delegates to the role modules `leo-repo-dev-ex`, `leo-agentic-platform`, `leo-agentic-qa`, `leo-agentic-security`, `leo-agentic-manager-product` and `leo-agentic-prod-ops` — impersonating their agents by default — and reaches the `leo-repo-librarian` library through its skill aliases, while `leo-repo-admin` holds the commands and preferences the person uses. The constitution and soft-skills content now lives in `leo-repo-shared`, reached through registry aliases.

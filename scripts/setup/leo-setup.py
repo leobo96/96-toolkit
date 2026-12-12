@@ -44,7 +44,7 @@ from textual.widgets import (
 
 PLUGIN = Path(
     os.environ.get("CLAUDE_PLUGIN_ROOT")
-    or Path(__file__).resolve().parents[2] / "plugins" / "leo-guardians"
+    or Path(__file__).resolve().parents[2] / "plugins" / "leo-repo-guardians"
 )
 # Prerequisites (manifest + templates) live in scripts/setup/prereqs/.
 ROOT = Path(os.environ.get("CLAUDE_PROJECT_DIR") or os.getcwd())
@@ -126,7 +126,7 @@ def guardians_hook_status(root: Path) -> dict[str, Any]:
     try:
         out = subprocess.run([claude_bin(), "plugin", "list", "--json"], capture_output=True, text=True, timeout=60).stdout
         for item in json.loads(out):
-            if item.get("id") == f"leo-guardians@{MARKETPLACE}":
+            if item.get("id") == f"leo-repo-guardians@{MARKETPLACE}":
                 state = "enabled" if item.get("enabled") else "disabled"
     except (OSError, ValueError, subprocess.SubprocessError):
         state = "unknown"
@@ -744,7 +744,7 @@ class SummaryScreen(Screen):
         fmap = feature_map_status(self.app.root_path, self.app.existing_keys)
         lines.append(f"Feature map: {fmap['state']} ({fmap['path']})" + ("; ask an agent to build it with leo-shared-feature-map" if fmap["state"] == "missing" else ""))
         hooks = guardians_hook_status(self.app.root_path)
-        lines.append(f"Hooks: {'wired' if hooks['wired'] else 'not wired'} (leo-guardians {hooks['leoGuardians']})"
+        lines.append(f"Hooks: {'wired' if hooks['wired'] else 'not wired'} (leo-repo-guardians {hooks['leoGuardians']})"
                      + (f"; {len(hooks['missingHooks'])} guard hook(s) not registered, run apply --global-settings" if hooks["missingHooks"] else "")
                      + (f"; the same guard is registered in {', '.join(hooks['duplicateHookEntries'])}" if hooks["duplicateHookEntries"] else ""))
         if not lines:

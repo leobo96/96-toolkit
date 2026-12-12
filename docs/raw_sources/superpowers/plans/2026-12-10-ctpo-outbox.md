@@ -47,8 +47,8 @@
 ### Task 2: Role skills use two modes
 
 **Files:**
-- Modify: `plugins/leo-agentic-product/skills/leo-product-pm-create-tracker-issue/SKILL.md`
-- Modify: `plugins/leo-agentic-product/skills/leo-product-pm-prd-to-tracker-work/SKILL.md`
+- Modify: `plugins/leo-agentic-manager-product/skills/leo-product-pm-create-tracker-issue/SKILL.md`
+- Modify: `plugins/leo-agentic-manager-product/skills/leo-product-pm-prd-to-tracker-work/SKILL.md`
 - Modify: `plugins/leo-agentic-prod-ops/skills/leo-prod-ops-write-support-articles/SKILL.md`
 - Test: `tests/cases/36-outside-requests.sh`
 
@@ -66,7 +66,7 @@
 
 **Files:**
 - Modify: `tests/cases/36-outside-requests.sh`
-- Modify: `plugins/leo-agentic-product/agents/leo-pm.md`, `plugins/leo-agentic-prod-ops/agents/*.md` (the agent that runs the support skill): add to the `Reports to` line "include `Outside requests` when you want an outside change"
+- Modify: `plugins/leo-agentic-manager-product/agents/leo-pm.md`, `plugins/leo-agentic-prod-ops/agents/*.md` (the agent that runs the support skill): add to the `Reports to` line "include `Outside requests` when you want an outside change"
 - Modify: `docs/raw_sources/adapters.md` (new section "Who calls an adapter"), `CHANGELOG.md`, plugin versions in the three manifest places for `leo-ctpo`, `leo-shared`, `leo-product`, `leo-prod-ops`
 
 **Interfaces:**

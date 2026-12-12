@@ -8,7 +8,7 @@ La maggior parte delle regole sta nelle skill, e l’agente le segue. Alcuni err
 
 ## Come è fatto
 
-Gli script di guardia stanno nel plugin leo-guardians. Il plugin non li collega da solo: l’installatore delle impostazioni li registra nelle tue impostazioni a partire da `hooks.settings.json`, risolvendo il percorso di ogni script su questa copia del repo. Qui sono raggruppati per momento di esecuzione.
+Gli script di guardia stanno nel plugin leo-repo-guardians. Il plugin non li collega da solo: l’installatore delle impostazioni li registra nelle tue impostazioni a partire da `hooks.settings.json`, risolvendo il percorso di ogni script su questa copia del repo. Qui sono raggruppati per momento di esecuzione.
 
 ### All’avvio di una sessione
 Il controllo dei prerequisiti segnala cosa manca al repo. All’avvio non vengono iniettate regole: le regole stanno nelle skill, e il prompt dell’agente tech lead contiene la mappatura dell’harness.
@@ -43,7 +43,7 @@ Ogni guardia legge un payload JSON dallo standard input e risponde con uscita 0 
 
 *Verifica sull’albero attuale; potrebbe non essere aggiornato.*
 
-- `plugins/leo-guardians/hooks/hooks.settings.json` e `scripts/setup/leo-install-settings.py`: il collegamento e il suo installatore
-- `plugins/leo-guardians/hooks/guards/`: uno script per guardia, ognuno con un `.md` che lo spiega
-- `plugins/leo-guardians/hooks/leo-lib.sh` e `leo-guard-contract.md`: la libreria e il contratto
+- `plugins/leo-repo-guardians/hooks/hooks.settings.json` e `scripts/setup/leo-install-settings.py`: il collegamento e il suo installatore
+- `plugins/leo-repo-guardians/hooks/guards/`: uno script per guardia, ognuno con un `.md` che lo spiega
+- `plugins/leo-repo-guardians/hooks/leo-lib.sh` e `leo-guard-contract.md`: la libreria e il contratto
 - `tests/cases/11-git-and-workflow-guards.sh` e `12-shared-hook-scripts.sh`: i controlli
