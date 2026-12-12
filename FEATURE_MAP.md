@@ -21,7 +21,7 @@ Each entry is verified at its own commit. An entry whose paths changed since the
 - **Backend:** `plugins/leo-shared/skills/*` (4 skills).
 - **Specs:** `tests/cases/21-one-home-per-core-rule.sh`, `tests/cases/26-vocabulary.sh`.
 - **Terms:** vocabulary key: a named repo value such as Base branch.
-- **Entry points:** `plugins/leo-registry/skills/leo-registry-repo-concepts/SKILL.md`, `plugins/leo-shared/skills/leo-shared-agent-behavior-rules/SKILL.md`.
+- **Entry points:** `plugins/leo-entry/skills/leo-entry-repo-concepts/SKILL.md`, `plugins/leo-shared/skills/leo-shared-agent-behavior-rules/SKILL.md`.
 - **Verified:** 61ff795d · 2026-12-08 · confidence medium
 
 ## Guard hooks
@@ -142,9 +142,9 @@ Each entry is verified at its own commit. An entry whose paths changed since the
 ## Router, registry and personal preferences
 
 - **What:** how the plugins compose: a module is a plugin that refers only to itself; every plugin depends only on the router, whose registry table defines each dependency alias and which holds the repo vocabulary; and the owner's personal working preferences.
-- **Backend:** `plugins/leo-registry/skills/leo-registry/SKILL.md`, `plugins/leo-admin/skills/leo-admin-preferences/SKILL.md`.
-- **Terms:** module: a plugin; dependency alias: a name for something in another module, defined only in the registry table (`references/registry.md`); router: what each module provides and depends on; direct report: a role the tech lead delegates to (the product roles, QA, Security, the platform manager, the product maintainer, DevEx, the Librarian).
-- **Entry points:** `plugins/leo-registry/skills/leo-registry/SKILL.md`, `ARCHITECTURE.md` (Router and registry).
+- **Backend:** `plugins/leo-entry/skills/leo-entry/SKILL.md`, `plugins/leo-admin/skills/leo-admin-preferences/SKILL.md`.
+- **Terms:** module: a plugin; dependency alias: a name for something in another module, defined only in the entry's registry table (`references/registry.md`); entry: what each module provides and depends on (the `leo-entry` plugin); direct report: a role the tech lead delegates to (the product roles, QA, Security, the platform manager, the product maintainer, DevEx, the Librarian).
+- **Entry points:** `plugins/leo-entry/skills/leo-entry/SKILL.md`, `ARCHITECTURE.md` (Entry and registry).
 - **Verified:** not yet verified
 
 ## Shared

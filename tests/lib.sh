@@ -18,7 +18,6 @@ SKILL_PLUGINS=(
   "$SRC/plugins/leo-dev-ex"
   "$SRC/plugins/leo-platform"
   "$SRC/plugins/leo-entry"
-  "$SRC/plugins/leo-registry"
   "$SRC/plugins/leo-copywriter"
 )
 PASS=0; FAIL=0

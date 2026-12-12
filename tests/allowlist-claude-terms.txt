@@ -1,8 +1,8 @@
 # Files that may name Claude-only tools or models. Each line is a permanent, Claude Code specific exception.
 # Frontmatter lines (tools:, model:, allowed-tools:) are exempt everywhere and need no entry.
-plugins/leo-registry/skills/leo-registry-repo-concepts/references/harness-mapping.md
+plugins/leo-entry/skills/leo-entry-repo-concepts/references/harness-mapping.md
 plugins/leo-entry/agents/leo-entry.md
-plugins/leo-registry/skills/leo-registry-repo-concepts/references/concepts.md
+plugins/leo-entry/skills/leo-entry-repo-concepts/references/concepts.md
 plugins/leo-guardians/hooks/guards/leo-require-ask-user-question.sh
 plugins/leo-dev-ex/skills/leo-dev-ex-session-prompt-audit/scripts/leo-audit-prompts.py
 scripts/setup/settings/leo-settings.template.json

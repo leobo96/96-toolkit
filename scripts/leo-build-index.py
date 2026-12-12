@@ -16,8 +16,8 @@ import json, os, re, sys
 
 REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT = os.path.join(REPO, "leo-index.json")
-REGISTRY = "plugins/leo-registry/skills/leo-registry/references/registry.md"
-MODULES = "plugins/leo-registry/skills/leo-registry/references/modules.md"
+REGISTRY = "plugins/leo-entry/skills/leo-entry/references/registry.md"
+MODULES = "plugins/leo-entry/skills/leo-entry/references/modules.md"
 
 
 def read(rel):

@@ -80,7 +80,7 @@ How the repo wants a behavior to run. Each has a default, so an undefined policy
 
 Setup and the session warning do not require these. Unset, the names in `docs/raw_sources/harness-mapping.md` apply (Claude Code: `AskUserQuestion`, haiku, sonnet, opus). Set one to rename it for the harness this repo is used with; the orchestrating agent applies it to its harness mapping.
 
-| Concept | Key | Example value |
-|---|---|---|
-| The tool that puts a question to the person with options | `Ask-user tool` | `AskUserQuestion` |
-| Model tiers used when naming a subagent model | `Cheap model`, `Standard model`, `Strong model` | `haiku`, `sonnet`, `opus` |
+|| Concept | Key | Example value ||
+||---|---|---||
+|| The tool that puts a question to the person with options | `Ask-user tool` | `AskUserQuestion` ||
+|| Model tiers used when naming a subagent model | `Cheap model`, `Standard model`, `Strong model` | `haiku`, `sonnet`, `opus` ||

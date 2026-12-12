@@ -124,10 +124,10 @@ Rough order: preflight, then PR hygiene, then ship, with merge-gate and promote 
 
 ## Orchestration and plumbing (rarely invoked by a human)
 
-- Routing and ownership: `leo-ctpo-assign-issue`, `leo-ctpo-manager-onboard`, `leo-shared-routing`,
+- Routing and ownership: `leo-entry-assign-issue`, `leo-entry-manager-onboard`, `leo-shared-routing`,
   `leo-shared-impersonate-role`, `leo-shared-superpowers-stand-ins`, `leo-shared-agent-behavior-rules`,
   `leo-admin-preferences`.
-- Registry: `leo-registry`, `leo-registry-repo-concepts`.
+- Registry: `leo-entry`, `leo-entry-repo-concepts`.
 - Adapters (tracker, error monitor, support inbox, and their Linear / Sentry / Intercom
   implementations): `leo-adapters-tracker`, `-error-monitor`, `-support-inbox`, `-linear`, `-sentry`,
   `-intercom`.

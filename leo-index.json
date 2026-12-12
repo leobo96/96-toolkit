@@ -3,8 +3,8 @@
     "generated_by": "scripts/leo-build-index.py",
     "do_not_edit": true,
     "sources": [
-      "plugins/leo-registry/skills/leo-registry/references/registry.md",
-      "plugins/leo-registry/skills/leo-registry/references/modules.md",
+      "plugins/leo-entry/skills/leo-entry/references/registry.md",
+      "plugins/leo-entry/skills/leo-entry/references/modules.md",
       "plugins/*/skills/*/SKILL.md",
       "plugins/*/commands/*/SKILL.md",
       "plugins/*/agents/*.md"
@@ -56,10 +56,6 @@
     {
       "name": "leo-qa",
       "kind": "role"
-    },
-    {
-      "name": "leo-registry",
-      "kind": "library"
     },
     {
       "name": "leo-security",
@@ -478,21 +474,21 @@
     {
       "alias": "registry",
       "type": "knowledge",
-      "plugin": "leo-registry",
-      "module_kind": "library",
-      "target": "leo-registry",
-      "target_kind": "skill",
-      "target_path": "plugins/leo-registry/skills/leo-registry/SKILL.md",
+      "plugin": "leo-entry",
+      "module_kind": "role",
+      "target": "leo-entry",
+      "target_kind": "agent",
+      "target_path": "plugins/leo-entry/agents/leo-entry.md",
       "need": "required"
     },
     {
       "alias": "repo-vocabulary",
       "type": "knowledge",
-      "plugin": "leo-registry",
-      "module_kind": "library",
-      "target": "leo-registry-repo-concepts",
+      "plugin": "leo-entry",
+      "module_kind": "role",
+      "target": "leo-entry-repo-concepts",
       "target_kind": "skill",
-      "target_path": "plugins/leo-registry/skills/leo-registry-repo-concepts/SKILL.md",
+      "target_path": "plugins/leo-entry/skills/leo-entry-repo-concepts/SKILL.md",
       "need": "required"
     },
     {
@@ -1053,6 +1049,20 @@
       "path": "plugins/leo-entry/skills/leo-adapters-tracker/SKILL.md"
     },
     {
+      "name": "leo-entry",
+      "description": "Use when you meet \"the `<alias>` dependency\" in any leo plugin and need the module and skill or agent it stands for, what to do when it is not installed, or when adding a dependency; also to see how the modules compose.",
+      "plugin": "leo-entry",
+      "kind": "skill",
+      "path": "plugins/leo-entry/skills/leo-entry/SKILL.md"
+    },
+    {
+      "name": "leo-entry-repo-concepts",
+      "description": "Use when a skill or agent names a repo-specific concept such as the base branch, tracker, error-monitoring tool, typecheck command or a policy key, or when a key it needs is not defined in the repo's CLAUDE.md.",
+      "plugin": "leo-entry",
+      "kind": "skill",
+      "path": "plugins/leo-entry/skills/leo-entry-repo-concepts/SKILL.md"
+    },
+    {
       "name": "leo-librarian-curate-wiki",
       "description": "Use when asked to curate or refresh a repo's LLM wiki from its raw sources, writing each article change directly and reporting a before and after summary. Optional domain or page argument, else the most stale page. Paths come from the repo's wiki keys.",
       "plugin": "leo-librarian",
@@ -1457,20 +1467,6 @@
       "plugin": "leo-qa",
       "kind": "skill",
       "path": "plugins/leo-qa/skills/leo-qa-test-suite-audit/SKILL.md"
-    },
-    {
-      "name": "leo-registry",
-      "description": "Use when you meet \"the `<alias>` dependency\" in any leo plugin and need the module and skill or agent it stands for, what to do when it is not installed, or when adding a dependency; also to see how the modules compose.",
-      "plugin": "leo-registry",
-      "kind": "skill",
-      "path": "plugins/leo-registry/skills/leo-registry/SKILL.md"
-    },
-    {
-      "name": "leo-registry-repo-concepts",
-      "description": "Use when a skill or agent names a repo-specific concept such as the base branch, tracker, error-monitoring tool, typecheck command or a policy key, or when a key it needs is not defined in the repo's CLAUDE.md.",
-      "plugin": "leo-registry",
-      "kind": "skill",
-      "path": "plugins/leo-registry/skills/leo-registry-repo-concepts/SKILL.md"
     },
     {
       "name": "leo-security-pre-launch-sweep",

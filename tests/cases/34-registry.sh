@@ -1,11 +1,11 @@
 # sourced by tests/run.sh; uses its helpers and variables
 echo "== registry"
-REG="$SRC/plugins/leo-registry/skills/leo-registry/references/registry.md"
+REG="$SRC/plugins/leo-entry/skills/leo-entry/references/registry.md"
 # prints one problem per line; empty output means every registry row resolves
 registry_problems() {
 python3 - "$SRC" <<'PY'
 import re,glob,os,sys
-src=sys.argv[1]; reg=src+'/plugins/leo-registry/skills/leo-registry/references/registry.md'
+src=sys.argv[1]; reg=src+'/plugins/leo-entry/skills/leo-entry/references/registry.md'
 if not os.path.isfile(reg): print("registry.md missing"); sys.exit()
 def target_ok(p,n):
     base=f'{src}/plugins/{p}'
@@ -19,7 +19,7 @@ for l in open(reg):
         rows[a]=(t,p,n.strip('`'),need)
 # module kinds are declared once, in the modules.md headings
 kinds={}
-mod=src+'/plugins/leo-registry/skills/leo-registry/references/modules.md'
+mod=src+'/plugins/leo-entry/skills/leo-entry/references/modules.md'
 for l in open(mod):
     m=re.match(r'## `(leo-[a-z-]+)` \((role|library|enforced)\)',l)
     if m: kinds[m.group(1)]=m.group(2)
@@ -27,7 +27,7 @@ for a,(t,p,n,need) in rows.items():
     if n=='-' or not target_ok(p,n):
         print(f"target missing: {a} -> {p}/{n}")
     # a capability into a role module names the agent interface, never a skill
-    # (hybrid modules like leo-ctpo may host both an agent and adapter skills)
+    # (hybrid modules like leo-entry may host both an agent and adapter skills)
     if t=='capability' and kinds.get(p)=='role' and not os.path.isfile(f'{src}/plugins/{p}/agents/{n}.md') and not os.path.isdir(f'{src}/plugins/{p}/skills/{n}'):
         print(f"capability bypass: {a} -> {p}/{n} (role module, target is not an agent)")
     if p not in kinds:
@@ -40,22 +40,18 @@ check "no alias resolves to two targets" "$(printf '%s' "$PROBLEMS" | grep -E '^
 check "capability aliases into role modules target the agent" "$(printf '%s' "$PROBLEMS" | grep -E '^capability bypass' | tr '\n' ';')" ""
 check "every alias target plugin declares its module kind" "$(printf '%s' "$PROBLEMS" | grep -E '^module kind undeclared' | tr '\n' ';')" ""
 # the vocabulary lives in the registry plugin; its old name appears nowhere outside history
-check "vocabulary skill lives in the registry plugin" "$(test -d "$SRC/plugins/leo-registry/skills/leo-registry-repo-concepts" || echo missing)" ""
+check "vocabulary skill lives in the entry plugin" "$(test -d "$SRC/plugins/leo-entry/skills/leo-entry-repo-concepts" || echo missing)" ""
 check "the old vocabulary skill name is gone" "$(grep -rl 'leo-shared-repo-concepts' "$SRC" --include=* 2>/dev/null | grep -vE '/(CHANGELOG\.md|\.git/|docs/raw_sources/(superpowers|dependency-map|audit-|REORG|plugin-reorg|role-mismatch|skills\.md))' | grep -v 'tests/cases/34-registry.sh' | grep -vE 'scripts/(leo-renames\.tsv|move_skills\.sh)' | tr '\n' ';')" ""
 # the independent plugins use no alias and name no other plugin
 for pdir in "$SRC"/plugins/leo-*; do
   pl="$(basename "$pdir")"
   if [[ "$pl" == leo-guardians ]]; then
-    check "$pl is independent: no skills, no alias, no other plugin named" "$(ls "$pdir/skills" 2>/dev/null; grep -rlE '[a-z0-9-]+` dependenc(y|ies)|leo-(entry|registry|shared|product|qa|security|platform|dev-ex|prod-ops|librarian|admin|adapters)\b' "$pdir" --include=*.md --include=*.sh --include=*.json 2>/dev/null | grep -v biome-plugins/__fixtures__)" ""
-  elif [[ "$pl" == leo-adapters ]]; then
-    check "$pl is independent: no repo-vocabulary alias" "$(grep -rl 'repo-vocabulary' "$pdir" --include=*.md 2>/dev/null | tr '\n' ' ')"
+    check "$pl is independent: no skills, no alias, no other plugin named" "$(ls "$pdir/skills" 2>/dev/null; grep -rlE '[a-z0-9-]+` dependenc(y|ies)|leo-(entry|shared|product|qa|security|platform|dev-ex|prod-ops|librarian|admin|adapters)\b' "$pdir" --include=*.md --include=*.sh --include=*.json 2>/dev/null | grep -v biome-plugins/__fixtures__)" ""
   fi
 done
-# leo-adapters was absorbed into leo-ctpo; its directory must not exist
-check "leo-adapters plugin directory removed" "$(test ! -d "$SRC/plugins/leo-adapters" && echo ok)" "ok"
 # no plugin outside the registry names another plugin or one of its skills, agents or commands
 # (exceptions: the leo-admin commands and the pairs in tests/registry-name-allowlist.txt)
 check "no plugin outside the registry names another plugin or skill" "$(python3 "$SRC/tests/registry-name-scan.py" "$SRC" | cut -f2,3 | tr '\n' ';')" ""
 # every adapter a port skill names exists in the adapters plugin
-check "every adapter named in a port skill exists" "$(grep -rhoE 'leo-adapters-[a-z-]+' "$SRC"/plugins/leo-ctpo/skills/leo-adapters-tracker/SKILL.md "$SRC"/plugins/leo-ctpo/skills/leo-adapters-support-inbox/SKILL.md "$SRC"/plugins/leo-ctpo/skills/leo-adapters-error-monitor/SKILL.md | sort -u | while read -r n; do [[ -d "$SRC/plugins/leo-ctpo/skills/$n" ]] || printf '%s ' "$n"; done)" ""
+check "every adapter named in a port skill exists" "$(grep -rhoE 'leo-adapters-[a-z-]+' "$SRC"/plugins/leo-entry/skills/leo-adapters-tracker/SKILL.md "$SRC"/plugins/leo-entry/skills/leo-adapters-support-inbox/SKILL.md "$SRC"/plugins/leo-entry/skills/leo-adapters-error-monitor/SKILL.md | sort -u | while read -r n; do [[ -d "$SRC/plugins/leo-entry/skills/$n" ]] || printf '%s ' "$n"; done)" ""
 ok

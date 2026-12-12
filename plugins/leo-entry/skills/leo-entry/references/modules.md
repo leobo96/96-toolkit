@@ -8,7 +8,7 @@ Admin skills for the plugin owner: user-invoked commands (hotfix, ship, promote,
 
 - skill `leo-admin-preferences`
 
-Depends on: `leo-registry`
+Depends on: `leo-entry`
 
 ## `leo-comms` (library)
 
@@ -20,7 +20,7 @@ Communication skills: write a handoff note for a human teammate, draft team-chan
 - skill `leo-ctpo-assign-issue`
 - skill `leo-ctpo-manager-onboard`
 
-Depends on: `leo-registry`
+Depends on: `leo-entry`
 
 ## `leo-copywriter` (library)
 
@@ -29,7 +29,7 @@ Copywriting skills for Leo's personal surfaces, as a builder/reviewer split: a c
 - skill `leo-copywriter-copy-builder`
 - skill `leo-copywriter-copy-reviewer`
 
-Depends on: `leo-registry`
+Depends on: `leo-entry`
 
 ## `leo-dev-ex` (role)
 
@@ -46,7 +46,7 @@ DevEx skills: improve agent capabilities, set context, change model mix, codebas
 - skill `leo-dev-ex-repo-declutter-cleanup`
 - skill `leo-dev-ex-session-prompt-audit`
 
-Depends on: `leo-registry`
+Depends on: `leo-entry`
 
 ## `leo-guardians` (enforced)
 
@@ -61,7 +61,7 @@ Librarian skills: docs governance — every doc produced is saved in docs/raw_so
 - skill `leo-librarian-curate-wiki`
 - skill `leo-librarian-docs-governance`
 
-Depends on: `leo-registry`
+Depends on: `leo-entry`
 
 ## `leo-platform` (role)
 
@@ -81,7 +81,7 @@ Platform and release skills: SST stage ops, cloud infrastructure management, shi
 - skill `leo-platform-ship`
 - skill `leo-platform-sst-stage-ops`
 
-Depends on: `leo-registry`
+Depends on: `leo-entry`
 
 ## `leo-prod-ops` (role)
 
@@ -95,7 +95,7 @@ Product operate & support skills: support articles, error tracker triage, Depend
 - skill `leo-prod-ops-triage-pr-comments`
 - skill `leo-prod-ops-write-support-articles`
 
-Depends on: `leo-registry`
+Depends on: `leo-entry`
 
 ## `leo-product` (role)
 
@@ -141,7 +141,7 @@ Product team skills: leo-pm (idea to PRD to tracker), leo-design (canvas specs, 
 - skill `leo-product-pm-prd-to-tracker-work`
 - skill `leo-product-pm-reviewer`
 
-Depends on: `leo-registry`
+Depends on: `leo-entry`
 
 ## `leo-visual` (library)
 
@@ -155,7 +155,7 @@ Visual design shared by every surface, as a library: visual foundations (hierarc
 - skill `leo-visual-reviewer-critique-review`
 - skill `leo-visual-init-design-context`
 
-Depends on: `leo-registry`
+Depends on: `leo-entry`
 
 ## `leo-qa` (role)
 
@@ -170,22 +170,15 @@ Quality assurance skills: independent verification before completion, test archi
 - skill `leo-qa-test-architecture-rules`
 - skill `leo-qa-test-suite-audit`
 
-Depends on: `leo-registry`
-
-## `leo-registry` (library)
-
-Registry and repo vocabulary: the alias table that binds every dependency alias to a plugin, the modules map, and the repo concepts and keys. Depends on nothing; every other plugin depends on it.
-
-- skill `leo-registry`
-- skill `leo-registry-repo-concepts`
-
-Depends on: no other module.
+Depends on: `leo-entry`
 
 ## `leo-entry` (role)
 
-Entry shell and tech lead: holds the session tools and permissions, sizes and routes the person's request, is the only outside-system caller, and coordinates code review and QA sign-off. Also hosts the adapter skills for outside tools (tracker, support inbox, error monitor, library docs).
+Entry shell and tech lead: holds the session tools and permissions, sizes and routes the person's request, is the only outside-system caller, and coordinates code review and QA sign-off. Also hosts the composition root (alias table and modules map) and the repo vocabulary — every other module depends on it.
 
 - agent `leo-entry`
+- skill `leo-entry`
+- skill `leo-entry-repo-concepts`
 - skill `leo-adapters-tracker`
 - skill `leo-adapters-support-inbox`
 - skill `leo-adapters-error-monitor`
@@ -197,7 +190,7 @@ Entry shell and tech lead: holds the session tools and permissions, sizes and ro
 - skill `leo-adapters-slack`
 - skill `leo-adapters-airtable`
 
-Depends on: `leo-registry`
+Depends on: none (independent; the composition root every other module depends on)
 
 ## `leo-security` (role)
 
@@ -207,7 +200,7 @@ Security verification skills: pre-launch security sweep, independent security si
 - skill `leo-security-pre-launch-sweep`
 - skill `leo-security-sign-off`
 
-Depends on: `leo-registry`
+Depends on: `leo-entry`
 
 ## `leo-shared` (library)
 
@@ -221,4 +214,4 @@ Shared rules and conventions that apply to every plugin: agent behavior rules, e
 - skill `leo-shared-routing`
 - skill `leo-shared-whats-next`
 
-Depends on: `leo-registry`
+Depends on: `leo-entry`
