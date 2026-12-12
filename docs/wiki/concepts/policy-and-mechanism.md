@@ -49,6 +49,6 @@ L’audit del 30 novembre 2026 ha letto le skill principali e ha trovato regole 
 *Verifica sull’albero attuale; potrebbe non essere aggiornato.*
 
 - `ARCHITECTURE.md`, decisioni 1 e 2: il ragionamento completo
-- `plugins/leo-qa/skills/leo-qa-ci-failure-fixer/`: l’esempio di riferimento, con un file di policy, tre reference e uno script
+- `plugins/leo-agentic-qa/skills/leo-qa-ci-failure-fixer/`: l’esempio di riferimento, con un file di policy, tre reference e uno script
 - `tests/cases/21-one-home-per-core-rule.sh` e `tests/cases/22-size-budgets.sh`: i controlli citati sopra
 - `docs/raw_sources/contributing/skill-skeletons.md` e `docs/raw_sources/audit-2026-11-30-skills-stress-test.md`: le fonti grezze

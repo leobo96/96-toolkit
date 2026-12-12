@@ -35,6 +35,6 @@ La governance della documentazione mette ogni documento in `docs/raw_sources/`, 
 
 *Verifica sull’albero attuale; potrebbe non essere aggiornato.*
 
-- `plugins/leo-shared/skills/`, `plugins/leo-shared/skills/` e `plugins/leo-librarian/skills/`: i tre plugin
-- `plugins/leo-librarian/skills/leo-librarian-curate-wiki/scripts/leo-build-wiki-viewer.py`: la build del visualizzatore
+- `plugins/leo-repo-shared/skills/`, `plugins/leo-repo-shared/skills/` e `plugins/leo-repo-librarian/skills/`: i tre plugin
+- `plugins/leo-repo-librarian/skills/leo-librarian-curate-wiki/scripts/leo-build-wiki-viewer.py`: la build del visualizzatore
 - `FEATURE_MAP.md`, `docs/raw_sources/` e `docs/wiki/`: ciò che mantengono

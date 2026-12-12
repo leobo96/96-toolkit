@@ -2,7 +2,7 @@
 
 ## Unreleased: leo-entry owns the registry (composition root)
 
-`leo-entry` is now the single session agent and the composition root: entry shell and tech lead fused into one, plus the alias table, modules map and repo vocabulary. It holds the session tools and permissions, sizes and routes, is the only outside-system caller, and coordinates code review and QA sign-off. No separate tech-lead or registry plugin remains. Adapter skills (`leo-adapters-*`) move into `leo-entry/skills/`; the `leo-adapters` and `leo-registry` plugins are deleted. Entry skills (`leo-entry-assign-issue`, `leo-entry-manager-onboard`) move into `leo-comms`. The registry `router` alias now resolves to `leo-entry`; port aliases (`tracker`, `support-inbox`, `error-monitor`, `library-docs`) resolve to `leo-entry`. Default agent is `leo-entry:leo-entry`.
+`leo-entry` is now the single session agent and the composition root: entry shell and tech lead fused into one, plus the alias table, modules map and repo vocabulary. It holds the session tools and permissions, sizes and routes, is the only outside-system caller, and coordinates code review and QA sign-off. No separate tech-lead or registry plugin remains. Adapter skills (`leo-adapters-*`) move into `leo-entry/skills/`; the `leo-adapters` and `leo-registry` plugins are deleted. Entry skills (`leo-entry-assign-issue`, `leo-entry-manager-onboard`) move into `leo-comms`. The registry `router` alias now resolves to `leo-entry`; port aliases (`tracker`, `support-inbox`, `error-monitor`, `library-docs`) resolve to `leo-entry`. Default agent is `leo-agentic-entry:leo-entry`.
 
 Version bumps: `leo-entry` 0.14.0.
 

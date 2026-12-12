@@ -38,6 +38,6 @@ The CI failure fixer reads the failing jobs for the exact commit through a scrip
 
 *Verify against the live tree; this may be stale.*
 
-- `plugins/leo-qa/skills/` and `plugins/leo-security/skills/`: the nine skills
-- `plugins/leo-qa/skills/leo-qa-ci-failure-fixer/scripts/leo-ci-failures.py`: the CI reader
-- `plugins/leo-qa/evals/` and `plugins/leo-security/evals/`: trigger cases
+- `plugins/leo-agentic-qa/skills/` and `plugins/leo-agentic-security/skills/`: the nine skills
+- `plugins/leo-agentic-qa/skills/leo-qa-ci-failure-fixer/scripts/leo-ci-failures.py`: the CI reader
+- `plugins/leo-agentic-qa/evals/` and `plugins/leo-agentic-security/evals/`: trigger cases

@@ -11,82 +11,88 @@
       "version": "0.4.3"
     },
     {
-      "name": "leo-shared",
-      "source": "./plugins/leo-shared",
-      "description": "Shared rules and conventions that apply to every plugin: agent behavior rules, engineer roles, impersonating a role, dev servers, feature map, what's next.",
-      "version": "0.11.0"
+      "name": "leo-agentic-entry",
+      "source": "./plugins/leo-agentic-entry",
+      "description": "Entry shell and tech lead: holds the session tools and permissions, sizes and routes the person's request, is the only outside-system caller, and coordinates code review and QA sign-off. Hosts the composition root (alias table, modules map, repo vocabulary) and adapter skills for outside tools.",
+      "version": "0.14.0"
     },
     {
-      "name": "leo-comms",
-      "source": "./plugins/leo-comms",
+      "name": "leo-repo-comms",
+      "source": "./plugins/leo-repo-comms",
       "description": "Communication skills: write a handoff note for a human teammate, draft team-channel messages and transactional email copy, and build slide decks as Claude artifacts (audience, message and mechanics; slide design consumed via the slide-design dependency).",
       "version": "0.2.0"
     },
     {
-      "name": "leo-librarian",
-      "source": "./plugins/leo-librarian",
-      "description": "Librarian skills: docs governance \u2014 every doc produced is saved in docs/raw_sources/ as the source of truth, and the curate-wiki process reads from raw_sources to keep the wiki updated.",
+      "name": "leo-repo-librarian",
+      "source": "./plugins/leo-repo-librarian",
+      "description": "Librarian skills: docs governance — every doc produced is saved in docs/raw_sources/ as the source of truth, and the curate-wiki process reads from raw_sources to keep the wiki updated.",
       "version": "0.4.3"
     },
     {
-      "name": "leo-admin",
-      "source": "./plugins/leo-admin",
+      "name": "leo-repo-admin",
+      "source": "./plugins/leo-repo-admin",
       "description": "Admin skills for the plugin owner: user-invoked commands (hotfix, ship, promote, backport and more, each with disable-model-invocation: true) and the owner's personal working preferences.",
       "version": "0.7.0"
     },
     {
-      "name": "leo-entry",
-      "source": "./plugins/leo-entry",
-      "description": "Entry shell and tech lead: holds the session tools and permissions, sizes and routes the person's request, is the only outside-system caller, and coordinates code review and QA sign-off. Hosts adapter skills for outside tools.",
-      "version": "0.14.0"
-    },
-    {
-      "name": "leo-product",
-      "source": "./plugins/leo-product",
+      "name": "leo-agentic-product",
+      "source": "./plugins/leo-agentic-product",
       "description": "Product team skills: leo-pm (idea to PRD to tracker), leo-pm-reviewer (PRD review), leo-design (canvas specs, UI motion, prototypes, user journeys, UX rules), leo-design-reviewer (leo-design critique), leo-eng (backend and frontend code), leo-eng-reviewer (convention audit, frontend load speed).",
       "version": "0.13.0"
     },
     {
-      "name": "leo-prod-ops",
-      "source": "./plugins/leo-prod-ops",
-      "description": "Product operate & support skills: analytics tracking audit, support articles, error tracker triage, Dependabot, hotfix \u2014 codebase-wide audits and cleanups.",
+      "name": "leo-agentic-prod-ops",
+      "source": "./plugins/leo-agentic-prod-ops",
+      "description": "Product operate & support skills: analytics tracking audit, support articles, error tracker triage, Dependabot, hotfix — codebase-wide audits and cleanups.",
       "version": "0.5.0"
     },
     {
-      "name": "leo-qa",
-      "source": "./plugins/leo-qa",
+      "name": "leo-agentic-qa",
+      "source": "./plugins/leo-agentic-qa",
       "description": "Quality assurance skills: independent verification before completion, test architecture and layers, test suite auditing, QA sign-off gate before shipping.",
       "version": "0.8.0"
     },
     {
-      "name": "leo-security",
-      "source": "./plugins/leo-security",
+      "name": "leo-agentic-security",
+      "source": "./plugins/leo-agentic-security",
       "description": "Security verification skills: pre-launch security sweep, independent security sign-off gate before shipping.",
       "version": "0.5.0"
     },
     {
-      "name": "leo-platform",
-      "source": "./plugins/leo-platform",
-      "description": "Platform and release skills: SST stage ops, cloud infrastructure management, ship PRs, promotion PRs, git flow release, back-port, retarget branch, persisted schema migration \u2014 platform/release manager for prod deployments.",
+      "name": "leo-agentic-platform",
+      "source": "./plugins/leo-agentic-platform",
+      "description": "Platform and release skills: SST stage ops, cloud infrastructure management, ship PRs, promotion PRs, git flow release, back-port, retarget branch, persisted schema migration — platform/release manager for prod deployments.",
       "version": "0.6.0"
     },
     {
-      "name": "leo-dev-ex",
-      "source": "./plugins/leo-dev-ex",
-      "description": "DevEx skills: improve agent capabilities, set context, change model mix, codebase health (monorepo, declutter), enforcement discovery.",
+      "name": "leo-repo-dev-ex",
+      "source": "./plugins/leo-repo-dev-ex",
+      "description": "DevEx skill packet: codebase health (monorepo, declutter), enforcement discovery, add-skills-to-organization, command-to-skill-alias. (Library — no agent.)",
       "version": "0.7.0"
     },
     {
-      "name": "leo-copywriter",
-      "source": "./plugins/leo-copywriter",
+      "name": "leo-repo-copywriter",
+      "source": "./plugins/leo-repo-copywriter",
       "description": "Copywriting skills for Leo's personal surfaces, as a builder/reviewer split: a copy builder that drafts from a brief and claim ledger, and one hard copy-review engine (diagnosis, seven sweeps, reader test, claim ledger, findings P0-P3, score), each with one reference per content type. Scope today is personal-site copy and work notes. Housed in leo-agent-plugins for now; intended to move to its own repository later.",
       "version": "0.2.0"
     },
     {
-      "name": "leo-visual",
-      "source": "./plugins/leo-visual",
+      "name": "leo-repo-visual",
+      "source": "./plugins/leo-repo-visual",
       "description": "Visual design foundations shared by every surface, as a library: visual foundations (hierarchy, spacing, surfaces, icons), color rules (OKLCH, contrast, dark mode) and typography rules (type scale, leading, fonts). Web design rules for landing, pricing, docs, blog and portfolio and slide design rules for decks and presentations build on these foundations, judged by the parallel visual reviewer, the shared visual critique base every surface consumes; product review adds its Operate lens on top; DESIGN.md init records a project's visual identity from its real code.",
       "version": "0.6.0"
+    },
+    {
+      "name": "leo-repo-shared",
+      "source": "./plugins/leo-repo-shared",
+      "description": "Shared rules and conventions that apply to every plugin: agent behavior rules (moved to leo-repo-management), engineer roles, dev servers, feature map, what's next.",
+      "version": "0.11.0"
+    },
+    {
+      "name": "leo-repo-management",
+      "source": "./plugins/leo-repo-management",
+      "description": "Management skills: issue assignment (leo-entry-assign-issue), role impersonation (leo-shared-impersonate-role), routing (leo-shared-routing), agent behavior rules (leo-shared-agent-behavior-rules).",
+      "version": "0.1.0"
     }
   ]
 }

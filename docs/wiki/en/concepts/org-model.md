@@ -32,7 +32,7 @@ Reviewers work as sidecars rather than as a step after the work: PM review, desi
 ## Flows
 
 ### A feature from idea to ship
-1. You ask for a feature. The tech lead sizes it and reaches the PM (`plugins/leo-entry/agents/leo-entry.md`).
+1. You ask for a feature. The tech lead sizes it and reaches the PM (`plugins/leo-agentic-entry/agents/leo-entry.md`).
 2. The PM turns the idea into a PRD and the PRD into tracker issues, then reports back.
 3. When an issue needs design, the tech lead impersonates the designer; the design reviewer audits the result in a fresh session.
 4. The tech lead impersonates the engineer for implementation; the eng reviewer reviews the diff spawned. Fixes go back through the tech lead.
@@ -51,8 +51,8 @@ The tech lead names exactly one role per issue, impersonates it loading only the
 
 *Verify against the live tree; this may be stale.*
 
-- `plugins/leo-entry/agents/leo-entry.md`: routing, tiers and the agent budget
-- `plugins/leo-product/agents/`: the eight product agents
+- `plugins/leo-agentic-entry/agents/leo-entry.md`: routing, tiers and the agent budget
+- `plugins/leo-agentic-product/agents/`: the eight product agents
 - `plugins/leo-registry/skills/leo-registry/references/registry.md`: the alias table, intent → agent or skill
 - `plugins/leo-registry/skills/leo-registry/references/modules.md`: each module's kind and contents
 - `ARCHITECTURE.md`, "Module kinds and transports", "Org model" and "Dependency layers" sections

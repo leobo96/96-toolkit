@@ -1,5 +1,0 @@
-schema_version: "1.1"
-name: leo-entry-instance
-expected_outcome: |
-  build-entry.py compiles agents/leo-entry.md into a per-repo instance with name: leo-entry, model: inherit and a ## Binding section listing only the configured ports.
-context: {}

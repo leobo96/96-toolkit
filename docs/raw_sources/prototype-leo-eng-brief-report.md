@@ -3,7 +3,7 @@
 Example only, written 2026-12-12 as the prototype Leonardo judged; the shape
 was approved and rolled out to all fifteen agents the same day (Brief is a
 mandatory section in `docs/raw_sources/contributing/agent-skeletons.md`). The
-contract itself lives in `plugins/leo-product/agents/leo-eng.md` (its Brief and
+contract itself lives in `plugins/leo-agentic-product/agents/leo-eng.md` (its Brief and
 Report sections); this file holds no rules, and where the two disagree the
 agent file wins. Names, paths and values below are invented.
 

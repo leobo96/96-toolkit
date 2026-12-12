@@ -35,5 +35,5 @@ Il lavoro lo fanno due agenti. L’agente DevEx modifica; il revisore DevEx legg
 
 *Verifica sull’albero attuale; potrebbe non essere aggiornato.*
 
-- `plugins/leo-dev-ex/agents/` e `plugins/leo-dev-ex/skills/`: i due agenti e le loro skill
+- `plugins/leo-repo-dev-ex/agents/` e `plugins/leo-repo-dev-ex/skills/`: i due agenti e le loro skill
 - `docs/raw_sources/coverage/` e `docs/raw_sources/personal-import/`: le raccolte di regole già incorporate

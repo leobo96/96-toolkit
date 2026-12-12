@@ -33,5 +33,5 @@ Se non può aspettare la promozione successiva, esce come hotfix nel branch base
 
 *Verifica sull’albero attuale; potrebbe non essere aggiornato.*
 
-- `plugins/leo-prod-ops/agents/leo-product-maintain.md` e `plugins/leo-prod-ops/skills/`: l’agente e le sue skill
-- `plugins/leo-admin/commands/`: i comandi slash per hotfix, smistamento e Dependabot
+- `plugins/leo-agentic-prod-ops/agents/leo-product-maintain.md` e `plugins/leo-agentic-prod-ops/skills/`: l’agente e le sue skill
+- `plugins/leo-repo-admin/commands/`: i comandi slash per hotfix, smistamento e Dependabot

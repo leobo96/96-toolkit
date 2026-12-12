@@ -25,9 +25,9 @@ if os.path.isfile(af):
         l=l.strip()
         if l and not l.startswith('#'): allow.add(l)
 for p in plugins:
-    if p=='leo-entry' or (only and p not in only): continue
+    if p=='leo-agentic-entry' or (only and p not in only): continue
     for dp,dn,fs in os.walk(os.path.join(pdir,p)):
-        if re.search(r'(^|/)evals?(/|$)',os.path.relpath(dp,pdir)) or os.path.relpath(dp,pdir).startswith("leo-admin/commands"): continue
+        if re.search(r'(^|/)evals?(/|$)',rel) or rel.startswith('commands/'): continue
         for f in fs:
             if not f.endswith(('.md','.sh','.py','.json','.tsv')): continue
             path=os.path.join(dp,f); rel=os.path.relpath(path,root)

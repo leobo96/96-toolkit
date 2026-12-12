@@ -10,15 +10,15 @@ Reorganize `leo-agent-plugins` into plugins that mirror real company roles. Ever
 
 | Plugin | Real-world role | Folder |
 |---|---|---|
-| leo-product | Product team (separate agents; PM impersonates all) | `plugins/leo-product/` |
-| leo-qa | Independent QA | `plugins/leo-qa/` |
-| leo-platform | Platform / DevOps (release manager: promotion to prod, ship PRs, CI/CD) | `plugins/leo-platform/` |
-| leo-dev-ex | DevEx | `plugins/leo-dev-ex/` |
-| leo-prod-ops | Product Ops / SRE | `plugins/leo-prod-ops/` |
+| leo-product | Product team (separate agents; PM impersonates all) | `plugins/leo-agentic-product/` |
+| leo-qa | Independent QA | `plugins/leo-agentic-qa/` |
+| leo-platform | Platform / DevOps (release manager: promotion to prod, ship PRs, CI/CD) | `plugins/leo-agentic-platform/` |
+| leo-dev-ex | DevEx | `plugins/leo-repo-dev-ex/` |
+| leo-prod-ops | Product Ops / SRE | `plugins/leo-agentic-prod-ops/` |
 | leo-ctpo | Tech Lead / EM (org-wide orchestrator) | `plugins/leo-ctpo/` |
 | leo-soft-skills | Soft skills (outside role hierarchy, every agent relies on them) | `plugins/leo-soft-skills/` |
 || leo-constitution | Cross-cutting infrastructure | `plugins/leo-constitution/` |
-||| leo-librarian | Librarian (docs governance: raw_sources as source of truth, wiki curation reads from raw_sources) | `plugins/leo-librarian/` |
+||| leo-librarian | Librarian (docs governance: raw_sources as source of truth, wiki curation reads from raw_sources) | `plugins/leo-repo-librarian/` |
 ||| leo-admin-commands | User-only commands (`disable-model-invocation: true`) | `plugins/leo-admin-commands/` |
 
 Deleted or emptied: `leo-orchestrator-review`, `leo-orchestrator-plan` (replaced by `leo-ctpo`), `leo-product-code`, `leo-product-ideate`, `leo-product-design-ui`.
@@ -27,12 +27,12 @@ Deleted or emptied: `leo-orchestrator-review`, `leo-orchestrator-plan` (replaced
 
 | Role | Agent file |
 |---|---|
-| leo-pm | `plugins/leo-product/agents/leo-pm.md` |
-| leo-design | `plugins/leo-product/agents/leo-design.md` |
-| leo-design-reviewer | `plugins/leo-product/agents/leo-design-reviewer.md` |
-| leo-eng | `plugins/leo-product/agents/leo-eng.md` |
-| leo-eng-reviewer | `plugins/leo-product/agents/leo-eng-reviewer.md` |
-| leo-head-of-product | `plugins/leo-product/agents/leo-head-of-product.md` (impersonates leo-pm, leo-design, leo-design-reviewer, leo-eng, leo-eng-reviewer) |
+| leo-pm | `plugins/leo-agentic-product/agents/leo-pm.md` |
+| leo-design | `plugins/leo-agentic-product/agents/leo-design.md` |
+| leo-design-reviewer | `plugins/leo-agentic-product/agents/leo-design-reviewer.md` |
+| leo-eng | `plugins/leo-agentic-product/agents/leo-eng.md` |
+| leo-eng-reviewer | `plugins/leo-agentic-product/agents/leo-eng-reviewer.md` |
+| leo-head-of-product | `plugins/leo-agentic-product/agents/leo-head-of-product.md` (impersonates leo-pm, leo-design, leo-design-reviewer, leo-eng, leo-eng-reviewer) |
 
 ## Skill rename mapping
 
@@ -110,7 +110,7 @@ Deleted or emptied: `leo-orchestrator-review`, `leo-orchestrator-plan` (replaced
 - `tests/lib.sh` — `SKILL_PLUGINS` array
 - `docs/raw_sources/plugin-reorganization-plan.md` — this file (skill → plugin mapping table)
 - `docs/raw_sources/skills.md` — skill phase groups and role annotations; every skill name listed
-- Agent files — `plugins/leo-ctpo/agents/leo-ctpo.md` (was `leo-orchestrator-plan.md`), new `plugins/leo-product/agents/{leo-pm,leo-design,leo-design-reviewer,leo-eng,leo-eng-reviewer,leo-head-of-product}.md`
+- Agent files — `plugins/leo-ctpo/agents/leo-ctpo.md` (was `leo-orchestrator-plan.md`), new `plugins/leo-agentic-product/agents/{leo-pm,leo-design,leo-design-reviewer,leo-eng,leo-eng-reviewer,leo-head-of-product}.md`
 - Shared-command alias files under `plugins/leo-admin-commands/commands/`
 
 ## Verification

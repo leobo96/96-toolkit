@@ -51,7 +51,7 @@ The rules assume a few small shared utilities exist, such as a money primitive, 
 
 *Verify against the live tree; this may be stale.*
 
-- `plugins/leo-product/agents/`: the eight agents
-- `plugins/leo-product/skills/`: the 31 skills; the pre-launch sweep lives in QA as `leo-qa-pre-launch-sweep`
-- `plugins/leo-product/evals/`: trigger cases for each skill
+- `plugins/leo-agentic-product/agents/`: the eight agents
+- `plugins/leo-agentic-product/skills/`: the 31 skills; the pre-launch sweep lives in QA as `leo-qa-pre-launch-sweep`
+- `plugins/leo-agentic-product/evals/`: trigger cases for each skill
 - `docs/raw_sources/skills.md`: the skill list

@@ -29,8 +29,8 @@
 ### Task 1: The rule, in the routing skill and the agent
 
 **Files:**
-- Create: `plugins/leo-shared/skills/leo-shared-routing/references/outside-requests.md`
-- Modify: `plugins/leo-shared/skills/leo-shared-routing/SKILL.md` (list the new reference)
+- Create: `plugins/leo-repo-shared/skills/leo-shared-routing/references/outside-requests.md`
+- Modify: `plugins/leo-repo-shared/skills/leo-shared-routing/SKILL.md` (list the new reference)
 - Modify: `plugins/leo-ctpo/agents/leo-ctpo.md` (one line in step 3)
 - Test: `tests/cases/36-outside-requests.sh`
 
@@ -47,9 +47,9 @@
 ### Task 2: Role skills use two modes
 
 **Files:**
-- Modify: `plugins/leo-product/skills/leo-product-pm-create-tracker-issue/SKILL.md`
-- Modify: `plugins/leo-product/skills/leo-product-pm-prd-to-tracker-work/SKILL.md`
-- Modify: `plugins/leo-prod-ops/skills/leo-prod-ops-write-support-articles/SKILL.md`
+- Modify: `plugins/leo-agentic-product/skills/leo-product-pm-create-tracker-issue/SKILL.md`
+- Modify: `plugins/leo-agentic-product/skills/leo-product-pm-prd-to-tracker-work/SKILL.md`
+- Modify: `plugins/leo-agentic-prod-ops/skills/leo-prod-ops-write-support-articles/SKILL.md`
 - Test: `tests/cases/36-outside-requests.sh`
 
 **Interfaces:**
@@ -66,7 +66,7 @@
 
 **Files:**
 - Modify: `tests/cases/36-outside-requests.sh`
-- Modify: `plugins/leo-product/agents/leo-pm.md`, `plugins/leo-prod-ops/agents/*.md` (the agent that runs the support skill): add to the `Reports to` line "include `Outside requests` when you want an outside change"
+- Modify: `plugins/leo-agentic-product/agents/leo-pm.md`, `plugins/leo-agentic-prod-ops/agents/*.md` (the agent that runs the support skill): add to the `Reports to` line "include `Outside requests` when you want an outside change"
 - Modify: `docs/raw_sources/adapters.md` (new section "Who calls an adapter"), `CHANGELOG.md`, plugin versions in the three manifest places for `leo-ctpo`, `leo-shared`, `leo-product`, `leo-prod-ops`
 
 **Interfaces:**

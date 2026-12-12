@@ -49,6 +49,6 @@ The audit of 30 November 2026 read the core skills and found rules stated twice 
 *Verify against the live tree; this may be stale.*
 
 - `ARCHITECTURE.md`, decisions 1 and 2: the reasoning in full
-- `plugins/leo-qa/skills/leo-qa-ci-failure-fixer/`: the reference example, with one policy file, three references and one script
+- `plugins/leo-agentic-qa/skills/leo-qa-ci-failure-fixer/`: the reference example, with one policy file, three references and one script
 - `tests/cases/21-one-home-per-core-rule.sh` and `tests/cases/22-size-budgets.sh`: the checks named above
 - `docs/raw_sources/contributing/skill-skeletons.md` and `docs/raw_sources/audit-2026-11-30-skills-stress-test.md`: the raw sources

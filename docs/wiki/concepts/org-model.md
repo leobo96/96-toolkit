@@ -51,10 +51,10 @@ Il tech lead indica esattamente un ruolo per issue, lo impersona caricando solo 
 
 *Verifica sull’albero attuale; potrebbe non essere aggiornato.*
 
-- `plugins/leo-entry/agents/leo-entry.md`: entry shell e tech lead, smistamento, tier, budget, unico chiamante delle porte esterne
-- `plugins/leo-comms/skills/leo-entry-assign-issue/`: assegnazione delle issue
-- `plugins/leo-comms/skills/leo-entry-manager-onboard/`: integrazione orchestratore repo
-- `plugins/leo-product/agents/`: gli otto agenti di prodotto
+- `plugins/leo-agentic-entry/agents/leo-entry.md`: entry shell e tech lead, smistamento, tier, budget, unico chiamante delle porte esterne
+- `plugins/leo-repo-comms/skills/leo-entry-assign-issue/`: assegnazione delle issue
+- `plugins/leo-repo-comms/skills/leo-entry-manager-onboard/`: integrazione orchestratore repo
+- `plugins/leo-agentic-product/agents/`: gli otto agenti di prodotto
 - `plugins/leo-registry/skills/leo-registry/references/registry.md`: la tabella alias, intento → agente o skill
 - `plugins/leo-registry/skills/leo-registry/references/modules.md`: tipo e contenuto di ogni modulo
 - `ARCHITECTURE.md`, sezioni “Module kinds and transports”, “Org model” e “Dependency layers”

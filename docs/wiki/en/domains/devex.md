@@ -35,5 +35,5 @@ Two agents do the work. The DevEx agent edits; the DevEx reviewer only reads, se
 
 *Verify against the live tree; this may be stale.*
 
-- `plugins/leo-dev-ex/agents/` and `plugins/leo-dev-ex/skills/`: the two agents and their skills
+- `plugins/leo-repo-dev-ex/agents/` and `plugins/leo-repo-dev-ex/skills/`: the two agents and their skills
 - `docs/raw_sources/coverage/` and `docs/raw_sources/personal-import/`: rule collections that were folded in
