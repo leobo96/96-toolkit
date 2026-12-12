@@ -2,6 +2,32 @@
 
 The tech lead is the default agent of every session. It sizes each change as tier S, M or L, plans it, routes it to the right role, coordinates review and QA, and reports the outcome first.
 
+The entry flow is use-case driven: a new feature **or a bugfix** is routed to the manager-product, then QA, security and documentation.
+
+```mermaid
+flowchart TD
+    REQ[("Your request<br/>new feature<br/>or bugfix")]:::req
+    E[("Entry shell<br/>leo-agentic-manager-entry<br/>Tier 0 — sizes & routes")]:::entry
+
+    subgraph RouteTo ["Routes to"]
+        MP[("manager-product<br/>leo-pm + flow-coordination")]:::route
+        QA[("QA<br/>leo-agentic-qa<br/>sign-off gate")]:::route
+        SEC[("Security<br/>leo-agentic-security<br/>sign-off gate")]:::route
+        DOC[("Documentation<br/>leo-agentic-librarian<br/>builder/reviewer")]:::route
+    end
+
+    REQ -->|sized S/M/L| E
+    E -->|new feature or bugfix| MP
+    MP -->|after specs-review...| QA
+    MP -->|after coder-review| SEC
+    QA -->|verdict| DOC
+    SEC -->|verdict| DOC
+
+    classDef req fill:#fff3e0,stroke:#ef6c00,stroke-width:2px
+    classDef entry fill:#7b1fa2,stroke:#4a148c,stroke-width:3px
+    classDef route fill:#e8f5e9,stroke:#2e7d32,stroke-width:2px
+```
+
 ## What it does
 
 When you ask for a change, the tech lead decides how much ceremony it deserves before anyone writes code. A typo needs a one-line plan and a direct edit. A bounded change needs a short plan, one implementation and one review. A feature needs brainstorming, a written plan and your explicit go-ahead. The tech lead also asks how many helper agents you want to pay for before it spawns any, and never claims a change is done without running the repo's checks.
@@ -28,26 +54,27 @@ The tech lead reaches every role directly: PM, designer, engineer and their revi
 ## Flows
 
 ### Issue assignment
+
 1. Size each owned issue.
 2. Name exactly one responsible role, and why.
 3. Impersonate that role loading only the needed lane, or spawn it with a stated motivation.
 4. Brief it, then verify the work is complete before reporting.
 
 ### Briefing a worker
+
 1. The tech lead has a tier M PR to ship.
 2. "Quality gate" and "security gate" resolve in `registry.md` to the QA and security agents, not to their sign-off skills.
 3. Both gates run in a fresh session for independence, and the verdicts return to the tech lead.
 4. Only with the verdicts does the tech lead impersonate or spawn platform to ship.
 
 ### Onboarding a repo's own orchestrator
-Some repos have their own orchestrator rules. The leo-ctpo-manager-onboard skill finds conflicts between those and the personal rules, asks how to resolve each one, and saves the answers in the repo's own skill.
+
+Some repos have their own orchestrator rules. The leo-repo-manager-onboard skill finds conflicts between those and the personal rules, asks how to resolve each one, and saves the answers in the repo's own skill.
 
 ## Where the code lives
 
-*Verify against the live tree; this may be stale.*
-
-- `plugins/leo-ctpo/agents/leo-ctpo.md`: tiers, routing, budget and report
-- `plugins/leo-ctpo/skills/leo-ctpo-assign-issue/`: issue assignment
-- `plugins/leo-repo-shared/skills/leo-repo-management-routing/references/`: one file per topic, from tiers to git, plus `registry.md`
-- `plugins/leo-ctpo/`: which plugin provides what
+- `plugins/leo-agentic-manager-entry/agents/leo-agentic-manager-entry.md`: tiers, routing, budget and report
+- `plugins/leo-repo-management/skills/leo-repo-management-assign-issue/`: issue assignment
+- `plugins/leo-repo-management/skills/leo-repo-management-routing/references/`: one file per topic, from tiers to git
+- `plugins/leo-agentic-manager-entry/skills/leo-agentic-manager-entry/references/registry.md`: the alias registry and modules map
 - `scripts/setup/settings/leo-settings.template.json`: makes the tech lead the default agent

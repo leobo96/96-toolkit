@@ -18,6 +18,10 @@
       "kind": "library"
     },
     {
+      "name": "leo-agentic-librarian",
+      "kind": "library"
+    },
+    {
       "name": "leo-agentic-manager-entry",
       "kind": "role"
     },
@@ -48,10 +52,6 @@
     {
       "name": "leo-repo-dev-ex",
       "kind": "role"
-    },
-    {
-      "name": "leo-repo-documentation",
-      "kind": "library"
     },
     {
       "name": "leo-repo-guardians",
@@ -248,11 +248,11 @@
     {
       "alias": "docs-policy",
       "type": "capability",
-      "plugin": "leo-repo-documentation",
+      "plugin": "leo-agentic-librarian",
       "module_kind": "library",
-      "target": "leo-repo-documentation-docs-governance",
+      "target": "leo-agentic-librarian-docs-governance",
       "target_kind": "skill",
-      "target_path": "plugins/leo-repo-documentation/skills/leo-repo-documentation-docs-governance/SKILL.md",
+      "target_path": "plugins/leo-agentic-librarian/skills/leo-agentic-librarian-docs-governance/SKILL.md",
       "need": "optional"
     },
     {
@@ -383,6 +383,16 @@
       "target": "leo-pm",
       "target_kind": "agent",
       "target_path": "plugins/leo-agentic-manager-product/agents/leo-pm.md",
+      "need": "optional"
+    },
+    {
+      "alias": "product-flow",
+      "type": "capability",
+      "plugin": "leo-agentic-manager-product",
+      "module_kind": "role",
+      "target": "leo-agentic-manager-product-flow-coordination",
+      "target_kind": "skill",
+      "target_path": "plugins/leo-agentic-manager-product/skills/leo-agentic-manager-product-flow-coordination/SKILL.md",
       "need": "optional"
     },
     {
@@ -758,11 +768,11 @@
     {
       "alias": "wiki-curation",
       "type": "capability",
-      "plugin": "leo-repo-documentation",
+      "plugin": "leo-agentic-librarian",
       "module_kind": "library",
-      "target": "leo-repo-documentation-curate-wiki",
+      "target": "leo-agentic-librarian-curate-wiki",
       "target_kind": "skill",
-      "target_path": "plugins/leo-repo-documentation/skills/leo-repo-documentation-curate-wiki/SKILL.md",
+      "target_path": "plugins/leo-agentic-librarian/skills/leo-agentic-librarian-curate-wiki/SKILL.md",
       "need": "optional"
     }
   ],
@@ -780,6 +790,20 @@
       "plugin": "leo-agentic-copywriter",
       "kind": "skill",
       "path": "plugins/leo-agentic-copywriter/skills/leo-agentic-copywriter-copy-reviewer/SKILL.md"
+    },
+    {
+      "name": "leo-agentic-librarian-curate-wiki",
+      "description": "Use when asked to curate or refresh a repo's LLM wiki from its raw sources, writing each article change directly and reporting a before and after summary. Optional domain or page argument, else the most stale page. Paths come from the repo's wiki keys.",
+      "plugin": "leo-agentic-librarian",
+      "kind": "skill",
+      "path": "plugins/leo-agentic-librarian/skills/leo-agentic-librarian-curate-wiki/SKILL.md"
+    },
+    {
+      "name": "leo-agentic-librarian-docs-governance",
+      "description": "Use when auditing that every doc produced is saved in docs/raw_sources/ (committed) or .docs/ (gitignored working docs) as the source of truth, and that the curate-wiki process reads from raw_sources to keep the wiki updated.",
+      "plugin": "leo-agentic-librarian",
+      "kind": "skill",
+      "path": "plugins/leo-agentic-librarian/skills/leo-agentic-librarian-docs-governance/SKILL.md"
     },
     {
       "name": "leo-agentic-manager-entry",
@@ -990,6 +1014,13 @@
       "plugin": "leo-agentic-manager-product",
       "kind": "skill",
       "path": "plugins/leo-agentic-manager-product/skills/leo-agentic-manager-product-eng-zod-schema-rules/SKILL.md"
+    },
+    {
+      "name": "leo-agentic-manager-product-flow-coordination",
+      "description": "Use when coordinating the product flow across roles: specs, reviews, canvas, prototype, code and review steps; each step is brief in, report + artifact out. The manager owns the flow and never does the step's work itself.",
+      "plugin": "leo-agentic-manager-product",
+      "kind": "skill",
+      "path": "plugins/leo-agentic-manager-product/skills/leo-agentic-manager-product-flow-coordination/SKILL.md"
     },
     {
       "name": "leo-agentic-manager-product-pm-create-tracker-issue",
@@ -1273,7 +1304,7 @@
     },
     {
       "name": "leo-curate-wiki",
-      "description": "Use when asked to curate or refresh a repo's LLM wiki from its raw sources — alias for the `leo-repo-documentation-curate-wiki` skill; see that skill for full rules, steps and output.",
+      "description": "Use when asked to curate or refresh a repo's LLM wiki from its raw sources — alias for the `leo-agentic-librarian-curate-wiki` skill; see that skill for full rules, steps and output.",
       "plugin": "leo-repo-admin",
       "kind": "command",
       "path": "plugins/leo-repo-admin/commands/leo-curate-wiki/SKILL.md"
@@ -1431,20 +1462,6 @@
       "plugin": "leo-repo-dev-ex",
       "kind": "skill",
       "path": "plugins/leo-repo-dev-ex/skills/leo-repo-dev-ex-session-prompt-audit/SKILL.md"
-    },
-    {
-      "name": "leo-repo-documentation-curate-wiki",
-      "description": "Use when asked to curate or refresh a repo's LLM wiki from its raw sources, writing each article change directly and reporting a before and after summary. Optional domain or page argument, else the most stale page. Paths come from the repo's wiki keys.",
-      "plugin": "leo-repo-documentation",
-      "kind": "skill",
-      "path": "plugins/leo-repo-documentation/skills/leo-repo-documentation-curate-wiki/SKILL.md"
-    },
-    {
-      "name": "leo-repo-documentation-docs-governance",
-      "description": "Use when auditing that every doc produced is saved in docs/raw_sources/ (committed) or .docs/ (gitignored working docs) as the source of truth, and that the curate-wiki process reads from raw_sources to keep the wiki updated.",
-      "plugin": "leo-repo-documentation",
-      "kind": "skill",
-      "path": "plugins/leo-repo-documentation/skills/leo-repo-documentation-docs-governance/SKILL.md"
     },
     {
       "name": "leo-repo-management-agent-behavior-rules",
@@ -1622,6 +1639,20 @@
       "plugin": "leo-agentic-copywriter",
       "kind": "agent",
       "path": "plugins/leo-agentic-copywriter/agents/leo-copywriter-reviewer.md"
+    },
+    {
+      "name": "leo-agentic-librarian-builder",
+      "description": "Librarian builder hand: drafts docs, wiki pages and skill docs from raw sources, and hands the draft to the reviewer. Never audits its own output.",
+      "plugin": "leo-agentic-librarian",
+      "kind": "agent",
+      "path": "plugins/leo-agentic-librarian/agents/leo-agentic-librarian-builder.md"
+    },
+    {
+      "name": "leo-agentic-librarian-reviewer",
+      "description": "Librarian reviewer hand: audits docs and wiki pages against docs governance — raw_sources first, no duplication, accurate citation — and reports findings P0-P3. Never drafts its own docs.",
+      "plugin": "leo-agentic-librarian",
+      "kind": "agent",
+      "path": "plugins/leo-agentic-librarian/agents/leo-agentic-librarian-reviewer.md"
     },
     {
       "name": "leo-agentic-manager-entry",

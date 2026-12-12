@@ -9,7 +9,7 @@ SKILL_PLUGINS=(
   "$SRC/plugins/leo-repo-shared"
   "$SRC/plugins/leo-repo-shared"
   "$SRC/plugins/leo-repo-management"
-  "$SRC/plugins/leo-repo-documentation"
+  "$SRC/plugins/leo-agentic-librarian"
   "$SRC/plugins/leo-repo-admin"
   "$SRC/plugins/leo-agentic-manager-product"
   "$SRC/plugins/leo-repo-prod-ops"

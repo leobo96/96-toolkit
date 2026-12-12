@@ -18,7 +18,7 @@ Reorganize `leo-agent-plugins` into plugins that mirror real company roles. Ever
 | leo-ctpo | Tech Lead / EM (org-wide orchestrator) | `plugins/leo-ctpo/` |
 | leo-soft-skills | Soft skills (outside role hierarchy, every agent relies on them) | `plugins/leo-soft-skills/` |
 || leo-constitution | Cross-cutting infrastructure | `plugins/leo-constitution/` |
-||| leo-librarian | Librarian (docs governance: raw_sources as source of truth, wiki curation reads from raw_sources) | `plugins/leo-repo-documentation/` |
+||| leo-librarian | Librarian (docs governance: raw_sources as source of truth, wiki curation reads from raw_sources) | `plugins/leo-agentic-librarian/` |
 ||| leo-admin-commands | User-only commands (`disable-model-invocation: true`) | `plugins/leo-admin-commands/` |
 
 Deleted or emptied: `leo-orchestrator-review`, `leo-orchestrator-plan` (replaced by `leo-ctpo`), `leo-product-code`, `leo-product-ideate`, `leo-product-design-ui`.

@@ -1,4 +1,14 @@
 # Changelog
+## Unreleased: product flow, entry flow with bugfixes, librarian builder/reviewer, architecture as charts
+
+The manager-product now owns a ten-step product flow through the new `leo-agentic-manager-product-flow-coordination` skill: specs → specs-review → visual-design completeness → design-canvas → design-canvas-review → design-prototype → design-prototype-review → coder → coder-review → ship gate. Every step is brief in, report + artifact out; the manager writes briefs, collects reports, and never does the step's work. Bugfixes enter at step 1 (specs) just like new features.
+
+The entry flow is use-case driven: a new feature or a bugfix is routed to the manager-product, then QA, security and documentation.
+
+`leo-repo-documentation` renamed to `leo-agentic-librarian` with builder (`leo-agentic-librarian-builder`) and reviewer (`leo-agentic-librarian-reviewer`) agents; common skills (`leo-agentic-librarian-curate-wiki`, `leo-agentic-librarian-docs-governance`) live in the skills folder.
+
+ARCHITECTURE.md rewritten with Mermaid charts as the main way to explain concepts; words serve the charts.
+
 ## Unreleased: all skills follow [plugin]-[skill-name] convention
 
 Every skill directory across all 15 plugins renamed to follow the `[plugin-name]-[skill-name]` convention. In particular `leo-repo-shared` skills renamed from `leo-comms-*` / `leo-shared-*` to `leo-repo-shared-*`, `leo-agentic-manager-entry` skills from `leo-entry-*` to `leo-agentic-manager-entry-*`, `leo-agentic-manager-product` skills from `leo-product-*` to `leo-agentic-manager-product-*`, `leo-agentic-platform` from `leo-platform-*`, `leo-agentic-qa` from `leo-qa-*`, `leo-agentic-security` from `leo-security-*`, `leo-repo-adapters` from `leo-repo-adapter-*` to `leo-repo-adapters-*`, `leo-repo-admin` from `leo-admin-*`, `leo-repo-dev-ex` from `leo-dev-ex-*`, `leo-repo-management` from `leo-entry-*` / `leo-shared-*` to `leo-repo-management-*`, `leo-agentic-copywriter` from `leo-copywriter-*`, `leo-repo-visual` from `leo-visual-*`. All eval directories, registry aliases, modules, marketplace, settings, tests, docs and wiki updated accordingly. Residual `leo-shared-engineer-roles` eval removed.
@@ -11,11 +21,11 @@ Every skill directory across all 15 plugins renamed to follow the `[plugin-name]
 
 `leo-agentic-manager-entry-repo-concepts` renamed to `leo-agentic-manager-entry-port-vocabulary` (lives in `leo-agentic-manager-entry/skills/`). New `leo-repo-adapters-vocabulary` skill lives in `leo-repo-adapters/skills/` and maps adapter-specific concept keys (Linear project key, Sentry org slug, Intercom workspace id) that the repo binds once via `.claude/repo-values.json`. Registry alias `repo-vocabulary` now resolves to `leo-agentic-manager-entry-port-vocabulary`; new alias `adapters-vocabulary` resolves to `leo-repo-adapters-vocabulary`. Both are knowledge aliases: `repo-vocabulary` is required, `adapters-vocabulary` is optional.
 
-## Unreleased: prod-ops → leo-repo-prod-ops, librarian → leo-repo-documentation, skill naming convention
+## Unreleased: prod-ops → leo-repo-prod-ops, librarian → leo-agentic-librarian, skill naming convention
 
-`leo-agentic-prod-ops` renamed to `leo-repo-prod-ops`; all its skills renamed to `leo-repo-prod-ops-*` convention. `leo-repo-librarian` renamed to `leo-repo-documentation`; all its skills renamed to `leo-repo-documentation-*`. All eval directories renamed to match skill names. All skills across the repo now follow the `[plugin-name]-[skill-name]` naming convention.
+`leo-agentic-prod-ops` renamed to `leo-repo-prod-ops`; all its skills renamed to `leo-repo-prod-ops-*` convention. `leo-repo-librarian` renamed to `leo-agentic-librarian`; all its skills renamed to `leo-agentic-librarian-*`. All eval directories renamed to match skill names. All skills across the repo now follow the `[plugin-name]-[skill-name]` naming convention.
 
-`leo-repo-prod-ops` keeps agent `leo-product-maintain` and skills `leo-repo-prod-ops-*` (triage, error monitoring, support articles). `leo-repo-documentation` keeps skills `leo-repo-documentation-curate-wiki` and `leo-repo-documentation-docs-governance`.
+`leo-repo-prod-ops` keeps agent `leo-product-maintain` and skills `leo-repo-prod-ops-*` (triage, error monitoring, support articles). `leo-agentic-librarian` keeps skills `leo-agentic-librarian-curate-wiki` and `leo-agentic-librarian-docs-governance`.
 
 Previous entries below.
 ## Unreleased: leo-agentic-manager-entry owns the registry (composition root)

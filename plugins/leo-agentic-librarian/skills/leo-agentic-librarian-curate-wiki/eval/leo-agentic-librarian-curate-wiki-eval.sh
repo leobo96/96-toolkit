@@ -1,11 +1,11 @@
 #!/usr/bin/env bash
-# Eval for leo-repo-documentation-curate-wiki — SKILL.md frontmatter, references resolution, script syntax.
+# Eval for leo-agentic-librarian-curate-wiki — SKILL.md frontmatter, references resolution, script syntax.
 # Run standalone: bash this file from any cwd.
 set -u
 
 HERE="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 SKILL_DIR="$(cd "$HERE/.." && pwd)"
-SKILL="leo-repo-documentation-curate-wiki"
+SKILL="leo-agentic-librarian-curate-wiki"
 SKILL_MD="$SKILL_DIR/SKILL.md"
 
 PASS=0

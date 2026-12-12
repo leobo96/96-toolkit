@@ -104,7 +104,7 @@ Rough order: preflight, then PR hygiene, then ship, with merge-gate and promote 
 
 ## Docs and wiki
 
-`leo-repo-documentation-docs-governance` (every produced doc saved as a source of truth), `leo-repo-documentation-curate-wiki`.
+`leo-agentic-librarian-docs-governance` (every produced doc saved as a source of truth), `leo-agentic-librarian-curate-wiki`.
 
 ## Maintain the skills system itself (DevEx)
 

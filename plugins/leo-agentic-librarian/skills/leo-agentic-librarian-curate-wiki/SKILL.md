@@ -1,5 +1,5 @@
 ---
-name: leo-repo-documentation-curate-wiki
+name: leo-agentic-librarian-curate-wiki
 description: Use when asked to curate or refresh a repo's LLM wiki from its raw sources, writing each article change directly and reporting a before and after summary. Optional domain or page argument, else the most stale page. Paths come from the repo's wiki keys.
 disable-model-invocation: true
 ---
@@ -25,7 +25,7 @@ Humans are the primary readers, agents secondary. Write for a new engineer or PM
 
 ## Process
 1. **Scope.** An argument names a domain: curate that page. Otherwise list the wiki and its index file, skim the raw sources, and propose which page to curate (new or most stale).
-2. **Gather.** Read the current page, the raw-source files for the domain and the relevant external-source facts. Note the graph's staleness warning. For each raw-source file, compare its last commit with the page's by commit order (`leo-repo-documentation-docs-governance`): a raw source changed after the page is a candidate for a diff, and an undeterminable order is reported as "can't tell".
+2. **Gather.** Read the current page, the raw-source files for the domain and the relevant external-source facts. Note the graph's staleness warning. For each raw-source file, compare its last commit with the page's by commit order (`leo-agentic-librarian-docs-governance`): a raw source changed after the page is a candidate for a diff, and an undeterminable order is reported as "can't tell".
 3. **Diff.** Find what is new, changed, contradicted or now stale. Distill and dedupe rather than copy: the wiki is high-signal, not a mirror.
 4. **Write.** Apply the article edits and any index-file path update, in the `Wiki language` and in each translated copy.
 5. **Report.** Give a short before and after summary per page (which sections changed) so the user can review or revert.

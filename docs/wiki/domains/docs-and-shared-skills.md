@@ -8,33 +8,47 @@ Alcune conoscenze non sono un ruolo. Come deve comportarsi un agente (chiedere p
 
 ## Come è fatto
 
-La costituzione, leo-shared, ha quattro skill. Le regole di comportamento dell’agente coprono ambiguità, risposte in chat, agenti di supporto, costi, lavoro pianificato e quando aggiungere una regola. Repo concepts è il vocabolario descritto in [Vocabolario del repo](../concepts/repo-vocabulary.md). Engineer roles spiega gli ingegneri di prodotto e di piattaforma, e i sostituti di superpowers prendono il posto di quel plugin quando manca.
+La costituzione, leo-shared, ha quattro skill. Le regole di comportamento dell'agente coprono ambiguità, risposte in chat, agenti di supporto, costi, lavoro pianificato e quando aggiungere una regola. Repo concepts è il vocabolario descritto in [Vocabolario del repo](../concepts/repo-vocabulary.md). Engineer roles spiega gli ingegneri di prodotto e di piattaforma, e i sostituti di superpowers prendono il posto di quel plugin quando manca.
 
-Le soft skill, leo-shared, sono sette. Ogni plugin porta inoltre una skill generata che elenca le sue dipendenze, che questi conteggi non includono. La skill della mappa delle funzionalità mantiene `FEATURE_MAP.md` nella radice del repo, con route, moduli, dati, specifiche e termini di ogni funzionalità. Le altre sono passaggio di consegne, prossimi passi, presentazioni, server di sviluppo, messaggi al team e come impersonare un ruolo invece di avviarlo come sotto-agente. Il manager playbook e il manager onboarding, con le procedure più lunghe del tech lead, ora stanno in leo-ctpo.
+Le soft skill, leo-shared, sono sette. Ogni plugin porta inoltre una skill generata che elenca le sue dipendenze, che questi conteggi non includono. La skill della mappa delle funzionalità mantiene `FEATURE_MAP.md` nella radice del repo, con route, moduli, dati, specifiche e termini di ogni funzionalità. Le altre sono passaggio di consegne, prossimi passi, presentazioni, server di sviluppo, messaggi al team e come impersonare un ruolo invece di avviarlo come sotto-agente.
 
-Il bibliotecario, leo-librarian, ha due skill, e decidono dove sta ogni documento:
+Il bibliotecario, `leo-agentic-librarian`, ha due skill e due agenti (builder e reviewer), e decidono dove sta ogni documento:
 
 ```mermaid
 flowchart TD
-  produced["Qualsiasi documento"] --> raw["docs/raw_sources: nel repo, solo aggiunte"]
-  produced -.->|in lavorazione| work[".docs: bozze ignorate da git"]
-  raw -->|curato, con approvazione| wiki["docs/wiki: pagine curate"]
-  wiki --> viewer["docs/wiki/index.html"]
+    produced[("Qualsiasi documento")]:::produced
+    raw[("docs/raw_sources<br/>nel repo, solo aggiunte")]:::raw
+    work[(".docs<br/>bozze ignorate da git")]:::work
+    wiki[("docs/wiki<br/>pagine curate")]:::wiki
+    viewer[("docs/wiki/index.html")]:::viewer
+
+    produced --> raw
+    produced -.->|in lavorazione| work
+    raw -->|curato, con approvazione| wiki
+    wiki --> viewer
+
+    classDef produced fill:#fff3e0,stroke:#ef6c00,stroke-width:2px
+    classDef raw fill:#e3f2fd,stroke:#1565c0,stroke-width:2px
+    classDef work fill:#ffebee,stroke:#c62828,stroke-width:2px
+    classDef wiki fill:#e8f5e9,stroke:#2e7d32,stroke-width:2px
+    classDef viewer fill:#f3e5f5,stroke:#7b1fa2,stroke-width:2px
 ```
 
-La governance della documentazione mette ogni documento in `docs/raw_sources/`, che sta nel repo, oppure in `.docs/`, che contiene il lavoro in corso ed è ignorata da git. Verifica anche, in base all’ordine dei commit, se una fonte grezza è cambiata dopo la pagina wiki costruita a partire da essa. Curate wiki legge le fonti grezze e le skill, propone modifiche alle pagine, scrive solo dopo l’approvazione e ricostruisce il visualizzatore con tutte le pagine incluse, così si apre direttamente dal disco.
+La governance della documentazione mette ogni documento in `docs/raw_sources/`, che sta nel repo, oppure in `.docs/`, che contiene il lavoro in corso ed è ignorata da git. Verifica anche, in base all'ordine dei commit, se una fonte grezza è cambiata dopo la pagina wiki costruita a partire da essa. Curate wiki legge le fonti grezze e le skill, propone modifiche alle pagine, scrive solo dopo l'approvazione e ricostruisce il visualizzatore con tutte le pagine incluse, così si apre direttamente dal disco.
+
+Il builder del librarian (`leo-agentic-librarian-builder`) drafta i documenti dalle fonti grezze; il reviewer (`leo-agentic-librarian-reviewer`) li audita contro le regole di governance. Nessuno dei due valuta il proprio lavoro.
 
 ## Flussi
 
 ### Curare il wiki
+
 1. Scegli una pagina, poi raccogli le sue fonti grezze e le skill.
 2. Confrontale con la pagina e proponi le modifiche.
-3. Dopo l’approvazione, scrivi la pagina e ricostruisci `index.html`.
+3. Dopo l'approvazione, scrivi la pagina e ricostruisci `index.html`.
 
 ## Dove sta il codice
 
-*Verifica sull’albero attuale; potrebbe non essere aggiornato.*
-
-- `plugins/leo-repo-shared/skills/`, `plugins/leo-repo-shared/skills/` e `plugins/leo-repo-documentation/skills/`: i tre plugin
-- `plugins/leo-repo-documentation/skills/leo-repo-documentation-curate-wiki/scripts/leo-build-wiki-viewer.py`: la build del visualizzatore
+- `plugins/leo-agentic-librarian/agents/`: builder e reviewer del librarian
+- `plugins/leo-agentic-librarian/skills/`: skill di curatela wiki e governance docs
+- `plugins/leo-agentic-librarian/skills/leo-agentic-librarian-curate-wiki/scripts/leo-build-wiki-viewer.py`: la build del visualizzatore
 - `FEATURE_MAP.md`, `docs/raw_sources/` e `docs/wiki/`: ciò che mantengono

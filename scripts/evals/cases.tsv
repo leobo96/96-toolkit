@@ -9,8 +9,8 @@ leo-dev-ex	leo-repo-dev-ex-find-enforcement-opportunities	which of our skill rul
 leo-dev-ex	leo-repo-dev-ex-monorepo-health-check	run a monorepo health check: typecheck, lockfile conflicts, workspace exports	give me a recipe for pancakes
 leo-dev-ex	leo-repo-dev-ex-repo-declutter-cleanup	audit this repo for clutter and hygiene problems and propose cleanup batches	what year did the Berlin Wall fall?
 leo-dev-ex	leo-repo-dev-ex-session-prompt-audit	audit my session logs for prompts I always answer the same way	sort the list [3,1,2] in Python
-leo-librarian	leo-repo-documentation-curate-wiki	curate and refresh the repo's LLM wiki from its raw sources	who wrote Hamlet?
-leo-librarian	leo-repo-documentation-docs-governance	audit that every doc we produced is saved in docs/raw_sources or .docs	how many days are in a leap year?
+leo-librarian	leo-agentic-librarian-curate-wiki	curate and refresh the repo's LLM wiki from its raw sources	who wrote Hamlet?
+leo-librarian	leo-agentic-librarian-docs-governance	audit that every doc we produced is saved in docs/raw_sources or .docs	how many days are in a leap year?
 leo-platform	leo-agentic-platform-backport	merge the base branch back into the integration branch after the squash release	what is 15 percent of 240?
 leo-platform	leo-agentic-platform-git-flow-release	rebase my feature branch and force-push it, then open a PR	name three primary colors
 leo-platform	leo-agentic-platform-merge-gate	this PR is about to be merged, give me a verdict: auto-merge, human review or stop?	what is the tallest mountain on earth?

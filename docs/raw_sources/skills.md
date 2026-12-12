@@ -85,7 +85,7 @@ Agents (preloaded skills per agent are in each plugin's `agents/` folder): `leo-
 | `leo-repo-adapters-linear` | leo-repo-adapters | Adapters |
 | `leo-repo-adapters-sentry` | leo-repo-adapters | Adapters |
 | `leo-repo-adapters-slack` | leo-repo-adapters | Adapters |
-| `leo-repo-documentation-dependencies` | leo-librarian | Dependencies |
+| `leo-agentic-librarian-dependencies` | leo-librarian | Dependencies |
 | `leo-platform-dependencies` | leo-platform | Dependencies |
 | `leo-repo-prod-ops-dependencies` | leo-prod-ops | Dependencies |
 | `leo-product-dependencies` | leo-product | Dependencies |
@@ -121,9 +121,10 @@ Agents (preloaded skills per agent are in each plugin's `agents/` folder): `leo-
 | `leo-repo-shared-feature-map` | leo-shared | Soft skills |
 | `leo-dev-ex-skill-policy-exec-refactor` | leo-dev-ex | DevEx (meta) |
 | `leo-repo-dev-ex-command-to-skill-alias` | leo-dev-ex | DevEx (meta) |
-| `leo-repo-documentation-curate-wiki` | leo-librarian | Librarian (wiki curation) |
+| `leo-agentic-librarian-curate-wiki` | leo-agentic-librarian | Librarian (wiki curation) |
 | `leo-repo-management-assign-issue` | leo-comms | Tech Lead / EM |
-| `leo-repo-documentation-docs-governance` | leo-librarian | Librarian (docs governance) |
+| `leo-agentic-librarian-docs-governance` | leo-agentic-librarian | Librarian (docs governance) |
+| `leo-agentic-manager-product-flow-coordination` | leo-agentic-manager-product | Product flow coordination |
 | `leo-agentic-copywriter-copy-builder` | leo-copywriter | Personal copy |
 | `leo-agentic-copywriter-copy-reviewer` | leo-copywriter | Personal copy |
 
@@ -150,7 +151,7 @@ Every command in `plugins/leo-repo-admin/commands/` is a thin alias of a skill. 
 - **Coders:** `leo-agentic-manager-product-eng-coder-spec-driven` (research, scope, test-first, verify and report rules shared by every coder agent).
 - **Craft rules (vendored from the emil-* skills, Emil Kowalski's design-engineering practice):** `leo-agentic-manager-product-eng-frontend-craft-rules` (performance, forms, touch and keyboard, mobile-web, AI-code cleanup, UI review standards), `leo-repo-visual-foundations-rules` (hierarchy, spacing, states, surfaces, polish), `leo-repo-visual-color-rules`, `leo-repo-visual-typography-rules`, `leo-agentic-qa-pre-launch-sweep` (QA). Merged into existing skills as references: component API into `leo-agentic-manager-product-eng-react-component-rules`, animation guide into `leo-agentic-manager-product-design-ui-motion-rules`, unslop-writing into `leo-agentic-manager-product-design-ui-copy-rules`, live variant picker into `leo-agentic-manager-product-design-ui-prototype-design`, unslop-design into `leo-agentic-manager-product-design-reviewer-critique-review`.
 - **Design references:** `leo-agentic-manager-product-design-ui-prototype-design` carries the Mobbin and Refero reference search and the reference-first method in its references.
-- **Wiki curation:** `leo-repo-documentation-curate-wiki` (propose and approve wiki updates from raw sources, user-invoked) reads the repo's `Wiki ...` keys via its alias command `leo-curate-wiki`; governed by `leo-repo-documentation-docs-governance` which enforces that all docs live in `docs/raw_sources/` first.
+- **Wiki curation:** `leo-agentic-librarian-curate-wiki` (propose and approve wiki updates from raw sources, user-invoked) reads the repo's `Wiki ...` keys via its alias command `leo-curate-wiki`; governed by `leo-agentic-librarian-docs-governance` which enforces that all docs live in `docs/raw_sources/` first.
 - **Ported from `~/.claude`:** `leo-agentic-manager-product-eng-extract-components` (extract, set up and audit a component library; long detail in references); the `leo-agentic-manager-entry-manager-onboard` skill (in `leo-comms`) layers a personal entry shell on a repo's own one.
 - **Typed skills and utilities:** `leo-repo-shared-handoff` (note for a teammate taking over), `leo-agentic-platform-pr-hygiene-gate` (pre-PR hygiene gate and PR body lint), `leo-agentic-platform-persisted-schema-migration` (platform; when a change must split into separate PRs), `leo-agentic-platform-sst-stage-ops` (missing or unbound secret), `leo-repo-dev-ex-repo-declutter-cleanup` (dev-ex; delete landed branches and worktrees); the long steps live in each skill's `references/`.
 - **Design motion and method:** `leo-agentic-manager-product-design-ui-motion-rules` (animation decisions, easing, springs, gestures, performance, reduced motion).
@@ -169,8 +170,8 @@ The skill folders are flat (`skills/<name>/`); each skill's spec-driven developm
 - **3-implement:** `leo-agentic-manager-product-eng-serverless-backend`, `leo-agentic-manager-product-eng-coder-spec-driven`, `leo-agentic-manager-product-eng-ddd-cqrs-backend`, `leo-agentic-manager-product-design-ui-motion-rules`, `leo-agentic-manager-product-eng-reviewer-frontend-load-speed`, `leo-product-eng-scaffold-backend-module`, `leo-agentic-manager-product-eng-react-component-rules`, `leo-agentic-manager-product-eng-frontend-api-layer`, `leo-agentic-manager-product-eng-app-routing-rules`, `leo-agentic-manager-product-eng-storybook-rules`, `leo-agentic-manager-product-eng-typescript-rules`, `leo-agentic-manager-product-eng-zod-schema-rules`
 - **4-verify:** `leo-agentic-manager-product-eng-reviewer-convention-audit` (leo-eng-reviewer), `leo-agentic-qa-debug-bug-fix-verification` (QA), `leo-agentic-manager-product-design-reviewer-critique-review` (leo-design-reviewer), `leo-agentic-platform-pr-hygiene-gate`, `leo-agentic-qa-test-architecture-rules` (QA) `leo-agentic-qa-pre-launch-sweep` (QA; whole-app ship check before a launch), `leo-agentic-manager-product-eng-frontend-craft-rules` (leo-eng-reviewer; UI diff standards).
 - **5-ship:** `leo-agentic-platform-git-flow-release` (platform), `leo-agentic-platform-backport` (platform), `leo-agentic-platform-retarget-branch` (platform); `leo-agentic-platform-ship`, `leo-agentic-platform-promote` (platform — release manager); `leo-agentic-qa-sign-off` (QA — independent sign-off before ship)
-- **6-maintain:** `leo-repo-documentation-curate-wiki`, `leo-agentic-platform-hotfix` (prod-ops); `leo-agentic-qa-ci-failure-fixer`, `leo-agentic-platform-sst-stage-ops` (platform)
-- **7-analysis:** `leo-agentic-manager-product-eng-extract-components`, `leo-repo-dev-ex-repo-declutter-cleanup` (dev-ex), `leo-repo-dev-ex-monorepo-health-check` (dev-ex), `leo-agentic-qa-test-suite-audit`, `leo-repo-dev-ex-analytics-tracking-audit`, `leo-repo-documentation-docs-governance` (librarian)
+- **6-maintain:** `leo-agentic-librarian-curate-wiki`, `leo-agentic-platform-hotfix` (prod-ops); `leo-agentic-qa-ci-failure-fixer`, `leo-agentic-platform-sst-stage-ops` (platform)
+- **7-analysis:** `leo-agentic-manager-product-eng-extract-components`, `leo-repo-dev-ex-repo-declutter-cleanup` (dev-ex), `leo-repo-dev-ex-monorepo-health-check` (dev-ex), `leo-agentic-qa-test-suite-audit`, `leo-repo-dev-ex-analytics-tracking-audit`, `leo-agentic-librarian-docs-governance` (librarian)
 - **8-agent-improvement:** `leo-repo-dev-ex-add-skills-to-organization` (dev-ex), `leo-repo-management-agent-behavior-rules`, `leo-repo-dev-ex-session-prompt-audit` (dev-ex), `leo-repo-dev-ex-find-enforcement-opportunities` (dev-ex)
 
 ## Deleted plugins

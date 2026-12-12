@@ -17,8 +17,6 @@ Communication skills: write a handoff note for a human teammate, draft team-chan
 - skill `leo-repo-shared-create-slides-artifact`
 - skill `leo-repo-shared-handoff`
 - skill `leo-repo-shared-write-team-messages`
-- skill `leo-ctpo-assign-issue`
-- skill `leo-ctpo-manager-onboard`
 
 Depends on: `leo-agentic-manager-entry`
 
@@ -54,12 +52,14 @@ Session and tool hooks, workflow guards and Biome lint plugins. No skills, no ag
 
 Depends on: none (independent)
 
-## `leo-repo-documentation` (library)
+## `leo-agentic-librarian` (library)
 
-Librarian skills: docs governance — every doc produced is saved in docs/raw_sources/ as the source of truth, and the curate-wiki process reads from raw_sources to keep the wiki updated.
+Librarian skills: docs governance — every doc produced is saved in docs/raw_sources/ as the source of truth, and the curate-wiki process reads from raw_sources to keep the wiki updated. Builder/reviewer split: the builder drafts docs from raw sources, the reviewer audits them against governance rules.
 
-- skill `leo-repo-documentation-curate-wiki`
-- skill `leo-repo-documentation-docs-governance`
+- agent `leo-agentic-librarian-builder`
+- agent `leo-agentic-librarian-reviewer`
+- skill `leo-agentic-librarian-curate-wiki`
+- skill `leo-agentic-librarian-docs-governance`
 
 Depends on: `leo-agentic-manager-entry`
 
@@ -139,6 +139,7 @@ Product team skills: leo-pm (idea to PRD to tracker), leo-design (canvas specs, 
 - skill `leo-agentic-manager-product-pm-plg`
 - skill `leo-agentic-manager-product-pm-prd-to-tracker-work`
 - skill `leo-agentic-manager-product-pm-reviewer`
+- skill `leo-agentic-manager-product-flow-coordination`
 
 Depends on: `leo-agentic-manager-entry`
 

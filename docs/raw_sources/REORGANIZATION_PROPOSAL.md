@@ -39,7 +39,7 @@ Role: commands. Lives at `plugins/leo-admin-commands/commands/`
 |--------------|-------------|--------------|
 | `leo-repo-dev-ex-add-skills-to-organization` | `leo-repo-dev-ex-add-skills-to-organization` | Add a coding rule as one bullet to a skill; dry-run, edit plugin + repo copy, never commits. |
 | `leo-agentic-platform-backport` | `leo-agentic-platform-backport` | Back-port base branch into integration branch (real merge commit, temp worktree). |
-| `leo-repo-documentation-curate-wiki` | `leo-repo-documentation-curate-wiki` | Curate LLM wiki from raw sources; propose changes for human approval, never auto-write. |
+| `leo-agentic-librarian-curate-wiki` | `leo-agentic-librarian-curate-wiki` | Curate LLM wiki from raw sources; propose changes for human approval, never auto-write. |
 | `leo-repo-dev-ex-find-enforcement-opportunities` | `leo-repo-dev-ex-find-enforcement-opportunities` | Find skill rules a Grit lint rule or hook could enforce; report-only, writes nothing. |
 | `leo-repo-shared-handoff` | `leo-repo-shared-handoff` | Write handoff note for human teammate taking over work; TL;DR, done, risks, open items, verify, gotchas. |
 | `leo-agentic-platform-hotfix` | `leo-agentic-platform-hotfix` | Hotfix straight to base branch; branch from base, open draft PR, back-port. |

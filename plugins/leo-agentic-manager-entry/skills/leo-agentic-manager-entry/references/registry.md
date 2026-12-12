@@ -24,7 +24,7 @@ The only place an alias is bound to a plugin. A plugin's text says "the `<alias>
 | `design-critique` | capability | `leo-agentic-manager-product` | `leo-design-reviewer` | optional |
 | `designer` | capability | `leo-agentic-manager-product` | `leo-design` | optional |
 | `design-reviewer` | capability | `leo-agentic-manager-product` | `leo-design-reviewer` | optional |
-| `docs-policy` | capability | `leo-repo-documentation` | `leo-repo-documentation-docs-governance` | optional |
+| `docs-policy` | capability | `leo-agentic-librarian` | `leo-agentic-librarian-docs-governance` | optional |
 | `error-monitor` | capability | `leo-agentic-manager-entry` | `leo-agentic-manager-entry-port-error-monitor` | optional |
 | `handoff` | knowledge | `leo-repo-shared` | `leo-repo-shared-handoff` | optional |
 | `interface-copy` | knowledge | `leo-agentic-manager-product` | `leo-agentic-manager-product-design-ui-copy-rules` | optional |
@@ -38,6 +38,7 @@ The only place an alias is bound to a plugin. A plugin's text says "the `<alias>
 | `pr-readiness` | capability | `leo-agentic-platform` | `leo-platform` | optional |
 | `pre-work-checks` | capability | `leo-agentic-platform` | `leo-platform` | optional |
 | `product-manager` | capability | `leo-agentic-manager-product` | `leo-pm` | optional |
+| `product-flow` | capability | `leo-agentic-manager-product` | `leo-agentic-manager-product-flow-coordination` | optional |
 | `product-context` | knowledge | `leo-agentic-manager-product` | `leo-agentic-manager-product-pm-init-product-context` | optional |
 | `maintainer` | capability | `leo-agentic-manager-entry` | `leo-agentic-manager-entry` | optional |
 | `promotion` | capability | `leo-agentic-platform` | `leo-platform` | optional |
@@ -75,7 +76,7 @@ The only place an alias is bound to a plugin. A plugin's text says "the `<alias>
 | `visual-review` | knowledge | `leo-repo-visual` | `leo-repo-visual-reviewer-critique-review` | optional |
 | `visual-typography` | knowledge | `leo-repo-visual` | `leo-repo-visual-typography-rules` | optional |
 | `web-design` | knowledge | `leo-repo-visual` | `leo-repo-visual-web-design-rules` | optional |
-| `wiki-curation` | capability | `leo-repo-documentation` | `leo-repo-documentation-curate-wiki` | optional |
+| `wiki-curation` | capability | `leo-agentic-librarian` | `leo-agentic-librarian-curate-wiki` | optional |
 
 ## Exact-name exceptions
 
