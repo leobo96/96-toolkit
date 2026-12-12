@@ -1,5 +1,5 @@
 ---
-name: leo-adapters-airtable
+name: leo-repo-adapter-airtable
 description: Use when a skill needs to read or change Airtable bases, tables or records with the Airtable REST API through `curl` and no Airtable MCP: the token, the endpoint per operation, and the permissions.
 allowed-tools: 'Bash(*/leo-adapters-airtable/scripts/airtable-api.sh GET:*)'
 ---

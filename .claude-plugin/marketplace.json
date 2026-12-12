@@ -13,8 +13,14 @@
     {
       "name": "leo-agentic-entry",
       "source": "./plugins/leo-agentic-entry",
-      "description": "Entry shell and tech lead: holds the session tools and permissions, sizes and routes the person's request, is the only outside-system caller, and coordinates code review and QA sign-off. Hosts the composition root (alias table, modules map, repo vocabulary) and adapter skills for outside tools.",
+      "description": "Entry shell and tech lead: holds the session tools and permissions, sizes and routes the person's request, is the only outside-system caller, and coordinates code review and QA sign-off. Hosts the composition root (alias table, modules map, repo vocabulary) and port skills for outside systems; links to leo-repo-adapters for real adapters.",
       "version": "0.14.0"
+    },
+    {
+      "name": "leo-repo-adapters",
+      "source": "./plugins/leo-repo-adapters",
+      "description": "Real adapter skills for outside systems: one adapter per product (Linear, Intercom, Sentry, LaunchDarkly, Slack, Airtable) that binds a port CLI to that product's commands. Linked to leo-agentic-entry; leo-agentic-entry is the only caller.",
+      "version": "0.1.0"
     },
     {
       "name": "leo-repo-comms",
@@ -25,7 +31,7 @@
     {
       "name": "leo-repo-librarian",
       "source": "./plugins/leo-repo-librarian",
-      "description": "Librarian skills: docs governance — every doc produced is saved in docs/raw_sources/ as the source of truth, and the curate-wiki process reads from raw_sources to keep the wiki updated.",
+      "description": "Librarian skills: docs governance \u2014 every doc produced is saved in docs/raw_sources/ as the source of truth, and the curate-wiki process reads from raw_sources to keep the wiki updated.",
       "version": "0.4.3"
     },
     {
@@ -43,7 +49,7 @@
     {
       "name": "leo-agentic-prod-ops",
       "source": "./plugins/leo-agentic-prod-ops",
-      "description": "Product operate & support skills: analytics tracking audit, support articles, error tracker triage, Dependabot, hotfix — codebase-wide audits and cleanups.",
+      "description": "Product operate & support skills: analytics tracking audit, support articles, error tracker triage, Dependabot, hotfix \u2014 codebase-wide audits and cleanups.",
       "version": "0.5.0"
     },
     {
@@ -61,13 +67,13 @@
     {
       "name": "leo-agentic-platform",
       "source": "./plugins/leo-agentic-platform",
-      "description": "Platform and release skills: SST stage ops, cloud infrastructure management, ship PRs, promotion PRs, git flow release, back-port, retarget branch, persisted schema migration — platform/release manager for prod deployments.",
+      "description": "Platform and release skills: SST stage ops, cloud infrastructure management, ship PRs, promotion PRs, git flow release, back-port, retarget branch, persisted schema migration \u2014 platform/release manager for prod deployments.",
       "version": "0.6.0"
     },
     {
       "name": "leo-repo-dev-ex",
       "source": "./plugins/leo-repo-dev-ex",
-      "description": "DevEx skill packet: codebase health (monorepo, declutter), enforcement discovery, add-skills-to-organization, command-to-skill-alias. (Library — no agent.)",
+      "description": "DevEx skill packet: codebase health (monorepo, declutter), enforcement discovery, add-skills-to-organization, command-to-skill-alias. (Library \u2014 no agent.)",
       "version": "0.7.0"
     },
     {

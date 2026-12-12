@@ -1,5 +1,5 @@
 ---
-name: leo-adapters-slack
+name: leo-repo-adapter-slack
 description: Use when a skill needs to read Slack channels or threads, search messages or post one, with the Slack Web API through `curl` and no Slack MCP: the token, the method per operation, and the permissions.
 allowed-tools: 'Bash(*/leo-adapters-slack/scripts/slack-api.sh conversations.history:*), Bash(*/leo-adapters-slack/scripts/slack-api.sh conversations.replies:*), Bash(*/leo-adapters-slack/scripts/slack-api.sh conversations.list:*), Bash(*/leo-adapters-slack/scripts/slack-api.sh search.messages:*), Bash(*/leo-adapters-slack/scripts/slack-api.sh users.info:*)'
 ---

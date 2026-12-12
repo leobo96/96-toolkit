@@ -1,5 +1,5 @@
 ---
-name: leo-adapters-error-monitor
+name: leo-entry-port-error-monitor
 description: Use when a skill needs the repo's error-monitoring tool (grouped issues, events, resources) and must not name a vendor: this is the error monitor port, it defines the operations and picks the adapter by the repo's `Error monitoring` key.
 ---
 

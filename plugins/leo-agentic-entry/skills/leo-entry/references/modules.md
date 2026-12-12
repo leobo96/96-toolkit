@@ -179,16 +179,10 @@ Entry shell and tech lead: holds the session tools and permissions, sizes and ro
 - agent `leo-entry`
 - skill `leo-entry`
 - skill `leo-entry-repo-concepts`
-- skill `leo-adapters-tracker`
-- skill `leo-adapters-support-inbox`
-- skill `leo-adapters-error-monitor`
-- skill `leo-adapters-linear`
-- skill `leo-adapters-intercom`
-- skill `leo-adapters-sentry`
-- skill `leo-adapters-launchdarkly`
-- skill `leo-adapters-context7`
-- skill `leo-adapters-slack`
-- skill `leo-adapters-airtable`
+- skill `leo-entry-port-tracker`
+- skill `leo-entry-port-support-inbox`
+- skill `leo-entry-port-error-monitor`
+- skill `leo-entry-port-library-docs`
 
 Depends on: none (independent; the composition root every other module depends on)
 
@@ -199,6 +193,19 @@ Security verification skills: pre-launch security sweep, independent security si
 - agent `leo-security`
 - skill `leo-security-pre-launch-sweep`
 - skill `leo-security-sign-off`
+
+Depends on: `leo-agentic-entry`
+
+## `leo-repo-adapters` (library)
+
+Real adapter skills for outside systems: one adapter per product (Linear, Intercom, Sentry, LaunchDarkly, Slack, Airtable). Linked to leo-agentic-entry; leo-agentic-entry is the only caller.
+
+- skill `leo-repo-adapter-airtable`
+- skill `leo-repo-adapter-intercom`
+- skill `leo-repo-adapter-launchdarkly`
+- skill `leo-repo-adapter-linear`
+- skill `leo-repo-adapter-sentry`
+- skill `leo-repo-adapter-slack`
 
 Depends on: `leo-agentic-entry`
 

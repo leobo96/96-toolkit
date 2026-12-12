@@ -1,5 +1,5 @@
 ---
-name: leo-adapters-tracker
+name: leo-entry-port-tracker
 description: Use when a skill needs the repo's issue tracker (read or write issues, comments, projects, teams, statuses, labels) and must not name a vendor: this is the tracker port, it defines the operations and picks the adapter by the repo's `Tracker` key.
 ---
 
