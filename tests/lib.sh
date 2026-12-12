@@ -18,7 +18,7 @@ SKILL_PLUGINS=(
   "$SRC/plugins/leo-repo-dev-ex"
   "$SRC/plugins/leo-agentic-platform"
   "$SRC/plugins/leo-agentic-manager-entry"
-  "$SRC/plugins/leo-repo-copywriter"
+  "$SRC/plugins/leo-agentic-copywriter"
 )
 PASS=0; FAIL=0
 WORK="$(mktemp -d)"

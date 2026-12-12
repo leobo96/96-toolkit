@@ -71,7 +71,7 @@ No manufactured urgency, guarantees or emotional pressure: this is not sales
 copy, and pressure in a draft is a defect, not a style.
 
 Final pass before handoff: the anti-slop checks in
-`plugins/leo-repo-copywriter/skills/leo-copywriter-copy-reviewer/references/anti-slop.md`
+`plugins/leo-agentic-copywriter/skills/leo-copywriter-copy-reviewer/references/anti-slop.md`
 (significance inflation, staging, model vocabulary, trailing softening
 clauses, compulsive rule of three, false agency). Cutting tells is the
 builder's job; the reviewer should find none left to grade.

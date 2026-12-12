@@ -127,7 +127,6 @@ plugin	leo-product-ui	leo-product-design-ui	word
 
 plugin	leo-reviewer-code	leo-product-qa	word
 
-skill	leo-maintainer-operate	leo-product-maintain	word
 skill	leo-qa-qa-sign-off	leo-qa-sign-off	word
 skill	leo-product-operate-analytics-tracking-audit	leo-dev-ex-analytics-tracking-audit	word
 skill	leo-manager-onboard	leo-soft-skills-manager-onboard	word

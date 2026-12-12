@@ -17,10 +17,9 @@ The only place an alias is bound to a plugin. A plugin's text says "the `<alias>
 | `coder` | capability | `leo-agentic-manager-product` | `leo-eng` | optional |
 | `component-extraction` | capability | `leo-agentic-manager-product` | `leo-eng` | optional |
 | `convention-audit` | capability | `leo-agentic-manager-product` | `leo-eng-reviewer` | optional |
-| `copy-build` | capability | `leo-repo-copywriter` | `leo-copywriter-copy-builder` | optional |
-| `copy-review` | capability | `leo-repo-copywriter` | `leo-copywriter-copy-reviewer` | optional |
+| `copy-build` | capability | `leo-agentic-copywriter` | `leo-copywriter-copy-builder` | optional |
+| `copy-review` | capability | `leo-agentic-copywriter` | `leo-copywriter-copy-reviewer` | optional |
 | `data-migration` | capability | `leo-agentic-platform` | `leo-platform` | optional |
-| `dependency-update-review` | capability | `leo-repo-prod-ops` | `leo-product-maintain` | optional |
 | `design-context` | knowledge | `leo-repo-visual` | `leo-visual-init-design-context` | optional |
 | `design-critique` | capability | `leo-agentic-manager-product` | `leo-design-reviewer` | optional |
 | `designer` | capability | `leo-agentic-manager-product` | `leo-design` | optional |
@@ -33,7 +32,6 @@ The only place an alias is bound to a plugin. A plugin's text says "the `<alias>
 | `launch-readiness` | capability | `leo-agentic-qa` | `leo-qa` | optional |
 | `library-docs` | capability | `leo-agentic-manager-entry` | `leo-entry-port-library-docs` | optional |
 | `local-servers` | knowledge | `leo-repo-shared` | `leo-shared-dev-servers` | optional |
-| `maintainer` | capability | `leo-repo-prod-ops` | `leo-product-maintain` | optional |
 | `owner-preferences` | knowledge | `leo-repo-admin` | `leo-admin-preferences` | optional |
 | `pipeline-repair` | capability | `leo-agentic-qa` | `leo-qa` | optional |
 | `platform-operator` | capability | `leo-agentic-platform` | `leo-platform` | optional |
@@ -41,7 +39,7 @@ The only place an alias is bound to a plugin. A plugin's text says "the `<alias>
 | `pre-work-checks` | capability | `leo-agentic-platform` | `leo-platform` | optional |
 | `product-manager` | capability | `leo-agentic-manager-product` | `leo-pm` | optional |
 | `product-context` | knowledge | `leo-agentic-manager-product` | `leo-product-pm-init-product-context` | optional |
-| `production-error-handling` | capability | `leo-repo-prod-ops` | `leo-product-maintain` | optional |
+| `maintainer` | capability | `leo-agentic-manager-entry` | `leo-entry` | optional |
 | `promotion` | capability | `leo-agentic-platform` | `leo-platform` | optional |
 | `quality-assurance` | capability | `leo-agentic-qa` | `leo-qa` | optional |
 | `quality-gate` | capability | `leo-agentic-qa` | `leo-qa` | optional |

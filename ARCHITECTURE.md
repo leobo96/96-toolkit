@@ -183,7 +183,7 @@ the one home of the classification, and test 34 reads it from there.
   (`leo-pm`, `leo-design`, `leo-eng`, and their reviewers), and `leo-repo-dev-ex` pairs its
   doer with a read-only reviewer agent.
 - **Library** (`leo-repo-shared`, `leo-repo-adapters`, `leo-agentic-manager-entry`, `leo-repo-shared`, `leo-repo-admin`,
-  `leo-repo-documentation`, `leo-repo-copywriter`, `leo-repo-visual`): no agent facade, fake or otherwise. The interface is
+  `leo-repo-documentation`, `leo-agentic-copywriter`, `leo-repo-visual`): no agent facade, fake or otherwise. The interface is
   the skill or port an alias names — a procedure to load, a port to call, a command to
   invoke — and a capability alias into a library module resolves to that skill.
 - **Enforced** (`leo-repo-guardians`): hooks and lint rules that act on their own. It exposes
@@ -229,7 +229,7 @@ The repo's roles follow a tiered organigram. Every role is separate. `leo-agenti
 | Tier 3 | `leo-agentic-qa` | Independent verification, pre-launch sweep, sign-off gate. |
 | Tier 3 | `leo-agentic-security` | Independent security verification, sign-off gate after QA. Outside `leo-agentic-manager-product`, like QA. |
 | Tier 3 | `leo-agentic-platform` | CI/CD, git flow, SST ops, release & infra. |
-| Tier 3 | `leo-repo-prod-ops` | Triage, Dependabot, Sentry, live product ops (`leo-product-maintain` agent). |
+| Tier 3 | `leo-repo-prod-ops` | Triage, Dependabot, Sentry, live product ops. |
 
 ### Product team
 
@@ -248,7 +248,7 @@ Outside the tiers: `leo-repo-dev-ex` (role; agent capabilities and codebase heal
 libraries `leo-repo-shared` (helpers every role uses), `leo-repo-admin` (user-only command aliases),
 `leo-agentic-manager-entry` (the composition root and repo vocabulary), `leo-adapters` (tracker,
 support-inbox and error-monitor ports; depends on nothing, callers reach its ports through
-the registry) and `leo-repo-copywriter` (personal copy builder/reviewer split for the site and
+the registry) and `leo-agentic-copywriter` (personal copy builder/reviewer split for the site and
 work notes; housed here for now, intended to move to its own repository later).
 
 ### Sidecar reviewers

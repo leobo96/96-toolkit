@@ -1,4 +1,8 @@
 # Changelog
+## Unreleased: copywriter → leo-agentic-copywriter, builder + reviewer agents, product-maintain removed
+
+`leo-repo-copywriter` renamed to `leo-agentic-copywriter`. New agents `leo-copywriter-builder` and `leo-copywriter-reviewer` created in `plugins/leo-agentic-copywriter/agents/`, each preloading its matching skill (`leo-copywriter-copy-builder`, `leo-copywriter-copy-reviewer`). Agent `leo-product-maintain` deleted from `leo-repo-prod-ops`; its `maintainer` capability alias now resolves to `leo-entry` in the registry.
+
 ## Unreleased: repo-vocabulary → leo-entry-port-vocabulary, adapters-vocabulary
 
 `leo-entry-repo-concepts` renamed to `leo-entry-port-vocabulary` (lives in `leo-agentic-manager-entry/skills/`). New `leo-repo-adapters-vocabulary` skill lives in `leo-repo-adapters/skills/` and maps adapter-specific concept keys (Linear project key, Sentry org slug, Intercom workspace id) that the repo binds once via `.claude/repo-values.json`. Registry alias `repo-vocabulary` now resolves to `leo-entry-port-vocabulary`; new alias `adapters-vocabulary` resolves to `leo-repo-adapters-vocabulary`. Both are knowledge aliases: `repo-vocabulary` is required, `adapters-vocabulary` is optional.

@@ -14,6 +14,10 @@
   },
   "modules": [
     {
+      "name": "leo-agentic-copywriter",
+      "kind": "library"
+    },
+    {
       "name": "leo-agentic-manager-entry",
       "kind": "role"
     },
@@ -39,10 +43,6 @@
     },
     {
       "name": "leo-repo-admin",
-      "kind": "library"
-    },
-    {
-      "name": "leo-repo-copywriter",
       "kind": "library"
     },
     {
@@ -178,21 +178,21 @@
     {
       "alias": "copy-build",
       "type": "capability",
-      "plugin": "leo-repo-copywriter",
+      "plugin": "leo-agentic-copywriter",
       "module_kind": "library",
       "target": "leo-copywriter-copy-builder",
       "target_kind": "skill",
-      "target_path": "plugins/leo-repo-copywriter/skills/leo-copywriter-copy-builder/SKILL.md",
+      "target_path": "plugins/leo-agentic-copywriter/skills/leo-copywriter-copy-builder/SKILL.md",
       "need": "optional"
     },
     {
       "alias": "copy-review",
       "type": "capability",
-      "plugin": "leo-repo-copywriter",
+      "plugin": "leo-agentic-copywriter",
       "module_kind": "library",
       "target": "leo-copywriter-copy-reviewer",
       "target_kind": "skill",
-      "target_path": "plugins/leo-repo-copywriter/skills/leo-copywriter-copy-reviewer/SKILL.md",
+      "target_path": "plugins/leo-agentic-copywriter/skills/leo-copywriter-copy-reviewer/SKILL.md",
       "need": "optional"
     },
     {
@@ -203,16 +203,6 @@
       "target": "leo-platform",
       "target_kind": "agent",
       "target_path": "plugins/leo-agentic-platform/agents/leo-platform.md",
-      "need": "optional"
-    },
-    {
-      "alias": "dependency-update-review",
-      "type": "capability",
-      "plugin": "leo-repo-prod-ops",
-      "module_kind": "role",
-      "target": "leo-product-maintain",
-      "target_kind": "agent",
-      "target_path": "plugins/leo-repo-prod-ops/agents/leo-product-maintain.md",
       "need": "optional"
     },
     {
@@ -336,16 +326,6 @@
       "need": "optional"
     },
     {
-      "alias": "maintainer",
-      "type": "capability",
-      "plugin": "leo-repo-prod-ops",
-      "module_kind": "role",
-      "target": "leo-product-maintain",
-      "target_kind": "agent",
-      "target_path": "plugins/leo-repo-prod-ops/agents/leo-product-maintain.md",
-      "need": "optional"
-    },
-    {
       "alias": "owner-preferences",
       "type": "knowledge",
       "plugin": "leo-repo-admin",
@@ -416,13 +396,13 @@
       "need": "optional"
     },
     {
-      "alias": "production-error-handling",
+      "alias": "maintainer",
       "type": "capability",
-      "plugin": "leo-repo-prod-ops",
+      "plugin": "leo-agentic-manager-entry",
       "module_kind": "role",
-      "target": "leo-product-maintain",
+      "target": "leo-entry",
       "target_kind": "agent",
-      "target_path": "plugins/leo-repo-prod-ops/agents/leo-product-maintain.md",
+      "target_path": "plugins/leo-agentic-manager-entry/agents/leo-entry.md",
       "need": "optional"
     },
     {
@@ -787,6 +767,20 @@
     }
   ],
   "skills": [
+    {
+      "name": "leo-copywriter-copy-builder",
+      "description": "Use when drafting new personal-site copy or a work note from a brief, when turning facts and a claim ledger into a first draft, or when applying accepted review findings to a draft. Not for judging existing copy; that is the copy reviewer.",
+      "plugin": "leo-agentic-copywriter",
+      "kind": "skill",
+      "path": "plugins/leo-agentic-copywriter/skills/leo-copywriter-copy-builder/SKILL.md"
+    },
+    {
+      "name": "leo-copywriter-copy-reviewer",
+      "description": "Use when reviewing, auditing or rewriting personal-site copy or a work note, when asked whether a line or section should stay, be cut or change, or when copy sounds generic, inflated or machine-written.",
+      "plugin": "leo-agentic-copywriter",
+      "kind": "skill",
+      "path": "plugins/leo-agentic-copywriter/skills/leo-copywriter-copy-reviewer/SKILL.md"
+    },
     {
       "name": "leo-entry",
       "description": "Use when you meet \"the `<alias>` dependency\" in any leo plugin and need the module and skill or agent it stands for, what to do when it is not installed, or when adding a dependency; also to see how the modules compose.",
@@ -1383,20 +1377,6 @@
       "path": "plugins/leo-repo-admin/commands/leo-triage-sentry-prod/SKILL.md"
     },
     {
-      "name": "leo-copywriter-copy-builder",
-      "description": "Use when drafting new personal-site copy or a work note from a brief, when turning facts and a claim ledger into a first draft, or when applying accepted review findings to a draft. Not for judging existing copy; that is the copy reviewer.",
-      "plugin": "leo-repo-copywriter",
-      "kind": "skill",
-      "path": "plugins/leo-repo-copywriter/skills/leo-copywriter-copy-builder/SKILL.md"
-    },
-    {
-      "name": "leo-copywriter-copy-reviewer",
-      "description": "Use when reviewing, auditing or rewriting personal-site copy or a work note, when asked whether a line or section should stay, be cut or change, or when copy sounds generic, inflated or machine-written.",
-      "plugin": "leo-repo-copywriter",
-      "kind": "skill",
-      "path": "plugins/leo-repo-copywriter/skills/leo-copywriter-copy-reviewer/SKILL.md"
-    },
-    {
       "name": "leo-dev-ex-add-skills-to-organization",
       "description": "Use when new knowledge enters the organization — placing skills in their owning plugin and agents, folding a rule corpus into references, extracting from an external package, or adding one rule bullet to a skill (including PR review comments into rules).",
       "plugin": "leo-repo-dev-ex",
@@ -1630,6 +1610,20 @@
   ],
   "agents": [
     {
+      "name": "leo-copywriter-builder",
+      "description": "Copy builder: drafts personal-site copy and work notes from a brief and claim ledger, hands the draft to the reviewer, never reviews its own draft.",
+      "plugin": "leo-agentic-copywriter",
+      "kind": "agent",
+      "path": "plugins/leo-agentic-copywriter/agents/leo-copywriter-builder.md"
+    },
+    {
+      "name": "leo-copywriter-reviewer",
+      "description": "Copy reviewer: judges personal-site copy and work notes with one review engine — diagnosis, seven sweeps, reader test, claim ledger, findings P0-P3, score — never duplicating engine rules into a type reference.",
+      "plugin": "leo-agentic-copywriter",
+      "kind": "agent",
+      "path": "plugins/leo-agentic-copywriter/agents/leo-copywriter-reviewer.md"
+    },
+    {
       "name": "leo-entry",
       "description": "Session entry shell and tech lead: holds the session tools and permissions, sizes and routes the person's request, is the only outside-system caller, and coordinates code review and QA sign-off. Judges the domain itself, logs every outside write, never bypasses a gate.",
       "plugin": "leo-agentic-manager-entry",
@@ -1712,13 +1706,6 @@
       "plugin": "leo-agentic-security",
       "kind": "agent",
       "path": "plugins/leo-agentic-security/agents/leo-security.md"
-    },
-    {
-      "name": "leo-product-maintain",
-      "description": "Maintainer hand: error tracker triage, Dependabot, customer-support-facing ops. Receives codebase-health reports from the DevEx agent.",
-      "plugin": "leo-repo-prod-ops",
-      "kind": "agent",
-      "path": "plugins/leo-repo-prod-ops/agents/leo-product-maintain.md"
     }
   ]
 }

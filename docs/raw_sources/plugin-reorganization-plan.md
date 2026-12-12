@@ -115,7 +115,7 @@ Deleted or emptied: `leo-orchestrator-review`, `leo-orchestrator-plan` (replaced
 
 ## Verification
 
-Run `bash tests/run.sh` — only pre-existing failures allowed (`leo-coder-build`, `leo-product-maintain` name mismatches, `BIOME` unbound). No new failures.
+Run `bash tests/run.sh` — only pre-existing failures allowed (`leo-coder-build` name mismatch, `BIOME` unbound). No new failures.
 
 ## Constraint verification
 

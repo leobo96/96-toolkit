@@ -83,7 +83,7 @@ Each entry is verified at its own commit. An entry whose paths changed since the
 ## Product operations
 
 - **What:** error-tracker triage, Dependabot triage, hotfixes, support articles.
-- **Backend:** `plugins/leo-repo-prod-ops/agents/leo-product-maintain.md`, `plugins/leo-repo-prod-ops/skills/*` (6 skills).
+- **Backend:** `plugins/leo-repo-prod-ops/skills/*` (6 skills).
 - **Integrations:** Sentry, Dependabot, the support inbox.
 - **Terms:** umbrella PR: one PR with one sub-PR per fix; hotfix: a fix branched from the Base branch, needs an `Integration branch` key.
 - **Entry points:** `plugins/leo-repo-prod-ops/skills/leo-repo-prod-ops-prod-error-triage/SKILL.md`, `plugins/leo-agentic-platform/skills/leo-platform-hotfix/SKILL.md`.
@@ -126,9 +126,9 @@ Each entry is verified at its own commit. An entry whose paths changed since the
 ## Personal copy
 
 - **What:** copy for Leo's personal surfaces as a builder/reviewer split: the builder drafts from a brief and claim ledger (only ledger claims may appear; missing proof is a marked placeholder), the reviewer judges in a fresh context with one hard review engine (diagnosis, seven sweeps, reader test, claim ledger, findings P0–P3, score); each has one reference per content type. Scope today is personal-site copy and work notes that do not pretend to be citable articles. The plugin is housed in this repo for now and is intended to move to its own repository later.
-- **Backend:** `plugins/leo-repo-copywriter/skills/leo-copywriter-copy-builder` (SKILL.md plus brief/ledger and per-type drafting references) and `plugins/leo-repo-copywriter/skills/leo-copywriter-copy-reviewer` (SKILL.md plus references for personal site, work notes, sweeps, claim ledger, scoring and anti-slop).
-- **Specs:** `plugins/leo-repo-copywriter/evals`, `plugins/leo-repo-copywriter/skills/leo-copywriter-copy-builder/eval`, `plugins/leo-repo-copywriter/skills/leo-copywriter-copy-reviewer/eval`.
-- **Entry points:** `plugins/leo-repo-copywriter/skills/leo-copywriter-copy-builder/SKILL.md`, `plugins/leo-repo-copywriter/skills/leo-copywriter-copy-reviewer/SKILL.md`, `plugins/leo-repo-copywriter/README.md`.
+- **Backend:** `plugins/leo-agentic-copywriter/skills/leo-copywriter-copy-builder` (SKILL.md plus brief/ledger and per-type drafting references) and `plugins/leo-agentic-copywriter/skills/leo-copywriter-copy-reviewer` (SKILL.md plus references for personal site, work notes, sweeps, claim ledger, scoring and anti-slop).
+- **Specs:** `plugins/leo-agentic-copywriter/evals`, `plugins/leo-agentic-copywriter/skills/leo-copywriter-copy-builder/eval`, `plugins/leo-agentic-copywriter/skills/leo-copywriter-copy-reviewer/eval`.
+- **Entry points:** `plugins/leo-agentic-copywriter/skills/leo-copywriter-copy-builder/SKILL.md`, `plugins/leo-agentic-copywriter/skills/leo-copywriter-copy-reviewer/SKILL.md`, `plugins/leo-agentic-copywriter/README.md`.
 - **Verified:** 2026-12-11 · confidence medium
 
 ## Visual design (foundations, web, slides and review)

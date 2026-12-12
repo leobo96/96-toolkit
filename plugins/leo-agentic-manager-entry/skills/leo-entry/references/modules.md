@@ -22,7 +22,7 @@ Communication skills: write a handoff note for a human teammate, draft team-chan
 
 Depends on: `leo-agentic-manager-entry`
 
-## `leo-repo-copywriter` (library)
+## `leo-agentic-copywriter` (library)
 
 Copywriting skills for Leo's personal surfaces, as a builder/reviewer split: a copy builder that drafts from a brief and claim ledger, and one hard copy-review engine (diagnosis, seven sweeps, reader test, claim ledger, findings P0-P3, score), each with one reference per content type. Scope today is personal-site copy and work notes. Housed in leo-agent-plugins for now; intended to move to its own repository later.
 
@@ -87,7 +87,6 @@ Depends on: `leo-agentic-manager-entry`
 
 Product operate & support skills: support articles, error tracker triage, Dependabot, inbox and PR-comment triage — codebase-wide audits and cleanups.
 
-- agent `leo-product-maintain`
 - skill `leo-repo-prod-ops-nonprod-error-triage`
 - skill `leo-repo-prod-ops-prod-error-triage`
 - skill `leo-repo-prod-ops-triage-dependabot`

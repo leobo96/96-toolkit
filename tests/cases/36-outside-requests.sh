@@ -23,7 +23,7 @@ for f in "$SRC"/plugins/leo-agentic-manager-entry/skills/*/SKILL.md; do
   check "the orchestrator tools line allows the $srv server of $(basename "$(dirname "$f")")" "$(grep -m1 '^tools:' "$CTPO" | grep -qF -- "$srv*" && echo yes)" "yes"
 done
 check "no skill outside leo-entry allowlists an outside tool" "$(grep -lE '^allowed-tools:.*mcp__' "$SRC"/plugins/*/skills/*/SKILL.md | grep -v '/leo-entry/' | tr '\n' ' ')" ""
-for a in leo-agentic-manager-product/agents/leo-pm.md leo-repo-prod-ops/agents/leo-product-maintain.md; do
+for a in leo-agentic-manager-product/agents/leo-pm.md; do
   check "$a asks for outside changes in its report (Outside requests)" "$(grep -qF 'Outside requests' "$SRC/plugins/$a" && echo yes)" "yes"
 done
 ok
