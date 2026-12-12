@@ -6,36 +6,58 @@ disable-model-invocation: true
 
 # Rebuild wiki
 
-Rebuild the curated knowledge wiki from scratch. Every page is reviewed, rewritten where stale or missing, and the viewer index is regenerated so the whole wiki opens from `file://`. This is not a single-page curation: it rewrites all pages, in each language folder, then rebuilds once.
+Il chart sotto spiega il flusso; le parole servono a spiegarlo.
 
-## Scope
+```mermaid
+flowchart TB
+    subgraph Rebuild ["Rebuild wiki — chart prima, parole di supporto"]
+        INV["1. Inventory<br/>tutti i .md e index.html"]:::step
+        WRT["2. Rewrite<br/>chart prima, parole dopo"]:::step
+        LNK["3. Links<br/>#/<path> route per pagina"]:::step
+        TRN["4. Translations<br/>en/ copia speculare"]:::step
+        BLD["5. Rebuild viewer<br/>index.html da disk"]:::step
+        RPT["6. Report<br/>before/after per pagina"]:::step
+    end
 
-Rebuild the whole wiki directory: all concept, domain and infrastructure pages, in both language folders (default + `en/`), plus the root `README.md` and `index.html`. No page is skipped.
+    INV --> WRT
+    WRT --> LNK
+    LNK --> TRN
+    TRN --> BLD
+    BLD --> RPT
 
-## Process
+    classDef step fill:#e3f2fd,stroke:#1565c0,stroke-width:2px
+```
 
-1. **Inventory.** List every `.md` under the wiki directory and every `index.html`. Read the current page, the raw sources it derives from (`docs/raw_sources/`), and the owning skill or agent file.
-2. **Rewrite.** For each page, write a fresh article that states what the domain does, how it is built, its flows, and where its code lives. Use a Mermaid diagram where a flow or structure is clearer shown than listed. Keep the standfirst (one or two sentences under the title, no label), sentence case, code font only for literals.
-3. **Links.** Every relative `.md` link becomes a `#/<path>` route resolved from the page's own folder. Keep index-file pointers to one line each.
-4. **Translations.** Rewrite the English copy in `en/` mirroring the default language pages, with the same folder tree and index file.
-5. **Rebuild viewer.** Run `scripts/leo-build-wiki-viewer.py` on the wiki directory with the wiki language, embedding every `.md` page as JSON so `index.html` opens from disk. Never hand-edit the generated `index.html`.
-6. **Report.** Before and after summary per page: which sections changed, which pages were added or removed.
+## Cosa fa
+
+Riscrive tutte le pagine del wiki da zero (concetti, domini, infrastruttura, entrambe le lingue, `README.md` e `index.html`). Nessuna pagina è saltata. È una ricostruzione completa, non una curatela di una singola pagina.
+
+Ogni pagina riscritta apre con un diagramma Mermaid che spiega il concetto principale; il testo seguente spiega il diagramma: cosa mostra, perché importa, cosa il lettore deve trattenere.
+
+## Come è fatto
+
+1. **Inventory.** Lista ogni `.md` e `index.html` sotto la wiki. Legge la pagina corrente, le fonti grezze che ne derivano (`docs/raw_sources/`), e il file skill o agent che la possiede.
+2. **Rewrite.** Per ogni pagina, scrive un nuovo articolo con un diagramma Mermaid in cima alla sezione che spiega il concetto principale (max ~10 nodi, `flowchart TD` a meno che non sia una catena corta, mai `timeline`). Standfirst di una o due frasi sotto il titolo, senza etichetta. Sentence case. Codice font solo per letterali.
+3. **Links.** Ogni link relativo `.md` diventa una rotta `#/<path>` risolta dalla cartella della pagina. I puntatori dell'index file restano su una riga ciascuno.
+4. **Translations.** Riscrive la copia inglese in `en/` specchiando le pagine di default, stessa struttura di cartelle e stesso index file.
+5. **Rebuild viewer.** Esegue `scripts/leo-build-wiki-viewer.py` sulla directory wiki con la lingua del wiki, incorporando ogni `.md` come JSON così `index.html` si apre da disco. Mai modificare a mano `index.html`.
+6. **Report.** Prima e dopo per pagina: quali sezioni sono cambiate, quali pagine aggiunte o rimosse.
 
 ## Never
 
-- Never skip a page because it looks unchanged; review all pages systematically.
-- Never hand-edit `index.html`; change the template or re-run the build script.
-- Never invent facts; every claim traces to a raw or external source.
-- Never leave a page in only one language; every page has its translated copy.
+- Non saltare una pagina perché sembra invariata; rivedi tutte sistematicamente.
+- Non modificare a mano `index.html`; cambia il template o riesegui lo script di build.
+- Non inventare fatti; ogni affermazione traccia a una fonte grezza o esterna.
+- Non lasciare una pagina in una sola lingua; ogni pagina ha la sua traduzione.
 
 ## Report
 
-**Reports to:** the lead that dispatched you. Mandatory, always: outcome first.
+**Reports to:** il lead che ha dispatchato. Obbligatorio, sempre: esito prima.
 
-- **Outcome:** done, partial or blocked.
-- **Pages:** every page rewritten, by path.
-- **Changed:** files produced or requested.
-- **Checks:** viewer rebuilt, every page opens, links resolve.
-- **Unverified:** claims not traceable to raw or external sources, or `none`.
-- **Outside requests:** `none`.
-- **Open needs:** next page to review, or `none`.
+- **Esito:** fatto, parziale o bloccato.
+- **Pagine:** ogni pagina riscritta, per percorso.
+- **Cambiato:** file prodotti o richiesti.
+- **Controlli:** viewer ricostruito, ogni pagina apre, i link risolvono.
+- **Non verificato:** affermazioni non riconducibili a fonti grezze o esterne, o `none`.
+- **Richieste esterne:** `none`.
+- **Bisogni aperti:** prossima pagina da rivedere, o `none`.

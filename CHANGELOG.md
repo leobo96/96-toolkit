@@ -1,4 +1,8 @@
 # Changelog
+## Unreleased: curate-wiki and rebuild-wiki follow wiki-guidelines
+
+`leo-agentic-librarian-curate-wiki` and `leo-agentic-librarian-rebuild-wiki` rewritten chart-first: every page that explains a concept, flow, structure or relationship opens with a Mermaid diagram; words serve the chart, never replace it. Both skills follow `leo-agentic-librarian-wiki-guidelines` (standfirst, sentence case, max ~10 nodes, no `timeline`, index pointers on one line, viewer rebuilt once after all writes).
+
 ## Unreleased: product flow, entry flow with bugfixes to QA, librarian builder/reviewer, architecture as charts
 
 The manager-product now owns a ten-step product flow through the new `leo-agentic-manager-product-flow-coordination` skill: specs → specs-review → visual-design completeness → design-canvas → design-canvas-review → design-prototype → design-prototype-review → coder → coder-review → ship gate. Every step is brief in, report + artifact out; the manager writes briefs, collects reports, and never does the step's work.

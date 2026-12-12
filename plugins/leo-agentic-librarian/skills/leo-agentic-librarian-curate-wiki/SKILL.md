@@ -6,34 +6,72 @@ disable-model-invocation: true
 
 # Curate wiki
 
-Maintain the curated knowledge wiki. On demand only; no approval step: write the change, then report what changed. Announce: "Curating the wiki from raw sources." Keys come from the repo's vocabulary (the `repo-vocabulary` dependency): `Wiki directory`, `Wiki index file`, `Wiki raw sources`, `Wiki language`, `Wiki layout`, `Wiki external sources`, `Wiki protected paths`. An unset `Wiki directory` or `Wiki raw sources`: say so and stop.
+Il chart sotto spiega il flusso; le parole servono a spiegarlo.
 
-## Audience
-Humans are the primary readers, agents secondary. Write for a new engineer or PM orienting themselves: lead with narrative and the why, use a Mermaid diagram where a flow or structure is clearer shown than listed, keep paragraphs readable. Code pointers help a person find their way; cite the handful that matter, not every file.
+```mermaid
+flowchart TB
+    subgraph Curate ["Curate wiki — chart prima, parole di supporto"]
+        SCP["1. Scope<br/>rivedi ogni pagina, nessuna saltata"]:::step
+        GTH["2. Gather<br/>pagina attuale + fonti grezze"]:::step
+        DFY["3. Diff<br/>nuovo, cambiato, contraddetto, obsoleto"]:::step
+        WRT["4. Write<br/>chart prima, parole dopo"]:::step
+        RPT["5. Report<br/>before/after per pagina"]:::step
+        BLD["6. Rebuild viewer<br/>una volta dopo tutte le scritture"]:::step
+    end
+
+    SCP --> GTH
+    GTH --> DFY
+    DFY --> WRT
+    WRT --> RPT
+    RPT --> BLD
+
+    classDef step fill:#e3f2fd,stroke:#1565c0,stroke-width:2px
+```
+
+## Cosa fa
+
+Mantiene il wiki curato della conoscenza. Su richiesta, nessun passo di approvazione: scrive il cambiamento, poi reporta cosa è cambiato. Annuncia: "Curating the wiki from raw sources." Le chiavi vengono dal vocabolario del repo (dipendenza `repo-vocabulary`): `Wiki directory`, `Wiki index file`, `Wiki raw sources`, `Wiki language`, `Wiki layout`, `Wiki external sources`, `Wiki protected paths`. `Wiki directory` o `Wiki raw sources` non impostati: dice così e si ferma.
+
+Ogni pagina che spiega un flusso, una struttura, un'organizzazione o una relazione apre con un diagramma Mermaid che mostra il concetto; il testo che segue spiega il diagramma.
 
 ## Layers (do not confuse)
-- **Output** (you write directly): the `Wiki directory`, laid out as a guided learning path per `Wiki layout`, in the `Wiki language`.
-- **Raw input** (you read): the `Wiki raw sources`: messy, overlapping, append-only human docs.
-- **External sources** (you read, never write): the `Wiki external sources` (a code graph that may be stale, the repo's enforced rules). Link to a rule, never restate it.
-- Never read personal memory or raw source code (trust the graph for code facts). Never move or write the `Wiki protected paths`.
+
+- **Output** (scrive direttamente): la `Wiki directory`, organizzata come percorso di apprendimento guidato per `Wiki layout`, nella `Wiki language`.
+- **Raw input** (legge): le `Wiki raw sources`: documenti umani disordinati, sovrapposti, solo-aggiunta.
+- **External sources** (legge, mai scrive): le `Wiki external sources` (un grafo del codice che può essere stantio, le regole enforced del repo). Link a una regola, mai ripeterla.
+- Non leggere memoria personale o codice sorgente raw (fidati del grafo per i fatti del codice). Non spostare o scrivere le `Wiki protected paths`.
 
 ## Page contract
-- Every article opens with a standfirst: one or two full sentences under the title, with no label. The writing rules (no bold-label lists, code font only for literals, sentence case, no em dashes) are in `references/page-style.md`.
-- A domain article puts product and engineering together, in this order: what it does (product context, no code), how it is built (narration, plus a diagram when it clarifies the flow), flows (name, entry point, purpose, steps with source paths), where the code lives (the few paths that matter, with a "verify against the live tree; may be stale" disclaimer).
-- Concept articles are cross-cutting mental models; infrastructure articles are cross-cutting technical concerns.
-- The exact headings and folder names are in the `Wiki layout` reference.
+
+- Ogni articolo apre con una standfirst: una o due frasi complete sotto il titolo, senza etichetta. Le regole di scrittura (niente liste con etichette in grassetto, font codice solo per letterali, sentence case, niente trattini em dash) sono in `references/page-style.md`.
+- Un articolo di dominio mette prodotto e ingegneria insieme, in quest'ordine: cosa fa (contesto prodotto, niente codice), come è costruito (narrazione, più un diagramma quando chiarisce il flusso), flussi (nome, punto di ingresso, scopo, passaggi con percorsi sorgente), dove vive il codice (pochi percorsi che contano, con disclaimer "verify against the live tree; may be stale").
+- Gli articoli di concetto sono modelli mentali trasversali; gli articoli di infrastruttura sono preoccupazioni tecniche trasversali.
+- Le intestazioni esatte e i nomi delle cartelle sono nel reference `Wiki layout`.
 
 ## Process
-1. **Scope.** Review every page in the wiki, in each language folder. List the wiki and its index files, skim the raw sources, and for each page decide whether it is current, changed, contradicted, or stale. No page is skipped; a page whose raw-source counterpart changed after the page was last curated is a candidate for a diff.
-2. **Gather.** Read the current page, the raw-source files for the domain and the relevant external-source facts. Note the graph's staleness warning. For each raw-source file, compare its last commit with the page's by commit order (`leo-agentic-librarian-docs-governance`): a raw source changed after the page is a candidate for a diff, and an undeterminable order is reported as "can't tell".
-3. **Diff.** Find what is new, changed, contradicted or now stale. Distill and dedupe rather than copy: the wiki is high-signal, not a mirror.
-4. **Write.** Apply the article edits and any index-file path update, in the `Wiki language` and in each translated copy.
-5. **Report.** Give a short before and after summary per page (which sections changed) so the user can review or revert.
-6. **Viewer.** After every write, rebuild `<Wiki directory>/index.html` with `scripts/leo-build-wiki-viewer.py --language "<Wiki language>"` (steps in `references/wiki-spa.md`): it embeds the pages so the file opens from disk, and sets the viewer's labels and `lang` tag to the wiki's language. A translated copy under `<Wiki directory>/<code>/` adds a language toggle (see `references/wiki-spa.md`). Tell the user to open that file. Never hand-edit the generated file.
+
+1. **Scope.** Rivedi ogni pagina del wiki, in ogni cartella di lingua. Lista il wiki e i suoi file index, scansiona le fonti grezze, e per ogni pagina decidi se è corrente, cambiata, contraddetta o obsoleta. Nessuna pagina è saltata; una pagina la cui controparte grezza è cambiata dopo che la pagina è stata curata l'ultima volta è candidata a un diff.
+2. **Gather.** Leggi la pagina corrente, i file sorgente grezzi del dominio e i fatti rilevanti delle fonti esterne. Nota l'avviso di stantio del grafo. Per ogni file sorgente grezzo, confronta il suo ultimo commit con quello della pagina per ordine di commit (`leo-agentic-librarian-docs-governance`): una fonte grezza cambiata dopo la pagina è candidata a un diff, e un ordine non determinabile è riportato come "can't tell".
+3. **Diff.** Trova cosa è nuovo, cambiato, contraddetto o ora obsoleto. Distilla e deduplica piuttosto che copiare: il wiki è high-signal, non uno specchio.
+4. **Write.** Applica le modifiche agli articoli e qualsiasi aggiornamento del percorso del file index, nella `Wiki language` e in ogni copia tradotta.
+5. **Report.** Fornisci un breve riassunto prima e dopo per pagina (quali sezioni sono cambiate) così l'utente può rivedere o ripristinare.
+6. **Viewer.** Dopo ogni scrittura, ricostruisci `<Wiki directory>/index.html` con `scripts/leo-build-wiki-viewer.py --language "<Wiki language>"` (passaggi in `references/wiki-spa.md`): incorpora le pagine così il file si apre da disco, e imposta le etichette del viewer e il tag `lang` alla lingua del wiki. Una copia tradotta sotto `<Wiki directory>/<code>/` aggiunge un toggle linguistico (vedi `references/wiki-spa.md`). Dì all'utente di aprire quel file. Mai modificare a mano il file generato.
 
 ## Guardrails
-- Never invent facts; every claim traces to a raw or external source.
-- The what-it-does section stays code-free; the where-the-code-lives section always carries the disclaimer.
-- Bootstrap one page at a time; never mass-generate all pages in one run.
-- Review all pages systematically: gather, diff, write and report each page in turn, never skipping a page because it looks unchanged. Rebuild the viewer once after all writes.
-- Keep each index-file pointer to one line.
+
+- Non inventare fatti; ogni affermazione traccia a una fonte grezza o esterna.
+- La sezione what-it-does rimane senza codice; la sezione where-the-code-lives porta sempre il disclaimer.
+- Rivedi tutte le pagine sistematicamente: raccogli, diffai, scrivi e reporta ogni pagina a turno, senza saltare una pagina perché sembra invariata. Ricostruisci il viewer una volta dopo tutte le scritture.
+- Tieni ogni puntatore dell'index file su una riga.
+
+## Report
+
+**Reports to:** il lead che ha dispatchato. Obbligatorio, sempre: esito prima.
+
+- **Esito:** fatto, parziale o bloccato, contro l'accettazione del brief.
+- **Pagine:** ogni pagina scritta o rivista, per percorso.
+- **Cambiato:** file prodotti o richiesti.
+- **Controlli:** chart presente in ogni pagina che spiega un concetto, parole che supportano il chart, viewer ricostruito, ogni pagina apre, i link risolvono.
+- **Non verificato:** affermazioni non riconducibili a fonti grezze o esterne, o `none`.
+- **Richieste esterne:** `none`.
+- **Bisogni aperti:** prossima pagina da rivedere, o `none`.
