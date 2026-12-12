@@ -98,6 +98,9 @@ Seen again and again when rescoring a large corpus; check a spec against the lis
   - A test that asserts the absence of retired copy with a regex (a counter the product no longer has): the text has no glossary key, so delete the test when another assertion (one row in the list) already says the same.
   - An absence matched by one retyped value of a family (`getByText(/gennaio/)` as «no date on the page»): it passes whatever the page prints, and it hid a real date. Match every member (all twelve month names from the date formatter) inside the region the claim is about, and run it once to see what it finds.
   - An absence matched with `exact` on a fragment of a longer sentence (the sentence is never exactly that text): the absence passes whatever the page shows. Match the whole rendered string, or assert the positive row instead.
+  - `.first()` to pick between two options that share a name (two model series with the same label): scope the option to its labelled group (`getByRole("radiogroup", { name })` then the radio), read the group names from the accessibility snapshot first.
+  - `.first()` on a text match because an open dialog hides the list from role queries: read the list's row with `includeHidden: true` and assert `toHaveCount(1)`.
+  - `page.waitForFunction` on storage or any page state: poll it with `expect.poll(() => page.evaluate(...))` so the wait is a retrying assertion with a report.
   - A step that waits on a value the claim is not about (a link's `href` before the click, a heading before an absence): split the claim into its own test and keep the wait as a commented gate in the test that needs it.
 - **C5, wrong layer.**
   - Styling, layout, a skeleton or motion is checked in the browser: `cosmetic/` or a visual test.
