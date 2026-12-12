@@ -57,10 +57,10 @@ Each entry is verified at its own commit. An entry whose paths changed since the
 ## Manager and routing
 
 - **What:** the Tech Lead agent sizes a change (tier S, M, L), briefs coders, coordinates review and QA.
-- **Backend:** `plugins/leo-ctpo/agents/leo-ctpo.md`, `plugins/leo-ctpo/agents/leo-entry.md`, `plugins/leo-ctpo/skills/leo-ctpo-assign-issue`, `plugins/leo-shared/skills/leo-shared-routing`, `plugins/leo-ctpo/skills/leo-ctpo-manager-onboard`.
-- **Specs:** `plugins/leo-ctpo/skills/leo-ctpo-assign-issue/eval`.
+- **Backend:** `plugins/leo-entry/agents/leo-entry.md`, `plugins/leo-comms/skills/leo-entry-assign-issue`, `plugins/leo-shared/skills/leo-shared-routing`, `plugins/leo-comms/skills/leo-entry-manager-onboard`.
+- **Specs:** `plugins/leo-comms/skills/leo-entry-assign-issue/eval`, `plugins/leo-comms/skills/leo-entry-manager-onboard/eval`.
 - **Terms:** tier S/M/L: change size that decides how much planning and review it gets.
-- **Entry points:** `plugins/leo-ctpo/agents/leo-ctpo.md`, `plugins/leo-shared/skills/leo-shared-routing/SKILL.md`.
+- **Entry points:** `plugins/leo-entry/agents/leo-entry.md`, `plugins/leo-shared/skills/leo-shared-routing/SKILL.md`.
 - **Verified:** 5103afb8 (uncommitted changes on top) · 2026-12-08 · confidence medium
 
 ## Product team

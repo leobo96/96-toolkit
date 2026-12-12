@@ -28,12 +28,12 @@ The only place an alias is bound to a plugin. A plugin's text says "the `<alias>
 | `developer-experience` | capability | `leo-dev-ex` | `leo-dev-ex` | optional |
 | `docs-policy` | capability | `leo-librarian` | `leo-librarian-docs-governance` | optional |
 | `engineer-roles` | knowledge | `leo-shared` | `leo-shared-engineer-roles` | optional |
-| `error-monitor` | capability | `leo-ctpo` | `leo-adapters-error-monitor` | optional |
+| `error-monitor` | capability | `leo-entry` | `leo-adapters-error-monitor` | optional |
 | `handoff` | knowledge | `leo-comms` | `leo-comms-handoff` | optional |
 | `interface-copy` | knowledge | `leo-product` | `leo-product-design-ui-copy-rules` | optional |
 | `issue-creation` | capability | `leo-product` | `leo-pm` | optional |
 | `launch-readiness` | capability | `leo-qa` | `leo-qa` | optional |
-| `library-docs` | capability | `leo-ctpo` | `leo-adapters-context7` | optional |
+| `library-docs` | capability | `leo-entry` | `leo-adapters-context7` | optional |
 | `local-servers` | knowledge | `leo-shared` | `leo-shared-dev-servers` | optional |
 | `maintainer` | capability | `leo-prod-ops` | `leo-product-maintain` | optional |
 | `owner-preferences` | knowledge | `leo-admin` | `leo-admin-preferences` | optional |
@@ -50,7 +50,7 @@ The only place an alias is bound to a plugin. A plugin's text says "the `<alias>
 | `registry` | knowledge | `leo-registry` | `leo-registry` | required |
 | `repo-vocabulary` | knowledge | `leo-registry` | `leo-registry-repo-concepts` | required |
 | `role-playing` | knowledge | `leo-shared` | `leo-shared-impersonate-role` | optional |
-| `router` | capability | `leo-ctpo` | `leo-entry` | optional |
+| `router` | capability | `leo-entry` | `leo-entry` | optional |
 | `routing` | knowledge | `leo-shared` | `leo-shared-routing` | optional |
 | `satellite-app-handoff` | capability | `leo-platform` | `leo-platform` | optional |
 | `secure-coding` | knowledge | `leo-product` | `leo-product-eng-security-rules` | optional |
@@ -60,10 +60,10 @@ The only place an alias is bound to a plugin. A plugin's text says "the `<alias>
 | `shipping` | capability | `leo-platform` | `leo-platform` | optional |
 | `slide-design` | knowledge | `leo-visual` | `leo-visual-slide-design-rules` | optional |
 | `spec-driven-coding` | knowledge | `leo-product` | `leo-product-eng-coder-spec-driven` | optional |
-| `support-inbox` | capability | `leo-ctpo` | `leo-adapters-support-inbox` | optional |
+| `support-inbox` | capability | `leo-entry` | `leo-adapters-support-inbox` | optional |
 | `team-messaging` | knowledge | `leo-comms` | `leo-comms-write-team-messages` | optional |
 | `test-strategy` | knowledge | `leo-qa` | `leo-qa-test-architecture-rules` | optional |
-| `tracker` | capability | `leo-ctpo` | `leo-adapters-tracker` | optional |
+| `tracker` | capability | `leo-entry` | `leo-adapters-tracker` | optional |
 | `typed-language-rules` | knowledge | `leo-product` | `leo-product-eng-typescript-rules` | optional |
 | `urgent-fix` | capability | `leo-platform` | `leo-platform` | optional |
 | `user-journey-check` | capability | `leo-qa` | `leo-qa` | optional |

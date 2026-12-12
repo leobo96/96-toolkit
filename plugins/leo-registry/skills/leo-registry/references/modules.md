@@ -181,7 +181,7 @@ Registry and repo vocabulary: the alias table that binds every dependency alias 
 
 Depends on: no other module.
 
-## `leo-ctpo` (role)
+## `leo-entry` (role)
 
 Entry shell and tech lead: holds the session tools and permissions, sizes and routes the person's request, is the only outside-system caller, and coordinates code review and QA sign-off. Also hosts the adapter skills for outside tools (tracker, support inbox, error monitor, library docs).
 

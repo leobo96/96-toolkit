@@ -35,8 +35,8 @@
       "version": "0.7.0"
     },
     {
-      "name": "leo-ctpo",
-      "source": "./plugins/leo-ctpo",
+      "name": "leo-entry",
+      "source": "./plugins/leo-entry",
       "description": "Entry shell and tech lead: holds the session tools and permissions, sizes and routes the person's request, is the only outside-system caller, and coordinates code review and QA sign-off. Hosts adapter skills for outside tools.",
       "version": "0.13.0"
     },

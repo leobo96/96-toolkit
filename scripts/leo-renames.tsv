@@ -150,7 +150,7 @@ skill	leo-product-eng-pr-hygiene-gate	leo-platform-pr-hygiene-gate	word
 skill	leo-product-eng-ci-failure-fixer	leo-qa-ci-failure-fixer	word
 skill	leo-product-design-email-practices	leo-product-pm-email-practices	word
 marketplace	leo-local	leo-agent-plugins	word
-skill	leo-soft-skills-manager-onboard	leo-ctpo-manager-onboard	word
+skill	leo-soft-skills-manager-onboard	leo-entry-manager-onboard	word
 skill	leo-soft-skills-manager-playbook	leo-ctpo-manager-playbook	word
 skill	leo-product-eng-pre-launch-sweep	leo-qa-pre-launch-sweep	word
 skill	leo-platform-satellite-app-handoff	leo-platform-satellite-app-linking	word

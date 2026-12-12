@@ -45,15 +45,15 @@ I revisori lavorano come sidecar, non come un passaggio dopo il lavoro: revision
 4. Il verdetto torna al tech lead, che decide se rilasciare.
 
 ### Assegnazione delle issue
-Il tech lead indica esattamente un ruolo per issue, lo impersona caricando solo la lane necessaria oppure lo spawna con una motivazione dichiarata, e verifica che il lavoro sia completo prima di riportare. I passaggi sono nella skill leo-ctpo-assign-issue.
+Il tech lead indica esattamente un ruolo per issue, lo impersona caricando solo la lane necessaria oppure lo spawna con una motivazione dichiarata, e verifica che il lavoro sia completo prima di riportare. I passaggi sono nella skill leo-entry-assign-issue.
 
 ## Dove sta il codice
 
 *Verifica sull’albero attuale; potrebbe non essere aggiornato.*
 
-- `plugins/leo-ctpo/agents/leo-entry.md`: entry shell e tech lead, smistamento, tier, budget, unico chiamante delle porte esterne
-- `plugins/leo-comms/skills/leo-ctpo-assign-issue/`: assegnazione delle issue
-- `plugins/leo-comms/skills/leo-ctpo-manager-onboard/`: integrazione orchestratore repo
+- `plugins/leo-entry/agents/leo-entry.md`: entry shell e tech lead, smistamento, tier, budget, unico chiamante delle porte esterne
+- `plugins/leo-comms/skills/leo-entry-assign-issue/`: assegnazione delle issue
+- `plugins/leo-comms/skills/leo-entry-manager-onboard/`: integrazione orchestratore repo
 - `plugins/leo-product/agents/`: gli otto agenti di prodotto
 - `plugins/leo-registry/skills/leo-registry/references/registry.md`: la tabella alias, intento → agente o skill
 - `plugins/leo-registry/skills/leo-registry/references/modules.md`: tipo e contenuto di ogni modulo

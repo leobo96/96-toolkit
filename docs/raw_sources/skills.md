@@ -1,6 +1,6 @@
 # Skills and agents
 
-Agents (preloaded skills per agent are in each plugin's `agents/` folder): `leo-ctpo` (`plugins/leo-ctpo/agents/leo-ctpo.md`, org-wide Tech Lead / EM orchestrator); `leo-pm`, `leo-pm-reviewer`, `leo-design`, `leo-design-reviewer`, `leo-eng`, `leo-eng-reviewer` (`plugins/leo-product/agents/` — product team; `leo-ctpo` dispatches each product role directly); `leo-platform` (`plugins/leo-platform/agents/leo-platform.md`, release manager / DevOps); `leo-dev-ex` and `leo-dev-ex-reviewer` (`plugins/leo-dev-ex/agents/`, DevEx and its reviewer sidecar); `leo-product-maintain` (`plugins/leo-prod-ops/agents/leo-product-maintain.md`).
+Agents (preloaded skills per agent are in each plugin's `agents/` folder): `leo-entry` (`plugins/leo-entry/agents/leo-entry.md`, org-wide Tech Lead / EM orchestrator); `leo-pm`, `leo-pm-reviewer`, `leo-design`, `leo-design-reviewer`, `leo-eng`, `leo-eng-reviewer` (`plugins/leo-product/agents/` — product team; `leo-entry` dispatches each product role directly); `leo-platform` (`plugins/leo-platform/agents/leo-platform.md`, release manager / DevOps); `leo-dev-ex` and `leo-dev-ex-reviewer` (`plugins/leo-dev-ex/agents/`, DevEx and its reviewer sidecar); `leo-product-maintain` (`plugins/leo-prod-ops/agents/leo-product-maintain.md`).
 
 ## Skill → plugin → role mapping
 
@@ -68,24 +68,23 @@ Agents (preloaded skills per agent are in each plugin's `agents/` folder): `leo-
 | `leo-platform-ship` | leo-platform | platform |
 | `leo-admin-preferences` | leo-admin | Personal |
 | `leo-admin-dependencies` | leo-admin | Dependencies |
-| `leo-ctpo-dependencies` | leo-ctpo | Dependencies |
+| `leo-entry-dependencies` | leo-entry | Dependencies |
 | `leo-shared-dependencies` | leo-shared | Dependencies |
 | `leo-comms-dependencies` | leo-comms | Dependencies |
 | `leo-comms-handoff` | leo-comms | Communication |
 | `leo-comms-write-team-messages` | leo-comms | Communication |
 | `leo-comms-create-slides-artifact` | leo-comms | Communication |
 | `leo-dev-ex-dependencies` | leo-dev-ex | Dependencies |
-| `leo-adapters-dependencies` | leo-adapters | Adapters |
-| `leo-adapters-tracker` | leo-adapters | Adapters |
-| `leo-adapters-support-inbox` | leo-adapters | Adapters |
-| `leo-adapters-error-monitor` | leo-adapters | Adapters |
-| `leo-adapters-linear` | leo-adapters | Adapters |
-| `leo-adapters-intercom` | leo-adapters | Adapters |
-| `leo-adapters-sentry` | leo-adapters | Adapters |
-| `leo-adapters-launchdarkly` | leo-adapters | Adapters |
-| `leo-adapters-context7` | leo-adapters | Adapters |
-| `leo-adapters-slack` | leo-adapters | Adapters |
-| `leo-adapters-airtable` | leo-adapters | Adapters |
+| `leo-adapters-tracker` | leo-entry | Adapters |
+| `leo-adapters-support-inbox` | leo-entry | Adapters |
+| `leo-adapters-error-monitor` | leo-entry | Adapters |
+| `leo-adapters-linear` | leo-entry | Adapters |
+| `leo-adapters-intercom` | leo-entry | Adapters |
+| `leo-adapters-sentry` | leo-entry | Adapters |
+| `leo-adapters-launchdarkly` | leo-entry | Adapters |
+| `leo-adapters-context7` | leo-entry | Adapters |
+| `leo-adapters-slack` | leo-entry | Adapters |
+| `leo-adapters-airtable` | leo-entry | Adapters |
 | `leo-librarian-dependencies` | leo-librarian | Dependencies |
 | `leo-platform-dependencies` | leo-platform | Dependencies |
 | `leo-prod-ops-dependencies` | leo-prod-ops | Dependencies |
@@ -112,7 +111,7 @@ Agents (preloaded skills per agent are in each plugin's `agents/` folder): `leo-
 | `leo-dev-ex-repo-declutter-cleanup` | leo-dev-ex | DevEx |
 | `leo-dev-ex-session-prompt-audit` | leo-dev-ex | DevEx |
 | `leo-shared-routing` | leo-shared | Soft skills |
-| `leo-ctpo-manager-onboard` | leo-ctpo | Soft skills |
+| `leo-entry-manager-onboard` | leo-comms | Soft skills |
 | `leo-shared-agent-behavior-rules` | leo-shared | Soft skills |
 | `leo-shared-engineer-roles` | leo-shared | Soft skills |
 | `leo-registry-repo-concepts` | leo-registry | Registry |
@@ -122,7 +121,7 @@ Agents (preloaded skills per agent are in each plugin's `agents/` folder): `leo-
 | `leo-dev-ex-skill-policy-exec-refactor` | leo-dev-ex | DevEx (meta) |
 | `leo-dev-ex-command-to-skill-alias` | leo-dev-ex | DevEx (meta) |
 | `leo-librarian-curate-wiki` | leo-librarian | Librarian (wiki curation) |
-| `leo-ctpo-assign-issue` | leo-ctpo | Tech Lead / EM |
+| `leo-entry-assign-issue` | leo-comms | Tech Lead / EM |
 | `leo-librarian-docs-governance` | leo-librarian | Librarian (docs governance) |
 | `leo-copywriter-copy-builder` | leo-copywriter | Personal copy |
 | `leo-copywriter-copy-reviewer` | leo-copywriter | Personal copy |
@@ -175,4 +174,4 @@ The skill folders are flat (`skills/<name>/`); each skill's spec-driven developm
 
 ## Deleted plugins
 
-`leo-orchestrator-review`, `leo-orchestrator-plan` (replaced by `leo-ctpo`), `leo-product-code`, `leo-product-ideate` and `leo-product-design-ui` are deleted; their skills moved to `leo-ctpo`, `leo-product` and `leo-shared` per the mapping above. See `docs/raw_sources/plugin-reorganization-plan.md`.
+`leo-orchestrator-review`, `leo-orchestrator-plan` (replaced by `leo-entry`), `leo-product-code`, `leo-product-ideate` and `leo-product-design-ui` are deleted; their skills moved to `leo-entry`, `leo-product` and `leo-shared` per the mapping above. See `docs/raw_sources/plugin-reorganization-plan.md`.

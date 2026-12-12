@@ -170,7 +170,7 @@ on plugins.
 Every module is one of three kinds, declared in its `modules.md` heading — that heading is
 the one home of the classification, and test 34 reads it from there.
 
-- **Role** (`leo-ctpo`, `leo-product`, `leo-qa`, `leo-security`, `leo-platform`,
+- **Role** (`leo-entry`, `leo-product`, `leo-qa`, `leo-security`, `leo-platform`,
   `leo-prod-ops`, `leo-dev-ex`): **the agent is the interface**. A capability alias into a
   role module names the intent and resolves to the role's agent, never to one of its
   skills; the skills are the role's private implementation, reached through the lanes the
@@ -216,18 +216,16 @@ only through knowledge aliases, where the loaded skill's sections are its interf
 
 ## Org model: tiered roles
 
-The repo's roles follow a tiered organigram. Every role is separate. `leo-ctpo` is Tier 2 and
-directs all Tier 3 pillars and the product roles.
+The repo's roles follow a tiered organigram. Every role is separate. `leo-entry` is Tier 0 and directs all Tier 3 pillars and the product roles.
 
 ### Tiers
 
 | Tier | Role | Responsibility |
 |------|------|----------------|
-| Tier 0 | `leo-entry` | Entry shell of every session: holds the session's tools and permissions, sizes and routes the request, is the only outside-system caller (adapter-caller); no domain judgement. |
+| Tier 0 | `leo-entry` | Entry shell and tech lead of every session: holds the session's tools and permissions, sizes and routes the request, is the only outside-system caller, judges the domain, coordinates review and QA. |
 | Tier 1 | `leo-comms` (library) | Handoff notes, team messages and slide decks. Depends only on `leo-registry`; reached through the optional `handoff` and `team-messaging` knowledge aliases. |
 | Tier 1 | `leo-librarian` (library) | Docs governance and wiki curation. Depends only on `leo-registry`; its capability aliases resolve to its skills, not to an agent. |
 | Tier 1 | `leo-guardians` (enforced) | Session and tool hooks, workflow guards, Biome lint plugins. Independent: no alias resolves into it, no other plugin named. |
-| Tier 2 | `leo-ctpo` | Routes org-wide roles, impersonating each by default and spawning only with a stated motivation. Directs Tier 3 pillars. |
 | Tier 3 | `leo-qa` | Independent verification, pre-launch sweep, sign-off gate. |
 | Tier 3 | `leo-security` | Independent security verification, sign-off gate after QA. Outside `leo-product`, like QA. |
 | Tier 3 | `leo-platform` | CI/CD, git flow, SST ops, release & infra. |
@@ -241,7 +239,7 @@ directs all Tier 3 pillars and the product roles.
 | Design | `leo-design`, `leo-design-reviewer`, `leo-design-prototype-builder`, `leo-design-prototype-reviewer` |
 | Eng | `leo-eng`, `leo-eng-reviewer` |
 
-`leo-ctpo` reaches each product role directly, one at a time — impersonating it by default,
+`leo-entry` reaches each product role directly, one at a time — impersonating it by default,
 spawning it when a motivation applies — and each reports back to it.
 **Zero direct peer-to-peer edges** exist among product roles: leo-pm never dispatches
 leo-design, leo-eng never dispatches leo-design-reviewer, etc.
@@ -273,4 +271,4 @@ Report the verdict to the dispatching lead when review is complete.
 
 
 ### Dependency layers
-The module graph is a star: every plugin depends on `leo-registry` and on nothing else, except `leo-guardians` and `leo-adapters`, which depend on nothing, and the registry depends on nothing (tested). Plugins also use knowledge aliases that the registry resolves into `leo-shared`; that use is optional, goes through the registry and is not a declared dependency, so `leo-shared` is a shared base, not a second root. Dependency is separate from control. Who directs whom is unchanged: `leo-ctpo` delegates to the role modules `leo-dev-ex`, `leo-platform`, `leo-qa`, `leo-security`, `leo-product` and `leo-prod-ops` — impersonating their agents by default — and reaches the `leo-librarian` library through its skill aliases, while `leo-admin` holds the commands and preferences the person uses. The constitution and soft-skills content now lives in `leo-shared`, reached through registry aliases.
+The module graph is a star: every plugin depends on `leo-registry` and on nothing else, except `leo-guardians`, which depend on nothing, and the registry depends on nothing (tested). ... Who directs whom is unchanged: `leo-entry` delegates to the role modules `leo-dev-ex`, `leo-platform`, `leo-qa`, `leo-security`, `leo-product` and `leo-prod-ops` — impersonating their agents by default — and reaches the `leo-librarian` library through its skill aliases, while `leo-admin` holds the commands and preferences the person uses. The constitution and soft-skills content now lives in `leo-shared`, reached through registry aliases.
