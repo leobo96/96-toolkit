@@ -1,5 +1,9 @@
 # Changelog
-## Unreleased: wiki: clear theme by default, it/ and en/ language folders
+## Unreleased: wiki guidelines — theme, language folders, responsive charts
+
+`leo-agentic-librarian-wiki-guidelines` updated with all wiki directives: clear theme as default (no OS preference follow), every language in its own folder (`docs/wiki/it/`, `docs/wiki/en/`), charts responsive (`max-width: 100%`, `flowchart TB` preferred, short labels, subgraphs), chart as main way to explain concepts with words serving the chart.
+
+## Unreleased: wiki: clear theme default, it/ and en/ language folders
 
 Wiki viewer: default theme is light (no longer follows OS preference); every language lives in its own folder (`docs/wiki/it/`, `docs/wiki/en/`), root `index.html` redirects to Italian. Viewer template: charts always fit the container (`max-width: 100%`), `indexFor` always includes the language prefix. All `index.html` rebuilt (16 pages per language).
 

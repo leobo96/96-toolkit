@@ -14,8 +14,8 @@ Ogni pagina che spiega un flusso, una struttura, un'organizzazione o una relazio
 
 ```mermaid
 flowchart TB
-    chart["Chart: spiega il concetto in una vista"]:::main
-    words["Words: spiegano il chart, non il concetto da sole"]:::support
+    chart[["Chart: spiega il concetto in una vista"]]:::main
+    words[["Words: spiegano il chart, non il concetto da sole"]]:::support
     chart -->|main way| words
 
     classDef main fill:#e3f2fd,stroke:#1565c0,stroke-width:2px
@@ -29,7 +29,7 @@ flowchart TB
 Ogni pagina del wiki segue:
 
 1. **Standfirst.** Il primo paragrafo sotto il titolo è una o due frasi che dicono di cosa parla la pagina e perché al lettore interessa. Senza etichetta (`**TL;DR:**`, `Sommario:`), maiuscola iniziale, punto finale.
-2. **Titolo.** Sostantivo semplice in sentence case, senza suffisso tipo "(plugin)" o "Overview of".
+2. **Titolo.** Sostantivo semplice in sentence case, senza suffisso tipo `"(plugin)"` o `"Overview of"`.
 3. **Chart prima.** Un diagramma Mermaid in cima alla sezione che spiega il concetto principale. Il grafico deve essere **responsive**: deve entrare nella larghezza della pagina su qualsiasi schermo (misura 38rem), senza overflow orizzontale. Regole: al massimo circa 10 nodi, etichette corte con `<br/>` per andare a capo, nessun nodo lungo che esce dalla misura. Preferisci `flowchart TB` su `flowchart LR` (i chart orizzontali sono naturalmente larghi). Usa sottografi (`subgraph`) per raggruppare invece di nodi piatti e larghi. Se un grafico è troppo grande, dividilo in più chart più piccoli o in sotto-sezioni.
 4. **Paragrafi di supporto.** Scrivi paragrafi. Una lista serve per elementi paralleli che il lettore scansiona; mai un elenco `- **Etichetta:** frase`, che è una tabella o dei paragrafi travestiti.
 5. **Codice.** Formatting codice solo per cose che il lettore digita o apre: percorsi, comandi, flag, chiavi di configurazione, letterali. Nomi di ruolo, skill, plugin e prodotto sono testo semplice.
@@ -46,9 +46,19 @@ Ogni pagina del wiki segue:
 
 L'indice è una pagina di partenza, non una seconda barra laterale: cos'è il repo o il prodotto in due o tre frasi, poi le prime tre pagine da leggere e perché, poi l'ordine di lettura completo da cui la barra laterale è costruita.
 
-## Lingua
+## Lingue e cartelle
 
-Scrivi ogni pagina nella `Wiki language`, intestazioni e etichette dei diagrammi inclusi; percorsi, comandi e nomi di skill restano come sono. Segui le convenzioni di copy di quella lingua (per l'italiano, apostrofo ricurvo nella prosa). Passa la stessa lingua allo script di build così le etichette del viewer coincidono. Una traduzione è una copia speculare sotto `<Wiki directory>/<code>/`: il viewer offre poi il toggle linguistico. Traduci una pagina solo quando chiesto, e tieni entrambe le copie in passo: un cambiamento a una è proposto per l'altra.
+Ogni lingua del wiki vive nella propria cartella: `docs/wiki/it/` per l'italiano, `docs/wiki/en/` per l'inglese. Ogni cartella lingua ha il proprio `README.md` (indice), le sue sottocartelle (`concepts/`, `domains/`, `infrastructure/`) e il proprio `index.html`.
+
+- Scrivi ogni pagina nella `Wiki language`, intestazioni e etichette dei diagrammi inclusi; percorsi, comandi e nomi di skill restano come sono.
+- Segui le convenzioni di copy di quella lingua (per l'italiano, apostrofo ricurvo nella prosa).
+- Passa la stessa lingua allo script di build così le etichette del viewer coincidono.
+- Una traduzione è una copia speculare sotto `<Wiki directory>/<code>/`: il viewer offre poi il toggle linguistico. Traduci una pagina solo quando chiesto, e tieni entrambe le copie in passo: un cambiamento a una è proposto per l'altra.
+- Il file `index.html` di root del wiki reindirizza alla lingua di default (italiano).
+
+## Tema
+
+Il tema del wiki viewer è **chiaro come default**. Non seguire la preferenza di sistema (`prefers-color-scheme`). Il lettore può scegliere il tema scuro tramite il toggle in pagina, ma il default è sempre chiaro.
 
 ## Cambiare il template
 
