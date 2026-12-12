@@ -136,7 +136,7 @@ let mermaidLoading = null;
 
 function isDark() {
   const forced = document.documentElement.dataset.theme;
-  return forced ? forced === "dark" : matchMedia("(prefers-color-scheme: dark)").matches;
+  return forced ? forced === "dark" : false;
 }
 
 function tokenColor(name) {
@@ -186,7 +186,7 @@ function langOf(path) {
 }
 
 function indexFor(lang) {
-  return lang === LANG_CONFIG.default ? INDEX_FILE : lang + "/" + INDEX_FILE;
+  return lang + "/" + INDEX_FILE;
 }
 
 function preferredLang() {

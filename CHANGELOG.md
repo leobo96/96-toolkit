@@ -1,4 +1,8 @@
 # Changelog
+## Unreleased: wiki: clear theme by default, it/ and en/ language folders
+
+Wiki viewer: default theme is light (no longer follows OS preference); every language lives in its own folder (`docs/wiki/it/`, `docs/wiki/en/`), root `index.html` redirects to Italian. Viewer template: charts always fit the container (`max-width: 100%`), `indexFor` always includes the language prefix. All `index.html` rebuilt (16 pages per language).
+
 ## Unreleased: wiki guidelines — chart size fits the page
 
 `leo-agentic-librarian-wiki-guidelines` updated: charts must fit the page width (38rem measure), labels kept short with `<br/>` line breaks, no long node text that overflows, subgraphs used to group instead of wide flat nodes.
