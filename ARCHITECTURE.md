@@ -398,9 +398,7 @@ The manager coordinates the product flow through the `leo-agentic-manager-produc
 | 9. Code review | leo-eng-reviewer | diff | convention audit + load-speed findings |
 | 10. Ship gate | QA → platform | code review verdict | release decision |
 
-**Every step is a function: brief in, report + artifact out.** The manager owns the flow, routes each step to its role, and never does the step's work itself.
-
-Bugfixes enter at step 1 (specs) just like new features: the manager sizes the bugfix, writes the brief, and routes it through the same flow. A trivial bugfix may collapse steps 4–7 (no prototype needed), but the manager decides that, not the role.
+**Every step is a function: brief in, report + artifact out.** The manager owns the flow, routes each step to its role, and never does the step's work itself. Bugfixes do not enter the product flow: they go directly to QA from the entry shell, then security and documentation.
 
 **Brief contract** (every step receives before it opens): Intent, Goal, Inputs (previous step's artifact by reference), Constraints, Acceptance, Outside data, Transport and tier. Missing goal or missing input artifact where the step needs one: return `blocked` naming the missing field.
 
@@ -425,7 +423,8 @@ flowchart TD
     end
 
     REQ -->|sized S/M/L| E
-    E -->|new feature or bugfix| MP
+    E -->|new feature| MP
+    E -->|bugfix → QA| QA
     MP -->|after specs-review...| QA
     MP -->|after coder-review| SEC
     QA -->|verdict| DOC
@@ -436,7 +435,7 @@ flowchart TD
     classDef route fill:#e8f5e9,stroke:#2e7d32,stroke-width:2px
 ```
 
-The entry flow is use-case driven: a new feature **or a bugfix** gets routed to the manager-product (leo-pm + flow-coordination skill), which runs the product flow above. Then comes QA, then Security, then Documentation — each a Tier 3 independent pillar reporting to the entry shell. The entry shell sizes the request (tier S, M or L), writes the brief for each step, and is the only outside-system caller.
+The entry flow is use-case driven: a new feature gets routed to the manager-product (leo-pm + flow-coordination skill), which runs the product flow above. A bugfix instead goes directly to QA, skipping the manager-product. Then comes QA (for features after specs-review), then Security, then Documentation — each a Tier 3 independent pillar reporting to the entry shell. The entry shell sizes the request (tier S, M or L), writes the brief for each step, and is the only outside-system caller.
 
 ## Sidecar reviewers
 

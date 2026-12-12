@@ -1,9 +1,9 @@
 # Changelog
-## Unreleased: product flow, entry flow with bugfixes, librarian builder/reviewer, architecture as charts
+## Unreleased: product flow, entry flow with bugfixes to QA, librarian builder/reviewer, architecture as charts
 
-The manager-product now owns a ten-step product flow through the new `leo-agentic-manager-product-flow-coordination` skill: specs → specs-review → visual-design completeness → design-canvas → design-canvas-review → design-prototype → design-prototype-review → coder → coder-review → ship gate. Every step is brief in, report + artifact out; the manager writes briefs, collects reports, and never does the step's work. Bugfixes enter at step 1 (specs) just like new features.
+The manager-product now owns a ten-step product flow through the new `leo-agentic-manager-product-flow-coordination` skill: specs → specs-review → visual-design completeness → design-canvas → design-canvas-review → design-prototype → design-prototype-review → coder → coder-review → ship gate. Every step is brief in, report + artifact out; the manager writes briefs, collects reports, and never does the step's work.
 
-The entry flow is use-case driven: a new feature or a bugfix is routed to the manager-product, then QA, security and documentation.
+The entry flow is use-case driven: a new feature is routed to the manager-product (leo-pm + flow-coordination skill), then QA, security and documentation. A bugfix instead goes directly to QA (`quality-gate` alias → `leo-agentic-qa`), skipping the manager-product entirely.
 
 `leo-repo-documentation` renamed to `leo-agentic-librarian` with builder (`leo-agentic-librarian-builder`) and reviewer (`leo-agentic-librarian-reviewer`) agents; common skills (`leo-agentic-librarian-curate-wiki`, `leo-agentic-librarian-docs-governance`) live in the skills folder.
 

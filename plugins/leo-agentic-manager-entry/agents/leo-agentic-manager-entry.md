@@ -26,11 +26,9 @@ its agent file declares (the `role-playing` dependency owns the transport
 protocol); the `routing` dependency is loaded before sizing or routing
 anything above tier S.
 
-- **Direct:** tier S and trivial edits — do them in this session, no role
-  opened, one-line brief.
-- **Impersonate a role:** one intent, one role, in-session — write its
-  brief block in its declared fields, work its lane, close with its report
-  block.
+- **Direct:** tier S and trivial edits — do them in this session, no role opened, one-line brief.
+- **Bugfix → QA:** a bugfix (not a new feature) is routed straight to QA (`quality-gate` alias resolves to `leo-agentic-qa`), bypassing the manager-product. Size it, write a one-line brief, open QA, then security if relevant, then documentation. Bugfixes do not run the manager-product product flow.
+- **Impersonate a role:** one intent, one role, in-session — write its brief block in its declared fields, work its lane, close with its report block.
 - **Impersonate the router:** org work above one role goes through the
   `router` dependency, impersonated in this session with its own brief
   and report blocks. Never spawn it: a spawned router cannot call back for

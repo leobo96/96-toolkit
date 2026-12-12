@@ -77,8 +77,7 @@ The only place an alias is bound to a plugin. A plugin's text says "the `<alias>
 | `visual-typography` | knowledge | `leo-repo-visual` | `leo-repo-visual-typography-rules` | optional |
 | `web-design` | knowledge | `leo-repo-visual` | `leo-repo-visual-web-design-rules` | optional |
 | `wiki-curation` | capability | `leo-agentic-librarian` | `leo-agentic-librarian-curate-wiki` | optional |
-
-## Exact-name exceptions
+| `wiki-guidelines` | knowledge | `leo-agentic-librarian` | `leo-agentic-librarian-wiki-guidelines` | optional |
 
 Names that stay literal because the harness needs them: an agent's `skills:` preload, hook scripts, templates and config values, and the `leo-admin` commands. A slash command needs a fixed target, so each command names the skill it aliases.
 

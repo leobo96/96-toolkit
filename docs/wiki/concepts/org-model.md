@@ -65,9 +65,9 @@ La stessa interfaccia di ruolo ha due trasporti. Impersonare è il default: il t
 
 ## Flussi
 
-### Una funzionalità o un bugfix dall'idea al rilascio
+### Una funzionalità dall'idea al rilascio
 
-Il flusso dell'entry è guidato dal use case: una nuova feature **o un bugfix** viene instradata al manager-product (leo-pm + skill di coordinamento del flusso), che esegue il product flow. Poi vengono QA, sicurezza e documentazione — ciascuno un pilastro indipendente di Tier 3 che riporta al tech lead.
+Il flusso dell'entry è guidato dal use case: una nuova feature viene instradata al manager-product (leo-pm + skill di coordinamento del flusso), che esegue il product flow. Un bugfix invece va direttamente a QA, saltando il manager-product. Poi vengono sicurezza e documentazione — ciascuno un pilastro indipendente di Tier 3 che riporta al tech lead.
 
 ```mermaid
 flowchart TD
@@ -82,7 +82,8 @@ flowchart TD
     end
 
     REQ -->|dimensionata S/M/L| E
-    E -->|nuova feature o bugfix| MP
+    E -->|nuova feature| MP
+    E -->|bugfix → QA| QA
     MP -->|dopo specs-review...| QA
     MP -->|dopo coder-review| SEC
     QA -->|verdetto| DOC
@@ -138,9 +139,7 @@ flowchart LR
     classDef mgr fill:#7b1fa2,stroke:#4a148c,stroke-width:3px
 ```
 
-Ogni passo è una funzione: brief in, report + artifact out. Il manager possiede il flusso, instrada ogni passo al suo ruolo e non esegue mai il lavoro del passo stesso. I bugfix entrano al passo 1 (specs) esattamente come le nuove feature: il manager dimensiona il bugfix, scrive il brief e lo instrada attraverso lo stesso flusso.
-
-I bugfix triviali possono collassare i passi 4–7 (nessun prototipo necessario), ma è il manager a deciderlo, non il ruolo.
+Ogni passo è una funzione: brief in, report + artifact out. Il manager possiede il flusso, instrada ogni passo al suo ruolo e non esegue mai il lavoro del passo stesso. I bugfix non entrano nel product flow: vanno direttamente a QA dall'entry shell, poi sicurezza e documentazione.
 
 **Brief contract** (ogni passo riceve prima di aprirsi): Intent, Goal, Inputs (artifact del passo precedente per riferimento), Constraints, Acceptance, Outside data, Transport and tier. Manca goal o artifact di input dove il passo ne ha bisogno: restituisci `blocked` nominando il campo mancante.
 

@@ -2,7 +2,7 @@
 
 Il tech lead è l'agente predefinito di ogni sessione. È lo stesso guscio `leo-agentic-manager-entry`: tiene strumenti e permessi, dimensiona ogni modifica come tier S, M o L, la pianifica, la smista al ruolo giusto, coordina revisione e QA, ed è l'unico chiamante delle porte esterne; riporta prima di tutto il risultato.
 
-Il flusso dell'entry è guidato dal use case: una nuova feature **o un bugfix** viene instradata al manager-product, poi vengono QA, sicurezza e documentazione.
+Il flusso dell'entry è guidato dal use case: una nuova feature viene instradata al manager-product, poi vengono QA, sicurezza e documentazione. Un bugfix invece va direttamente a QA, saltando il manager-product.
 
 ```mermaid
 flowchart TD
@@ -17,7 +17,8 @@ flowchart TD
     end
 
     REQ -->|dimensionata S/M/L| E
-    E -->|nuova feature o bugfix| MP
+    E -->|nuova feature| MP
+    E -->|bugfix → QA| QA
     MP -->|dopo specs-review...| QA
     MP -->|dopo coder-review| SEC
     QA -->|verdetto| DOC

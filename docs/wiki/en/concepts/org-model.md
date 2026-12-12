@@ -65,9 +65,9 @@ The same role interface has two transports. Impersonation is the default: the te
 
 ## Flows
 
-### A feature or a bugfix from idea to ship
+### A feature from idea to ship
 
-The entry flow is use-case driven: a new feature **or a bugfix** is routed to the manager-product (leo-pm + flow-coordination skill), which runs the product flow. Then come QA, security and documentation — each a Tier 3 independent pillar reporting to the tech lead.
+The entry flow is use-case driven: a new feature is routed to the manager-product (leo-pm + flow-coordination skill), which runs the product flow. A bugfix instead goes directly to QA, skipping the manager-product. Then come security and documentation — each a Tier 3 independent pillar reporting to the tech lead.
 
 ```mermaid
 flowchart TD
@@ -82,7 +82,8 @@ flowchart TD
     end
 
     REQ -->|sized S/M/L| E
-    E -->|new feature or bugfix| MP
+    E -->|new feature| MP
+    E -->|bugfix → QA| QA
     MP -->|after specs-review...| QA
     MP -->|after coder-review| SEC
     QA -->|verdict| DOC
@@ -138,9 +139,7 @@ flowchart LR
     classDef mgr fill:#7b1fa2,stroke:#4a148c,stroke-width:3px
 ```
 
-Every step is a function: brief in, report + artifact out. The manager owns the flow, routes each step to its role, and never does the step's work itself. Bugfixes enter at step 1 (specs) just like new features: the manager sizes the bugfix, writes the brief, and routes it through the same flow.
-
-Trivial bugfixes may collapse steps 4–7 (no prototype needed), but the manager decides that, not the role.
+Every step is a function: brief in, report + artifact out. The manager owns the flow, routes each step to its role, and never does the step's work itself. Bugfixes do not enter the product flow: they go directly to QA from the entry shell, then security and documentation.
 
 **Brief contract** (every step receives before opening): Intent, Goal, Inputs (previous step's artifact by reference), Constraints, Acceptance, Outside data, Transport and tier. Missing goal or missing input artifact where the step needs one: return `blocked` naming the missing field.
 

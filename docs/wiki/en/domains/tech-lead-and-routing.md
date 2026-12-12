@@ -2,7 +2,7 @@
 
 The tech lead is the default agent of every session. It sizes each change as tier S, M or L, plans it, routes it to the right role, coordinates review and QA, and reports the outcome first.
 
-The entry flow is use-case driven: a new feature **or a bugfix** is routed to the manager-product, then QA, security and documentation.
+The entry flow is use-case driven: a new feature is routed to the manager-product, then QA, security and documentation. A bugfix instead goes directly to QA, skipping the manager-product.
 
 ```mermaid
 flowchart TD
@@ -17,7 +17,8 @@ flowchart TD
     end
 
     REQ -->|sized S/M/L| E
-    E -->|new feature or bugfix| MP
+    E -->|new feature| MP
+    E -->|bugfix → QA| QA
     MP -->|after specs-review...| QA
     MP -->|after coder-review| SEC
     QA -->|verdict| DOC

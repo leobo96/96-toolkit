@@ -122,6 +122,8 @@ Agents (preloaded skills per agent are in each plugin's `agents/` folder): `leo-
 | `leo-dev-ex-skill-policy-exec-refactor` | leo-dev-ex | DevEx (meta) |
 | `leo-repo-dev-ex-command-to-skill-alias` | leo-dev-ex | DevEx (meta) |
 | `leo-agentic-librarian-curate-wiki` | leo-agentic-librarian | Librarian (wiki curation) |
+| `leo-agentic-librarian-rebuild-wiki` | leo-agentic-librarian | Librarian (wiki rebuild) |
+| `leo-agentic-librarian-wiki-guidelines` | leo-agentic-librarian | Librarian (wiki guidelines) |
 | `leo-repo-management-assign-issue` | leo-comms | Tech Lead / EM |
 | `leo-agentic-librarian-docs-governance` | leo-agentic-librarian | Librarian (docs governance) |
 | `leo-agentic-manager-product-flow-coordination` | leo-agentic-manager-product | Product flow coordination |
