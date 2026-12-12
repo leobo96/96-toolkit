@@ -201,6 +201,7 @@ Depends on: no other module.
 Orchestrator: sizes changes (tier S/M/L), routes and briefs work, coordinates code review; assigns issues to roles and keeps the repo orchestrator in sync.
 
 - agent `leo-ctpo`
+- agent `leo-entry`
 - skill `leo-ctpo-assign-issue`
 - skill `leo-ctpo-manager-onboard`
 
