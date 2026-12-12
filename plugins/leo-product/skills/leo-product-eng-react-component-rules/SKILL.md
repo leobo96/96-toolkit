@@ -10,6 +10,7 @@ Assumes TypeScript, React 19 (compiler on), Tailwind, react-hook-form + zod. Det
 ## Core rules
 - **No redundant information.** Cut any number, label, icon or caption that restates what a neighbour already shows. When in doubt, remove it and see whether anything is lost.
 - **Reuse the shared component library before writing a one-off** list, card, table, divider or field.
+  - **Text that needs a pill, chip, badge, label, tag or status look is the library's badge component** (in Plannix `Tag`), never a `div` or `span` with border, radius and padding classes around a `Typography`. Before drawing any styled wrapper around text, search the library and the design file's component section for the name of what it looks like (badge, tag, chip, pill, label) and use it with its variants; a wrapper you draw drifts from the design system the first time its tokens change. If no component fits, say so in the plan before adding one.
 - **A reusable primitive carries zero domain knowledge.** Named for what it is (`CardList`), never where it is used: a domain prefix means domain leaked in. Props are pure UI. The consumer maps domain rows to items and owns copy, data and interaction.
 - **Domain decisions never live in JSX.** A derivation (status to marker, eligibility gate, cross-field check) lives in a hook or arrives from the query as a decided attribute. The component renders what it is handed.
 - **Extract a component only for Storybook-worthy states or a loosely-coupled reusable pattern.** Otherwise inline it.
