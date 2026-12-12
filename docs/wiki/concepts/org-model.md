@@ -5,23 +5,29 @@ I quindici plugin sono una piccola azienda software a stella. I chart sotto spie
 ```mermaid
 flowchart TB
     subgraph T0 ["Tier 0 — Tech Lead / Entry Shell"]
-        E[("leo-agentic-manager-entry<br/>sizes & routes<br/>only outside-system caller")]:::t0
+        E[("leo-agentic-manager-entry<br/>sizes & routes<br/>outside-system caller")]:::t0
     end
 
     subgraph T1 ["Tier 1 — Libraries & Enforced"]
-        S[("leo-repo-shared<br/>handoff, team messages, slides")]:::t1
-        LIB[("leo-agentic-librarian<br/>docs governance, wiki curation<br/>builder + reviewer")]:::t1
-        G[("leo-repo-guardians<br/>hooks, guards, Biome lint")]:::t1
+        direction TB
+        S[("leo-repo-shared<br/>handoff, messages")]:::t1
+        LIB[("leo-agentic-librarian<br/>docs, wiki")]:::t1
+        G[("leo-repo-guardians<br/>hooks, guards")]:::t1
     end
 
-    subgraph T3P ["Tier 3 — Product Team (via lead)"]
+    subgraph T3P ["Tier 3 — Product Team"]
+        direction TB
         PM[("leo-pm<br/>idea → PRD → tracker")]:::t3
-        D[("leo-design<br/>canvas, motion, prototype")]:::t3
-        C[("leo-eng<br/>backend & frontend code")]:::t3
+        D[("leo-design<br/>canvas, prototype")]:::t3
+        C[("leo-eng<br/>backend & frontend")]:::t3
     end
 
     subgraph T3I ["Tier 3 — Independent pillars"]
-        TI3[("Tier 3<br/>pillars<br/>QA, SEC, PLAT, OPS")]:::t3
+        direction TB
+        QA[("leo-agentic-qa<br/>QA gate")]:::t3
+        SEC[("leo-agentic-security<br/>security gate")]:::t3
+        PLAT[("leo-agentic-platform<br/>CI/CD, ship")]:::t3
+        OPS[("leo-repo-prod-ops<br/>triage, support")]:::t3
     end
 
     E -->|directs| S
@@ -30,12 +36,18 @@ flowchart TB
     E -->|directs| PM
     E -->|directs| D
     E -->|directs| C
-    E -->|directs| TI3
+    E -->|directs| QA
+    E -->|directs| SEC
+    E -->|directs| PLAT
+    E -->|directs| OPS
 
     PM -.->|reports| E
     D -.->|reports| E
     C -.->|reports| E
-    TI3 -.->|reports| E
+    QA -.->|reports| E
+    SEC -.->|reports| E
+    PLAT -.->|reports| E
+    OPS -.->|reports| E
 
     classDef t0 fill:#7b1fa2,stroke:#4a148c,stroke-width:3px
     classDef t1 fill:#e8f5e9,stroke:#2e7d32,stroke-width:2px
@@ -72,7 +84,7 @@ flowchart TD
 Il product flow del manager-product: ogni passo è brief in, report + artifact out. Il manager scrive i brief, raccoglie i report, non esegue mai il lavoro del passo. I bugfix non entrano nel product flow: vanno direttamente a QA.
 
 ```mermaid
-flowchart LR
+flowchart TB
     subgraph Flow ["Product flow — brief in, report + artifact out"]
         S1["1. Specs<br/>leo-pm"]:::step
         S2["2. Specs review<br/>leo-pm-reviewer"]:::step

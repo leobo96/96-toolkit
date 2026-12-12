@@ -10,6 +10,7 @@ flowchart TD
     E[("Entry shell<br/>leo-agentic-manager-entry<br/>Tier 0 — dimensiona e smista")]:::entry
 
     subgraph RouteTo ["Instrada a"]
+        direction TB
         MP[("manager-product<br/>leo-pm + flow-coordination")]:::route
         QA[("QA<br/>leo-agentic-qa<br/>gate di approvazione")]:::route
         SEC[("Sicurezza<br/>leo-agentic-security<br/>gate di approvazione")]:::route

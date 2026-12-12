@@ -10,6 +10,7 @@ flowchart TD
     E[("Entry shell<br/>leo-agentic-manager-entry<br/>Tier 0 — sizes & routes")]:::entry
 
     subgraph RouteTo ["Routes to"]
+        direction TB
         MP[("manager-product<br/>leo-pm + flow-coordination")]:::route
         QA[("QA<br/>leo-agentic-qa<br/>sign-off gate")]:::route
         SEC[("Security<br/>leo-agentic-security<br/>sign-off gate")]:::route

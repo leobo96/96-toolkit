@@ -72,6 +72,8 @@
   button:hover { background: var(--paper-deep); }
   button:active { background: var(--rule); }
 
+  .diagram { margin: 0 0 var(--space-8); }
+  .diagram svg { max-width: 100%; height: auto; display: block; margin: 0 auto; }
   .table-wrap { overflow-x: auto; margin: 0 0 var(--space-8); border-top: 1px solid var(--ink); border-bottom: 1px solid var(--ink); }
   table { border-collapse: collapse; width: 100%; font: var(--step--1)/1.5 var(--sans); }
   th { text-align: left; font-weight: 600; padding: var(--space-2) var(--space-3) var(--space-2) 0; border-bottom: 1px solid var(--rule); }
@@ -291,9 +293,8 @@ async function renderDiagrams() {
       diagram.innerHTML = svg;
       const drawing = diagram.querySelector("svg");
       const naturalWidth = drawing.viewBox.baseVal.width;
-      // Natural size by default; a diagram up to 30% wider than the column shrinks to fit, a wider one scrolls.
-      const fits = naturalWidth <= diagram.clientWidth * 1.3;
-      if (naturalWidth > 0) { drawing.style.maxWidth = fits ? "100%" : "none"; drawing.style.width = (fits ? Math.min(naturalWidth, diagram.clientWidth) : naturalWidth) + "px"; }
+      // Always fit: shrink to container width on every screen.
+      if (naturalWidth > 0) { drawing.style.maxWidth = "100%"; drawing.style.height = "auto"; drawing.style.width = "auto"; }
     }
   } catch {
     diagrams.forEach((diagram) => {
