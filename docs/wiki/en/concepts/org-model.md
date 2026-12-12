@@ -21,10 +21,7 @@ flowchart TB
     end
 
     subgraph T3I ["Tier 3 — Independent pillars"]
-        QA[("leo-agentic-qa<br/>QA sign-off gate")]:::t3
-        SEC[("leo-agentic-security<br/>security sign-off gate")]:::t3
-        PLAT[("leo-agentic-platform<br/>CI/CD, ship, promote")]:::t3
-        OPS[("leo-repo-prod-ops<br/>triage, support ops")]:::t3
+        TI3[("Tier 3<br/>pillars<br/>QA, SEC, PLAT, OPS")]:::t3
     end
 
     E -->|directs| S
@@ -33,18 +30,12 @@ flowchart TB
     E -->|directs| PM
     E -->|directs| D
     E -->|directs| C
-    E -->|directs| QA
-    E -->|directs| SEC
-    E -->|directs| PLAT
-    E -->|directs| OPS
+    E -->|directs| TI3
 
     PM -.->|reports| E
     D -.->|reports| E
     C -.->|reports| E
-    QA -.->|reports| E
-    SEC -.->|reports| E
-    PLAT -.->|reports| E
-    OPS -.->|reports| E
+    TI3 -.->|reports| E
 
     classDef t0 fill:#7b1fa2,stroke:#4a148c,stroke-width:3px
     classDef t1 fill:#e8f5e9,stroke:#2e7d32,stroke-width:2px
