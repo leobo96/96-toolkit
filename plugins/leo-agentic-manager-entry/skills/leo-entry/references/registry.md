@@ -20,12 +20,12 @@ The only place an alias is bound to a plugin. A plugin's text says "the `<alias>
 | `copy-build` | capability | `leo-repo-copywriter` | `leo-copywriter-copy-builder` | optional |
 | `copy-review` | capability | `leo-repo-copywriter` | `leo-copywriter-copy-reviewer` | optional |
 | `data-migration` | capability | `leo-agentic-platform` | `leo-platform` | optional |
-| `dependency-update-review` | capability | `leo-agentic-prod-ops` | `leo-product-maintain` | optional |
+| `dependency-update-review` | capability | `leo-repo-prod-ops` | `leo-product-maintain` | optional |
 | `design-context` | knowledge | `leo-repo-visual` | `leo-visual-init-design-context` | optional |
 | `design-critique` | capability | `leo-agentic-manager-product` | `leo-design-reviewer` | optional |
 | `designer` | capability | `leo-agentic-manager-product` | `leo-design` | optional |
 | `design-reviewer` | capability | `leo-agentic-manager-product` | `leo-design-reviewer` | optional |
-| `docs-policy` | capability | `leo-repo-librarian` | `leo-librarian-docs-governance` | optional |
+| `docs-policy` | capability | `leo-repo-documentation` | `leo-repo-documentation-docs-governance` | optional |
 | `error-monitor` | capability | `leo-agentic-manager-entry` | `leo-entry-port-error-monitor` | optional |
 | `handoff` | knowledge | `leo-repo-shared` | `leo-comms-handoff` | optional |
 | `interface-copy` | knowledge | `leo-agentic-manager-product` | `leo-product-design-ui-copy-rules` | optional |
@@ -33,7 +33,7 @@ The only place an alias is bound to a plugin. A plugin's text says "the `<alias>
 | `launch-readiness` | capability | `leo-agentic-qa` | `leo-qa` | optional |
 | `library-docs` | capability | `leo-agentic-manager-entry` | `leo-entry-port-library-docs` | optional |
 | `local-servers` | knowledge | `leo-repo-shared` | `leo-shared-dev-servers` | optional |
-| `maintainer` | capability | `leo-agentic-prod-ops` | `leo-product-maintain` | optional |
+| `maintainer` | capability | `leo-repo-prod-ops` | `leo-product-maintain` | optional |
 | `owner-preferences` | knowledge | `leo-repo-admin` | `leo-admin-preferences` | optional |
 | `pipeline-repair` | capability | `leo-agentic-qa` | `leo-qa` | optional |
 | `platform-operator` | capability | `leo-agentic-platform` | `leo-platform` | optional |
@@ -41,7 +41,7 @@ The only place an alias is bound to a plugin. A plugin's text says "the `<alias>
 | `pre-work-checks` | capability | `leo-agentic-platform` | `leo-platform` | optional |
 | `product-manager` | capability | `leo-agentic-manager-product` | `leo-pm` | optional |
 | `product-context` | knowledge | `leo-agentic-manager-product` | `leo-product-pm-init-product-context` | optional |
-| `production-error-handling` | capability | `leo-agentic-prod-ops` | `leo-product-maintain` | optional |
+| `production-error-handling` | capability | `leo-repo-prod-ops` | `leo-product-maintain` | optional |
 | `promotion` | capability | `leo-agentic-platform` | `leo-platform` | optional |
 | `quality-assurance` | capability | `leo-agentic-qa` | `leo-qa` | optional |
 | `quality-gate` | capability | `leo-agentic-qa` | `leo-qa` | optional |
@@ -76,7 +76,7 @@ The only place an alias is bound to a plugin. A plugin's text says "the `<alias>
 | `visual-review` | knowledge | `leo-repo-visual` | `leo-visual-reviewer-critique-review` | optional |
 | `visual-typography` | knowledge | `leo-repo-visual` | `leo-visual-typography-rules` | optional |
 | `web-design` | knowledge | `leo-repo-visual` | `leo-visual-web-design-rules` | optional |
-| `wiki-curation` | capability | `leo-repo-librarian` | `leo-librarian-curate-wiki` | optional |
+| `wiki-curation` | capability | `leo-repo-documentation` | `leo-repo-documentation-curate-wiki` | optional |
 
 ## Exact-name exceptions
 

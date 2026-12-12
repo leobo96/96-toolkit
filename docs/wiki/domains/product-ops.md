@@ -8,7 +8,7 @@ Una volta rilasciate le funzionalità, qualcuno deve osservare cosa si rompe. Pr
 
 ## Come è fatto
 
-L’agente è leo-product-maintain, con cinque skill chiamate `leo-prod-ops-` più il compito:
+L’agente è leo-product-maintain, con cinque skill chiamate `leo-repo-prod-ops-` più il compito:
 
 | Compito | Cosa fa |
 |---|---|
@@ -33,5 +33,5 @@ Se non può aspettare la promozione successiva, esce come hotfix nel branch base
 
 *Verifica sull’albero attuale; potrebbe non essere aggiornato.*
 
-- `plugins/leo-agentic-prod-ops/agents/leo-product-maintain.md` e `plugins/leo-agentic-prod-ops/skills/`: l’agente e le sue skill
+- `plugins/leo-repo-prod-ops/agents/leo-product-maintain.md` e `plugins/leo-repo-prod-ops/skills/`: l’agente e le sue skill
 - `plugins/leo-repo-admin/commands/`: i comandi slash per hotfix, smistamento e Dependabot

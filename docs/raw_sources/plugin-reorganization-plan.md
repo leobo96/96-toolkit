@@ -14,11 +14,11 @@ Reorganize `leo-agent-plugins` into plugins that mirror real company roles. Ever
 | leo-qa | Independent QA | `plugins/leo-agentic-qa/` |
 | leo-platform | Platform / DevOps (release manager: promotion to prod, ship PRs, CI/CD) | `plugins/leo-agentic-platform/` |
 | leo-dev-ex | DevEx | `plugins/leo-repo-dev-ex/` |
-| leo-prod-ops | Product Ops / SRE | `plugins/leo-agentic-prod-ops/` |
+| leo-prod-ops | Product Ops / SRE | `plugins/leo-repo-prod-ops/` |
 | leo-ctpo | Tech Lead / EM (org-wide orchestrator) | `plugins/leo-ctpo/` |
 | leo-soft-skills | Soft skills (outside role hierarchy, every agent relies on them) | `plugins/leo-soft-skills/` |
 || leo-constitution | Cross-cutting infrastructure | `plugins/leo-constitution/` |
-||| leo-librarian | Librarian (docs governance: raw_sources as source of truth, wiki curation reads from raw_sources) | `plugins/leo-repo-librarian/` |
+||| leo-librarian | Librarian (docs governance: raw_sources as source of truth, wiki curation reads from raw_sources) | `plugins/leo-repo-documentation/` |
 ||| leo-admin-commands | User-only commands (`disable-model-invocation: true`) | `plugins/leo-admin-commands/` |
 
 Deleted or emptied: `leo-orchestrator-review`, `leo-orchestrator-plan` (replaced by `leo-ctpo`), `leo-product-code`, `leo-product-ideate`, `leo-product-design-ui`.
@@ -82,10 +82,10 @@ Deleted or emptied: `leo-orchestrator-review`, `leo-orchestrator-plan` (replaced
 | leo-repo-declutter-cleanup | leo-dev-ex-repo-declutter-cleanup |
 | leo-analytics-tracking-audit | leo-dev-ex-analytics-tracking-audit |
 | leo-hotfix | leo-platform-hotfix |
-| leo-prod-error-triage | leo-prod-ops-prod-error-triage |
-| leo-nonprod-error-triage | leo-prod-ops-nonprod-error-triage |
-| leo-triage-dependabot | leo-prod-ops-triage-dependabot |
-| leo-write-support-articles | leo-prod-ops-write-support-articles |
+| leo-prod-error-triage | leo-repo-prod-ops-prod-error-triage |
+| leo-nonprod-error-triage | leo-repo-prod-ops-nonprod-error-triage |
+| leo-triage-dependabot | leo-repo-prod-ops-triage-dependabot |
+| leo-write-support-articles | leo-repo-prod-ops-write-support-articles |
 | leo-orchestrator-playbook-steps | leo-ctpo-manager-playbook |
 | leo-orchestrator-sync-personal | leo-ctpo-manager-onboard |
 | leo-skill-policy-exec-refactor | leo-dev-ex-skill-policy-exec-refactor |

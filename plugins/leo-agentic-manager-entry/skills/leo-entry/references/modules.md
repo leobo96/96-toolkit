@@ -54,12 +54,12 @@ Session and tool hooks, workflow guards and Biome lint plugins. No skills, no ag
 
 Depends on: none (independent)
 
-## `leo-repo-librarian` (library)
+## `leo-repo-documentation` (library)
 
 Librarian skills: docs governance — every doc produced is saved in docs/raw_sources/ as the source of truth, and the curate-wiki process reads from raw_sources to keep the wiki updated.
 
-- skill `leo-librarian-curate-wiki`
-- skill `leo-librarian-docs-governance`
+- skill `leo-repo-documentation-curate-wiki`
+- skill `leo-repo-documentation-docs-governance`
 
 Depends on: `leo-agentic-manager-entry`
 
@@ -83,17 +83,17 @@ Platform and release skills: SST stage ops, cloud infrastructure management, shi
 
 Depends on: `leo-agentic-manager-entry`
 
-## `leo-agentic-prod-ops` (role)
+## `leo-repo-prod-ops` (role)
 
 Product operate & support skills: support articles, error tracker triage, Dependabot, inbox and PR-comment triage — codebase-wide audits and cleanups.
 
 - agent `leo-product-maintain`
-- skill `leo-prod-ops-nonprod-error-triage`
-- skill `leo-prod-ops-prod-error-triage`
-- skill `leo-prod-ops-triage-dependabot`
-- skill `leo-prod-ops-triage-inbox`
-- skill `leo-prod-ops-triage-pr-comments`
-- skill `leo-prod-ops-write-support-articles`
+- skill `leo-repo-prod-ops-nonprod-error-triage`
+- skill `leo-repo-prod-ops-prod-error-triage`
+- skill `leo-repo-prod-ops-triage-dependabot`
+- skill `leo-repo-prod-ops-triage-inbox`
+- skill `leo-repo-prod-ops-triage-pr-comments`
+- skill `leo-repo-prod-ops-write-support-articles`
 
 Depends on: `leo-agentic-manager-entry`
 

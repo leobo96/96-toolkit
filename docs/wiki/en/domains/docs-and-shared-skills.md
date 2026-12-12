@@ -35,6 +35,6 @@ Docs governance puts every document in `docs/raw_sources/`, which is committed, 
 
 *Verify against the live tree; this may be stale.*
 
-- `plugins/leo-repo-shared/skills/`, `plugins/leo-repo-shared/skills/` and `plugins/leo-repo-librarian/skills/`: the three plugins
-- `plugins/leo-repo-librarian/skills/leo-librarian-curate-wiki/scripts/leo-build-wiki-viewer.py`: the viewer build
+- `plugins/leo-repo-shared/skills/`, `plugins/leo-repo-shared/skills/` and `plugins/leo-repo-documentation/skills/`: the three plugins
+- `plugins/leo-repo-documentation/skills/leo-repo-documentation-curate-wiki/scripts/leo-build-wiki-viewer.py`: the viewer build
 - `FEATURE_MAP.md`, `docs/raw_sources/` and `docs/wiki/`: what they maintain

@@ -84,11 +84,11 @@ Rough order: preflight, then PR hygiene, then ship, with merge-gate and promote 
 
 | I want to... | Skill |
 |---|---|
-| Triage errors, inbox and CI in one pass | `leo-prod-ops-triage-inbox` |
-| Triage prod or non-prod errors | `leo-prod-ops-prod-error-triage`, `leo-prod-ops-nonprod-error-triage` |
-| Triage Dependabot PRs | `leo-prod-ops-triage-dependabot` |
-| Triage comments on my PRs | `leo-prod-ops-triage-pr-comments` |
-| Write support-center articles | `leo-prod-ops-write-support-articles` |
+| Triage errors, inbox and CI in one pass | `leo-repo-prod-ops-triage-inbox` |
+| Triage prod or non-prod errors | `leo-repo-prod-ops-prod-error-triage`, `leo-repo-prod-ops-nonprod-error-triage` |
+| Triage Dependabot PRs | `leo-repo-prod-ops-triage-dependabot` |
+| Triage comments on my PRs | `leo-repo-prod-ops-triage-pr-comments` |
+| Write support-center articles | `leo-repo-prod-ops-write-support-articles` |
 
 ## Communicate and hand over
 
@@ -104,7 +104,7 @@ Rough order: preflight, then PR hygiene, then ship, with merge-gate and promote 
 
 ## Docs and wiki
 
-`leo-librarian-docs-governance` (every produced doc saved as a source of truth), `leo-librarian-curate-wiki`.
+`leo-repo-documentation-docs-governance` (every produced doc saved as a source of truth), `leo-repo-documentation-curate-wiki`.
 
 ## Maintain the skills system itself (DevEx)
 
@@ -137,5 +137,5 @@ Rough order: preflight, then PR hygiene, then ship, with merge-gate and promote 
   one is `leo-security-pre-launch-sweep`, so the plugin prefix says which lens each covers.
 - The satellite-app skill is `leo-platform-satellite-app-linking`, so it no longer collides with
   `leo-comms-handoff` (a note for a human teammate). Its capability alias `satellite-app-handoff` is unchanged.
-- `leo-platform-hotfix` lives in `leo-platform` (it was `leo-prod-ops-hotfix`); the `urgent-fix` alias moved with it. <!-- renames-skip -->
+- `leo-platform-hotfix` lives in `leo-platform` (it was `leo-repo-prod-ops-hotfix`); the `urgent-fix` alias moved with it. <!-- renames-skip -->
 - The PRD checks are folded into `leo-product-pm-reviewer` (the former `-prd-review` skill is gone).

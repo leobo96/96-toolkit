@@ -39,7 +39,7 @@ Role: commands. Lives at `plugins/leo-admin-commands/commands/`
 |--------------|-------------|--------------|
 | `leo-dev-ex-add-skills-to-organization` | `leo-dev-ex-add-skills-to-organization` | Add a coding rule as one bullet to a skill; dry-run, edit plugin + repo copy, never commits. |
 | `leo-platform-backport` | `leo-platform-backport` | Back-port base branch into integration branch (real merge commit, temp worktree). |
-| `leo-librarian-curate-wiki` | `leo-librarian-curate-wiki` | Curate LLM wiki from raw sources; propose changes for human approval, never auto-write. |
+| `leo-repo-documentation-curate-wiki` | `leo-repo-documentation-curate-wiki` | Curate LLM wiki from raw sources; propose changes for human approval, never auto-write. |
 | `leo-dev-ex-find-enforcement-opportunities` | `leo-dev-ex-find-enforcement-opportunities` | Find skill rules a Grit lint rule or hook could enforce; report-only, writes nothing. |
 | `leo-comms-handoff` | `leo-comms-handoff` | Write handoff note for human teammate taking over work; TL;DR, done, risks, open items, verify, gotchas. |
 | `leo-platform-hotfix` | `leo-platform-hotfix` | Hotfix straight to base branch; branch from base, open draft PR, back-port. |
@@ -89,7 +89,7 @@ Role: coder. Lives at `plugins/leo-coder-skills/skills/`
 | `leo-preflight-checks-checks` | `leo-preflight-checks-checks` | Report-only checks before tickets/hotfixes: overlap, base freshness, cloud account, ownership, tracker. |
 | `leo-platform-retarget-branch` | `leo-platform-retarget-branch` | Rebase PR with other PRs stacked on it; retarget branch to another base; safe order, recovery. |
 || `leo-shared-superpowers-stand-ins` | `leo-shared-superpowers-stand-ins` | Stand-ins when superpowers skills absent: brainstorm, plans, implement, review, receive review, finish, write skills. |
-| `leo-prod-ops-write-support-articles` | `leo-prod-ops-write-support-articles` | Write support-center articles for AI inbox deflection; evidence-based, one use case per article. |
+| `leo-repo-prod-ops-write-support-articles` | `leo-repo-prod-ops-write-support-articles` | Write support-center articles for AI inbox deflection; evidence-based, one use case per article. |
 | `leo-comms-write-team-messages` | `leo-comms-write-team-messages` | Draft team channel messages and email copy; no intro line, thread title format, no closing pleasantry. |
 | `leo-product-eng-zod-schema-rules` | `leo-product-eng-zod-schema-rules` | Zod schema conventions: Base/Read pair, optional vs nullable, Required/Clearable/Stated split, command derivation. |
 
@@ -148,8 +148,8 @@ Role: maintainer. Lives at `plugins/leo-maintainer-skills/skills/`
 
 | SKILL.md name | Folder name | What it does |
 |--------------|-------------|--------------|
-| `leo-prod-ops-prod-error-triage` | `leo-prod-ops-prod-error-triage` | Triaging prod error-monitoring issues; root-cause findings, umbrella PR with sub-PRs per fix. |
-| `leo-prod-ops-nonprod-error-triage` | `leo-prod-ops-nonprod-error-triage` | Triaging non-prod error-monitoring issues (staging, dev, personal); grouped by stage then category. |
+| `leo-repo-prod-ops-prod-error-triage` | `leo-repo-prod-ops-prod-error-triage` | Triaging prod error-monitoring issues; root-cause findings, umbrella PR with sub-PRs per fix. |
+| `leo-repo-prod-ops-nonprod-error-triage` | `leo-repo-prod-ops-nonprod-error-triage` | Triaging non-prod error-monitoring issues (staging, dev, personal); grouped by stage then category. |
 
 ---
 

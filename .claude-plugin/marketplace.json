@@ -29,8 +29,8 @@
       "version": "0.11.0"
     },
     {
-      "name": "leo-repo-librarian",
-      "source": "./plugins/leo-repo-librarian",
+      "name": "leo-repo-documentation",
+      "source": "./plugins/leo-repo-documentation",
       "description": "Librarian skills: docs governance \u2014 every doc produced is saved in docs/raw_sources/ as the source of truth, and the curate-wiki process reads from raw_sources to keep the wiki updated.",
       "version": "0.4.3"
     },
@@ -47,8 +47,8 @@
       "version": "0.13.0"
     },
     {
-      "name": "leo-agentic-prod-ops",
-      "source": "./plugins/leo-agentic-prod-ops",
+      "name": "leo-repo-prod-ops",
+      "source": "./plugins/leo-repo-prod-ops",
       "description": "Product operate & support skills: analytics tracking audit, support articles, error tracker triage, Dependabot, hotfix \u2014 codebase-wide audits and cleanups.",
       "version": "0.5.0"
     },

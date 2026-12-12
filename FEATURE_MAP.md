@@ -83,10 +83,10 @@ Each entry is verified at its own commit. An entry whose paths changed since the
 ## Product operations
 
 - **What:** error-tracker triage, Dependabot triage, hotfixes, support articles.
-- **Backend:** `plugins/leo-agentic-prod-ops/agents/leo-product-maintain.md`, `plugins/leo-agentic-prod-ops/skills/*` (6 skills).
+- **Backend:** `plugins/leo-repo-prod-ops/agents/leo-product-maintain.md`, `plugins/leo-repo-prod-ops/skills/*` (6 skills).
 - **Integrations:** Sentry, Dependabot, the support inbox.
 - **Terms:** umbrella PR: one PR with one sub-PR per fix; hotfix: a fix branched from the Base branch, needs an `Integration branch` key.
-- **Entry points:** `plugins/leo-agentic-prod-ops/skills/leo-prod-ops-prod-error-triage/SKILL.md`, `plugins/leo-agentic-platform/skills/leo-platform-hotfix/SKILL.md`.
+- **Entry points:** `plugins/leo-repo-prod-ops/skills/leo-repo-prod-ops-prod-error-triage/SKILL.md`, `plugins/leo-agentic-platform/skills/leo-platform-hotfix/SKILL.md`.
 - **Verified:** 61ff795d · 2026-12-08 · confidence medium
 
 ## QA and security sign-off
@@ -109,11 +109,11 @@ Each entry is verified at its own commit. An entry whose paths changed since the
 
 - **What:** every produced doc is saved under `docs/raw_sources/` as the source of truth; the wiki in `docs/wiki/` is curated from it, one approved page at a time, with a browser viewer.
 - **Surfaces:** `docs/wiki/index.html`, opened straight from disk; generated with the pages embedded.
-- **Backend:** `plugins/leo-repo-librarian/skills/leo-librarian-docs-governance`, `plugins/leo-repo-librarian/skills/leo-librarian-curate-wiki` (viewer template `assets/wiki-spa.html`, build script `scripts/leo-build-wiki-viewer.py` inside that skill, steps in `references/wiki-spa.md`).
+- **Backend:** `plugins/leo-repo-documentation/skills/leo-repo-documentation-docs-governance`, `plugins/leo-repo-documentation/skills/leo-repo-documentation-curate-wiki` (viewer template `assets/wiki-spa.html`, build script `scripts/leo-build-wiki-viewer.py` inside that skill, steps in `references/wiki-spa.md`).
 - **Data:** `docs/raw_sources/*`, `docs/wiki/*`, the `Wiki ...` keys in `.claude/repo-values.json`.
-- **Specs:** `plugins/leo-repo-librarian/skills/leo-librarian-curate-wiki/eval`.
+- **Specs:** `plugins/leo-repo-documentation/skills/leo-repo-documentation-curate-wiki/eval`.
 - **Terms:** raw source: an append-only human doc the wiki reads; curated page: a wiki article written only after approval.
-- **Entry points:** `plugins/leo-repo-librarian/skills/leo-librarian-docs-governance/SKILL.md`, `plugins/leo-repo-librarian/skills/leo-librarian-curate-wiki/SKILL.md`.
+- **Entry points:** `plugins/leo-repo-documentation/skills/leo-repo-documentation-docs-governance/SKILL.md`, `plugins/leo-repo-documentation/skills/leo-repo-documentation-curate-wiki/SKILL.md`.
 - **Verified:** 5103afb8 (uncommitted changes on top) · 2026-12-08 · confidence high
 
 ## Soft skills

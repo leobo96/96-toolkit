@@ -1,5 +1,11 @@
 # Changelog
+## Unreleased: prod-ops → leo-repo-prod-ops, librarian → leo-repo-documentation, skill naming convention
 
+`leo-agentic-prod-ops` renamed to `leo-repo-prod-ops`; all its skills renamed to `leo-repo-prod-ops-*` convention. `leo-repo-librarian` renamed to `leo-repo-documentation`; all its skills renamed to `leo-repo-documentation-*`. All eval directories renamed to match skill names. All skills across the repo now follow the `[plugin-name]-[skill-name]` naming convention.
+
+`leo-repo-prod-ops` keeps agent `leo-product-maintain` and skills `leo-repo-prod-ops-*` (triage, error monitoring, support articles). `leo-repo-documentation` keeps skills `leo-repo-documentation-curate-wiki` and `leo-repo-documentation-docs-governance`.
+
+Previous entries below.
 ## Unreleased: leo-agentic-manager-entry owns the registry (composition root)
 
 `leo-agentic-manager-entry` is now the single session agent and the composition root: entry shell and tech lead fused into one, plus the alias table, modules map and repo vocabulary. It holds the session tools and permissions, sizes and routes, is the only outside-system caller, and coordinates code review and QA sign-off. No separate tech-lead or registry plugin remains. Port skills (`leo-entry-port-*`) live in `leo-agentic-manager-entry/skills/`; real adapter skills (`leo-repo-adapter-*`) live in `leo-repo-adapters`, linked to `leo-agentic-manager-entry` (the only caller). The `leo-adapters` and `leo-registry` plugins are deleted. Management skills (`leo-entry-assign-issue`, `leo-entry-manager-onboard`) move into `leo-repo-shared`. The registry `router` alias now resolves to `leo-agentic-manager-entry`; port aliases (`tracker`, `support-inbox`, `error-monitor`, `library-docs`) resolve to `leo-agentic-manager-entry`. Default agent is `leo-agentic-manager-entry:leo-entry`.
