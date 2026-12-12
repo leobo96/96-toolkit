@@ -1,4 +1,8 @@
 # Changelog
+## Unreleased: wiki guidelines — chart size fits the page
+
+`leo-agentic-librarian-wiki-guidelines` updated: charts must fit the page width (38rem measure), labels kept short with `<br/>` line breaks, no long node text that overflows, subgraphs used to group instead of wide flat nodes.
+
 ## Unreleased: curate-wiki and rebuild-wiki follow wiki-guidelines
 
 `leo-agentic-librarian-curate-wiki` and `leo-agentic-librarian-rebuild-wiki` rewritten chart-first: every page that explains a concept, flow, structure or relationship opens with a Mermaid diagram; words serve the chart, never replace it. Both skills follow `leo-agentic-librarian-wiki-guidelines` (standfirst, sentence case, max ~10 nodes, no `timeline`, index pointers on one line, viewer rebuilt once after all writes).

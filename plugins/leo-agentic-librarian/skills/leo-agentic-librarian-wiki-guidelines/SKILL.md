@@ -30,7 +30,7 @@ Ogni pagina del wiki segue:
 
 1. **Standfirst.** Il primo paragrafo sotto il titolo è una o due frasi che dicono di cosa parla la pagina e perché al lettore interessa. Senza etichetta (`**TL;DR:**`, `Sommario:`), maiuscola iniziale, punto finale.
 2. **Titolo.** Sostantivo semplice in sentence case, senza suffisso tipo "(plugin)" o "Overview of".
-3. **Chart prima.** Un diagramma Mermaid in cima alla sezione che spiega il concetto principale. Al massimo circa 10 nodi, `flowchart TD` a meno che non sia una catena corta. Mai `timeline`: renderizza come una riga larga che esce dalla misura; meglio una tabella a due colonne.
+3. **Chart prima.** Un diagramma Mermaid in cima alla sezione che spiega il concetto principale. Il grafico deve entrare nella larghezza della pagina (misura 38rem): al massimo circa 10 nodi, etichette corte con `<br/>` per andare a capo, nessun nodo lungo che esce dalla misura. Usa `flowchart TD` a meno che non sia una catena corta. Mai `timeline`: renderizza come una riga larga che esce dalla misura; meglio una tabella a due colonne. Usa sottografi (`subgraph`) per raggruppare e ridurre la complessità visiva invece di nodi piatti e larghi.
 4. **Paragrafi di supporto.** Scrivi paragrafi. Una lista serve per elementi paralleli che il lettore scansiona; mai un elenco `- **Etichetta:** frase`, che è una tabella o dei paragrafi travestiti.
 5. **Codice.** Formatting codice solo per cose che il lettore digita o apre: percorsi, comandi, flag, chiavi di configurazione, letterali. Nomi di ruolo, skill, plugin e prodotto sono testo semplice.
 6. **Sentence case.** Ogni intestazione in sentence case. Niente trattini em dash; usa virgola, due punti, parentesi o una frase nuova.
