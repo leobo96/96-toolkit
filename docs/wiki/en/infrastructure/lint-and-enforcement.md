@@ -25,7 +25,7 @@ The rules came from coverage audits of the Plannix backend and frontend rules, w
 ## Flows
 
 ### Adding a lint rule
-1. The leo-dev-ex-find-enforcement-opportunities skill measures hits and proposes the cheapest enforcement.
+1. The leo-repo-dev-ex-find-enforcement-opportunities skill measures hits and proposes the cheapest enforcement.
 2. Write the `.grit` file and its fixtures, and state the rule in the skill that owns it.
 3. Regenerate the map, then run `bash tests/run.sh <biome-binary>`, which also runs the Grit checks.
 

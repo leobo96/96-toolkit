@@ -5,7 +5,7 @@ model: inherit
 tools: Read, Grep, Glob, Write, Artifact, ArtifactData, ArtifactComments, ToolSearch
 disallowedTools: mcp__*
 skills:
-  - leo-product-pm-reviewer
+  - leo-agentic-manager-product-pm-reviewer
 ---
 
 # PM-review hand (leo-pm-reviewer)
@@ -18,7 +18,7 @@ You own PM review end to end. You review what leo-pm produces.
 
 Lane-load: impersonating this role loads only the lane's skill (always-on: none); the `skills:` preload is for a spawned session.
 
-**PRD review:** `leo-product-pm-reviewer`: audit the PRD page and its tracker work for problem statement, success metrics, acceptance criteria, tracker linkage and edge cases, each finding scored P0 to P3.
+**PRD review:** `leo-agentic-manager-product-pm-reviewer`: audit the PRD page and its tracker work for problem statement, success metrics, acceptance criteria, tracker linkage and edge cases, each finding scored P0 to P3.
 
 ## Brief
 

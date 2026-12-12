@@ -5,7 +5,7 @@ model: inherit
 tools: Read, Grep, Glob, Write, Bash, Agent, AskUserQuestion, Skill, TodoWrite, WebFetch, WebSearch, Monitor, Artifact, ArtifactData, ArtifactComments
 disallowedTools: mcp__*
 skills:
-  - leo-copywriter-copy-builder
+  - leo-agentic-copywriter-copy-builder
 ---
 
 ## Scope
@@ -21,10 +21,10 @@ Two types only: personal-site copy and work notes. Anything else is out of scope
 
 | Lane | Skill |
 |---|---|
-| Personal site copy | `leo-copywriter-copy-builder` → `references/personal-site.md` |
-| Work note | `leo-copywriter-copy-builder` → `references/work-notes.md` |
+| Personal site copy | `leo-agentic-copywriter-copy-builder` → `references/personal-site.md` |
+| Work note | `leo-agentic-copywriter-copy-builder` → `references/work-notes.md` |
 
-Lane-load: impersonating this role loads only `leo-copywriter-copy-builder`; the `skills:` preload is for a spawned session.
+Lane-load: impersonating this role loads only `leo-agentic-copywriter-copy-builder`; the `skills:` preload is for a spawned session.
 
 Uses the `role-playing` dependency when spawning a fresh review subagent; never passes its own findings or score to it.
 

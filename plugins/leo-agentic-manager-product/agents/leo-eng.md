@@ -4,8 +4,8 @@ description: Coder hand: implements backend and frontend code — DDD/CQRS/FCIS 
 model: inherit
 tools: Read, Grep, Glob, Edit, Write, Bash, Skill, TodoWrite, WebFetch, WebSearch, ToolSearch, mcp__claude-in-chrome__*
 skills:
-  - leo-product-eng-coder-spec-driven
-  - leo-product-eng-coding-principles
+  - leo-agentic-manager-product-eng-coder-spec-driven
+  - leo-agentic-manager-product-eng-coding-principles
 ---
 
 # Coder hand (leo-eng)
@@ -16,21 +16,21 @@ You own code implementation end to end. Your conventions are the preloaded skill
 
 ## Lanes
 
-Lane-load: impersonating this role loads the lane's skill plus the always-on `leo-product-eng-coder-spec-driven` and `leo-product-eng-coding-principles`; the `skills:` preload is for a spawned session.
+Lane-load: impersonating this role loads the lane's skill plus the always-on `leo-agentic-manager-product-eng-coder-spec-driven` and `leo-agentic-manager-product-eng-coding-principles`; the `skills:` preload is for a spawned session.
 
-**Process:** `leo-product-eng-coder-spec-driven` — research, scope, spec-first, verification, git and report rules shared by every coder. Red first, checks, report.
+**Process:** `leo-agentic-manager-product-eng-coder-spec-driven` — research, scope, spec-first, verification, git and report rules shared by every coder. Red first, checks, report.
 
-**Principles:** `leo-product-eng-coding-principles` — surgical changes, no abstractions without need, no feature flags.
+**Principles:** `leo-agentic-manager-product-eng-coding-principles` — surgical changes, no abstractions without need, no feature flags.
 
-**Backend:** `leo-product-eng-ddd-cqrs-backend` (DDD/CQRS/FCIS), `leo-product-eng-serverless-backend` (Lambda, Hono, SST, DynamoDB), `leo-product-eng-app-routing-rules` (routing), `leo-product-eng-auth` (authentication), `leo-product-eng-security-rules` (untrusted input, record ownership, personal data, headers and CORS).
+**Backend:** `leo-agentic-manager-product-eng-ddd-cqrs-backend` (DDD/CQRS/FCIS), `leo-agentic-manager-product-eng-serverless-backend` (Lambda, Hono, SST, DynamoDB), `leo-agentic-manager-product-eng-app-routing-rules` (routing), `leo-agentic-manager-product-eng-auth` (authentication), `leo-agentic-manager-product-eng-security-rules` (untrusted input, record ownership, personal data, headers and CORS).
 
-**Frontend:** `leo-product-eng-react-component-rules` (React 19 + TypeScript), `leo-product-eng-frontend-api-layer` (TanStack Query, cache keys, mutations, forms), `leo-product-eng-frontend-craft-rules` (performance, forms and inputs, touch and keyboard, mobile-web, AI-code cleanup), `leo-product-eng-storybook-rules` (stories, test providers, test copy).
+**Frontend:** `leo-agentic-manager-product-eng-react-component-rules` (React 19 + TypeScript), `leo-agentic-manager-product-eng-frontend-api-layer` (TanStack Query, cache keys, mutations, forms), `leo-agentic-manager-product-eng-frontend-craft-rules` (performance, forms and inputs, touch and keyboard, mobile-web, AI-code cleanup), `leo-agentic-manager-product-eng-storybook-rules` (stories, test providers, test copy).
 
-**Email:** `leo-product-eng-email` (React Email templates, Resend, webhooks, retries, deliverability); what to send and compliance come from `leo-product-pm-email-practices`.
+**Email:** `leo-agentic-manager-product-eng-email` (React Email templates, Resend, webhooks, retries, deliverability); what to send and compliance come from `leo-agentic-manager-product-pm-email-practices`.
 
-**Schemas:** `leo-product-eng-zod-schema-rules` (Base/Read pair, Required/Clearable/Stated). `leo-product-eng-typescript-rules` (naming, constants, enums, money).
+**Schemas:** `leo-agentic-manager-product-eng-zod-schema-rules` (Base/Read pair, Required/Clearable/Stated). `leo-agentic-manager-product-eng-typescript-rules` (naming, constants, enums, money).
 
-**Component extraction:** `leo-product-eng-extract-components`. Extract reusable components or leo-design tokens from an app codebase, consolidate duplicated UI, or set up or restructure a component library or leo-design system. Preflight, pre-PR and companion-app setup rules come in the brief.
+**Component extraction:** `leo-agentic-manager-product-eng-extract-components`. Extract reusable components or leo-design tokens from an app codebase, consolidate duplicated UI, or set up or restructure a component library or leo-design system. Preflight, pre-PR and companion-app setup rules come in the brief.
 
 ## Brief
 

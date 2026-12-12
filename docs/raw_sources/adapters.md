@@ -14,7 +14,7 @@ How a skill reaches an outside tool (issue tracker, support inbox, error monitor
 2. The registry row for `tracker` names the plugin `leo-agentic-manager-entry` (the registry never names a skill for a capability).
 3. The registry in `leo-agentic-manager-entry` has a `## Provides` table that maps `tracker` to the port skill `leo-adapters-tracker`.
 4. The port skill lists the operations and a table "`Tracker` value to adapter skill". It reads the repo's `Tracker` key straight from the repo's vocabulary (CLAUDE.md `Repo values`), so the plugin needs no other module.
-5. The adapter skill (for example `leo-repo-adapter-linear`) maps each operation to a tool and carries `allowed-tools` for the read-only ones.
+5. The adapter skill (for example `leo-repo-adapters-linear`) maps each operation to a tool and carries `allowed-tools` for the read-only ones.
 
 If no adapter is bound (key unset, vendor not listed, plugin not installed), the skill follows the registry's optional rule: say which dependency is missing, skip the step, and work from the data the user pastes.
 

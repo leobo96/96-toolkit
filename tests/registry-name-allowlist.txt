@@ -1,30 +1,30 @@
 # path|name pairs the registry-name scan accepts. Each group has one reason.
 # leo-dev-ex places and aliases admin commands, so its alias and placement skills name the command folder.
-plugins/leo-repo-dev-ex/skills/leo-dev-ex-command-to-skill-alias/SKILL.md|leo-admin
-plugins/leo-repo-dev-ex/skills/leo-dev-ex-command-to-skill-alias/SKILL.md|leo-triage-sentry-prod
-plugins/leo-repo-dev-ex/skills/leo-dev-ex-command-to-skill-alias/SKILL.md|leo-triage-sentry-nonprod
-plugins/leo-repo-dev-ex/skills/leo-dev-ex-add-skills-to-organization/references/organization-map.md|leo-admin
-plugins/leo-repo-dev-ex/skills/leo-dev-ex-add-skills-to-organization/references/apply-placement.md|leo-admin
+plugins/leo-repo-dev-ex/skills/leo-repo-dev-ex-command-to-skill-alias/SKILL.md|leo-admin
+plugins/leo-repo-dev-ex/skills/leo-repo-dev-ex-command-to-skill-alias/SKILL.md|leo-triage-sentry-prod
+plugins/leo-repo-dev-ex/skills/leo-repo-dev-ex-command-to-skill-alias/SKILL.md|leo-triage-sentry-nonprod
+plugins/leo-repo-dev-ex/skills/leo-repo-dev-ex-add-skills-to-organization/references/organization-map.md|leo-admin
+plugins/leo-repo-dev-ex/skills/leo-repo-dev-ex-add-skills-to-organization/references/apply-placement.md|leo-admin
 # enforcement targets: where a hook or lint rule lives on disk.
-plugins/leo-repo-dev-ex/skills/leo-dev-ex-add-skills-to-organization/references/fold-corpus.md|leo-repo-guardians
-plugins/leo-repo-dev-ex/skills/leo-dev-ex-add-skills-to-organization/references/fold-corpus-execution.md|leo-repo-guardians
+plugins/leo-repo-dev-ex/skills/leo-repo-dev-ex-add-skills-to-organization/references/fold-corpus.md|leo-repo-guardians
+plugins/leo-repo-dev-ex/skills/leo-repo-dev-ex-add-skills-to-organization/references/fold-corpus-execution.md|leo-repo-guardians
 # installed-catalog layout: a path the harness fixes.
-plugins/leo-repo-dev-ex/skills/leo-dev-ex-add-skills-to-organization/references/add-rule-execution.md|leo-shared
+plugins/leo-repo-dev-ex/skills/leo-repo-dev-ex-add-skills-to-organization/references/add-rule-execution.md|leo-shared
 # own command/script name mentioned by the knowledge-entry skill.
-plugins/leo-repo-dev-ex/skills/leo-dev-ex-add-skills-to-organization/SKILL.md|leo-add-rule
-plugins/leo-repo-dev-ex/skills/leo-dev-ex-add-skills-to-organization/references/add-rule.md|leo-add-rule
-plugins/leo-repo-dev-ex/skills/leo-dev-ex-add-skills-to-organization/references/add-rule-execution.md|leo-add-rule
-plugins/leo-repo-dev-ex/skills/leo-dev-ex-add-skills-to-organization/references/apply-pr-comments.md|leo-add-rule
-plugins/leo-repo-dev-ex/skills/leo-dev-ex-add-skills-to-organization/scripts/leo-add-rule.py|leo-add-rule
-# leo-comms hosts the entry skills; they reference leo-entry
-plugins/leo-repo-shared/skills/leo-entry-manager-onboard/SKILL.md|leo-entry
-plugins/leo-repo-shared/skills/leo-entry-manager-onboard/SKILL.md|leo-entry
-plugins/leo-repo-shared/skills/leo-entry-manager-onboard/references/orchestrator-sync-execution.md|leo-entry
-plugins/leo-repo-shared/skills/leo-entry-manager-onboard/references/orchestrator-sync-execution.md|leo-entry
-plugins/leo-repo-shared/skills/leo-entry-manager-onboard/scripts/build-entry.py|leo-entry
-plugins/leo-repo-shared/skills/leo-entry-manager-onboard/scripts/build-agent.py|leo-entry
-plugins/leo-repo-shared/skills/leo-entry-manager-onboard/scripts/test-build-agent.sh|leo-entry
-plugins/leo-repo-shared/skills/leo-entry-manager-onboard/scripts/resolve-repo-orchestrator.py|leo-entry
-plugins/leo-repo-shared/skills/leo-entry-manager-onboard/scripts/test-resolve.sh|leo-entry
-plugins/leo-repo-shared/skills/leo-entry-assign-issue/SKILL.md|leo-entry
-plugins/leo-repo-shared/skills/leo-entry-assign-issue/references/role-assignment.md|leo-entry
+plugins/leo-repo-dev-ex/skills/leo-repo-dev-ex-add-skills-to-organization/SKILL.md|leo-add-rule
+plugins/leo-repo-dev-ex/skills/leo-repo-dev-ex-add-skills-to-organization/references/add-rule.md|leo-add-rule
+plugins/leo-repo-dev-ex/skills/leo-repo-dev-ex-add-skills-to-organization/references/add-rule-execution.md|leo-add-rule
+plugins/leo-repo-dev-ex/skills/leo-repo-dev-ex-add-skills-to-organization/references/apply-pr-comments.md|leo-add-rule
+plugins/leo-repo-dev-ex/skills/leo-repo-dev-ex-add-skills-to-organization/scripts/leo-add-rule.py|leo-add-rule
+# leo-comms hosts the entry skills; they reference leo-agentic-manager-entry
+plugins/leo-repo-shared/skills/leo-agentic-manager-entry-manager-onboard/SKILL.md|leo-agentic-manager-entry
+plugins/leo-repo-shared/skills/leo-agentic-manager-entry-manager-onboard/SKILL.md|leo-agentic-manager-entry
+plugins/leo-repo-shared/skills/leo-agentic-manager-entry-manager-onboard/references/orchestrator-sync-execution.md|leo-agentic-manager-entry
+plugins/leo-repo-shared/skills/leo-agentic-manager-entry-manager-onboard/references/orchestrator-sync-execution.md|leo-agentic-manager-entry
+plugins/leo-repo-shared/skills/leo-agentic-manager-entry-manager-onboard/scripts/build-entry.py|leo-agentic-manager-entry
+plugins/leo-repo-shared/skills/leo-agentic-manager-entry-manager-onboard/scripts/build-agent.py|leo-agentic-manager-entry
+plugins/leo-repo-shared/skills/leo-agentic-manager-entry-manager-onboard/scripts/test-build-agent.sh|leo-agentic-manager-entry
+plugins/leo-repo-shared/skills/leo-agentic-manager-entry-manager-onboard/scripts/resolve-repo-orchestrator.py|leo-agentic-manager-entry
+plugins/leo-repo-shared/skills/leo-agentic-manager-entry-manager-onboard/scripts/test-resolve.sh|leo-agentic-manager-entry
+plugins/leo-repo-shared/skills/leo-repo-management-assign-issue/SKILL.md|leo-agentic-manager-entry
+plugins/leo-repo-shared/skills/leo-repo-management-assign-issue/references/role-assignment.md|leo-agentic-manager-entry

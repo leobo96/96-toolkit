@@ -253,7 +253,7 @@ FALLBACK_KEYS = [
     "Lint command", "Dead-code command", "Issue language", "Copy language",
 ]
 
-CONCEPTS_RELATIVE = Path("skills") / "leo-entry-port-vocabulary" / "references" / "concepts.md"
+CONCEPTS_RELATIVE = Path("skills") / "leo-agentic-manager-entry-port-vocabulary" / "references" / "concepts.md"
 
 
 @dataclass(frozen=True)
@@ -272,7 +272,7 @@ def find_concepts_file() -> Path | None:
     cache = Path.home() / ".claude" / "plugins"
     if cache.is_dir():
         for found in cache.rglob("concepts.md"):
-            if found.parent.parent.name == "leo-entry-port-vocabulary":
+            if found.parent.parent.name == "leo-agentic-manager-entry-port-vocabulary":
                 return found
     return None
 
@@ -742,7 +742,7 @@ class SummaryScreen(Screen):
             lines.append("Plugins to enable in .claude/settings.local.json:")
             lines.extend(f"  - {key}" for key in not_enabled)
         fmap = feature_map_status(self.app.root_path, self.app.existing_keys)
-        lines.append(f"Feature map: {fmap['state']} ({fmap['path']})" + ("; ask an agent to build it with leo-shared-feature-map" if fmap["state"] == "missing" else ""))
+        lines.append(f"Feature map: {fmap['state']} ({fmap['path']})" + ("; ask an agent to build it with leo-repo-shared-feature-map" if fmap["state"] == "missing" else ""))
         hooks = guardians_hook_status(self.app.root_path)
         lines.append(f"Hooks: {'wired' if hooks['wired'] else 'not wired'} (leo-repo-guardians {hooks['leoGuardians']})"
                      + (f"; {len(hooks['missingHooks'])} guard hook(s) not registered, run apply --global-settings" if hooks["missingHooks"] else "")
@@ -940,7 +940,7 @@ def run_agent_mode(argv: list[str]) -> int:
     apply.add_argument("--ignore", action="append", default=[], metavar="ID", help="opt a prerequisite out in .claude/prereqs.json")
     apply.add_argument("--path", action="append", default=[], metavar="ID=PATH", help="real path for a prerequisite with a placeholder path")
     apply.add_argument("--install-plugin", action="append", default=[], metavar="NAME", help="leo-agent-plugins plugin to install (repeatable); `all` installs every missing one")
-    apply.add_argument("--global-settings", action="store_true", help="also merge the settings template (default agent leo-entry, model, permissions) and the guard hooks into ~/.claude/settings.json")
+    apply.add_argument("--global-settings", action="store_true", help="also merge the settings template (default agent leo-agentic-manager-entry, model, permissions) and the guard hooks into ~/.claude/settings.json")
     apply.add_argument("--configure-tools", action="store_true", help="read the repo's gitignored .env and configure the adapter CLIs (Slack, Airtable, sentry-cli, fin, ldcli); prints key names and statuses, never a token")
     apply.add_argument("--dry-run", action="store_true", help="report the diff and files without writing")
     args = parser.parse_args(argv)

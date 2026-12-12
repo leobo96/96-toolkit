@@ -312,7 +312,7 @@
    "items": [
     "Debug, test architecture, suite audit, sign-off gate",
     "Writes no code, never merges",
-    "QA sign-off is the gate before leo-platform-ship merges"
+    "QA sign-off is the gate before leo-agentic-platform-ship merges"
    ]
   },
   {

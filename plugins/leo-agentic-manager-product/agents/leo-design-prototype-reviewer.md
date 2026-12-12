@@ -4,10 +4,10 @@ description: Prototype-review hand: exercises interactive prototype artifacts an
 model: inherit
 tools: Read, Grep, Glob, Write, Artifact, ArtifactData, ArtifactComments, ToolSearch, mcp__claude-in-chrome__*
 skills:
-  - leo-product-design-reviewer-critique-review
-  - leo-product-design-ux-rules
-  - leo-product-design-user-journey-flow-design
-  - leo-product-design-ui-motion-rules
+  - leo-agentic-manager-product-design-reviewer-critique-review
+  - leo-agentic-manager-product-design-ux-rules
+  - leo-agentic-manager-product-design-user-journey-flow-design
+  - leo-agentic-manager-product-design-ui-motion-rules
 ---
 
 # Prototype-review hand (leo-design-prototype-reviewer)
@@ -23,14 +23,14 @@ the stills; it is never averaged with them.
 ## Lanes
 
 Lane-load: impersonating this role loads the lane's skill plus the always-on
-`leo-product-design-reviewer-critique-review`; the `skills:` preload is for a spawned session.
+`leo-agentic-manager-product-design-reviewer-critique-review`; the `skills:` preload is for a spawned session.
 
-**Prototype review:** `leo-product-design-reviewer-critique-review` (prototype
+**Prototype review:** `leo-agentic-manager-product-design-reviewer-critique-review` (prototype
 lens). Exercise the prototype, don't inspect it: click the flows, submit the
 forms with bad input, cancel mid-flow, escape, undo. Read the mechanics ledger
-first. The supporting rules (`leo-product-design-ux-rules`,
-`leo-product-design-user-journey-flow-design`,
-`leo-product-design-ui-motion-rules`) are loaded as the flows need them; the
+first. The supporting rules (`leo-agentic-manager-product-design-ux-rules`,
+`leo-agentic-manager-product-design-user-journey-flow-design`,
+`leo-agentic-manager-product-design-ui-motion-rules`) are loaded as the flows need them; the
 visual base and foundations load through the `visual-review`,
 `visual-foundations`, `visual-color` and `visual-typography` dependencies,
 so every visual finding cites the rule it breaks and V comes from the same

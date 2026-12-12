@@ -4,7 +4,7 @@
 
 **Goal:** `leo-ctpo` is the only caller of the adapters: roles get outside data in their brief, return requested outside changes in their report, and `leo-ctpo` decides, applies and logs them.
 
-**Architecture:** The rule lives in one new reference of the `routing` skill (`leo-shared-routing`), which `leo-ctpo` already loads; the agent file only gains a pointer. Role skills keep naming the port alias and describe the outside step in two modes (dispatched: write a request; direct in the main session: call the port as today). One new test case enforces the pieces.
+**Architecture:** The rule lives in one new reference of the `routing` skill (`leo-repo-management-routing`), which `leo-ctpo` already loads; the agent file only gains a pointer. Role skills keep naming the port alias and describe the outside step in two modes (dispatched: write a request; direct in the main session: call the port as today). One new test case enforces the pieces.
 
 **Tech Stack:** Markdown skills and agents, bash test cases under `tests/cases/`, `tests/run.sh`.
 
@@ -29,8 +29,8 @@
 ### Task 1: The rule, in the routing skill and the agent
 
 **Files:**
-- Create: `plugins/leo-repo-shared/skills/leo-shared-routing/references/outside-requests.md`
-- Modify: `plugins/leo-repo-shared/skills/leo-shared-routing/SKILL.md` (list the new reference)
+- Create: `plugins/leo-repo-shared/skills/leo-repo-management-routing/references/outside-requests.md`
+- Modify: `plugins/leo-repo-shared/skills/leo-repo-management-routing/SKILL.md` (list the new reference)
 - Modify: `plugins/leo-ctpo/agents/leo-ctpo.md` (one line in step 3)
 - Test: `tests/cases/36-outside-requests.sh`
 
@@ -40,15 +40,15 @@
 - [ ] **Step 1: Write the failing test** `tests/cases/36-outside-requests.sh` with checks: the reference exists and contains `Outside data`, `Outside requests`, `Outside writes`, `delete`, `more than 5`, `the brief did not name`, `none`; the agent file mentions `outside-requests`; `plugins/leo-ctpo/agents/leo-ctpo.md` is under the size budget.
 - [ ] **Step 2: Run** `bash tests/run.sh 2>&1 | grep -A3 "outside"` and expect FAIL lines.
 - [ ] **Step 3: Write the reference** from design sections 1 to 4: what `leo-ctpo` puts in `Outside data` (the issue or conversation read through the port, read operations only), the `Outside requests` line format (`port | operation | target | content | reason`), the apply step (only writes the brief allowed, through the adapter), the four unusual cases that go to the person via ask-user naming the requesting agent, and the `Outside writes` log (agent, operation, target, outcome) in the final report.
-- [ ] **Step 4: Add one line** to step 3 of `leo-ctpo.md`: outside data and outside requests follow `references/outside-requests.md` of the `routing` dependency; add the reference to the list in `leo-shared-routing/SKILL.md`.
+- [ ] **Step 4: Add one line** to step 3 of `leo-ctpo.md`: outside data and outside requests follow `references/outside-requests.md` of the `routing` dependency; add the reference to the list in `leo-repo-management-routing/SKILL.md`.
 - [ ] **Step 5: Run** the suite; expect the new checks PASS and `leo-ctpo.md` under budget.
 - [ ] **Step 6: Commit** `git add` the four files, message `feat: outside-requests rule in routing`.
 
 ### Task 2: Role skills use two modes
 
 **Files:**
-- Modify: `plugins/leo-agentic-manager-product/skills/leo-product-pm-create-tracker-issue/SKILL.md`
-- Modify: `plugins/leo-agentic-manager-product/skills/leo-product-pm-prd-to-tracker-work/SKILL.md`
+- Modify: `plugins/leo-agentic-manager-product/skills/leo-agentic-manager-product-pm-create-tracker-issue/SKILL.md`
+- Modify: `plugins/leo-agentic-manager-product/skills/leo-agentic-manager-product-pm-prd-to-tracker-work/SKILL.md`
 - Modify: `plugins/leo-repo-prod-ops/skills/leo-repo-prod-ops-write-support-articles/SKILL.md`
 - Test: `tests/cases/36-outside-requests.sh`
 

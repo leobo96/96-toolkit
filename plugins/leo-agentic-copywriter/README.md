@@ -9,13 +9,13 @@ content type.
 
 ## Skills
 
-- `leo-copywriter-copy-builder` — drafts from a brief, never a blank page:
+- `leo-agentic-copywriter-copy-builder` — drafts from a brief, never a blank page:
   purpose, reader, 30-second residue, recorded decisions, voice input and
   the claim ledger. Only ledger claims may appear in the draft; missing
   proof becomes a marked placeholder, missing positioning a blocker for
   the author. Output is the draft plus a handoff note (brief, claims spent,
   placeholders, choices). The builder never scores its own draft.
-- `leo-copywriter-copy-reviewer` — one hard copy-review engine (diagnosis,
+- `leo-agentic-copywriter-copy-reviewer` — one hard copy-review engine (diagnosis,
   seven sweeps, reader test, claim ledger, findings P0–P3, score).
 
 ## The loop

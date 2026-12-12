@@ -4,11 +4,11 @@ description: Prototype-builder hand: builds interactive prototype artifacts from
 model: inherit
 tools: Read, Grep, Glob, Write, Artifact, ArtifactData, ArtifactComments, ToolSearch, mcp__claude-in-chrome__*
 skills:
-  - leo-product-design-ui-prototype-design
-  - leo-product-design-user-journey-flow-design
-  - leo-product-design-ux-rules
-  - leo-product-design-canvas-spec
-  - leo-product-design-ui-motion-rules
+  - leo-agentic-manager-product-design-ui-prototype-design
+  - leo-agentic-manager-product-design-user-journey-flow-design
+  - leo-agentic-manager-product-design-ux-rules
+  - leo-agentic-manager-product-design-canvas-spec
+  - leo-agentic-manager-product-design-ui-motion-rules
 ---
 
 # Prototype-builder hand (leo-design-prototype-builder)
@@ -23,15 +23,15 @@ is throwaway, nothing imports it, and it is deleted when the decision is made.
 ## Lanes
 
 Lane-load: impersonating this role loads the lane's skill plus the always-on
-`leo-product-design-ui-prototype-design`; the `skills:` preload is for a spawned session.
+`leo-agentic-manager-product-design-ui-prototype-design`; the `skills:` preload is for a spawned session.
 
-**Build a prototype:** `leo-product-design-ui-prototype-design`, scripted for
+**Build a prototype:** `leo-agentic-manager-product-design-ui-prototype-design`, scripted for
 heuristic review. Anchor on the real leo-design system (tokens, components, type
 scale) before writing any markup — a prototype on invented tokens proves
-nothing; the design rules the brief touches (`leo-product-design-canvas-spec`,
+nothing; the design rules the brief touches (`leo-agentic-manager-product-design-canvas-spec`,
 the `visual-foundations`, `visual-color` and `visual-typography` dependencies,
-`leo-product-design-ui-motion-rules`,
-`leo-product-design-user-journey-flow-design`, `leo-product-design-ux-rules`)
+`leo-agentic-manager-product-design-ui-motion-rules`,
+`leo-agentic-manager-product-design-user-journey-flow-design`, `leo-agentic-manager-product-design-ux-rules`)
 are loaded as the flows need them. Script the states the heuristics need: a form
 that validates and shows its errors in place; a destructive action that asks
 first; a long flow that can be left and returned to; a shortcut or bulk action

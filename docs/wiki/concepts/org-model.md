@@ -6,7 +6,7 @@ I quindici plugin riproducono una piccola software house a stella. Un tech lead 
 
 Quando chiedi una modifica a un agente, non fa tutto da solo. Si comporta come un’azienda con dei ruoli. Un tech lead decide quanto è grande la modifica e chi deve farla. Un team di prodotto trasforma le idee in specifiche, design e codice. Verificatori indipendenti approvano prima di qualsiasi rilascio. Ogni ruolo ha un solo compito e un insieme fisso di skill, così un revisore non valuta mai il proprio lavoro e un designer non scrive mai codice di produzione.
 
-Una regola dà forma a tutto il resto: **i collaboratori non si conoscono tra loro.** Il PM non manda lavoro al designer, un revisore non manda correzioni al programmatore, e il plugin della piattaforma non sa che esiste una skill di QA. Ogni ruolo conosce solo il proprio plugin e le regole condivise, e riporta al tech lead, che decide chi agisce dopo. La sessione stessa è accolta dal guscio `leo-entry` (entry shell, Tier 0): tiene strumenti e permessi, dimensiona e smista, ed è l'unico chiamante delle porte esterne.
+Una regola dà forma a tutto il resto: **i collaboratori non si conoscono tra loro.** Il PM non manda lavoro al designer, un revisore non manda correzioni al programmatore, e il plugin della piattaforma non sa che esiste una skill di QA. Ogni ruolo conosce solo il proprio plugin e le regole condivise, e riporta al tech lead, che decide chi agisce dopo. La sessione stessa è accolta dal guscio `leo-agentic-manager-entry` (entry shell, Tier 0): tiene strumenti e permessi, dimensiona e smista, ed è l'unico chiamante delle porte esterne.
 
 ## Come è fatto
 
@@ -16,14 +16,14 @@ La stessa interfaccia di ruolo ha due trasporti. Impersonare è il default: il t
 
 ```mermaid
 flowchart TD
-  router["Tech lead (leo-entry)"]
+  router["Tech lead (leo-agentic-manager-entry)"]
   router -->|impersona o spawna| product["Team di prodotto<br/>PM, design, eng e revisori"]
   router -->|impersona o spawna| pillars["QA, sicurezza, piattaforma, product ops"]
   registry["Registry: alias, intento → agente o skill"] -.-> router
   guardians["leo-repo-guardians (enforced)"] -.->|hook e lint| router
 ```
 
-L’organizzazione ha tre livelli. Al primo stanno le librerie e gli enforced: leo-comms e leo-librarian per comunicazione e documentazione, leo-repo-guardians per hook e lint. Al livello zero sta `leo-entry` (entry shell e tech lead): tiene strumenti e permessi, dimensiona e smista, ed è l'unico chiamante delle porte esterne. Il secondo livello sono i ruoli di prodotto più i collaboratori indipendenti: QA, sicurezza, piattaforma e product ops. QA e sicurezza restano fuori dal team di prodotto, così il team che costruisce una modifica non la approva mai. Fuori dai livelli stanno DevEx, che è un ruolo, e le librerie shared, admin, registry, comms, copywriter e visual. Quest’ultima è la libreria della comunicazione visiva: fondamenta condivise da ogni superficie, web design, slide design, il revisore visivo parallelo e l’inizializzazione del contesto di design, mentre il design di prodotto e di interfaccia resta nel team di prodotto.
+L’organizzazione ha tre livelli. Al primo stanno le librerie e gli enforced: leo-comms e leo-librarian per comunicazione e documentazione, leo-repo-guardians per hook e lint. Al livello zero sta `leo-agentic-manager-entry` (entry shell e tech lead): tiene strumenti e permessi, dimensiona e smista, ed è l'unico chiamante delle porte esterne. Il secondo livello sono i ruoli di prodotto più i collaboratori indipendenti: QA, sicurezza, piattaforma e product ops. QA e sicurezza restano fuori dal team di prodotto, così il team che costruisce una modifica non la approva mai. Fuori dai livelli stanno DevEx, che è un ruolo, e le librerie shared, admin, registry, comms, copywriter e visual. Quest’ultima è la libreria della comunicazione visiva: fondamenta condivise da ogni superficie, web design, slide design, il revisore visivo parallelo e l’inizializzazione del contesto di design, mentre il design di prodotto e di interfaccia resta nel team di prodotto.
 
 Il team di prodotto non ha un’unica facciata: l’interfaccia è l’agente del sotto-ruolo, PM, designer, ingegnere e i loro revisori, inclusi builder e revisore dei prototipi. Il tech lead raggiunge ciascuno direttamente, uno alla volta, e ognuno riporta a lui. Tra ruoli di prodotto non esistono passaggi diretti: il PM non incarica il designer e l’ingegnere non incarica il revisore design.
 
@@ -32,7 +32,7 @@ I revisori lavorano come sidecar, non come un passaggio dopo il lavoro: revision
 ## Flussi
 
 ### Una funzionalità dall’idea al rilascio
-1. Chiedi una funzionalità. Il tech lead (leo-entry) la dimensiona e raggiunge il PM (`plugins/leo-ctpo/agents/leo-entry.md`).
+1. Chiedi una funzionalità. Il tech lead (leo-agentic-manager-entry) la dimensiona e raggiunge il PM (`plugins/leo-ctpo/agents/leo-agentic-manager-entry.md`).
 2. Il PM trasforma l’idea in un PRD e il PRD in issue del tracker, poi riporta.
 3. Quando una issue richiede design, il tech lead impersona il designer; il revisore design verifica il risultato in sessione fresca.
 4. Il tech lead impersona l’ingegnere per l’implementazione; il revisore eng rivede il diff spawnato. Le correzioni ripassano dal tech lead.
@@ -45,15 +45,15 @@ I revisori lavorano come sidecar, non come un passaggio dopo il lavoro: revision
 4. Il verdetto torna al tech lead, che decide se rilasciare.
 
 ### Assegnazione delle issue
-Il tech lead indica esattamente un ruolo per issue, lo impersona caricando solo la lane necessaria oppure lo spawna con una motivazione dichiarata, e verifica che il lavoro sia completo prima di riportare. I passaggi sono nella skill leo-entry-assign-issue.
+Il tech lead indica esattamente un ruolo per issue, lo impersona caricando solo la lane necessaria oppure lo spawna con una motivazione dichiarata, e verifica che il lavoro sia completo prima di riportare. I passaggi sono nella skill leo-repo-management-assign-issue.
 
 ## Dove sta il codice
 
 *Verifica sull’albero attuale; potrebbe non essere aggiornato.*
 
-- `plugins/leo-agentic-manager-entry/agents/leo-entry.md`: entry shell e tech lead, smistamento, tier, budget, unico chiamante delle porte esterne
-- `plugins/leo-repo-shared/skills/leo-entry-assign-issue/`: assegnazione delle issue
-- `plugins/leo-repo-shared/skills/leo-entry-manager-onboard/`: integrazione orchestratore repo
+- `plugins/leo-agentic-manager-entry/agents/leo-agentic-manager-entry.md`: entry shell e tech lead, smistamento, tier, budget, unico chiamante delle porte esterne
+- `plugins/leo-repo-shared/skills/leo-repo-management-assign-issue/`: assegnazione delle issue
+- `plugins/leo-repo-shared/skills/leo-agentic-manager-entry-manager-onboard/`: integrazione orchestratore repo
 - `plugins/leo-agentic-manager-product/agents/`: gli otto agenti di prodotto
 - `plugins/leo-registry/skills/leo-registry/references/registry.md`: la tabella alias, intento → agente o skill
 - `plugins/leo-registry/skills/leo-registry/references/modules.md`: tipo e contenuto di ogni modulo

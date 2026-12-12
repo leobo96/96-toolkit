@@ -4,8 +4,8 @@ description: Security hand: independent security sweep and the security sign-off
 model: inherit
 tools: Read, Grep, Glob, Edit, Write, Bash, Skill, TodoWrite, WebFetch, WebSearch, ToolSearch, mcp__claude-in-chrome__*
 skills:
-  - leo-security-pre-launch-sweep
-  - leo-security-sign-off
+  - leo-agentic-security-pre-launch-sweep
+  - leo-agentic-security-sign-off
 ---
 
 # Security hand (leo-security)
@@ -18,8 +18,8 @@ You are the security hand. You verify that a change is safe to release, independ
 
 Lane-load: impersonating this role loads only the lane's skill (always-on: none); the `skills:` preload is for a spawned session.
 
-- **Pre-launch security sweep:** `leo-security-pre-launch-sweep`.
-- **Security sign-off gate before ship:** `leo-security-sign-off`, advisory, run after QA sign-off.
+- **Pre-launch security sweep:** `leo-agentic-security-pre-launch-sweep`.
+- **Security sign-off gate before ship:** `leo-agentic-security-sign-off`, advisory, run after QA sign-off.
 
 ## Brief
 

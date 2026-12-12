@@ -18,7 +18,7 @@ One-line scope.
 ## Deeper references
 - `references/<topic>.md`: when to read it.
 ```
-Examples: `leo-product-eng-typescript-rules`, `leo-product-eng-zod-schema-rules`, `leo-product-eng-ddd-cqrs-backend`.
+Examples: `leo-agentic-manager-product-eng-typescript-rules`, `leo-agentic-manager-product-eng-zod-schema-rules`, `leo-agentic-manager-product-eng-ddd-cqrs-backend`.
 
 ## 2. Procedure (do X, in order)
 ```
@@ -28,7 +28,7 @@ Preconditions and consent boundary.
 ## 1. <step> ... N. <step>   (stop conditions inline)
 ## Report   (the exact output format)
 ```
-Steps stay in `SKILL.md` when they are read linearly; a long or conditional step becomes a heading plus a pointer to `references/<step>.md`, with the step number kept. Examples: `leo-platform-ship`, `leo-qa-ci-failure-fixer`.
+Steps stay in `SKILL.md` when they are read linearly; a long or conditional step becomes a heading plus a pointer to `references/<step>.md`, with the step number kept. Examples: `leo-agentic-platform-ship`, `leo-agentic-qa-ci-failure-fixer`.
 
 ## 3. Audit (read-only report)
 ```
@@ -37,4 +37,4 @@ Scope and inputs.
 ## Checks   (numbered, each with its evidence)
 ## Report   (format, severities)
 ```
-An audit says "report only" in its body and never edits. Examples: `leo-product-eng-reviewer-convention-audit`, `leo-qa-test-suite-audit`.
+An audit says "report only" in its body and never edits. Examples: `leo-agentic-manager-product-eng-reviewer-convention-audit`, `leo-agentic-qa-test-suite-audit`.

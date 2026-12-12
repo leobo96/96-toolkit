@@ -48,15 +48,15 @@ sequenceDiagram
     participant P as leo-platform
     participant Q as leo-qa
     M->>M: look up "quality gate" in registry.md
-    M->>P: Brief: ship PR 42. The quality gate is leo-qa-sign-off.
+    M->>P: Brief: ship PR 42. The quality gate is leo-agentic-qa-sign-off.
     P->>P: its ship skill says "check the quality gate verdict"
-    P->>P: reads the brief, finds leo-qa-sign-off
+    P->>P: reads the brief, finds leo-agentic-qa-sign-off
     P-->>M: report: PR carries PASS, merged
 ```
 
 The lookup table is `plugins/leo-registry/skills/leo-registry/references/registry.md`.
 
-If the brief does not name the skill, the worker does not guess. It skips that step and says so in its report. The rule lives in `leo-shared-agent-behavior-rules/references/subagents.md`.
+If the brief does not name the skill, the worker does not guess. It skips that step and says so in its report. The rule lives in `leo-repo-management-agent-behavior-rules/references/subagents.md`.
 
 ## 4. Example: a feature end to end
 
@@ -78,7 +78,7 @@ sequenceDiagram
     Q-->>M: PASS
     M->>S: brief: security sign-off (it touches auth)
     S-->>M: PASS
-    M->>P: brief: ship. Quality gate is leo-qa-sign-off, security gate is leo-security-sign-off
+    M->>P: brief: ship. Quality gate is leo-agentic-qa-sign-off, security gate is leo-agentic-security-sign-off
     P-->>M: merged, promotion PR opened
     M-->>U: outcome first, then what changed
 ```

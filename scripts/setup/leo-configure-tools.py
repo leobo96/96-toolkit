@@ -2,8 +2,8 @@
 """Configure the adapter CLIs from the repo's gitignored .env.
 
 Reads <root>/.env (KEY=VALUE lines) and writes each token where its tool reads it:
-  SLACK_TOKEN       -> ~/.config/slack/token        (leo-repo-adapter-slack script)
-  AIRTABLE_TOKEN    -> ~/.config/airtable/token     (leo-repo-adapter-airtable script)
+  SLACK_TOKEN       -> ~/.config/slack/token        (leo-repo-adapters-slack script)
+  AIRTABLE_TOKEN    -> ~/.config/airtable/token     (leo-repo-adapters-airtable script)
   SENTRY_AUTH_TOKEN -> ~/.sentryclirc [auth] token  (sentry-cli)
   INTERCOM_TOKEN    -> `fin auth login --with-token` (token on stdin)
   LD_ACCESS_TOKEN   -> ~/.config/ldcli/config.yml access-token (ldcli)

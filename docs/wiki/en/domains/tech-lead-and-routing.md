@@ -48,6 +48,6 @@ Some repos have their own orchestrator rules. The leo-ctpo-manager-onboard skill
 
 - `plugins/leo-ctpo/agents/leo-ctpo.md`: tiers, routing, budget and report
 - `plugins/leo-ctpo/skills/leo-ctpo-assign-issue/`: issue assignment
-- `plugins/leo-repo-shared/skills/leo-shared-routing/references/`: one file per topic, from tiers to git, plus `registry.md`
+- `plugins/leo-repo-shared/skills/leo-repo-management-routing/references/`: one file per topic, from tiers to git, plus `registry.md`
 - `plugins/leo-ctpo/`: which plugin provides what
 - `scripts/setup/settings/leo-settings.template.json`: makes the tech lead the default agent

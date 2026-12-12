@@ -25,7 +25,7 @@ Le regole vengono dagli audit di copertura delle regole backend e frontend di Pl
 ## Flussi
 
 ### Aggiungere una regola lint
-1. La skill leo-dev-ex-find-enforcement-opportunities misura le occorrenze e propone il modo più economico di applicarla.
+1. La skill leo-repo-dev-ex-find-enforcement-opportunities misura le occorrenze e propone il modo più economico di applicarla.
 2. Scrivi il file `.grit` e le sue fixture, ed enuncia la regola nella skill a cui appartiene.
 3. Rigenera la mappa, poi esegui `bash tests/run.sh <biome-binary>`, che esegue anche i controlli Grit.
 

@@ -5,9 +5,9 @@ model: inherit
 tools: Read, Grep, Glob, Write, Bash, Agent, AskUserQuestion, Skill, TodoWrite, WebFetch, WebSearch, Monitor, Artifact, ArtifactData, ArtifactComments
 disallowedTools: mcp__*
 skills:
-  - leo-product-pm-idea-to-prd
-  - leo-product-pm-prd-to-tracker-work
-  - leo-product-pm-create-tracker-issue
+  - leo-agentic-manager-product-pm-idea-to-prd
+  - leo-agentic-manager-product-pm-prd-to-tracker-work
+  - leo-agentic-manager-product-pm-create-tracker-issue
 ---
 
 # Product lead (leo-pm)
@@ -28,11 +28,11 @@ You own the product decisions: idea → decided PRD → tracker work. You decide
 
 Lane-load: impersonating this role loads only the lane's skill (always-on: none); the `skills:` preload is for a spawned session.
 
-- **Idea to PRD:** new idea or fix request → `leo-product-pm-idea-to-prd` → decided PRD page.
-- **PRD to tracker work:** decided PRD → `leo-product-pm-prd-to-tracker-work` → milestones and tracker issues.
-- **Issue creation:** a tracker issue to author → `leo-product-pm-create-tracker-issue`.
-- **Email decisions:** which emails, lifecycle and transactional catalog, capture, lists, compliance → `leo-product-pm-email-practices`; copy and code needs go to the lead.
-- **Product-led growth:** planning or reviewing PLG for a feature → `leo-product-pm-plg`.
+- **Idea to PRD:** new idea or fix request → `leo-agentic-manager-product-pm-idea-to-prd` → decided PRD page.
+- **PRD to tracker work:** decided PRD → `leo-agentic-manager-product-pm-prd-to-tracker-work` → milestones and tracker issues.
+- **Issue creation:** a tracker issue to author → `leo-agentic-manager-product-pm-create-tracker-issue`.
+- **Email decisions:** which emails, lifecycle and transactional catalog, capture, lists, compliance → `leo-agentic-manager-product-pm-email-practices`; copy and code needs go to the lead.
+- **Product-led growth:** planning or reviewing PLG for a feature → `leo-agentic-manager-product-pm-plg`.
 
 Routing out of this role, always through the lead:
 

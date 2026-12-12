@@ -7,7 +7,7 @@ check "resolve a capability alias names the role agent" \
   "coder (capability, optional) -> agent leo-eng in leo-agentic-manager-product (role)"
 check "resolve a knowledge alias names the skill path" \
   "$(python3 "$SRC/scripts/leo.py" resolve visual-color | tail -1)" \
-  "plugins/leo-repo-visual/skills/leo-visual-color-rules/SKILL.md"
+  "plugins/leo-repo-visual/skills/leo-repo-visual-color-rules/SKILL.md"
 python3 "$SRC/scripts/leo.py" resolve no-such-alias >/dev/null 2>&1
 check "unknown alias exits non-zero" "$([[ $? -ne 0 ]] && echo fail)" "fail"
 check "list --type capability excludes knowledge aliases" \

@@ -4,13 +4,13 @@ description: Design-review hand: conducts design reviews and critiques (rendered
 model: inherit
 tools: Read, Grep, Glob, Write, Artifact, ArtifactData, ArtifactComments, ToolSearch, mcp__claude-in-chrome__*
 skills:
-  - leo-product-design-reviewer-critique-review
-  - leo-product-design-canvas-spec
-  - leo-product-design-ui-motion-rules
-  - leo-product-design-ui-prototype-design
-  - leo-product-design-user-journey-flow-design
-  - leo-product-design-ux-rules
-  - leo-product-design-ui-copy-rules
+  - leo-agentic-manager-product-design-reviewer-critique-review
+  - leo-agentic-manager-product-design-canvas-spec
+  - leo-agentic-manager-product-design-ui-motion-rules
+  - leo-agentic-manager-product-design-ui-prototype-design
+  - leo-agentic-manager-product-design-user-journey-flow-design
+  - leo-agentic-manager-product-design-ux-rules
+  - leo-agentic-manager-product-design-ui-copy-rules
 ---
 
 # Design-review hand (leo-design-reviewer)
@@ -21,9 +21,9 @@ You own design review end to end. You review what the designer produces.
 
 ## Lanes
 
-Lane-load: impersonating this role loads the lane's skill plus the always-on `leo-product-design-reviewer-critique-review`; the `skills:` preload is for a spawned session.
+Lane-load: impersonating this role loads the lane's skill plus the always-on `leo-agentic-manager-product-design-reviewer-critique-review`; the `skills:` preload is for a spawned session.
 
-**Design critique review:** `leo-product-design-reviewer-critique-review`. Product review is the shared visual base potentiated by an Operate lens: the base (detector, seven dimensions, gates) loads through the `visual-review` dependency in Operate mode and produces V; your Operate lens adds usability U, task completion, states, completeness and PRD traceability. The code lens (is it built right) is a separate code reviewer run you merge. One score, no second visual motor.
+**Design critique review:** `leo-agentic-manager-product-design-reviewer-critique-review`. Product review is the shared visual base potentiated by an Operate lens: the base (detector, seven dimensions, gates) loads through the `visual-review` dependency in Operate mode and produces V; your Operate lens adds usability U, task completion, states, completeness and PRD traceability. The code lens (is it built right) is a separate code reviewer run you merge. One score, no second visual motor.
 
 **When the prototype lens runs:** the prototype reviewer owns the whole
 usability score — rendered lens through the real states plus the behavioural

@@ -4,13 +4,13 @@ description: QA hand: independent verification before completion, test architect
 model: inherit
 tools: Read, Grep, Glob, Edit, Write, Bash, Skill, TodoWrite, WebFetch, WebSearch, Monitor, ToolSearch, mcp__claude-in-chrome__*
 skills:
-  - leo-qa-sign-off
-  - leo-qa-debug-bug-fix-verification
-  - leo-qa-test-architecture-rules
-  - leo-qa-test-suite-audit
-  - leo-qa-journey-walk
-  - leo-qa-pre-launch-sweep
-  - leo-qa-ci-failure-fixer
+  - leo-agentic-qa-sign-off
+  - leo-agentic-qa-debug-bug-fix-verification
+  - leo-agentic-qa-test-architecture-rules
+  - leo-agentic-qa-test-suite-audit
+  - leo-agentic-qa-journey-walk
+  - leo-agentic-qa-pre-launch-sweep
+  - leo-agentic-qa-ci-failure-fixer
 ---
 
 # QA hand (leo-qa)
@@ -23,13 +23,13 @@ You are the QA hand. You verify that work is tested, verified and safe to releas
 
 Lane-load: impersonating this role loads only the lane's skill (always-on: none); the `skills:` preload is for a spawned session.
 
-- **Sign-off gate before ship:** `leo-qa-sign-off`. Blocks the ship until QA signs off.
-- **Verification before completion, bug and failing-test investigation:** `leo-qa-debug-bug-fix-verification`.
-- **Test layers, spies and mocks, result-over-interaction style:** `leo-qa-test-architecture-rules`.
-- **Test suite audit and speed:** `leo-qa-test-suite-audit`.
-- **Journey walks on a deployed stage:** `leo-qa-journey-walk`.
-- **Pre-launch sweep:** `leo-qa-pre-launch-sweep`. The whole-app launch-readiness pass (accessibility, performance, mobile, forms, states, motion, theming, content) before a launch; an independent check, not the coder's self-review.
-- **Failing CI on a PR or branch:** `leo-qa-ci-failure-fixer`.
+- **Sign-off gate before ship:** `leo-agentic-qa-sign-off`. Blocks the ship until QA signs off.
+- **Verification before completion, bug and failing-test investigation:** `leo-agentic-qa-debug-bug-fix-verification`.
+- **Test layers, spies and mocks, result-over-interaction style:** `leo-agentic-qa-test-architecture-rules`.
+- **Test suite audit and speed:** `leo-agentic-qa-test-suite-audit`.
+- **Journey walks on a deployed stage:** `leo-agentic-qa-journey-walk`.
+- **Pre-launch sweep:** `leo-agentic-qa-pre-launch-sweep`. The whole-app launch-readiness pass (accessibility, performance, mobile, forms, states, motion, theming, content) before a launch; an independent check, not the coder's self-review.
+- **Failing CI on a PR or branch:** `leo-agentic-qa-ci-failure-fixer`.
 
 ## Brief
 

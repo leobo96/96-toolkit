@@ -52,6 +52,6 @@ Le regole presuppongono alcune piccole utility condivise, come una primitiva per
 *Verifica sull’albero attuale; potrebbe non essere aggiornato.*
 
 - `plugins/leo-agentic-manager-product/agents/`: gli otto agenti
-- `plugins/leo-agentic-manager-product/skills/`: le 31 skill; lo sweep pre-lancio vive in QA come `leo-qa-pre-launch-sweep`
+- `plugins/leo-agentic-manager-product/skills/`: le 31 skill; lo sweep pre-lancio vive in QA come `leo-agentic-qa-pre-launch-sweep`
 - `plugins/leo-agentic-manager-product/evals/`: i casi di attivazione per ogni skill
 - `docs/raw_sources/skills.md`: l’elenco delle skill

@@ -68,7 +68,7 @@ skill	leo-plannix:leo-px-prototype-with-votes	leo:leo-ui-prototype-design	word
 skill	leo-plannix:leo-px-e2e-refresh-audit	leo:leo-test-suite-audit	word
 skill	leo-plannix:leo-px-refactor-wealth-pillar	leo:leo-ddd-cqrs-backend	word
 skill	leo-pb	leo-rank-next-actions	word
-skill	leo-add-coding-rule	leo-dev-ex-add-skills-to-organization	word
+skill	leo-add-coding-rule	leo-repo-dev-ex-add-skills-to-organization	word
 skill	leo-design-refs	leo-ui-prototype-design	word
 skill	leo-rebase-pr-stack	retarget-branch	word
 skill	leo-unattended-workflows	leo-agent-behavior-rules	word
@@ -127,8 +127,8 @@ plugin	leo-product-ui	leo-product-design-ui	word
 
 plugin	leo-reviewer-code	leo-product-qa	word
 
-skill	leo-qa-qa-sign-off	leo-qa-sign-off	word
-skill	leo-product-operate-analytics-tracking-audit	leo-dev-ex-analytics-tracking-audit	word
+skill	leo-qa-qa-sign-off	leo-agentic-qa-sign-off	word
+skill	leo-product-operate-analytics-tracking-audit	leo-repo-dev-ex-analytics-tracking-audit	word
 skill	leo-manager-onboard	leo-soft-skills-manager-onboard	word
 skill	leo-manager-playbook	leo-soft-skills-manager-playbook	word
 plugin	leo-product-operate	leo-prod-ops	word
@@ -144,25 +144,25 @@ command	leo-dependabot-pr-triage	leo-triage-dependabot	word
 
 
 skill	leo-product-eng-satellite-app-handoff	leo-platform-satellite-app-handoff	word
-skill	leo-product-eng-preflight-checks	leo-platform-preflight-checks	word
-skill	leo-product-eng-pr-hygiene-gate	leo-platform-pr-hygiene-gate	word
-skill	leo-product-eng-ci-failure-fixer	leo-qa-ci-failure-fixer	word
-skill	leo-product-design-email-practices	leo-product-pm-email-practices	word
+skill	leo-product-eng-preflight-checks	leo-agentic-platform-preflight-checks	word
+skill	leo-product-eng-pr-hygiene-gate	leo-agentic-platform-pr-hygiene-gate	word
+skill	leo-product-eng-ci-failure-fixer	leo-agentic-qa-ci-failure-fixer	word
+skill	leo-product-design-email-practices	leo-agentic-manager-product-pm-email-practices	word
 marketplace	leo-local	leo-agent-plugins	word
-skill	leo-soft-skills-manager-onboard	leo-entry-manager-onboard	word
+skill	leo-soft-skills-manager-onboard	leo-agentic-manager-entry-manager-onboard	word
 skill	leo-soft-skills-manager-playbook	leo-ctpo-manager-playbook	word
-skill	leo-product-eng-pre-launch-sweep	leo-qa-pre-launch-sweep	word
-skill	leo-platform-satellite-app-handoff	leo-platform-satellite-app-linking	word
-skill	leo-repo-prod-ops-hotfix	leo-platform-hotfix	word
-skill	leo-shared-handoff	leo-comms-handoff	word
-skill	leo-shared-write-team-messages	leo-comms-write-team-messages	word
-skill	leo-shared-create-slides-artifact	leo-comms-create-slides-artifact	word
-skill	leo-product-eng-web-pre-launch-sweep	leo-qa-pre-launch-sweep	word
-skill	leo-product-design-color-rules	leo-visual-color-rules	word
-skill	leo-product-design-typography-rules	leo-visual-typography-rules	word
-skill	leo-product-design-visual-foundations-rules	leo-visual-foundations-rules	word
-skill	leo-dev-ex-add-skill-to-organization	leo-dev-ex-add-skills-to-organization	word
-skill	leo-dev-ex-fold-corpus-rules	leo-dev-ex-add-skills-to-organization	word
-skill	leo-dev-ex-add-rule	leo-dev-ex-add-skills-to-organization	word
+skill	leo-product-eng-pre-launch-sweep	leo-agentic-qa-pre-launch-sweep	word
+skill	leo-platform-satellite-app-handoff	leo-agentic-platform-satellite-app-linking	word
+skill	leo-repo-prod-ops-hotfix	leo-agentic-platform-hotfix	word
+skill	leo-shared-handoff	leo-repo-shared-handoff	word
+skill	leo-shared-write-team-messages	leo-repo-shared-write-team-messages	word
+skill	leo-shared-create-slides-artifact	leo-repo-shared-create-slides-artifact	word
+skill	leo-product-eng-web-pre-launch-sweep	leo-agentic-qa-pre-launch-sweep	word
+skill	leo-product-design-color-rules	leo-repo-visual-color-rules	word
+skill	leo-product-design-typography-rules	leo-repo-visual-typography-rules	word
+skill	leo-product-design-visual-foundations-rules	leo-repo-visual-foundations-rules	word
+skill	leo-dev-ex-add-skill-to-organization	leo-repo-dev-ex-add-skills-to-organization	word
+skill	leo-dev-ex-fold-corpus-rules	leo-repo-dev-ex-add-skills-to-organization	word
+skill	leo-dev-ex-add-rule	leo-repo-dev-ex-add-skills-to-organization	word
 command	leo-add-skill-to-organization	leo-add-skills-to-organization	word
 command	leo-fold-corpus-rules	leo-add-skills-to-organization	word

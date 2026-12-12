@@ -1,6 +1,6 @@
 # Tech lead e smistamento
 
-Il tech lead è l’agente predefinito di ogni sessione. È lo stesso guscio `leo-entry`: tiene strumenti e permessi, dimensiona ogni modifica come tier S, M o L, la pianifica, la smista al ruolo giusto, coordina revisione e QA, ed è l'unico chiamante delle porte esterne; riporta prima di tutto il risultato.
+Il tech lead è l’agente predefinito di ogni sessione. È lo stesso guscio `leo-agentic-manager-entry`: tiene strumenti e permessi, dimensiona ogni modifica come tier S, M o L, la pianifica, la smista al ruolo giusto, coordina revisione e QA, ed è l'unico chiamante delle porte esterne; riporta prima di tutto il risultato.
 
 ## Cosa fa
 
@@ -46,9 +46,9 @@ Alcuni repo hanno regole di orchestrazione proprie. La skill leo-ctpo-manager-on
 
 *Verifica sull’albero attuale; potrebbe non essere aggiornato.*
 
-- `plugins/leo-ctpo/agents/leo-entry.md`: guscio d'ingresso e tech lead, unico chiamante delle porte esterne
+- `plugins/leo-ctpo/agents/leo-agentic-manager-entry.md`: guscio d'ingresso e tech lead, unico chiamante delle porte esterne
 - `plugins/leo-repo-shared/skills/leo-ctpo-assign-issue/`: assegnazione delle issue
 - `plugins/leo-repo-shared/skills/leo-ctpo-manager-onboard/`: integrazione orchestratore repo
-- `plugins/leo-repo-shared/skills/leo-shared-routing/references/`: un file per argomento, dai tier a git
+- `plugins/leo-repo-shared/skills/leo-repo-management-routing/references/`: un file per argomento, dai tier a git
 - `plugins/leo-registry/skills/leo-registry/references/`: registry degli alias e mappa dei moduli
 - `scripts/setup/settings/leo-settings.template.json`: rende il tech lead l’agente predefinito

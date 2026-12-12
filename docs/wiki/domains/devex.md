@@ -27,7 +27,7 @@ Il lavoro lo fanno due agenti. L’agente DevEx modifica; il revisore DevEx legg
 ## Flussi
 
 ### Un commento di revisione diventa una regola
-1. La skill leo-dev-ex-add-skills-to-organization, nel modo regola singola, sceglie la skill e la sezione di destinazione, e mostra una prova a secco.
+1. La skill leo-repo-dev-ex-add-skills-to-organization, nel modo regola singola, sceglie la skill e la sezione di destinazione, e mostra una prova a secco.
 2. Modifica il sorgente del plugin e la copia del repo, e non fa mai commit.
 3. Se una macchina può verificare la regola, la skill sull’applicazione propone una regola lint ([Lint e applicazione delle regole](../infrastructure/lint-and-enforcement.md)).
 

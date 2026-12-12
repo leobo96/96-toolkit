@@ -38,50 +38,50 @@ Deleted or emptied: `leo-orchestrator-review`, `leo-orchestrator-plan` (replaced
 
 | From | To |
 |---|---|
-| leo-product-idea-to-prd | leo-product-pm-idea-to-prd |
-| leo-prd-to-tracker-work | leo-product-pm-prd-to-tracker-work |
-| leo-create-tracker-issue | leo-product-pm-create-tracker-issue |
-| leo-leo-design-canvas-spec | leo-product-design-canvas-spec |
-| leo-ui-motion-rules | leo-product-design-ui-motion-rules |
-| leo-ui-prototype-leo-design | leo-product-design-ui-prototype-design |
-| leo-user-journey-flow-leo-design | leo-product-design-user-journey-flow-design |
-| leo-ux-rules | leo-product-design-ux-rules |
-| leo-leo-design-critique-review | leo-product-design-reviewer-critique-review |
-| leo-coder-spec-driven | leo-product-eng-coder-spec-driven |
-| leo-ddd-cqrs-backend | leo-product-eng-ddd-cqrs-backend |
-| leo-serverless-backend | leo-product-eng-serverless-backend |
-| leo-frontend-api-layer | leo-product-eng-frontend-api-layer |
-| leo-react-component-rules | leo-product-eng-react-component-rules |
-| leo-app-routing-rules | leo-product-eng-app-routing-rules |
-| leo-typescript-rules | leo-product-eng-typescript-rules |
-| leo-zod-schema-rules | leo-product-eng-zod-schema-rules |
-| leo-coding-principles | leo-product-eng-coding-principles |
+| leo-product-idea-to-prd | leo-agentic-manager-product-pm-idea-to-prd |
+| leo-prd-to-tracker-work | leo-agentic-manager-product-pm-prd-to-tracker-work |
+| leo-create-tracker-issue | leo-agentic-manager-product-pm-create-tracker-issue |
+| leo-leo-design-canvas-spec | leo-agentic-manager-product-design-canvas-spec |
+| leo-ui-motion-rules | leo-agentic-manager-product-design-ui-motion-rules |
+| leo-ui-prototype-leo-design | leo-agentic-manager-product-design-ui-prototype-design |
+| leo-user-journey-flow-leo-design | leo-agentic-manager-product-design-user-journey-flow-design |
+| leo-ux-rules | leo-agentic-manager-product-design-ux-rules |
+| leo-leo-design-critique-review | leo-agentic-manager-product-design-reviewer-critique-review |
+| leo-coder-spec-driven | leo-agentic-manager-product-eng-coder-spec-driven |
+| leo-ddd-cqrs-backend | leo-agentic-manager-product-eng-ddd-cqrs-backend |
+| leo-serverless-backend | leo-agentic-manager-product-eng-serverless-backend |
+| leo-frontend-api-layer | leo-agentic-manager-product-eng-frontend-api-layer |
+| leo-react-component-rules | leo-agentic-manager-product-eng-react-component-rules |
+| leo-app-routing-rules | leo-agentic-manager-product-eng-app-routing-rules |
+| leo-typescript-rules | leo-agentic-manager-product-eng-typescript-rules |
+| leo-zod-schema-rules | leo-agentic-manager-product-eng-zod-schema-rules |
+| leo-coding-principles | leo-agentic-manager-product-eng-coding-principles |
 | leo-scaffold-backend-module | leo-product-eng-scaffold-backend-module |
-| leo-extract-components | leo-product-eng-extract-components |
-| leo-satellite-app-handoff | leo-platform-satellite-app-linking |
-| leo-ci-failure-fixer | leo-qa-ci-failure-fixer |
-| leo-preflight-checks | leo-platform-preflight-checks |
-| leo-pr-hygiene-gate | leo-platform-pr-hygiene-gate |
-| leo-convention-audit | leo-product-eng-reviewer-convention-audit |
-| leo-frontend-load-speed | leo-product-eng-reviewer-frontend-load-speed |
-| leo-debug-bug-fix-verification | leo-qa-debug-bug-fix-verification |
-| leo-test-architecture-rules | leo-qa-test-architecture-rules |
-| leo-test-suite-audit | leo-qa-test-suite-audit |
-| leo-ship | leo-platform-ship |
-| leo-promote | leo-platform-promote |
-| leo-git-flow-release | leo-platform-git-flow-release |
-| leo-backport | leo-platform-backport |
-| leo-retarget-branch | leo-platform-retarget-branch |
-| leo-persisted-schema-migration | leo-platform-persisted-schema-migration |
-| leo-sst-stage-ops | leo-platform-sst-stage-ops |
-| leo-add-rule | leo-dev-ex-add-skills-to-organization |
-| leo-find-enforcement-opportunities | leo-dev-ex-find-enforcement-opportunities |
-| leo-add-skills-to-organization | leo-dev-ex-add-skills-to-organization |
-| leo-session-prompt-audit | leo-dev-ex-session-prompt-audit |
-| leo-monorepo-health-check | leo-dev-ex-monorepo-health-check |
-| leo-repo-declutter-cleanup | leo-dev-ex-repo-declutter-cleanup |
-| leo-analytics-tracking-audit | leo-dev-ex-analytics-tracking-audit |
-| leo-hotfix | leo-platform-hotfix |
+| leo-extract-components | leo-agentic-manager-product-eng-extract-components |
+| leo-satellite-app-handoff | leo-agentic-platform-satellite-app-linking |
+| leo-ci-failure-fixer | leo-agentic-qa-ci-failure-fixer |
+| leo-preflight-checks | leo-agentic-platform-preflight-checks |
+| leo-pr-hygiene-gate | leo-agentic-platform-pr-hygiene-gate |
+| leo-convention-audit | leo-agentic-manager-product-eng-reviewer-convention-audit |
+| leo-frontend-load-speed | leo-agentic-manager-product-eng-reviewer-frontend-load-speed |
+| leo-debug-bug-fix-verification | leo-agentic-qa-debug-bug-fix-verification |
+| leo-test-architecture-rules | leo-agentic-qa-test-architecture-rules |
+| leo-test-suite-audit | leo-agentic-qa-test-suite-audit |
+| leo-ship | leo-agentic-platform-ship |
+| leo-promote | leo-agentic-platform-promote |
+| leo-git-flow-release | leo-agentic-platform-git-flow-release |
+| leo-backport | leo-agentic-platform-backport |
+| leo-retarget-branch | leo-agentic-platform-retarget-branch |
+| leo-persisted-schema-migration | leo-agentic-platform-persisted-schema-migration |
+| leo-sst-stage-ops | leo-agentic-platform-sst-stage-ops |
+| leo-add-rule | leo-repo-dev-ex-add-skills-to-organization |
+| leo-find-enforcement-opportunities | leo-repo-dev-ex-find-enforcement-opportunities |
+| leo-add-skills-to-organization | leo-repo-dev-ex-add-skills-to-organization |
+| leo-session-prompt-audit | leo-repo-dev-ex-session-prompt-audit |
+| leo-monorepo-health-check | leo-repo-dev-ex-monorepo-health-check |
+| leo-repo-declutter-cleanup | leo-repo-dev-ex-repo-declutter-cleanup |
+| leo-analytics-tracking-audit | leo-repo-dev-ex-analytics-tracking-audit |
+| leo-hotfix | leo-agentic-platform-hotfix |
 | leo-prod-error-triage | leo-repo-prod-ops-prod-error-triage |
 | leo-nonprod-error-triage | leo-repo-prod-ops-nonprod-error-triage |
 | leo-triage-dependabot | leo-repo-prod-ops-triage-dependabot |
@@ -94,7 +94,7 @@ Deleted or emptied: `leo-orchestrator-review`, `leo-orchestrator-plan` (replaced
 | leo-engineer-roles | leo-constitution-engineer-roles |
 | leo-superpowers-stand-ins | leo-constitution-superpowers-stand-ins |
 
-`leo-dev-ex-command-to-skill-alias` stays in `leo-dev-ex` (not renamed).
+`leo-repo-dev-ex-command-to-skill-alias` stays in `leo-dev-ex` (not renamed).
 
 ## What to touch per skill rename
 

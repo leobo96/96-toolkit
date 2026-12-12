@@ -16,14 +16,14 @@ The same role interface has two transports. Impersonation is the default: the te
 
 ```mermaid
 flowchart TD
-  router["Tech lead (leo-entry)"]
+  router["Tech lead (leo-agentic-manager-entry)"]
   router -->|impersonates or spawns| product["Product team<br/>PM, design, eng and reviewers"]
   router -->|impersonates or spawns| pillars["QA, security, platform, product ops"]
   registry["Registry: alias, intent → agent or skill"] -.-> router
   guardians["leo-repo-guardians (enforced)"] -.->|hooks and lint| router
 ```
 
-The org has three tiers. The first holds libraries and the enforced module: leo-comms and leo-librarian for communication and documentation, leo-repo-guardians for hooks and lint. The second tier is the tech lead, leo-entry, which sizes each change as tier S, M or L and routes it. The third tier is the product roles plus the independent workers: QA, security, platform and product ops. QA and security stay outside the product team, so the team that builds a change never signs it off. Outside the tiers sit DevEx, which is a role, and the shared, admin, registry, comms, copywriter and visual libraries. The last of these is the visual communication library: foundations shared by every surface, web design, slide design, the parallel visual reviewer and design-context initialisation, while product and interface design stays with the product team.
+The org has three tiers. The first holds libraries and the enforced module: leo-comms and leo-librarian for communication and documentation, leo-repo-guardians for hooks and lint. The second tier is the tech lead, leo-agentic-manager-entry, which sizes each change as tier S, M or L and routes it. The third tier is the product roles plus the independent workers: QA, security, platform and product ops. QA and security stay outside the product team, so the team that builds a change never signs it off. Outside the tiers sit DevEx, which is a role, and the shared, admin, registry, comms, copywriter and visual libraries. The last of these is the visual communication library: foundations shared by every surface, web design, slide design, the parallel visual reviewer and design-context initialisation, while product and interface design stays with the product team.
 
 The product team has no single facade: the interface is the sub-role's agent, PM, designer, engineer and their reviewers, including the prototype builder and reviewer. The tech lead reaches each one directly, one at a time, and each reports back to it. There are no direct peer-to-peer edges among product roles: the PM never dispatches the designer and the engineer never dispatches the design reviewer.
 
@@ -32,7 +32,7 @@ Reviewers work as sidecars rather than as a step after the work: PM review, desi
 ## Flows
 
 ### A feature from idea to ship
-1. You ask for a feature. The tech lead sizes it and reaches the PM (`plugins/leo-agentic-manager-entry/agents/leo-entry.md`).
+1. You ask for a feature. The tech lead sizes it and reaches the PM (`plugins/leo-agentic-manager-entry/agents/leo-agentic-manager-entry.md`).
 2. The PM turns the idea into a PRD and the PRD into tracker issues, then reports back.
 3. When an issue needs design, the tech lead impersonates the designer; the design reviewer audits the result in a fresh session.
 4. The tech lead impersonates the engineer for implementation; the eng reviewer reviews the diff spawned. Fixes go back through the tech lead.
@@ -45,13 +45,13 @@ Reviewers work as sidecars rather than as a step after the work: PM review, desi
 4. The verdict returns to the tech lead, which decides whether to ship.
 
 ### Issue assignment
-The tech lead names exactly one role per issue, impersonates it loading only the needed lane or spawns it with a stated motivation, and checks the work is complete before reporting. The steps are in the leo-entry-assign-issue skill.
+The tech lead names exactly one role per issue, impersonates it loading only the needed lane or spawns it with a stated motivation, and checks the work is complete before reporting. The steps are in the leo-repo-management-assign-issue skill.
 
 ## Where the code lives
 
 *Verify against the live tree; this may be stale.*
 
-- `plugins/leo-agentic-manager-entry/agents/leo-entry.md`: routing, tiers and the agent budget
+- `plugins/leo-agentic-manager-entry/agents/leo-agentic-manager-entry.md`: routing, tiers and the agent budget
 - `plugins/leo-agentic-manager-product/agents/`: the eight product agents
 - `plugins/leo-registry/skills/leo-registry/references/registry.md`: the alias table, intent → agent or skill
 - `plugins/leo-registry/skills/leo-registry/references/modules.md`: each module's kind and contents

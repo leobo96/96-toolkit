@@ -91,7 +91,7 @@
     {
       "name": "leo-repo-management",
       "source": "./plugins/leo-repo-management",
-      "description": "Management skills: issue assignment (leo-entry-assign-issue), role impersonation (leo-shared-impersonate-role), routing (leo-shared-routing), agent behavior rules (leo-shared-agent-behavior-rules).",
+      "description": "Management skills: issue assignment (leo-repo-management-assign-issue), role impersonation (leo-repo-management-impersonate-role), routing (leo-repo-management-routing), agent behavior rules (leo-repo-management-agent-behavior-rules).",
       "version": "0.1.0"
     }
   ]
