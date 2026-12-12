@@ -6,7 +6,7 @@ I sedici plugin riproducono una piccola software house a stella. Un tech lead di
 
 Quando chiedi una modifica a un agente, non fa tutto da solo. Si comporta come un’azienda con dei ruoli. Un tech lead decide quanto è grande la modifica e chi deve farla. Un team di prodotto trasforma le idee in specifiche, design e codice. Verificatori indipendenti approvano prima di qualsiasi rilascio. Ogni ruolo ha un solo compito e un insieme fisso di skill, così un revisore non valuta mai il proprio lavoro e un designer non scrive mai codice di produzione.
 
-Una regola dà forma a tutto il resto: **i collaboratori non si conoscono tra loro.** Il PM non manda lavoro al designer, un revisore non manda correzioni al programmatore, e il plugin della piattaforma non sa che esiste una skill di QA. Ognuno conosce solo il proprio plugin e le regole condivise, e riporta al tech lead, che decide chi agisce dopo.
+Una regola dà forma a tutto il resto: **i collaboratori non si conoscono tra loro.** Il PM non manda lavoro al designer, un revisore non manda correzioni al programmatore, e il plugin della piattaforma non sa che esiste una skill di QA. Ogni ruolo conosce solo il proprio plugin e le regole condivise, e riporta al tech lead, che decide chi agisce dopo. La sessione stessa è accolta dal guscio `leo-entry` (entry shell, Tier 0): tiene strumenti e permessi, dimensiona e smista, ed è l'unico chiamante delle porte esterne.
 
 ## Come è fatto
 
@@ -52,6 +52,7 @@ Il tech lead indica esattamente un ruolo per issue, lo impersona caricando solo 
 *Verifica sull’albero attuale; potrebbe non essere aggiornato.*
 
 - `plugins/leo-ctpo/agents/leo-ctpo.md`: smistamento, tier e budget degli agenti
+- `plugins/leo-ctpo/agents/leo-entry.md`: guscio d'ingresso della sessione (entry shell), unico chiamante delle porte esterne
 - `plugins/leo-product/agents/`: gli otto agenti di prodotto
 - `plugins/leo-registry/skills/leo-registry/references/registry.md`: la tabella alias, intento → agente o skill
 - `plugins/leo-registry/skills/leo-registry/references/modules.md`: tipo e contenuto di ogni modulo

@@ -1,5 +1,6 @@
 {
   "agent": "leo-ctpo:leo-ctpo",
+  "defaultAgent": "leo-ctpo:leo-entry",
   "permissions": {
     "defaultMode": "auto"
   },

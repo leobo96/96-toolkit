@@ -30,4 +30,14 @@ python3 -I scripts/build-agent.py --repo-orchestrator <path> --extras $TMPDIR/le
 git rev-parse --path-format=absolute --git-common-dir
 ```
 
-Add `.claude/agents/personal-leo-orchestrator.md` to `<git-common-dir>/info/exclude` if missing, and ensure the repo's `.claude/settings.local.json` has `"agent": "leo-ctpo"` (add it if missing, keep other keys).
+Add `.claude/agents/personal-leo-orchestrator.md` to `<git-common-dir>/info/exclude` if missing, and ensure the repo's `.claude/settings.local.json` has `"agent": "leo-ctpo"` (add it if missing, keep other keys) and `"defaultAgent": "leo-ctpo:leo-entry"` (add it if missing).
+
+## Step 10 — Compile the entry instance (optional)
+
+Only when Leo wants a compiled entry-shell instance for the repo:
+
+```bash
+python3 -I scripts/build-entry.py --entry-template <path-to-agents/leo-entry.md> --ports <repo-values JSON> --out <repo>/.claude/agents/personal-leo-entry.md
+```
+
+The script prints `name: leo-entry`, `model: inherit` and a `## Binding` section listing each configured outside port (`tracker`, `support-inbox`, `error-monitor`, `library-docs`) with its repo value; ports not configured in the repo are omitted.

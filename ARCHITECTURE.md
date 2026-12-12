@@ -223,6 +223,7 @@ directs all Tier 3 pillars and the product roles.
 
 | Tier | Role | Responsibility |
 |------|------|----------------|
+| Tier 0 | `leo-entry` | Entry shell of every session: holds the session's tools and permissions, sizes and routes the request, is the only outside-system caller (adapter-caller); no domain judgement. |
 | Tier 1 | `leo-comms` (library) | Handoff notes, team messages and slide decks. Depends only on `leo-registry`; reached through the optional `handoff` and `team-messaging` knowledge aliases. |
 | Tier 1 | `leo-librarian` (library) | Docs governance and wiki curation. Depends only on `leo-registry`; its capability aliases resolve to its skills, not to an agent. |
 | Tier 1 | `leo-guardians` (enforced) | Session and tool hooks, workflow guards, Biome lint plugins. Independent: no alias resolves into it, no other plugin named. |

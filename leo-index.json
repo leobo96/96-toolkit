@@ -1598,6 +1598,13 @@
       "path": "plugins/leo-ctpo/agents/leo-ctpo.md"
     },
     {
+      "name": "leo-entry",
+      "description": "Entry shell of a session: holds the session tools and permissions, sizes and routes the person's request by impersonating roles in-session, spawns reviewers and gates, and is the only caller of the outside-system ports. Never judges the domain itself, never writes outside its log, never bypasses a gate.",
+      "plugin": "leo-ctpo",
+      "kind": "agent",
+      "path": "plugins/leo-ctpo/agents/leo-entry.md"
+    },
+    {
       "name": "leo-dev-ex-reviewer",
       "description": "DevEx reviewer agent. Read-only completeness and scope review of dev-ex output: bulk rewrites, fan-out codemods, rule folds, and declutter batches. Greps for leftover or disguised instances of the target pattern and diff lines the rule did not require. Use after the batches land, before the PR; not a convention review (that is the code reviewer).",
       "plugin": "leo-dev-ex",
