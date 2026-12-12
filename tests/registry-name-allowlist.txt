@@ -16,3 +16,15 @@ plugins/leo-dev-ex/skills/leo-dev-ex-add-skills-to-organization/references/add-r
 plugins/leo-dev-ex/skills/leo-dev-ex-add-skills-to-organization/references/add-rule-execution.md|leo-add-rule
 plugins/leo-dev-ex/skills/leo-dev-ex-add-skills-to-organization/references/apply-pr-comments.md|leo-add-rule
 plugins/leo-dev-ex/skills/leo-dev-ex-add-skills-to-organization/scripts/leo-add-rule.py|leo-add-rule
+# leo-comms hosts the ctpo skills; they reference leo-ctpo (origin plugin) and leo-entry (merged agent)
+plugins/leo-comms/skills/leo-ctpo-manager-onboard/SKILL.md|leo-ctpo
+plugins/leo-comms/skills/leo-ctpo-manager-onboard/SKILL.md|leo-entry
+plugins/leo-comms/skills/leo-ctpo-manager-onboard/references/orchestrator-sync-execution.md|leo-ctpo
+plugins/leo-comms/skills/leo-ctpo-manager-onboard/references/orchestrator-sync-execution.md|leo-entry
+plugins/leo-comms/skills/leo-ctpo-manager-onboard/scripts/build-entry.py|leo-entry
+plugins/leo-comms/skills/leo-ctpo-manager-onboard/scripts/build-agent.py|leo-ctpo
+plugins/leo-comms/skills/leo-ctpo-manager-onboard/scripts/test-build-agent.sh|leo-ctpo
+plugins/leo-comms/skills/leo-ctpo-manager-onboard/scripts/resolve-repo-orchestrator.py|leo-ctpo
+plugins/leo-comms/skills/leo-ctpo-manager-onboard/scripts/test-resolve.sh|leo-ctpo
+plugins/leo-comms/skills/leo-ctpo-assign-issue/SKILL.md|leo-ctpo
+plugins/leo-comms/skills/leo-ctpo-assign-issue/references/role-assignment.md|leo-ctpo

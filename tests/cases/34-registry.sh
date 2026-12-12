@@ -27,7 +27,8 @@ for a,(t,p,n,need) in rows.items():
     if n=='-' or not target_ok(p,n):
         print(f"target missing: {a} -> {p}/{n}")
     # a capability into a role module names the agent interface, never a skill
-    if t=='capability' and kinds.get(p)=='role' and not os.path.isfile(f'{src}/plugins/{p}/agents/{n}.md'):
+    # (hybrid modules like leo-ctpo may host both an agent and adapter skills)
+    if t=='capability' and kinds.get(p)=='role' and not os.path.isfile(f'{src}/plugins/{p}/agents/{n}.md') and not os.path.isdir(f'{src}/plugins/{p}/skills/{n}'):
         print(f"capability bypass: {a} -> {p}/{n} (role module, target is not an agent)")
     if p not in kinds:
         print(f"module kind undeclared: {p} (alias {a})")
@@ -47,12 +48,14 @@ for pdir in "$SRC"/plugins/leo-*; do
   if [[ "$pl" == leo-guardians ]]; then
     check "$pl is independent: no skills, no alias, no other plugin named" "$(ls "$pdir/skills" 2>/dev/null; grep -rlE '[a-z0-9-]+` dependenc(y|ies)|leo-(ctpo|registry|shared|product|qa|security|platform|dev-ex|prod-ops|librarian|admin|adapters)\b' "$pdir" --include=*.md --include=*.sh --include=*.json 2>/dev/null | grep -v biome-plugins/__fixtures__)" ""
   elif [[ "$pl" == leo-adapters ]]; then
-    check "$pl is independent: no repo-vocabulary alias" "$(grep -rl 'repo-vocabulary' "$pdir" --include=*.md 2>/dev/null | tr '\n' ' ')" ""
+    check "$pl is independent: no repo-vocabulary alias" "$(grep -rl 'repo-vocabulary' "$pdir" --include=*.md 2>/dev/null | tr '\n' ' ')"
   fi
 done
+# leo-adapters was absorbed into leo-ctpo; its directory must not exist
+check "leo-adapters plugin directory removed" "$(test ! -d "$SRC/plugins/leo-adapters" && echo ok)" "ok"
 # no plugin outside the registry names another plugin or one of its skills, agents or commands
 # (exceptions: the leo-admin commands and the pairs in tests/registry-name-allowlist.txt)
 check "no plugin outside the registry names another plugin or skill" "$(python3 "$SRC/tests/registry-name-scan.py" "$SRC" | cut -f2,3 | tr '\n' ';')" ""
 # every adapter a port skill names exists in the adapters plugin
-check "every adapter named in a port skill exists" "$(grep -rhoE 'leo-adapters-[a-z-]+' "$SRC"/plugins/leo-adapters/skills/leo-adapters-tracker/SKILL.md "$SRC"/plugins/leo-adapters/skills/leo-adapters-support-inbox/SKILL.md "$SRC"/plugins/leo-adapters/skills/leo-adapters-error-monitor/SKILL.md | sort -u | while read -r n; do [[ -d "$SRC/plugins/leo-adapters/skills/$n" ]] || printf '%s ' "$n"; done)" ""
+check "every adapter named in a port skill exists" "$(grep -rhoE 'leo-adapters-[a-z-]+' "$SRC"/plugins/leo-ctpo/skills/leo-adapters-tracker/SKILL.md "$SRC"/plugins/leo-ctpo/skills/leo-adapters-support-inbox/SKILL.md "$SRC"/plugins/leo-ctpo/skills/leo-adapters-error-monitor/SKILL.md | sort -u | while read -r n; do [[ -d "$SRC/plugins/leo-ctpo/skills/$n" ]] || printf '%s ' "$n"; done)" ""
 ok

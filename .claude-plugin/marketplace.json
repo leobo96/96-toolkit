@@ -37,8 +37,8 @@
     {
       "name": "leo-ctpo",
       "source": "./plugins/leo-ctpo",
-      "description": "Orchestrator: sizes changes (tier S/M/L), routes and briefs work, coordinates code review; assigns issues to roles and keeps the repo orchestrator in sync.",
-      "version": "0.12.0"
+      "description": "Entry shell and tech lead: holds the session tools and permissions, sizes and routes the person's request, is the only outside-system caller, and coordinates code review and QA sign-off. Hosts adapter skills for outside tools.",
+      "version": "0.13.0"
     },
     {
       "name": "leo-product",
@@ -81,12 +81,6 @@
       "source": "./plugins/leo-registry",
       "description": "Registry and repo vocabulary: the alias table that binds every dependency alias to a plugin, the modules map, and the repo concepts and keys. Depends on nothing; every other plugin depends on it.",
       "version": "0.7.2"
-    },
-    {
-      "name": "leo-adapters",
-      "source": "./plugins/leo-adapters",
-      "description": "Adapters for outside tools: vendor-neutral ports (tracker, support inbox, error monitor) and one adapter skill per product (Linear, Intercom, Sentry) that binds a port to that product's MCP tools.",
-      "version": "0.2.0"
     },
     {
       "name": "leo-copywriter",

@@ -2,23 +2,6 @@
 
 A module is a plugin, of one of three kinds, declared in its heading. A **role** module's interface is its agent (or agents): capability aliases that resolve into it name the agent, and its skills are the role's private implementation. A **library** module has no agent facade: its interface is the skill or port an alias names. An **enforced** module exposes nothing to call: hooks and lint rules act on their own. Each section lists what the module provides (its agents and skills; each one's own description says when to use it) and which modules it depends on. Aliases resolve in `registry.md`; this file only describes the composition.
 
-## `leo-adapters` (library)
-
-Adapters for outside tools: vendor-neutral ports (tracker, support inbox, error monitor) and one adapter skill per product (Linear, Intercom, Sentry, Context7, Slack, Airtable) that binds a port to that product's CLI CLI commands live only here.
-
-- skill `leo-adapters-tracker`
-- skill `leo-adapters-support-inbox`
-- skill `leo-adapters-error-monitor`
-- skill `leo-adapters-linear`
-- skill `leo-adapters-intercom`
-- skill `leo-adapters-sentry`
-- skill `leo-adapters-launchdarkly`
-- skill `leo-adapters-context7`
-- skill `leo-adapters-slack`
-- skill `leo-adapters-airtable`
-
-Depends on: none (independent; callers reach its ports through the registry)
-
 ## `leo-admin` (library)
 
 Admin skills for the plugin owner: user-invoked commands (hotfix, ship, promote, backport and more, each with disable-model-invocation: true) and the owner's personal working preferences.
@@ -34,6 +17,8 @@ Communication skills: write a handoff note for a human teammate, draft team-chan
 - skill `leo-comms-create-slides-artifact`
 - skill `leo-comms-handoff`
 - skill `leo-comms-write-team-messages`
+- skill `leo-ctpo-assign-issue`
+- skill `leo-ctpo-manager-onboard`
 
 Depends on: `leo-registry`
 
@@ -198,12 +183,19 @@ Depends on: no other module.
 
 ## `leo-ctpo` (role)
 
-Orchestrator: sizes changes (tier S/M/L), routes and briefs work, coordinates code review; assigns issues to roles and keeps the repo orchestrator in sync.
+Entry shell and tech lead: holds the session tools and permissions, sizes and routes the person's request, is the only outside-system caller, and coordinates code review and QA sign-off. Also hosts the adapter skills for outside tools (tracker, support inbox, error monitor, library docs).
 
-- agent `leo-ctpo`
 - agent `leo-entry`
-- skill `leo-ctpo-assign-issue`
-- skill `leo-ctpo-manager-onboard`
+- skill `leo-adapters-tracker`
+- skill `leo-adapters-support-inbox`
+- skill `leo-adapters-error-monitor`
+- skill `leo-adapters-linear`
+- skill `leo-adapters-intercom`
+- skill `leo-adapters-sentry`
+- skill `leo-adapters-launchdarkly`
+- skill `leo-adapters-context7`
+- skill `leo-adapters-slack`
+- skill `leo-adapters-airtable`
 
 Depends on: `leo-registry`
 

@@ -14,10 +14,6 @@
   },
   "modules": [
     {
-      "name": "leo-adapters",
-      "kind": "library"
-    },
-    {
       "name": "leo-admin",
       "kind": "library"
     },
@@ -292,11 +288,11 @@
     {
       "alias": "error-monitor",
       "type": "capability",
-      "plugin": "leo-adapters",
-      "module_kind": "library",
+      "plugin": "leo-ctpo",
+      "module_kind": "role",
       "target": "leo-adapters-error-monitor",
       "target_kind": "skill",
-      "target_path": "plugins/leo-adapters/skills/leo-adapters-error-monitor/SKILL.md",
+      "target_path": "plugins/leo-ctpo/skills/leo-adapters-error-monitor/SKILL.md",
       "need": "optional"
     },
     {
@@ -342,11 +338,11 @@
     {
       "alias": "library-docs",
       "type": "capability",
-      "plugin": "leo-adapters",
-      "module_kind": "library",
+      "plugin": "leo-ctpo",
+      "module_kind": "role",
       "target": "leo-adapters-context7",
       "target_kind": "skill",
-      "target_path": "plugins/leo-adapters/skills/leo-adapters-context7/SKILL.md",
+      "target_path": "plugins/leo-ctpo/skills/leo-adapters-context7/SKILL.md",
       "need": "optional"
     },
     {
@@ -514,9 +510,9 @@
       "type": "capability",
       "plugin": "leo-ctpo",
       "module_kind": "role",
-      "target": "leo-ctpo",
+      "target": "leo-entry",
       "target_kind": "agent",
-      "target_path": "plugins/leo-ctpo/agents/leo-ctpo.md",
+      "target_path": "plugins/leo-ctpo/agents/leo-entry.md",
       "need": "optional"
     },
     {
@@ -612,11 +608,11 @@
     {
       "alias": "support-inbox",
       "type": "capability",
-      "plugin": "leo-adapters",
-      "module_kind": "library",
+      "plugin": "leo-ctpo",
+      "module_kind": "role",
       "target": "leo-adapters-support-inbox",
       "target_kind": "skill",
-      "target_path": "plugins/leo-adapters/skills/leo-adapters-support-inbox/SKILL.md",
+      "target_path": "plugins/leo-ctpo/skills/leo-adapters-support-inbox/SKILL.md",
       "need": "optional"
     },
     {
@@ -642,11 +638,11 @@
     {
       "alias": "tracker",
       "type": "capability",
-      "plugin": "leo-adapters",
-      "module_kind": "library",
+      "plugin": "leo-ctpo",
+      "module_kind": "role",
       "target": "leo-adapters-tracker",
       "target_kind": "skill",
-      "target_path": "plugins/leo-adapters/skills/leo-adapters-tracker/SKILL.md",
+      "target_path": "plugins/leo-ctpo/skills/leo-adapters-tracker/SKILL.md",
       "need": "optional"
     },
     {
@@ -741,76 +737,6 @@
     }
   ],
   "skills": [
-    {
-      "name": "leo-adapters-airtable",
-      "description": "Use when a skill needs to read or change Airtable bases, tables or records with the Airtable REST API through `curl` and no Airtable MCP: the token, the endpoint per operation, and the permissions.",
-      "plugin": "leo-adapters",
-      "kind": "skill",
-      "path": "plugins/leo-adapters/skills/leo-adapters-airtable/SKILL.md"
-    },
-    {
-      "name": "leo-adapters-context7",
-      "description": "Use when current library or framework documentation is needed before writing code that uses it: the `ctx7` CLI commands that resolve a library id and fetch docs, with no Context7 MCP.",
-      "plugin": "leo-adapters",
-      "kind": "skill",
-      "path": "plugins/leo-adapters/skills/leo-adapters-context7/SKILL.md"
-    },
-    {
-      "name": "leo-adapters-error-monitor",
-      "description": "Use when a skill needs the repo's error-monitoring tool (grouped issues, events, resources) and must not name a vendor: this is the error monitor port, it defines the operations and picks the adapter by the repo's `Error monitoring` key.",
-      "plugin": "leo-adapters",
-      "kind": "skill",
-      "path": "plugins/leo-adapters/skills/leo-adapters-error-monitor/SKILL.md"
-    },
-    {
-      "name": "leo-adapters-intercom",
-      "description": "Use when the repo's `Support inbox` is Intercom and a support-inbox operation is needed: which Intercom CLI (`fin`) command serves each port operation, signing in with an access token, and the permissions.",
-      "plugin": "leo-adapters",
-      "kind": "skill",
-      "path": "plugins/leo-adapters/skills/leo-adapters-intercom/SKILL.md"
-    },
-    {
-      "name": "leo-adapters-launchdarkly",
-      "description": "Use when the repo uses LaunchDarkly feature flags and a flag must be read or changed: the `ldcli` commands, the helper scripts, the permissions, and why a progressive rollout does not fit a flag that carries a number.",
-      "plugin": "leo-adapters",
-      "kind": "skill",
-      "path": "plugins/leo-adapters/skills/leo-adapters-launchdarkly/SKILL.md"
-    },
-    {
-      "name": "leo-adapters-linear",
-      "description": "Use when the repo's `Tracker` is Linear and a tracker operation is needed: which `linear` CLI command serves each port operation, the helper scripts for recurring queries, and the permissions.",
-      "plugin": "leo-adapters",
-      "kind": "skill",
-      "path": "plugins/leo-adapters/skills/leo-adapters-linear/SKILL.md"
-    },
-    {
-      "name": "leo-adapters-sentry",
-      "description": "Use when the repo's `Error monitoring` is Sentry and an error-monitor operation is needed: the CLI and REST commands that serve each port operation, the helper scripts for recurring queries, and the permissions.",
-      "plugin": "leo-adapters",
-      "kind": "skill",
-      "path": "plugins/leo-adapters/skills/leo-adapters-sentry/SKILL.md"
-    },
-    {
-      "name": "leo-adapters-slack",
-      "description": "Use when a skill needs to read Slack channels or threads, search messages or post one, with the Slack Web API through `curl` and no Slack MCP: the token, the method per operation, and the permissions.",
-      "plugin": "leo-adapters",
-      "kind": "skill",
-      "path": "plugins/leo-adapters/skills/leo-adapters-slack/SKILL.md"
-    },
-    {
-      "name": "leo-adapters-support-inbox",
-      "description": "Use when a skill needs the repo's support inbox (conversations and help-center articles) and must not name a vendor: this is the support inbox port, it defines the operations and picks the adapter by the repo's `Support inbox` key.",
-      "plugin": "leo-adapters",
-      "kind": "skill",
-      "path": "plugins/leo-adapters/skills/leo-adapters-support-inbox/SKILL.md"
-    },
-    {
-      "name": "leo-adapters-tracker",
-      "description": "Use when a skill needs the repo's issue tracker (read or write issues, comments, projects, teams, statuses, labels) and must not name a vendor: this is the tracker port, it defines the operations and picks the adapter by the repo's `Tracker` key.",
-      "plugin": "leo-adapters",
-      "kind": "skill",
-      "path": "plugins/leo-adapters/skills/leo-adapters-tracker/SKILL.md"
-    },
     {
       "name": "leo-admin-preferences",
       "description": "Use when about to ask the user for a confirmation, approval, decision or next step, when ending a reply, or when choosing how much to check in before acting. Holds the plugin owner's personal working preferences; they apply only where this plugin is installed.",
@@ -973,6 +899,20 @@
       "path": "plugins/leo-comms/skills/leo-comms-write-team-messages/SKILL.md"
     },
     {
+      "name": "leo-ctpo-assign-issue",
+      "description": "Use when a set of issues or use-cases is owned by leo-ctpo: size each one, decide which role one layer below is responsible, load that role's lane before it acts, and verify each task is completed before reporting.",
+      "plugin": "leo-comms",
+      "kind": "skill",
+      "path": "plugins/leo-comms/skills/leo-ctpo-assign-issue/SKILL.md"
+    },
+    {
+      "name": "leo-ctpo-manager-onboard",
+      "description": "Use when the tech lead is stale (SessionStart says so), a repo's orchestrator changed, or Leo asks to layer his personal orchestrator on a repo's. Finds conflicts, asks how to resolve each, saves answers in the repo's `leo-` + `working-with-<repo>` skill.",
+      "plugin": "leo-comms",
+      "kind": "skill",
+      "path": "plugins/leo-comms/skills/leo-ctpo-manager-onboard/SKILL.md"
+    },
+    {
       "name": "leo-copywriter-copy-builder",
       "description": "Use when drafting new personal-site copy or a work note from a brief, when turning facts and a claim ledger into a first draft, or when applying accepted review findings to a draft. Not for judging existing copy; that is the copy reviewer.",
       "plugin": "leo-copywriter",
@@ -987,18 +927,74 @@
       "path": "plugins/leo-copywriter/skills/leo-copywriter-copy-reviewer/SKILL.md"
     },
     {
-      "name": "leo-ctpo-assign-issue",
-      "description": "Use when a set of issues or use-cases is owned by leo-ctpo: size each one, decide which role one layer below is responsible, load that role's lane before it acts, and verify each task is completed before reporting.",
+      "name": "leo-adapters-airtable",
+      "description": "Use when a skill needs to read or change Airtable bases, tables or records with the Airtable REST API through `curl` and no Airtable MCP: the token, the endpoint per operation, and the permissions.",
       "plugin": "leo-ctpo",
       "kind": "skill",
-      "path": "plugins/leo-ctpo/skills/leo-ctpo-assign-issue/SKILL.md"
+      "path": "plugins/leo-ctpo/skills/leo-adapters-airtable/SKILL.md"
     },
     {
-      "name": "leo-ctpo-manager-onboard",
-      "description": "Use when the tech lead is stale (SessionStart says so), a repo's orchestrator changed, or Leo asks to layer his personal orchestrator on a repo's. Finds conflicts, asks how to resolve each, saves answers in the repo's `leo-` + `working-with-<repo>` skill.",
+      "name": "leo-adapters-context7",
+      "description": "Use when current library or framework documentation is needed before writing code that uses it: the `ctx7` CLI commands that resolve a library id and fetch docs, with no Context7 MCP.",
       "plugin": "leo-ctpo",
       "kind": "skill",
-      "path": "plugins/leo-ctpo/skills/leo-ctpo-manager-onboard/SKILL.md"
+      "path": "plugins/leo-ctpo/skills/leo-adapters-context7/SKILL.md"
+    },
+    {
+      "name": "leo-adapters-error-monitor",
+      "description": "Use when a skill needs the repo's error-monitoring tool (grouped issues, events, resources) and must not name a vendor: this is the error monitor port, it defines the operations and picks the adapter by the repo's `Error monitoring` key.",
+      "plugin": "leo-ctpo",
+      "kind": "skill",
+      "path": "plugins/leo-ctpo/skills/leo-adapters-error-monitor/SKILL.md"
+    },
+    {
+      "name": "leo-adapters-intercom",
+      "description": "Use when the repo's `Support inbox` is Intercom and a support-inbox operation is needed: which Intercom CLI (`fin`) command serves each port operation, signing in with an access token, and the permissions.",
+      "plugin": "leo-ctpo",
+      "kind": "skill",
+      "path": "plugins/leo-ctpo/skills/leo-adapters-intercom/SKILL.md"
+    },
+    {
+      "name": "leo-adapters-launchdarkly",
+      "description": "Use when the repo uses LaunchDarkly feature flags and a flag must be read or changed: the `ldcli` commands, the helper scripts, the permissions, and why a progressive rollout does not fit a flag that carries a number.",
+      "plugin": "leo-ctpo",
+      "kind": "skill",
+      "path": "plugins/leo-ctpo/skills/leo-adapters-launchdarkly/SKILL.md"
+    },
+    {
+      "name": "leo-adapters-linear",
+      "description": "Use when the repo's `Tracker` is Linear and a tracker operation is needed: which `linear` CLI command serves each port operation, the helper scripts for recurring queries, and the permissions.",
+      "plugin": "leo-ctpo",
+      "kind": "skill",
+      "path": "plugins/leo-ctpo/skills/leo-adapters-linear/SKILL.md"
+    },
+    {
+      "name": "leo-adapters-sentry",
+      "description": "Use when the repo's `Error monitoring` is Sentry and an error-monitor operation is needed: the CLI and REST commands that serve each port operation, the helper scripts for recurring queries, and the permissions.",
+      "plugin": "leo-ctpo",
+      "kind": "skill",
+      "path": "plugins/leo-ctpo/skills/leo-adapters-sentry/SKILL.md"
+    },
+    {
+      "name": "leo-adapters-slack",
+      "description": "Use when a skill needs to read Slack channels or threads, search messages or post one, with the Slack Web API through `curl` and no Slack MCP: the token, the method per operation, and the permissions.",
+      "plugin": "leo-ctpo",
+      "kind": "skill",
+      "path": "plugins/leo-ctpo/skills/leo-adapters-slack/SKILL.md"
+    },
+    {
+      "name": "leo-adapters-support-inbox",
+      "description": "Use when a skill needs the repo's support inbox (conversations and help-center articles) and must not name a vendor: this is the support inbox port, it defines the operations and picks the adapter by the repo's `Support inbox` key.",
+      "plugin": "leo-ctpo",
+      "kind": "skill",
+      "path": "plugins/leo-ctpo/skills/leo-adapters-support-inbox/SKILL.md"
+    },
+    {
+      "name": "leo-adapters-tracker",
+      "description": "Use when a skill needs the repo's issue tracker (read or write issues, comments, projects, teams, statuses, labels) and must not name a vendor: this is the tracker port, it defines the operations and picks the adapter by the repo's `Tracker` key.",
+      "plugin": "leo-ctpo",
+      "kind": "skill",
+      "path": "plugins/leo-ctpo/skills/leo-adapters-tracker/SKILL.md"
     },
     {
       "name": "leo-dev-ex-add-skills-to-organization",
@@ -1591,15 +1587,8 @@
   ],
   "agents": [
     {
-      "name": "leo-ctpo",
-      "description": "Tech Lead / EM for code changes in the main session (org-wide orchestrator). Sizes each change (tier S, M, L), routes and briefs work to its direct-report modules, coordinates code review and QA sign-off, and proposes (never runs) the e2e run. Devops/infrastructure and releases go to the `platform-operator` dependency. What each module provides is in the composition root. Trivial edits are done directly or by the cheap model.",
-      "plugin": "leo-ctpo",
-      "kind": "agent",
-      "path": "plugins/leo-ctpo/agents/leo-ctpo.md"
-    },
-    {
       "name": "leo-entry",
-      "description": "Entry shell of a session: holds the session tools and permissions, sizes and routes the person's request by impersonating roles in-session, spawns reviewers and gates, and is the only caller of the outside-system ports. Never judges the domain itself, never writes outside its log, never bypasses a gate.",
+      "description": "Session entry shell and tech lead: holds the session tools and permissions, sizes and routes the person's request, is the only outside-system caller, and coordinates code review and QA sign-off. Judges the domain itself, logs every outside write, never bypasses a gate.",
       "plugin": "leo-ctpo",
       "kind": "agent",
       "path": "plugins/leo-ctpo/agents/leo-entry.md"
