@@ -23,6 +23,7 @@ Deliver a visual-design document with these sections, in order:
 4. **Layout** — grid, spacing scale, breakpoints and responsive behaviour.
 5. **Hierarchy** — visual weight, reading order and emphasis per surface.
 6. **Edge cases** — empty state, error state, loading state, disabled state, overflow behavior.
+7. **Icons** — icon tokens (name → SVG path/data), default icon per component type or state, sizing relative to cap height, spacing from adjacent text, accessible name (alt text) for icon-only controls, dark-mode and print overrides, monochrome vs multi-color rule.
 
 ## Consent boundary
 
@@ -34,12 +35,13 @@ Visual-design reviews of this skill's output produce one visual number, 0–100,
 
 | Dimension | Weight | What it covers |
 |---|---|---|
-| Surfaces | 20% | named surface types, elevation, background, border treatment |
-| Color | 25% | palette, roles (primary, surface, inverse, feedback), contrast ratios, dark-mode mapping |
-| Typography | 20% | type scale, font family, line height, wrapping, heading hierarchy |
-| Layout | 20% | grid, spacing scale, breakpoints, responsive behaviour |
-| Hierarchy | 10% | visual weight, reading order, emphasis per surface |
+| Surfaces | 18% | named surface types, elevation, background, border treatment |
+| Color | 22% | palette, roles (primary, surface, inverse, feedback), contrast ratios, dark-mode mapping |
+| Typography | 18% | type scale, font family, line height, wrapping, heading hierarchy |
+| Layout | 18% | grid, spacing scale, breakpoints, responsive behaviour |
+| Hierarchy | 9% | visual weight, reading order, emphasis per surface |
 | Edge cases | 5% | empty, error, loading, disabled states, overflow behavior |
+| Icons | 10% | icon tokens, defaults per component/state, sizing, spacing, alt text, dark-mode/print overrides, monochrome vs multi-color rule |
 
 Score = Σ weight × (dimension / 4 × 100), rounded. A dimension with nothing to judge scores 4, not n/a; a dimension that should exist and does not is a finding, not an exemption.
 
