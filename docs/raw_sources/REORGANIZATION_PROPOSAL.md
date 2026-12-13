@@ -82,7 +82,7 @@ Role: coder. Lives at `plugins/leo-coder-skills/skills/`
 |--------------|-------------|--------------|
 | `leo-install-prerequisites` | `leo-install-prerequisites` | Install missing repo prerequisites from templates; list first, never overwrite. |
 | `leo-agentic-manager-product-eng-extract-components` | `leo-agentic-manager-product-eng-extract-components` | Extract reusable components/leo-ui-designer tokens from app; setup new library or audit existing. |
-| `leo-agentic-manager-product-pm-create-tracker-issue` | `leo-agentic-manager-product-pm-create-tracker-issue` | Author tracker issue in two parts (engineer + agent context); Linear MCP support. |
+| `leo-agentic-manager-product-product-ux-research-create-tracker-issue` | `leo-agentic-manager-product-product-ux-research-create-tracker-issue` | Author tracker issue in two parts (engineer + agent context); Linear MCP support. |
 | `leo-start-dev-servers` | `leo-start-dev-servers` | Start dev servers and Storybook for a worktree; env files, preflight, port management. |
 | `leo-agentic-manager-product-eng-coding-principles` | `leo-agentic-manager-product-eng-coding-principles` | OOP, architecture, simplicity, surgical-change rules. Design classes/layers, abstraction decisions. |
 | `leo-agentic-platform-git-flow-release` | `leo-agentic-platform-git-flow-release` | Git branching, rebasing, force-push, PRs, releases, worktrees, consent for shared branches. |
@@ -133,8 +133,8 @@ Role: orchestrator. Lives at `plugins/leo-orchestrator-skills/skills/`
 
 | SKILL.md name | Folder name | What it does |
 |--------------|-------------|--------------|
-| `leo-agentic-manager-product-pm-prd-to-tracker-work` | `leo-agentic-manager-product-pm-prd-to-tracker-work` | Turn PRD page into tracker milestones/issues; triage project issues against page version; build handoff. |
-| `leo-agentic-manager-product-pm-idea-to-prd` | `leo-agentic-manager-product-pm-idea-to-prd` | Turn product/marketing idea into PRD page with decisions tab; spec, code grounding, research, decide, communicate. |
+| `leo-agentic-manager-product-product-ux-research-prd-to-tracker-work` | `leo-agentic-manager-product-product-ux-research-prd-to-tracker-work` | Turn PRD page into tracker milestones/issues; triage project issues against page version; build handoff. |
+| `leo-agentic-manager-product-product-ux-research-idea-to-prd` | `leo-agentic-manager-product-product-ux-research-idea-to-prd` | Turn product/marketing idea into PRD page with decisions tab; spec, code grounding, research, decide, communicate. |
 | `leo-orchestrator-playbook-steps-steps` | `leo-orchestrator-playbook-steps-steps` | Long steps the orchestrator agent points to: tier L, e2e, CI, git, agent budget, review, tiers, plan-route-brief. |
 | `leo-orchestrator-sync-personal-personal` | `leo-orchestrator-sync-personal-personal` | Layer personal orchestrator on a repo's orchestrator; find conflicts, ask resolution, save answers. |
 | `leo-dev-ex-skill-policy-exec-refactor` | `leo-dev-ex-skill-policy-exec-refactor` | Refactor skills into policy/exec pattern: SKILL.md = policy, references/scripts = mechanics. Corpus audit, script extraction plan, refactor execution. |

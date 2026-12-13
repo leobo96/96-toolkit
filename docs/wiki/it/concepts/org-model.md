@@ -5,7 +5,7 @@ i sedici plugin formano una piccola software house a stella in cui ogni ruolo ri
 ```mermaid
 flowchart TD
     req[("Richiesta feature o bugfix")] --> entry[("Entry shell = tech lead")]
-    entry --> pm["leo-pm requisiti"]
+    entry --> pm["leo-ux-researcher requisiti"]
     entry --> qa["QA"]
     entry --> sec["Sicurezza"]
     entry --> plat["Piattaforma"]
@@ -15,6 +15,6 @@ flowchart TD
 
 - i collaboratori non si conoscono tra loro e non si scambiano lavoro direttamente
 - ogni handoff passa attraverso il manager-product, ossia l'entry shell
-- leo-pm raccoglie i requisiti con un'intervista e restituisce PRD e lavoro sul tracker
+- leo-ux-researcher raccoglie i requisiti con un'intervista e restituisce PRD e lavoro sul tracker
 - dopo i requisiti l'artefatto va a QA, poi sicurezza, poi piattaforma per lo ship gate
 - i bugfix bypassano il manager-product e vanno direttamente a QA

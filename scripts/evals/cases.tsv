@@ -55,12 +55,12 @@ leo-product	leo-agentic-manager-product-eng-security-rules	review this endpoint 
 leo-product	leo-agentic-manager-product-eng-serverless-backend	write a Lambda entry point with a Hono route and a DynamoDB repository using query not scan	what is the opposite of up?
 leo-product	leo-agentic-manager-product-eng-storybook-rules	write Storybook stories for this component with a shadcn wrapper and test providers	what is a verb?
 leo-product	leo-agentic-manager-product-eng-typescript-rules	review this TypeScript for comment style, money fields and enum-like unions	how many seconds in an hour?
-leo-product	leo-agentic-manager-product-pm-create-tracker-issue	author a tracker issue in two parts, engineer view then agent context, for adding CSV export	what is the capital of Egypt?
-leo-product	leo-agentic-manager-product-pm-email-practices	decide our product email strategy: transactional catalog, lifecycle emails and compliance	what is the chemical formula for water?
-leo-product	leo-agentic-manager-product-pm-idea-to-prd	turn this pricing idea into a spec and a PRD page with a decisions tab	what is the opposite of fast?
-leo-product	leo-agentic-manager-product-pm-plg	design a product-led growth strategy for our new invite feature	what is a triangle with equal sides called?
-leo-product	leo-agentic-manager-product-pm-prd-to-tracker-work	turn this PRD page into milestones, macro issues and sub-issues in the tracker	what is the past tense of run?
-leo-product	leo-agentic-manager-product-pm-reviewer	review this PRD for quality and acceptance criteria clarity	what is 9 plus 10?
+leo-product	leo-agentic-manager-product-product-ux-research-create-tracker-issue	author a tracker issue in two parts, engineer view then agent context, for adding CSV export	what is the capital of Egypt?
+leo-product	leo-agentic-manager-product-product-ux-research-email-practices	decide our product email strategy: transactional catalog, lifecycle emails and compliance	what is the chemical formula for water?
+leo-product	leo-agentic-manager-product-product-ux-research-idea-to-prd	turn this pricing idea into a spec and a PRD page with a decisions tab	what is the opposite of fast?
+leo-product	leo-agentic-manager-product-product-ux-research-plg	design a product-led growth strategy for our new invite feature	what is a triangle with equal sides called?
+leo-product	leo-agentic-manager-product-product-ux-research-prd-to-tracker-work	turn this PRD page into milestones, macro issues and sub-issues in the tracker	what is the past tense of run?
+leo-product	leo-agentic-manager-product-product-ux-research-reviewer	review this PRD for quality and acceptance criteria clarity	what is 9 plus 10?
 leo-qa	leo-agentic-qa-ci-failure-fixer	CI is failing on my PR, diagnose each failing shard and fix the new failures	what is the capital of Kenya?
 leo-qa	leo-agentic-qa-debug-bug-fix-verification	fix this bug: the total shows NaN when the cart is empty, and prove it is fixed	what color is the sky?
 leo-qa	leo-agentic-qa-journey-walk	walk every persona through the purchase and redeem flow on the deployed stage	what is 3 cubed?
@@ -91,5 +91,5 @@ leo-repo-adapters	leo-repo-adapters-launchdarkly	I need to change a LaunchDarkly
 leo-repo-adapters	leo-agentic-manager-entry-port-library-docs	I need current Next.js docs before writing code: which commands resolve the library id and fetch the docs?	name the capital of Peru
 leo-repo-adapters	leo-repo-adapters-slack	I need to read a Slack thread and post a reply without the Slack MCP: which script and method serve it?	name the capital of Peru
 leo-repo-adapters	leo-repo-adapters-airtable	I need to list the records of an Airtable table without the Airtable MCP: which script and endpoint serve it?	name the capital of Peru
-leo-product	leo-agentic-manager-product-pm-init-product-context	initialize the PRODUCT.md context for this site before we redesign it - audience, surfaces and modes, proof ledger, anti-goals	review this landing page and score it, and rewrite the hero copy
+leo-product	leo-agentic-manager-product-product-ux-research-init-product-context	initialize the PRODUCT.md context for this site before we redesign it - audience, surfaces and modes, proof ledger, anti-goals	review this landing page and score it, and rewrite the hero copy
 leo-visual	leo-repo-visual-init-design-context	initialize DESIGN.md for this app from the existing CSS tokens, with named rules and validated contrast pairings	critique this slide deck and tell me if it ships

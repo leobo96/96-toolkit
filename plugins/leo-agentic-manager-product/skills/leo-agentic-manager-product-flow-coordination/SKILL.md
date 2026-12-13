@@ -13,7 +13,7 @@ The ten steps, in order:
 
 | Step | Role | Input (brief) | Output (report + artifact) |
 |------|------|---------------|---------------------------|
-| 1. Specs | leo-pm | idea / bugfix request | decided PRD page |
+| 1. Specs | leo-ux-researcher | idea / bugfix request | decided PRD page |
 | 2. Specs review | leo-pm-reviewer | PRD page | scored PRD audit report |
 | 3. Visual-design completeness check | leo-ui-designer-reviewer | PRD + spec completeness bar | completeness verdict |
 | 4. Design canvas | leo-ui-designer | PRD + completeness verdict | canvas spec |

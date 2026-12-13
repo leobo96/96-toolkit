@@ -5,7 +5,7 @@ il team di prodotto decide e costruisce le funzionalità, ma il product flow olt
 ```mermaid
 flowchart LR
     subgraph Flow ["Product flow - solo requisiti"]
-        R1[("leo-pm requisiti intervista")]
+        R1[("leo-ux-researcher requisiti intervista")]
     end
     QA[("QA gate")]
     SEC[("Security gate")]

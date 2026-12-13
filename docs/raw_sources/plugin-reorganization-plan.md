@@ -27,20 +27,20 @@ Deleted or emptied: `leo-orchestrator-review`, `leo-orchestrator-plan` (replaced
 
 | Role | Agent file |
 |---|---|
-| leo-pm | `plugins/leo-agentic-manager-product/agents/leo-pm.md` |
+| leo-ux-researcher | `plugins/leo-agentic-manager-product/agents/leo-ux-researcher.md` |
 | leo-ui-designer | `plugins/leo-agentic-manager-product/agents/leo-ui-designer.md` |
 | leo-ui-designer-reviewer | `plugins/leo-agentic-manager-product/agents/leo-ui-designer-reviewer.md` |
 | leo-eng | `plugins/leo-agentic-manager-product/agents/leo-eng.md` |
 | leo-eng-reviewer | `plugins/leo-agentic-manager-product/agents/leo-eng-reviewer.md` |
-| leo-head-of-product | `plugins/leo-agentic-manager-product/agents/leo-head-of-product.md` (impersonates leo-pm, leo-ui-designer, leo-ui-designer-reviewer, leo-eng, leo-eng-reviewer) |
+| leo-head-of-product | `plugins/leo-agentic-manager-product/agents/leo-head-of-product.md` (impersonates leo-ux-researcher, leo-ui-designer, leo-ui-designer-reviewer, leo-eng, leo-eng-reviewer) |
 
 ## Skill rename mapping
 
 | From | To |
 |---|---|
-| leo-product-idea-to-prd | leo-agentic-manager-product-pm-idea-to-prd |
-| leo-prd-to-tracker-work | leo-agentic-manager-product-pm-prd-to-tracker-work |
-| leo-create-tracker-issue | leo-agentic-manager-product-pm-create-tracker-issue |
+| leo-product-idea-to-prd | leo-agentic-manager-product-product-ux-research-idea-to-prd |
+| leo-prd-to-tracker-work | leo-agentic-manager-product-product-ux-research-prd-to-tracker-work |
+| leo-create-tracker-issue | leo-agentic-manager-product-product-ux-research-create-tracker-issue |
 | leo-leo-design-canvas-spec | leo-agentic-manager-product-design-canvas-spec |
 | leo-ui-motion-rules | leo-agentic-manager-product-design-ui-motion-rules |
 | leo-ui-prototype-leo-design | leo-agentic-manager-product-design-ui-prototype-design |
@@ -110,7 +110,7 @@ Deleted or emptied: `leo-orchestrator-review`, `leo-orchestrator-plan` (replaced
 - `tests/lib.sh` — `SKILL_PLUGINS` array
 - `docs/raw_sources/plugin-reorganization-plan.md` — this file (skill → plugin mapping table)
 - `docs/raw_sources/skills.md` — skill phase groups and role annotations; every skill name listed
-- Agent files — `plugins/leo-ctpo/agents/leo-ctpo.md` (was `leo-orchestrator-plan.md`), new `plugins/leo-agentic-manager-product/agents/{leo-pm,leo-ui-designer,leo-ui-designer-reviewer,leo-eng,leo-eng-reviewer,leo-head-of-product}.md`
+- Agent files — `plugins/leo-ctpo/agents/leo-ctpo.md` (was `leo-orchestrator-plan.md`), new `plugins/leo-agentic-manager-product/agents/{leo-ux-researcher,leo-ui-designer,leo-ui-designer-reviewer,leo-eng,leo-eng-reviewer,leo-head-of-product}.md`
 - Shared-command alias files under `plugins/leo-admin-commands/commands/`
 
 ## Verification

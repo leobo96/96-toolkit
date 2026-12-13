@@ -10,7 +10,7 @@ flowchart TD
     subgraph RouteTo ["Instrada a"]
         direction TB
         MP[("Manager<br/>Prodotto")]:::route
-        LPM[("leo-pm<br/>solo intervista<br/>requisiti")]:::route
+        LPM[("leo-ux-researcher<br/>solo intervista<br/>requisiti")]:::route
         QA[("QA")]:::route
         SEC[("Sicurezza")]:::route
         DOC[("Doc")]:::route

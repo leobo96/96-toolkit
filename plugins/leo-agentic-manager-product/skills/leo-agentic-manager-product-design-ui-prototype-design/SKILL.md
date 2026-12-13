@@ -115,7 +115,7 @@ still open. They do not get answered just because a new round started.
 
 
 ## Deciding between variants
-When the team must pick between variants, run the vote loop in `references/vote-loop.md` (its vote capture is in `references/capture-vote.md`): one canvas for every variant and the decided flow, one vote page for every choice, per batch of surfaces until the `Decision page name` page shows every screen the build issues need. It sits between `leo-agentic-manager-product-pm-idea-to-prd` (the PRD with decided rules) and `leo-agentic-manager-product-pm-prd-to-tracker-work` (the build issues).
+When the team must pick between variants, run the vote loop in `references/vote-loop.md` (its vote capture is in `references/capture-vote.md`): one canvas for every variant and the decided flow, one vote page for every choice, per batch of surfaces until the `Decision page name` page shows every screen the build issues need. It sits between `leo-agentic-manager-product-product-ux-research-idea-to-prd` (the PRD with decided rules) and `leo-agentic-manager-product-product-ux-research-prd-to-tracker-work` (the build issues).
 
 ## Also covers
 - **Design references:** When asked for reference designs for a UI element or screen: read `references/design-refs.md`.

@@ -62,7 +62,7 @@
       "lane": "product-ideate",
       "col": 1,
       "type": "backend",
-      "label": "leo-agentic-manager-product-pm-idea-to-prd",
+      "label": "leo-agentic-manager-product-product-ux-research-idea-to-prd",
       "sublabel": "PRD + decisions",
       "width": 151
     },
@@ -71,7 +71,7 @@
       "lane": "product-ideate",
       "col": 2,
       "type": "backend",
-      "label": "leo-agentic-manager-product-pm-prd-to-tracker-work",
+      "label": "leo-agentic-manager-product-product-ux-research-prd-to-tracker-work",
       "sublabel": "Milestones, sub-issues",
       "width": 151
     },

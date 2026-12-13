@@ -6,7 +6,7 @@ il tech lead è l'agente predefinito di ogni sessione, dimensione e smista ogni 
 flowchart TD
     req[("Richiesta feature o bugfix")] --> entry[("Entry shell")]
     entry --> pm["Manager product"]
-    entry --> lpm["leo-pm requisiti"]
+    entry --> lpm["leo-ux-researcher requisiti"]
     entry --> qa["QA"]
     entry --> sec["Sicurezza"]
     qa --> doc[("Doc")]

@@ -17,8 +17,8 @@ Mapping each flowchart use-case step to the skill that covers it, and identifyin
 | Step | Flowchart node | Skill | Status | Notes |
 |---|---|---|---|---|
 | Entry points | Ideate · fix · maintain | — | — | External trigger, not a skill |
-| PRD creation | `leo-agentic-manager-product-pm-idea-to-prd` | `leo-agentic-manager-product-pm-idea-to-prd` | COVERED | From marketing idea to decided PRD page |
-| Tracker work | `leo-agentic-manager-product-pm-prd-to-tracker-work` | `leo-agentic-manager-product-pm-prd-to-tracker-work` | COVERED | PRD page → milestones, sub-issues |
+| PRD creation | `leo-agentic-manager-product-product-ux-research-idea-to-prd` | `leo-agentic-manager-product-product-ux-research-idea-to-prd` | COVERED | From marketing idea to decided PRD page |
+| Tracker work | `leo-agentic-manager-product-product-ux-research-prd-to-tracker-work` | `leo-agentic-manager-product-product-ux-research-prd-to-tracker-work` | COVERED | PRD page → milestones, sub-issues |
 
 **Gap:** None in Ideate & Plan.
 

@@ -32,4 +32,4 @@ Rules that hold whichever provider it is:
 - Test render functions with snapshots or assertions on the HTML and the text part; test the send path with a fake provider; test webhook handlers with signed fixtures, including a repeated and a late event.
 - Never send to real addresses from tests or non-production stages; route them to a sandbox address or a capture inbox.
 
-What to send, copy and compliance live in `leo-agentic-manager-product-pm-email-practices`.
+What to send, copy and compliance live in `leo-agentic-manager-product-product-ux-research-email-practices`.

@@ -5,7 +5,7 @@ Il team prodotto è dove le funzionalità vengono decise e costruite. Il PM racc
 ```mermaid
 flowchart LR
     subgraph Flow ["Flusso prodotto — solo requisiti (nessun agente di esecuzione ancora)"]
-        R1[("leo-pm<br/>intervista<br/>requisiti")]:::step
+        R1[("leo-ux-researcher<br/>intervista<br/>requisiti")]:::step
     end
 
     QA[("Gate QA")]:::gate
@@ -23,4 +23,4 @@ flowchart LR
 - ruoli: PM (requisiti, PRD, tracker), PM review (qualità PRD, punteggi P0-P3), Designer (canvas, prototipi, journey, animazione, UX), Design review, Prototypes, Engineer (backend e frontend), Eng review
 - i ruoli non si conoscono: citano solo alias di intento e riferiscono solo al tech lead, nessun passaggio diretto tra loro
 - designer, ingegnere e i loro revisori esistono come ruoli, ma nessun agente è assegnato a eseguire il flusso prodotto completo (design → prototipo → codice → revisione)
-- l'entry shell (manager-product) instrada i requisiti a leo-pm, poi passa l'artefatto a QA → sicurezza → platform
+- l'entry shell (manager-product) instrada i requisiti a leo-ux-researcher, poi passa l'artefatto a QA → sicurezza → platform

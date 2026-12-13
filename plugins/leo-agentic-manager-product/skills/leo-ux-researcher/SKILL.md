@@ -9,7 +9,7 @@ allowed-tools: ''
 
 This skill merges the product manager (decides scope, priorities and trade-offs:
 idea → decided PRD → tracker work) and the UX researcher (gathers user insight
-and usability evidence). It is the rename of `leo-pm` / `leo-agent-pm`. Never
+and usability evidence). It is the rename of `leo-ux-researcher` / `leo-agent-pm`. Never
 writes production code and never dispatches the designer or the coder directly
 — hands implementation and design work to the lead that dispatched it.
 

@@ -254,7 +254,7 @@ flowchart LR
 
 Every module is one of three kinds, declared in its `modules.md` heading — that heading is the one home of the classification:
 
-- **Role** (`leo-agentic-manager-entry`, `leo-agentic-manager-product`, `leo-agentic-qa`, `leo-agentic-security`, `leo-agentic-platform`, `leo-repo-prod-ops`, `leo-repo-dev-ex`): **the agent is the interface**. A capability alias into a role module names the intent and resolves to the role's agent, never to one of its skills; the skills are the role's private implementation, reached through the lanes the agent file declares (intent → skill, so the role picks its own lane). The agent file is the contract — scope, lanes, prohibitions, report, handoff. `leo-agentic-manager-product` is the multi-agent case: it has no single facade, the interface is the sub-role's agent (`leo-pm`, `leo-ui-designer`, `leo-eng`, and their reviewers).
+- **Role** (`leo-agentic-manager-entry`, `leo-agentic-manager-product`, `leo-agentic-qa`, `leo-agentic-security`, `leo-agentic-platform`, `leo-repo-prod-ops`, `leo-repo-dev-ex`): **the agent is the interface**. A capability alias into a role module names the intent and resolves to the role's agent, never to one of its skills; the skills are the role's private implementation, reached through the lanes the agent file declares (intent → skill, so the role picks its own lane). The agent file is the contract — scope, lanes, prohibitions, report, handoff. `leo-agentic-manager-product` is the multi-agent case: it has no single facade, the interface is the sub-role's agent (`leo-ux-researcher`, `leo-ui-designer`, `leo-eng`, and their reviewers).
 - **Library** (`leo-repo-shared`, `leo-agentic-librarian`, `leo-repo-adapters`, `leo-agentic-copywriter`, `leo-repo-visual`, `leo-repo-admin`): no agent facade, fake or otherwise. The interface is the skill or port an alias names — a procedure to load, a port to call, a command to invoke — and a capability alias into a library module resolves to that skill.
 - **Enforced** (`leo-repo-guardians`): hooks and lint rules that act on their own. It exposes nothing to call, no alias resolves into it, and it names no other plugin.
 
@@ -279,7 +279,7 @@ flowchart TB
     end
 
     subgraph T3P ["Tier 3 — Product Team (via lead)"]
-        PM[("leo-pm<br/>idea → PRD → tracker")]:::t3
+        PM[("leo-ux-researcher<br/>idea → PRD → tracker")]:::t3
         D[("leo-ui-designer<br/>canvas, motion, prototype")]:::t3
         C[("leo-eng<br/>backend & frontend code")]:::t3
     end
@@ -332,18 +332,18 @@ The repo's roles follow a tiered organigram. Every role is separate. `leo-agenti
 
 | Sub-team | Roles |
 |----------|-------|
-| PM | `leo-pm`, `leo-pm-reviewer` |
+| PM | `leo-ux-researcher`, `leo-pm-reviewer` |
 | Design | `leo-ui-designer`, `leo-ui-designer-reviewer`, `leo-ui-designer-prototype-builder`, `leo-ui-designer-prototype-reviewer` |
 | Eng | `leo-eng`, `leo-eng-reviewer` |
 
-`leo-agentic-manager-entry` reaches each product role directly, one at a time — impersonating it by default, spawning it when a motivation applies — and each reports back to it. **Zero direct peer-to-peer edges** exist among product roles: leo-pm never dispatches leo-ui-designer, leo-eng never dispatches leo-ui-designer-reviewer, etc.
+`leo-agentic-manager-entry` reaches each product role directly, one at a time — impersonating it by default, spawning it when a motivation applies — and each reports back to it. **Zero direct peer-to-peer edges** exist among product roles: leo-ux-researcher never dispatches leo-ui-designer, leo-eng never dispatches leo-ui-designer-reviewer, etc.
 
 ## Product flow
 
 ```mermaid
 flowchart LR
     subgraph Flow ["Product flow — brief in, report + artifact out"]
-        S1["1. Specs<br/>leo-pm<br/>idea / bugfix → PRD"]:::step
+        S1["1. Specs<br/>leo-ux-researcher<br/>idea / bugfix → PRD"]:::step
         S2["2. Specs review<br/>leo-pm-reviewer<br/>PRD → audit report"]:::step
         S3["3. Visual-design completeness<br/>leo-ui-designer-reviewer<br/>PRD → completeness verdict"]:::step
         S4["4. Design canvas<br/>leo-ui-designer<br/>PRD → canvas spec"]:::step
@@ -355,7 +355,7 @@ flowchart LR
         S10["10. Ship gate<br/>QA → platform<br/>verdict → release"]:::step
     end
 
-    M[("Manager<br/>leo-pm +<br/>flow-coordination<br/>skill")]:::mgr
+    M[("Manager<br/>leo-ux-researcher +<br/>flow-coordination<br/>skill")]:::mgr
 
     M -->|writes brief| S1
     S1 -->|report + artifact| S2
@@ -387,7 +387,7 @@ The manager coordinates the product flow through the `leo-agentic-manager-produc
 
 | Step | Role | Input (brief) | Output (report + artifact) |
 |------|------|---------------|---------------------------|
-| 1. Specs | leo-pm | idea / bugfix request | decided PRD page |
+| 1. Specs | leo-ux-researcher | idea / bugfix request | decided PRD page |
 | 2. Specs review | leo-pm-reviewer | PRD page | scored PRD audit report |
 | 3. Visual-design completeness check | leo-ui-designer-reviewer | PRD + spec completeness bar | completeness verdict |
 | 4. Design canvas | leo-ui-designer | PRD + completeness verdict | canvas spec |
@@ -416,7 +416,7 @@ flowchart TD
     E[("Entry shell<br/>leo-agentic-manager-entry<br/>Tier 0 — sizes & routes")]:::entry
 
     subgraph RouteTo ["Routes to"]
-        MP[("manager-product<br/>leo-pm + flow-coordination")]:::route
+        MP[("manager-product<br/>leo-ux-researcher + flow-coordination")]:::route
         QA[("QA<br/>leo-agentic-qa<br/>sign-off gate")]:::route
         SEC[("Security<br/>leo-agentic-security<br/>sign-off gate")]:::route
         DOC[("Documentation<br/>leo-agentic-librarian<br/>builder/reviewer")]:::route
@@ -435,7 +435,7 @@ flowchart TD
     classDef route fill:#e8f5e9,stroke:#2e7d32,stroke-width:2px
 ```
 
-The entry flow is use-case driven: a new feature gets routed to the manager-product (leo-pm + flow-coordination skill), which runs the product flow above. A bugfix instead goes directly to QA, skipping the manager-product. Then comes QA (for features after specs-review), then Security, then Documentation — each a Tier 3 independent pillar reporting to the entry shell. The entry shell sizes the request (tier S, M or L), writes the brief for each step, and is the only outside-system caller.
+The entry flow is use-case driven: a new feature gets routed to the manager-product (leo-ux-researcher + flow-coordination skill), which runs the product flow above. A bugfix instead goes directly to QA, skipping the manager-product. Then comes QA (for features after specs-review), then Security, then Documentation — each a Tier 3 independent pillar reporting to the entry shell. The entry shell sizes the request (tier S, M or L), writes the brief for each step, and is the only outside-system caller.
 
 ## Sidecar reviewers
 
@@ -445,7 +445,7 @@ flowchart LR
     DR[("leo-ui-designer-reviewer<br/>sidecar oversight")]:::reviewer
     C[("leo-eng<br/>produces")]:::doer
     CR[("leo-eng-reviewer<br/>sidecar oversight")]:::reviewer
-    P[("leo-pm<br/>produces")]:::doer
+    P[("leo-ux-researcher<br/>produces")]:::doer
     PR[("leo-pm-reviewer<br/>sidecar oversight")]:::reviewer
 
     D -.->|spawned/fresh| DR

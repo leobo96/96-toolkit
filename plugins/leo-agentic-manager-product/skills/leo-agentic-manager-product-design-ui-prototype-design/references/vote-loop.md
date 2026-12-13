@@ -1,7 +1,7 @@
 
 # Deciding by vote: prototype, vote, decide, repeat
 
-One canvas holds every variant and the decided flow; one vote page holds every choice. The loop runs per batch of surfaces until the decision page shows every screen the build issues need. It sits between `leo-agentic-manager-product-pm-idea-to-prd` (the PRD with decided rules) and the build issues that `leo-agentic-manager-product-pm-prd-to-tracker-work` creates; the voting mechanics and the export to the repo come from the `UI decision skill`, which this skill drives and never duplicates.
+One canvas holds every variant and the decided flow; one vote page holds every choice. The loop runs per batch of surfaces until the decision page shows every screen the build issues need. It sits between `leo-agentic-manager-product-product-ux-research-idea-to-prd` (the PRD with decided rules) and the build issues that `leo-agentic-manager-product-product-ux-research-prd-to-tracker-work` creates; the voting mechanics and the export to the repo come from the `UI decision skill`, which this skill drives and never duplicates.
 
 Product work, done by the main session (no coders). Copy and issue text in `Issue language`.
 
@@ -35,7 +35,7 @@ Read the `capture-vote` reference before working on this topic.
 ## 5. Keep the tracker in step
 
 - After each batch, patch the leo-ui-designer issue: a "Voted decisions" table (surface, choice, one-line note) and "Still to vote" / "Still open". Keep the table contiguous: a blank line between rows splits it in two.
-- The leo-ui-designer work is closed by two sub-issues (load `leo-agentic-manager-product-pm-create-tracker-issue` first):
+- The leo-ui-designer work is closed by two sub-issues (load `leo-agentic-manager-product-product-ux-research-create-tracker-issue` first):
   - **Prototype**: done when the decision page shows every screen the build issues need, linked in Play and readable at 1440 and 390 px. A checklist of screens, ticked as batches land.
   - **Confirm**: blocked by Prototype. The owner walks the decision page and writes "ok"; then the votes are exported to `UI decisions folder` and `Design system doc` through the `UI decision skill`, in a draft PR to the base branch.
 - Labels (page and option names) are in `Copy language`; issue names are in `Issue language`. Both artifacts are private until the user shares them from the share control: say so whenever the owner has to open them.

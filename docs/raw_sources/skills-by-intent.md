@@ -11,13 +11,13 @@ listed under "Naming issues resolved". Regenerate it when skills are added, rena
 
 | I want to... | Skill |
 |---|---|
-| Turn a product or marketing idea into a PRD | `leo-agentic-manager-product-pm-idea-to-prd` |
-| Initialise a project's PRODUCT.md context layer | `leo-agentic-manager-product-pm-init-product-context` |
-| Turn a PRD into tracker work | `leo-agentic-manager-product-pm-prd-to-tracker-work` |
-| Write one tracker issue (engineer view, then agent context) | `leo-agentic-manager-product-pm-create-tracker-issue` |
-| Plan product-led growth for a feature | `leo-agentic-manager-product-pm-plg` |
-| Decide email strategy before building templates | `leo-agentic-manager-product-pm-email-practices` |
-| Review a PRD (checks, P0 to P3) | `leo-agentic-manager-product-pm-reviewer` |
+| Turn a product or marketing idea into a PRD | `leo-agentic-manager-product-product-ux-research-idea-to-prd` |
+| Initialise a project's PRODUCT.md context layer | `leo-agentic-manager-product-product-ux-research-init-product-context` |
+| Turn a PRD into tracker work | `leo-agentic-manager-product-product-ux-research-prd-to-tracker-work` |
+| Write one tracker issue (engineer view, then agent context) | `leo-agentic-manager-product-product-ux-research-create-tracker-issue` |
+| Plan product-led growth for a feature | `leo-agentic-manager-product-product-ux-research-plg` |
+| Decide email strategy before building templates | `leo-agentic-manager-product-product-ux-research-email-practices` |
+| Review a PRD (checks, P0 to P3) | `leo-agentic-manager-product-product-ux-research-reviewer` |
 
 ## Design
 
@@ -138,4 +138,4 @@ Rough order: preflight, then PR hygiene, then ship, with merge-gate and promote 
 - The satellite-app skill is `leo-agentic-platform-satellite-app-linking`, so it no longer collides with
   `leo-repo-shared-handoff` (a note for a human teammate). Its capability alias `satellite-app-handoff` is unchanged.
 - `leo-agentic-platform-hotfix` lives in `leo-platform` (it was `leo-repo-prod-ops-hotfix`); the `urgent-fix` alias moved with it. <!-- renames-skip -->
-- The PRD checks are folded into `leo-agentic-manager-product-pm-reviewer` (the former `-prd-review` skill is gone).
+- The PRD checks are folded into `leo-agentic-manager-product-product-ux-research-reviewer` (the former `-prd-review` skill is gone).
