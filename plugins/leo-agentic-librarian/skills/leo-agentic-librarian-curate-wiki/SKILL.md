@@ -77,3 +77,17 @@ Ogni pagina che spiega un flusso, una struttura, un'organizzazione o una relazio
 - **Non verificato:** affermazioni non riconducibili a fonti grezze o esterne, o `none`.
 - **Richieste esterne:** `none`.
 - **Bisogni aperti:** prossima pagina da rivedere, o `none`.
+
+## QA UI (ogni cambio di interfaccia)
+
+A ogni modifica che tocca l'interfaccia del viewer (template `wiki-spa.html`, script di build `leo-build-wiki-viewer.py`, layout CSS, o aggiunta/rimozione di una copia tradotta sotto `<Wiki directory>/<code>/`) verifica la UI **prima di dichiarare il lavoro finito**:
+
+1. Apri `<Wiki directory>/index.html` per ogni lingua (`it` e `en`) nel browser.
+2. Verifica che ogni pagina carichi senza rimanere bloccata su "Loading…".
+3. Verifica che il toggle linguistico sia presente e che cliccarlo apra l'altra lingua (`./<code>/index.html`).
+4. Verifica che i link interni risolvano (nessun link rotto verso pagine markdown o sezioni).
+5. Verifica che ogni pagina che spiega un concetto apra con un diagramma Mermaid e che il diagramma si renderizzi (non testo grezzo).
+6. Verifica che `lang` e `data-theme` siano corretti per ogni lingua (`lang="it"` / `lang="en"`, `data-theme="light"`).
+7. Se un cambio dell'interfaccia rompe uno qualsiasi di questi controlli, riporta `blocked` e non dichiarare il lavoro completato.
+
+Aggiungi l'esito di ogni controllo al report finale.
