@@ -88,6 +88,7 @@ A ogni modifica che tocca l'interfaccia del viewer (template `wiki-spa.html`, sc
 4. Verifica che i link interni risolvano (nessun link rotto verso pagine markdown o sezioni).
 5. Verifica che ogni pagina che spiega un concetto apra con un diagramma Mermaid e che il diagramma si renderizzi (non testo grezzo).
 6. Verifica che `lang` e `data-theme` siano corretti per ogni lingua (`lang="it"` / `lang="en"`, `data-theme="light"`).
-7. Se un cambio dell'interfaccia rompe uno qualsiasi di questi controlli, riporta `blocked` e non dichiarare il lavoro completato.
+7. Verifica che il toggle linguistico punti al percorso corretto: da `<lang>/index.html` deve aprire `../<altro-lang>/index.html`, mai `<lang>/<altro-lang>/index.html` (che dà 404).
+8. Se un cambio dell'interfaccia rompe uno qualsiasi di questi controlli, riporta `blocked` e non dichiarare il lavoro completato.
 
 Aggiungi l'esito di ogni controllo al report finale.

@@ -373,7 +373,7 @@ async function buildNav() {
     switcher.setAttribute("aria-label", LABELS.language + ": " + LANG_CONFIG.names[next]);
     switcher.addEventListener("click", () => {
       try { localStorage.setItem("wiki-lang", next); } catch {}
-      location.href = "./" + next + "/index.html";
+      location.href = "../" + next + "/index.html";
     });
     tools.appendChild(switcher);
   }
