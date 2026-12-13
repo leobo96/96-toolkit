@@ -1234,14 +1234,14 @@
     },
     {
       "name": "leo-agentic-security-pre-launch-sweep",
-      "description": "Use when a release or a security-relevant change needs a security sweep before ship: ownership checks, headers and CORS, personal data in logs and telemetry, dependencies and secrets, integration spot-checks, listing what needs a deployed stage or a human.",
+      "description": "\"Use when a release or a security-relevant change needs a security sweep before ship: ownership checks, headers and CORS, personal data in logs and telemetry, dependencies and secrets, integration spot-checks, listing what needs a deployed stage or a human.\"",
       "plugin": "leo-agentic-security",
       "kind": "skill",
       "path": "plugins/leo-agentic-security/skills/leo-agentic-security-pre-launch-sweep/SKILL.md"
     },
     {
       "name": "leo-agentic-security-sign-off",
-      "description": "Use when asked to sign off a PR or release for security before shipping to prod: independent verification that ownership, data, headers and dependency risks of the change were checked. Advisory gate that runs after QA sign-off.",
+      "description": "\"Use when asked to sign off a PR or release for security before shipping to prod: independent verification that ownership, data, headers and dependency risks of the change were checked. Advisory gate that runs after QA sign-off.\"",
       "plugin": "leo-agentic-security",
       "kind": "skill",
       "path": "plugins/leo-agentic-security/skills/leo-agentic-security-sign-off/SKILL.md"
@@ -1493,7 +1493,7 @@
     },
     {
       "name": "leo-repo-dev-ex-session-prompt-audit",
-      "description": "Use when auditing session logs for prompts the user always answers the same way, or making the orchestrator ask less: finds options accepted every time, manual approvals, one-word replies and hook denials, proposes silent defaults and applies the approved ones.",
+      "description": "\"Use when auditing session logs for prompts the user always answers the same way, or making the orchestrator ask less: finds options accepted every time, manual approvals, one-word replies and hook denials, proposes silent defaults and applies the approved ones.\"",
       "plugin": "leo-repo-dev-ex",
       "kind": "skill",
       "path": "plugins/leo-repo-dev-ex/skills/leo-repo-dev-ex-session-prompt-audit/SKILL.md"
@@ -1507,7 +1507,7 @@
     },
     {
       "name": "leo-repo-management-assign-issue",
-      "description": "Use when a set of issues or use-cases is owned by leo-agentic-manager-entry: size each one, decide which role one layer below is responsible, load that role's lane before it acts, and verify each task is completed before reporting.",
+      "description": "\"Use when a set of issues or use-cases is owned by leo-agentic-manager-entry: size each one, decide which role one layer below is responsible, load that role's lane before it acts, and verify each task is completed before reporting.\"",
       "plugin": "leo-repo-management",
       "kind": "skill",
       "path": "plugins/leo-repo-management/skills/leo-repo-management-assign-issue/SKILL.md"
@@ -1705,7 +1705,7 @@
     },
     {
       "name": "leo-design-prototype-reviewer",
-      "description": "Prototype-review hand: exercises interactive prototype artifacts and owns the whole usability score when a prototype exists — the rendered lens (H1, H2, H4, H6, H8; hierarchy, spacing, typography, surfaces) judged through the real states, plus Nielsen's behavioral heuristics (H3, H5, H7, H9, H10) and observable interaction behaviour. Judges the exercised prototype, never canvas boards; never judges code.",
+      "description": "Prototype-review hand: exercises interactive prototype artifacts and owns the whole usability score when a prototype exists — the rendered lens (H1, H2, H4, H6, H8; hierarchy, spacing, typography, surfaces) judged through the real states, plus Nielsen's behavioral heuristics (H3, H5, H7, H9, H10) and observable interaction behaviour. Judges the exercised prototype, never canvas boards; never judges code; composes U, V and the design score with the same arithmetic as the ui-design review.",
       "plugin": "leo-agentic-manager-product",
       "kind": "agent",
       "path": "plugins/leo-agentic-manager-product/agents/leo-design-prototype-reviewer.md"
