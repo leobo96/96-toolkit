@@ -186,7 +186,7 @@ Entry shell and tech lead: holds the session tools and permissions, sizes and ro
 - skill `leo-agentic-manager-entry-adapters-slack`
 - skill `leo-agentic-manager-entry-adapters-vocabulary`
 
-Depends on: none (independent; the composition root every other module depends on)
+Depends on: leo-agentic-manager-entry-template (port contracts for tracker, support-inbox, error-monitor, library-docs)
 
 ## `leo-agentic-manager-entry-template` (library)
 
@@ -199,6 +199,7 @@ Port contracts for outside systems: tracker, support-inbox, error-monitor, libra
 - skill `leo-agentic-manager-entry-port-vocabulary`
 
 Depends on: none
+Used by: leo-agentic-manager-entry (entry shell calls its port contracts through adapter skills)
 
 ## `leo-agentic-visual-designer` (role)
 
