@@ -19,6 +19,7 @@ SKILL_PLUGINS=(
   "$SRC/plugins/leo-agentic-platform"
   "$SRC/plugins/leo-agentic-manager-entry"
   "$SRC/plugins/leo-agentic-copywriter"
+  "$SRC/plugins/leo-agentic-visual-designer"
 )
 PASS=0; FAIL=0
 WORK="$(mktemp -d)"

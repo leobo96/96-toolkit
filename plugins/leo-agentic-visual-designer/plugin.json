@@ -1,0 +1,15 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "leo-agentic-visual-designer",
+  "version": "0.1.0",
+  "description": "Visual design team: leo-visual-designer-builder (builds visual designs from briefs) and leo-visual-designer-reviewer (adversarial critique and scoring).",
+  "author": {
+    "name": "Leo"
+  },
+  "license": "MIT",
+  "extensions": {
+    "com.nousresearch.hermes": {
+      "skills": "skills"
+    }
+  }
+}

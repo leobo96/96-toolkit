@@ -42,6 +42,10 @@
       "kind": "role"
     },
     {
+      "name": "leo-agentic-visual-designer",
+      "kind": "role"
+    },
+    {
       "name": "leo-repo-adapters",
       "kind": "library"
     },
@@ -1243,6 +1247,13 @@
       "path": "plugins/leo-agentic-security/skills/leo-agentic-security-sign-off/SKILL.md"
     },
     {
+      "name": "leo-agentic-visual-designer",
+      "description": "Use when asked to do visual design — surfaces, color, typography, layout and hierarchy — before implementation. Outputs a visual-design document, never source code.",
+      "plugin": "leo-agentic-visual-designer",
+      "kind": "skill",
+      "path": "plugins/leo-agentic-visual-designer/skills/leo-agentic-visual-designer/SKILL.md"
+    },
+    {
       "name": "leo-repo-adapters-airtable",
       "description": "Use when a skill needs to read or change Airtable bases, tables or records with the Airtable REST API through `curl` and no Airtable MCP: the token, the endpoint per operation, and the permissions.",
       "plugin": "leo-repo-adapters",
@@ -1761,6 +1772,20 @@
       "plugin": "leo-agentic-security",
       "kind": "agent",
       "path": "plugins/leo-agentic-security/agents/leo-security.md"
+    },
+    {
+      "name": "leo-visual-designer-builder",
+      "description": "Visual-design builder: produces visual designs — surfaces, color, typography, layout and hierarchy — from a brief. Outputs visual-design documents, never production code.",
+      "plugin": "leo-agentic-visual-designer",
+      "kind": "agent",
+      "path": "plugins/leo-agentic-visual-designer/agents/leo-visual-designer-builder.md"
+    },
+    {
+      "name": "leo-visual-designer-reviewer",
+      "description": "Visual-design reviewer: adversarial critique of visual designs — scores surfaces, finds defects, never grades its own work. Assumes the design is wrong until proven right.",
+      "plugin": "leo-agentic-visual-designer",
+      "kind": "agent",
+      "path": "plugins/leo-agentic-visual-designer/agents/leo-visual-designer-reviewer.md"
     }
   ]
 }

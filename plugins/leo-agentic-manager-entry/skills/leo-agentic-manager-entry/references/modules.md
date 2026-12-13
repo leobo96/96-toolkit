@@ -186,6 +186,16 @@ Entry shell and tech lead: holds the session tools and permissions, sizes and ro
 
 Depends on: none (independent; the composition root every other module depends on)
 
+## `leo-agentic-visual-designer` (role)
+
+Visual design team: leo-visual-designer-builder (builds visual designs from briefs) and leo-visual-designer-reviewer (adversarial critique and scoring). Linked to leo-agentic-visual-designer.
+
+- agent `leo-visual-designer-builder`
+- agent `leo-visual-designer-reviewer`
+- skill `leo-agentic-visual-designer`
+
+Depends on: none
+
 ## `leo-repo-adapters-vocabulary` (library)
 
 Adapter vocabulary for outside systems: adapter-specific concept keys (Linear project key, Sentry org slug, Intercom workspace id) that the repo binds to tools or values once, so each adapter skill works in any repo. Linked to leo-repo-adapters; leo-agentic-manager-entry remains the only caller of outside ports.

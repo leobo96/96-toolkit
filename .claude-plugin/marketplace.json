@@ -93,6 +93,12 @@
       "source": "./plugins/leo-repo-management",
       "description": "Management skills: issue assignment (leo-repo-management-assign-issue), role impersonation (leo-repo-management-impersonate-role), routing (leo-repo-management-routing), agent behavior rules (leo-repo-management-agent-behavior-rules).",
       "version": "0.1.0"
+    },
+    {
+      "name": "leo-agentic-visual-designer",
+      "source": "./plugins/leo-agentic-visual-designer",
+      "description": "Visual design team: leo-visual-designer-builder (builds visual designs from briefs) and leo-visual-designer-reviewer (adversarial critique and scoring).",
+      "version": "0.1.0"
     }
   ]
 }

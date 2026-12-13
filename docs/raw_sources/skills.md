@@ -126,9 +126,10 @@ Agents (preloaded skills per agent are in each plugin's `agents/` folder): `leo-
 | `leo-agentic-librarian-wiki-guidelines` | leo-agentic-librarian | Librarian (wiki guidelines) |
 | `leo-repo-management-assign-issue` | leo-comms | Tech Lead / EM |
 | `leo-agentic-librarian-docs-governance` | leo-agentic-librarian | Librarian (docs governance) |
-| `leo-agentic-manager-product-flow-coordination` | leo-agentic-manager-product | Product flow coordination |
-| `leo-agentic-copywriter-copy-builder` | leo-copywriter | Personal copy |
-| `leo-agentic-copywriter-copy-reviewer` | leo-copywriter | Personal copy |
+|| `leo-agentic-manager-product-flow-coordination` | leo-agentic-manager-product | Product flow coordination |
+|| `leo-agentic-copywriter-copy-builder` | leo-copywriter | Personal copy |
+|| `leo-agentic-copywriter-copy-reviewer` | leo-copywriter | Personal copy |
+|| `leo-agentic-visual-designer` | leo-agentic-visual-designer | leo-visual-designer-builder / leo-visual-designer-reviewer |
 
 Every command in `plugins/leo-repo-admin/commands/` is a thin alias of a skill. `leo-triage-sentry-nonprod` and `leo-triage-sentry-prod` alias `leo-repo-prod-ops-nonprod-error-triage` and `leo-repo-prod-ops-prod-error-triage`, `leo-add-skills-to-organization` and `leo-add-rule` alias `leo-repo-dev-ex-add-skills-to-organization` (the latter its add-one-rule mode). `leo-init-product` and `leo-init-design` alias `leo-agentic-manager-product-pm-init-product-context` and `leo-repo-visual-init-design-context`. `leo-triage-inbox` and `leo-triage-pr-comments` alias `leo-repo-prod-ops-triage-inbox` and `leo-repo-prod-ops-triage-pr-comments`. Commands that share their skill's name: `leo-curate-wiki`, `leo-hotfix`, `leo-ship`, `leo-promote`, `leo-backport`, `leo-retarget-branch`, `leo-create-tracker-issue`, `leo-extract-components`, `leo-scaffold-backend-module`, `leo-session-prompt-audit`, `leo-triage-dependabot`, `leo-find-enforcement-opportunities`.
 
