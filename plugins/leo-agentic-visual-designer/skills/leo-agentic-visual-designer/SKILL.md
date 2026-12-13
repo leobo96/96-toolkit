@@ -7,7 +7,11 @@ description: Use when asked to do visual design — surfaces, color, typography,
 
 Same layer as product-engineer (Layer 3 — Product, Designer, Coder). Part of the designer hand that product-engineer feeds; its review sub-skill is audited by the reviewer sidecar.
 
-Produce a **visual-design document** that an implementation skill can build from.
+## Scope
+
+In scope: visual design of a surface, flow or page — surfaces, color, typography, layout and hierarchy — expressed as a consumable visual-design document that an implementation skill can build from.
+
+Out of scope: CSS, Tailwind classes, React components, production code, implementation decisions. This skill never writes or reviews code. Code review belongs to the code reviewer. If the user wants the visual design turned into components, hand the document to the coder for implementation.
 
 ## Output shape
 
@@ -22,7 +26,33 @@ Deliver a visual-design document with these sections, in order:
 
 ## Consent boundary
 
-This skill writes visual-design documents only. It never edits application code. If the user wants the visual design turned into components, hand it to the coder (`leo-agentic-manager-product-eng-react-component-rules` or equivalent). Never do both in the same turn unless the user asks.
+This skill writes visual-design documents only. It never edits application code. Never do both design and implementation in the same turn unless the user asks.
+
+## Scoring system
+
+Visual-design reviews of this skill's output produce one visual number, 0–100, built from six dimensions. Each dimension scores 0–4: 4 genuinely excellent, nothing to add; 3 good, minor gaps; 2 partial, real gaps; 1 mostly failing; 0 absent.
+
+| Dimension | Weight | What it covers |
+|---|---|---|
+| Surfaces | 20% | named surface types, elevation, background, border treatment |
+| Color | 25% | palette, roles (primary, surface, inverse, feedback), contrast ratios, dark-mode mapping |
+| Typography | 20% | type scale, font family, line height, wrapping, heading hierarchy |
+| Layout | 20% | grid, spacing scale, breakpoints, responsive behaviour |
+| Hierarchy | 10% | visual weight, reading order, emphasis per surface |
+| Edge cases | 5% | empty, error, loading, disabled states, overflow behavior |
+
+Score = Σ weight × (dimension / 4 × 100), rounded. A dimension with nothing to judge scores 4, not n/a; a dimension that should exist and does not is a finding, not an exemption.
+
+Finding caps: a P0 or P1 finding caps its dimension at 2; a P2 caps at 3; P3 never caps.
+
+Caps and verdict:
+- Any P0: score capped at 59, verdict **Blocked**.
+- Approve with changes: no P0, but any P1, or score under 85.
+- Ship it: no P0 or P1 and score at least 85.
+
+Bands: 90–100 excellent, 75–89 good, 60–74 needs work, 0–59 poor or blocked. Never round up into a band.
+
+Independence: the reviewer never scores its own design or this session's design. The review runs in a spawned or fresh session, never the one that produced the document.
 
 ## References
 
