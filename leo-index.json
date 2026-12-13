@@ -26,6 +26,10 @@
       "kind": "role"
     },
     {
+      "name": "leo-agentic-manager-entry-template",
+      "kind": "library"
+    },
+    {
       "name": "leo-agentic-manager-product",
       "kind": "role"
     },
@@ -44,10 +48,6 @@
     {
       "name": "leo-agentic-visual-designer",
       "kind": "role"
-    },
-    {
-      "name": "leo-repo-adapters",
-      "kind": "library"
     },
     {
       "name": "leo-repo-admin",
@@ -262,11 +262,11 @@
     {
       "alias": "error-monitor",
       "type": "capability",
-      "plugin": "leo-agentic-manager-entry",
-      "module_kind": "role",
+      "plugin": "leo-agentic-manager-entry-template",
+      "module_kind": "library",
       "target": "leo-agentic-manager-entry-port-error-monitor",
       "target_kind": "skill",
-      "target_path": "plugins/leo-agentic-manager-entry/skills/leo-agentic-manager-entry-port-error-monitor/SKILL.md",
+      "target_path": "plugins/leo-agentic-manager-entry-template/skills/leo-agentic-manager-entry-port-error-monitor/SKILL.md",
       "need": "optional"
     },
     {
@@ -312,11 +312,11 @@
     {
       "alias": "library-docs",
       "type": "capability",
-      "plugin": "leo-agentic-manager-entry",
-      "module_kind": "role",
+      "plugin": "leo-agentic-manager-entry-template",
+      "module_kind": "library",
       "target": "leo-agentic-manager-entry-port-library-docs",
       "target_kind": "skill",
-      "target_path": "plugins/leo-agentic-manager-entry/skills/leo-agentic-manager-entry-port-library-docs/SKILL.md",
+      "target_path": "plugins/leo-agentic-manager-entry-template/skills/leo-agentic-manager-entry-port-library-docs/SKILL.md",
       "need": "optional"
     },
     {
@@ -462,21 +462,21 @@
     {
       "alias": "repo-vocabulary",
       "type": "knowledge",
-      "plugin": "leo-agentic-manager-entry",
-      "module_kind": "role",
+      "plugin": "leo-agentic-manager-entry-template",
+      "module_kind": "library",
       "target": "leo-agentic-manager-entry-port-vocabulary",
       "target_kind": "skill",
-      "target_path": "plugins/leo-agentic-manager-entry/skills/leo-agentic-manager-entry-port-vocabulary/SKILL.md",
+      "target_path": "plugins/leo-agentic-manager-entry-template/skills/leo-agentic-manager-entry-port-vocabulary/SKILL.md",
       "need": "required"
     },
     {
       "alias": "adapters-vocabulary",
       "type": "knowledge",
-      "plugin": "leo-repo-adapters",
-      "module_kind": "library",
-      "target": "leo-repo-adapters-vocabulary",
+      "plugin": "leo-agentic-manager-entry",
+      "module_kind": "role",
+      "target": "leo-agentic-manager-entry-adapters-vocabulary",
       "target_kind": "skill",
-      "target_path": "plugins/leo-repo-adapters/skills/leo-repo-adapters-vocabulary/SKILL.md",
+      "target_path": "plugins/leo-agentic-manager-entry/skills/leo-agentic-manager-entry-adapters-vocabulary/SKILL.md",
       "need": "optional"
     },
     {
@@ -512,61 +512,61 @@
     {
       "alias": "airtable",
       "type": "capability",
-      "plugin": "leo-repo-adapters",
-      "module_kind": "library",
-      "target": "leo-repo-adapters-airtable",
+      "plugin": "leo-agentic-manager-entry",
+      "module_kind": "role",
+      "target": "leo-agentic-manager-entry-adapters-airtable",
       "target_kind": "skill",
-      "target_path": "plugins/leo-repo-adapters/skills/leo-repo-adapters-airtable/SKILL.md",
+      "target_path": "plugins/leo-agentic-manager-entry/skills/leo-agentic-manager-entry-adapters-airtable/SKILL.md",
       "need": "optional"
     },
     {
       "alias": "intercom",
       "type": "capability",
-      "plugin": "leo-repo-adapters",
-      "module_kind": "library",
-      "target": "leo-repo-adapters-intercom",
+      "plugin": "leo-agentic-manager-entry",
+      "module_kind": "role",
+      "target": "leo-agentic-manager-entry-adapters-intercom",
       "target_kind": "skill",
-      "target_path": "plugins/leo-repo-adapters/skills/leo-repo-adapters-intercom/SKILL.md",
+      "target_path": "plugins/leo-agentic-manager-entry/skills/leo-agentic-manager-entry-adapters-intercom/SKILL.md",
       "need": "optional"
     },
     {
       "alias": "launchdarkly",
       "type": "capability",
-      "plugin": "leo-repo-adapters",
-      "module_kind": "library",
-      "target": "leo-repo-adapters-launchdarkly",
+      "plugin": "leo-agentic-manager-entry",
+      "module_kind": "role",
+      "target": "leo-agentic-manager-entry-adapters-launchdarkly",
       "target_kind": "skill",
-      "target_path": "plugins/leo-repo-adapters/skills/leo-repo-adapters-launchdarkly/SKILL.md",
+      "target_path": "plugins/leo-agentic-manager-entry/skills/leo-agentic-manager-entry-adapters-launchdarkly/SKILL.md",
       "need": "optional"
     },
     {
       "alias": "linear",
       "type": "capability",
-      "plugin": "leo-repo-adapters",
-      "module_kind": "library",
-      "target": "leo-repo-adapters-linear",
+      "plugin": "leo-agentic-manager-entry",
+      "module_kind": "role",
+      "target": "leo-agentic-manager-entry-adapters-linear",
       "target_kind": "skill",
-      "target_path": "plugins/leo-repo-adapters/skills/leo-repo-adapters-linear/SKILL.md",
+      "target_path": "plugins/leo-agentic-manager-entry/skills/leo-agentic-manager-entry-adapters-linear/SKILL.md",
       "need": "optional"
     },
     {
       "alias": "sentry",
       "type": "capability",
-      "plugin": "leo-repo-adapters",
-      "module_kind": "library",
-      "target": "leo-repo-adapters-sentry",
+      "plugin": "leo-agentic-manager-entry",
+      "module_kind": "role",
+      "target": "leo-agentic-manager-entry-adapters-sentry",
       "target_kind": "skill",
-      "target_path": "plugins/leo-repo-adapters/skills/leo-repo-adapters-sentry/SKILL.md",
+      "target_path": "plugins/leo-agentic-manager-entry/skills/leo-agentic-manager-entry-adapters-sentry/SKILL.md",
       "need": "optional"
     },
     {
       "alias": "slack",
       "type": "capability",
-      "plugin": "leo-repo-adapters",
-      "module_kind": "library",
-      "target": "leo-repo-adapters-slack",
+      "plugin": "leo-agentic-manager-entry",
+      "module_kind": "role",
+      "target": "leo-agentic-manager-entry-adapters-slack",
       "target_kind": "skill",
-      "target_path": "plugins/leo-repo-adapters/skills/leo-repo-adapters-slack/SKILL.md",
+      "target_path": "plugins/leo-agentic-manager-entry/skills/leo-agentic-manager-entry-adapters-slack/SKILL.md",
       "need": "optional"
     },
     {
@@ -652,11 +652,11 @@
     {
       "alias": "support-inbox",
       "type": "capability",
-      "plugin": "leo-agentic-manager-entry",
-      "module_kind": "role",
+      "plugin": "leo-agentic-manager-entry-template",
+      "module_kind": "library",
       "target": "leo-agentic-manager-entry-port-support-inbox",
       "target_kind": "skill",
-      "target_path": "plugins/leo-agentic-manager-entry/skills/leo-agentic-manager-entry-port-support-inbox/SKILL.md",
+      "target_path": "plugins/leo-agentic-manager-entry-template/skills/leo-agentic-manager-entry-port-support-inbox/SKILL.md",
       "need": "optional"
     },
     {
@@ -682,11 +682,11 @@
     {
       "alias": "tracker",
       "type": "capability",
-      "plugin": "leo-agentic-manager-entry",
-      "module_kind": "role",
+      "plugin": "leo-agentic-manager-entry-template",
+      "module_kind": "library",
       "target": "leo-agentic-manager-entry-port-tracker",
       "target_kind": "skill",
-      "target_path": "plugins/leo-agentic-manager-entry/skills/leo-agentic-manager-entry-port-tracker/SKILL.md",
+      "target_path": "plugins/leo-agentic-manager-entry-template/skills/leo-agentic-manager-entry-port-tracker/SKILL.md",
       "need": "optional"
     },
     {
@@ -841,39 +841,88 @@
       "path": "plugins/leo-agentic-manager-entry/skills/leo-agentic-manager-entry/SKILL.md"
     },
     {
-      "name": "leo-agentic-manager-entry-port-error-monitor",
-      "description": "\"Use when a skill needs the repo's error-monitoring tool (grouped issues, events, resources) and must not name a vendor: this is the error monitor port, it defines the operations and picks the adapter by the repo's `Error monitoring` key.\"",
+      "name": "leo-agentic-manager-entry-adapters-airtable",
+      "description": "Use when a skill needs to read or change Airtable bases, tables or records with the Airtable REST API through `curl` and no Airtable MCP: the token, the endpoint per operation, and the permissions.",
       "plugin": "leo-agentic-manager-entry",
       "kind": "skill",
-      "path": "plugins/leo-agentic-manager-entry/skills/leo-agentic-manager-entry-port-error-monitor/SKILL.md"
+      "path": "plugins/leo-agentic-manager-entry/skills/leo-agentic-manager-entry-adapters-airtable/SKILL.md"
+    },
+    {
+      "name": "leo-agentic-manager-entry-adapters-intercom",
+      "description": "Use when the repo's `Support inbox` is Intercom and a support-inbox operation is needed: which Intercom CLI (`fin`) command serves each port operation, signing in with an access token, and the permissions.",
+      "plugin": "leo-agentic-manager-entry",
+      "kind": "skill",
+      "path": "plugins/leo-agentic-manager-entry/skills/leo-agentic-manager-entry-adapters-intercom/SKILL.md"
+    },
+    {
+      "name": "leo-agentic-manager-entry-adapters-launchdarkly",
+      "description": "Use when the repo uses LaunchDarkly feature flags and a flag must be read or changed: the `ldcli` commands, the helper scripts, the permissions, and why a progressive rollout does not fit a flag that carries a number.",
+      "plugin": "leo-agentic-manager-entry",
+      "kind": "skill",
+      "path": "plugins/leo-agentic-manager-entry/skills/leo-agentic-manager-entry-adapters-launchdarkly/SKILL.md"
+    },
+    {
+      "name": "leo-agentic-manager-entry-adapters-linear",
+      "description": "Use when the repo's `Tracker` is Linear and a tracker operation is needed: which `linear` CLI command serves each port operation, the helper scripts for recurring queries, and the permissions.",
+      "plugin": "leo-agentic-manager-entry",
+      "kind": "skill",
+      "path": "plugins/leo-agentic-manager-entry/skills/leo-agentic-manager-entry-adapters-linear/SKILL.md"
+    },
+    {
+      "name": "leo-agentic-manager-entry-adapters-sentry",
+      "description": "Use when the repo's `Error monitoring` is Sentry and an error-monitor operation is needed: the CLI and REST commands that serve each port operation, the helper scripts for recurring queries, and the permissions.",
+      "plugin": "leo-agentic-manager-entry",
+      "kind": "skill",
+      "path": "plugins/leo-agentic-manager-entry/skills/leo-agentic-manager-entry-adapters-sentry/SKILL.md"
+    },
+    {
+      "name": "leo-agentic-manager-entry-adapters-slack",
+      "description": "Use when a skill needs to read Slack channels or threads, search messages or post one, with the Slack Web API through `curl` and no Slack MCP: the token, the method per operation, and the permissions.",
+      "plugin": "leo-agentic-manager-entry",
+      "kind": "skill",
+      "path": "plugins/leo-agentic-manager-entry/skills/leo-agentic-manager-entry-adapters-slack/SKILL.md"
+    },
+    {
+      "name": "leo-agentic-manager-entry-adapters-vocabulary",
+      "description": "Use when a skill or agent names an adapter-specific concept such as the Linear CLI command, the Sentry API endpoint, the Intercom access token, or any adapter-specific key, or when a key it needs is not defined in the adapter vocabulary.",
+      "plugin": "leo-agentic-manager-entry",
+      "kind": "skill",
+      "path": "plugins/leo-agentic-manager-entry/skills/leo-agentic-manager-entry-adapters-vocabulary/SKILL.md"
+    },
+    {
+      "name": "leo-agentic-manager-entry-port-error-monitor",
+      "description": "\"Use when a skill needs the repo's error-monitoring tool (grouped issues, events, resources) and must not name a vendor: this is the error monitor port, it defines the operations and picks the adapter by the repo's `Error monitoring` key.\"",
+      "plugin": "leo-agentic-manager-entry-template",
+      "kind": "skill",
+      "path": "plugins/leo-agentic-manager-entry-template/skills/leo-agentic-manager-entry-port-error-monitor/SKILL.md"
     },
     {
       "name": "leo-agentic-manager-entry-port-library-docs",
       "description": "\"Use when current library or framework documentation is needed before writing code that uses it: the `ctx7` CLI commands that resolve a library id and fetch docs, with no Context7 MCP.\"",
-      "plugin": "leo-agentic-manager-entry",
+      "plugin": "leo-agentic-manager-entry-template",
       "kind": "skill",
-      "path": "plugins/leo-agentic-manager-entry/skills/leo-agentic-manager-entry-port-library-docs/SKILL.md"
+      "path": "plugins/leo-agentic-manager-entry-template/skills/leo-agentic-manager-entry-port-library-docs/SKILL.md"
     },
     {
       "name": "leo-agentic-manager-entry-port-support-inbox",
       "description": "\"Use when a skill needs the repo's support inbox (conversations and help-center articles) and must not name a vendor: this is the support inbox port, it defines the operations and picks the adapter by the repo's `Support inbox` key.\"",
-      "plugin": "leo-agentic-manager-entry",
+      "plugin": "leo-agentic-manager-entry-template",
       "kind": "skill",
-      "path": "plugins/leo-agentic-manager-entry/skills/leo-agentic-manager-entry-port-support-inbox/SKILL.md"
+      "path": "plugins/leo-agentic-manager-entry-template/skills/leo-agentic-manager-entry-port-support-inbox/SKILL.md"
     },
     {
       "name": "leo-agentic-manager-entry-port-tracker",
       "description": "\"Use when a skill needs the repo's issue tracker (read or write issues, comments, projects, teams, statuses, labels) and must not name a vendor: this is the tracker port, it defines the operations and picks the adapter by the repo's `Tracker` key.\"",
-      "plugin": "leo-agentic-manager-entry",
+      "plugin": "leo-agentic-manager-entry-template",
       "kind": "skill",
-      "path": "plugins/leo-agentic-manager-entry/skills/leo-agentic-manager-entry-port-tracker/SKILL.md"
+      "path": "plugins/leo-agentic-manager-entry-template/skills/leo-agentic-manager-entry-port-tracker/SKILL.md"
     },
     {
       "name": "leo-agentic-manager-entry-port-vocabulary",
-      "description": "Use when a skill or agent names a repo-specific concept such as the base branch, tracker, error-monitoring tool, typecheck command or a policy key, or when a key it needs is not defined in the repo's CLAUDE.md.",
-      "plugin": "leo-agentic-manager-entry",
+      "description": "Use when a skill or agent names a repo-specific concept such as the base branch, tracker, error-monitoring tool, typecheck command or a policy key, or when a key it needs is not defined in the repo's CLAUDE.md. This plugin does not maintain its own concept table: it resolves every term through the adapter vocabulary (`leo-repo-adapters-vocabulary`), which is the single source of truth for repository terms used by the manager entry.",
+      "plugin": "leo-agentic-manager-entry-template",
       "kind": "skill",
-      "path": "plugins/leo-agentic-manager-entry/skills/leo-agentic-manager-entry-port-vocabulary/SKILL.md"
+      "path": "plugins/leo-agentic-manager-entry-template/skills/leo-agentic-manager-entry-port-vocabulary/SKILL.md"
     },
     {
       "name": "leo-agentic-manager-product-design-canvas-spec",
@@ -1266,55 +1315,6 @@
       "plugin": "leo-agentic-visual-designer",
       "kind": "skill",
       "path": "plugins/leo-agentic-visual-designer/skills/leo-agentic-visual-designer/SKILL.md"
-    },
-    {
-      "name": "leo-repo-adapters-airtable",
-      "description": "Use when a skill needs to read or change Airtable bases, tables or records with the Airtable REST API through `curl` and no Airtable MCP: the token, the endpoint per operation, and the permissions.",
-      "plugin": "leo-repo-adapters",
-      "kind": "skill",
-      "path": "plugins/leo-repo-adapters/skills/leo-repo-adapters-airtable/SKILL.md"
-    },
-    {
-      "name": "leo-repo-adapters-intercom",
-      "description": "Use when the repo's `Support inbox` is Intercom and a support-inbox operation is needed: which Intercom CLI (`fin`) command serves each port operation, signing in with an access token, and the permissions.",
-      "plugin": "leo-repo-adapters",
-      "kind": "skill",
-      "path": "plugins/leo-repo-adapters/skills/leo-repo-adapters-intercom/SKILL.md"
-    },
-    {
-      "name": "leo-repo-adapters-launchdarkly",
-      "description": "Use when the repo uses LaunchDarkly feature flags and a flag must be read or changed: the `ldcli` commands, the helper scripts, the permissions, and why a progressive rollout does not fit a flag that carries a number.",
-      "plugin": "leo-repo-adapters",
-      "kind": "skill",
-      "path": "plugins/leo-repo-adapters/skills/leo-repo-adapters-launchdarkly/SKILL.md"
-    },
-    {
-      "name": "leo-repo-adapters-linear",
-      "description": "Use when the repo's `Tracker` is Linear and a tracker operation is needed: which `linear` CLI command serves each port operation, the helper scripts for recurring queries, and the permissions.",
-      "plugin": "leo-repo-adapters",
-      "kind": "skill",
-      "path": "plugins/leo-repo-adapters/skills/leo-repo-adapters-linear/SKILL.md"
-    },
-    {
-      "name": "leo-repo-adapters-sentry",
-      "description": "Use when the repo's `Error monitoring` is Sentry and an error-monitor operation is needed: the CLI and REST commands that serve each port operation, the helper scripts for recurring queries, and the permissions.",
-      "plugin": "leo-repo-adapters",
-      "kind": "skill",
-      "path": "plugins/leo-repo-adapters/skills/leo-repo-adapters-sentry/SKILL.md"
-    },
-    {
-      "name": "leo-repo-adapters-slack",
-      "description": "Use when a skill needs to read Slack channels or threads, search messages or post one, with the Slack Web API through `curl` and no Slack MCP: the token, the method per operation, and the permissions.",
-      "plugin": "leo-repo-adapters",
-      "kind": "skill",
-      "path": "plugins/leo-repo-adapters/skills/leo-repo-adapters-slack/SKILL.md"
-    },
-    {
-      "name": "leo-repo-adapters-vocabulary",
-      "description": "Use when a skill or agent names an adapter-specific concept such as the Linear CLI command, the Sentry API endpoint, the Intercom access token, or any adapter-specific key, or when a key it needs is not defined in the adapter vocabulary.",
-      "plugin": "leo-repo-adapters",
-      "kind": "skill",
-      "path": "plugins/leo-repo-adapters/skills/leo-repo-adapters-vocabulary/SKILL.md"
     },
     {
       "name": "leo-repo-admin-preferences",
@@ -1732,13 +1732,6 @@
       "path": "plugins/leo-agentic-manager-product/agents/leo-pm-reviewer.md"
     },
     {
-      "name": "leo-ux-researcher",
-      "description": "Product lead: decides PRDs from ideas, turns PRDs into tracker work, creates tracker issues, and hands design and implementation needs to the lead that dispatched it. Never writes production code and never dispatches another product role directly.",
-      "plugin": "leo-agentic-manager-product",
-      "kind": "agent",
-      "path": "plugins/leo-agentic-manager-product/agents/leo-ux-researcher.md"
-    },
-    {
       "name": "leo-ui-designer-prototype-builder",
       "description": "Prototype-builder hand: builds interactive prototype artifacts from a canvas spec or requirements, scripted for heuristic review — the flows and states that make Nielsen's behavioral heuristics judgeable. Throwaway artifact code, never production code.",
       "plugin": "leo-agentic-manager-product",
@@ -1765,6 +1758,13 @@
       "plugin": "leo-agentic-manager-product",
       "kind": "agent",
       "path": "plugins/leo-agentic-manager-product/agents/leo-ui-designer.md"
+    },
+    {
+      "name": "leo-ux-researcher",
+      "description": "Product lead: decides PRDs from ideas, turns PRDs into tracker work, creates tracker issues, and hands design and implementation needs to the lead that dispatched it. Never writes production code and never dispatches another product role directly.",
+      "plugin": "leo-agentic-manager-product",
+      "kind": "agent",
+      "path": "plugins/leo-agentic-manager-product/agents/leo-ux-researcher.md"
     },
     {
       "name": "leo-platform",

@@ -13,13 +13,13 @@
     {
       "name": "leo-agentic-manager-entry",
       "source": "./plugins/leo-agentic-manager-entry",
-      "description": "Entry shell and tech lead: holds the session tools and permissions, sizes and routes the person's request, is the only outside-system caller, and coordinates code review and QA sign-off. Hosts the composition root (alias table, modules map, repo vocabulary) and port skills for outside systems; links to leo-repo-adapters for real adapters.",
-      "version": "0.14.0"
+      "description": "Entry shell and tech lead: holds the session tools and permissions, sizes and routes the person's request, is the only outside-system caller, and coordinates code review and QA sign-off. Hosts the composition root (alias table, modules map, repo vocabulary) and adapter skills for outside systems; links to leo-agentic-manager-entry-template for port contracts.",
+      "version": "0.15.0"
     },
     {
-      "name": "leo-repo-adapters",
-      "source": "./plugins/leo-repo-adapters",
-      "description": "Real adapter skills for outside systems: one adapter per product (Linear, Intercom, Sentry, LaunchDarkly, Slack, Airtable) that binds a port CLI to that product's commands. Linked to leo-agentic-manager-entry; leo-agentic-manager-entry is the only caller.",
+      "name": "leo-agentic-manager-entry-template",
+      "source": "./plugins/leo-agentic-manager-entry-template",
+      "description": "Entry template: port contracts (tracker, support-inbox, error-monitor, library-docs, vocabulary) that define vendor-neutral outside-system operations. The entry shell resolves each port through an adapter.",
       "version": "0.1.0"
     },
     {
@@ -43,7 +43,7 @@
     {
       "name": "leo-agentic-manager-product",
       "source": "./plugins/leo-agentic-manager-product",
-      "description": "Product team skills: leo-pm (idea to PRD to tracker), leo-pm-reviewer (PRD review), leo-ui-designer (canvas specs, UI motion, prototypes, user journeys, UX rules), leo-ui-designer-reviewer (leo-ui-designer critique), leo-eng (backend and frontend code), leo-eng-reviewer (convention audit, frontend load speed).",
+      "description": "Product team skills: leo-ux-researcher (idea to PRD to tracker), leo-pm-reviewer (PRD review), leo-ui-designer (canvas specs, UI motion, prototypes, user journeys, UX rules), leo-ui-designer-reviewer (leo-ui-designer critique), leo-eng (backend and frontend code), leo-eng-reviewer (convention audit, frontend load speed).",
       "version": "0.13.0"
     },
     {

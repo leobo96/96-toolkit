@@ -1,0 +1,18 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "leo-agentic-manager-entry-template",
+  "version": "0.1.0",
+  "description": "Entry template: port contracts (tracker, support-inbox, error-monitor, library-docs, vocabulary) that define vendor-neutral outside-system operations. The entry shell resolves each port through an adapter.",
+  "author": {
+    "name": "Leo"
+  },
+  "license": "MIT",
+  "extensions": {
+    "com.nousresearch.hermes": {
+      "skills": "skills"
+    }
+  },
+  "skills": [
+    "./skills/"
+  ]
+}

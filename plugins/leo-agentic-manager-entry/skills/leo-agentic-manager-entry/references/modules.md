@@ -98,7 +98,7 @@ Depends on: `leo-agentic-manager-entry`
 
 ## `leo-agentic-manager-product` (role)
 
-Product team skills: leo-pm (idea to PRD to tracker), leo-ui-designer (canvas specs, UI motion, prototypes, user journeys, UX rules), leo-ui-designer-reviewer (leo-ui-designer critique), leo-eng (backend and frontend code), leo-eng-reviewer (convention audit, frontend load speed).
+Product team skills: leo-ux-researcher (idea to PRD to tracker), leo-ui-designer (canvas specs, UI motion, prototypes, user journeys, UX rules), leo-ui-designer-reviewer (leo-ui-designer critique), leo-eng (backend and frontend code), leo-eng-reviewer (convention audit, frontend load speed).
 
 - agent `leo-ui-designer-prototype-builder`
 - agent `leo-ui-designer-prototype-reviewer`
@@ -107,7 +107,7 @@ Product team skills: leo-pm (idea to PRD to tracker), leo-ui-designer (canvas sp
 - agent `leo-ui-designer`
 - agent `leo-eng-reviewer`
 - agent `leo-eng`
-- agent `leo-pm`
+- agent `leo-ux-researcher`
 - skill `leo-agentic-manager-product-design-canvas-spec`
 - skill `leo-agentic-manager-product-design-reviewer-critique-review`
 - skill `leo-agentic-manager-product-design-ui-copy-rules`
@@ -132,13 +132,13 @@ Product team skills: leo-pm (idea to PRD to tracker), leo-ui-designer (canvas sp
 - skill `leo-agentic-manager-product-eng-storybook-rules`
 - skill `leo-agentic-manager-product-eng-typescript-rules`
 - skill `leo-agentic-manager-product-eng-zod-schema-rules`
-- skill `leo-agentic-manager-product-pm-create-tracker-issue`
-- skill `leo-agentic-manager-product-pm-email-practices`
-- skill `leo-agentic-manager-product-pm-idea-to-prd`
-- skill `leo-agentic-manager-product-pm-init-product-context`
-- skill `leo-agentic-manager-product-pm-plg`
-- skill `leo-agentic-manager-product-pm-prd-to-tracker-work`
-- skill `leo-agentic-manager-product-pm-reviewer`
+- skill `leo-agentic-manager-product-product-ux-research-create-tracker-issue`
+- skill `leo-agentic-manager-product-product-ux-research-email-practices`
+- skill `leo-agentic-manager-product-product-ux-research-idea-to-prd`
+- skill `leo-agentic-manager-product-product-ux-research-init-product-context`
+- skill `leo-agentic-manager-product-product-ux-research-plg`
+- skill `leo-agentic-manager-product-product-ux-research-prd-to-tracker-work`
+- skill `leo-agentic-manager-product-product-ux-research-reviewer`
 - skill `leo-agentic-manager-product-flow-coordination`
 
 Depends on: `leo-agentic-manager-entry`
@@ -174,17 +174,31 @@ Depends on: `leo-agentic-manager-entry`
 
 ## `leo-agentic-manager-entry` (role)
 
-Entry shell and tech lead: holds the session tools and permissions, sizes and routes the person's request, is the only outside-system caller, and coordinates code review and QA sign-off. Also hosts the composition root (alias table and modules map) and the repo vocabulary — every other module depends on it.
+Entry shell and tech lead: holds the session tools and permissions, sizes and routes the person's request, is the only outside-system caller, and coordinates code review and QA sign-off. Also hosts the composition root (alias table and modules map) and the repo vocabulary — every other module depends on it. Hosts adapter skills for outside systems; links to leo-agentic-manager-entry-template for port contracts.
 
 - agent `leo-agentic-manager-entry`
 - skill `leo-agentic-manager-entry`
-- skill `leo-agentic-manager-entry-port-vocabulary`
-- skill `leo-agentic-manager-entry-port-tracker`
-- skill `leo-agentic-manager-entry-port-support-inbox`
-- skill `leo-agentic-manager-entry-port-error-monitor`
-- skill `leo-agentic-manager-entry-port-library-docs`
+- skill `leo-agentic-manager-entry-adapters-airtable`
+- skill `leo-agentic-manager-entry-adapters-intercom`
+- skill `leo-agentic-manager-entry-adapters-launchdarkly`
+- skill `leo-agentic-manager-entry-adapters-linear`
+- skill `leo-agentic-manager-entry-adapters-sentry`
+- skill `leo-agentic-manager-entry-adapters-slack`
+- skill `leo-agentic-manager-entry-adapters-vocabulary`
 
 Depends on: none (independent; the composition root every other module depends on)
+
+## `leo-agentic-manager-entry-template` (library)
+
+Port contracts for outside systems: tracker, support-inbox, error-monitor, library-docs and vocabulary. Defines vendor-neutral operations; the entry shell resolves each port through an adapter skill.
+
+- skill `leo-agentic-manager-entry-port-error-monitor`
+- skill `leo-agentic-manager-entry-port-library-docs`
+- skill `leo-agentic-manager-entry-port-support-inbox`
+- skill `leo-agentic-manager-entry-port-tracker`
+- skill `leo-agentic-manager-entry-port-vocabulary`
+
+Depends on: none
 
 ## `leo-agentic-visual-designer` (role)
 
