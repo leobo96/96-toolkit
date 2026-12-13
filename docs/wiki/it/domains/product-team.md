@@ -15,8 +15,8 @@ flowchart LR
     SEC -->|verdetto| PLAT
 ```
 
-- il PM raccoglie i requisiti tramite intervista e scrive il PRD
+- lo ux-researcher raccoglie i requisiti tramite intervista e scrive il PRD
 - i ruoli non si conoscono e riportano solo al tech lead
 - nessun agente è assegnato a design, prototipo, codice e loro revisioni
 - l'entry shell consegna l'artefatto a QA, sicurezza e piattaforma
-- la revisione PM valuta la qualità dei PRD con punteggi P0-P3
+- la revisione ux-researcher valuta la qualità dei PRD con punteggi P0-P3

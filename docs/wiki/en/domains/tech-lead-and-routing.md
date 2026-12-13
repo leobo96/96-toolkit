@@ -32,4 +32,4 @@ flowchart TD
 - livello S: al massimo tre file in un modulo, nessuna nuova astrazione, dipendenza, schema o cambiamento infrastrutturale
 - livello M: qualsiasi cambiamento di logica backend, schema o handler
 - livello L: una funzionalità o una domanda di design aperta, spedisce come una PR ombrello con una sub-PR per task
-- il tech lead raggiunge ogni ruolo direttamente: PM, designer, ingegnere e i loro revisori, platform per rilascio e infrastruttura, product ops per triage, QA e sicurezza per i sì, e DevEx per la salute degli agenti
+- il tech lead raggiunge ogni ruolo direttamente: leo-ux-researcher, designer, ingegnere e i loro revisori, platform per rilascio e infrastruttura, product ops per triage, QA e sicurezza per i sì, e DevEx per la salute degli agenti
