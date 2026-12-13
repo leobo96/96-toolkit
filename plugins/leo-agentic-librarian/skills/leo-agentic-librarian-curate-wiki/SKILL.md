@@ -55,7 +55,9 @@ Ogni pagina che spiega un flusso, una struttura, un'organizzazione o una relazio
 3. **Diff.** Trova cosa è nuovo, cambiato, contraddetto o ora obsoleto. Distilla e deduplica piuttosto che copiare: il wiki è high-signal, non uno specchio.
 4. **Write.** Applica le modifiche agli articoli e qualsiasi aggiornamento del percorso del file index, nella `Wiki language` e in ogni copia tradotta.
 5. **Report.** Fornisci un breve riassunto prima e dopo per pagina (quali sezioni sono cambiate) così l'utente può rivedere o ripristinare.
-6. **Viewer.** Dopo ogni scrittura, ricostruisci `<Wiki directory>/index.html` con `scripts/leo-build-wiki-viewer.py --language "<Wiki language>"` (passaggi in `references/wiki-spa.md`): incorpora le pagine così il file si apre da disco, e imposta le etichette del viewer e il tag `lang` alla lingua del wiki. Una copia tradotta sotto `<Wiki directory>/<code>/` aggiunge un toggle linguistico (vedi `references/wiki-spa.md`). Dì all'utente di aprire quel file. Mai modificare a mano il file generato.
+6. **Viewer.** Dopo ogni scrittura, ricostruisci `<Wiki directory>/index.html` con lo script della skill:
+   `python3 plugins/leo-agentic-librarian/skills/leo-agentic-librarian-curate-wiki/scripts/leo-build-wiki-viewer.py "<Wiki directory>" --language "<Wiki language>"`
+   (passaggi in `references/wiki-spa.md`): incorpora le pagine così il file si apre da disco, e imposta le etichette del viewer e il tag `lang` alla lingua del wiki. Una copia tradotta sotto `<Wiki directory>/<code>/` aggiunge un toggle linguistico (vedi `references/wiki-spa.md`). Dì all'utente di aprire quel file. Mai modificare a mano il file generato.
 
 ## Guardrails
 

@@ -40,3 +40,4 @@ The librarian builder (`leo-agentic-librarian-builder`) drafts documents from ra
 
 - `plugins/leo-agentic-librarian/agents/`: librarian builder and reviewer
 - `plugins/leo-agentic-librarian/skills/`: wiki curation and docs governance skills
+- `plugins/leo-agentic-librarian/skills/leo-agentic-librarian-curate-wiki/scripts/leo-build-wiki-viewer.py`: the viewer build script
