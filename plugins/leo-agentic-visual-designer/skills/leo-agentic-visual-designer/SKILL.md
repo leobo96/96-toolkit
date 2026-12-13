@@ -1,6 +1,6 @@
 ---
 name: leo-agentic-visual-designer
-description: Use when asked to do visual design — surfaces, color, typography, layout and hierarchy — before implementation. Outputs a visual-design document, never source code.
+description: Use when asked to do visual design — surfaces, color, typography, layout and hierarchy — before implementation. Outputs the file `design.md`, never source code.
 ---
 
 # Visual design
@@ -9,9 +9,9 @@ Same layer as product-engineer (Layer 3 — Product, Designer, Coder). Part of t
 
 ## Scope
 
-In scope: visual design of a surface, flow or page — surfaces, color, typography, layout and hierarchy — expressed as a consumable visual-design document that an implementation skill can build from.
+In scope: visual design of a surface, flow or page — surfaces, color, typography, layout and hierarchy — expressed as the file `design.md`, the consumable visual-design document that an implementation skill can build from.
 
-Out of scope: CSS, Tailwind classes, React components, production code, implementation decisions. This skill never writes or reviews code. Code review belongs to the code reviewer. If the user wants the visual design turned into components, hand the document to the coder for implementation.
+Out of scope: CSS, Tailwind classes, React components, production code, implementation decisions. This skill never writes or reviews code. Code review belongs to the code reviewer. If the user wants the visual design turned into components, hand `design.md` to the coder for implementation.
 
 ## Output shape
 
