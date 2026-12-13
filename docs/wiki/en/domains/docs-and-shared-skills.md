@@ -1,23 +1,19 @@
 # Docs, wiki and shared skills
 
-Three plugins every role leans on: the constitution holds the always-on behavior rules and the repo vocabulary, soft skills hold everyday helpers, and the librarian keeps the docs and this wiki.
-
-Some knowledge is not a role. How an agent should behave (ask before costly work, keep replies short, reflect at the end) applies to everyone. Nothing depends on the librarian; it only reads.
-
-The librarian, `leo-agentic-librarian`, has two skills and two agents (builder and reviewer), and they decide where every document lives:
+Tre plugin a cui ogni ruolo fa affidamento: la costituzione contiene le regole di comportamento sempre attive e il vocabolario del repo, le soft skill contengono gli aiutanti di tutti i giorni, e la bibliotecaria tiene i documenti e questo wiki.
 
 ```mermaid
 flowchart TD
-    produced[("Any document")]:::produced
-    raw[("docs/raw_sources<br/>committed, append-only")]:::raw
-    work[(".docs<br/>gitignored drafts")]:::work
-    wiki[("docs/wiki<br/>curated pages")]:::wiki
-    viewer[("docs/wiki/index.html")]:::viewer
+    PRODUCED[("Qualsiasi documento")]:::produced
+    RAW[("docs/raw_sources<br/>committato, solo aggiunte")]:::raw
+    WORK[(".docs<br/>bozze ignorate da git")]:::work
+    WIKI[("docs/wiki<br/>pagine curate")]:::wiki
+    VIEWER[("docs/wiki/index.html")]:::viewer
 
-    produced --> raw
-    produced -.->|in progress| work
-    raw -->|curated, with approval| wiki
-    wiki --> viewer
+    PRODUCED --> RAW
+    PRODUCED -.->|in corso| WORK
+    RAW -->|curato, con approvazione| WIKI
+    WIKI --> VIEWER
 
     classDef produced fill:#fff3e0,stroke:#ef6c00,stroke-width:2px
     classDef raw fill:#e3f2fd,stroke:#1565c0,stroke-width:2px
@@ -26,18 +22,8 @@ flowchart TD
     classDef viewer fill:#f3e5f5,stroke:#7b1fa2,stroke-width:2px
 ```
 
-Docs governance puts every document in `docs/raw_sources/` (committed) or `.docs/` (work in progress, gitignored). It checks whether a raw source changed after the wiki page built from it, by commit order. Curate wiki reads the raw sources, proposes page changes, writes directly, then reports what changed, and the viewer is rebuilt so the wiki opens from disk.
-
-The librarian builder (`leo-agentic-librarian-builder`) drafts documents from raw sources; the librarian reviewer (`leo-agentic-librarian-reviewer`) audits them against governance rules. Neither grades its own work.
-
-### Curating the wiki
-
-1. Pick a page, then gather its raw sources and skills.
-2. Compare them with the page and propose the changes.
-3. After approval, write the page and rebuild `index.html`.
-
-## Where the code lives
-
-- `plugins/leo-agentic-librarian/agents/`: librarian builder and reviewer
-- `plugins/leo-agentic-librarian/skills/`: wiki curation and docs governance skills
-- `plugins/leo-agentic-librarian/skills/leo-agentic-librarian-curate-wiki/scripts/leo-build-wiki-viewer.py`: the viewer build script
+- nessun sapere dipende dalla bibliotecaria: lei legge solo
+- i documenti finiscono in `docs/raw_sources/` (committato) o `.docs/` (work in progress, ignorato da git)
+- la curatela del wiki legge le fonti grezze, propone modifiche alle pagine, scrive dopo approvazione e riporta cosa è cambiato
+- il viewer viene ricostruito così il wiki si apre da disco
+- la bibliotecaria ha due agenti: builder (stende i documenti) e reviewer (controlla contro le regole di governance); nessuno giudica il proprio lavoro

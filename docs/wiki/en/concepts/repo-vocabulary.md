@@ -1,44 +1,21 @@
 # Repo vocabulary
 
-Skills never name a repo's branch, tracker or commands. They name a concept, such as the base branch or the typecheck command, and each repo states the value once.
-
-## What it does
-
-The same plugins serve several repos: an app with a staging branch, a small site with only `master`, and this plugin repo itself. A skill that said "merge into staging" would be wrong everywhere else. So skills speak in concepts, and each repo fills them in. When a skill needs a concept the repo has not defined, it stops, asks once and saves the answer, so the question is never asked twice.
-
-A value of `n/a - <reason>` means the concept does not apply here; this plugin repo, for example, has no tracker or error monitoring. Hooks treat `n/a` as unset and fall back to safe defaults, such as protecting `main` and `master` from force-push.
-
-## How it is built
+Le competenze non nominano mai il ramo, il tracker o i comandi di un repo. Parlano in concetti, e ogni repo definisce i valori una volta.
 
 ```mermaid
 flowchart TD
-  table[("Concept table (leo-repo-shared)")] -->|defines keys| repo
-  subgraph repo["One repo"]
-    hot["Instructions file, Orchestrator section"]
-    cold[".claude/repo-values.json"]
-  end
-  setup["Setup script"] -->|fills and checks| repo
-  repo --> hooks["Hooks"]
-  repo --> skills["Skills and agents"]
+    TABLE[("Tabella concetti (leo-shared)")] -->|definisce chiavi| REPO["Un repo"]
+    subgraph REPO
+        HOT[("Istruzioni, sezione Orchestrator")]
+        COLD[(".claude/repo-values.json")]
+    end
+    SETUP["Script di setup"] -->|compila e verifica| REPO
+    REPO --> HOOKS["Hook"]
+    REPO --> SKILLS["Competenze e agenti"]
 ```
 
-Values live in two places. The few keys every session needs sit as `- **Key:** value` lines under `## Orchestrator` in the repo's instructions file. The rest go in `.claude/repo-values.json`, which is not loaded into context. When both define a key the instructions file wins, and the files are read in the order `AGENTS.md`, `CLAUDE.md`, `.claude/CLAUDE.md`.
-
-The concept table in leo-shared lists every key with an example; it does not name the skills that read it, so the constitution knows no other plugin. Adding a key means adding its row in the same change; a test fails on a cited key with no row. Personal values, such as an AWS profile, personal stage names or the production host pattern, live in personal settings and never in a repo. A few optional keys rename the harness capability words for one repo.
-
-## Flows
-
-### Setting up a new repo
-1. Run `python3 scripts/setup/leo-setup.py` for the interactive version, or its `scan` and `apply` subcommands from an agent.
-2. Setup refuses to write while any key is empty. A concept that does not apply gets `n/a - <reason>`.
-3. Hot keys stay in the instructions file; new keys go to the JSON file.
-
-### A skill meets an undefined key
-It stops, asks the user once, saves the answer to the repo's values and carries on.
-
-## Where the code lives
-
-*Verify against the live tree; this may be stale.*
-
-- `plugins/leo-agentic-manager-entry/skills/leo-agentic-manager-entry-port-vocabulary/references/concepts.md`: the concept table
-- `docs/raw_sources/repo-values.md`: the raw source
+- le competenze parlano in concetti, come il ramo base o il comando di typecheck, e ogni repo fornisce il valore
+- i valori vivono in due posti: le chiavi calde sotto `## Orchestrator` nel file di istruzioni, il resto in `.claude/repo-values.json`
+- se entrambi definiscono una chiave, prevale il file di istruzioni; l'ordine di lettura è `AGENTS.md`, `CLAUDE.md`, `.claude/CLAUDE.md`
+- un valore `n/a - <motivo>` significa che il concetto non si applica; i hook lo trattano come non impostato e usano valori di sicurezza predefiniti
+- se una competenza incontra una chiave non definita, si ferma, chiede una volta all'utente e salva la risposta nei valori del repo

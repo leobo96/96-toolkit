@@ -1,57 +1,35 @@
 # Tech lead and routing
 
-The tech lead is the default agent of every session. It sizes each change as tier S, M or L, plans it, routes it to the right role, coordinates review and QA, and reports the outcome first.
-
-The entry flow is use-case driven: the tech lead is the manager-product. For a new feature it delegates requirements gathering to leo-pm (interview), then routes the artefact to QA, security and documentation. A bugfix instead goes directly to QA, skipping the manager-product.
+Il tech lead è l'agente predefinito di ogni sessione. Dimensiona ogni cambiamento come livello S, M o L, lo pianifica, lo instrada al ruolo giusto, coordina revisione e QA, e riporta l'esito per primo.
 
 ```mermaid
 flowchart TD
-    REQ[("Request<br/>new feature<br/>or bugfix")]:::req
+    REQ[("Richiesta<br/>nuova funzionalità<br/>o bugfix")]:::req
     E[("Entry Shell")]:::entry
 
-    subgraph RouteTo ["Routes to"]
+    subgraph RouteTo ["Instrada a"]
         direction TB
-        MP[("Manager<br/>Product")]:::route
-        LPM[("leo-pm<br/>requirements<br/>interview only")]:::route
+        MP[("Manager<br/>Prodotto")]:::route
+        LPM[("leo-pm<br/>solo intervista<br/>requisiti")]:::route
         QA[("QA")]:::route
-        SEC[("Security")]:::route
+        SEC[("Sicurezza")]:::route
         DOC[("Doc")]:::route
     end
 
-    REQ -->|sized S/M/L| E
-    E -->|new feature| MP
-    MP -->|requirements via interview| LPM
-    LPM -->|PRD + tracker work| E
+    REQ -->|dimensionato S/M/L| E
+    E -->|nuova funzionalità| MP
+    MP -->|requisiti tramite intervista| LPM
+    LPM -->|PRD + lavoro tracker| E
     E -->|bugfix → QA| QA
-    QA -->|verdict| DOC
-    SEC -->|verdict| DOC
+    QA -->|verdetto| DOC
+    SEC -->|verdetto| DOC
 
     classDef req fill:#fff3e0,stroke:#ef6c00,stroke-width:2px
     classDef entry fill:#7b1fa2,stroke:#4a148c,stroke-width:3px
     classDef route fill:#e8f5e9,stroke:#2e7d32,stroke-width:2px
 ```
 
-## What it does
-
-When you ask for a change, the tech lead decides how much ceremony it deserves before anyone writes code. A typo needs a one-line plan and a direct edit. A bounded change needs a short plan, one implementation and one review. A feature needs brainstorming, a written plan and your explicit go-ahead.
-
-Tier S is at most three files in one module, with no new abstraction, dependency, schema or infrastructure change. Any backend logic, schema or handler change is at least tier M. Tier L is a feature or an open design question, and ships as one umbrella PR with a sub-PR per task.
-
-The tech lead reaches every role directly: PM, designer, engineer and their reviewers, platform for release and infrastructure, product ops for triage, QA and security for sign-off, and DevEx for agent health. Impersonation is the default transport; spawning needs a stated motivation: independence, real parallelism, context protection, or tool restrictions to enforce.
-
-Because workers do not know each other, a brief declares intents and preconditions, and the registry alias resolves them to the role's agent, never to one of its skills.
-
-## Flows
-
-### Issue assignment
-
-1. Size each owned issue.
-2. Name exactly one responsible role, and why.
-3. Impersonate that role loading only the needed lane, or spawn it with a stated motivation.
-4. Brief it, then verify the work is complete before reporting.
-
-## Where the code lives
-
-- `plugins/leo-agentic-manager-entry/agents/leo-agentic-manager-entry.md`
-- `plugins/leo-repo-management/skills/leo-repo-management-assign-issue/`
-- `plugins/leo-repo-management/skills/leo-repo-management-routing/references/`
+- livello S: al massimo tre file in un modulo, nessuna nuova astrazione, dipendenza, schema o cambiamento infrastrutturale
+- livello M: qualsiasi cambiamento di logica backend, schema o handler
+- livello L: una funzionalità o una domanda di design aperta, spedisce come una PR ombrello con una sub-PR per task
+- il tech lead raggiunge ogni ruolo direttamente: PM, designer, ingegnere e i loro revisori, platform per rilascio e infrastruttura, product ops per triage, QA e sicurezza per i sì, e DevEx per la salute degli agenti

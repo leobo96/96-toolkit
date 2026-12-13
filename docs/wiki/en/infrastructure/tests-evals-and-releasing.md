@@ -1,32 +1,20 @@
 # Tests, evals and releasing
 
-One command is the only gate: it checks frontmatter, manifests, hooks, vocabulary, docs, lint rules and each skill's own eval. A release bumps the version in three places and adds a changelog entry.
+Un solo comando è l'unico gate: controlla frontmatter, manifest, hook, vocabolario, documenti, regole di lint e ogni eval di competenza. Una release aggiorna la versione in tre punti e aggiunge una voce al changelog.
 
-## What it does
+```mermaid
+flowchart TD
+    SUITE["bash tests/run.sh"] --> CASES["Un file per sezione da tests/cases/"]
+    CASES --> FRONT["Frontmatter e manifest"]
+    CASES --> RINOM["Ridenominazioni applicate"]
+    CASES --> MERCATO["Mercato e manifest sincroni"]
+    CASES --> SKILL["Ogni competenza nell'indice"]
+    CASES --> HOME["Una casa per regola core"]
+    CASES --> EVALS["Ogni eval di competenza passa"]
+    EVALS --> PASS["Suite passa: si può fare push"]
+```
 
-The plugins are text, so most bugs are text bugs: a description that never triggers, a reference that points nowhere, two files that disagree, a manifest out of step. The suite catches these in seconds, locally; there is no CI. Evals check the other half: that a skill loads when it should, and stays quiet when it should not.
-
-## How it is built
-
-`bash tests/run.sh` runs one file per section from `tests/cases/`, with shared helpers in `tests/lib.sh`. It must pass before a push. Pass a Biome binary as the first argument to run the Grit checks too.
-
-The cases cover the skill frontmatter, renames being fully applied, the marketplace and both manifests staying in step, every skill being listed in the skills index, one home per core rule, size budgets, references that resolve, generic skills that name no product, vocabulary keys with concept rows, capability wording instead of Claude tool and model names, and the guard contract. One case checks composition: every plugin has its own dependencies skill, every alias used is defined there, the base plugins depend at most on the constitution, the workers only on the constitution and soft skills, and there are no cycles between modules. One case runs every skill's eval.
-
-Every skill has its own eval script in its `eval/` folder. It checks frontmatter, references and script syntax, plus a behavior smoke test when the skill has scripts. Every plugin also has trigger evals for `claude plugin eval`: a prompt under `evals/<skill>-fires/` that must load the skill, and one under `evals/<skill>-skips/` that must not.
-
-## Flows
-
-### Releasing a plugin
-1. Bump the version in the plugin's `.claude-plugin/plugin.json`, its root `plugin.json` and `.claude-plugin/marketplace.json`; a test checks all three agree.
-2. Add a `CHANGELOG.md` entry. A line that names an old name carries `<!-- renames-skip -->`.
-3. Run the suite, commit and push.
-
-Installed copies refresh only on a new version, because a plugin with an unchanged version is not fetched again.
-
-## Where the code lives
-
-*Verify against the live tree; this may be stale.*
-
-- `tests/run.sh`, `tests/lib.sh` and `tests/cases/`: the suite
-- `plugins/*/skills/*/eval/` and `plugins/*/evals/`: skill and trigger evals
-- `.claude-plugin/marketplace.json`, `CONTRIBUTING.md` and `CHANGELOG.md`: the release files
+- i plugin sono testo, quindi la maggior parte dei bug sono bug di testo: una descrizione che non scatta mai, un riferimento che punta al nulla, due file che discordano, un manifest fuori passo
+- evals controllano l'altra metà: che una competenza si carichi quando deve, e resti silenziosa quando non deve
+- ogni competenza ha il suo script eval nella cartella `eval/`; controlla frontmatter, riferimenti e sintassi degli script, più un test di comportamento quando la competenza ha script
+- una release: aggiorna la versione in `.claude-plugin/plugin.json`, nel `plugin.json` di root e in `.claude-plugin/marketplace.json`; aggiunge una voce a `CHANGELOG.md`; esegue la suite, committa e pusha

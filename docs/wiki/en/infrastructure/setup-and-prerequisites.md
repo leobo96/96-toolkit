@@ -1,42 +1,23 @@
 # Setup, settings and prerequisites
 
-One setup tool prepares a repo for the plugins. It fills in the vocabulary, installs the shared utilities the rules assume, installs and enables the plugins, reports on the feature map, and checks the hook wiring.
+Uno strumento di setup prepara una repo per i plugin. Compila il vocabolario, installa le utilità condivise che le regole danno per scontate, installa e abilita i plugin, riporta sulla mappa delle funzionalità e controlla il cablaggio degli hook.
 
-## What it does
+```mermaid
+flowchart TD
+    VOCAB[("Vocabolario: chiavi calde<br/>nel file di istruzioni,<br/>il resto in .claude/repo-values.json")]
+    PREREQ[("Prerequisiti: utilità,<br/>guard test, test double,<br/>config da template, .claude/prereqs.json")]
+    PLUGINS[("Plugin: installazione<br/>utente di ogni plugin,<br/>abilitati in settings.local.json")]
+    FEATURE[("Mappa funzionalità: reporta<br/>se esiste, un agente la costruisce")]
+    HOOK[("Controllo hook: conferma<br/>che ogni guard è registrato<br/>e nessuno è cablato due volte")]
 
-A new repo needs a few things before the agents work well in it: the repo's facts, the small shared utilities the rules assume (a money type, a logger port, test providers), the plugins themselves and a working hook setup. Setup does all of it in one run. It refuses to write while a vocabulary key is empty, and it is safe to run again.
+    SETUP[("Setup: python3 scripts/setup/leo-setup.py")] --> VOCAB
+    SETUP --> PREREQ
+    SETUP --> PLUGINS
+    SETUP --> FEATURE
+    SETUP --> HOOK
+```
 
-## How it is built
-
-Setup runs five jobs:
-
-| Job | What it writes |
-|---|---|
-| Vocabulary | Hot keys in the instructions file, the rest in `.claude/repo-values.json` |
-| Prerequisites | Utilities, guard tests, test doubles and configs from templates, plus `.claude/prereqs.json` |
-| Plugins | A user-scope install of every plugin, enabled in `.claude/settings.local.json` |
-| Feature map | Nothing; it reports whether the map exists, and an agent builds it |
-| Hook check | Nothing; it confirms every guard is registered and none is wired twice |
-
-People run `python3 scripts/setup/leo-setup.py` and get an interactive screen. Agents use its `scan` and `apply` subcommands with flags; `scan` writes nothing.
-
-Plugins cannot ship permissions, a default model or a theme, so a separate settings installer merges a template into the user's `~/.claude/settings.json`. It makes the tech lead the default agent, backs the file up first and writes atomically. With `--hooks` it also registers the guard hooks, which is how they get wired. Delete old backups, because they can contain secrets.
-
-At session start the plugin reports what the repo lacks. When an edit relies on a missing utility, a post-edit hook tells the agent to create it first. The superpowers plugin is recommended but not required; without it, the stand-ins take over.
-
-## Flows
-
-### A new repo
-1. Add the marketplace with `claude plugin marketplace add <path-to-this-repo>`.
-2. Run setup, answer each key and approve the prerequisite installs.
-3. Run `apply --install-plugin all`.
-4. Build the feature map with the feature map skill.
-
-## Where the code lives
-
-*Verify against the live tree; this may be stale.*
-
-- `scripts/setup/leo-setup.py` and `scripts/setup/README.md`: setup and its guide
-- `scripts/setup/leo-install-settings.py`: the settings installer
-- `scripts/setup/prereqs/` and `scripts/setup/leo-prereqs.py`: prerequisite templates and the gate
-- `scripts/setup/tests/`: the checks
+- rifiuta di scrivere finché una chiave del vocabolario è vuota; è sicuro eseguirlo più volte
+- le persone usano la schermata interattiva; gli agenti usano i sottocomandi `scan` e `apply` con flag; `scan` non scrive nulla
+- un installatore di impostazioni separato unisce un template nel `~/.claude/settings.json` dell'utente, facendo del tech lead l'agente predefinito; fa un backup prima e scrive in modo atomico
+- con `--hooks` registra anche gli hook guard

@@ -1,43 +1,17 @@
 # Documentazione, wiki e skill condivise
 
-Tre plugin su cui si appoggia ogni ruolo: la costituzione contiene le regole di comportamento sempre attive e il vocabolario del repo, le soft skill contengono strumenti di tutti i giorni, e il bibliotecario cura la documentazione e questo wiki.
-
-Alcune conoscenze non sono un ruolo. Come deve comportarsi un agente (chiedere prima di un lavoro costoso, rispondere in breve, riflettere alla fine) vale per tutti. Niente dipende dal bibliotecario; si limita a leggere.
-
-Il bibliotecario, `leo-agentic-librarian`, ha due skill e due agenti (builder e reviewer), e decidono dove sta ogni documento:
+tre plugin sostengono tutti i ruoli: la costituzione, le soft skill e il bibliotecario che cura il wiki
 
 ```mermaid
 flowchart TD
-    produced[("Qualsiasi documento")]:::produced
-    raw[("docs/raw_sources<br/>nel repo, solo aggiunte")]:::raw
-    work[(".docs<br/>bozze ignorate da git")]:::work
-    wiki[("docs/wiki<br/>pagine curate")]:::wiki
-    viewer[("docs/wiki/index.html")]:::viewer
-
-    produced --> raw
-    produced -.->|in lavorazione| work
-    raw -->|curato, con approvazione| wiki
-    wiki --> viewer
-
-    classDef produced fill:#fff3e0,stroke:#ef6c00,stroke-width:2px
-    classDef raw fill:#e3f2fd,stroke:#1565c0,stroke-width:2px
-    classDef work fill:#ffebee,stroke:#c62828,stroke-width:2px
-    classDef wiki fill:#e8f5e9,stroke:#2e7d32,stroke-width:2px
-    classDef viewer fill:#f3e5f5,stroke:#7b1fa2,stroke-width:2px
+    prodotto[("Qualsiasi documento")] --> grezzo[("docs/raw_sources")]
+    grezzo --> curato[("docs/wiki pagine curate")]
+    curato --> viewer[("docs/wiki/index.html")]
+    prodotto -.->|bozze| work[(".docs")]
 ```
 
-La governance della documentazione mette ogni documento in `docs/raw_sources/` (nel repo) oppure in `.docs/` (bozze ignorate da git). Verifica, in base all'ordine dei commit, se una fonte grezza è cambiata dopo la pagina wiki costruita da essa. Curate wiki legge le fonti grezze, propone modifiche alle pagine, scrive direttamente e riferisce cosa è cambiato, e il visualizzatore viene ricostruito così si apre direttamente dal disco.
-
-Il builder del librarian (`leo-agentic-librarian-builder`) drafta i documenti dalle fonti grezze; il reviewer (`leo-agentic-librarian-reviewer`) li audita contro le regole di governance. Nessuno dei due valuta il proprio lavoro.
-
-### Curare il wiki
-
-1. Scegli una pagina, poi raccogli le sue fonti grezze e le skill.
-2. Confrontale con la pagina e proponi le modifiche.
-3. Dopo l'approvazione, scrivi la pagina e ricostruisci `index.html`.
-
-## Dove sta il codice
-
-- `plugins/leo-agentic-librarian/agents/`: builder e reviewer del librarian
-- `plugins/leo-agentic-librarian/skills/`: skill di curatela wiki e governance docs
-- `plugins/leo-agentic-librarian/skills/leo-agentic-librarian-curate-wiki/scripts/leo-build-wiki-viewer.py`: lo script di build del visualizzatore
+- i documenti nascono in `docs/raw_sources` o come bozze in `.docs`
+- curate wiki confronta le fonti grezze con le pagine e propone modifiche
+- il visualizzatore `index.html` viene ricostruito per aprire il wiki dal disco
+- il librarian ha builder e reviewer, nessuno dei due valuta il proprio lavoro
+- nessuna conoscenza dipende dal bibliotecario: lui si limita a leggere
