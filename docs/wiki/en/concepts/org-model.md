@@ -59,11 +59,12 @@ One rule shapes the rest: workers do not know each other. The PM does not send w
 ```mermaid
 flowchart TD
     REQ[("Request<br/>new feature<br/>or bugfix")]:::req
-    E[("Entry Shell")]:::entry
+    E[("Entry Shell<br/>(= manager-product)")]:::entry
 
     subgraph RouteTo ["Routes to"]
         direction TB
-        MP[("Manager<br/>Product")]:::route
+        MP[("Manager Product<br/>= Entry Shell")]:::route
+        LPM[("leo-pm<br/>requirements<br/>interview only")]:::route
         QA[("QA")]:::route
         SEC[("Security")]:::route
         DOC[("Doc")]:::route
@@ -71,9 +72,9 @@ flowchart TD
 
     REQ -->|sized S/M/L| E
     E -->|new feature| MP
+    MP -->|requirements via interview| LPM
+    LPM -->|PRD + tracker work| E
     E -->|bugfix → QA| QA
-    MP -->|after specs-review| QA
-    MP -->|after coder-review| SEC
     QA -->|verdict| DOC
     SEC -->|verdict| DOC
 
@@ -82,56 +83,31 @@ flowchart TD
     classDef route fill:#e8f5e9,stroke:#2e7d32,stroke-width:2px
 ```
 
-The manager-product's product flow: every step is brief in, report + artifact out. The manager writes briefs, collects reports, and never does the step's work. Bugfixes do not enter the product flow: they go directly to QA.
+The entry shell is the manager-product (orchestrator). Product requirements are gathered through leo-pm by interview; leo-pm produces the decided PRD and tracker work only, and does not run the product flow or dispatch designer, coder or reviewer roles. The agent that executes the full product flow does not exist yet — product work beyond requirements gathering has no assigned agent. After requirements, the artefact goes to QA → Security → Platform (ship gate) in sequence. Bugfixes bypass the manager-product and go straight to QA.
 
 ```mermaid
 flowchart TB
-    subgraph Flow ["Product flow"]
-        S1["1. Specs"]:::step
-        S2["2. Specs review"]:::step
-        S3["3. Visual-design completeness"]:::step
-        S4["4. Design canvas"]:::step
-        S5["5. Design canvas review"]:::step
-        S6["6. Design prototype"]:::step
-        S7["7. Design prototype review"]:::step
-        S8["8. Code"]:::step
-        S9["9. Code review"]:::step
-        S10["10. Ship gate"]:::step
+    subgraph Flow ["Product flow — requirements only (no execution agent yet)"]
+        R1[("leo-pm<br/>requirements<br/>interview")]:::step
     end
 
-    M[("Manager")]:::mgr
+    QA[("QA gate")]:::gate
+    SEC[("Security gate")]:::gate
+    PLAT[("Platform<br/>ship gate")]:::gate
 
-    M -->|writes brief| S1
-    S1 -->|report + artifact| S2
-    S2 -->|report + artifact| S3
-    S3 -->|report + artifact| S4
-    S4 -->|report + artifact| S5
-    S5 -->|report + artifact| S6
-    S6 -->|report + artifact| S7
-    S7 -->|report + artifact| S8
-    S8 -->|report + artifact| S9
-    S9 -->|report + artifact| S10
-
-    M -.->|collects reports| S1
-    M -.->|collects reports| S2
-    M -.->|collects reports| S3
-    M -.->|collects reports| S4
-    M -.->|collects reports| S5
-    M -.->|collects reports| S6
-    M -.->|collects reports| S7
-    M -.->|collects reports| S8
-    M -.->|collects reports| S9
-    M -.->|collects reports| S10
+    R1 -->|PRD + tracker work| QA
+    QA -->|verdict| SEC
+    SEC -->|verdict| PLAT
 
     classDef step fill:#e3f2fd,stroke:#1565c0,stroke-width:2px
-    classDef mgr fill:#7b1fa2,stroke:#4a148c,stroke-width:3px
+    classDef gate fill:#ffe0b2,stroke:#ef6c00,stroke-width:2px
 ```
 
-**Every step:** brief in (Intent, Goal, Inputs, Constraints, Acceptance, Outside data, Transport and tier), report out (Outcome, Artifact, Changed, Checks, Unverified, Outside requests, Open needs). Missing goal or input artifact → `blocked`.
+**Requirements step:** brief in (Intent, Goal, Inputs, Constraints, Acceptance, Outside data, Transport and tier), report out (Outcome, Artifact, Changed, Checks, Unverified, Outside requests, Open needs). Missing goal or input artifact → `blocked`.
 
-**Manager:** sizes, routes, writes briefs, collects reports. Zero peer-to-peer between roles; every handoff goes through the manager.
+**Manager-product (entry shell):** sizes and routes, writes the one-line brief for leo-pm, collects the PRD + tracker work report, then hands the artefact to QA → Security → Platform. Zero peer-to-peer between roles; every handoff goes through the manager-product.
 
-**Independence:** review steps run spawned or in a fresh session, never impersonated by the session that produced the work.
+**Independence:** QA and Security are independent pillars — never the session that produced the work. The full product-flow execution agent does not exist yet.
 
 ## Where the code lives
 

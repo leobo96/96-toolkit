@@ -2,7 +2,7 @@
 
 The tech lead is the default agent of every session. It sizes each change as tier S, M or L, plans it, routes it to the right role, coordinates review and QA, and reports the outcome first.
 
-The entry flow is use-case driven: a new feature is routed to the manager-product, then QA, security and documentation. A bugfix instead goes directly to QA, skipping the manager-product.
+The entry flow is use-case driven: the tech lead is the manager-product. For a new feature it delegates requirements gathering to leo-pm (interview), then routes the artefact to QA, security and documentation. A bugfix instead goes directly to QA, skipping the manager-product.
 
 ```mermaid
 flowchart TD
@@ -12,6 +12,7 @@ flowchart TD
     subgraph RouteTo ["Routes to"]
         direction TB
         MP[("Manager<br/>Product")]:::route
+        LPM[("leo-pm<br/>requirements<br/>interview only")]:::route
         QA[("QA")]:::route
         SEC[("Security")]:::route
         DOC[("Doc")]:::route
@@ -19,9 +20,9 @@ flowchart TD
 
     REQ -->|sized S/M/L| E
     E -->|new feature| MP
+    MP -->|requirements via interview| LPM
+    LPM -->|PRD + tracker work| E
     E -->|bugfix → QA| QA
-    MP -->|after specs-review| QA
-    MP -->|after coder-review| SEC
     QA -->|verdict| DOC
     SEC -->|verdict| DOC
 
