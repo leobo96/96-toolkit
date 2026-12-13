@@ -842,28 +842,28 @@
     },
     {
       "name": "leo-agentic-manager-entry-port-error-monitor",
-      "description": "Use when a skill needs the repo's error-monitoring tool (grouped issues, events, resources) and must not name a vendor: this is the error monitor port, it defines the operations and picks the adapter by the repo's `Error monitoring` key.",
+      "description": "\"Use when a skill needs the repo's error-monitoring tool (grouped issues, events, resources) and must not name a vendor: this is the error monitor port, it defines the operations and picks the adapter by the repo's `Error monitoring` key.\"",
       "plugin": "leo-agentic-manager-entry",
       "kind": "skill",
       "path": "plugins/leo-agentic-manager-entry/skills/leo-agentic-manager-entry-port-error-monitor/SKILL.md"
     },
     {
       "name": "leo-agentic-manager-entry-port-library-docs",
-      "description": "Use when current library or framework documentation is needed before writing code that uses it: the `ctx7` CLI commands that resolve a library id and fetch docs, with no Context7 MCP.",
+      "description": "\"Use when current library or framework documentation is needed before writing code that uses it: the `ctx7` CLI commands that resolve a library id and fetch docs, with no Context7 MCP.\"",
       "plugin": "leo-agentic-manager-entry",
       "kind": "skill",
       "path": "plugins/leo-agentic-manager-entry/skills/leo-agentic-manager-entry-port-library-docs/SKILL.md"
     },
     {
       "name": "leo-agentic-manager-entry-port-support-inbox",
-      "description": "Use when a skill needs the repo's support inbox (conversations and help-center articles) and must not name a vendor: this is the support inbox port, it defines the operations and picks the adapter by the repo's `Support inbox` key.",
+      "description": "\"Use when a skill needs the repo's support inbox (conversations and help-center articles) and must not name a vendor: this is the support inbox port, it defines the operations and picks the adapter by the repo's `Support inbox` key.\"",
       "plugin": "leo-agentic-manager-entry",
       "kind": "skill",
       "path": "plugins/leo-agentic-manager-entry/skills/leo-agentic-manager-entry-port-support-inbox/SKILL.md"
     },
     {
       "name": "leo-agentic-manager-entry-port-tracker",
-      "description": "Use when a skill needs the repo's issue tracker (read or write issues, comments, projects, teams, statuses, labels) and must not name a vendor: this is the tracker port, it defines the operations and picks the adapter by the repo's `Tracker` key.",
+      "description": "\"Use when a skill needs the repo's issue tracker (read or write issues, comments, projects, teams, statuses, labels) and must not name a vendor: this is the tracker port, it defines the operations and picks the adapter by the repo's `Tracker` key.\"",
       "plugin": "leo-agentic-manager-entry",
       "kind": "skill",
       "path": "plugins/leo-agentic-manager-entry/skills/leo-agentic-manager-entry-port-tracker/SKILL.md"
@@ -1740,7 +1740,7 @@
     },
     {
       "name": "leo-ui-designer-reviewer",
-      "description": "Design-review hand: conducts design reviews and critiques (rendered and usability lenses; the code lens is run by the code reviewer), scores screens, flows and prototypes, and outputs the designer audit reports. Sidecar oversight of the designer work — never downstream, never writes production code.",
+      "description": "Design-review hand: runs adversarial design reviews and critiques (rendered and usability lenses; the code lens is run by the code reviewer), scores screens, flows and prototypes with an adversarial stance, and outputs the designer audit reports. Sidecar oversight of the designer work — never downstream, never writes production code.",
       "plugin": "leo-agentic-manager-product",
       "kind": "agent",
       "path": "plugins/leo-agentic-manager-product/agents/leo-ui-designer-reviewer.md"

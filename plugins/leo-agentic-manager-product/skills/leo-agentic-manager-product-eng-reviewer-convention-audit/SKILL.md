@@ -1,7 +1,9 @@
 ---
 name: leo-agentic-manager-product-eng-reviewer-convention-audit
 description: Use when auditing the current git diff against this repo's committed conventions (CLAUDE.md, .claude/rules/*.md) and reporting violations as file:line with a suggested fix.
+allowed-tools: ''
 ---
+
 # Conventions Review
 
 Reviewer sidecar of the hands (designer/coder) — watches what they produce without being downstream of them. Same layer as product-engineer (`Layer 3 — Reviewer sidecar`). Audits conventions on both designer and coder output; reports findings to the maintainer layer.

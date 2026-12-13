@@ -1,6 +1,7 @@
 ---
 name: leo-agentic-platform-backport
 description: Use when the base branch must be merged back into the integration branch after a squash, a hotfix or a release (a real merge commit, in a temporary worktree). Needs an `Integration branch` key.
+allowed-tools: ''
 ---
 
 # Back-port the base branch

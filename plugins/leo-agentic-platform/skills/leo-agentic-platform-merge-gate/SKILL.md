@@ -1,6 +1,7 @@
 ---
 name: leo-agentic-platform-merge-gate
 description: Use when a PR is about to be merged or landed and a verdict is needed first. Decides per PR whether to auto-merge, ask a human to review or stop, with the reason and the person to ask. Report-only until the verdict is AUTO-MERGE.
+allowed-tools: ''
 ---
 
 # Merge gate
