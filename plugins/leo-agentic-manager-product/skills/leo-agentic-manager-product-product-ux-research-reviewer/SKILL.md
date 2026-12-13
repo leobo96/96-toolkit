@@ -1,5 +1,5 @@
 ---
-name: leo-agentic-manager-product-pm-reviewer
+name: leo-agentic-manager-product-product-ux-research-reviewer
 description: Use when reviewing PM output — auditing a PRD page written by leo-pm (problem statement, success metrics, acceptance criteria, tracker linkage, edge cases) and scoring each finding P0 to P3. Sidecar review of leo-pm work; reports to the dispatching lead when complete.
 allowed-tools: ''
 ---

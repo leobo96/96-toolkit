@@ -172,3 +172,12 @@ agent	leo-design	leo-ui-designer	word
 agent	leo-design-reviewer	leo-ui-designer-reviewer	word
 agent	leo-design-prototype-builder	leo-ui-designer-prototype-builder	word
 agent	leo-design-prototype-reviewer	leo-ui-designer-prototype-reviewer	word
+agent	leo-pm	leo-ux-researcher	word
+skill	leo-agentic-manager-product-pm-create-tracker-issue	leo-agentic-manager-product-product-ux-research-create-tracker-issue	word
+skill	leo-agentic-manager-product-pm-email-practices	leo-agentic-manager-product-product-ux-research-email-practices	word
+skill	leo-agentic-manager-product-pm-idea-to-prd	leo-agentic-manager-product-product-ux-research-idea-to-prd	word
+skill	leo-agentic-manager-product-pm-init-product-context	leo-agentic-manager-product-product-ux-research-init-product-context	word
+skill	leo-agentic-manager-product-pm-plg	leo-agentic-manager-product-product-ux-research-plg	word
+skill	leo-agentic-manager-product-pm-prd-to-tracker-work	leo-agentic-manager-product-product-ux-research-prd-to-tracker-work	word
+skill	leo-agentic-manager-product-pm-reviewer	leo-agentic-manager-product-product-ux-research-reviewer	word
+skill	leo-site-ui-refresh	leo-agentic-manager-product-product-ux-research-site-ui-refresh	word

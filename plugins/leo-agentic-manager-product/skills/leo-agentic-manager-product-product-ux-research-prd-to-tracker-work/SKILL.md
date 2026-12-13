@@ -1,13 +1,13 @@
 ---
-name: leo-agentic-manager-product-pm-prd-to-tracker-work
+name: leo-agentic-manager-product-product-ux-research-prd-to-tracker-work
 description: Use when a feature with a PRD page has to become or stay tracker work (milestones, macro issues, sub-issues, triage, due dates), or when the PRD page version changed and the tracker must follow.
 ---
 
-# leo-agentic-manager-product-pm-prd-to-tracker-work: from decided specs to tracker work
+# leo-agentic-manager-product-product-ux-research-prd-to-tracker-work: from decided specs to tracker work
 
-The **PRD page** built by `leo-agentic-manager-product-pm-idea-to-prd` is the source of truth; the tracker mirrors it. This skill owns everything in the tracker and nothing on the page: it **reads** the page and its decisions, never edits them. A product question found here goes back to `leo-agentic-manager-product-pm-idea-to-prd`, not into an issue.
+The **PRD page** built by `leo-agentic-manager-product-product-ux-research-idea-to-prd` is the source of truth; the tracker mirrors it. This skill owns everything in the tracker and nothing on the page: it **reads** the page and its decisions, never edits them. A product question found here goes back to `leo-agentic-manager-product-product-ux-research-idea-to-prd`, not into an issue.
 
-Product work, done by the main session (not coders). Issue text in the repo's `Issue language` (else English); this skill in English. The tool is the repo's `Tracker` key; tracker-specific calls and traps (read them before editing issues) are in the `tracker` dependency's adapter. Whatever the `Tracker` is, load `leo-agentic-manager-product-pm-create-tracker-issue` before creating or editing any issue (two parts, in `Issue language`, file → change → risk table).
+Product work, done by the main session (not coders). Issue text in the repo's `Issue language` (else English); this skill in English. The tool is the repo's `Tracker` key; tracker-specific calls and traps (read them before editing issues) are in the `tracker` dependency's adapter. Whatever the `Tracker` is, load `leo-agentic-manager-product-product-ux-research-create-tracker-issue` before creating or editing any issue (two parts, in `Issue language`, file → change → risk table).
 
 ## 0. Find the state
 

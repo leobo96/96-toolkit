@@ -26,7 +26,7 @@ Lane-load: impersonating this role loads the lane's skill plus the always-on `le
 
 **Frontend:** `leo-agentic-manager-product-eng-react-component-rules` (React 19 + TypeScript), `leo-agentic-manager-product-eng-frontend-api-layer` (TanStack Query, cache keys, mutations, forms), `leo-agentic-manager-product-eng-frontend-craft-rules` (performance, forms and inputs, touch and keyboard, mobile-web, AI-code cleanup), `leo-agentic-manager-product-eng-storybook-rules` (stories, test providers, test copy).
 
-**Email:** `leo-agentic-manager-product-eng-email` (React Email templates, Resend, webhooks, retries, deliverability); what to send and compliance come from `leo-agentic-manager-product-pm-email-practices`.
+**Email:** `leo-agentic-manager-product-eng-email` (React Email templates, Resend, webhooks, retries, deliverability); what to send and compliance come from `leo-agentic-manager-product-product-ux-research-email-practices`.
 
 **Schemas:** `leo-agentic-manager-product-eng-zod-schema-rules` (Base/Read pair, Required/Clearable/Stated). `leo-agentic-manager-product-eng-typescript-rules` (naming, constants, enums, money).
 

@@ -294,9 +294,9 @@
       "type": "capability",
       "plugin": "leo-agentic-manager-product",
       "module_kind": "role",
-      "target": "leo-pm",
+      "target": "leo-ux-researcher",
       "target_kind": "agent",
-      "target_path": "plugins/leo-agentic-manager-product/agents/leo-pm.md",
+      "target_path": "plugins/leo-agentic-manager-product/agents/leo-ux-researcher.md",
       "need": "optional"
     },
     {
@@ -384,9 +384,9 @@
       "type": "capability",
       "plugin": "leo-agentic-manager-product",
       "module_kind": "role",
-      "target": "leo-pm",
+      "target": "leo-ux-researcher",
       "target_kind": "agent",
-      "target_path": "plugins/leo-agentic-manager-product/agents/leo-pm.md",
+      "target_path": "plugins/leo-agentic-manager-product/agents/leo-ux-researcher.md",
       "need": "optional"
     },
     {
@@ -404,9 +404,9 @@
       "type": "knowledge",
       "plugin": "leo-agentic-manager-product",
       "module_kind": "role",
-      "target": "leo-agentic-manager-product-pm-init-product-context",
+      "target": "leo-agentic-manager-product-product-ux-research-init-product-context",
       "target_kind": "skill",
-      "target_path": "plugins/leo-agentic-manager-product/skills/leo-agentic-manager-product-pm-init-product-context/SKILL.md",
+      "target_path": "plugins/leo-agentic-manager-product/skills/leo-agentic-manager-product-product-ux-research-init-product-context/SKILL.md",
       "need": "optional"
     },
     {
@@ -1051,53 +1051,67 @@
       "path": "plugins/leo-agentic-manager-product/skills/leo-agentic-manager-product-flow-coordination/SKILL.md"
     },
     {
-      "name": "leo-agentic-manager-product-pm-create-tracker-issue",
+      "name": "leo-agentic-manager-product-product-ux-research-create-tracker-issue",
       "description": "Use when authoring a tracker issue in two parts (engineer view, then agent context); tracker, key and language come from the parent issue or the repo's vocabulary, with the tracker's tools reached through the `tracker` dependency.",
       "plugin": "leo-agentic-manager-product",
       "kind": "skill",
-      "path": "plugins/leo-agentic-manager-product/skills/leo-agentic-manager-product-pm-create-tracker-issue/SKILL.md"
+      "path": "plugins/leo-agentic-manager-product/skills/leo-agentic-manager-product-product-ux-research-create-tracker-issue/SKILL.md"
     },
     {
-      "name": "leo-agentic-manager-product-pm-email-practices",
+      "name": "leo-agentic-manager-product-product-ux-research-email-practices",
       "description": "Use when deciding product email strategy before any template is built - which emails to send, the transactional catalog, lifecycle and marketing emails, signup and capture forms, list management and unsubscribes, and legal compliance (CAN-SPAM, GDPR, CASL).",
       "plugin": "leo-agentic-manager-product",
       "kind": "skill",
-      "path": "plugins/leo-agentic-manager-product/skills/leo-agentic-manager-product-pm-email-practices/SKILL.md"
+      "path": "plugins/leo-agentic-manager-product/skills/leo-agentic-manager-product-product-ux-research-email-practices/SKILL.md"
     },
     {
-      "name": "leo-agentic-manager-product-pm-idea-to-prd",
+      "name": "leo-agentic-manager-product-product-ux-research-idea-to-prd",
       "description": "Use when a marketing or product idea (campaign, offer, pricing, new flow) has to become a spec and a PRD page with a decisions tab, or when new input arrives for a feature that already has one. Product thinking only, never the tracker.",
       "plugin": "leo-agentic-manager-product",
       "kind": "skill",
-      "path": "plugins/leo-agentic-manager-product/skills/leo-agentic-manager-product-pm-idea-to-prd/SKILL.md"
+      "path": "plugins/leo-agentic-manager-product/skills/leo-agentic-manager-product-product-ux-research-idea-to-prd/SKILL.md"
     },
     {
-      "name": "leo-agentic-manager-product-pm-init-product-context",
+      "name": "leo-agentic-manager-product-product-ux-research-init-product-context",
       "description": "Use when initializing or updating a project's PRODUCT.md context layer - audience and jobs, surfaces and modes, proof ledger, constraints, anti-goals, success signals - before design or copy work. Not for page review, copywriting, or a feature PRD.",
       "plugin": "leo-agentic-manager-product",
       "kind": "skill",
-      "path": "plugins/leo-agentic-manager-product/skills/leo-agentic-manager-product-pm-init-product-context/SKILL.md"
+      "path": "plugins/leo-agentic-manager-product/skills/leo-agentic-manager-product-product-ux-research-init-product-context/SKILL.md"
     },
     {
-      "name": "leo-agentic-manager-product-pm-plg",
+      "name": "leo-agentic-manager-product-product-ux-research-plg",
       "description": "Use when planning or reviewing product-led growth for a feature - design a PLG strategy from an issue, or audit an implementation against PLG principles.",
       "plugin": "leo-agentic-manager-product",
       "kind": "skill",
-      "path": "plugins/leo-agentic-manager-product/skills/leo-agentic-manager-product-pm-plg/SKILL.md"
+      "path": "plugins/leo-agentic-manager-product/skills/leo-agentic-manager-product-product-ux-research-plg/SKILL.md"
     },
     {
-      "name": "leo-agentic-manager-product-pm-prd-to-tracker-work",
+      "name": "leo-agentic-manager-product-product-ux-research-prd-to-tracker-work",
       "description": "Use when a feature with a PRD page has to become or stay tracker work (milestones, macro issues, sub-issues, triage, due dates), or when the PRD page version changed and the tracker must follow.",
       "plugin": "leo-agentic-manager-product",
       "kind": "skill",
-      "path": "plugins/leo-agentic-manager-product/skills/leo-agentic-manager-product-pm-prd-to-tracker-work/SKILL.md"
+      "path": "plugins/leo-agentic-manager-product/skills/leo-agentic-manager-product-product-ux-research-prd-to-tracker-work/SKILL.md"
     },
     {
-      "name": "leo-agentic-manager-product-pm-reviewer",
-      "description": "Use when reviewing PM output — auditing a PRD page written by leo-pm (problem statement, success metrics, acceptance criteria, tracker linkage, edge cases) and scoring each finding P0 to P3. Sidecar review of leo-pm work; reports to the dispatching lead when complete.",
+      "name": "leo-agentic-manager-product-product-ux-research-reviewer",
+      "description": "Use when reviewing PM output — auditing a PRD page written by leo-ux-researcher (problem statement, success metrics, acceptance criteria, tracker linkage, edge cases) and scoring each finding P0 to P3. Sidecar review of leo-ux-researcher work; reports to the dispatching lead when complete.",
       "plugin": "leo-agentic-manager-product",
       "kind": "skill",
-      "path": "plugins/leo-agentic-manager-product/skills/leo-agentic-manager-product-pm-reviewer/SKILL.md"
+      "path": "plugins/leo-agentic-manager-product/skills/leo-agentic-manager-product-product-ux-research-reviewer/SKILL.md"
+    },
+    {
+      "name": "leo-agentic-manager-product-product-ux-research-site-ui-refresh",
+      "description": "Use when refreshing the site UI per DESIGN.md tokens.",
+      "plugin": "leo-agentic-manager-product",
+      "kind": "skill",
+      "path": "plugins/leo-agentic-manager-product/skills/leo-agentic-manager-product-product-ux-research-site-ui-refresh/SKILL.md"
+    },
+    {
+      "name": "leo-ux-researcher",
+      "description": "Use when product scope or user-research insight is needed.",
+      "plugin": "leo-agentic-manager-product",
+      "kind": "skill",
+      "path": "plugins/leo-agentic-manager-product/skills/leo-ux-researcher/SKILL.md"
     },
     {
       "name": "leo-agentic-platform-backport",
@@ -1332,7 +1346,7 @@
     },
     {
       "name": "leo-create-tracker-issue",
-      "description": "Use when authoring a tracker issue in two parts (engineer view, then agent context) — alias for the `leo-agentic-manager-product-pm-create-tracker-issue` skill; see that skill for full rules, steps and output.",
+      "description": "Use when authoring a tracker issue in two parts (engineer view, then agent context) — alias for the `leo-agentic-manager-product-product-ux-research-create-tracker-issue` skill; see that skill for full rules, steps and output.",
       "plugin": "leo-repo-admin",
       "kind": "command",
       "path": "plugins/leo-repo-admin/commands/leo-create-tracker-issue/SKILL.md"
@@ -1374,7 +1388,7 @@
     },
     {
       "name": "leo-init-product",
-      "description": "Use when initializing or updating a project's PRODUCT.md context layer — alias for the `leo-agentic-manager-product-pm-init-product-context` skill; see that skill for full rules, steps and output.",
+      "description": "Use when initializing or updating a project's PRODUCT.md context layer — alias for the `leo-agentic-manager-product-product-ux-research-init-product-context` skill; see that skill for full rules, steps and output.",
       "plugin": "leo-repo-admin",
       "kind": "command",
       "path": "plugins/leo-repo-admin/commands/leo-init-product/SKILL.md"
@@ -1712,17 +1726,17 @@
     },
     {
       "name": "leo-pm-reviewer",
-      "description": "PM-review hand: audits the PM work product (PRD pages, tracker completeness, acceptance-criteria clarity, tracker linkage and edge cases) and outputs a scored PRD audit report. Sidecar oversight of leo-pm — never downstream, never writes production code.",
+      "description": "PM-review hand: audits the PM work product (PRD pages, tracker completeness, acceptance-criteria clarity, tracker linkage and edge cases) and outputs a scored PRD audit report. Sidecar oversight of leo-ux-researcher — never downstream, never writes production code.",
       "plugin": "leo-agentic-manager-product",
       "kind": "agent",
       "path": "plugins/leo-agentic-manager-product/agents/leo-pm-reviewer.md"
     },
     {
-      "name": "leo-pm",
+      "name": "leo-ux-researcher",
       "description": "Product lead: decides PRDs from ideas, turns PRDs into tracker work, creates tracker issues, and hands design and implementation needs to the lead that dispatched it. Never writes production code and never dispatches another product role directly.",
       "plugin": "leo-agentic-manager-product",
       "kind": "agent",
-      "path": "plugins/leo-agentic-manager-product/agents/leo-pm.md"
+      "path": "plugins/leo-agentic-manager-product/agents/leo-ux-researcher.md"
     },
     {
       "name": "leo-ui-designer-prototype-builder",
