@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="it">
+<html lang="it" data-theme="light">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -184,16 +184,17 @@ function langOf(path) {
 }
 
 function indexFor(lang) {
-  return lang + "/" + INDEX_FILE;
+  return lang === LANG_CONFIG.default ? INDEX_FILE : lang + "/" + INDEX_FILE;
 }
 
 function preferredLang() {
   try {
     const saved = localStorage.getItem("wiki-lang");
-    if (ALL_LANGS.includes(saved)) return saved;
+    if (ALL_LANGS.includes(saved) && EMBEDDED[indexFor(saved)]) return saved;
   } catch {}
   const browser = (navigator.language || "").slice(0, 2).toLowerCase();
-  return ALL_LANGS.includes(browser) ? browser : LANG_CONFIG.default;
+  if (ALL_LANGS.includes(browser) && EMBEDDED[indexFor(browser)]) return browser;
+  return LANG_CONFIG.default;
 }
 
 function currentPath() {

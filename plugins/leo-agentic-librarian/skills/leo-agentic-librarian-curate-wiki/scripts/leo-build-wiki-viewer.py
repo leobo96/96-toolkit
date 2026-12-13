@@ -78,7 +78,7 @@ def main() -> int:
         print(f"error: template {args.template} lacks the LANG_CONFIG line", file=sys.stderr)
         return 1
     lines[config_at[0]] = CONFIG_PREFIX + json.dumps(config, ensure_ascii=False) + ";"
-    template = "\n".join(lines).replace('<html lang="en">', f'<html lang="{code}">', 1)
+    template = "\n".join(lines).replace('lang="en"', f'lang="{code}"', 1)
     template = template.replace(FONT_SLOT, font_faces(args.template.resolve().parent / "fonts"))
     html = template.replace(SLOT, SLOT.replace("{}", payload)).replace('const INDEX_FILE = "README.md";', f"const INDEX_FILE = {json.dumps(args.index_file)};")
     (wiki_dir / "index.html").write_text(html)

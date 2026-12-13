@@ -80,7 +80,7 @@ if python3 "$SKILL_DIR/scripts/leo-build-wiki-viewer.py" "$TMP_WIKI" >/dev/null;
   grep -q 'wiki-fonts \*/' "$TMP_WIKI/index.html" && bad "fonts slot left unfilled" || ok "fonts slot filled"
 else bad "build script failed on a sample wiki"; fi
 python3 "$SKILL_DIR/scripts/leo-build-wiki-viewer.py" "$TMP_WIKI" --language Italian >/dev/null 2>&1
-grep -q '<html lang="it">' "$TMP_WIKI/index.html" && grep -q '"copy": "Copia"' "$TMP_WIKI/index.html" && ok "build localizes the viewer labels" || bad "build ignored --language Italian"
+grep -q '<html lang="it"' "$TMP_WIKI/index.html" && grep -q '"copy": "Copia"' "$TMP_WIKI/index.html" && ok "build localizes the viewer labels" || bad "build ignored --language Italian"
 grep -q '"alternates": \[\]' "$TMP_WIKI/index.html" && ok "no translation folder means no language toggle" || bad "alternates listed without a translation folder"
 mkdir -p "$TMP_WIKI/en/concepts"; printf '# Wiki\n\n## Concepts\n1. [A](concepts/a.md)\n' > "$TMP_WIKI/en/README.md"; printf '# A\n' > "$TMP_WIKI/en/concepts/a.md"
 python3 "$SKILL_DIR/scripts/leo-build-wiki-viewer.py" "$TMP_WIKI" --language Italian >/dev/null 2>&1

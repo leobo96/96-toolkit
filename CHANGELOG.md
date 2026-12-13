@@ -1,4 +1,8 @@
 # Changelog
+## Unreleased: wiki default theme light
+
+Wiki viewer template now ships `<html data-theme="light">` so the light theme is the explicit default (no OS preference follow). Both `index.html` rebuilt for `it/` and `en/`.
+
 ## Unreleased: wiki charts — no overflow, max-width 100%
 
 - Viewer template: `.diagram svg` now has `max-width: 100% !important; width: auto !important; height: auto !important`; Mermaid's hardcoded `width`/`height` attributes are removed at render time so CSS takes effect.
