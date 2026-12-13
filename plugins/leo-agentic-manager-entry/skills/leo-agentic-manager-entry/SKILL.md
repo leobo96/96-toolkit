@@ -18,4 +18,4 @@ This skill is the map of the whole: `references/modules.md` describes what every
 - **Refer to yourself only.** Outside this plugin, a plugin's text names no other plugin, skill or agent; it uses aliases. A test (`tests/cases/34`) fails when it does.
 - **One table.** An alias is defined in `references/registry.md` or not at all; a new alias is added there first.
 - **Hierarchy stays in the architecture doc.** Who directs whom (the tech lead's direct reports and the product roles) is in `ARCHITECTURE.md`; this skill only describes composition.
-- **Exact names stay where the harness needs them:** an agent's `skills:` preload, the `leo-admin` commands, hook scripts, templates and config values. The registry lists the commands; `tests/registry-name-allowlist.txt` lists the file-level exceptions, each with a reason.
+- **Exact names stay where the harness needs them:** an agent's `skills:` preload, the leo-admin commands, hook scripts, templates and config values. The registry lists the commands; `tests/registry-name-allowlist.txt` lists the file-level exceptions, each with a reason.

@@ -34,7 +34,7 @@ Details in `references/`; read the one matching the file you touch.
 - **Check which verbs the gateway routes before picking one:** an HTTP API whose catch-alls are only `GET` and `POST` 404s a `PATCH`/`PUT`/`DELETE` before the Lambda runs; use POST unless the verb is listed.
 
 ## DynamoDB (`references/dynamodb.md`)
-- **Point read = `GetItem`, list = key-condition `Query`, never `Scan`** (enforced by the `leo-no-dynamodb-scan` plugin, not a source rule). Use the query builder only when filtering a non-key attribute.
+- **Point read = `GetItem`, list = key-condition `Query`, never `Scan`** (enforced by the leo-no-dynamodb-scan ESLint plugin, not a source rule). Use the query builder only when filtering a non-key attribute.
 - **Always set sort direction explicitly** and paginate to exhaustion, audited per read method.
 - **Filtering goes into `list` options backed by a filter expression**, not a `list_by_x` method. A new method only for a GSI query or a heavy projection.
 - **Partial updates use a generated update expression** with positional aliases (`#f0`/`:v0`), never hand-rolled or field-name-slugged.

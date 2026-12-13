@@ -5,7 +5,7 @@ description: Use when asked for a leo-design review, critique, UI review, QA, a 
 
 # Design review
 
-Product review is the shared visual review potentiated by an Operate lens, as prototype review potentiates canvas review. The visual base (detector, seven dimensions, gates, facts-only lint, mode before scoring) comes from the `visual-review` dependency in Operate mode, never re-derived here. This skill adds Nielsen usability, task completion, states, completeness, PRD traceability and canvas↔prototype drift. The code lens is run by `leo-eng-reviewer` and merged here. One review, one score, no second visual motor.
+Product review is the shared visual review potentiated by an Operate lens, as prototype review potentiates canvas review. The visual base (detector, seven dimensions, gates, facts-only lint, mode before scoring) comes from the `visual-review` dependency in Operate mode, never re-derived here. This skill adds Nielsen usability, task completion, states, completeness, PRD traceability and canvas↔prototype drift. The code lens is run by the leo-eng-reviewer agent and merged here. One review, one score, no second visual motor.
 
 ## Modes
 
@@ -28,7 +28,7 @@ Designer mode hands its result to a fresh canvas-mode review.
 
 When this session built, fixed or already scored the target, run the whole review in ONE fresh subagent that has seen none of it: brief target, adversarial stance (§1b), this skill's path, depth, recorded decisions, report path; never your findings or scores. Relay its report with at most a short evidenced disagreement.
 
-Wide targets (>~6 screens) may split visual base and Operate lens (§4–5) across isolated subagents, merged in §8; the visual subagent returns dimension scores, never a product verdict. Code lens (§6) is always a separate `leo-eng-reviewer` run, blind to visual findings until merge. Prototype lens likewise: fresh `leo-design-prototype-reviewer`, artifact and mechanics ledger only; U and V come from its scores alone (§8).
+Wide targets (>~6 screens) may split visual base and Operate lens (§4–5) across isolated subagents, merged in §8; the visual subagent returns dimension scores, never a product verdict. Code lens (§6) is always a separate leo-eng-reviewer run, blind to visual findings until merge. Prototype lens likewise: fresh leo-design-prototype-reviewer agent, artifact and mechanics ledger only; U and V come from its scores alone (§8).
 
 ## 1b. Adversarial stance
 Read `references/adversarial-stance.md` before working on this topic.
@@ -54,7 +54,7 @@ Score Nielsen's 10 heuristics 0–4 (`references/usability.md`); n/a only when i
 
 ## 6. Code lens (owned by the eng reviewer)
 
-This skill does not judge code. Brief a fresh `leo-eng-reviewer` (target plus `leo-agentic-manager-product-eng-frontend-craft-rules`, never your findings) and merge its `C` findings in §8; without that run, report code lens "not run". Here: craft-floor IDs on the rendered result, findings in implementation terms, prototype mechanics noted not flagged, behaviour the prototype can't express becomes P2 acceptance criteria. Observable behaviour is the prototype lens's; code is the eng reviewer's.
+This skill does not judge code. Brief a fresh leo-eng-reviewer (target plus `leo-agentic-manager-product-eng-frontend-craft-rules`, never your findings) and merge its C findings in §8; without that run, report code lens "not run". Here: craft-floor IDs on the rendered result, findings in implementation terms, prototype mechanics noted not flagged, behaviour the prototype can't express becomes P2 acceptance criteria. Observable behaviour is the prototype lens's; code is the eng reviewer's.
 
 ## 7. Scoring
 
@@ -78,7 +78,7 @@ Write `leo-design-audit-<slug>.md` and `leo-design-baseline.json` (schema in ref
 11. **Merge the prototype lens** when it ran: U and V from the prototype reviewer alone (visual base exercised through the states, anti-halo order), findings into the list (lens P, passes separate), your completeness/traceability/drift findings merged with no second visual score, unexercised as n/a (references/prototype-lens.md).
 
 ## 9. Feedback capture and 10. Fix handoff
-Read `references/feedback-and-fix-loop.md` before working on this topic: it covers logging outcomes to the evals and handing accepted findings to `leo-eng` (this skill never edits code).
+Read `references/feedback-and-fix-loop.md` before working on this topic: it covers logging outcomes to the evals and handing accepted findings to leo-eng (this skill never edits code).
 
 ## 11. Rules
 Read `references/rules.md` before working on this topic.

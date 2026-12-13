@@ -23,8 +23,8 @@ Writes change state in the outside tool and always prompt; never pre-approve the
 ## Choosing the adapter
 Read the repo's `Support inbox` key straight from its vocabulary (the `Repo values` section of CLAUDE.md); no other plugin is needed.
 
-| `Support inbox` value | Adapter skill |
+| `Support inbox` value | Adapter |
 |---|---|
-| Intercom | `leo-adapters-intercom` |
+| Intercom | risolto dal registry (`leo-agentic-manager-entry/references/registry.md`) |
 
 Unset or not listed: ask once (ask-user) and suggest saving the answer under `Support inbox`. With no adapter, say this access is unavailable and work from the data the user pastes.

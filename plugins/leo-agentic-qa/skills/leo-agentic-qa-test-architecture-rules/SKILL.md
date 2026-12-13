@@ -39,7 +39,7 @@ Read `references/e2e-runs.md` before working on this topic.
 - **Retries are never a fix** (one retry on CI with a trace is only a signal). A test that needs them has a bug to fix.
 
 ## Assertions
-- **Assert results, not interactions, in UI tests** (components, pages, stories, Playwright): the visible result, never a callback spy. Outside the UI, `toHaveBeenCalledWith` is fine when the call IS the contract (a payload leaving to a third party, a collaborator call whose arguments are the behavior) or the absence of a call is the behavior (`not.toHaveBeenCalled()` proving a guard held). Prefer a result assertion (returned value, persisted state, recording fake) when one exists naturally. Scope `leo-no-called-with-assertion` to the UI test globs in the consumer's lint config; it exempts spies on boundary names (third-party clients, queues, stores, error reporting, scheduler, notifier, fetch, publish) by name.
+- **Assert results, not interactions, in UI tests** (components, pages, stories, Playwright): the visible result, never a callback spy. Outside the UI, `toHaveBeenCalledWith` is fine when the call IS the contract (a payload leaving to a third party, a collaborator call whose arguments are the behavior) or the absence of a call is the behavior (`not.toHaveBeenCalled()` proving a guard held). Prefer a result assertion (returned value, persisted state, recording fake) when one exists naturally. Scope the leo-no-called-with-assertion lint rule to the UI test globs in the consumer's lint config; it exempts spies on boundary names (third-party clients, queues, stores, error reporting, scheduler, notifier, fetch, publish) by name.
 - **Judge each `expect`, not the file.** One file may legitimately hold a wire-payload assertion next to internal ones.
 - **Never spy on observability** (`captureException`, `captureMessage`, `logSpy`, `consoleSpy`), not even with `.not.toHaveBeenCalled()`. Inject a `Logger` port, pass a `RecordingLogger`, assert on its `entries`.
 - **Don't test a library.** If the assertion holds only when a third-party package behaves as documented, you are testing the vendor. Extract the logic of your own (unit conversion, attribute mapping, guard) into a pure function and test that.
@@ -61,7 +61,7 @@ Read `references/test-value.md` before touching a failing or flaky test.
 
 ## Test invocation
 
-- **No watch-mode test runs** (blocked by `leo-guard-test-invocation`; `pnpm test-ct` never exits). Run one-shot: `vitest run --project=<name> <file>` or `test-ct:ci` (only repos with browser-mode CT define these).
+- **No watch-mode test runs** (blocked by the leo-guard-test-invocation lint rule; `pnpm test-ct` never exits). Run one-shot: `vitest run --project=<name> <file>` or `test-ct:ci` (only repos with browser-mode CT define these).
 
 ## Also covers
 - **Convert interaction assertions to result assertions:** When converting one test file from call assertions to result assertions: read `references/convert-interaction-test.md`.

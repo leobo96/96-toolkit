@@ -27,8 +27,8 @@ Writes change state in the outside tool and always prompt; never pre-approve the
 ## Choosing the adapter
 Read the repo's `Tracker` key straight from its vocabulary (the `Repo values` section of CLAUDE.md); no other plugin is needed.
 
-| `Tracker` value | Adapter skill |
+| `Tracker` value | Adapter |
 |---|---|
-| Linear | `leo-adapters-linear` |
+| Linear | risolto dal registry (`leo-agentic-manager-entry/references/registry.md`) |
 
 Unset or not listed: ask once (ask-user) and suggest saving the answer under `Tracker`. With no adapter, say this access is unavailable and work from the data the user pastes.
