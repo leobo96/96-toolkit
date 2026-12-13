@@ -255,8 +255,15 @@ function wrap(element, className) {
 }
 
 async function renderMarkdown(path) {
+  step("renderMarkdown start: " + path);
   const container = document.createElement("div");
-  container.innerHTML = DOMPurify.sanitize(marked.parse(await readSource(path)));
+  const md = await readSource(path);
+  step("renderMarkdown readSource done, md len: " + (md ? md.length : 0));
+  const html = marked.parse(md);
+  step("renderMarkdown marked.parse done, html len: " + (html ? html.length : 0));
+  const clean = DOMPurify.sanitize(html);
+  step("renderMarkdown DOMPurify done");
+  container.innerHTML = clean;
   const standfirst = container.querySelector("h1 + p");
   const label = standfirst?.firstElementChild;
   if (label?.tagName === "STRONG" && /^TL;?DR:?$/i.test(label.textContent.trim()) && standfirst.firstChild === label) {
@@ -325,8 +332,11 @@ async function renderDiagrams() {
 }
 
 async function buildNav() {
+  step("buildNav start");
   const indexFile = indexFor(navLang);
+  step("buildNav indexFile: " + indexFile);
   const index = await renderMarkdown(indexFile);
+  step("buildNav renderMarkdown done");
   nav.replaceChildren();
   const home = document.createElement("a");
   home.href = "#/" + indexFile;
@@ -409,18 +419,24 @@ function dropReadingOrder(content) {
 }
 
 async function show() {
+  step("show start");
   const path = currentPath();
+  step("show path: " + path);
   const lang = langOf(path);
+  step("show lang: " + lang);
   if (lang !== navLang) {
     applyLang(lang);
     try { await buildNav(); } catch {}
   }
   try {
     const content = await renderMarkdown(path);
+    step("show renderMarkdown done, childNodes: " + content.childNodes.length);
     if (path === indexFor(lang) && readingOrder.length > 1) dropReadingOrder(content);
     page.replaceChildren(...content.childNodes);
+    step("show replaceChildren done");
     document.title = (page.querySelector("h1") || { textContent: "Wiki" }).textContent;
   } catch (error) {
+    step("show catch error: " + String(error));
     const message = document.createElement("p");
     message.className = "error";
     message.textContent = LABELS.couldNotLoad + " " + error.message + ". " + LABELS.rebuildHint;
@@ -439,9 +455,18 @@ async function show() {
 
 applyLang(langOf(currentPath()));
 page.firstElementChild.textContent = LABELS.loading;
+// Diagnostic: show each step visibly
+const diag = document.createElement("div");
+diag.id = "diag";
+diag.style.cssText = "position:fixed;top:0;left:0;right:0;background:#fff3e0;color:#8a5a00;padding:4px 8px;font-family:monospace;font-size:11px;z-index:9999;border-bottom:1px solid #ef6c00;";
+document.body.insertBefore(diag, document.body.firstChild);
+function step(msg) { diag.textContent = msg; console.log(msg); }
+step("1. applyLang done");
 menu.addEventListener("click", () => menu.setAttribute("aria-expanded", String(nav.classList.toggle("open"))));
+step("2. menu listener set");
 window.addEventListener("hashchange", () => { if (location.hash === "" || location.hash.startsWith("#/")) show(); });
-buildNav().catch(() => {}).finally(show);
+step("3. hashchange listener set");
+buildNav().catch((e) => { step("buildNav error: " + String(e)); }).finally(() => { step("4. show() called"); show(); });
 </script>
 </body>
 </html>
