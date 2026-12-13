@@ -1,6 +1,6 @@
 ---
 name: leo-agentic-manager-product-design-reviewer-critique-review
-description: Use when asked for a leo-design review, critique, UI review, QA, a score or "is this ready" for a screen, flow or prototype, or to check a leo-design is complete before handoff (designing starts in `leo-agentic-manager-product-design-ui-prototype-design`).
+description: Use when asked for a leo-ui-designer review, critique, UI review, QA, a score or "is this ready" for a screen, flow or prototype, or to check a leo-ui-designer is complete before handoff (designing starts in `leo-agentic-manager-product-design-ui-prototype-design`).
 ---
 
 # Design review
@@ -12,7 +12,7 @@ Product review is the shared visual review potentiated by an Operate lens, as pr
 | Mode | Use for | Read | Score |
 |---|---|---|---|
 | Generic (default) | any page, URL or diff | this file | `references/scoring.md` |
-| Canvas | still screens on a leo-design canvas, prototype or Figma flow | `references/canvas-mode.md` | `references/scoring-modes.md` (Canvas) |
+| Canvas | still screens on a leo-ui-designer canvas, prototype or Figma flow | `references/canvas-mode.md` | `references/scoring-modes.md` (Canvas) |
 | Static | a static site (built HTML or canvas boards of one) — judges only what is observable on the static surface, no behaviour, no prototype ceiling | `references/scoring-modes.md` (Static) | `references/scoring-modes.md` (Static) |
 | Built UI | the implemented page with real data, against the canvas | `references/built-ui-mode.md` | `references/scoring-modes.md` (Built UI) |
 | Completeness | is every screen, state, click target and PRD requirement present (no taste, no score); run before the review | `references/completeness-mode.md` | three ledgers, no score |
@@ -66,7 +66,7 @@ Show the arithmetic so a reader can audit it; never round up to reach a band.
 
 Write `leo-design-audit-<slug>.md` and `leo-design-baseline.json` (schema in references/scoring.md) in the report directory, then tell the user in chat, in this order:
 1. **Header:** lenses run, driver, independent or not, what was not rendered or not reachable.
-2. **Verdict and score:** verdict, leo-design score /100 with U and V, AI slop grade, one-line reason.
+2. **Verdict and score:** verdict, leo-ui-designer score /100 with U and V, AI slop grade, one-line reason.
 3. **Floor:** each floor check pass/fail.
 4. **Findings**, P0 first, merged across lenses; 5–10 well-evidenced beat 20 vague; observation → why → fix.
 5. **Quick wins:** 3–5 top fixes under 30 minutes each.

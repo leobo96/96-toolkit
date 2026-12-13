@@ -21,9 +21,9 @@ The only place an alias is bound to a plugin. A plugin's text says "the `<alias>
 | `copy-review` | capability | `leo-agentic-copywriter` | `leo-agentic-copywriter-copy-reviewer` | optional |
 | `data-migration` | capability | `leo-agentic-platform` | `leo-platform` | optional |
 | `design-context` | knowledge | `leo-repo-visual` | `leo-repo-visual-init-design-context` | optional |
-| `design-critique` | capability | `leo-agentic-manager-product` | `leo-design-reviewer` | optional |
-| `designer` | capability | `leo-agentic-manager-product` | `leo-design` | optional |
-| `design-reviewer` | capability | `leo-agentic-manager-product` | `leo-design-reviewer` | optional |
+| `design-critique` | capability | `leo-agentic-manager-product` | `leo-ui-designer-reviewer` | optional |
+| `designer` | capability | `leo-agentic-manager-product` | `leo-ui-designer` | optional |
+| `design-reviewer` | capability | `leo-agentic-manager-product` | `leo-ui-designer-reviewer` | optional |
 | `docs-policy` | capability | `leo-agentic-librarian` | `leo-agentic-librarian-docs-governance` | optional |
 | `error-monitor` | capability | `leo-agentic-manager-entry` | `leo-agentic-manager-entry-port-error-monitor` | optional |
 | `handoff` | knowledge | `leo-repo-shared` | `leo-repo-shared-handoff` | optional |

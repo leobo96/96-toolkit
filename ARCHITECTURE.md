@@ -254,7 +254,7 @@ flowchart LR
 
 Every module is one of three kinds, declared in its `modules.md` heading — that heading is the one home of the classification:
 
-- **Role** (`leo-agentic-manager-entry`, `leo-agentic-manager-product`, `leo-agentic-qa`, `leo-agentic-security`, `leo-agentic-platform`, `leo-repo-prod-ops`, `leo-repo-dev-ex`): **the agent is the interface**. A capability alias into a role module names the intent and resolves to the role's agent, never to one of its skills; the skills are the role's private implementation, reached through the lanes the agent file declares (intent → skill, so the role picks its own lane). The agent file is the contract — scope, lanes, prohibitions, report, handoff. `leo-agentic-manager-product` is the multi-agent case: it has no single facade, the interface is the sub-role's agent (`leo-pm`, `leo-design`, `leo-eng`, and their reviewers).
+- **Role** (`leo-agentic-manager-entry`, `leo-agentic-manager-product`, `leo-agentic-qa`, `leo-agentic-security`, `leo-agentic-platform`, `leo-repo-prod-ops`, `leo-repo-dev-ex`): **the agent is the interface**. A capability alias into a role module names the intent and resolves to the role's agent, never to one of its skills; the skills are the role's private implementation, reached through the lanes the agent file declares (intent → skill, so the role picks its own lane). The agent file is the contract — scope, lanes, prohibitions, report, handoff. `leo-agentic-manager-product` is the multi-agent case: it has no single facade, the interface is the sub-role's agent (`leo-pm`, `leo-ui-designer`, `leo-eng`, and their reviewers).
 - **Library** (`leo-repo-shared`, `leo-agentic-librarian`, `leo-repo-adapters`, `leo-agentic-copywriter`, `leo-repo-visual`, `leo-repo-admin`): no agent facade, fake or otherwise. The interface is the skill or port an alias names — a procedure to load, a port to call, a command to invoke — and a capability alias into a library module resolves to that skill.
 - **Enforced** (`leo-repo-guardians`): hooks and lint rules that act on their own. It exposes nothing to call, no alias resolves into it, and it names no other plugin.
 
@@ -280,7 +280,7 @@ flowchart TB
 
     subgraph T3P ["Tier 3 — Product Team (via lead)"]
         PM[("leo-pm<br/>idea → PRD → tracker")]:::t3
-        D[("leo-design<br/>canvas, motion, prototype")]:::t3
+        D[("leo-ui-designer<br/>canvas, motion, prototype")]:::t3
         C[("leo-eng<br/>backend & frontend code")]:::t3
     end
 
@@ -333,10 +333,10 @@ The repo's roles follow a tiered organigram. Every role is separate. `leo-agenti
 | Sub-team | Roles |
 |----------|-------|
 | PM | `leo-pm`, `leo-pm-reviewer` |
-| Design | `leo-design`, `leo-design-reviewer`, `leo-design-prototype-builder`, `leo-design-prototype-reviewer` |
+| Design | `leo-ui-designer`, `leo-ui-designer-reviewer`, `leo-design-prototype-builder`, `leo-design-prototype-reviewer` |
 | Eng | `leo-eng`, `leo-eng-reviewer` |
 
-`leo-agentic-manager-entry` reaches each product role directly, one at a time — impersonating it by default, spawning it when a motivation applies — and each reports back to it. **Zero direct peer-to-peer edges** exist among product roles: leo-pm never dispatches leo-design, leo-eng never dispatches leo-design-reviewer, etc.
+`leo-agentic-manager-entry` reaches each product role directly, one at a time — impersonating it by default, spawning it when a motivation applies — and each reports back to it. **Zero direct peer-to-peer edges** exist among product roles: leo-pm never dispatches leo-ui-designer, leo-eng never dispatches leo-ui-designer-reviewer, etc.
 
 ## Product flow
 
@@ -345,9 +345,9 @@ flowchart LR
     subgraph Flow ["Product flow — brief in, report + artifact out"]
         S1["1. Specs<br/>leo-pm<br/>idea / bugfix → PRD"]:::step
         S2["2. Specs review<br/>leo-pm-reviewer<br/>PRD → audit report"]:::step
-        S3["3. Visual-design completeness<br/>leo-design-reviewer<br/>PRD → completeness verdict"]:::step
-        S4["4. Design canvas<br/>leo-design<br/>PRD → canvas spec"]:::step
-        S5["5. Design canvas review<br/>leo-design-reviewer<br/>canvas → audit report"]:::step
+        S3["3. Visual-design completeness<br/>leo-ui-designer-reviewer<br/>PRD → completeness verdict"]:::step
+        S4["4. Design canvas<br/>leo-ui-designer<br/>PRD → canvas spec"]:::step
+        S5["5. Design canvas review<br/>leo-ui-designer-reviewer<br/>canvas → audit report"]:::step
         S6["6. Design prototype<br/>leo-design-prototype-builder<br/>canvas → artifact + ledger"]:::step
         S7["7. Design prototype review<br/>leo-design-prototype-reviewer<br/>artifact → usability scores"]:::step
         S8["8. Code<br/>leo-eng<br/>canvas → implemented code"]:::step
@@ -389,9 +389,9 @@ The manager coordinates the product flow through the `leo-agentic-manager-produc
 |------|------|---------------|---------------------------|
 | 1. Specs | leo-pm | idea / bugfix request | decided PRD page |
 | 2. Specs review | leo-pm-reviewer | PRD page | scored PRD audit report |
-| 3. Visual-design completeness check | leo-design-reviewer | PRD + spec completeness bar | completeness verdict |
-| 4. Design canvas | leo-design | PRD + completeness verdict | canvas spec |
-| 5. Design canvas review | leo-design-reviewer | canvas spec | canvas audit report |
+| 3. Visual-design completeness check | leo-ui-designer-reviewer | PRD + spec completeness bar | completeness verdict |
+| 4. Design canvas | leo-ui-designer | PRD + completeness verdict | canvas spec |
+| 5. Design canvas review | leo-ui-designer-reviewer | canvas spec | canvas audit report |
 | 6. Design prototype | leo-design-prototype-builder | canvas spec | interactive artifact + mechanics ledger |
 | 7. Design prototype review | leo-design-prototype-reviewer | artifact + ledger | usability scores + findings |
 | 8. Code | leo-eng | canvas spec + review verdicts | implemented code |
@@ -441,8 +441,8 @@ The entry flow is use-case driven: a new feature gets routed to the manager-prod
 
 ```mermaid
 flowchart LR
-    D[("leo-design<br/>produces")]:::doer
-    DR[("leo-design-reviewer<br/>sidecar oversight")]:::reviewer
+    D[("leo-ui-designer<br/>produces")]:::doer
+    DR[("leo-ui-designer-reviewer<br/>sidecar oversight")]:::reviewer
     C[("leo-eng<br/>produces")]:::doer
     CR[("leo-eng-reviewer<br/>sidecar oversight")]:::reviewer
     P[("leo-pm<br/>produces")]:::doer

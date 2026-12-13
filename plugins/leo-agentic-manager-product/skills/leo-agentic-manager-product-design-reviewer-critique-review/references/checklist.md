@@ -22,7 +22,7 @@ Start at 70/100. Drains: hidden info the user wants −15; interstitials or forc
 ## Classify first
 
 Name the mode before judging a pixel. The mode is what the visitor's win looks like on THIS surface, not what the product is.
-- **PERSUADE** (landing, marketing, pricing, campaigns): they decide and act; leo-design is the product. Apply Landing page rules.
+- **PERSUADE** (landing, marketing, pricing, campaigns): they decide and act; leo-ui-designer is the product. Apply Landing page rules.
 - **OPERATE** (app UI: dashboards, settings, editors, tools): they finish a task; scanability and native expectations beat expression. Apply App UI rules.
 - **READ** (docs, articles, guides, changelogs): they understand something. Apply Read rules.
 - **EXPERIENCE** (portfolios, galleries): they are inside the work. Apply Experience rules.
@@ -48,7 +48,7 @@ Name the mode before judging a pixel. The mode is what the visitor's win looks l
 - No banned fonts (Papyrus, Comic Sans, Lobster, Impact, Jokerman, Bleeding Cowboys, Permanent Marker, Bradley Hand, Brush Script, Hobo, Trajan, Raleway, Clash Display, Courier New)
 - Overused display face (Inter, Roboto, Arial, Helvetica, Open Sans, Lato…) → `[overused-font]`; as body/UI on Operate or Read it passes when DESIGN.md says so
 - Curly quotes, `…` not `...`
-- Body ≥16px (app UI at 14px passes when the leo-design system sets it); captions/labels ≥12px
+- Body ≥16px (app UI at 14px passes when the leo-ui-designer system sets it); captions/labels ≥12px
 
 ## 3. Color & contrast
 _Token contrast, focus rings, states, spacing/radius scales, motion timing and touch sizes come from the component library; see the `setup` reference item 6. Judge only what composition adds._
@@ -75,7 +75,7 @@ _Token contrast, focus rings, states, spacing/radius scales, motion timing and t
 - **Mindless choice audit:** every decision point is an obvious click; one that needs thought is HIGH
 
 ## 6. Responsive
-- Mobile layout makes leo-design sense, not stacked desktop columns
+- Mobile layout makes leo-ui-designer sense, not stacked desktop columns
 - No horizontal scroll at any width
 - Images responsive (srcset/sizes/containment)
 - Navigation collapses appropriately
@@ -94,7 +94,7 @@ _Token contrast, focus rings, states, spacing/radius scales, motion timing and t
 - Loading text ends in `…`
 - Destructive actions confirm or offer undo
 - Happy talk: flag it and report "This page has X words. Y (Z%) are happy talk."
-- Instructions longer than one sentence mean the leo-design failed: flag both
+- Instructions longer than one sentence mean the leo-ui-designer failed: flag both
 
 ## 9. AI slop
 
@@ -104,7 +104,7 @@ Do not maintain a second tell list here. Operate-only tells filed here:
 every secondary action hidden in a modal, and only the happy path
 designed (also a STATES completeness finding).
 
-## 10. Performance as leo-design
+## 10. Performance as leo-ui-designer
 - LCP <2.0 s (apps), <1.5 s (informational)
 - CLS <0.1
 - Skeletons match content

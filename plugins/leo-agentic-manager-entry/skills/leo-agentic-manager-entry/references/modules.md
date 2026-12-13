@@ -98,13 +98,13 @@ Depends on: `leo-agentic-manager-entry`
 
 ## `leo-agentic-manager-product` (role)
 
-Product team skills: leo-pm (idea to PRD to tracker), leo-design (canvas specs, UI motion, prototypes, user journeys, UX rules), leo-design-reviewer (leo-design critique), leo-eng (backend and frontend code), leo-eng-reviewer (convention audit, frontend load speed).
+Product team skills: leo-pm (idea to PRD to tracker), leo-ui-designer (canvas specs, UI motion, prototypes, user journeys, UX rules), leo-ui-designer-reviewer (leo-ui-designer critique), leo-eng (backend and frontend code), leo-eng-reviewer (convention audit, frontend load speed).
 
 - agent `leo-design-prototype-builder`
 - agent `leo-design-prototype-reviewer`
-- agent `leo-design-reviewer`
+- agent `leo-ui-designer-reviewer`
 - agent `leo-pm-reviewer`
-- agent `leo-design`
+- agent `leo-ui-designer`
 - agent `leo-eng-reviewer`
 - agent `leo-eng`
 - agent `leo-pm`

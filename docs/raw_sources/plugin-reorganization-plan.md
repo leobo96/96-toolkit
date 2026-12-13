@@ -4,7 +4,7 @@
 
 ## Goal
 
-Reorganize `leo-agent-plugins` into plugins that mirror real company roles. Every skill carries the name of its plugin (`leo-[plugin]-[skill]`; product skills prefixed `leo-product-[role]-`), lives in exactly one plugin, and there are no symlinks or duplicates. Reviewer roles (leo-eng-reviewer, leo-design-reviewer) check that conventions are respected; PM and leo-head-of-product impersonate all roles.
+Reorganize `leo-agent-plugins` into plugins that mirror real company roles. Every skill carries the name of its plugin (`leo-[plugin]-[skill]`; product skills prefixed `leo-product-[role]-`), lives in exactly one plugin, and there are no symlinks or duplicates. Reviewer roles (leo-eng-reviewer, leo-ui-designer-reviewer) check that conventions are respected; PM and leo-head-of-product impersonate all roles.
 
 ## Plugin directory structure
 
@@ -28,11 +28,11 @@ Deleted or emptied: `leo-orchestrator-review`, `leo-orchestrator-plan` (replaced
 | Role | Agent file |
 |---|---|
 | leo-pm | `plugins/leo-agentic-manager-product/agents/leo-pm.md` |
-| leo-design | `plugins/leo-agentic-manager-product/agents/leo-design.md` |
-| leo-design-reviewer | `plugins/leo-agentic-manager-product/agents/leo-design-reviewer.md` |
+| leo-ui-designer | `plugins/leo-agentic-manager-product/agents/leo-ui-designer.md` |
+| leo-ui-designer-reviewer | `plugins/leo-agentic-manager-product/agents/leo-ui-designer-reviewer.md` |
 | leo-eng | `plugins/leo-agentic-manager-product/agents/leo-eng.md` |
 | leo-eng-reviewer | `plugins/leo-agentic-manager-product/agents/leo-eng-reviewer.md` |
-| leo-head-of-product | `plugins/leo-agentic-manager-product/agents/leo-head-of-product.md` (impersonates leo-pm, leo-design, leo-design-reviewer, leo-eng, leo-eng-reviewer) |
+| leo-head-of-product | `plugins/leo-agentic-manager-product/agents/leo-head-of-product.md` (impersonates leo-pm, leo-ui-designer, leo-ui-designer-reviewer, leo-eng, leo-eng-reviewer) |
 
 ## Skill rename mapping
 
@@ -110,7 +110,7 @@ Deleted or emptied: `leo-orchestrator-review`, `leo-orchestrator-plan` (replaced
 - `tests/lib.sh` — `SKILL_PLUGINS` array
 - `docs/raw_sources/plugin-reorganization-plan.md` — this file (skill → plugin mapping table)
 - `docs/raw_sources/skills.md` — skill phase groups and role annotations; every skill name listed
-- Agent files — `plugins/leo-ctpo/agents/leo-ctpo.md` (was `leo-orchestrator-plan.md`), new `plugins/leo-agentic-manager-product/agents/{leo-pm,leo-design,leo-design-reviewer,leo-eng,leo-eng-reviewer,leo-head-of-product}.md`
+- Agent files — `plugins/leo-ctpo/agents/leo-ctpo.md` (was `leo-orchestrator-plan.md`), new `plugins/leo-agentic-manager-product/agents/{leo-pm,leo-ui-designer,leo-ui-designer-reviewer,leo-eng,leo-eng-reviewer,leo-head-of-product}.md`
 - Shared-command alias files under `plugins/leo-admin-commands/commands/`
 
 ## Verification
@@ -121,5 +121,5 @@ Run `bash tests/run.sh` — only pre-existing failures allowed (`leo-coder-build
 
 - [x] No symlinks
 - [x] No duplication — each skill in exactly one plugin
-- [x] Reviewer checks conventions are respected (leo-eng-reviewer: convention audit + frontend load speed; leo-design-reviewer: leo-design critique)
+- [x] Reviewer checks conventions are respected (leo-eng-reviewer: convention audit + frontend load speed; leo-ui-designer-reviewer: leo-ui-designer critique)
 - [x] PM and leo-head-of-product impersonate all product roles

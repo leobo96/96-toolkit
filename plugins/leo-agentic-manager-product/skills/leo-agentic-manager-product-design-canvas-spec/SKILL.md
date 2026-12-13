@@ -1,9 +1,9 @@
 ---
 name: leo-agentic-manager-product-design-canvas-spec
-description: Use when asked to leo-design a canvas component before any implementation - specify slots, props, responsive behavior, variants and edge cases as a consumable canvas spec. Outputs a leo-design document, never source code.
+description: Use when asked to leo-ui-designer a canvas component before any implementation - specify slots, props, responsive behavior, variants and edge cases as a consumable canvas spec. Outputs a leo-ui-designer document, never source code.
 ---
 
-# Canvas component leo-design
+# Canvas component leo-ui-designer
 
 Same layer as product-engineer (`Layer 3 — Product, Designer, Coder`). Part of the designer "hand" that product-engineer feeds; its review sub-skill `leo-agentic-manager-product-design-reviewer-critique-review` is audited by the reviewer sidecar.
 
@@ -22,7 +22,7 @@ Deliver a canvas document with these sections, in order:
 
 ## Consent boundary
 
-This skill writes leo-design documents only. It never edits application code. If the user wants the canvas spec turned into components, hand it to `leo-product:leo-agentic-manager-product-eng-react-component-rules` (for React) or `leo-product:leo-agentic-manager-product-eng-app-routing-rules` (for navigation). Never do both in the same turn unless the user asks.
+This skill writes leo-ui-designer documents only. It never edits application code. If the user wants the canvas spec turned into components, hand it to `leo-product:leo-agentic-manager-product-eng-react-component-rules` (for React) or `leo-product:leo-agentic-manager-product-eng-app-routing-rules` (for navigation). Never do both in the same turn unless the user asks.
 
 ## References
 

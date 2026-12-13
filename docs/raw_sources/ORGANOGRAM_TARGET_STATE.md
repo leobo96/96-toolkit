@@ -34,8 +34,8 @@
 - `product-leo-pm-reviewer` — Sidecar PRD quality review. Shares no skills with PM. Reports to leo-head-of-product.
 
 **Design sub-team:**
-- `product-leo-design` — Canvas, UI motion, UX. Shares leo-design skills with leo-design-reviewer. Reports to leo-head-of-product.
-- `product-leo-design-reviewer` — Design critique review. Shares leo-design skills with designer. Reports to leo-head-of-product.
+- `product-leo-ui-designer` — Canvas, UI motion, UX. Shares leo-ui-designer skills with leo-ui-designer-reviewer. Reports to leo-head-of-product.
+- `product-leo-ui-designer-reviewer` — Design critique review. Shares leo-ui-designer skills with designer. Reports to leo-head-of-product.
 
 **Eng sub-team:**
 - `product-leo-eng` — Writes code, fixes own CI failures. Shares leo-eng skills with leo-eng-reviewer. Reports to leo-head-of-product.
@@ -57,8 +57,8 @@
 |------|-----|-------|
 | product-leo-pm | leo-head-of-product | reports when done |
 | product-leo-pm-reviewer | leo-head-of-product | reports when done |
-| product-leo-design | leo-head-of-product | reports when done |
-| product-leo-design-reviewer | leo-head-of-product | reports when done |
+| product-leo-ui-designer | leo-head-of-product | reports when done |
+| product-leo-ui-designer-reviewer | leo-head-of-product | reports when done |
 | product-leo-eng | leo-head-of-product | reports when done |
 | product-leo-eng-reviewer | leo-head-of-product | reports when done |
 
@@ -67,8 +67,8 @@
 |------|-----|-------|
 | leo-head-of-product | product-leo-pm | directs |
 | leo-head-of-product | product-leo-pm-reviewer | directs |
-| leo-head-of-product | product-leo-design | directs |
-| leo-head-of-product | product-leo-design-reviewer | directs |
+| leo-head-of-product | product-leo-ui-designer | directs |
+| leo-head-of-product | product-leo-ui-designer-reviewer | directs |
 | leo-head-of-product | product-leo-eng | directs |
 | leo-head-of-product | product-leo-eng-reviewer | directs |
 
@@ -80,7 +80,7 @@
 | core-plugin | leo-librarian | feeds |
 | core-plugin | leo-repo-guardians | feeds |
 
-**Rule: Zero direct peer-to-peer edges among sub-tier 2 members.** leo-pm does not talk to leo-design, leo-eng does not talk to leo-design-reviewer, etc. All internal product team communication goes through leo-head-of-product.
+**Rule: Zero direct peer-to-peer edges among sub-tier 2 members.** leo-pm does not talk to leo-ui-designer, leo-eng does not talk to leo-ui-designer-reviewer, etc. All internal product team communication goes through leo-head-of-product.
 
 ## Dependency Mismatches (to break / fix)
 
@@ -94,7 +94,7 @@ PM reviewer reports to leo-head-of-product, not to PM. Add edge `product-leo-pm-
 leo-ctpo is Tier 2, not Layer 3. Change all labels from "Layer 3 — Tech Lead" to "Tier 2 — Tech Lead".
 
 ### M4 — Direct peer-to-peer edges among sub-tier 2
-Zero `product-* → product-*` edges allowed. Every sub-tier 2 member reports to leo-head-of-product only. Break any direct edges (e.g. leo-design→leo-design-reviewer, leo-eng→leo-eng-reviewer).
+Zero `product-* → product-*` edges allowed. Every sub-tier 2 member reports to leo-head-of-product only. Break any direct edges (e.g. leo-ui-designer→leo-ui-designer-reviewer, leo-eng→leo-eng-reviewer).
 
 ### M5 — leo-pm-reviewer skill missing
 Create `leo-agentic-manager-product-pm-reviewer` skill with lane `leo-agentic-manager-product-pm-reviewer-prd-review`. PM reviewer shares no skills with PM; output is audit reports consumed by PM.

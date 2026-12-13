@@ -43,7 +43,7 @@
     {
       "name": "leo-agentic-manager-product",
       "source": "./plugins/leo-agentic-manager-product",
-      "description": "Product team skills: leo-pm (idea to PRD to tracker), leo-pm-reviewer (PRD review), leo-design (canvas specs, UI motion, prototypes, user journeys, UX rules), leo-design-reviewer (leo-design critique), leo-eng (backend and frontend code), leo-eng-reviewer (convention audit, frontend load speed).",
+      "description": "Product team skills: leo-pm (idea to PRD to tracker), leo-pm-reviewer (PRD review), leo-ui-designer (canvas specs, UI motion, prototypes, user journeys, UX rules), leo-ui-designer-reviewer (leo-ui-designer critique), leo-eng (backend and frontend code), leo-eng-reviewer (convention audit, frontend load speed).",
       "version": "0.13.0"
     },
     {

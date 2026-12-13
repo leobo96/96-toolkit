@@ -47,7 +47,7 @@ Find the leo-design-system package (`rg -l "Typography|NumberText" --glob "**/co
 
 ## Step 4: Extraction pass
 
-Only two things justify a new component: Storybook-worthy states, or a loosely coupled reusable UX pattern (props in, no section knowledge). Reject a thin wrapper `<div className>` with variant props and no states; width and gap that vary on every use are the tell. Accept when the sites are identical modulo data and the component carries an invariant that call sites keep breaking. Build it locally in the module; promote to the leo-design system only when a second unrelated domain needs it. A new component needs a story; behavior beyond rendering is covered by a unit test or a UI spec, not a new component test.
+Only two things justify a new component: Storybook-worthy states, or a loosely coupled reusable UX pattern (props in, no section knowledge). Reject a thin wrapper `<div className>` with variant props and no states; width and gap that vary on every use are the tell. Accept when the sites are identical modulo data and the component carries an invariant that call sites keep breaking. Build it locally in the module; promote to the leo-ui-designer system only when a second unrelated domain needs it. A new component needs a story; behavior beyond rendering is covered by a unit test or a UI spec, not a new component test.
 
 ## Step 5: Verify
 

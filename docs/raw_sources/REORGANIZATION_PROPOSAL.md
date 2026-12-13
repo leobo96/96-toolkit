@@ -81,7 +81,7 @@ Role: coder. Lives at `plugins/leo-coder-skills/skills/`
 | SKILL.md name | Folder name | What it does |
 |--------------|-------------|--------------|
 | `leo-install-prerequisites` | `leo-install-prerequisites` | Install missing repo prerequisites from templates; list first, never overwrite. |
-| `leo-agentic-manager-product-eng-extract-components` | `leo-agentic-manager-product-eng-extract-components` | Extract reusable components/leo-design tokens from app; setup new library or audit existing. |
+| `leo-agentic-manager-product-eng-extract-components` | `leo-agentic-manager-product-eng-extract-components` | Extract reusable components/leo-ui-designer tokens from app; setup new library or audit existing. |
 | `leo-agentic-manager-product-pm-create-tracker-issue` | `leo-agentic-manager-product-pm-create-tracker-issue` | Author tracker issue in two parts (engineer + agent context); Linear MCP support. |
 | `leo-start-dev-servers` | `leo-start-dev-servers` | Start dev servers and Storybook for a worktree; env files, preflight, port management. |
 | `leo-agentic-manager-product-eng-coding-principles` | `leo-agentic-manager-product-eng-coding-principles` | OOP, architecture, simplicity, surgical-change rules. Design classes/layers, abstraction decisions. |
@@ -95,18 +95,18 @@ Role: coder. Lives at `plugins/leo-coder-skills/skills/`
 
 ---
 
-## Cluster 4 — `leo-designer-skills` (all leo-design)
+## Cluster 4 — `leo-designer-skills` (all leo-ui-designer)
 
 Role: designer. Lives at `plugins/leo-designer-skills/skills/`
 
 | SKILL.md name | Folder name | What it does |
 |--------------|-------------|--------------|
-| `leo-agentic-manager-product-design-canvas-spec` | `leo-agentic-manager-product-design-canvas-spec` | Design canvas component spec: slots, props, responsive behavior, variants, edge cases, accessibility. Outputs leo-design doc, never code. |
+| `leo-agentic-manager-product-design-canvas-spec` | `leo-agentic-manager-product-design-canvas-spec` | Design canvas component spec: slots, props, responsive behavior, variants, edge cases, accessibility. Outputs leo-ui-designer doc, never code. |
 | `leo-agentic-manager-product-design-ui-motion-rules` | `leo-agentic-manager-product-design-ui-motion-rules` | UI animation and interaction feel: should-it-animate, easing/duration, component details, performance, reduced motion. |
 | `leo-agentic-manager-product-design-reviewer-critique-review` | `leo-agentic-manager-product-design-reviewer-critique-review` | Design review/critique/UI QA: three lenses (rendered, usability, code), scoring, P0/P1/P2/P3 severity, fix loop. |
 | `leo-agentic-manager-product-design-user-journey-flow-design` | `leo-agentic-manager-product-design-user-journey-flow-design` | Design interaction flow spec: trigger, states, transitions, edge cases, completion, accessibility. Outputs flow spec, never code. |
-| `leo-agentic-manager-product-design-ui-prototype-design` | `leo-agentic-manager-product-design-ui-prototype-design` | Prototype feature as canvas artifact for team alignment; extract requirements, resolve contradictions, grill, anchor on leo-design system. |
-| `leo-agentic-manager-product-design-ux-rules` | `leo-agentic-manager-product-design-ux-rules` | UX interaction standards: entity lists, empty states, destructive actions, forms/validation, gated actions, scroll-spy, leo-design taste. |
+| `leo-agentic-manager-product-design-ui-prototype-design` | `leo-agentic-manager-product-design-ui-prototype-design` | Prototype feature as canvas artifact for team alignment; extract requirements, resolve contradictions, grill, anchor on leo-ui-designer system. |
+| `leo-agentic-manager-product-design-ux-rules` | `leo-agentic-manager-product-design-ux-rules` | UX interaction standards: entity lists, empty states, destructive actions, forms/validation, gated actions, scroll-spy, leo-ui-designer taste. |
 
 ---
 

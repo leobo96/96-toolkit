@@ -30,7 +30,7 @@ Lane-load: impersonating this role loads the lane's skill plus the always-on `le
 
 **Schemas:** `leo-agentic-manager-product-eng-zod-schema-rules` (Base/Read pair, Required/Clearable/Stated). `leo-agentic-manager-product-eng-typescript-rules` (naming, constants, enums, money).
 
-**Component extraction:** `leo-agentic-manager-product-eng-extract-components`. Extract reusable components or leo-design tokens from an app codebase, consolidate duplicated UI, or set up or restructure a component library or leo-design system. Preflight, pre-PR and companion-app setup rules come in the brief.
+**Component extraction:** `leo-agentic-manager-product-eng-extract-components`. Extract reusable components or leo-ui-designer tokens from an app codebase, consolidate duplicated UI, or set up or restructure a component library or leo-ui-designer system. Preflight, pre-PR and companion-app setup rules come in the brief.
 
 ## Brief
 

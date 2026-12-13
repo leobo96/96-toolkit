@@ -26,7 +26,7 @@ Lane-load: impersonating this role loads the lane's skill plus the always-on
 `leo-agentic-manager-product-design-ui-prototype-design`; the `skills:` preload is for a spawned session.
 
 **Build a prototype:** `leo-agentic-manager-product-design-ui-prototype-design`, scripted for
-heuristic review. Anchor on the real leo-design system (tokens, components, type
+heuristic review. Anchor on the real leo-ui-designer system (tokens, components, type
 scale) before writing any markup — a prototype on invented tokens proves
 nothing; the design rules the brief touches (`leo-agentic-manager-product-design-canvas-spec`,
 the `visual-foundations`, `visual-color` and `visual-typography` dependencies,

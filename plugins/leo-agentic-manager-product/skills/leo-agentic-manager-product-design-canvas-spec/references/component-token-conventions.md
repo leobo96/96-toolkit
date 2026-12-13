@@ -23,4 +23,4 @@ Examples: `color-primary-text-default`, `space-component-padding-md`, `radius-bu
 - **raw** — the token is a bare value without intent (e.g. `#000000`). Do not create raw tokens in new designs; convert existing raw tokens to semantic ones before they spread.
 
 ## Consumption
-The implementation skill receives token names, not values. `leo-product:leo-agentic-manager-product-eng-typescript-rules` turns token names into typed constants; `leo-product:leo-agentic-manager-product-eng-zod-schema-rules` turns token decisions into validated schemas. The leo-design skill never writes those files.
+The implementation skill receives token names, not values. `leo-product:leo-agentic-manager-product-eng-typescript-rules` turns token names into typed constants; `leo-product:leo-agentic-manager-product-eng-zod-schema-rules` turns token decisions into validated schemas. The leo-ui-designer skill never writes those files.

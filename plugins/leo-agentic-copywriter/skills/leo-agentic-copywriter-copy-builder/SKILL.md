@@ -1,6 +1,8 @@
 ---
 name: leo-agentic-copywriter-copy-builder
 description: Use when drafting new personal-site copy or a work note from a brief, when turning facts and a claim ledger into a first draft, or when applying accepted review findings to a draft. Not for judging existing copy; that is the copy reviewer.
+allowed-tools: ''
+dependencies: [leo-agentic-copywriter-copy-reviewer]
 ---
 
 # Copy building
@@ -17,6 +19,8 @@ out of scope; say so and stop rather than stretching the skill over it.
 |---|---|
 | Personal site (homepage, about, contact, now, projects, meta/OG) | `references/personal-site.md` |
 | Work note (decision, learned-while-doing, light postmortem, before/after) | `references/work-notes.md` |
+
+> **Source of truth for type references:** the `references/personal-site.md` and `references/work-notes.md` files in `leo-agentic-copywriter-copy-reviewer` are the canonical copies. The copies in this skill are for drafting reference only; if they diverge, the reviewer's versions win.
 
 ## 1. The brief comes first
 

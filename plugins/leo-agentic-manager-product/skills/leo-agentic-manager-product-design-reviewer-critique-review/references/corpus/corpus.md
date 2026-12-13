@@ -5,7 +5,7 @@ Canvas evidence checks that designer mode and both review modes (canvas, built U
 ## Layout
 - `rules/<TOPIC>.md`: one file per topic (TYPE, STATES, ...), 4-6 KB each. One rule per ID.
 - `judgment/<topic>.md` (created when the first such advice exists): advice with no Check. Never scored.
-- The project's own leo-design system (`DESIGN.md`, rules only, with history in a separate log) is read in full by every leo-design task. Corpus rules cite its IDs in `Source`; they never replace the read.
+- The project's own leo-ui-designer system (`DESIGN.md`, rules only, with history in a separate log) is read in full by every leo-ui-designer task. Corpus rules cite its IDs in `Source`; they never replace the read.
 
 ## Rule format
 ```
@@ -19,8 +19,8 @@ Source: DESIGN.md ID or skill.
 ```
 IDs are stable and reuse the project's prefixes. A rule line carries a status, `decided` or `shipped`; a `decided` value is a rule the designer follows and the reviewers accept, even if the code does not do it yet. A rule with no Check is advice and goes to `judgment/`.
 
-## Scope: leo-design phase only
-If a still image can prove or break the rule, it is a leo-design rule. Motion, keyboard, focus, ARIA, screen-reader names, real touch, performance and real loading and errors belong to the frontend skills (`leo-agentic-manager-product-eng-react-component-rules`, `leo-agentic-manager-product-eng-frontend-api-layer`, `leo-agentic-manager-product-design-ui-copy-rules`, the test strategy). A leo-design hands those off as pointers to the owning skill.
+## Scope: leo-ui-designer phase only
+If a still image can prove or break the rule, it is a leo-ui-designer rule. Motion, keyboard, focus, ARIA, screen-reader names, real touch, performance and real loading and errors belong to the frontend skills (`leo-agentic-manager-product-eng-react-component-rules`, `leo-agentic-manager-product-eng-frontend-api-layer`, `leo-agentic-manager-product-design-ui-copy-rules`, the test strategy). A leo-ui-designer hands those off as pointers to the owning skill.
 
 ## Precedence (working order, first wins)
 1. Resolved-conflict decisions (recorded in the plan).
@@ -36,11 +36,11 @@ The ideal order (codebase, static checks, rules and docs, human prompt) is docum
 - Resolved with ask-user. Options, recommended first: follow DESIGN.md; build the request and open a decision; amend DESIGN.md.
 - The answer is recorded as a resolved-conflict decision and outranks DESIGN.md for that case.
 - After a deviation or amendment, the plan proposes the DESIGN.md update (abstracted pattern, proposed rule ID, scope, check). Once merged, the decision retires into DESIGN.md.
-- Reviewers never find conflicts. Two rules that seem to clash are a corpus defect: report `corpus-conflict` (rule IDs, subject), score neither for that element, never deduct leo-design points.
+- Reviewers never find conflicts. Two rules that seem to clash are a corpus defect: report `corpus-conflict` (rule IDs, subject), score neither for that element, never deduct leo-ui-designer points.
 
 ## Corpus lint
 Run by hand before each release of the corpus (no script yet): every rule block has Rule, Why, Check, Severity, Fix, Source; every Check names a lens; no severity P0 outside what the floor owns; overlapping rules name which one scores.
 No two active rules give opposite verdicts on the same subject and scope; no value stated in two places; every rule line has a Check or is in `judgment/`.
 
 ## Status
-Pilot: `rules/TYPE` and `rules/STATES` have been run through six independent reviews (spread of raw scores 6 points). `rules/HIERARCHY`, `SPACING` and `COLOR` are first drafts, untested. All are drafts distilled from the leo-design skills and need a run of both review modes before more topics are added.
+Pilot: `rules/TYPE` and `rules/STATES` have been run through six independent reviews (spread of raw scores 6 points). `rules/HIERARCHY`, `SPACING` and `COLOR` are first drafts, untested. All are drafts distilled from the leo-ui-designer skills and need a run of both review modes before more topics are added.

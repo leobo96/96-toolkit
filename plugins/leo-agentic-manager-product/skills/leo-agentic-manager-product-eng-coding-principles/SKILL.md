@@ -21,7 +21,7 @@ Project rules override these wherever they conflict.
 - **Don't force functional style.** Pure functions for small stateless helpers and calculations.
 - **Never put inline copy in components** (rule and glossary layout: `leo-agentic-manager-product-design-ui-copy-rules`).
 
-## Object-oriented leo-design
+## Object-oriented leo-ui-designer
 - **Prefer OO for core domain concepts and stateful behavior**: model entities, value objects, services, repositories, adapters and policies as classes.
 - **Small, single-responsibility classes; composition over inheritance.**
 - **Interfaces/protocols** for polymorphism and dependency boundaries.

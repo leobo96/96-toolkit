@@ -15,7 +15,7 @@ description: Use when writing or reviewing user-facing copy, translation/glossar
 - **Tone-sensitive sentences stay local.** Empty states, tooltips, legal copy — these are written per-language, not shared across modules.
 
 ## Visual review
-- **For a NEW leo-design under discussion** (options, layouts), build one canvas artifact with an artboard per option, never ASCII mockups.
+- **For a NEW leo-ui-designer under discussion** (options, layouts), build one canvas artifact with an artboard per option, never ASCII mockups.
 - **For changes already implemented**, review the running UI: hover, focus, viewport resizing, sibling stories. Compare against the canvas spec, not memory.
 - **Screenshot only when an image is asked for** or for a PR attachment; otherwise link the running Storybook.
 

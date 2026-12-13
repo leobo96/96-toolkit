@@ -32,4 +32,4 @@
 - **Register every new Context in the app's shared test/Storybook provider wrapper**, or every story and component test of a consumer throws "must be used within the provider".
 
 ## Nav / list components
-- **Start minimal.** A sidebar/section list is a vertical column of links with `aria-current="page"` on the active one. No step badges, progress checkmarks or `navigate` callback prop until a leo-design calls for them; the URL is the only source of "where am I".
+- **Start minimal.** A sidebar/section list is a vertical column of links with `aria-current="page"` on the active one. No step badges, progress checkmarks or `navigate` callback prop until a leo-ui-designer calls for them; the URL is the only source of "where am I".

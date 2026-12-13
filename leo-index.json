@@ -224,9 +224,9 @@
       "type": "capability",
       "plugin": "leo-agentic-manager-product",
       "module_kind": "role",
-      "target": "leo-design-reviewer",
+      "target": "leo-ui-designer-reviewer",
       "target_kind": "agent",
-      "target_path": "plugins/leo-agentic-manager-product/agents/leo-design-reviewer.md",
+      "target_path": "plugins/leo-agentic-manager-product/agents/leo-ui-designer-reviewer.md",
       "need": "optional"
     },
     {
@@ -234,9 +234,9 @@
       "type": "capability",
       "plugin": "leo-agentic-manager-product",
       "module_kind": "role",
-      "target": "leo-design",
+      "target": "leo-ui-designer",
       "target_kind": "agent",
-      "target_path": "plugins/leo-agentic-manager-product/agents/leo-design.md",
+      "target_path": "plugins/leo-agentic-manager-product/agents/leo-ui-designer.md",
       "need": "optional"
     },
     {
@@ -244,9 +244,9 @@
       "type": "capability",
       "plugin": "leo-agentic-manager-product",
       "module_kind": "role",
-      "target": "leo-design-reviewer",
+      "target": "leo-ui-designer-reviewer",
       "target_kind": "agent",
-      "target_path": "plugins/leo-agentic-manager-product/agents/leo-design-reviewer.md",
+      "target_path": "plugins/leo-agentic-manager-product/agents/leo-ui-designer-reviewer.md",
       "need": "optional"
     },
     {
@@ -877,14 +877,14 @@
     },
     {
       "name": "leo-agentic-manager-product-design-canvas-spec",
-      "description": "Use when asked to leo-design a canvas component before any implementation - specify slots, props, responsive behavior, variants and edge cases as a consumable canvas spec. Outputs a leo-design document, never source code.",
+      "description": "Use when asked to leo-ui-designer a canvas component before any implementation - specify slots, props, responsive behavior, variants and edge cases as a consumable canvas spec. Outputs a leo-ui-designer document, never source code.",
       "plugin": "leo-agentic-manager-product",
       "kind": "skill",
       "path": "plugins/leo-agentic-manager-product/skills/leo-agentic-manager-product-design-canvas-spec/SKILL.md"
     },
     {
       "name": "leo-agentic-manager-product-design-reviewer-critique-review",
-      "description": "Use when asked for a leo-design review, critique, UI review, QA, a score or \"is this ready\" for a screen, flow or prototype, or to check a leo-design is complete before handoff (designing starts in `leo-agentic-manager-product-design-ui-prototype-design`).",
+      "description": "Use when asked for a leo-ui-designer review, critique, UI review, QA, a score or \"is this ready\" for a screen, flow or prototype, or to check a leo-ui-designer is complete before handoff (designing starts in `leo-agentic-manager-product-design-ui-prototype-design`).",
       "plugin": "leo-agentic-manager-product",
       "kind": "skill",
       "path": "plugins/leo-agentic-manager-product/skills/leo-agentic-manager-product-design-reviewer-critique-review/SKILL.md"
@@ -912,7 +912,7 @@
     },
     {
       "name": "leo-agentic-manager-product-design-user-journey-flow-design",
-      "description": "Use when asked to leo-design an interaction flow (user journey with states, transitions and edge cases) before any implementation. Outputs a flow spec that leo-product:leo-agentic-manager-product-eng-app-routing-rules can build from.",
+      "description": "Use when asked to leo-ui-designer an interaction flow (user journey with states, transitions and edge cases) before any implementation. Outputs a flow spec that leo-product:leo-agentic-manager-product-eng-app-routing-rules can build from.",
       "plugin": "leo-agentic-manager-product",
       "kind": "skill",
       "path": "plugins/leo-agentic-manager-product/skills/leo-agentic-manager-product-design-user-journey-flow-design/SKILL.md"
@@ -968,7 +968,7 @@
     },
     {
       "name": "leo-agentic-manager-product-eng-extract-components",
-      "description": "Use when extracting reusable components or leo-design tokens from an app codebase, consolidating duplicated UI, or setting up or restructuring a component library or leo-design system (tokens, variants, a11y, Storybook, packaging, adoption).",
+      "description": "Use when extracting reusable components or leo-ui-designer tokens from an app codebase, consolidating duplicated UI, or setting up or restructuring a component library or leo-ui-designer system (tokens, variants, a11y, Storybook, packaging, adoption).",
       "plugin": "leo-agentic-manager-product",
       "kind": "skill",
       "path": "plugins/leo-agentic-manager-product/skills/leo-agentic-manager-product-eng-extract-components/SKILL.md"
@@ -989,7 +989,7 @@
     },
     {
       "name": "leo-agentic-manager-product-eng-react-component-rules",
-      "description": "Use when writing or reviewing React 19 + TypeScript + Tailwind UI code - components, pages, containers/presentational splits, forms, contexts, module layout, leo-design tokens, layout or motion. Component, page-architecture and styling conventions.",
+      "description": "Use when writing or reviewing React 19 + TypeScript + Tailwind UI code - components, pages, containers/presentational splits, forms, contexts, module layout, leo-ui-designer tokens, layout or motion. Component, page-architecture and styling conventions.",
       "plugin": "leo-agentic-manager-product",
       "kind": "skill",
       "path": "plugins/leo-agentic-manager-product/skills/leo-agentic-manager-product-eng-react-component-rules/SKILL.md"
@@ -1248,7 +1248,7 @@
     },
     {
       "name": "leo-agentic-visual-designer",
-      "description": "Use when asked to do visual design — surfaces, color, typography, layout and hierarchy — before implementation. Outputs a visual-design document, never source code.",
+      "description": "Use when asked to do visual design — surfaces, color, typography, layout and hierarchy — before implementation. Outputs the file `design.md`, never source code.",
       "plugin": "leo-agentic-visual-designer",
       "kind": "skill",
       "path": "plugins/leo-agentic-visual-designer/skills/leo-agentic-visual-designer/SKILL.md"
@@ -1346,7 +1346,7 @@
     },
     {
       "name": "leo-extract-components",
-      "description": "Use when extracting reusable components or leo-design tokens from an app codebase — alias for the `leo-agentic-manager-product-eng-extract-components` skill; see that skill for full rules, steps and output.",
+      "description": "Use when extracting reusable components or leo-ui-designer tokens from an app codebase — alias for the `leo-agentic-manager-product-eng-extract-components` skill; see that skill for full rules, steps and output.",
       "plugin": "leo-repo-admin",
       "kind": "command",
       "path": "plugins/leo-repo-admin/commands/leo-extract-components/SKILL.md"
@@ -1711,20 +1711,6 @@
       "path": "plugins/leo-agentic-manager-product/agents/leo-design-prototype-reviewer.md"
     },
     {
-      "name": "leo-design-reviewer",
-      "description": "Design-review hand: conducts design reviews and critiques (rendered and usability lenses; the code lens is run by the code reviewer), scores screens, flows and prototypes, and outputs the designer audit reports. Sidecar oversight of the designer work — never downstream, never writes production code.",
-      "plugin": "leo-agentic-manager-product",
-      "kind": "agent",
-      "path": "plugins/leo-agentic-manager-product/agents/leo-design-reviewer.md"
-    },
-    {
-      "name": "leo-design",
-      "description": "Designer hand: canvas specs, UI motion, prototype designs, user journey flows and UX rules. Canvas-first — never writes production code. Outputs leo-design documents for the coder to implement; every output is audited by the design reviewer.",
-      "plugin": "leo-agentic-manager-product",
-      "kind": "agent",
-      "path": "plugins/leo-agentic-manager-product/agents/leo-design.md"
-    },
-    {
       "name": "leo-eng-reviewer",
       "description": "Eng-reviewer hand: audits code diffs against committed conventions (convention audit) and reviews frontend perceived speed (load speed). Sidecar oversight of the coder work — reviews what the coder produces, never downstream; never writes production code.",
       "plugin": "leo-agentic-manager-product",
@@ -1751,6 +1737,20 @@
       "plugin": "leo-agentic-manager-product",
       "kind": "agent",
       "path": "plugins/leo-agentic-manager-product/agents/leo-pm.md"
+    },
+    {
+      "name": "leo-ui-designer-reviewer",
+      "description": "Design-review hand: conducts design reviews and critiques (rendered and usability lenses; the code lens is run by the code reviewer), scores screens, flows and prototypes, and outputs the designer audit reports. Sidecar oversight of the designer work — never downstream, never writes production code.",
+      "plugin": "leo-agentic-manager-product",
+      "kind": "agent",
+      "path": "plugins/leo-agentic-manager-product/agents/leo-ui-designer-reviewer.md"
+    },
+    {
+      "name": "leo-ui-designer",
+      "description": "Designer hand: canvas specs, UI motion, prototype designs, user journey flows and UX rules. Canvas-first — never writes production code. Outputs leo-ui-designer documents for the coder to implement; every output is audited by the design reviewer.",
+      "plugin": "leo-agentic-manager-product",
+      "kind": "agent",
+      "path": "plugins/leo-agentic-manager-product/agents/leo-ui-designer.md"
     },
     {
       "name": "leo-platform",

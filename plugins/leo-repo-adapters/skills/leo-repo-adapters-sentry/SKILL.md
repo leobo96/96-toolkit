@@ -1,7 +1,7 @@
 ---
 name: leo-repo-adapters-sentry
 description: Use when the repo's `Error monitoring` is Sentry and an error-monitor operation is needed: the CLI and REST commands that serve each port operation, the helper scripts for recurring queries, and the permissions.
-allowed-tools: 'Bash(*/leo-adapters-sentry/scripts/sentry-issues.sh:*), Bash(*/leo-adapters-sentry/scripts/sentry-issue.sh:*), Bash(sentry-cli organizations list:*), Bash(sentry-cli projects list:*)'
+allowed-tools: 'Bash(*/leo-repo-adapters-sentry/scripts/sentry-issues.sh:*), Bash(*/leo-repo-adapters-sentry/scripts/sentry-issue.sh:*), Bash(*/leo-repo-adapters-sentry/scripts/sentry-api.sh:*), Bash(*/leo-repo-adapters-sentry/scripts/sentry-resolve.sh:*), Bash(sentry-cli organizations list:*), Bash(sentry-cli projects list:*)'
 ---
 
 # Sentry adapter

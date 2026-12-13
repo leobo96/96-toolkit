@@ -1,7 +1,7 @@
 ---
 name: leo-repo-adapters-launchdarkly
 description: Use when the repo uses LaunchDarkly feature flags and a flag must be read or changed: the `ldcli` commands, the helper scripts, the permissions, and why a progressive rollout does not fit a flag that carries a number.
-allowed-tools: 'Bash(*/leo-adapters-launchdarkly/scripts/ld-flag-get.sh:*), Bash(ldcli flags get:*), Bash(ldcli flags list:*), Bash(ldcli projects list:*), Bash(ldcli environments list:*), Bash(ldcli config --list:*)'
+allowed-tools: 'Bash(*/leo-repo-adapters-launchdarkly/scripts/ld-flag-get.sh:*), Bash(*/leo-repo-adapters-launchdarkly/scripts/ld-flag-set.sh:*), Bash(*/leo-repo-adapters-launchdarkly/scripts/ld-api.sh:*), Bash(ldcli flags get:*), Bash(ldcli flags list:*), Bash(ldcli projects list:*), Bash(ldcli environments list:*), Bash(ldcli config --list:*)'
 ---
 
 # LaunchDarkly adapter

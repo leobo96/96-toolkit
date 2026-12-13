@@ -54,7 +54,7 @@ Adapter for a vendor (SDK, HTTP API, webhook): read `references/third-party-inte
 - Idempotency for commands and webhooks (key derivation, atomic claim): `references/idempotency.md`.
 
 ## Before wiring or designing
-Grep a repo's writers and other consumers before wiring it into a new read, trace data provenance before reusing another module's read model, and leo-design from what the frontend caller sends: `references/design-evidence.md`.
+Grep a repo's writers and other consumers before wiring it into a new read, trace data provenance before reusing another module's read model, and leo-ui-designer from what the frontend caller sends: `references/design-evidence.md`.
 
 ## Schemas
 - Zod conventions (Base/Read pair, nullable vs optional, command derivation): see the `leo-agentic-manager-product-eng-zod-schema-rules` skill. Enum and constant naming: `leo-agentic-manager-product-eng-typescript-rules`.

@@ -166,3 +166,7 @@ skill	leo-dev-ex-fold-corpus-rules	leo-repo-dev-ex-add-skills-to-organization	wo
 skill	leo-dev-ex-add-rule	leo-repo-dev-ex-add-skills-to-organization	word
 command	leo-add-skill-to-organization	leo-add-skills-to-organization	word
 command	leo-fold-corpus-rules	leo-add-skills-to-organization	word
+
+# agent roles
+agent	leo-design	leo-ui-designer	word
+agent	leo-design-reviewer	leo-ui-designer-reviewer	word

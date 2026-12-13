@@ -9,9 +9,9 @@ flowchart LR
     subgraph Flow ["Product flow — brief in, report + artifact out"]
         S1["1. Specs<br/>leo-pm"]:::step
         S2["2. Specs review<br/>leo-pm-reviewer"]:::step
-        S3["3. Visual-design completeness<br/>leo-design-reviewer"]:::step
-        S4["4. Design canvas<br/>leo-design"]:::step
-        S5["5. Design canvas review<br/>leo-design-reviewer"]:::step
+        S3["3. Visual-design completeness<br/>leo-ui-designer-reviewer"]:::step
+        S4["4. Design canvas<br/>leo-ui-designer"]:::step
+        S5["5. Design canvas review<br/>leo-ui-designer-reviewer"]:::step
         S6["6. Design prototype<br/>leo-design-prototype-builder"]:::step
         S7["7. Design prototype review<br/>leo-design-prototype-reviewer"]:::step
         S8["8. Code<br/>leo-eng"]:::step

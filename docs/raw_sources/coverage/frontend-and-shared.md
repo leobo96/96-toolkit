@@ -6,10 +6,10 @@ Plugin path abbreviations: RC = skills/react-components/references; other skill 
 
 | id | source | rule | status | plugin location | note |
 |---|---|---|---|---|---|
-| FE-001 | fg:16 | Visual values only from DESIGN.md "today in code" sections | PORTED | RC/leo-design-tokens-and-layout.md §Tailwind token traps ("Visual values come only from the shipped leo-design doc") |  |
+| FE-001 | fg:16 | Visual values only from DESIGN.md "today in code" sections | PORTED | RC/leo-design-tokens-and-layout.md §Tailwind token traps ("Visual values come only from the shipped leo-ui-designer doc") |  |
 | FE-002 | fg:16 | "Decided, rolling out" rows ship only in a whole-app PR naming decision ID | PARTIAL | RC/leo-design-tokens-and-layout.md §Tailwind token traps | Off-limits-until-shipped kept; the whole-app-PR / decision-ID (Migration Rule) mechanism lost |
 | FE-003 | fg:16 | Redesigned pages behind flags.redesign2026, sibling -2026 folder, no v2 shared copy | DROPPED-PLANNIX | - | Redesign-flag mechanism is Plannix-only |
-| FE-004 | fg:16 | New leo-design decision lands in DESIGN.md in same PR as tokens/components | MISSING | - | Portable "leo-design doc updated with the tokens PR" rule not carried; no stated reason |
+| FE-004 | fg:16 | New leo-ui-designer decision lands in DESIGN.md in same PR as tokens/components | MISSING | - | Portable "leo-ui-designer doc updated with the tokens PR" rule not carried; no stated reason |
 | FE-005 | fg:11-14 | Enforceable slices live in Biome, pruned from prose once linted | DROPPED-PLANNIX | - | Repo doc-governance note only |
 | FE-006 | fg:20 | No redundant information; cut elements restating a neighbour | PORTED | react-components/SKILL.md §Core rules |  |
 | FE-007 | fg:21 | Shared components do not accept className; use variants, wrapper for layout | PORTED | RC/components.md §Shared primitives |  |
@@ -225,7 +225,7 @@ Plugin path abbreviations: RC = skills/react-components/references; other skill 
 | FE-217 | cs:10 | Longer prose goes to an architecture doc with one-line pointer; docs under .docs/raw-sources | DROPPED-PLANNIX | - | Doc-location convention repo-specific; hook text keeps generic pointer advice |
 | FE-218 | cs:11 | A <=2-line comment is justified for unnameable why, invariant/workaround/bug-ref, anti-pattern guard | PARTIAL | rules/core.md | Core allows "non-obvious why"; the three concrete justified cases lost |
 | FE-219 | cs:12 | Comment every non-obvious side-effect, explaining why | MISSING | - | Positive duty not carried; core only limits comments |
-| FE-220 | cs:13 | Design rationale states the constraint, never alternatives considered | MISSING | - | No guidance on layout/visual comments; reviewers catch 5-line leo-design essays |
+| FE-220 | cs:13 | Design rationale states the constraint, never alternatives considered | MISSING | - | No guidance on layout/visual comments; reviewers catch 5-line leo-ui-designer essays |
 | FE-221 | cs:13 | No references to the mock/artifact a component was ported from in comments | MISSING | - | Same bullet; not carried |
 | FE-222 | cs:13 | No walkthrough of JSX anatomy in comments | MISSING | - | Same bullet; not carried |
 | FE-223 | cs:17 | Enum types come from the const array, never z.infer | PORTED | typescript-core/SKILL.md §Constants and types |  |
@@ -376,7 +376,7 @@ Plugin path abbreviations: RC = skills/react-components/references; other skill 
 | FE-368 | tr:11-16 | tracking.md: Mixpanel useTracking hook, event schemas, non-prod project check | DROPPED-PLANNIX | - | Nothing portable beyond "inject a port", already in logger rule |
 | FE-369 | em:8-15 | email-templates.md: absolute image URLs, no SVG/WebP, Font component, legal footer | DROPPED-PLANNIX | - | Email-client facts portable but not preferences; legal/brand Plannix-only |
 | FE-370 | sb:10-49 | sandbox.md: two tiers, prototype glossary holds literal copy, no locale keys | DROPPED-PLANNIX | - | Sandbox paths; "waives ceremony only, codestyle applies" is portable idea but Plannix-only workflow |
-| FE-371 | si:3-13 | skill-installation.md: weigh context cost; prefer on-demand over always-loaded | DROPPED-PLANNIX | - | Embodied by plugin leo-design (1KB core + on-demand skills, README); no rule text |
+| FE-371 | si:3-13 | skill-installation.md: weigh context cost; prefer on-demand over always-loaded | DROPPED-PLANNIX | - | Embodied by plugin leo-ui-designer (1KB core + on-demand skills, README); no rule text |
 
 ## 1. Counts per status (371 rows)
 
@@ -399,7 +399,7 @@ H = a reviewer would catch violations in PRs; M = plausible catch; L = trivia. T
 | id | source | status | rule | what is lost |
 |---|---|---|---|---|
 | FE-215 | cs:9 | PARTIAL | Delete process-narration on sight (diff-narration, restatement, work-marking, scaffolding, hedging) | Five named categories and "on sight, incl. nearby code" lost; only diff narration kept |
-| FE-220 | cs:13 | MISSING | Design rationale states the constraint, never alternatives considered | No guidance on layout/visual comments; reviewers catch 5-line leo-design essays |
+| FE-220 | cs:13 | MISSING | Design rationale states the constraint, never alternatives considered | No guidance on layout/visual comments; reviewers catch 5-line leo-ui-designer essays |
 | FE-255 | cs:48 | PARTIAL | Never name constant/API field/glossary/locale key after the UI that renders it | Core lists card/tile/badge/modal; the full banned-noun list, locale-key and wire-field scope, and "renaming a shipped wire field is a migration" lost |
 
 ### Medium
@@ -418,7 +418,7 @@ H = a reviewer would catch violations in PRs; M = plausible catch; L = trivia. T
 | id | source | status | rule | what is lost |
 |---|---|---|---|---|
 | FE-002 | fg:16 | PARTIAL | "Decided, rolling out" rows ship only in a whole-app PR naming decision ID | Off-limits-until-shipped kept; the whole-app-PR / decision-ID (Migration Rule) mechanism lost |
-| FE-004 | fg:16 | MISSING | New leo-design decision lands in DESIGN.md in same PR as tokens/components | Portable "leo-design doc updated with the tokens PR" rule not carried; no stated reason |
+| FE-004 | fg:16 | MISSING | New leo-ui-designer decision lands in DESIGN.md in same PR as tokens/components | Portable "leo-ui-designer doc updated with the tokens PR" rule not carried; no stated reason |
 | FE-010 | fg:24 | PARTIAL | Typed *.glossary.ts keys; never inline t("glossary:...") strings | Typed glossary const kept; "never inline the namespaced key string at call sites" lost |
 | FE-043 | fg:51 | MISSING | Component's own outline: prefer component variant (Card border_size) over raw class | Portable "variant before raw class for own perimeter"; implied by variants rule but not stated |
 | FE-055 | fg:62 | MISSING | Tables built on @tanstack/react-table with createColumnHelper | Library choice is portable but not stated; may be intentional Plannix-only |

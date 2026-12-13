@@ -1,6 +1,6 @@
-# Reference-first leo-design method
+# Reference-first leo-ui-designer method
 
-Use when a leo-design task goes beyond a reference lookup: new screens, redesigns, landing pages.
+Use when a leo-ui-designer task goes beyond a reference lookup: new screens, redesigns, landing pages.
 
 ## Layers
 - **Styles:** visual direction and taste.
@@ -9,7 +9,7 @@ Use when a leo-design task goes beyond a reference lookup: new screens, redesign
 Combine them: direction from styles, patterns from screens, order from flows.
 
 ## Rules
-- Research before leo-design. Ground every major visual, layout, content and interaction decision in a reference, the brief, or a craft rule; never in vibe memory.
+- Research before leo-ui-designer. Ground every major visual, layout, content and interaction decision in a reference, the brief, or a craft rule; never in vibe memory.
 - Study several references and synthesize a new direction. Never copy one.
 - When references conflict, pick one dominant direction and keep its sharp traits. Do not average into a safe middle; secondary references add narrow details only.
 - Keep token meanings: a colour, font, radius or shadow used for one role in a reference is used only for that role, or omitted.

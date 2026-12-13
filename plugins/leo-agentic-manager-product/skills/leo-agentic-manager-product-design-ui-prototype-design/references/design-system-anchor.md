@@ -1,6 +1,6 @@
-# 4. Anchor on the real leo-design system
+# 4. Anchor on the real leo-ui-designer system
 
-**Before writing markup**, check whether a leo-design system Artifact exists
+**Before writing markup**, check whether a leo-ui-designer system Artifact exists
 (`action: "list"`, `type: "Design System"`). If not, extract the real tokens from the
 codebase with one scoped agent, and offer to create the leo-design-system Artifact so the
 next prototype starts anchored.

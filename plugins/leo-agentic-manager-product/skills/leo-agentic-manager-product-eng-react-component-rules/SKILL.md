@@ -1,6 +1,6 @@
 ---
 name: leo-agentic-manager-product-eng-react-component-rules
-description: Use when writing or reviewing React 19 + TypeScript + Tailwind UI code - components, pages, containers/presentational splits, forms, contexts, module layout, leo-design tokens, layout or motion. Component, page-architecture and styling conventions.
+description: Use when writing or reviewing React 19 + TypeScript + Tailwind UI code - components, pages, containers/presentational splits, forms, contexts, module layout, leo-ui-designer tokens, layout or motion. Component, page-architecture and styling conventions.
 ---
 
 # React component conventions

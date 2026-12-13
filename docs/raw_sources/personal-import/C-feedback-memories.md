@@ -135,7 +135,7 @@ Note: the git-ci-mechanics rules extend the new git-and-release-workflow skill a
 9. sst_dev_deploys_stacks / does_not_reap_removed_stacks: sst dev deploys real stacks and cannot verify stack removal.
 10. pr_linear_rebase_no_debt_fcis: rebase, never merge base into a PR branch; do parked follow-ups now.
 11. rebase_feature_branch_autonomously: rebase + force-with-lease on feature branches without asking, after a fresh fetch.
-12. verify_ui_flow_exists_before_designing: leo-design backend flows from what the frontend caller really sends.
+12. verify_ui_flow_exists_before_designing: leo-ui-designer backend flows from what the frontend caller really sends.
 13. ui_only_action_elements: only elements needed to take the action; extras need a stated reason.
 14. verify_layout_in_real_ancestor_chain: reproduce CSS overflow bugs in the real page, confirm scroll axis first.
 15. orphan_repo_wiring_check_writer + pagination_audit_per_read: grep writers before wiring a repo; audit pagination per read method.
