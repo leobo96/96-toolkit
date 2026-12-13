@@ -26,7 +26,7 @@ flowchart TD
     classDef viewer fill:#f3e5f5,stroke:#7b1fa2,stroke-width:2px
 ```
 
-La governance della documentazione mette ogni documento in `docs/raw_sources/` (nel repo) oppure in `.docs/` (bozze ignorate da git). Verifica, in base all'ordine dei commit, se una fonte grezza è cambiata dopo la pagina wiki costruita da essa. Curate wiki legge le fonti grezze, propone modifiche alle pagine, scrive solo dopo l'approvazione e ricostruisce il visualizzatore con tutte le pagine incluse, così si apre direttamente dal disco.
+La governance della documentazione mette ogni documento in `docs/raw_sources/` (nel repo) oppure in `.docs/` (bozze ignorate da git). Verifica, in base all'ordine dei commit, se una fonte grezza è cambiata dopo la pagina wiki costruita da essa. Curate wiki legge le fonti grezze, propone modifiche alle pagine, scrive direttamente e riferisce cosa è cambiato, e il visualizzatore viene ricostruito così si apre direttamente dal disco.
 
 Il builder del librarian (`leo-agentic-librarian-builder`) drafta i documenti dalle fonti grezze; il reviewer (`leo-agentic-librarian-reviewer`) li audita contro le regole di governance. Nessuno dei due valuta il proprio lavoro.
 
@@ -40,4 +40,3 @@ Il builder del librarian (`leo-agentic-librarian-builder`) drafta i documenti da
 
 - `plugins/leo-agentic-librarian/agents/`: builder e reviewer del librarian
 - `plugins/leo-agentic-librarian/skills/`: skill di curatela wiki e governance docs
-- `plugins/leo-agentic-librarian/skills/leo-agentic-librarian-curate-wiki/scripts/leo-build-wiki-viewer.py`: la build del visualizzatore

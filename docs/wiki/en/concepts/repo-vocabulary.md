@@ -12,7 +12,7 @@ A value of `n/a - <reason>` means the concept does not apply here; this plugin r
 
 ```mermaid
 flowchart TD
-  table["Concept table (leo-shared)"] -->|defines keys| repo
+  table[("Concept table (leo-repo-shared)")] -->|defines keys| repo
   subgraph repo["One repo"]
     hot["Instructions file, Orchestrator section"]
     cold[".claude/repo-values.json"]
@@ -40,8 +40,5 @@ It stops, asks the user once, saves the answer to the repo's values and carries 
 
 *Verify against the live tree; this may be stale.*
 
-- `plugins/leo-registry/skills/leo-registry-repo-concepts/references/concepts.md`: the concept table
-- `plugins/leo-repo-guardians/hooks/leo-lib.sh`: the helpers hooks use to read values
-- `scripts/setup/leo-setup.py` and `scripts/setup/README.md`: setup
-- `tests/cases/19-repo-values-orchestrator-keys.sh` and `tests/cases/26-vocabulary.sh`: the checks
+- `plugins/leo-agentic-manager-entry/skills/leo-agentic-manager-entry-port-vocabulary/references/concepts.md`: the concept table
 - `docs/raw_sources/repo-values.md`: the raw source

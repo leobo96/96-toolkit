@@ -26,7 +26,7 @@ flowchart TD
     classDef viewer fill:#f3e5f5,stroke:#7b1fa2,stroke-width:2px
 ```
 
-Docs governance puts every document in `docs/raw_sources/` (committed) or `.docs/` (work in progress, gitignored). It checks whether a raw source changed after the wiki page built from it, by commit order. Curate wiki reads the raw sources, proposes page changes, writes only after approval, and rebuilds the viewer with every page embedded so it opens from disk.
+Docs governance puts every document in `docs/raw_sources/` (committed) or `.docs/` (work in progress, gitignored). It checks whether a raw source changed after the wiki page built from it, by commit order. Curate wiki reads the raw sources, proposes page changes, writes directly, then reports what changed, and the viewer is rebuilt so the wiki opens from disk.
 
 The librarian builder (`leo-agentic-librarian-builder`) drafts documents from raw sources; the librarian reviewer (`leo-agentic-librarian-reviewer`) audits them against governance rules. Neither grades its own work.
 
@@ -40,4 +40,3 @@ The librarian builder (`leo-agentic-librarian-builder`) drafts documents from ra
 
 - `plugins/leo-agentic-librarian/agents/`: librarian builder and reviewer
 - `plugins/leo-agentic-librarian/skills/`: wiki curation and docs governance skills
-- `plugins/leo-agentic-librarian/skills/leo-agentic-librarian-curate-wiki/scripts/leo-build-wiki-viewer.py`: the viewer build

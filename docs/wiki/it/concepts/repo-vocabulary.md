@@ -12,7 +12,7 @@ Il valore `n/a - <reason>` significa che il concetto qui non si applica; questo 
 
 ```mermaid
 flowchart TD
-  table["Tabella dei concetti (leo-shared)"] -->|definisce le chiavi| repo
+  table[("Tabella dei concetti (leo-repo-shared)")] -->|definisce le chiavi| repo
   subgraph repo["Un repo"]
     hot["File di istruzioni, sezione Orchestrator"]
     cold[".claude/repo-values.json"]
@@ -40,8 +40,5 @@ Si ferma, chiede una volta all’utente, salva la risposta nei valori del repo e
 
 *Verifica sull’albero attuale; potrebbe non essere aggiornato.*
 
-- `plugins/leo-registry/skills/leo-registry-repo-concepts/references/concepts.md`: la tabella dei concetti
-- `plugins/leo-repo-guardians/hooks/leo-lib.sh`: le funzioni con cui gli hook leggono i valori
-- `scripts/setup/leo-setup.py` e `scripts/setup/README.md`: il setup
-- `tests/cases/19-repo-values-orchestrator-keys.sh` e `tests/cases/26-vocabulary.sh`: i controlli
+- `plugins/leo-agentic-manager-entry/skills/leo-agentic-manager-entry-port-vocabulary/references/concepts.md`: la tabella dei concetti
 - `docs/raw_sources/repo-values.md`: la fonte grezza

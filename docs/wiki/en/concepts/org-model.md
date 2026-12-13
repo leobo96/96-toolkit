@@ -1,6 +1,6 @@
 # Org model
 
-The fifteen plugins are a small software company laid out as a star. The charts below explain who does what; words serve the charts.
+The sixteen plugins are a small software company laid out as a star. The charts below explain who does what; words serve the charts.
 
 ```mermaid
 flowchart TB

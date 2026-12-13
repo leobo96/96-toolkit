@@ -16,11 +16,11 @@ flowchart TD
   map -->|verificata| test["Suite di test"]
 ```
 
-Ci sono circa 60 regole, scritte in GritQL per il linter Biome, un file ciascuna. Nel repo di destinazione sono limitate per percorso negli override di Biome, così test UI, file che non sono test e file di token possono esserne esclusi.
+Ci sono 72 regole, scritte in GritQL per il linter Biome, un file ciascuna. Nel repo di destinazione sono limitate per percorso negli override di Biome, così test UI, file che non sono test e file di token possono esserne esclusi.
 
 La mappa marca ogni regola come enunciata in una skill, solo-lint o solo-hook. Solo-lint va bene per una forma di codice ristretta; una regola ampia va enunciata anche in una skill, così chi programma sa perché esiste. La mappa è generata da `scripts/leo-enforcement-map.py` e non va mai modificata a mano. La sua modalità `--check` fallisce quando una regola non ha una voce, quando una skill non contiene più la frase chiave di una regola, o quando il file non è aggiornato.
 
-Le regole vengono dagli audit di copertura delle regole backend e frontend di Plannix, che le hanno marcate come coperte, parziali o mancanti, e hanno segnalato quelle meccaniche che nulla applicava. Ogni candidata meccanica è diventata una regola Grit, oppure è stata marcata solo-hook quando richiede un ambito di percorso o di contenuto.
+Le regole vengono dagli audit di copertura delle regole backend e frontend. Ogni candidata meccanica è diventata una regola Grit, oppure è stata marcata solo-hook quando richiede un ambito di percorso o di contenuto.
 
 ## Flussi
 
