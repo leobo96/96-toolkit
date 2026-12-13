@@ -28,7 +28,7 @@ Designer mode hands its result to a fresh canvas-mode review.
 
 When this session built, fixed or already scored the target, run the whole review in ONE fresh subagent that has seen none of it: brief target, adversarial stance (§1b), this skill's path, depth, recorded decisions, report path; never your findings or scores. Relay its report with at most a short evidenced disagreement.
 
-Wide targets (>~6 screens) may split visual base and Operate lens (§4–5) across isolated subagents, merged in §8; the visual subagent returns dimension scores, never a product verdict. Code lens (§6) is always a separate leo-eng-reviewer run, blind to visual findings until merge. Prototype lens likewise: fresh leo-design-prototype-reviewer agent, artifact and mechanics ledger only; U and V come from its scores alone (§8).
+Wide targets (>~6 screens) may split visual base and Operate lens (§4–5) across isolated subagents, merged in §8; the visual subagent returns dimension scores, never a product verdict. Code lens (§6) is always a separate leo-eng-reviewer run, blind to visual findings until merge. Prototype lens likewise: fresh leo-ui-designer-prototype-reviewer agent, artifact and mechanics ledger only; U and V come from its scores alone (§8).
 
 ## 1b. Adversarial stance
 Read `references/adversarial-stance.md` before working on this topic.

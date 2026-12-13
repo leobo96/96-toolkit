@@ -100,8 +100,8 @@ Depends on: `leo-agentic-manager-entry`
 
 Product team skills: leo-pm (idea to PRD to tracker), leo-ui-designer (canvas specs, UI motion, prototypes, user journeys, UX rules), leo-ui-designer-reviewer (leo-ui-designer critique), leo-eng (backend and frontend code), leo-eng-reviewer (convention audit, frontend load speed).
 
-- agent `leo-design-prototype-builder`
-- agent `leo-design-prototype-reviewer`
+- agent `leo-ui-designer-prototype-builder`
+- agent `leo-ui-designer-prototype-reviewer`
 - agent `leo-ui-designer-reviewer`
 - agent `leo-pm-reviewer`
 - agent `leo-ui-designer`

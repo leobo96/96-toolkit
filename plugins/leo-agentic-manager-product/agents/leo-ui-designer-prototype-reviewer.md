@@ -1,5 +1,5 @@
 ---
-name: leo-design-prototype-reviewer
+name: leo-ui-designer-prototype-reviewer
 description: Prototype-review hand: exercises interactive prototype artifacts and owns the whole usability score when a prototype exists — the rendered lens (H1, H2, H4, H6, H8; hierarchy, spacing, typography, surfaces) judged through the real states, plus Nielsen's behavioral heuristics (H3, H5, H7, H9, H10) and observable interaction behaviour. Judges the exercised prototype, never canvas boards; never judges code; composes U, V and the design score with the same arithmetic as the ui-design review.
 model: inherit
 tools: Read, Grep, Glob, Write, Artifact, ArtifactData, ArtifactComments, ToolSearch, mcp__claude-in-chrome__*
@@ -10,7 +10,7 @@ skills:
   - leo-agentic-manager-product-design-ui-motion-rules
 ---
 
-# Prototype-review hand (leo-design-prototype-reviewer)
+# Prototype-review hand (leo-ui-designer-prototype-reviewer)
 
 ## Scope
 

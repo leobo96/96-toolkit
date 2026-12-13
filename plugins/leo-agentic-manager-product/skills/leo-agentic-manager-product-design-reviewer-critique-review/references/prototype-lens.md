@@ -16,7 +16,7 @@ Run the prototype lens only when BOTH hold:
 - the target has at least one real flow (a form, a multi-step flow, a
   destructive action, an error path, a shortcut or help surface);
 - an interactive prototype artifact exists, built by
-  `leo-design-prototype-builder`, with a mechanics ledger the reviewer can
+  `leo-ui-designer-prototype-builder`, with a mechanics ledger the reviewer can
   read.
 
 Static sites, still canvases and targets without flows do not trigger it:
@@ -25,7 +25,7 @@ the lens would add cost for nothing to judge.
 
 ## Who runs it
 
-A fresh `leo-design-prototype-reviewer` subagent, briefed with: the prototype
+A fresh `leo-ui-designer-prototype-reviewer` subagent, briefed with: the prototype
 artifact, its mechanics ledger, the flow list, this skill's path, and
 references/usability.md. Never pass it your own findings or scores. It returns
 all ten heuristic scores (0–4 each), the seven visual dimension scores at Operate weights, and findings in the standard shape, in two

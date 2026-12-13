@@ -12,8 +12,8 @@ flowchart LR
         S3["3. Visual-design completeness<br/>leo-ui-designer-reviewer"]:::step
         S4["4. Design canvas<br/>leo-ui-designer"]:::step
         S5["5. Design canvas review<br/>leo-ui-designer-reviewer"]:::step
-        S6["6. Design prototype<br/>leo-design-prototype-builder"]:::step
-        S7["7. Design prototype review<br/>leo-design-prototype-reviewer"]:::step
+        S6["6. Design prototype<br/>leo-ui-designer-prototype-builder"]:::step
+        S7["7. Design prototype review<br/>leo-ui-designer-prototype-reviewer"]:::step
         S8["8. Code<br/>leo-eng"]:::step
         S9["9. Code review<br/>leo-eng-reviewer"]:::step
         S10["10. Ship gate<br/>QA → platform"]:::step

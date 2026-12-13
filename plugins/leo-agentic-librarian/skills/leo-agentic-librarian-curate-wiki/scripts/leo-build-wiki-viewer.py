@@ -68,8 +68,9 @@ def main() -> int:
     pages = {path.relative_to(wiki_dir).as_posix(): path.read_text() for path in sorted(wiki_dir.rglob("*.md"))}
     payload = json.dumps(pages, ensure_ascii=False).replace("</", "<\\/")
     code = language_code(args.language)
-    # A translated copy of the wiki lives in <wiki dir>/<code>/ (same tree and index file); each one adds a viewer language.
-    alternates = [other for other in LANGUAGES if other != code and (wiki_dir / other / args.index_file).is_file()]
+    # A translated copy of the wiki lives in a sibling <parent>/<code>/ tree; each one adds a viewer language.
+    parent = wiki_dir.parent
+    alternates = [other for other in LANGUAGES if other != code and (parent / other / args.index_file).is_file()]
     shown = [code, *alternates]
     config = {"default": code, "alternates": alternates, "names": {c: LANGUAGES[c]["name"] for c in shown}, "labels": {c: LANGUAGES[c]["labels"] for c in shown}}
     lines = template.split("\n")

@@ -170,3 +170,5 @@ command	leo-fold-corpus-rules	leo-add-skills-to-organization	word
 # agent roles
 agent	leo-design	leo-ui-designer	word
 agent	leo-design-reviewer	leo-ui-designer-reviewer	word
+agent	leo-design-prototype-builder	leo-ui-designer-prototype-builder	word
+agent	leo-design-prototype-reviewer	leo-ui-designer-prototype-reviewer	word

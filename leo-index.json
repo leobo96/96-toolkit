@@ -1697,20 +1697,6 @@
       "path": "plugins/leo-agentic-manager-entry/agents/leo-agentic-manager-entry.md"
     },
     {
-      "name": "leo-design-prototype-builder",
-      "description": "Prototype-builder hand: builds interactive prototype artifacts from a canvas spec or requirements, scripted for heuristic review — the flows and states that make Nielsen's behavioral heuristics judgeable. Throwaway artifact code, never production code.",
-      "plugin": "leo-agentic-manager-product",
-      "kind": "agent",
-      "path": "plugins/leo-agentic-manager-product/agents/leo-design-prototype-builder.md"
-    },
-    {
-      "name": "leo-design-prototype-reviewer",
-      "description": "Prototype-review hand: exercises interactive prototype artifacts and owns the whole usability score when a prototype exists — the rendered lens (H1, H2, H4, H6, H8; hierarchy, spacing, typography, surfaces) judged through the real states, plus Nielsen's behavioral heuristics (H3, H5, H7, H9, H10) and observable interaction behaviour. Judges the exercised prototype, never canvas boards; never judges code; composes U, V and the design score with the same arithmetic as the ui-design review.",
-      "plugin": "leo-agentic-manager-product",
-      "kind": "agent",
-      "path": "plugins/leo-agentic-manager-product/agents/leo-design-prototype-reviewer.md"
-    },
-    {
       "name": "leo-eng-reviewer",
       "description": "Eng-reviewer hand: audits code diffs against committed conventions (convention audit) and reviews frontend perceived speed (load speed). Sidecar oversight of the coder work — reviews what the coder produces, never downstream; never writes production code.",
       "plugin": "leo-agentic-manager-product",
@@ -1737,6 +1723,20 @@
       "plugin": "leo-agentic-manager-product",
       "kind": "agent",
       "path": "plugins/leo-agentic-manager-product/agents/leo-pm.md"
+    },
+    {
+      "name": "leo-ui-designer-prototype-builder",
+      "description": "Prototype-builder hand: builds interactive prototype artifacts from a canvas spec or requirements, scripted for heuristic review — the flows and states that make Nielsen's behavioral heuristics judgeable. Throwaway artifact code, never production code.",
+      "plugin": "leo-agentic-manager-product",
+      "kind": "agent",
+      "path": "plugins/leo-agentic-manager-product/agents/leo-ui-designer-prototype-builder.md"
+    },
+    {
+      "name": "leo-ui-designer-prototype-reviewer",
+      "description": "Prototype-review hand: exercises interactive prototype artifacts and owns the whole usability score when a prototype exists — the rendered lens (H1, H2, H4, H6, H8; hierarchy, spacing, typography, surfaces) judged through the real states, plus Nielsen's behavioral heuristics (H3, H5, H7, H9, H10) and observable interaction behaviour. Judges the exercised prototype, never canvas boards; never judges code; composes U, V and the design score with the same arithmetic as the ui-design review.",
+      "plugin": "leo-agentic-manager-product",
+      "kind": "agent",
+      "path": "plugins/leo-agentic-manager-product/agents/leo-ui-designer-prototype-reviewer.md"
     },
     {
       "name": "leo-ui-designer-reviewer",

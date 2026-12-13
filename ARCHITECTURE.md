@@ -333,7 +333,7 @@ The repo's roles follow a tiered organigram. Every role is separate. `leo-agenti
 | Sub-team | Roles |
 |----------|-------|
 | PM | `leo-pm`, `leo-pm-reviewer` |
-| Design | `leo-ui-designer`, `leo-ui-designer-reviewer`, `leo-design-prototype-builder`, `leo-design-prototype-reviewer` |
+| Design | `leo-ui-designer`, `leo-ui-designer-reviewer`, `leo-ui-designer-prototype-builder`, `leo-ui-designer-prototype-reviewer` |
 | Eng | `leo-eng`, `leo-eng-reviewer` |
 
 `leo-agentic-manager-entry` reaches each product role directly, one at a time — impersonating it by default, spawning it when a motivation applies — and each reports back to it. **Zero direct peer-to-peer edges** exist among product roles: leo-pm never dispatches leo-ui-designer, leo-eng never dispatches leo-ui-designer-reviewer, etc.
@@ -348,8 +348,8 @@ flowchart LR
         S3["3. Visual-design completeness<br/>leo-ui-designer-reviewer<br/>PRD → completeness verdict"]:::step
         S4["4. Design canvas<br/>leo-ui-designer<br/>PRD → canvas spec"]:::step
         S5["5. Design canvas review<br/>leo-ui-designer-reviewer<br/>canvas → audit report"]:::step
-        S6["6. Design prototype<br/>leo-design-prototype-builder<br/>canvas → artifact + ledger"]:::step
-        S7["7. Design prototype review<br/>leo-design-prototype-reviewer<br/>artifact → usability scores"]:::step
+        S6["6. Design prototype<br/>leo-ui-designer-prototype-builder<br/>canvas → artifact + ledger"]:::step
+        S7["7. Design prototype review<br/>leo-ui-designer-prototype-reviewer<br/>artifact → usability scores"]:::step
         S8["8. Code<br/>leo-eng<br/>canvas → implemented code"]:::step
         S9["9. Code review<br/>leo-eng-reviewer<br/>diff → convention + speed findings"]:::step
         S10["10. Ship gate<br/>QA → platform<br/>verdict → release"]:::step
@@ -392,8 +392,8 @@ The manager coordinates the product flow through the `leo-agentic-manager-produc
 | 3. Visual-design completeness check | leo-ui-designer-reviewer | PRD + spec completeness bar | completeness verdict |
 | 4. Design canvas | leo-ui-designer | PRD + completeness verdict | canvas spec |
 | 5. Design canvas review | leo-ui-designer-reviewer | canvas spec | canvas audit report |
-| 6. Design prototype | leo-design-prototype-builder | canvas spec | interactive artifact + mechanics ledger |
-| 7. Design prototype review | leo-design-prototype-reviewer | artifact + ledger | usability scores + findings |
+| 6. Design prototype | leo-ui-designer-prototype-builder | canvas spec | interactive artifact + mechanics ledger |
+| 7. Design prototype review | leo-ui-designer-prototype-reviewer | artifact + ledger | usability scores + findings |
 | 8. Code | leo-eng | canvas spec + review verdicts | implemented code |
 | 9. Code review | leo-eng-reviewer | diff | convention audit + load-speed findings |
 | 10. Ship gate | QA → platform | code review verdict | release decision |
