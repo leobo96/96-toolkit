@@ -10,7 +10,7 @@
 <script>
 (function () {
   const browser = (navigator.language || "").slice(0, 2).toLowerCase();
-  const target = browser === "it" ? "./it/index.html" : "./en/index.html";
+  const target = browser === "en" ? "./en/index.html" : "./it/index.html";
   location.replace(target);
 })();
 </script>
