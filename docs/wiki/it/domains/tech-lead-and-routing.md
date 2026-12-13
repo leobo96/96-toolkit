@@ -6,21 +6,21 @@ Il flusso dell'entry è guidato dal use case: una nuova feature viene instradata
 
 ```mermaid
 flowchart TD
-    REQ[("La tua richiesta<br/>nuova feature<br/>o bugfix")]:::req
-    E[("Entry shell<br/>leo-agentic-manager-entry<br/>Tier 0 — dimensiona e smista")]:::entry
+    REQ[("Richiesta<br/>feature<br/>o bugfix")]:::req
+    E[("Entry Shell")]:::entry
 
     subgraph RouteTo ["Instrada a"]
         direction TB
-        MP[("manager-product<br/>leo-pm + flow-coordination")]:::route
-        QA[("QA<br/>leo-agentic-qa<br/>gate di approvazione")]:::route
-        SEC[("Sicurezza<br/>leo-agentic-security<br/>gate di approvazione")]:::route
-        DOC[("Documentazione<br/>leo-agentic-librarian<br/>builder/reviewer")]:::route
+        MP[("Manager<br/>Product")]:::route
+        QA[("QA")]:::route
+        SEC[("Security")]:::route
+        DOC[("Doc")]:::route
     end
 
     REQ -->|dimensionata S/M/L| E
     E -->|nuova feature| MP
     E -->|bugfix → QA| QA
-    MP -->|dopo specs-review...| QA
+    MP -->|dopo specs-review| QA
     MP -->|dopo coder-review| SEC
     QA -->|verdetto| DOC
     SEC -->|verdetto| DOC

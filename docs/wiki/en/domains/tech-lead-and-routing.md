@@ -6,21 +6,21 @@ The entry flow is use-case driven: a new feature is routed to the manager-produc
 
 ```mermaid
 flowchart TD
-    REQ[("Your request<br/>new feature<br/>or bugfix")]:::req
-    E[("Entry shell<br/>leo-agentic-manager-entry<br/>Tier 0 — sizes & routes")]:::entry
+    REQ[("Request<br/>new feature<br/>or bugfix")]:::req
+    E[("Entry Shell")]:::entry
 
     subgraph RouteTo ["Routes to"]
         direction TB
-        MP[("manager-product<br/>leo-pm + flow-coordination")]:::route
-        QA[("QA<br/>leo-agentic-qa<br/>sign-off gate")]:::route
-        SEC[("Security<br/>leo-agentic-security<br/>sign-off gate")]:::route
-        DOC[("Documentation<br/>leo-agentic-librarian<br/>builder/reviewer")]:::route
+        MP[("Manager<br/>Product")]:::route
+        QA[("QA")]:::route
+        SEC[("Security")]:::route
+        DOC[("Doc")]:::route
     end
 
     REQ -->|sized S/M/L| E
     E -->|new feature| MP
     E -->|bugfix → QA| QA
-    MP -->|after specs-review...| QA
+    MP -->|after specs-review| QA
     MP -->|after coder-review| SEC
     QA -->|verdict| DOC
     SEC -->|verdict| DOC

@@ -1,4 +1,10 @@
 # Changelog
+## Unreleased: wiki charts — no overflow, max-width 100%
+
+- Viewer template: `.diagram svg` now has `max-width: 100% !important; width: auto !important; height: auto !important`; Mermaid's hardcoded `width`/`height` attributes are removed at render time so CSS takes effect.
+- org-model (it + en): all charts use `flowchart TB`, short labels, subgraphs with `direction TB`, max ~8 nodes per subgraph.
+- tech-lead-and-routing (it + en): RouteTo subgraph with short labels.
+
 ## Unreleased: wiki guidelines — theme, language folders, responsive charts
 
 `leo-agentic-librarian-wiki-guidelines` updated with all wiki directives: clear theme as default (no OS preference follow), every language in its own folder (`docs/wiki/it/`, `docs/wiki/en/`), charts responsive (`max-width: 100%`, `flowchart TB` preferred, short labels, subgraphs), chart as main way to explain concepts with words serving the chart.

@@ -4,30 +4,30 @@ The fifteen plugins are a small software company laid out as a star. The charts 
 
 ```mermaid
 flowchart TB
-    subgraph T0 ["Tier 0 — Tech Lead / Entry Shell"]
-        E[("leo-agentic-manager-entry<br/>sizes & routes<br/>outside-system caller")]:::t0
+    subgraph T0 ["Tier 0"]
+        E[("Entry Shell")]:::t0
     end
 
-    subgraph T1 ["Tier 1 — Libraries & Enforced"]
+    subgraph T1 ["Tier 1"]
         direction TB
-        S[("leo-repo-shared<br/>handoff, messages")]:::t1
-        LIB[("leo-agentic-librarian<br/>docs, wiki")]:::t1
-        G[("leo-repo-guardians<br/>hooks, guards")]:::t1
+        S[("Shared")]:::t1
+        LIB[("Librarian")]:::t1
+        G[("Guardians")]:::t1
     end
 
-    subgraph T3P ["Tier 3 — Product Team"]
+    subgraph T3P ["Tier 3 — Product"]
         direction TB
-        PM[("leo-pm<br/>idea → PRD → tracker")]:::t3
-        D[("leo-design<br/>canvas, prototype")]:::t3
-        C[("leo-eng<br/>backend & frontend")]:::t3
+        PM[("PM")]:::t3
+        D[("Design")]:::t3
+        C[("Eng")]:::t3
     end
 
-    subgraph T3I ["Tier 3 — Independent pillars"]
+    subgraph T3I ["Tier 3 — Independent"]
         direction TB
-        QA[("leo-agentic-qa<br/>QA gate")]:::t3
-        SEC[("leo-agentic-security<br/>security gate")]:::t3
-        PLAT[("leo-agentic-platform<br/>CI/CD, ship")]:::t3
-        OPS[("leo-repo-prod-ops<br/>triage, support")]:::t3
+        QA[("QA")]:::t3
+        SEC[("Security")]:::t3
+        PLAT[("Platform")]:::t3
+        OPS[("Prod Ops")]:::t3
     end
 
     E -->|directs| S
@@ -59,19 +59,20 @@ One rule shapes the rest: workers do not know each other. The PM does not send w
 ```mermaid
 flowchart TD
     REQ[("Request<br/>new feature<br/>or bugfix")]:::req
-    E[("Entry shell<br/>leo-agentic-manager-entry<br/>Tier 0 — sizes & routes")]:::entry
+    E[("Entry Shell")]:::entry
 
     subgraph RouteTo ["Routes to"]
-        MP[("manager-product<br/>leo-pm + flow-coordination")]:::route
-        QA[("QA<br/>leo-agentic-qa<br/>sign-off gate")]:::route
-        SEC[("Security<br/>leo-agentic-security<br/>sign-off gate")]:::route
-        DOC[("Documentation<br/>leo-agentic-librarian<br/>builder/reviewer")]:::route
+        direction TB
+        MP[("Manager<br/>Product")]:::route
+        QA[("QA")]:::route
+        SEC[("Security")]:::route
+        DOC[("Doc")]:::route
     end
 
     REQ -->|sized S/M/L| E
     E -->|new feature| MP
     E -->|bugfix → QA| QA
-    MP -->|after specs-review...| QA
+    MP -->|after specs-review| QA
     MP -->|after coder-review| SEC
     QA -->|verdict| DOC
     SEC -->|verdict| DOC
@@ -85,20 +86,20 @@ The manager-product's product flow: every step is brief in, report + artifact ou
 
 ```mermaid
 flowchart TB
-    subgraph Flow ["Product flow — brief in, report + artifact out"]
-        S1["1. Specs<br/>leo-pm"]:::step
-        S2["2. Specs review<br/>leo-pm-reviewer"]:::step
-        S3["3. Visual-design completeness<br/>leo-design-reviewer"]:::step
-        S4["4. Design canvas<br/>leo-design"]:::step
-        S5["5. Design canvas review<br/>leo-design-reviewer"]:::step
-        S6["6. Design prototype<br/>leo-design-prototype-builder"]:::step
-        S7["7. Design prototype review<br/>leo-design-prototype-reviewer"]:::step
-        S8["8. Code<br/>leo-eng"]:::step
-        S9["9. Code review<br/>leo-eng-reviewer"]:::step
-        S10["10. Ship gate<br/>QA → platform"]:::step
+    subgraph Flow ["Product flow"]
+        S1["1. Specs"]:::step
+        S2["2. Specs review"]:::step
+        S3["3. Visual-design completeness"]:::step
+        S4["4. Design canvas"]:::step
+        S5["5. Design canvas review"]:::step
+        S6["6. Design prototype"]:::step
+        S7["7. Design prototype review"]:::step
+        S8["8. Code"]:::step
+        S9["9. Code review"]:::step
+        S10["10. Ship gate"]:::step
     end
 
-    M[("Manager<br/>leo-pm +<br/>flow-coordination<br/>skill")]:::mgr
+    M[("Manager")]:::mgr
 
     M -->|writes brief| S1
     S1 -->|report + artifact| S2
