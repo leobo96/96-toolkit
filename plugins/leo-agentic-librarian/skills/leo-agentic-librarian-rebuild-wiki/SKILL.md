@@ -1,7 +1,6 @@
 ---
 name: leo-agentic-librarian-rebuild-wiki
 description: Use when rebuilding the entire wiki from scratch: rewrite every page from raw sources and agent files, then rebuild the viewer index.html so the wiki opens from disk.
-disable-model-invocation: true
 ---
 
 # Rebuild wiki

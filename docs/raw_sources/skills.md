@@ -117,6 +117,15 @@ Agents (preloaded skills per agent are in each plugin's `agents/` folder): `leo-
 | `leo-repo-management-agent-behavior-rules` | leo-shared | Soft skills |
 | `leo-shared-engineer-roles` | leo-shared | Soft skills |
 | `leo-agentic-manager-entry-port-vocabulary` | leo-agentic-manager-entry | Registry |
+| `leo-agentic-manager-entry-request-refresh-ui` | leo-agentic-manager-entry-template | Tech Lead / EM |
+| `leo-agentic-manager-entry-request-bugfix` | leo-agentic-manager-entry-template | Tech Lead / EM |
+| `leo-agentic-manager-entry-request-create-feature` | leo-agentic-manager-entry-template | Tech Lead / EM |
+| `leo-agentic-manager-entry-request-refactor` | leo-agentic-manager-entry-template | Tech Lead / EM |
+| `leo-agentic-manager-entry-request-write-docs` | leo-agentic-manager-entry-template | Tech Lead / EM |
+| `leo-agentic-manager-entry-request-add-content` | leo-agentic-manager-entry-template | Tech Lead / EM |
+| `leo-agentic-manager-entry-request-docs-consistency-audit` | leo-agentic-manager-entry-template | Tech Lead / EM |
+| `leo-agentic-manager-entry-request-umbrella-pr-ship` | leo-agentic-manager-entry-template | Tech Lead / EM |
+| `leo-agentic-manager-entry-request-designer-quality-review` | leo-agentic-manager-entry-template | Tech Lead / EM |
 | `leo-repo-adapters-vocabulary` | leo-repo-adapters | Registry |
 | `leo-shared-superpowers-stand-ins` | leo-shared | Soft skills |
 | `leo-repo-shared-dev-servers` | leo-shared | Soft skills |
@@ -128,10 +137,26 @@ Agents (preloaded skills per agent are in each plugin's `agents/` folder): `leo-
 | `leo-agentic-librarian-wiki-guidelines` | leo-agentic-librarian | Librarian (wiki guidelines) |
 | `leo-repo-management-assign-issue` | leo-comms | Tech Lead / EM |
 | `leo-agentic-librarian-docs-governance` | leo-agentic-librarian | Librarian (docs governance) |
-|| `leo-agentic-manager-product-flow-coordination` | leo-agentic-manager-product | Product flow coordination |
+||| `leo-agentic-manager-product-flow-coordination` | leo-agentic-manager-product | Product flow coordination |
 || `leo-agentic-copywriter-copy-builder` | leo-copywriter | Personal copy |
 || `leo-agentic-copywriter-copy-reviewer` | leo-copywriter | Personal copy |
-|| `leo-agentic-visual-designer` | leo-agentic-visual-designer | leo-visual-designer-builder / leo-visual-designer-reviewer |
+||| `leo-agentic-visual-designer` | leo-agentic-visual-designer | leo-visual-designer-builder / leo-visual-designer-reviewer |
+||| `leo-eng-agent-soul` | leo-agentic-manager-product | leo-eng |
+||| `leo-eng-reviewer-agent-soul` | leo-agentic-manager-product | leo-eng-reviewer |
+||| `leo-pm-reviewer-agent-soul` | leo-agentic-manager-product | leo-pm-reviewer |
+||| `leo-ui-designer-agent-soul` | leo-agentic-manager-product | leo-ui-designer |
+||| `leo-ui-designer-prototype-builder-agent-soul` | leo-agentic-manager-product | leo-ui-designer |
+||| `leo-ui-designer-prototype-reviewer-agent-soul` | leo-agentic-manager-product | leo-ui-designer |
+||| `leo-ui-designer-reviewer-agent-soul` | leo-agentic-manager-product | leo-ui-designer-reviewer |
+||| `leo-qa-agent-soul` | leo-agentic-qa | QA |
+||| `leo-security-agent-soul` | leo-agentic-security | Security |
+||| `leo-visual-designer-builder-agent-soul` | leo-agentic-visual-designer | leo-visual-designer-builder |
+||| `leo-visual-designer-reviewer-agent-soul` | leo-agentic-visual-designer | leo-visual-designer-reviewer |
+||| `leo-copywriter-builder-agent-soul` | leo-agentic-copywriter | Personal copy |
+||| `leo-copywriter-reviewer-agent-soul` | leo-agentic-copywriter | Personal copy |
+||| `leo-agentic-librarian-builder-agent-soul` | leo-agentic-librarian | Librarian |
+||| `leo-agentic-librarian-reviewer-agent-soul` | leo-agentic-librarian | Librarian |
+||| `leo-platform-agent-soul` | leo-agentic-platform | platform |
 
 Every command in `plugins/leo-repo-admin/commands/` is a thin alias of a skill. `leo-triage-sentry-nonprod` and `leo-triage-sentry-prod` alias `leo-repo-prod-ops-nonprod-error-triage` and `leo-repo-prod-ops-prod-error-triage`, `leo-add-skills-to-organization` and `leo-add-rule` alias `leo-repo-dev-ex-add-skills-to-organization` (the latter its add-one-rule mode). `leo-init-product` and `leo-init-design` alias `leo-agentic-manager-product-product-ux-research-init-product-context` and `leo-repo-visual-init-design-context`. `leo-triage-inbox` and `leo-triage-pr-comments` alias `leo-repo-prod-ops-triage-inbox` and `leo-repo-prod-ops-triage-pr-comments`. Commands that share their skill's name: `leo-curate-wiki`, `leo-hotfix`, `leo-ship`, `leo-promote`, `leo-backport`, `leo-retarget-branch`, `leo-create-tracker-issue`, `leo-extract-components`, `leo-scaffold-backend-module`, `leo-session-prompt-audit`, `leo-triage-dependabot`, `leo-find-enforcement-opportunities`.
 
