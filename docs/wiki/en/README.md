@@ -13,6 +13,7 @@ If you read only three pages, read these. [Org model](concepts/org-model.md) exp
 2. [Policy and mechanism](concepts/policy-and-mechanism.md)
 3. [Repo vocabulary](concepts/repo-vocabulary.md)
 4. [How the repo evolved](concepts/how-the-repo-evolved.md)
+5. [Visual design](concepts/visual-design.md)
 
 ## Domains
 1. [Tech lead and routing](domains/tech-lead-and-routing.md)

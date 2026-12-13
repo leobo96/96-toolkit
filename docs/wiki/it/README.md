@@ -13,6 +13,7 @@ Se leggi solo tre pagine, leggi queste. [Modello organizzativo](concepts/org-mod
 2. [Policy e meccanismo](concepts/policy-and-mechanism.md)
 3. [Vocabolario del repo](concepts/repo-vocabulary.md)
 4. [Come si è evoluto il repo](concepts/how-the-repo-evolved.md)
+5. [Visual design](concepts/visual-design.md)
 
 ## Domini
 1. [Tech lead e smistamento](domains/tech-lead-and-routing.md)
