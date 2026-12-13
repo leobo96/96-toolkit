@@ -1,6 +1,6 @@
 ---
 name: leo-agentic-librarian-curate-wiki
-description: Use when asked to curate or refresh a repo's LLM wiki from its raw sources, reviewing every page and writing each article change directly, then reporting a before and after summary. Paths come from the repo's wiki keys.
+description: Use when asked to curate or refresh a repo's LLM wiki from its raw sources, reviewing every page and writing each presentation-style slide directly, then reporting a before and after summary. Paths come from the repo's wiki keys.
 disable-model-invocation: true
 ---
 
@@ -30,9 +30,9 @@ flowchart TB
 
 ## Cosa fa
 
-Mantiene il wiki curato della conoscenza. Su richiesta, nessun passo di approvazione: scrive il cambiamento, poi reporta cosa è cambiato. Annuncia: "Curating the wiki from raw sources." Le chiavi vengono dal vocabolario del repo (dipendenza `repo-vocabulary`): `Wiki directory`, `Wiki index file`, `Wiki raw sources`, `Wiki language`, `Wiki layout`, `Wiki external sources`, `Wiki protected paths`. `Wiki directory` o `Wiki raw sources` non impostati: dice così e si ferma.
+Mantiene il wiki curato della conoscenza in stile presentazione. Su richiesta, nessun passo di approvazione: scrive il cambiamento, poi reporta cosa è cambiato. Annuncia: "Curating the wiki from raw sources." Le chiavi vengono dal vocabolario del repo (dipendenza `repo-vocabulary`): `Wiki directory`, `Wiki index file`, `Wiki raw sources`, `Wiki language`, `Wiki layout`, `Wiki external sources`, `Wiki protected paths`. `Wiki directory` o `Wiki raw sources` non impostati: dice così e si ferma.
 
-Ogni pagina che spiega un flusso, una struttura, un'organizzazione o una relazione apre con un diagramma Mermaid che mostra il concetto; il testo che segue spiega il diagramma.
+Ogni pagina del wiki è una presentazione: apre con un diagramma Mermaid che mostra il concetto, seguito da 3-5 bullet punti di supporto in sentence case. Il testo è sintetico, mai un paragrafo lungo. Niente liste con etichette in grassetto, niente trattini em dash, font codice solo per letterali.
 
 ## Layers (do not confuse)
 
@@ -43,9 +43,10 @@ Ogni pagina che spiega un flusso, una struttura, un'organizzazione o una relazio
 
 ## Page contract
 
-- Ogni articolo apre con una standfirst: una o due frasi complete sotto il titolo, senza etichetta. Le regole di scrittura (niente liste con etichette in grassetto, font codice solo per letterali, sentence case, niente trattini em dash) sono in `references/page-style.md`.
-- Un articolo di dominio mette prodotto e ingegneria insieme, in quest'ordine: cosa fa (contesto prodotto, niente codice), come è costruito (narrazione, più un diagramma quando chiarisce il flusso), flussi (nome, punto di ingresso, scopo, passaggi con percorsi sorgente), dove vive il codice (pochi percorsi che contano, con disclaimer "verify against the live tree; may be stale").
-- Gli articoli di concetto sono modelli mentali trasversali; gli articoli di infrastruttura sono preoccupazioni tecniche trasversali.
+- Ogni pagina è una presentazione, non un articolo: titolo, standfirst (una frase che riassume la slide), poi un diagramma Mermaid, poi 3-5 bullet punti di supporto in sentence case. Niente paragrafi lunghi.
+- Le regole di scrittura (niente liste con etichette in grassetto, font codice solo per letterali, sentence case, niente trattini em dash) sono in `references/page-style.md`.
+- Una pagina di dominio mette prodotto e ingegneria insieme, in quest'ordine: cosa fa (contesto prodotto, niente codice), come è costruito (chart + bullet, più un diagramma quando chiarisce il flusso), flussi (nome, punto di ingresso, scopo, passaggi con percorsi sorgente), dove vive il codice (pochi percorsi che contano, con disclaimer "verify against the live tree; may be stale").
+- Le pagine di concetto sono modelli mentali per slide; le pagine di infrastruttura sono preoccupazioni tecniche per slide.
 - Le intestazioni esatte e i nomi delle cartelle sono nel reference `Wiki layout`.
 
 ## Process
@@ -53,7 +54,7 @@ Ogni pagina che spiega un flusso, una struttura, un'organizzazione o una relazio
 1. **Scope.** Rivedi ogni pagina del wiki, in ogni cartella di lingua. Lista il wiki e i suoi file index, scansiona le fonti grezze, e per ogni pagina decidi se è corrente, cambiata, contraddetta o obsoleta. Nessuna pagina è saltata; una pagina la cui controparte grezza è cambiata dopo che la pagina è stata curata l'ultima volta è candidata a un diff.
 2. **Gather.** Leggi la pagina corrente, i file sorgente grezzi del dominio e i fatti rilevanti delle fonti esterne. Nota l'avviso di stantio del grafo. Per ogni file sorgente grezzo, confronta il suo ultimo commit con quello della pagina per ordine di commit (`leo-agentic-librarian-docs-governance`): una fonte grezza cambiata dopo la pagina è candidata a un diff, e un ordine non determinabile è riportato come "can't tell".
 3. **Diff.** Trova cosa è nuovo, cambiato, contraddetto o ora obsoleto. Distilla e deduplica piuttosto che copiare: il wiki è high-signal, non uno specchio.
-4. **Write.** Applica le modifiche agli articoli e qualsiasi aggiornamento del percorso del file index, nella `Wiki language` e in ogni copia tradotta.
+4. **Write.** Applica le modifiche alle pagine-presentazione e qualsiasi aggiornamento del percorso del file index, nella `Wiki language` e in ogni copia tradotta. Ogni pagina deve rispettare il Page contract: titolo, standfirst, chart Mermaid, 3-5 bullet punti, niente paragrafi lunghi.
 5. **Report.** Fornisci un breve riassunto prima e dopo per pagina (quali sezioni sono cambiate) così l'utente può rivedere o ripristinare.
 6. **Trim.** Rimuovi gli artefatti compilati duplicati che mirrorano il contenuto markdown: i file `<Wiki directory>/index.html` (ogni lingua) e le cartelle `<Wiki directory>/<code>/js/` con librerie vendor. Il markdown nella `Wiki directory` è l'unica sorgente di verità: il browser lo carica direttamente via fetch, nessun build, nessun artefatto, nessuna duplicazione. Mai modificare a mano un file index.html generato; se esiste, va rimosso.
 
@@ -61,6 +62,7 @@ Ogni pagina che spiega un flusso, una struttura, un'organizzazione o una relazio
 
 - Non inventare fatti; ogni affermazione traccia a una fonte grezza o esterna.
 - La sezione what-it-does rimane senza codice; la sezione where-the-code-lives porta sempre il disclaimer.
+- Stile presentazione: ogni pagina è una slide (titolo, standfirst, chart Mermaid, 3-5 bullet punti in sentence case). Niente paragrafi lunghi, niente liste con etichette in grassetto, niente trattini em dash, font codice solo per letterali.
 - Rivedi tutte le pagine sistematicamente: raccogli, diffai, scrivi e reporta ogni pagina a turno, senza saltare una pagina perché sembra invariata. Dopo tutte le scritture, esegui il trim: rimuovi index.html e le cartelle js/vendor compilati.
 - Tieni ogni puntatore dell'index file su una riga.
 
@@ -72,7 +74,7 @@ Ogni pagina che spiega un flusso, una struttura, un'organizzazione o una relazio
 - **Pagine:** ogni pagina scritta o rivista, per percorso.
 - **Cambiato:** file prodotti o richiesti.
 - **Trimmed:** artefatti compilati rimossi (index.html, cartelle js/vendor), per percorso, o `none`.
-- **Controlli:** chart presente in ogni pagina che spiega un concetto, parole che supportano il chart, ogni pagina markdown apre, i link risolvono, nessun index.html o cartella js/vendor residuo.
+- **Controlli:** chart presente in ogni pagina che spiega un concetto, parole che supportano il chart, stile presentazione rispettato (titolo, standfirst, 3-5 bullet, niente paragrafi lunghi), ogni pagina markdown apre, i link risolvono, nessun index.html o cartella js/vendor residuo.
 - **Non verificato:** affermazioni non riconducibili a fonti grezze o esterne, o `none`.
 - **Richieste esterne:** `none`.
 - **Bisogni aperti:** prossima pagina da rivedere, o `none`.

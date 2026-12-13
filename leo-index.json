@@ -807,7 +807,7 @@
     },
     {
       "name": "leo-agentic-librarian-curate-wiki",
-      "description": "Use when asked to curate or refresh a repo's LLM wiki from its raw sources, reviewing every page and writing each article change directly, then reporting a before and after summary. Paths come from the repo's wiki keys.",
+      "description": "Use when asked to curate or refresh a repo's LLM wiki from its raw sources, reviewing every page and writing each presentation-style slide directly, then reporting a before and after summary. Paths come from the repo's wiki keys.",
       "plugin": "leo-agentic-librarian",
       "kind": "skill",
       "path": "plugins/leo-agentic-librarian/skills/leo-agentic-librarian-curate-wiki/SKILL.md"
