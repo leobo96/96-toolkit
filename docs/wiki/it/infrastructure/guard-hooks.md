@@ -43,7 +43,7 @@ Ogni guardia legge un payload JSON dallo standard input e risponde con uscita 0 
 
 *Verifica sull’albero attuale; potrebbe non essere aggiornato.*
 
-- `plugins/leo-repo-guardians/hooks/hooks.settings.json` e `scripts/setup/leo-install-settings.py`: il collegamento e il suo installatore
+- `plugins/leo-repo-guardians/hooks/hooks.settings.json` e `plugins/leo-repo-guardians/hooks/guards/`: il collegamento e il suo installatore
 - `plugins/leo-repo-guardians/hooks/guards/`: uno script per guardia, ognuno con un `.md` che lo spiega
 - `plugins/leo-repo-guardians/hooks/leo-lib.sh` e `leo-guard-contract.md`: la libreria e il contratto
 - `tests/cases/11-git-and-workflow-guards.sh` e `12-shared-hook-scripts.sh`: i controlli

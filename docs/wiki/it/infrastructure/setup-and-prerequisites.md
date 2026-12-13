@@ -37,6 +37,6 @@ All’avvio di una sessione il plugin segnala cosa manca al repo. Quando una mod
 *Verifica sull’albero attuale; potrebbe non essere aggiornato.*
 
 - `scripts/setup/leo-setup.py` e `scripts/setup/README.md`: il setup e la sua guida
-- `scripts/setup/leo-install-settings.py` e `scripts/setup/settings/leo-settings.template.json`: l’installatore delle impostazioni
+- `scripts/setup/leo-install-settings.py`: l’installatore delle impostazioni
 - `scripts/setup/prereqs/` e `scripts/setup/leo-prereqs.py`: i modelli dei prerequisiti e il controllo
-- `tests/cases/16-settings-installer.sh` e `scripts/setup/tests/`: i controlli
+- `scripts/setup/tests/`: i controlli

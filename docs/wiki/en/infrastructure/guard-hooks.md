@@ -43,7 +43,7 @@ Each guard reads one JSON payload on standard input and answers with exit 0 to a
 
 *Verify against the live tree; this may be stale.*
 
-- `plugins/leo-repo-guardians/hooks/hooks.settings.json` and `scripts/setup/leo-install-settings.py`: the wiring and its installer
+- `plugins/leo-repo-guardians/hooks/hooks.settings.json` and `plugins/leo-repo-guardians/hooks/guards/`: the wiring and its installer
 - `plugins/leo-repo-guardians/hooks/guards/`: one script per guard, each with a `.md` explaining it
 - `plugins/leo-repo-guardians/hooks/leo-lib.sh` and `leo-guard-contract.md`: the library and the contract
 - `tests/cases/11-git-and-workflow-guards.sh` and `12-shared-hook-scripts.sh`: the checks

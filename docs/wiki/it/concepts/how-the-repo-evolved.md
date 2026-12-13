@@ -1,6 +1,6 @@
 # Come si è evoluto il repo
 
-Un plugin personale di programmazione, con il primo commit il 3 novembre 2026, è diventato quattordici plugin basati sui ruoli entro il 9 dicembre. Ecco la breve storia, perché nomi e cartelle abbiano senso.
+Un plugin personale di programmazione, con il primo commit il 3 novembre 2026, è diventato sedici plugin basati sui ruoli entro il 9 dicembre. Ecco la breve storia, perché nomi e cartelle abbiano senso.
 
 ## Cosa fa
 
@@ -17,9 +17,9 @@ Chi arriva trova nomi, cartelle e ruoli che si capiscono solo sapendo come ci si
 | 7 dic | Plugin basati sui ruoli e stato obiettivo dell’organigramma |
 | 8 dic | Portabilità tra harness e wiki |
 
-Tutto è partito da un’importazione. Le istruzioni personali di Leo, un file di regole di Plannix e 171 memorie di feedback sono state smistate in skill: 91 regole solo dalla prima importazione, portate togliendo i dettagli legati a una macchina. Le regole legate a una sola app sono rimaste nel repo di quell’app.
+Tutto è partito da un’importazione. Le istruzioni personali di Leo, un file di regole e 171 memorie di feedback sono state smistate in skill: 91 regole solo dalla prima importazione, portate togliendo i dettagli legati a una macchina. Le regole legate a una sola app sono rimaste nel repo di quell’app.
 
-Poi sono arrivati gli audit di copertura. Ogni regola backend e frontend di Plannix è stata confrontata con le skill e marcata come mancante, parziale o coperta. Le regole verificabili da una macchina sono diventate regole lint Grit con fixture, oppure sono state marcate solo-hook quando servono un ambito di percorso o di contenuto.
+Poi sono arrivati gli audit di copertura. Ogni regola backend e frontend è stata confrontata con le skill e marcata come mancante, parziale o coperta. Le regole verificabili da una macchina sono diventate regole lint Grit con fixture, oppure sono state marcate solo-hook quando servono un ambito di percorso o di contenuto.
 
 Il 30 novembre uno stress test ha letto 48 skill e ha trovato contraddizioni, e divergenze tra il plugin e vecchie copie nella cartella home dell’utente. Da qui è nato il test “una sola sede per regola” descritto in [Policy e meccanismo](policy-and-mechanism.md).
 

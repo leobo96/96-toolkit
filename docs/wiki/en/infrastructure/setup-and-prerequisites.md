@@ -37,6 +37,6 @@ At session start the plugin reports what the repo lacks. When an edit relies on 
 *Verify against the live tree; this may be stale.*
 
 - `scripts/setup/leo-setup.py` and `scripts/setup/README.md`: setup and its guide
-- `scripts/setup/leo-install-settings.py` and `scripts/setup/settings/leo-settings.template.json`: the settings installer
+- `scripts/setup/leo-install-settings.py`: the settings installer
 - `scripts/setup/prereqs/` and `scripts/setup/leo-prereqs.py`: prerequisite templates and the gate
-- `tests/cases/16-settings-installer.sh` and `scripts/setup/tests/`: the checks
+- `scripts/setup/tests/`: the checks

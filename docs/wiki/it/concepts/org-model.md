@@ -1,6 +1,6 @@
 # Modello organizzativo
 
-I quindici plugin sono una piccola azienda software a stella. I chart sotto spiegano chi fa cosa; le parole servono a spiegarli.
+I sedici plugin sono una piccola azienda software a stella. I chart sotto spiegano chi fa cosa; le parole servono a spiegarli.
 
 ```mermaid
 flowchart TB

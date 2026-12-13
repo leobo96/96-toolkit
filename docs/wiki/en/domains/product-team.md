@@ -47,35 +47,35 @@ flowchart LR
     classDef mgr fill:#7b1fa2,stroke:#4a148c,stroke-width:3px
 ```
 
-I ruoli non si conoscono: si citano solo con alias di intento e riportano soltanto al tech lead, senza passaggi diretti tra loro.
+Roles do not know each other: they cite only intent aliases and report only to the tech lead, with no direct handoffs between them.
 
-| Ruolo | Fa | Skill |
+| Role | Does | Skills |
 |---|---|---|
-| PM | Idee, PRD, contesto di prodotto, tracker | 6 |
-| Revisione PM | Qualità dei PRD, P0-P3 | 1 |
-| Designer | Canvas, prototipi, percorsi utente, animazioni, UX | 6 |
-| Revisore design | Critica, punteggi, pronto? | 1 |
-| Prototipi | Builder + revisore prototipi interattivi | condivise |
-| Ingegnere | Backend e frontend | 15 |
-| Revisore eng | Convenzioni, velocità caricamento | 2 |
+| PM | Ideas, PRD, product context, tracker | 6 |
+| PM review | PRD quality, P0-P3 | 1 |
+| Designer | Canvas, prototypes, user journeys, animation, UX | 6 |
+| Design review | Critique, scores, ready? | 1 |
+| Prototypes | Builder + interactive prototype reviewer | shared |
+| Engineer | Backend and frontend | 15 |
+| Eng review | Conventions, load speed | 2 |
 
-## Flussi
+## Flows
 
-### Dall'idea al tracker
+### From idea to tracker
 
-1. Il PM scrive una pagina PRD con una scheda delle decisioni.
-2. Facoltativamente, i prototipi vanno al voto.
-3. Il PM trasforma il PRD in milestone e issue.
-4. La revisione PM valuta il risultato.
+1. The PM writes a PRD page with a decisions tab.
+2. Optionally, prototypes go to a vote.
+3. The PM turns the PRD into milestones and issues.
+4. The PM review assesses the result.
 
-### Dal design al codice
+### From design to code
 
-1. Il designer scrive una specifica canvas o un percorso utente.
-2. Il revisore design la verifica.
-3. L'ingegnere la implementa partendo dalla specifica ed eseguendo i controlli mirati.
-4. Il revisore eng verifica il diff rispetto alle convenzioni, e QA approva.
+1. The designer writes a canvas spec or user journey.
+2. The design reviewer verifies it.
+3. The engineer implements it from the spec and runs targeted checks.
+4. The eng reviewer checks the diff against conventions, and QA approves.
 
-## Dove sta il codice
+## Where the code lives
 
 - `plugins/leo-agentic-manager-product/agents/`
 - `plugins/leo-agentic-manager-product/skills/`

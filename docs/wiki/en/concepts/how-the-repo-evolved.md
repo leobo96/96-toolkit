@@ -1,6 +1,6 @@
 # How the repo evolved
 
-One personal coding plugin, first committed on 3 November 2026, became fourteen role-based plugins by 9 December. This is the short history of how, so the names and folders make sense.
+One personal coding plugin, first committed on 3 November 2026, became sixteen role-based plugins by 9 December. This is the short history of how, so the names and folders make sense.
 
 ## What it does
 
@@ -17,9 +17,9 @@ A newcomer meets names, folders and roles that only make sense in the light of h
 | 7 Dec | Role-based plugins and the organigram target state |
 | 8 Dec | Harness portability and the wiki |
 
-It started with an import. Leo's personal instructions, a Plannix rules file and 171 feedback memories were triaged into skills: 91 rules from the first import alone, ported with machine-specific detail trimmed. Rules tied to one app stayed in that app's repo.
+It started with an import. Leo's personal instructions, a rules file and 171 feedback memories were triaged into skills: 91 rules from the first import alone, ported with machine-specific detail trimmed. Rules tied to one app stayed in that app's repo.
 
-Coverage audits followed. Every Plannix backend and frontend rule was checked against the skills and marked missing, partial or covered. Rules a machine could check became Grit lint rules with fixtures, or were marked hook-only when they need a path or content scope.
+Coverage audits followed. Every backend and frontend rule was checked against the skills and marked missing, partial or covered. Rules a machine could check became Grit lint rules with fixtures, or were marked hook-only when they need a path or content scope.
 
 On 30 November a stress test read 48 skills and found contradictions, and drift between the plugin and older copies in the user's home folder. It led to the one-home-per-rule test described in [Policy and mechanism](policy-and-mechanism.md).
 
