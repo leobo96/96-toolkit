@@ -16,14 +16,14 @@ flowchart TB
         DFY["3. Diff<br/>nuovo, cambiato, contraddetto, obsoleto"]:::step
         WRT["4. Write<br/>chart prima, parole dopo"]:::step
         RPT["5. Report<br/>before/after per pagina"]:::step
-        TRM["6. Trim<br/>rimuovi artefatti compilati duplicati"]:::step
+        BLD["6. Rebuild viewer<br/>una volta dopo tutte le scritture"]:::step
     end
 
     SCP --> GTH
     GTH --> DFY
     DFY --> WRT
     WRT --> RPT
-    RPT --> TRM
+    RPT --> BLD
 
     classDef step fill:#e3f2fd,stroke:#1565c0,stroke-width:2px
 ```
@@ -56,14 +56,16 @@ Ogni pagina del wiki è una presentazione: apre con un diagramma Mermaid che mos
 3. **Diff.** Trova cosa è nuovo, cambiato, contraddetto o ora obsoleto. Distilla e deduplica piuttosto che copiare: il wiki è high-signal, non uno specchio.
 4. **Write.** Applica le modifiche alle pagine-presentazione e qualsiasi aggiornamento del percorso del file index, nella `Wiki language` e in ogni copia tradotta. Ogni pagina deve rispettare il Page contract: titolo, standfirst, chart Mermaid, 3-5 bullet punti, niente paragrafi lunghi.
 5. **Report.** Fornisci un breve riassunto prima e dopo per pagina (quali sezioni sono cambiate) così l'utente può rivedere o ripristinare.
-6. **Trim.** Rimuovi gli artefatti compilati duplicati che mirrorano il contenuto markdown: i file `<Wiki directory>/index.html` (ogni lingua) e le cartelle `<Wiki directory>/<code>/js/` con librerie vendor. Il markdown nella `Wiki directory` è l'unica sorgente di verità: il browser lo carica direttamente via fetch, nessun build, nessun artefatto, nessuna duplicazione. Mai modificare a mano un file index.html generato; se esiste, va rimosso.
+6. **Rebuild viewer.** Dopo ogni scrittura, ricostruisci `<Wiki directory>/index.html` con lo script della skill:
+   `python3 plugins/leo-agentic-librarian/skills/leo-agentic-librarian-curate-wiki/scripts/leo-build-wiki-viewer.py "<Wiki directory>" --language "<Wiki language>"`
+   (passaggi in `references/wiki-spa.md`): incorpora le pagine così il file si apre da disco, e imposta le etichette del viewer e il tag `lang` alla lingua del wiki. Una copia tradotta sotto `<Wiki directory>/<code>/` aggiunge un toggle linguistico (vedi `references/wiki-spa.md`). Dì all'utente di aprire quel file. Mai modificare a mano il file generato.
 
 ## Guardrails
 
 - Non inventare fatti; ogni affermazione traccia a una fonte grezza o esterna.
 - La sezione what-it-does rimane senza codice; la sezione where-the-code-lives porta sempre il disclaimer.
 - Stile presentazione: ogni pagina è una slide (titolo, standfirst, chart Mermaid, 3-5 bullet punti in sentence case). Niente paragrafi lunghi, niente liste con etichette in grassetto, niente trattini em dash, font codice solo per letterali.
-- Rivedi tutte le pagine sistematicamente: raccogli, diffai, scrivi e reporta ogni pagina a turno, senza saltare una pagina perché sembra invariata. Dopo tutte le scritture, esegui il trim: rimuovi index.html e le cartelle js/vendor compilati.
+- Rivedi tutte le pagine sistematicamente: raccogli, diffai, scrivi e reporta ogni pagina a turno, senza saltare una pagina perché sembra invariata. Dopo tutte le scritture, ricostruisci il viewer una volta.
 - Tieni ogni puntatore dell'index file su una riga.
 
 ## Report
@@ -73,12 +75,23 @@ Ogni pagina del wiki è una presentazione: apre con un diagramma Mermaid che mos
 - **Esito:** fatto, parziale o bloccato, contro l'accettazione del brief.
 - **Pagine:** ogni pagina scritta o rivista, per percorso.
 - **Cambiato:** file prodotti o richiesti.
-- **Trimmed:** artefatti compilati rimossi (index.html, cartelle js/vendor), per percorso, o `none`.
-- **Controlli:** chart presente in ogni pagina che spiega un concetto, parole che supportano il chart, stile presentazione rispettato (titolo, standfirst, 3-5 bullet, niente paragrafi lunghi), ogni pagina markdown apre, i link risolvono, nessun index.html o cartella js/vendor residuo.
+- **Viewer ricostruito:** `index.html` rigenerato per ogni lingua, o `none`.
+- **Controlli:** chart presente in ogni pagina che spiega un concetto, parole che supportano il chart, stile presentazione rispettato (titolo, standfirst, 3-5 bullet, niente paragrafi lunghi), ogni pagina markdown apre, i link risolvono, viewer costruito e `index.html` presente per ogni lingua.
 - **Non verificato:** affermazioni non riconducibili a fonti grezze o esterne, o `none`.
 - **Richieste esterne:** `none`.
 - **Bisogni aperti:** prossima pagina da rivedere, o `none`.
 
 ## QA UI (ogni cambio di interfaccia)
 
-Non esiste più un file `index.html` compilato: il wiki si apre direttamente dai file markdown nella `Wiki directory`, caricati via fetch dal browser. Non verificare più l'apertura di `index.html`, il toggle linguistico tra cartelle `index.html`, né il rendering Mermaid in un viewer compilato. Se una modifica tocca template o script di build del viewer, il trim li ha già rimossi; segnala che il viewer non viene più ricostruito.
+A ogni modifica che tocca l'interfaccia del viewer (template `wiki-spa.html`, script di build `leo-build-wiki-viewer.py`, layout CSS, o aggiunta/rimozione di una copia tradotta sotto `<Wiki directory>/<code>/`) verifica la UI **prima di dichiarare il lavoro finito**:
+
+1. Apri `<Wiki directory>/index.html` per ogni lingua (`it` e `en`) nel browser.
+2. Verifica che ogni pagina carichi senza rimanere bloccata su "Loading…".
+3. Verifica che il toggle linguistico sia presente e che cliccarlo apra l'altra lingua (`./<code>/index.html`).
+4. Verifica che i link interni risolvano (nessun link rotto verso pagine markdown o sezioni).
+5. Verifica che ogni pagina che spiega un concetto apra con un diagramma Mermaid e che il diagramma si renderizzi (non testo grezzo).
+6. Verifica che `lang` e `data-theme` siano corretti per ogni lingua (`lang="it"` / `lang="en"`, `data-theme="light"`).
+7. Verifica che il toggle linguistico punti al percorso corretto: da `<lang>/index.html` deve aprire `../<altro-lang>/index.html`, mai `<lang>/<altro-lang>/index.html` (che dà 404).
+8. Se un cambio dell'interfaccia rompe uno qualsiasi di questi controlli, riporta `blocked` e non dichiarare il lavoro completato.
+
+Aggiungi l'esito di ogni controllo al report finale.
