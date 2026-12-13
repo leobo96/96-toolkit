@@ -3,6 +3,7 @@ name: leo-promote
 description: Use when opening or updating a promotion draft PR between long-lived branches — alias for the `leo-agentic-platform-promote` skill; see that skill for full rules, steps and output.
 argument-hint: '[integration | merged]   (default: base to release)'
 disable-model-invocation: true
+allowed-tools: ''
 ---
 
 # Promotion PR (alias)

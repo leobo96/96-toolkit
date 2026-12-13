@@ -3,6 +3,7 @@ name: leo-ship
 description: Use when asked to ship or merge and clean up a PR — alias for the `leo-agentic-platform-ship` skill; see that skill for full rules, steps and output.
 argument-hint: "[PR number, or empty = infer from current branch]"
 disable-model-invocation: true
+allowed-tools: ''
 ---
 
 # Ship a PR (alias)

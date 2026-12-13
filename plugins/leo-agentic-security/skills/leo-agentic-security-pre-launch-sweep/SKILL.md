@@ -1,6 +1,7 @@
 ---
 name: leo-agentic-security-pre-launch-sweep
-description: Use when a release or a security-relevant change needs a security sweep before ship: ownership checks, headers and CORS, personal data in logs and telemetry, dependencies and secrets, integration spot-checks, listing what needs a deployed stage or a human.
+description: "Use when a release or a security-relevant change needs a security sweep before ship: ownership checks, headers and CORS, personal data in logs and telemetry, dependencies and secrets, integration spot-checks, listing what needs a deployed stage or a human."
+allowed-tools: ''
 ---
 
 # Security pre-launch sweep

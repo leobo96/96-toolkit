@@ -2,6 +2,7 @@
 name: leo-agentic-qa-ci-failure-fixer
 description: Use when CI is failing on a PR or branch, or when reading the advisory CI results of a pushed commit, diagnosing each failing shard in parallel, fixing only new failures and verifying on CI only. Argument `watch` only watches the running CI.
 argument-hint: '[watch]'
+allowed-tools: ''
 ---
 
 # Fix CI (autonomous, parallel, second pass)

@@ -1,6 +1,7 @@
 ---
 name: leo-agentic-qa-test-architecture-rules
 description: Use when writing, reviewing or restructuring tests - vitest, Playwright UI/e2e specs, spies and mocks, choosing the test layer, or converting a file from interaction assertions (toHaveBeenCalledWith) to result assertions. Result-over-interaction and layer rules.
+allowed-tools: ''
 ---
 
 # Testing conventions

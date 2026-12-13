@@ -1,6 +1,7 @@
 ---
 name: leo-repo-admin-preferences
 description: Use when about to ask the user for a confirmation, approval, decision or next step, when ending a reply, or when choosing how much to check in before acting. Holds the plugin owner's personal working preferences; they apply only where this plugin is installed.
+allowed-tools: ''
 ---
 
 # Personal preferences

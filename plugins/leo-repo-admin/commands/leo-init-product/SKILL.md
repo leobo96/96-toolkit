@@ -3,6 +3,7 @@ name: leo-init-product
 description: Use when initializing or updating a project's PRODUCT.md context layer — alias for the `leo-agentic-manager-product-pm-init-product-context` skill; see that skill for full rules, steps and output.
 argument-hint: <project path>
 disable-model-invocation: true
+allowed-tools: ''
 ---
 
 # Init PRODUCT.md (alias)

@@ -2,6 +2,7 @@
 name: leo-hotfix
 description: Use when a fix must reach production without waiting for the next integration-to-base promotion — alias for the `leo-agentic-platform-hotfix` skill; see that skill for full rules, steps and output.
 disable-model-invocation: true
+allowed-tools: ''
 ---
 
 # Hotfix straight to the base branch (alias)

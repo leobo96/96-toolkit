@@ -1,7 +1,9 @@
 ---
 name: leo-repo-dev-ex-repo-declutter-cleanup
 description: Use when auditing repo-plus-setup hygiene — scouts find, the developer picks, edits land in small verified batches, everything outward goes through a draft PR.
+allowed-tools: ''
 ---
+
 # Declutter
 
 ## 0. Scope first
