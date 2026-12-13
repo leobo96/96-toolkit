@@ -22,6 +22,7 @@ Best practice for the code behind a polished interface. This skill is a router: 
 | Tap targets, hover vs touch, focus management, aria labels, reduced motion, iOS Safari quirks | `references/touch-and-accessibility.md` |
 | Web app that feels like a website on a phone: sticky hover, 100vh, input zoom, safe areas, keyboard covering inputs, pull-to-refresh | `references/mobile-native.md` |
 | Agent-written code that looks AI-generated: narrated comments, try-catch theater, silent fallbacks, `as any` | `references/unslop-code.md` |
+| Icons as CSS design tokens: `--icon-*` tokens, `mask`-based pseudo-element injection, Safari workarounds, remote-URL rules | `references/icons.md` |
 | Reviewing a UI diff, or writing one that will be reviewed | `references/ui-review-standards.md` |
 
 ## Related skills
