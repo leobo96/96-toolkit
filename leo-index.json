@@ -1719,7 +1719,7 @@
     },
     {
       "name": "leo-pm",
-      "description": "Product lead: decides PRDs from ideas, turns PRDs into tracker work, creates tracker issues, and hands design and implementation needs to the lead that dispatched it. Never writes production code and never dispatches another product role directly.",
+      "description": "Product lead / manager-product: decides PRDs from ideas, turns PRDs into tracker work, creates tracker issues, and coordinates the ten-step product flow (specs → specs review → design canvas → design canvas review → design prototype → design prototype review → code → code review → ship gate). Every step receives a brief and returns a report; the manager writes briefs, collects reports, and never does the step's work itself. Never writes production code.",
       "plugin": "leo-agentic-manager-product",
       "kind": "agent",
       "path": "plugins/leo-agentic-manager-product/agents/leo-pm.md"
