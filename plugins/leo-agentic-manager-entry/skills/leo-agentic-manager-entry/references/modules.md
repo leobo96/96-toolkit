@@ -207,7 +207,7 @@ Visual design team: leo-visual-designer-builder (builds visual designs from brie
 
 - agent `leo-visual-designer-builder`
 - agent `leo-visual-designer-reviewer`
-- skill `leo-agentic-visual-designer`
+- skill `leo-agentic-visual-designer-visual-design`
 
 Depends on: none
 

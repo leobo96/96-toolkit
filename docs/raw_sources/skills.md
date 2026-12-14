@@ -117,15 +117,15 @@ Agents (preloaded skills per agent are in each plugin's `agents/` folder): `leo-
 | `leo-repo-management-agent-behavior-rules` | leo-shared | Soft skills |
 | `leo-shared-engineer-roles` | leo-shared | Soft skills |
 | `leo-agentic-manager-entry-port-vocabulary` | leo-agentic-manager-entry | Registry |
-| `leo-agentic-manager-entry-request-refresh-ui` | leo-agentic-manager-entry-template | Tech Lead / EM |
-| `leo-agentic-manager-entry-request-bugfix` | leo-agentic-manager-entry-template | Tech Lead / EM |
-| `leo-agentic-manager-entry-request-create-feature` | leo-agentic-manager-entry-template | Tech Lead / EM |
-| `leo-agentic-manager-entry-request-refactor` | leo-agentic-manager-entry-template | Tech Lead / EM |
-| `leo-agentic-manager-entry-request-write-docs` | leo-agentic-manager-entry-template | Tech Lead / EM |
-| `leo-agentic-manager-entry-request-add-content` | leo-agentic-manager-entry-template | Tech Lead / EM |
-| `leo-agentic-manager-entry-request-docs-consistency-audit` | leo-agentic-manager-entry-template | Tech Lead / EM |
-| `leo-agentic-manager-entry-request-umbrella-pr-ship` | leo-agentic-manager-entry-template | Tech Lead / EM |
-| `leo-agentic-manager-entry-request-designer-quality-review` | leo-agentic-manager-entry-template | Tech Lead / EM |
+| `leo-agentic-manager-entry-request-refresh-ui` | leo-template-agentic-manager-entry | Tech Lead / EM |
+| `leo-agentic-manager-entry-request-bugfix` | leo-template-agentic-manager-entry | Tech Lead / EM |
+| `leo-agentic-manager-entry-request-create-feature` | leo-template-agentic-manager-entry | Tech Lead / EM |
+| `leo-agentic-manager-entry-request-refactor` | leo-template-agentic-manager-entry | Tech Lead / EM |
+| `leo-agentic-manager-entry-request-write-docs` | leo-template-agentic-manager-entry | Tech Lead / EM |
+| `leo-agentic-manager-entry-request-add-content` | leo-template-agentic-manager-entry | Tech Lead / EM |
+| `leo-agentic-manager-entry-request-docs-consistency-audit` | leo-template-agentic-manager-entry | Tech Lead / EM |
+| `leo-agentic-manager-entry-request-umbrella-pr-ship` | leo-template-agentic-manager-entry | Tech Lead / EM |
+| `leo-agentic-manager-entry-request-designer-quality-review` | leo-template-agentic-manager-entry | Tech Lead / EM |
 | `leo-agentic-manager-entry-adapters-airtable` | leo-agentic-manager-entry | Adapter |
 | `leo-agentic-manager-entry-adapters-intercom` | leo-agentic-manager-entry | Adapter |
 | `leo-agentic-manager-entry-adapters-launchdarkly` | leo-agentic-manager-entry | Adapter |
@@ -148,7 +148,7 @@ Agents (preloaded skills per agent are in each plugin's `agents/` folder): `leo-
 ||| `leo-agentic-manager-product-flow-coordination` | leo-agentic-manager-product | Product flow coordination |
 || `leo-agentic-copywriter-copy-builder` | leo-copywriter | Personal copy |
 || `leo-agentic-copywriter-copy-reviewer` | leo-copywriter | Personal copy |
-||| `leo-agentic-visual-designer` | leo-agentic-visual-designer | leo-visual-designer-builder / leo-visual-designer-reviewer |
+||| `leo-agentic-visual-designer-visual-design` | leo-agentic-visual-designer | leo-visual-designer-builder / leo-visual-designer-reviewer |
 ||| `leo-eng-agent-soul` | leo-agentic-manager-product | leo-eng |
 ||| `leo-eng-reviewer-agent-soul` | leo-agentic-manager-product | leo-eng-reviewer |
 ||| `leo-pm-reviewer-agent-soul` | leo-agentic-manager-product | leo-pm-reviewer |
@@ -158,8 +158,8 @@ Agents (preloaded skills per agent are in each plugin's `agents/` folder): `leo-
 ||| `leo-ui-designer-reviewer-agent-soul` | leo-agentic-manager-product | leo-ui-designer-reviewer |
 ||| `leo-qa-agent-soul` | leo-agentic-qa | QA |
 ||| `leo-security-agent-soul` | leo-agentic-security | Security |
-||| `leo-visual-designer-builder-agent-soul` | leo-agentic-visual-designer | leo-visual-designer-builder |
-||| `leo-visual-designer-reviewer-agent-soul` | leo-agentic-visual-designer | leo-visual-designer-reviewer |
+||| `leo-agentic-visual-designer-visual-design-builder-agent-soul` | leo-agentic-visual-designer | leo-visual-designer-builder |
+||| `leo-agentic-visual-designer-visual-design-reviewer-agent-soul` | leo-agentic-visual-designer | leo-visual-designer-reviewer |
 ||| `leo-copywriter-builder-agent-soul` | leo-agentic-copywriter | Personal copy |
 ||| `leo-copywriter-reviewer-agent-soul` | leo-agentic-copywriter | Personal copy |
 ||| `leo-agentic-librarian-builder-agent-soul` | leo-agentic-librarian | Librarian |

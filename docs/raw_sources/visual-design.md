@@ -28,6 +28,6 @@ The skill writes `design.md` with six sections, in order: surfaces, color, typog
 
 *Verify against the live tree; this may be stale.*
 
-- `plugins/leo-agentic-visual-designer/skills/leo-agentic-visual-designer/SKILL.md`
-- `plugins/leo-agentic-visual-designer/agents/leo-visual-designer-builder.md`
-- `plugins/leo-agentic-visual-designer/agents/leo-visual-designer-reviewer.md`
+- `plugins/leo-agentic-visual-designer/skills/leo-agentic-visual-designer-visual-design/SKILL.md`
+- `plugins/leo-agentic-visual-designer/agents/leo-agentic-visual-designer-visual-design-builder.md`
+- `plugins/leo-agentic-visual-designer/agents/leo-agentic-visual-designer-visual-design-reviewer.md`

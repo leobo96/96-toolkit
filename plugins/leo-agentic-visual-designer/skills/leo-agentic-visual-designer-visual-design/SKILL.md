@@ -1,6 +1,6 @@
 ---
-name: leo-agentic-visual-designer
-description: Use when asked to do visual design — surfaces, color, typography, layout and hierarchy — before implementation. Outputs the file `design.md`, never source code.
+name: leo-agentic-visual-designer-visual-design
+description: Use when asked to do visual design before implementation, or DESIGN.md init from real code. Outputs DESIGN.md, never source code.
 user-invocable: false
 ---
 
@@ -11,6 +11,8 @@ Same layer as product-engineer (Layer 3 — Product, Designer, Coder). Part of t
 ## Scope
 
 In scope: visual design of a surface, flow or page — surfaces, color, typography, layout and hierarchy — expressed as the file `design.md`, the consumable visual-design document that an implementation skill can build from.
+
+Before any design work begins, verify the design system is initialized: `DESIGN.md` exists and is not a placeholder (`[DA COMPILARE]`), and the token schema, component contracts, and harness checks are present. If the system is missing or incomplete, close the gaps first — block designer work until the design system is ready.
 
 Out of scope: CSS, Tailwind classes, React components, production code, implementation decisions. This skill never writes or reviews code. Code review belongs to the code reviewer. If the user wants the visual design turned into components, hand `design.md` to the coder for implementation.
 
@@ -29,6 +31,15 @@ Deliver a visual-design document with these sections, in order:
 ## Consent boundary
 
 This skill writes visual-design documents only. It never edits application code. Never do both design and implementation in the same turn unless the user asks.
+
+## Design system initialization gate
+
+Before designing:
+
+- **Check existence**: Verify `DESIGN.md` exists and is not a placeholder (`[DA COMPILARE]`).
+- **Check completeness**: Ensure token schema, component contracts, and harness checks are present.
+- **Close gaps**: If the system is missing or incomplete, close the gaps before any design work begins.
+- **Fail fast**: If the design system cannot be initialized, block the designer work.
 
 ## Scoring system
 
@@ -59,6 +70,7 @@ Independence: the reviewer never scores its own design or this session's design.
 
 ## References
 
+- `DESIGN.md` — visual identity reference.
 - `visual-foundations` dependency (hierarchy, spacing, surfaces)
 - `visual-color` dependency (OKLCH, contrast, dark mode)
 - `visual-typography` dependency (type scale, wrapping, fonts)
