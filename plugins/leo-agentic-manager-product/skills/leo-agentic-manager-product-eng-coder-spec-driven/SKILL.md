@@ -42,6 +42,7 @@ Read `references/ui-specs.md` before working on this topic.
 
 ## Self-review before reporting
 Read your own diff once: every requirement in the brief implemented, nothing beyond it (YAGNI), names accurate, tests assert behavior not mocks, no stray warnings in test output. Fix what you find, then report.
+- **Visual reference check:** if the brief names a reference mockup or screenshot, open the dev server and compare the rendered surface against it per `references/ui-specs.md` (Visual reference check). Report deviations as findings.
 
 `/simplify` runs before the commit that finishes the work (see the reference).
 

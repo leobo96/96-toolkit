@@ -14,4 +14,5 @@ for plugin_dir in "$SRC"/plugins/*/; do
   check "$plugin Hermes manifest name matches .claude-plugin" "$(jq -r '.name' "$hermes_pj")" "$(jq -r '.name' "$claude_pj")"
   check "$plugin Hermes manifest version matches .claude-plugin" "$(jq -r '.version' "$hermes_pj")" "$(jq -r '.version' "$claude_pj")"
   check "$plugin marketplace version matches .claude-plugin" "$(jq -r --arg n "$plugin" '.plugins[] | select(.name==$n) | .version' "$MKT")" "$(jq -r '.version' "$claude_pj")"
+  check "$plugin marketplace version matches Hermes plugin.json" "$(jq -r --arg n "$plugin" '.plugins[] | select(.name==$n) | .version' "$MKT")" "$(jq -r '.version' "$hermes_pj")"
 done
