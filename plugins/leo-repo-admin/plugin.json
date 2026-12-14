@@ -9,7 +9,7 @@
   "license": "MIT",
   "extensions": {
     "com.nousresearch.hermes": {
-      "skills": "commands"
+      "skills": "skills"
     }
   }
 }
