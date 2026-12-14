@@ -1,0 +1,13 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "leo-template-agentic-ui-designer",
+  "version": "0.1.0",
+  "description": "UI designer team: leo-template-agentic-ui-design-builder (canvas specs, motion, prototypes, journeys, UX, copy) and leo-template-agentic-ui-design-reviewer (adversarial critique, scoring, design-system completeness). Capability skills live in leo-repo-ui-design.",
+  "author": {
+    "name": "Leo"
+  },
+  "license": "MIT",
+  "skills": [
+    "./skills/"
+  ]
+}

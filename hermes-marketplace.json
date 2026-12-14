@@ -14,12 +14,12 @@
     {
       "name": "leo-agentic-manager-entry",
       "source": "./plugins/leo-agentic-manager-entry",
-      "description": "Entry shell and tech lead: holds the session tools and permissions, sizes and routes the person's request, is the only outside-system caller, and coordinates code review and QA sign-off. Hosts the composition root (alias table, modules map, repo vocabulary) and adapter skills for outside systems; links to leo-agentic-manager-entry-template for port contracts.",
+      "description": "Entry shell and tech lead: holds the session tools and permissions, sizes and routes the person's request, is the only outside-system caller, and coordinates code review and QA sign-off. Hosts the composition root (alias table, modules map, repo vocabulary) and adapter skills for outside systems; links to leo-template-agentic-manager-entry for port contracts.",
       "version": "0.15.0"
     },
     {
-      "name": "leo-agentic-manager-entry-template",
-      "source": "./plugins/leo-agentic-manager-entry-template",
+      "name": "leo-template-agentic-manager-entry",
+      "source": "./plugins/leo-template-agentic-manager-entry",
       "description": "Entry template: port contracts (tracker, support-inbox, error-monitor, library-docs, vocabulary) that define vendor-neutral outside-system operations. The entry shell resolves each port through an adapter.",
       "version": "0.1.0"
     },
@@ -90,6 +90,18 @@
       "version": "0.6.0"
     },
     {
+      "name": "leo-repo-ui-design",
+      "source": "./plugins/leo-repo-ui-design",
+      "description": "Repo UI design skills: reusable UI/UX and design-system capabilities for building and reviewing designs — canvas specs, UI motion, prototypes, user journeys, UX rules, copy rules, design-system tokens, components, templates, contracts, rules, decision map, AGENTS.md, harness, CMP checks, triage.",
+      "version": "0.1.0"
+    },
+    {
+      "name": "leo-template-agentic-ui-designer",
+      "source": "./plugins/leo-template-agentic-ui-designer",
+      "description": "UI designer team: leo-template-agentic-ui-design-builder (canvas specs, motion, prototypes, journeys, UX, copy) and leo-template-agentic-ui-design-reviewer (adversarial critique, scoring, design-system completeness). Capability skills live in leo-repo-ui-design.",
+      "version": "0.1.0"
+    },
+    {
       "name": "leo-repo-management",
       "source": "./plugins/leo-repo-management",
       "description": "Management skills: issue assignment (leo-repo-management-assign-issue), role impersonation (leo-repo-management-impersonate-role), routing (leo-repo-management-routing), agent behavior rules (leo-repo-management-agent-behavior-rules).",
@@ -99,6 +111,12 @@
       "name": "leo-agentic-visual-designer",
       "source": "./plugins/leo-agentic-visual-designer",
       "description": "Visual design team: leo-visual-designer-builder (builds visual designs from briefs) and leo-visual-designer-reviewer (adversarial critique and scoring).",
+      "version": "0.1.0"
+    },
+    {
+      "name": "leo-agentic-souls",
+      "source": "./plugins/leo-agentic-souls",
+      "description": "Agent souls and personas — thin composition layers that load skill catalogues from domain plugins.",
       "version": "0.1.0"
     }
   ]
