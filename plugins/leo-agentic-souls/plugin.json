@@ -2,12 +2,16 @@
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "leo-agentic-souls",
   "version": "0.1.0",
-  "description": "Agent souls and personas — thin composition layers that load skill catalogues from domain plugins. No skills of its own; agents reference skills by name.",
+  "description": "Agent souls and personas — thin composition layers that load skill catalogues from domain plugins.",
   "author": { "name": "Leo" },
   "license": "MIT",
   "extensions": {
     "com.nousresearch.hermes": {
-      "agents": "agents"
+      "agents": "agents",
+      "skills": "skills"
     }
-  }
+  },
+  "skills": [
+    "./skills/"
+  ]
 }

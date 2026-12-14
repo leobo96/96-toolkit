@@ -20,9 +20,9 @@ Communication skills: write a handoff note for a human teammate, draft team-chan
 
 Depends on: `leo-agentic-manager-entry`
 
-## `leo-agentic-copywriter` (library)
+## `leo-repo-copywriting` (library)
 
-Copywriting skills for Leo's personal surfaces, as a builder/reviewer split: a copy builder that drafts from a brief and claim ledger, and one hard copy-review engine (diagnosis, seven sweeps, reader test, claim ledger, findings P0-P3, score), each with one reference per content type. Scope today is personal-site copy and work notes. Housed in leo-agent-plugins for now; intended to move to its own repository later.
+Copywriting skill catalogue: builder/reviewer split for personal-site copy and work notes. Domain skills consumed by copywriter agents in leo-agentic-souls.
 
 - skill `leo-agentic-copywriter-copy-builder`
 - skill `leo-agentic-copywriter-copy-reviewer`

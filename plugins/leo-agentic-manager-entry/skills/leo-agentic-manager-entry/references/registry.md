@@ -17,8 +17,8 @@ The only place an alias is bound to a plugin. A plugin's text says "the `<alias>
 | `coder` | capability | `leo-agentic-souls` | `leo-eng` | optional |
 | `component-extraction` | capability | `leo-agentic-souls` | `leo-eng` | optional |
 | `convention-audit` | capability | `leo-agentic-souls` | `leo-eng-reviewer` | optional |
-| `copy-build` | capability | `leo-agentic-copywriter` | `leo-agentic-copywriter-copy-builder` | optional |
-| `copy-review` | capability | `leo-agentic-copywriter` | `leo-agentic-copywriter-copy-reviewer` | optional |
+| `copy-build` | capability | `leo-repo-copywriting` | `leo-agentic-copywriter-copy-builder` | optional |
+| `copy-review` | capability | `leo-repo-copywriting` | `leo-agentic-copywriter-copy-reviewer` | optional |
 | `data-migration` | capability | `leo-agentic-souls` | `leo-platform` | optional |
 | `designer` | capability | `leo-agentic-souls` | `leo-template-agentic-ui-design-builder` | optional |
 | `design-reviewer` | capability | `leo-agentic-souls` | `leo-template-agentic-ui-design-reviewer` | optional |

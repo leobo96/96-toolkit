@@ -5,7 +5,16 @@
   "description": "Agent souls and personas — thin composition layers that load skill catalogues.",
   "author": { "name": "Leo" },
   "license": "MIT",
-  "skills": [
+  "extensions": {
+    "com.nousresearch.hermes": {
+      "agents": "agents",
+      "skills": "skills"
+    }
+  },
+  "agents": [
     "./agents/"
+  ],
+  "skills": [
+    "./skills/"
   ]
 }

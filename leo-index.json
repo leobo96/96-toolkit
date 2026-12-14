@@ -14,10 +14,6 @@
   },
   "modules": [
     {
-      "name": "leo-agentic-copywriter",
-      "kind": "library"
-    },
-    {
       "name": "leo-agentic-librarian",
       "kind": "library"
     },
@@ -51,6 +47,10 @@
     },
     {
       "name": "leo-repo-admin",
+      "kind": "library"
+    },
+    {
+      "name": "leo-repo-copywriting",
       "kind": "library"
     },
     {
@@ -194,21 +194,21 @@
     {
       "alias": "copy-build",
       "type": "capability",
-      "plugin": "leo-agentic-copywriter",
+      "plugin": "leo-repo-copywriting",
       "module_kind": "library",
       "target": "leo-agentic-copywriter-copy-builder",
       "target_kind": "skill",
-      "target_path": "plugins/leo-agentic-copywriter/skills/leo-agentic-copywriter-copy-builder/SKILL.md",
+      "target_path": "plugins/leo-repo-copywriting/skills/leo-agentic-copywriter-copy-builder/SKILL.md",
       "need": "optional"
     },
     {
       "alias": "copy-review",
       "type": "capability",
-      "plugin": "leo-agentic-copywriter",
+      "plugin": "leo-repo-copywriting",
       "module_kind": "library",
       "target": "leo-agentic-copywriter-copy-reviewer",
       "target_kind": "skill",
-      "target_path": "plugins/leo-agentic-copywriter/skills/leo-agentic-copywriter-copy-reviewer/SKILL.md",
+      "target_path": "plugins/leo-repo-copywriting/skills/leo-agentic-copywriter-copy-reviewer/SKILL.md",
       "need": "optional"
     },
     {
@@ -804,34 +804,6 @@
   ],
   "skills": [
     {
-      "name": "leo-agentic-copywriter-copy-builder",
-      "description": "Use when drafting new personal-site copy or a work note from a brief, when turning facts and a claim ledger into a first draft, or when applying accepted review findings to a draft. Not for judging existing copy; that is the copy reviewer.",
-      "plugin": "leo-agentic-copywriter",
-      "kind": "skill",
-      "path": "plugins/leo-agentic-copywriter/skills/leo-agentic-copywriter-copy-builder/SKILL.md"
-    },
-    {
-      "name": "leo-agentic-copywriter-copy-reviewer",
-      "description": "Use when reviewing, auditing or rewriting personal-site copy or a work note, when asked whether a line or section should stay, be cut or change, or when copy sounds generic, inflated or machine-written.",
-      "plugin": "leo-agentic-copywriter",
-      "kind": "skill",
-      "path": "plugins/leo-agentic-copywriter/skills/leo-agentic-copywriter-copy-reviewer/SKILL.md"
-    },
-    {
-      "name": "leo-copywriter-builder-agent-soul",
-      "description": "Use when drafting personal-site copy or work notes from a brief",
-      "plugin": "leo-agentic-copywriter",
-      "kind": "skill",
-      "path": "plugins/leo-agentic-copywriter/skills/leo-copywriter-builder-agent-soul/SKILL.md"
-    },
-    {
-      "name": "leo-copywriter-reviewer-agent-soul",
-      "description": "Use when reviewing copy — diagnosis, seven sweeps, reader test, score",
-      "plugin": "leo-agentic-copywriter",
-      "kind": "skill",
-      "path": "plugins/leo-agentic-copywriter/skills/leo-copywriter-reviewer-agent-soul/SKILL.md"
-    },
-    {
       "name": "leo-agentic-librarian-builder-agent-soul",
       "description": "Use when drafting docs, wiki pages and skill docs from raw sources",
       "plugin": "leo-agentic-librarian",
@@ -1336,6 +1308,20 @@
       "path": "plugins/leo-agentic-security/skills/leo-security-agent-soul/SKILL.md"
     },
     {
+      "name": "leo-copywriter-builder-agent-soul",
+      "description": "Use when drafting personal-site copy or work notes from a brief",
+      "plugin": "leo-agentic-souls",
+      "kind": "skill",
+      "path": "plugins/leo-agentic-souls/skills/leo-copywriter-builder-agent-soul/SKILL.md"
+    },
+    {
+      "name": "leo-copywriter-reviewer-agent-soul",
+      "description": "Use when reviewing copy — diagnosis, seven sweeps, reader test, score",
+      "plugin": "leo-agentic-souls",
+      "kind": "skill",
+      "path": "plugins/leo-agentic-souls/skills/leo-copywriter-reviewer-agent-soul/SKILL.md"
+    },
+    {
       "name": "leo-agentic-visual-designer-visual-design",
       "description": "Use when asked to do visual design before implementation, or DESIGN.md init from real code. Outputs DESIGN.md, never source code.",
       "plugin": "leo-agentic-visual-designer",
@@ -1614,6 +1600,20 @@
       "plugin": "leo-repo-admin",
       "kind": "command",
       "path": "plugins/leo-repo-admin/commands/leo-triage-sentry-prod/SKILL.md"
+    },
+    {
+      "name": "leo-agentic-copywriter-copy-builder",
+      "description": "Use when drafting new personal-site copy or a work note from a brief, when turning facts and a claim ledger into a first draft, or when applying accepted review findings to a draft. Not for judging existing copy; that is the copy reviewer.",
+      "plugin": "leo-repo-copywriting",
+      "kind": "skill",
+      "path": "plugins/leo-repo-copywriting/skills/leo-agentic-copywriter-copy-builder/SKILL.md"
+    },
+    {
+      "name": "leo-agentic-copywriter-copy-reviewer",
+      "description": "Use when reviewing, auditing or rewriting personal-site copy or a work note, when asked whether a line or section should stay, be cut or change, or when copy sounds generic, inflated or machine-written.",
+      "plugin": "leo-repo-copywriting",
+      "kind": "skill",
+      "path": "plugins/leo-repo-copywriting/skills/leo-agentic-copywriter-copy-reviewer/SKILL.md"
     },
     {
       "name": "leo-repo-dev-ex-add-skills-to-organization",

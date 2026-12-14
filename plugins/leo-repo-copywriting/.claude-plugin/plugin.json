@@ -1,0 +1,11 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "leo-repo-copywriting",
+  "version": "0.1.0",
+  "description": "Copywriting skill catalogue.",
+  "author": { "name": "Leo" },
+  "license": "MIT",
+  "skills": [
+    "./skills/"
+  ]
+}
