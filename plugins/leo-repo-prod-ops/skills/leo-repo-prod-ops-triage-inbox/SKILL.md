@@ -32,6 +32,8 @@ Leave one comment on umbrella per item: source/id, evidence, root cause with fil
 - Customer data: ticket ids only, no names, emails or message text.
 - A comment is final evidence, not a note: someone reading only the umbrella must be able to act on it.
 
+Review bodies are read in full: the non-blocking notes of an approval or comment are items too (listed with an outcome), not dropped as "approved, no ask".
+
 ## 4. Rank
 
 After every item has its comment, rank them in one table in umbrella's agent block: inbox, item, evidence, impact, class, outcome. Order: prod user/revenue impact, then CI red on base/release branch, then customer-reported, then non-prod errors.
