@@ -132,6 +132,7 @@ Agents (preloaded skills per agent are in each plugin's `agents/` folder): `leo-
 | `leo-agentic-manager-entry-adapters-linear` | leo-agentic-manager-entry | Adapter |
 | `leo-agentic-manager-entry-adapters-sentry` | leo-agentic-manager-entry | Adapter |
 | `leo-agentic-manager-entry-adapters-slack` | leo-agentic-manager-entry | Adapter |
+| `leo-agentic-manager-entry-adapters-posthog` | leo-agentic-manager-entry | Adapter |
 | `leo-agentic-manager-entry-adapters-vocabulary` | leo-agentic-manager-entry | Adapter |
 | `leo-repo-adapters-vocabulary` | leo-repo-adapters | Registry |
 | `leo-shared-superpowers-stand-ins` | leo-shared | Soft skills |

@@ -47,6 +47,7 @@ The only place an alias is bound to a plugin. A plugin's text says "the `<alias>
 | `registry` | knowledge | `leo-agentic-manager-entry` | `leo-agentic-manager-entry` | required |
 | `repo-vocabulary` | knowledge | `leo-agentic-manager-entry-template` | `leo-agentic-manager-entry-port-vocabulary` | required |
 | `adapters-vocabulary` | knowledge | `leo-agentic-manager-entry` | `leo-agentic-manager-entry-adapters-vocabulary` | optional |
+| `analytics` | capability | `leo-agentic-manager-entry-template` | `leo-agentic-manager-entry-port-analytics` | optional |
 | `role-playing` | knowledge | `leo-repo-management` | `leo-repo-management-impersonate-role` | optional |
 | `router` | capability | `leo-agentic-manager-entry` | `leo-agentic-manager-entry` | optional |
 | `routing` | knowledge | `leo-repo-management` | `leo-repo-management-routing` | optional |
@@ -56,6 +57,7 @@ The only place an alias is bound to a plugin. A plugin's text says "the `<alias>
 | `linear` | capability | `leo-agentic-manager-entry` | `leo-agentic-manager-entry-adapters-linear` | optional |
 | `sentry` | capability | `leo-agentic-manager-entry` | `leo-agentic-manager-entry-adapters-sentry` | optional |
 | `slack` | capability | `leo-agentic-manager-entry` | `leo-agentic-manager-entry-adapters-slack` | optional |
+| `posthog` | capability | `leo-agentic-manager-entry` | `leo-agentic-manager-entry-adapters-posthog` | optional |
 | `satellite-app-handoff` | capability | `leo-agentic-platform` | `leo-platform` | optional |
 | `secure-coding` | knowledge | `leo-agentic-manager-product` | `leo-agentic-manager-product-eng-security-rules` | optional |
 | `security-assurance` | capability | `leo-agentic-security` | `leo-security` | optional |

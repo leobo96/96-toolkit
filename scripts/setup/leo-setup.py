@@ -42,10 +42,16 @@ from textual.widgets import (
 # Paths and discovery
 # ---------------------------------------------------------------------------
 
-PLUGIN = Path(
-    os.environ.get("CLAUDE_PLUGIN_ROOT")
-    or Path(__file__).resolve().parents[2] / "plugins" / "leo-repo-guardians"
-)
+_plugin_env = os.environ.get("CLAUDE_PLUGIN_ROOT")
+if _plugin_env:
+    _candidate = Path(_plugin_env)
+    # If CLAUDE_PLUGIN_ROOT points to the repo root (not the plugin dir),
+    # look for plugins/leo-repo-guardians inside it.
+    if not (_candidate / "hooks" / "hooks.settings.json").is_file():
+        _alt = _candidate / "plugins" / "leo-repo-guardians"
+        if _alt.is_dir():
+            _plugin_env = str(_alt)
+PLUGIN = Path(_plugin_env) if _plugin_env else Path(__file__).resolve().parents[2] / "plugins" / "leo-repo-guardians"
 # Prerequisites (manifest + templates) live in scripts/setup/prereqs/.
 ROOT = Path(os.environ.get("CLAUDE_PROJECT_DIR") or os.getcwd())
 PREREQS_DIR = Path(__file__).resolve().parent / "prereqs"

@@ -480,6 +480,16 @@
       "need": "optional"
     },
     {
+      "alias": "analytics",
+      "type": "capability",
+      "plugin": "leo-agentic-manager-entry-template",
+      "module_kind": "library",
+      "target": "leo-agentic-manager-entry-port-analytics",
+      "target_kind": "skill",
+      "target_path": "plugins/leo-agentic-manager-entry-template/skills/leo-agentic-manager-entry-port-analytics/SKILL.md",
+      "need": "optional"
+    },
+    {
       "alias": "role-playing",
       "type": "knowledge",
       "plugin": "leo-repo-management",
@@ -567,6 +577,16 @@
       "target": "leo-agentic-manager-entry-adapters-slack",
       "target_kind": "skill",
       "target_path": "plugins/leo-agentic-manager-entry/skills/leo-agentic-manager-entry-adapters-slack/SKILL.md",
+      "need": "optional"
+    },
+    {
+      "alias": "posthog",
+      "type": "capability",
+      "plugin": "leo-agentic-manager-entry",
+      "module_kind": "role",
+      "target": "leo-agentic-manager-entry-adapters-posthog",
+      "target_kind": "skill",
+      "target_path": "plugins/leo-agentic-manager-entry/skills/leo-agentic-manager-entry-adapters-posthog/SKILL.md",
       "need": "optional"
     },
     {
@@ -897,6 +917,13 @@
       "path": "plugins/leo-agentic-manager-entry/skills/leo-agentic-manager-entry-adapters-linear/SKILL.md"
     },
     {
+      "name": "leo-agentic-manager-entry-adapters-posthog",
+      "description": "Use when the repo's `Analytics` is PostHog and an analytics operation is needed: which `posthog` CLI command serves each port operation, helper scripts, and permissions.",
+      "plugin": "leo-agentic-manager-entry",
+      "kind": "skill",
+      "path": "plugins/leo-agentic-manager-entry/skills/leo-agentic-manager-entry-adapters-posthog/SKILL.md"
+    },
+    {
       "name": "leo-agentic-manager-entry-adapters-sentry",
       "description": "Use when the repo's `Error monitoring` is Sentry and an error-monitor operation is needed: the CLI and REST commands that serve each port operation, the helper scripts for recurring queries, and the permissions.",
       "plugin": "leo-agentic-manager-entry",
@@ -923,6 +950,13 @@
       "plugin": "leo-agentic-manager-entry",
       "kind": "skill",
       "path": "plugins/leo-agentic-manager-entry/skills/leo-agentic-manager-entry-port-vocabulary/SKILL.md"
+    },
+    {
+      "name": "leo-agentic-manager-entry-port-analytics",
+      "description": "\"Use when a skill needs the repo's product analytics (events, funnels, feature flags, insights) and must not name a vendor: this is the analytics port, it defines the operations and picks the adapter by the repo's `Analytics` key.\"",
+      "plugin": "leo-agentic-manager-entry-template",
+      "kind": "skill",
+      "path": "plugins/leo-agentic-manager-entry-template/skills/leo-agentic-manager-entry-port-analytics/SKILL.md"
     },
     {
       "name": "leo-agentic-manager-entry-port-error-monitor",
@@ -1878,7 +1912,7 @@
     },
     {
       "name": "leo-repo-prod-ops-triage-inbox",
-      "description": "Use when asked to triage failing CI, error monitoring, the support inbox and the PR and tracker comments together, or \"what's broken\", \"morning triage\", \"inbox triage\". Opens a tracker umbrella issue shaped as a 3-row TL;DR plus one list per inbox, root-causes every item with a comment each, resolves log-only ones, specs the rest as sub-issues, then stops. Never implements.",
+      "description": "Use when asked to triage CI, error monitoring, support inbox and Linear inbox together. Opens tracker umbrella issue with 3-line TL;DR plus one table per inbox, root-causes every item, specs rest as sub-issues, then stops. Never implements.",
       "plugin": "leo-repo-prod-ops",
       "kind": "skill",
       "path": "plugins/leo-repo-prod-ops/skills/leo-repo-prod-ops-triage-inbox/SKILL.md"
