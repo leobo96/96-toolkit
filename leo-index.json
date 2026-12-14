@@ -918,6 +918,13 @@
       "path": "plugins/leo-agentic-manager-entry/skills/leo-agentic-manager-entry-adapters-vocabulary/SKILL.md"
     },
     {
+      "name": "leo-agentic-manager-entry-port-vocabulary",
+      "description": "Use when a skill or agent names a repo-specific concept such as the base branch, tracker, error-monitoring tool, typecheck command or a policy key, or when a key it needs is not defined in the repo's CLAUDE.md.",
+      "plugin": "leo-agentic-manager-entry",
+      "kind": "skill",
+      "path": "plugins/leo-agentic-manager-entry/skills/leo-agentic-manager-entry-port-vocabulary/SKILL.md"
+    },
+    {
       "name": "leo-agentic-manager-entry-port-error-monitor",
       "description": "\"Use when a skill needs the repo's error-monitoring tool (grouped issues, events, resources) and must not name a vendor: this is the error monitor port, it defines the operations and picks the adapter by the repo's `Error monitoring` key.\"",
       "plugin": "leo-agentic-manager-entry-template",
@@ -1451,14 +1458,14 @@
     },
     {
       "name": "leo-agentic-security-pre-launch-sweep",
-      "description": "\"Use when a release or a security-relevant change needs a security sweep before ship: ownership checks, headers and CORS, personal data in logs and telemetry, dependencies and secrets, integration spot-checks, listing what needs a deployed stage or a human.\"",
+      "description": "Use when a release or a security-relevant change needs a security sweep before ship: ownership checks, headers and CORS, personal data in logs and telemetry, dependencies and secrets, integration spot-checks, listing what needs a deployed stage or a human.",
       "plugin": "leo-agentic-security",
       "kind": "skill",
       "path": "plugins/leo-agentic-security/skills/leo-agentic-security-pre-launch-sweep/SKILL.md"
     },
     {
       "name": "leo-agentic-security-sign-off",
-      "description": "\"Use when asked to sign off a PR or release for security before shipping to prod: independent verification that ownership, data, headers and dependency risks of the change were checked. Advisory gate that runs after QA sign-off.\"",
+      "description": "Use when asked to sign off a PR or release for security before shipping to prod: independent verification that ownership, data, headers and dependency risks of the change were checked. Advisory gate that runs after QA sign-off.",
       "plugin": "leo-agentic-security",
       "kind": "skill",
       "path": "plugins/leo-agentic-security/skills/leo-agentic-security-sign-off/SKILL.md"
@@ -1815,7 +1822,7 @@
     },
     {
       "name": "leo-repo-dev-ex-session-prompt-audit",
-      "description": "\"Use when auditing session logs for prompts the user always answers the same way, or making the orchestrator ask less: finds options accepted every time, manual approvals, one-word replies and hook denials, proposes silent defaults and applies the approved ones.\"",
+      "description": "Use when auditing session logs for prompts the user always answers the same way, or making the orchestrator ask less: finds options accepted every time, manual approvals, one-word replies and hook denials, proposes silent defaults and applies the approved ones.",
       "plugin": "leo-repo-dev-ex",
       "kind": "skill",
       "path": "plugins/leo-repo-dev-ex/skills/leo-repo-dev-ex-session-prompt-audit/SKILL.md"
@@ -1829,7 +1836,7 @@
     },
     {
       "name": "leo-repo-management-assign-issue",
-      "description": "\"Use when a set of issues or use-cases is owned by leo-agentic-manager-entry: size each one, decide which role one layer below is responsible, load that role's lane before it acts, and verify each task is completed before reporting.\"",
+      "description": "Use when a set of issues or use-cases is owned by leo-agentic-manager-entry: size each one, decide which role one layer below is responsible, load that role's lane before it acts, and verify each task is completed before reporting.",
       "plugin": "leo-repo-management",
       "kind": "skill",
       "path": "plugins/leo-repo-management/skills/leo-repo-management-assign-issue/SKILL.md"

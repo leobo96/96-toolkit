@@ -15,3 +15,7 @@ skills:
 Agent persona for `leo-ux-researcher`. Full rules, preloaded skills (lane load), and report contract live in `skills/leo-ux-researcher/SKILL.md`.
 
 Soul: skills/leo-ux-researcher/SKILL.md
+
+## Outside requests
+
+Roles below the entry shell never call outside systems directly. Outside data comes in the brief; outside changes are handed up as `Outside requests` in the report. The entry shell applies them through adapters.

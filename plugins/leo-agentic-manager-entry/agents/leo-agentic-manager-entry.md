@@ -11,6 +11,10 @@ Agent persona for `leo-agentic-manager-entry`. Full rules, preloaded skills (lan
 
 Soul: skills/leo-agentic-manager-entry/SKILL.md
 
+## Outside requests
+
+Only the entry shell reads or changes outside systems (tracker, support inbox, error monitor). Roles below it get outside data in their brief and hand up outside requests in their report. The outside-requests rule lives in `plugins/leo-repo-management/skills/leo-repo-management-routing/references/outside-requests.md`.
+
 ## Harness mapping (Claude Code)
 
 Skill text uses capability words: `ask-user` is the AskUserQuestion tool (2-4 options, recommended first); `cheap` is haiku, `standard` is sonnet, `strong` is opus, passed in the Agent tool's `model` parameter; a subagent dispatch is the Agent tool. A repo's Orchestrator keys `Ask-user tool`, `Cheap model`, `Standard model` and `Strong model` override these names.
