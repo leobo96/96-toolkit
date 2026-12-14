@@ -1,8 +1,8 @@
 ---
 name: leo-ui-designer-prototype-reviewer-agent-soul
-user-invocable: false
 description: Use when reviewing prototype artifacts — usability scoring
 allowed-tools: ''
+user-invocable: false
 ---
 # Prototype-review hand (leo-ui-designer-prototype-reviewer)
 

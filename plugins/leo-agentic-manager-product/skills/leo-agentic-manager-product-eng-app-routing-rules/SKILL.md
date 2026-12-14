@@ -1,7 +1,7 @@
 ---
 name: leo-agentic-manager-product-eng-app-routing-rules
-user-invocable: false
 description: Use when writing or reviewing routing code - TanStack Router code-based route trees, layout guards, typed navigation and the link wrapper, or Next.js Pages Router pages, query params, auth and navigation callbacks. Pages layer vs framework-agnostic modules.
+user-invocable: false
 ---
 
 # Routing

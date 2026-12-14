@@ -1,8 +1,8 @@
 ---
 name: leo-repo-prod-ops-write-support-articles
-user-invocable: false
 description: Use when writing or revising support-center articles so the inbox's AI agent can auto-answer recurring tickets, or when mining resolved conversations for that content. Evidence-based authoring and ticket-versus-bug triage; needs the `Support inbox` key.
 allowed-tools: ''
+user-invocable: false
 ---
 
 # Support deflection wiki

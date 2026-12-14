@@ -1,8 +1,8 @@
 ---
 name: leo-repo-management-routing
-user-invocable: false
 description: Use when a lead (the orchestrator) sizes a change (tier S, M, L), plans, routes or briefs the roles below it, runs a tier L plan, proposes an e2e run, waits on CI, or checks git, PR and worktree preconditions; holds the long steps the lead agents cite.
 allowed-tools: ''
+user-invocable: false
 ---
 
 # Routing method

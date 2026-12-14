@@ -1,6 +1,5 @@
 ---
 name: leo-repo-dev-ex-command-to-skill-alias
-user-invocable: false
 description: Use when converting a user-invoked command into a skill with an alias command.
 version: 0.1.0
 author: {name: Leo}
@@ -9,6 +8,7 @@ metadata:
   hermes:
     tags: [rename, command, skill, alias]
     related_skills: [leo-plugin-rename]
+user-invocable: false
 ---
 
 # Move command to skill with alias command

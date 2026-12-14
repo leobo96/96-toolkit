@@ -1,7 +1,7 @@
 ---
 name: leo-repo-visual-slide-design-rules
-user-invocable: false
 description: Use when designing, restyling or auditing a slide deck or presentation - cover, section dividers, action titles, diagrams, pacing, speaker notes. Not for a landing or web page, and not for app UI.
+user-invocable: false
 ---
 
 # Slide design

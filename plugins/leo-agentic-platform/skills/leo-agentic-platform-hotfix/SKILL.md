@@ -1,8 +1,8 @@
 ---
 name: leo-agentic-platform-hotfix
-user-invocable: false
 description: Use when a fix must reach production without waiting for the next integration-to-base promotion, branching from the base branch, opening a draft PR into it and back-porting. Needs an `Integration branch` key.
 allowed-tools: ''
+user-invocable: false
 ---
 
 # Hotfix straight to the base branch

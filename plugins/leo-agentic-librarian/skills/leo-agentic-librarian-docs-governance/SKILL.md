@@ -1,7 +1,7 @@
 ---
 name: leo-agentic-librarian-docs-governance
-user-invocable: false
 description: Use when auditing that every doc produced is saved in docs/raw_sources/ (committed) or .docs/ (gitignored working docs) as the source of truth, and that the curate-wiki process reads from raw_sources to keep the wiki updated.
+user-invocable: false
 ---
 
 # Librarian — docs governance

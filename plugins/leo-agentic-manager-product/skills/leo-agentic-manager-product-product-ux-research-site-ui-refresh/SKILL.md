@@ -1,9 +1,9 @@
 ---
 name: leo-agentic-manager-product-product-ux-research-site-ui-refresh
-user-invocable: false
 description: Use when refreshing the site UI per DESIGN.md tokens.
 argument-hint: ''
 allowed-tools: ''
+user-invocable: false
 ---
 
 # Leo site UI refresh

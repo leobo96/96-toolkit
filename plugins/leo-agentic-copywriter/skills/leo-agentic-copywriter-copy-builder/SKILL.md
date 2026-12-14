@@ -1,9 +1,9 @@
 ---
 name: leo-agentic-copywriter-copy-builder
-user-invocable: false
 description: Use when drafting new personal-site copy or a work note from a brief, when turning facts and a claim ledger into a first draft, or when applying accepted review findings to a draft. Not for judging existing copy; that is the copy reviewer.
 allowed-tools: ''
 dependencies: [leo-agentic-copywriter-copy-reviewer]
+user-invocable: false
 ---
 
 # Copy building

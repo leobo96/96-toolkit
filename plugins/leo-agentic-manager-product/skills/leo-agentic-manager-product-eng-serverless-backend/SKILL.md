@@ -1,7 +1,7 @@
 ---
 name: leo-agentic-manager-product-eng-serverless-backend
-user-invocable: false
 description: Use when writing or reviewing AWS Lambda entry points, SST stacks/env wiring, Hono routes, DynamoDB repositories (keys, query vs scan, filters, read-boundary normalization), or tests that touch DI/router/listener wiring. The user's backend glue rules.
+user-invocable: false
 ---
 
 # AWS Lambda / Hono / SST / DynamoDB conventions

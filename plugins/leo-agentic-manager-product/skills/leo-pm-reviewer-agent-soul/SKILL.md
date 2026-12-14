@@ -1,8 +1,8 @@
 ---
 name: leo-pm-reviewer-agent-soul
-user-invocable: false
 description: Use when auditing PM output — PRD pages, tracker completeness, acceptance criteria
 allowed-tools: ''
+user-invocable: false
 ---
 # PM-review hand (leo-pm-reviewer)
 

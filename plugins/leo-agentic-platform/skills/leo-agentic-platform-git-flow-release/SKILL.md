@@ -1,7 +1,7 @@
 ---
 name: leo-agentic-platform-git-flow-release
-user-invocable: false
 description: Use when committing, branching, rebasing, force-pushing, opening or merging a PR, working with git worktrees, or running destructive git commands (promotion, back-port and CI triage have their own skills).
+user-invocable: false
 ---
 
 # Git and release workflow

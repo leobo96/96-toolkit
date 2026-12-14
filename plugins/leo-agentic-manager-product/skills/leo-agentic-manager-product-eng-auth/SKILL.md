@@ -1,7 +1,7 @@
 ---
 name: leo-agentic-manager-product-eng-auth
-user-invocable: false
 description: Use when implementing authentication with Better Auth in a TypeScript app - sign-in, email and password, two-factor, organizations and roles, session and CSRF security, or creating an auth layer.
+user-invocable: false
 ---
 
 # Better Auth

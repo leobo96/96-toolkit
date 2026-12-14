@@ -1,8 +1,8 @@
 ---
 name: leo-repo-shared-feature-map
-user-invocable: false
 description: Use when starting work in a repo and a feature map exists or is missing, before planning or briefing a change, when a PR adds, moves or removes a mapped path, or when asked to map, re-map or update the codebase map.
 allowed-tools: ''
+user-invocable: false
 ---
 
 # Feature map

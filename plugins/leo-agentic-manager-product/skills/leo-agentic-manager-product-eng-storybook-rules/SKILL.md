@@ -1,7 +1,7 @@
 ---
 name: leo-agentic-manager-product-eng-storybook-rules
-user-invocable: false
 description: Use when writing or reviewing Storybook stories, i18n glossary implementation, shadcn primitive wrappers, test providers, or test copy assertions. The coder's Storybook and UI-copy mechanics.
+user-invocable: false
 ---
 
 # Storybook and i18n rules

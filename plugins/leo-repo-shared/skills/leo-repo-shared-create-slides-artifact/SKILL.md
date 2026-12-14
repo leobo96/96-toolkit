@@ -1,8 +1,8 @@
 ---
 name: leo-repo-shared-create-slides-artifact
-user-invocable: false
 description: Use when asked to make a slide deck, presentation or handoff deck as a Claude artifact, or to restyle or extend one, so the design system is resolved before any colour or typeface is chosen.
 argument-hint: "Topic, audience and any design system link"
+user-invocable: false
 ---
 
 # Create a slides artifact

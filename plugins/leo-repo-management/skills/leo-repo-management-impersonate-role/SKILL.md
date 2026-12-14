@@ -1,8 +1,8 @@
 ---
 name: leo-repo-management-impersonate-role
-user-invocable: false
 description: Use when a lead must carry a role's work, when choosing between impersonating a role and spawning it as a subagent, or when switching roles inside one session.
 allowed-tools: ''
+user-invocable: false
 ---
 
 # Impersonate a role

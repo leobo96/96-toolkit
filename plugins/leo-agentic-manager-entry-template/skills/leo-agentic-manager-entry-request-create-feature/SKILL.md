@@ -1,8 +1,8 @@
 ---
 name: leo-agentic-manager-entry-request-create-feature
-user-invocable: false
 description: Use when the person asks for a new feature, capability, or end-user-facing change that does not exist yet; request type = create feature.
 allowed-tools: ''
+user-invocable: false
 ---
 
 # Request type: create feature

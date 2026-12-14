@@ -1,8 +1,8 @@
 ---
 name: leo-agentic-manager-entry-port-vocabulary
-user-invocable: false
 description: Use when a skill or agent names a repo-specific concept such as the base branch, tracker, error-monitoring tool, typecheck command or a policy key, or when a key it needs is not defined in the repo's CLAUDE.md. This plugin does not maintain its own concept table: it resolves every term through the adapter vocabulary (`leo-repo-adapters-vocabulary`), which is the single source of truth for repository terms used by the manager entry.
 allowed-tools: ''
+user-invocable: false
 ---
 
 # Vocabulary

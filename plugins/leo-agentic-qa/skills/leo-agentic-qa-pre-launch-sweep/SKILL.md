@@ -1,7 +1,7 @@
 ---
 name: leo-agentic-qa-pre-launch-sweep
-user-invocable: false
 description: Use when a web app is about to launch or a release needs a pre-launch sweep across accessibility, performance, mobile, forms, states, motion, theming, content and marketing, fixing what a diff can fix and listing what needs a device or a human.
+user-invocable: false
 ---
 
 # Pre-launch sweep

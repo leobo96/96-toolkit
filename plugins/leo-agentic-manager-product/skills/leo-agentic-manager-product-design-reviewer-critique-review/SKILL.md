@@ -1,7 +1,7 @@
 ---
 name: leo-agentic-manager-product-design-reviewer-critique-review
-user-invocable: false
 description: Use when asked for a leo-ui-designer review, critique, UI review, QA, a score or "is this ready" for a screen, flow or prototype, or to check a leo-ui-designer is complete before handoff (designing starts in `leo-agentic-manager-product-design-ui-prototype-design`).
+user-invocable: false
 ---
 
 # Design review

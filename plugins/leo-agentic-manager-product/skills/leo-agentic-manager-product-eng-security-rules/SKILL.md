@@ -1,7 +1,7 @@
 ---
 name: leo-agentic-manager-product-eng-security-rules
-user-invocable: false
 description: Use when writing or reviewing code that takes untrusted input, loads a record for a caller, stores or sends personal data, sets headers or CORS, or adds a dependency; threat model and resource-ownership rules.
+user-invocable: false
 ---
 
 # Security rules

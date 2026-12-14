@@ -1,8 +1,8 @@
 ---
 name: leo-agentic-manager-entry-request-bugfix
-user-invocable: false
 description: Use when the person asks to fix or investigate a bug, a failing test, or unexpected behavior; request type = bugfix.
 allowed-tools: ''
+user-invocable: false
 ---
 
 # Request type: bugfix

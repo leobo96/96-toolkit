@@ -1,7 +1,7 @@
 ---
 name: leo-agentic-qa-test-suite-audit
-user-invocable: false
 description: Use when auditing or speeding up a test suite (strategy, CI speed, flaky tests, import-time slowness, scoring a large UI/e2e corpus), or when CI shows red UI/e2e specs after merges and the specs a merged change may have broken must be found.
+user-invocable: false
 ---
 
 # Test audit

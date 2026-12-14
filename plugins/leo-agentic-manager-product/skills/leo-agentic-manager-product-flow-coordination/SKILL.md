@@ -1,7 +1,7 @@
 ---
 name: leo-agentic-manager-product-flow-coordination
-user-invocable: false
 description: Use when coordinating the product flow across roles: specs, reviews, canvas, prototype, code and review steps; each step is brief in, report + artifact out. The manager owns the flow and never does the step's work itself.
+user-invocable: false
 ---
 
 # Product flow coordination (leo-agentic-manager-product-flow-coordination)

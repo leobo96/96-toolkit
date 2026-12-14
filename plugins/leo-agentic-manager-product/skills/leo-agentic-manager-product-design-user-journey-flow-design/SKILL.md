@@ -1,7 +1,7 @@
 ---
 name: leo-agentic-manager-product-design-user-journey-flow-design
-user-invocable: false
 description: Use when asked to leo-ui-designer an interaction flow (user journey with states, transitions and edge cases) before any implementation. Outputs a flow spec that leo-product:leo-agentic-manager-product-eng-app-routing-rules can build from.
+user-invocable: false
 ---
 
 # Interaction flow leo-ui-designer

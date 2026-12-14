@@ -1,7 +1,7 @@
 ---
 name: leo-agentic-manager-product-eng-email
-user-invocable: false
 description: Use when building email features in code - templates, sending and receiving through the repo's email provider, webhooks, retries and idempotency, suppression, deliverability and sender authentication.
+user-invocable: false
 ---
 
 # Email engineering

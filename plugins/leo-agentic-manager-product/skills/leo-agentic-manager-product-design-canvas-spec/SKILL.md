@@ -1,7 +1,7 @@
 ---
 name: leo-agentic-manager-product-design-canvas-spec
-user-invocable: false
 description: Use when asked to leo-ui-designer a canvas component before any implementation - specify slots, props, responsive behavior, variants and edge cases as a consumable canvas spec. Outputs a leo-ui-designer document, never source code.
+user-invocable: false
 ---
 
 # Canvas component leo-ui-designer

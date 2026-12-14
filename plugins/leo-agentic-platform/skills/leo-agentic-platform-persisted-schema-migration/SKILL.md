@@ -1,7 +1,7 @@
 ---
 name: leo-agentic-platform-persisted-schema-migration
-user-invocable: false
 description: Use when changing a persisted row's stored shape or renaming persisted keys the web reads, or deciding whether two PRs ship separately (backfills, projections, schema). Deploy-safe multi-PR migration; needs `Release branch`, `Data store`, `Identity stores`.
+user-invocable: false
 ---
 
 # Stored-shape migration

@@ -1,9 +1,9 @@
 ---
 name: leo-repo-prod-ops-triage-inbox
-user-invocable: false
 description: Use when asked to triage error monitoring, the support inbox and failing CI together, or "what's broken", "morning triage", "inbox triage". Opens a tracker umbrella issue, root-causes every item with a comment each, resolves log-only ones, specs the rest as sub-issues, then stops. Never implements.
 argument-hint: "[--since 7d]"
 allowed-tools: ''
+user-invocable: false
 ---
 
 # Triage inbox

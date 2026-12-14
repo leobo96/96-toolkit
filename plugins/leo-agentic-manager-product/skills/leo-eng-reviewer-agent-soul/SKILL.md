@@ -1,8 +1,8 @@
 ---
 name: leo-eng-reviewer-agent-soul
-user-invocable: false
 description: Use when auditing code diffs against conventions and frontend load speed
 allowed-tools: ''
+user-invocable: false
 ---
 # Eng-reviewer hand (leo-eng-reviewer)
 
