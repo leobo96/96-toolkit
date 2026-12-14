@@ -13,25 +13,42 @@ A refresh ui request changes how a surface looks or behaves for the person witho
 
 - The ask is "refresh", "polish", "redesign" or "visual" of an existing surface.
 - No new endpoint, schema, persisted shape or external dependency is needed.
-- The stack and `DESIGN.md` already exist for the surface being changed.
+- The stack exists for the surface being changed.
+
+## Pre-check: DESIGN.md exists
+
+Before any visual work, confirm `DESIGN.md` exists for the surface being changed:
+
+- **`DESIGN.md` exists** → proceed to sizing below. Use its tokens (color, typography, spacing, radius, motion) as the source of truth.
+- **`DESIGN.md` does not exist** → route to **product** (`leo-agentic-manager-product`) to build one first: `leo-ui-designer` (design canvas → DESIGN.md tokens) → `leo-ui-designer-reviewer` (design canvas audit). Only after DESIGN.md exists does the refresh-ui flow continue.
 
 ## Sizing and routing
 
 - **Tier S** when the edit is three files or fewer, one module, no new abstraction, and the exact change is known (token tweak, focus-ring fix, one surface's spacing). One-line plan, edit directly, run the narrow checks, report. If it renames or rewords anything a person sees, grep message files and UI specs for the old text and fix what you find — no reviewer runs at tier S.
-- **Tier M** when one module/package is touched with a known approach and no open design question: route to **product** (`leo-agentic-manager-product`), which orchestrates `leo-ui-designer` (design review / visual spec) → `leo-eng` (implementation) → `leo-eng-reviewer` (convention check) when the diff is risky. No person go-ahead needed at tier M.
-- **Tier L** when there is an open design question, multiple surfaces, or a design-system decision: route to **product** (`leo-agentic-manager-product`), which runs the full product flow: `leo-ui-designer-reviewer` (visual-design completeness) → `leo-ui-designer` (canvas spec) → `leo-ui-designer-reviewer` (canvas audit) → `leo-eng` (implementation) → `leo-eng-reviewer` (code review). Wait for the person's go-ahead before editing at tier L.
+- **Tier M** when one module/package is touched with a known approach and no open design question: route to **product** (`leo-agentic-manager-product`), which orchestrates `leo-ui-designer-reviewer` (visual design review) → `leo-ui-designer` (canvas spec for the surface) → `leo-eng` (implementation) → `leo-eng-reviewer` (convention + load-speed check when risky). No person go-ahead needed at tier M.
+- **Tier L** when there is an open design question, multiple surfaces, or a design-system decision: route to **product** (`leo-agentic-manager-product`), which runs the full product flow: `leo-ui-designer-reviewer` (visual-design completeness) → `leo-ui-designer` (canvas spec) → `leo-ui-designer-reviewer` (canvas audit) → `leo-ui-designer-prototype-reviewer` (prototype usability, if a prototype artifact is built) → `leo-eng` (implementation) → `leo-eng-reviewer` (code review). Wait for the person's go-ahead before editing at tier L.
 
 ## Product flow (tier M/L)
 
 The entry shell does not do refresh-ui work itself at tier M/L; it writes the brief and hands off to product:
 
-1. **Visual-design completeness** (`leo-ui-designer-reviewer`): PRD + spec completeness bar → completeness verdict
-2. **Design canvas** (`leo-ui-designer`): canvas spec for the surface being refreshed
+1. **Visual design review** (`leo-ui-designer-reviewer`): current surface vs `DESIGN.md` → findings (AI slop, token violations, contrast, touch targets, motion)
+2. **Design canvas** (`leo-ui-designer`): canvas spec for the surface being refreshed, grounded in `DESIGN.md` tokens
 3. **Design canvas review** (`leo-ui-designer-reviewer`): canvas spec → audit report
-4. **Code** (`leo-eng`): implemented code per canvas spec
-5. **Code review** (`leo-eng-reviewer`): convention + load-speed findings
+4. **Prototype review** (`leo-ui-designer-prototype-reviewer`, tier L only): artifact + ledger → usability scores + findings
+5. **Code** (`leo-eng`): implemented code per canvas spec
+6. **Code review** (`leo-eng-reviewer`): convention + load-speed findings
 
-Tier M skips step 1–2 (designer review only if a design question exists), tier L runs all steps.
+Tier M skips step 4 (prototype) and step 1–2 only if no design question exists; tier L runs all steps.
+
+## Build DESIGN.md if missing
+
+If `DESIGN.md` is missing for the surface:
+
+1. Route to product (`leo-agentic-manager-product`).
+2. `leo-ui-designer` builds the DESIGN.md: color palette (oklch), typography stack (self-hosted Newsreader + system mono), radii, spacing, motion, component tokens.
+3. `leo-ui-designer-reviewer` audits the DESIGN.md for consistency and completeness.
+4. Only then proceed with the refresh-ui sizing above.
 
 ## Consent boundary
 
@@ -40,7 +57,7 @@ This skill edits source files only; it does not commit, push, or deploy. Ask bef
 ## Report, in this order
 
 1. Status line first: `DONE`, `DONE_WITH_CONCERNS`, `BLOCKED` or `NEEDS_CONTEXT`, one line of why when not `DONE`, opening with the tier line.
-2. Routing decision: direct (tier S) or handed to product, with the product skill name.
+2. Routing decision: direct (tier S) or handed to product, with the product skill name; DESIGN.md status (exists / built / missing).
 3. Files changed (if direct work at tier S).
 4. Checks run: typecheck, build, lint and browser verification (desktop light, dark-mode toggle, mobile breakpoint).
 5. Anything unverified or risky (for UI, what could not be exercised in a browser), and what was not built.
