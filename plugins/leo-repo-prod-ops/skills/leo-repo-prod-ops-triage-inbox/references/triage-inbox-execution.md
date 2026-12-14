@@ -45,6 +45,7 @@
 ```
 In the `Linear issue` column every key is a link to its issue, never a bare key (also for several keys in one cell).
 The status emoji follows the row's real state at write time and is updated when the state changes (a sub-issue picked up is 🔄, delivered is ✅).
+Every table keeps its separator row (`| -- | -- | -- | -- |`) right under the header; a table edited by script is re-read after the update and checked for it, because Linear renders a table without it as plain text. Keep the tables' blank line before and after.
 The three TL;DR lines are plain lines (no list markers), each one short sentence. Class, outcome, ranking, plan and evidence stay in the agent block and in the per-item comments.
 
 ## Investigation
