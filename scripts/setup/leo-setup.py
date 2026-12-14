@@ -264,17 +264,26 @@ class VocabKey:
 
 
 def find_concepts_file() -> Path | None:
-    """The concept table: checkout layout first, then the installed plugin cache."""
+    """The concept table: checkout layout first, then the installed plugin cache.
+
+    Returns the first (non-template preferred) concept table found across plugins.
+    """
+    files = find_concepts_files()
+    return files[0] if files else None
+
+
+def find_concepts_files() -> list[Path]:
+    """All concept tables across plugins (checkout layout first, then the installed plugin cache)."""
     here = Path(__file__).resolve()
     candidates = list((here.parents[2] / "plugins").glob(f"*/{CONCEPTS_RELATIVE}")) if len(here.parents) > 2 else []
-    if candidates:
-        return candidates[0]
+    # Prefer non-template plugin layouts over entry-template copies
+    candidates.sort(key=lambda p: "template" in str(p))
     cache = Path.home() / ".claude" / "plugins"
     if cache.is_dir():
         for found in cache.rglob("concepts.md"):
             if found.parent.parent.name == "leo-agentic-manager-entry-port-vocabulary":
-                return found
-    return None
+                candidates.append(found)
+    return candidates
 
 
 def parse_concept_table(text: str) -> list[VocabKey]:
@@ -298,9 +307,10 @@ def parse_concept_table(text: str) -> list[VocabKey]:
 
 def discover_vocabulary(existing: dict[str, str]) -> list[VocabKey]:
     """Keys the plugin's skills read (the concept table), then keys the repo already defines."""
-    concepts_file = find_concepts_file()
-    table = parse_concept_table(concepts_file.read_text()) if concepts_file else []
-    keys = table or [VocabKey(name=name) for name in FALLBACK_KEYS]
+    tables = []
+    for concepts_file in find_concepts_files():
+        tables.extend(parse_concept_table(concepts_file.read_text()))
+    keys = tables or [VocabKey(name=name) for name in FALLBACK_KEYS]
     known = {key.name for key in keys}
     keys.extend(VocabKey(name=name, concept="defined in this repo") for name in existing if name not in known)
     return keys

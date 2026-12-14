@@ -150,6 +150,8 @@ def vocabulary_keys():
     tables = (
         glob.glob(os.path.join(REPO_ROOT, "plugins", "*", tail))
     )
+    # Prefer non-template plugin layouts over entry-template copies
+    tables.sort(key=lambda p: "template" in str(p))
     if not tables:
         return []
     keys = []
