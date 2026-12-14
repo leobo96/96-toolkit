@@ -30,7 +30,7 @@ Before any visual work, confirm `DESIGN.md` exists for the surface being changed
 
 ## Mandatory confirmation gate after visual design review
 
-**This is a hard stop.** After `leo-ui-designer-reviewer` completes the visual design review (findings on AI slop, token violations, contrast, touch targets, motion), **stop immediately**. Do not proceed to design canvas, prototype, or code.
+**This is a hard stop.** After `leo-ui-designer-reviewer` completes the visual design review (findings on DESIGN.md internal coherence: contradictions between sections, undefined tokens, incomplete rules, contradictions with anti-goals, references to deleted files), **stop immediately**. Do not proceed to design canvas, prototype, or code.
 
 1. Present the review findings to the person.
 2. Ask explicitly: **"Proceed to design canvas and implementation, or revise the design first?"**
@@ -45,7 +45,7 @@ This gate applies at **both tier M and tier L**. Do not move from design review 
 
 The entry shell does not do refresh-ui work itself at tier M/L; it writes the brief and hands off to product:
 
-1. **Visual design review** (`leo-ui-designer-reviewer`): current surface vs `DESIGN.md` → findings (AI slop, token violations, contrast, touch targets, motion)
+1. **Visual design review** (`leo-ui-designer-reviewer`): DESIGN.md internal coherence → findings (contradictions between sections, undefined tokens, incomplete rules, contradictions with anti-goals, references to deleted files)
 2. **Confirmation gate** ← **hard stop**; ask the person whether to proceed
 3. **Design canvas** (`leo-ui-designer`): canvas spec for the surface being refreshed, grounded in `DESIGN.md` tokens
 4. **Design canvas review** (`leo-ui-designer-reviewer`): canvas spec → audit report
