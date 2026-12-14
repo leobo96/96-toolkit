@@ -8,6 +8,7 @@ metadata:
   hermes:
     tags: [rename, command, skill, alias]
     related_skills: [leo-plugin-rename]
+user-invocable: false
 ---
 
 # Move command to skill with alias command

@@ -1,6 +1,7 @@
 ---
 name: leo-repo-visual-typography-rules
 description: Use when choosing or fixing text on the web - typefaces and font files, variable-font axes, type scale, leading and tracking, line length, wrapping and truncation, underlines, selection, form text, WCAG floors, or a CSS-to-Tailwind lookup.
+user-invocable: false
 ---
 
 # Typography

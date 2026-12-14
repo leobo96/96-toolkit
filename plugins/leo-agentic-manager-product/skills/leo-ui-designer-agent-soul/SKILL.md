@@ -2,6 +2,7 @@
 name: leo-ui-designer-agent-soul
 description: Use when designing canvas specs, UI motion, prototypes, journeys and UX rules
 allowed-tools: ''
+user-invocable: false
 ---
 # Designer hand (leo-ui-designer)
 

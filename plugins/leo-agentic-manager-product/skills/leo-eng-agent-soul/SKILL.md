@@ -2,6 +2,7 @@
 name: leo-eng-agent-soul
 description: Use when implementing backend and frontend code — DDD/CQRS, React, TypeScript
 allowed-tools: ''
+user-invocable: false
 ---
 # Coder hand (leo-eng)
 

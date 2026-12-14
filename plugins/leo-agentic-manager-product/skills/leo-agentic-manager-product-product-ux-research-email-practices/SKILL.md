@@ -1,6 +1,7 @@
 ---
 name: leo-agentic-manager-product-product-ux-research-email-practices
 description: Use when deciding product email strategy before any template is built - which emails to send, the transactional catalog, lifecycle and marketing emails, signup and capture forms, list management and unsubscribes, and legal compliance (CAN-SPAM, GDPR, CASL).
+user-invocable: false
 ---
 
 # Email practices (product)

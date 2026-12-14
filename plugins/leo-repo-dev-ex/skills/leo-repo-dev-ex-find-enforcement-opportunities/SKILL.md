@@ -3,6 +3,7 @@ name: leo-repo-dev-ex-find-enforcement-opportunities
 description: Use when looking for skill rules that a Grit lint rule or a post-edit hook could enforce, measuring existing hits and proposing the cheapest enforcement; report only, writes nothing.
 argument-hint: '[skill name | "all"]'
 disallowed-tools: Edit Write NotebookEdit
+user-invocable: false
 ---
 
 # Explore enforcement opportunities

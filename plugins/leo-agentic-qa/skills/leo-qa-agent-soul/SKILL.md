@@ -2,6 +2,7 @@
 name: leo-qa-agent-soul
 description: Use when verifying before completion — QA sign-off, test audits, journey walks, pre-launch sweeps, CI fixes
 allowed-tools: ''
+user-invocable: false
 ---
 # QA hand (leo-qa)
 

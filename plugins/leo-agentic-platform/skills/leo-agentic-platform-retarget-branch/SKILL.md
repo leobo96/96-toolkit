@@ -1,6 +1,7 @@
 ---
 name: leo-agentic-platform-retarget-branch
 description: Use when a PR is CONFLICTING and must be rebased (rebasing the lower branch of a stack silently closes the upper PR), or when a feature branch and its PR must move to another base (rebase --onto, retarget). Safe order, recovery and verification.
+user-invocable: false
 ---
 
 # Rebasing a PR that has another PR stacked on it

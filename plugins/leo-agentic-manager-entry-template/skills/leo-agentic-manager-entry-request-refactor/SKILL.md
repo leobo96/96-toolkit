@@ -2,6 +2,7 @@
 name: leo-agentic-manager-entry-request-refactor
 description: Use when the person asks to improve existing code, restructure, rename internals, or clean up without adding a capability and without anything being broken; request type = refactor.
 allowed-tools: ''
+user-invocable: false
 ---
 
 # Request type: refactor

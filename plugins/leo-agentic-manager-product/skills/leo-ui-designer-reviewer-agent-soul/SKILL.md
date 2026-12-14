@@ -2,6 +2,7 @@
 name: leo-ui-designer-reviewer-agent-soul
 description: Use when running adversarial design reviews and critiques
 allowed-tools: ''
+user-invocable: false
 ---
 # Design-review hand (leo-ui-designer-reviewer)
 

@@ -2,6 +2,7 @@
 name: leo-repo-visual-init-design-context
 description: Use when initializing or updating a project's DESIGN.md visual identity layer - token frontmatter plus canonical body of named rules - extracted from real code and assets. Not for designing or reviewing a page or deck, or inventing a brand.
 allowed-tools: ''
+user-invocable: false
 ---
 
 # Init DESIGN.md

@@ -2,6 +2,7 @@
 name: leo-repo-dev-ex-session-prompt-audit
 description: Use when auditing session logs for prompts the user always answers the same way, or making the orchestrator ask less: finds options accepted every time, manual approvals, one-word replies and hook denials, proposes silent defaults and applies the approved ones.
 allowed-tools: ''
+user-invocable: false
 ---
 
 # Audit prompts

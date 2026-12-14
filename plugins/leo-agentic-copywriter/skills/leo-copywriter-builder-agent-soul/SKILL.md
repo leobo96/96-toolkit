@@ -2,6 +2,7 @@
 name: leo-copywriter-builder-agent-soul
 description: Use when drafting personal-site copy or work notes from a brief
 allowed-tools: ''
+user-invocable: false
 ---
 # Copy builder (leo-copywriter-builder)
 

@@ -2,6 +2,7 @@
 name: leo-platform-agent-soul
 description: Use when releasing to prod — ship, promote, CI/CD, git flow
 allowed-tools: ''
+user-invocable: false
 ---
 # Platform / DevOps agent (leo-platform)
 

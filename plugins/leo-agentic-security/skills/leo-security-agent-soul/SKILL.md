@@ -2,6 +2,7 @@
 name: leo-security-agent-soul
 description: Use when a security-relevant change needs a pre-launch sweep or sign-off
 allowed-tools: ''
+user-invocable: false
 ---
 # Security hand (leo-security)
 

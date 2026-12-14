@@ -2,6 +2,7 @@
 name: leo-agentic-librarian-reviewer-agent-soul
 description: Use when auditing docs and wiki pages against docs governance
 allowed-tools: ''
+user-invocable: false
 ---
 # Librarian reviewer hand (leo-agentic-librarian-reviewer)
 

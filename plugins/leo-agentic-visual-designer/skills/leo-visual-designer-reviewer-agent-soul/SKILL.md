@@ -2,6 +2,7 @@
 name: leo-visual-designer-reviewer-agent-soul
 description: Use when reviewing visual designs — adversarial critique and scoring
 allowed-tools: ''
+user-invocable: false
 ---
 # Visual-design reviewer (leo-visual-designer-reviewer)
 

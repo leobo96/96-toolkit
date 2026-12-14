@@ -1,6 +1,7 @@
 ---
 name: leo-agentic-manager-product-eng-coding-principles
 description: Use when designing classes or layers, deciding whether to add an abstraction, dependency, flag or config option, writing a plan or PR description, or reviewing a change for scope creep. OOP, architecture, simplicity and surgical-change rules.
+user-invocable: false
 ---
 
 # Engineering principles

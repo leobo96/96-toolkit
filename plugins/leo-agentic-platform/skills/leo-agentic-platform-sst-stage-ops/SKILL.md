@@ -1,6 +1,7 @@
 ---
 name: leo-agentic-platform-sst-stage-ops
 description: Use when a change removes a CloudFormation export (two-wave plan), when an error-monitoring issue is a missing or unbound secret, or when fully wiping a personal or throwaway SST stage to zero resources. SST and CDK repos; wipe is irreversible.
+user-invocable: false
 ---
 
 # Sst ops

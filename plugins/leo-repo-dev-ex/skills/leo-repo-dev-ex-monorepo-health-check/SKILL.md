@@ -2,6 +2,7 @@
 name: leo-repo-dev-ex-monorepo-health-check
 description: Use when auditing monorepo health — typechecking, dependency resolution, lockfile conflicts, workspace exports, Biome/Grit plugin cost.
 allowed-tools: ''
+user-invocable: false
 ---
 
 # Monorepo and dependencies

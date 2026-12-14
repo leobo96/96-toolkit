@@ -2,6 +2,7 @@
 name: leo-agentic-manager-product-product-ux-research-idea-to-prd
 description: Use when a marketing or product idea (campaign, offer, pricing, new flow) has to become a spec and a PRD page with a decisions tab, or when new input arrives for a feature that already has one. Product thinking only, never the tracker.
 allowed-tools: ''
+user-invocable: false
 ---
 
 # leo-agentic-manager-product-product-ux-research-idea-to-prd: from a marketing idea to decided specs

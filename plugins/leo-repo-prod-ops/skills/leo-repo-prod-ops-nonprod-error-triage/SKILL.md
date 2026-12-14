@@ -2,6 +2,7 @@
 name: leo-repo-prod-ops-nonprod-error-triage
 description: Use when listing and triaging unresolved NON-PROD error-monitoring issues (staging, dev, personal stages), grouped by stage then category, to catch regressions before promotion; report-only. Prod is `leo-repo-prod-ops-prod-error-triage`.
 argument-hint: "[window in days (default 7), or stage names to keep]"
+user-invocable: false
 ---
 
 # Triage non-prod error-monitoring issues

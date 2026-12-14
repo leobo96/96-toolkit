@@ -3,6 +3,7 @@ name: leo-ux-researcher
 description: Use when product scope or user-research insight is needed.
 argument-hint: ''
 allowed-tools: ''
+user-invocable: false
 ---
 
 # Leo UX researcher (merged with product manager)

@@ -2,6 +2,7 @@
 name: leo-agentic-manager-entry-adapters-airtable
 description: Use when a skill needs to read or change Airtable bases, tables or records with the Airtable REST API through `curl` and no Airtable MCP: the token, the endpoint per operation, and the permissions.
 allowed-tools: 'Bash(*/leo-agentic-manager-entry-adapters-airtable/scripts/airtable-api.sh GET:*)'
+user-invocable: false
 ---
 
 # Airtable adapter

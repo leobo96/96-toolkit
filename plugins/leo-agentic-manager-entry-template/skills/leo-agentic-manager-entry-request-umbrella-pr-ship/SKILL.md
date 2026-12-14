@@ -2,6 +2,7 @@
 name: leo-agentic-manager-entry-request-umbrella-pr-ship
 description: Use when the person asks to implement work under one umbrella PR, merge sub-PRs autonomously, or ship to staging; request type = umbrella PR ship.
 allowed-tools: ''
+user-invocable: false
 ---
 
 # Request type: umbrella PR ship

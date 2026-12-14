@@ -2,6 +2,7 @@
 name: leo-agentic-manager-entry-request-refresh-ui
 description: Use when the person asks for a UI refresh, redesign pass or visual polish of a surface; request type = refresh ui.
 allowed-tools: ''
+user-invocable: false
 ---
 
 # Request type: refresh ui

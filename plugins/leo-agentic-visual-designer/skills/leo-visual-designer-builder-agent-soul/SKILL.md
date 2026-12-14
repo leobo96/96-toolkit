@@ -2,6 +2,7 @@
 name: leo-visual-designer-builder-agent-soul
 description: Use when building visual designs from briefs — surfaces, color, typography
 allowed-tools: ''
+user-invocable: false
 ---
 # Visual-design builder (leo-visual-designer-builder)
 

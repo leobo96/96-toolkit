@@ -2,6 +2,7 @@
 name: leo-repo-shared-dev-servers
 description: Use when starting the dev servers or Storybook for the current worktree, after checking the gitignored env files and any local auth database; Storybook picks a free port and narrows to the changed stories.
 allowed-tools: ''
+user-invocable: false
 ---
 
 # Dev servers for this worktree

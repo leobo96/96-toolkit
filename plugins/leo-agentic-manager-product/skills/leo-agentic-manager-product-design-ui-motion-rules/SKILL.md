@@ -2,6 +2,7 @@
 name: leo-agentic-manager-product-design-ui-motion-rules
 description: Use when adding, reviewing or debugging UI animation and interaction feel - whether to animate, easing and duration, springs, press feedback, popovers, drawers, performance and reduced motion. Reviews come back as a Before, After, Why table.
 allowed-tools: ''
+user-invocable: false
 ---
 
 # UI motion and interaction feel

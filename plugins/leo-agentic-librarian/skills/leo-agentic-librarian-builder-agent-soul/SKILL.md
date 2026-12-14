@@ -2,6 +2,7 @@
 name: leo-agentic-librarian-builder-agent-soul
 description: Use when drafting docs, wiki pages and skill docs from raw sources
 allowed-tools: ''
+user-invocable: false
 ---
 # Librarian builder hand (leo-agentic-librarian-builder)
 

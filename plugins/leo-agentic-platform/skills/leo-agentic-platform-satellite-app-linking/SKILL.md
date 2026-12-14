@@ -1,6 +1,7 @@
 ---
 name: leo-agentic-platform-satellite-app-linking
 description: Use when creating a new web app that the main app sends users to (internal tool, admin or companion app), including how each stage (prod, staging, dev) gets its own address, env, sign-in redirect, backend origin and hand-off link.
+user-invocable: false
 ---
 
 # Link a new app to the main app, stage by stage

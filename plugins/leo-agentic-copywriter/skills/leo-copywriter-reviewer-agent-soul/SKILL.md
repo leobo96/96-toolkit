@@ -2,6 +2,7 @@
 name: leo-copywriter-reviewer-agent-soul
 description: Use when reviewing copy — diagnosis, seven sweeps, reader test, score
 allowed-tools: ''
+user-invocable: false
 ---
 # Copy reviewer (leo-copywriter-reviewer)
 

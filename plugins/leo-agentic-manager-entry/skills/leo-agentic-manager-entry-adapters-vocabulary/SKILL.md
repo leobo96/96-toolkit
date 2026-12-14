@@ -2,6 +2,7 @@
 name: leo-agentic-manager-entry-adapters-vocabulary
 description: Use when a skill or agent names an adapter-specific concept such as the Linear CLI command, the Sentry API endpoint, the Intercom access token, or any adapter-specific key, or when a key it needs is not defined in the adapter vocabulary.
 allowed-tools: ''
+user-invocable: false
 ---
 
 # Adapter Vocabulary

@@ -3,6 +3,7 @@ name: leo-agentic-platform-promote
 description: Use when opening or updating a promotion draft PR between long-lived branches (changelog by tracker issue), or verifying a release deploy. Needs a `Release branch` or `Integration branch`.
 argument-hint: '[integration | merged]   (default: base to release)'
 allowed-tools: ''
+user-invocable: false
 ---
 
 # Promotion PR

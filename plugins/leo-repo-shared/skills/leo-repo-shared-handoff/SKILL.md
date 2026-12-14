@@ -3,6 +3,7 @@ name: leo-repo-shared-handoff
 description: Use when writing a handoff note for a human teammate taking over this work - TL;DR, what is done, risks, open items with owners, how to verify and gotchas, with secrets redacted.
 argument-hint: "Who is taking over, and what will they do next?"
 allowed-tools: ''
+user-invocable: false
 ---
 
 # Handoff note

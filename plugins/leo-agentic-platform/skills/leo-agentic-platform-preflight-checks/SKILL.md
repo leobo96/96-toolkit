@@ -2,6 +2,7 @@
 name: leo-agentic-platform-preflight-checks
 description: Use when starting or shipping a ticket, opening a branch for a tracker issue, or before a hotfix, checking overlapping work on the base branch, stale local base, active cloud account, branch and worktree ownership and issue status. Report-only.
 disallowed-tools: Edit Write NotebookEdit
+user-invocable: false
 ---
 
 # Preflight

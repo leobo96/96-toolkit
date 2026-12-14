@@ -3,6 +3,7 @@ name: leo-agentic-platform-pr-hygiene-gate
 description: Use when running the pre-PR hygiene gate before opening or updating a PR, or linting a PR body (number or file path) - typecheck, lint and dead-code commands, git state, a reviewer pass and PR body checks; report only, fixes nothing.
 argument-hint: "[PR number | path to body file, to lint the body only]"
 disallowed-tools: Edit Write NotebookEdit
+user-invocable: false
 ---
 
 # Pre-PR gate
