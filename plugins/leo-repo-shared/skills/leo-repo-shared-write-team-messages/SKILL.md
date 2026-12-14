@@ -1,5 +1,6 @@
 ---
 name: leo-repo-shared-write-team-messages
+user-invocable: false
 description: Use when drafting a team-channel message or transactional email copy that introduces a sequence with a colon; writes drafts for user consent before sending.
 allowed-tools: ''
 ---

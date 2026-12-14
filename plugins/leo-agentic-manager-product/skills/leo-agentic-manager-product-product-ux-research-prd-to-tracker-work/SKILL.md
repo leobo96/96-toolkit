@@ -1,5 +1,6 @@
 ---
 name: leo-agentic-manager-product-product-ux-research-prd-to-tracker-work
+user-invocable: false
 description: Use when a feature with a PRD page has to become or stay tracker work (milestones, macro issues, sub-issues, triage, due dates), or when the PRD page version changed and the tracker must follow.
 ---
 

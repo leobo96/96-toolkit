@@ -1,5 +1,6 @@
 ---
 name: leo-repo-dev-ex-cut-text
+user-invocable: false
 description: Use when text must get shorter without losing a fact - a skill, agent prompt, CLAUDE.md block, README, doc or bloated reply that is too long, or a length check rejected it.
 ---
 # Cut text

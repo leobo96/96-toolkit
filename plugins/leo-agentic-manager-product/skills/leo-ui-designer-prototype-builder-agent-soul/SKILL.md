@@ -1,5 +1,6 @@
 ---
 name: leo-ui-designer-prototype-builder-agent-soul
+user-invocable: false
 description: Use when building interactive prototype artifacts from canvas specs
 allowed-tools: ''
 ---

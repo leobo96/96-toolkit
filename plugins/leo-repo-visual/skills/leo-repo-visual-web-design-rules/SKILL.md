@@ -1,5 +1,6 @@
 ---
 name: leo-repo-visual-web-design-rules
+user-invocable: false
 description: Use when designing, redesigning or auditing a web surface a visitor reads or acts on - landing, pricing, docs, blog, portfolio, personal site. Not for app UI, dashboards or forms, which are product design.
 ---
 

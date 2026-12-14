@@ -1,5 +1,6 @@
 ---
 name: leo-agentic-manager-product-eng-frontend-api-layer
+user-invocable: false
 description: Use when writing or reviewing TanStack Query hooks, query/command files, cache keys, mock fixtures for fetched shapes, optimistic mutations, mutation toasts, react-hook-form field naming, or frontend error reporting. The user's API-layer conventions.
 ---
 

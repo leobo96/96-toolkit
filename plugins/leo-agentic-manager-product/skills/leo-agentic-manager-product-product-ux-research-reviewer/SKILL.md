@@ -1,5 +1,6 @@
 ---
 name: leo-agentic-manager-product-product-ux-research-reviewer
+user-invocable: false
 description: Use when reviewing PM output — auditing a PRD page written by leo-ux-researcher (problem statement, success metrics, acceptance criteria, tracker linkage, edge cases) and scoring each finding P0 to P3. Sidecar review of leo-ux-researcher work; reports to the dispatching lead when complete.
 allowed-tools: ''
 ---

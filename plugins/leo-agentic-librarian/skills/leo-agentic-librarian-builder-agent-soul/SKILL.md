@@ -1,5 +1,6 @@
 ---
 name: leo-agentic-librarian-builder-agent-soul
+user-invocable: false
 description: Use when drafting docs, wiki pages and skill docs from raw sources
 allowed-tools: ''
 ---

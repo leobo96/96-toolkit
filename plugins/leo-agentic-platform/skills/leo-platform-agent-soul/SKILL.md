@@ -1,5 +1,6 @@
 ---
 name: leo-platform-agent-soul
+user-invocable: false
 description: Use when releasing to prod — ship, promote, CI/CD, git flow
 allowed-tools: ''
 ---

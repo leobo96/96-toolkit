@@ -1,5 +1,6 @@
 ---
 name: leo-agentic-manager-product-eng-reviewer-frontend-load-speed
+user-invocable: false
 description: Use when building or reviewing frontend screens for perceived speed (loading states, prefetching, optimistic updates, parallel reads) or code that fetches, caches, persists, saves or redirects on server data (save panels, failure cases).
 ---
 

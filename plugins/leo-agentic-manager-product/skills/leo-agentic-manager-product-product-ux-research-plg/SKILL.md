@@ -1,5 +1,6 @@
 ---
 name: leo-agentic-manager-product-product-ux-research-plg
+user-invocable: false
 description: Use when planning or reviewing product-led growth for a feature - design a PLG strategy from an issue, or audit an implementation against PLG principles.
 ---
 

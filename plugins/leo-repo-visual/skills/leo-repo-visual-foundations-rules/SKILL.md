@@ -1,5 +1,6 @@
 ---
 name: leo-repo-visual-foundations-rules
+user-invocable: false
 description: Use when designing or auditing how a surface looks - hierarchy, spacing, icons, shadows and borders, nested radii, dark-mode depth, finishing details - or when a screen or page looks off and needs a visual audit. The foundations shared by UI, web and slide design.
 allowed-tools: ''
 ---

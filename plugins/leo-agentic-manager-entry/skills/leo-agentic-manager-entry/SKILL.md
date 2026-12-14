@@ -1,5 +1,6 @@
 ---
 name: leo-agentic-manager-entry
+user-invocable: false
 description: Use when you meet "the `<alias>` dependency" in any leo plugin and need the module and skill or agent it stands for, what to do when it is not installed, or when adding a dependency; also to see how the modules compose.
 ---
 

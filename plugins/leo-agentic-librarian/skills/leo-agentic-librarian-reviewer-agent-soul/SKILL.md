@@ -1,5 +1,6 @@
 ---
 name: leo-agentic-librarian-reviewer-agent-soul
+user-invocable: false
 description: Use when auditing docs and wiki pages against docs governance
 allowed-tools: ''
 ---

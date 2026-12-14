@@ -1,5 +1,6 @@
 ---
 name: leo-ui-designer-reviewer-agent-soul
+user-invocable: false
 description: Use when running adversarial design reviews and critiques
 allowed-tools: ''
 ---

@@ -1,5 +1,6 @@
 ---
 name: leo-agentic-manager-product-eng-typescript-rules
+user-invocable: false
 description: Use when writing or reviewing TypeScript that writes comments, declares constants, enum-like unions, zod enums, money fields, or groups/tallies collections. The user's naming and typing conventions beyond the always-loaded core.
 ---
 

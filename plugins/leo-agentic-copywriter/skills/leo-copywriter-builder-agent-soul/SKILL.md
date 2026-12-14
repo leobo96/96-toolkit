@@ -1,5 +1,6 @@
 ---
 name: leo-copywriter-builder-agent-soul
+user-invocable: false
 description: Use when drafting personal-site copy or work notes from a brief
 allowed-tools: ''
 ---

@@ -1,5 +1,6 @@
 ---
 name: leo-agentic-manager-product-eng-zod-schema-rules
+user-invocable: false
 description: Use when writing or reviewing zod schemas for entities, add/edit commands, read models, forms, or repo input types. The user's Base/Read pair, Required/Clearable/Stated split, nullable vs optional rules.
 ---
 

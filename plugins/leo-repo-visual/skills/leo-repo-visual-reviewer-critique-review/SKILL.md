@@ -1,5 +1,6 @@
 ---
 name: leo-repo-visual-reviewer-critique-review
+user-invocable: false
 description: Use when asked to review, critique, audit or score the visual layer of a landing, pricing, docs, blog or portfolio page, a slide deck, or an app screen, dashboard or form, or to check whether web or slide output is ready to ship. For app UI the full product verdict also needs the Operate lens in the design-critique dependency.
 allowed-tools: ''
 ---

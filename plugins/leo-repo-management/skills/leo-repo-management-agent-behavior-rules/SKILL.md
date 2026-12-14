@@ -1,5 +1,6 @@
 ---
 name: leo-repo-management-agent-behavior-rules
+user-invocable: false
 description: Use when a request is ambiguous or large, when answering or reviewing in chat, spawning subagents, before a costly operation, for anything scheduled, headless or cloud-run, or when weighing adding a skill, rule or always-loaded instruction.
 allowed-tools: ''
 ---

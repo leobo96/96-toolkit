@@ -1,5 +1,6 @@
 ---
 name: leo-agentic-manager-product-design-ui-copy-rules
+user-invocable: false
 description: Use when writing or reviewing user-facing copy, translation/glossary content, or Italian copy. The designer's voice, tone and language conventions for UI copy.
 ---
 

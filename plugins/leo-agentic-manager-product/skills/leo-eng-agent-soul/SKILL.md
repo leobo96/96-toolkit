@@ -1,5 +1,6 @@
 ---
 name: leo-eng-agent-soul
+user-invocable: false
 description: Use when implementing backend and frontend code — DDD/CQRS, React, TypeScript
 allowed-tools: ''
 ---

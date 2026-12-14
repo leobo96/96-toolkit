@@ -1,5 +1,6 @@
 ---
 name: leo-agentic-librarian-wiki-guidelines
+user-invocable: false
 description: Use when writing or reviewing any wiki page: charts are the main way to explain concepts, words serve the chart, and every page follows the page-style reference.
 ---
 

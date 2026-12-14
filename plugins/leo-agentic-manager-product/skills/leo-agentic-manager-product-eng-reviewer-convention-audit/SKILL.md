@@ -1,5 +1,6 @@
 ---
 name: leo-agentic-manager-product-eng-reviewer-convention-audit
+user-invocable: false
 description: Use when auditing the current git diff against this repo's committed conventions (CLAUDE.md, .claude/rules/*.md) and reporting violations as file:line with a suggested fix.
 allowed-tools: ''
 ---

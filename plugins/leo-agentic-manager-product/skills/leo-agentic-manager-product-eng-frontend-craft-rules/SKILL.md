@@ -1,5 +1,6 @@
 ---
 name: leo-agentic-manager-product-eng-frontend-craft-rules
+user-invocable: false
 description: Use when building or reviewing frontend UI code for speed (long lists, fonts, layout shift), forms and inputs, touch and keyboard access, mobile-web quirks, cleaning up AI-written code, or the standards a UI diff review applies.
 ---
 

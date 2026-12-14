@@ -1,5 +1,6 @@
 ---
 name: leo-agentic-copywriter-copy-reviewer
+user-invocable: false
 description: Use when reviewing, auditing or rewriting personal-site copy or a work note, when asked whether a line or section should stay, be cut or change, or when copy sounds generic, inflated or machine-written.
 allowed-tools: ''
 ---

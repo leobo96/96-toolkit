@@ -1,5 +1,6 @@
 ---
 name: leo-agentic-manager-product-design-ui-prototype-design
+user-invocable: false
 description: Use when asked to prototype a page or feature from meeting notes or requirements as a decision aid, when screens need A/B/C variants and a vote, or for reference designs (for example Mobbin or Refero) for a UI element before building.
 ---
 

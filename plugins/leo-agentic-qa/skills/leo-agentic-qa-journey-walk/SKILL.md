@@ -1,5 +1,6 @@
 ---
 name: leo-agentic-qa-journey-walk
+user-invocable: false
 description: Use when a feature with a purchase, redeem, sign-up, invite or transactional email is planned, finished or about to be promoted; walks every persona from each entry point to its end state on a deployed stage. Report-only.
 ---
 The unit is the feature as a person meets it, never the diff. Run by the session that has the browser. Report-only: findings go back to the owning role. The UI-quality sweep is the launch readiness; this skill walks people through the feature.

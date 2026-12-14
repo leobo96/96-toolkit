@@ -1,5 +1,6 @@
 ---
 name: leo-agentic-manager-product-eng-ddd-cqrs-backend
+user-invocable: false
 description: Use when writing or reviewing backend TypeScript organised as DDD/CQRS modules with constructor DI - module folders, public index, aggregates, entities, serializers, repositories, command and query handlers, engines, module interfaces, read-schema naming.
 ---
 

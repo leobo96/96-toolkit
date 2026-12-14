@@ -1,5 +1,6 @@
 ---
 name: leo-agentic-manager-product-eng-coder-spec-driven
+user-invocable: false
 description: Use when implementing or refactoring code as a coder subagent (backend, frontend or any other type) - research, scope, spec-first, verification, git and report rules shared by every coder.
 allowed-tools: ''
 ---

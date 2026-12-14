@@ -1,5 +1,6 @@
 ---
 name: leo-repo-prod-ops-triage-pr-comments
+user-invocable: false
 description: Use when asked to triage the human comments on the user's own PRs (open and merged) and on the linked tracker issues, fix what they raise in one umbrella PR, and reply on the PR and the tracker.
 argument-hint: "[repo (default: current)] [--since 14d]"
 ---

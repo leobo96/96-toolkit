@@ -1,5 +1,6 @@
 ---
 name: leo-ui-designer-agent-soul
+user-invocable: false
 description: Use when designing canvas specs, UI motion, prototypes, journeys and UX rules
 allowed-tools: ''
 ---

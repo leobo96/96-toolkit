@@ -1,5 +1,6 @@
 ---
 name: leo-agentic-visual-designer
+user-invocable: false
 description: Use when asked to do visual design — surfaces, color, typography, layout and hierarchy — before implementation. Outputs the file `design.md`, never source code.
 ---
 

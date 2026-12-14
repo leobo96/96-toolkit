@@ -1,5 +1,6 @@
 ---
 name: leo-repo-visual-color-rules
+user-invocable: false
 description: Use when picking, converting or auditing CSS colors in OKLCH - hex or HSL migration, tonal scales and palettes, dark mode, APCA and WCAG contrast, sRGB or Display P3 gamut, Tailwind v4 theme tokens.
 allowed-tools: ''
 ---

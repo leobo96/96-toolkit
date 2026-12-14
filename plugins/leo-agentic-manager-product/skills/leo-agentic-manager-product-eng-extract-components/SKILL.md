@@ -1,5 +1,6 @@
 ---
 name: leo-agentic-manager-product-eng-extract-components
+user-invocable: false
 description: Use when extracting reusable components or leo-ui-designer tokens from an app codebase, consolidating duplicated UI, or setting up or restructuring a component library or leo-ui-designer system (tokens, variants, a11y, Storybook, packaging, adoption).
 ---
 

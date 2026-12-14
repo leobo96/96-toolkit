@@ -1,5 +1,6 @@
 ---
 name: leo-qa-agent-soul
+user-invocable: false
 description: Use when verifying before completion — QA sign-off, test audits, journey walks, pre-launch sweeps, CI fixes
 allowed-tools: ''
 ---

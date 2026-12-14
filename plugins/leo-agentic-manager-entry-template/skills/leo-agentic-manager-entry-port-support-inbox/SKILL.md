@@ -1,5 +1,6 @@
 ---
 name: leo-agentic-manager-entry-port-support-inbox
+user-invocable: false
 description: "Use when a skill needs the repo's support inbox (conversations and help-center articles) and must not name a vendor: this is the support inbox port, it defines the operations and picks the adapter by the repo's `Support inbox` key."
 ---
 
