@@ -5,7 +5,7 @@ set -u
 
 HERE="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 SKILL_DIR="$(cd "$HERE/.." && pwd)"
-SKILL="leo-adapters-launchdarkly"
+SKILL="leo-agentic-manager-entry-adapters-launchdarkly"
 SKILL_MD="$SKILL_DIR/SKILL.md"
 
 PASS=0
