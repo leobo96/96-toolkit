@@ -6,8 +6,5 @@
   "author": {
     "name": "Leo"
   },
-  "license": "MIT",
-  "skills": [
-    "./skills/"
-  ]
+  "license": "MIT"
 }
