@@ -8,7 +8,7 @@ user-invocable: false
 
 # Triage inbox
 
-Dispatcher over four inboxes (support shows as bugs/questions and feature requests), always in order: **CI**, **error monitoring** (Sentry), **support inbox** (Intercom), the person's own **Linear inbox** (PR reviews/comments via `linear` CLI). Opens an umbrella issue, documents every item, ranks and groups into spec sub-issues, then stops. Never implements: no worktree, no code edit, no branch, no PR.
+Dispatcher over four inboxes (support shows as bugs/questions and feature requests), always in order: **CI**, **error monitoring** (Sentry), **support inbox** (Intercom), the person's own **Linear inbox** (every notification except requests for their review, via `linear` CLI). Opens an umbrella issue, documents every item, ranks and groups into spec sub-issues, then stops. Never implements: no worktree, no code edit, no branch, no PR.
 
 Values: repo vocabulary keys `Error monitoring`, `Support inbox`, `Tracker`, `Tracker key`, `Base branch`, `Release branch`, `Issue language`. Commands in `references/triage-inbox-execution.md`.
 
