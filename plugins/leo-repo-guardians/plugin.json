@@ -6,10 +6,5 @@
   "author": {
     "name": "Leo"
   },
-  "license": "MIT",
-  "extensions": {
-    "com.nousresearch.hermes": {
-      "skills": "skills"
-    }
-  }
+  "license": "MIT"
 }
