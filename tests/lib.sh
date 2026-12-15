@@ -12,6 +12,8 @@ SKILL_PLUGINS=(
   "$SRC/plugins/leo-repo-library"
   "$SRC/plugins/leo-repo-administration"
   "$SRC/plugins/leo-repo-product"
+  "$SRC/plugins/leo-repo-engineering"
+  "$SRC/plugins/leo-repo-ux-research"
   "$SRC/plugins/leo-repo-prod-ops"
   "$SRC/plugins/leo-repo-qa"
   "$SRC/plugins/leo-repo-security"

@@ -8,7 +8,7 @@ The only place an alias is bound to a plugin. A plugin's text says "the `<alias>
 | Alias | Type | Plugin | Name | Need |
 |---|---|---|---|---|
 | `agent-conduct` | knowledge | `leo-repo-management` | `leo-agent-behavior-rules` | optional |
-| `authentication` | knowledge | `leo-repo-product` | `leo-product-eng-auth` | optional |
+| `authentication` | knowledge | `leo-repo-engineering` | `leo-product-eng-auth` | optional |
 | `branch-retargeting` | capability | `leo-souls` | `leo-platform` | optional |
 | `branch-workflow` | capability | `leo-souls` | `leo-platform` | optional |
 | `bug-diagnosis` | knowledge | `leo-repo-qa` | `leo-debug-bug-fix-verification` | optional |
@@ -39,7 +39,7 @@ The only place an alias is bound to a plugin. A plugin's text says "the `<alias>
 | `pre-work-checks` | capability | `leo-souls` | `leo-platform` | optional |
 | `product-manager` | capability | `leo-souls` | `leo-ux-researcher` | optional |
 | `product-flow` | capability | `leo-repo-product` | `leo-product-flow-coordination` | optional |
-| `product-context` | knowledge | `leo-repo-product` | `leo-product-ux-research-init-product-context` | optional |
+| `product-context` | knowledge | `leo-repo-ux-research` | `leo-product-ux-research-init-product-context` | optional |
 | `maintainer` | capability | `leo-agentic-manager-entry` | `leo-manager-entry` | optional |
 | `promotion` | capability | `leo-souls` | `leo-platform` | optional |
 | `quality-assurance` | capability | `leo-souls` | `leo-qa` | optional |
@@ -59,18 +59,18 @@ The only place an alias is bound to a plugin. A plugin's text says "the `<alias>
 | `slack` | capability | `leo-agentic-manager-entry` | `leo-adapters-slack` | optional |
 | `posthog` | capability | `leo-agentic-manager-entry` | `leo-adapters-posthog` | optional |
 | `satellite-app-handoff` | capability | `leo-souls` | `leo-platform` | optional |
-| `secure-coding` | knowledge | `leo-repo-product` | `leo-product-eng-security-rules` | optional |
+| `secure-coding` | knowledge | `leo-repo-engineering` | `leo-product-eng-security-rules` | optional |
 | `security-assurance` | capability | `leo-souls` | `leo-security` | optional |
 | `security-gate` | capability | `leo-souls` | `leo-security` | optional |
-| `serverless-hosting` | knowledge | `leo-repo-product` | `leo-product-eng-serverless-backend` | optional |
+| `serverless-hosting` | knowledge | `leo-repo-engineering` | `leo-product-eng-serverless-backend` | optional |
 | `shipping` | capability | `leo-souls` | `leo-platform` | optional |
 | `slide-design` | knowledge | `leo-repo-visual` | `leo-slide-design-rules` | optional |
-| `spec-driven-coding` | knowledge | `leo-repo-product` | `leo-product-eng-coder-spec-driven` | optional |
+| `spec-driven-coding` | knowledge | `leo-repo-engineering` | `leo-product-eng-coder-spec-driven` | optional |
 | `support-inbox` | capability | `leo-repo-ports` | `leo-port-support-inbox` | optional |
 | `team-messaging` | knowledge | `leo-repo-shared` | `leo-write-team-messages` | optional |
 | `test-strategy` | knowledge | `leo-repo-qa` | `leo-test-architecture-rules` | optional |
 | `tracker` | capability | `leo-repo-ports` | `leo-port-tracker` | optional |
-| `typed-language-rules` | knowledge | `leo-repo-product` | `leo-product-eng-typescript-rules` | optional |
+| `typed-language-rules` | knowledge | `leo-repo-engineering` | `leo-product-eng-typescript-rules` | optional |
 | `urgent-fix` | capability | `leo-souls` | `leo-platform` | optional |
 | `user-journey-check` | capability | `leo-souls` | `leo-qa` | optional |
 | `visual-color` | knowledge | `leo-repo-visual` | `leo-color-rules` | optional |

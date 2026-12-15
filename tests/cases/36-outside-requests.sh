@@ -7,7 +7,7 @@ for s in 'Outside data' 'Outside requests' 'Outside writes' 'delete' 'more than 
 done
 check "the orchestrator points at the outside-requests rule" "$(grep -c 'outside-requests' "$CTPO")" "1"
 check "the orchestrator agent stays under 10 KB" "$([[ $(wc -c < "$CTPO") -gt 10240 ]] && echo big)" ""
-for pair in "leo-repo-product/skills/leo-product-ux-research-create-tracker-issue:tracker" "leo-repo-product/skills/leo-product-ux-research-prd-to-tracker-work:tracker" "leo-repo-prod-ops/skills/leo-write-support-articles:support-inbox"; do
+for pair in "leo-repo-ux-research/skills/leo-product-ux-research-create-tracker-issue:tracker" "leo-repo-ux-research/skills/leo-product-ux-research-prd-to-tracker-work:tracker" "leo-repo-prod-ops/skills/leo-write-support-articles:support-inbox"; do
   d="$SRC/plugins/${pair%%:*}/SKILL.md"; al="${pair##*:}"
   for needle in 'Outside requests' 'main session' "\`$al\` dependency"; do
     check "${pair%%:*} says: $needle" "$(grep -qF -- "$needle" "$d" && echo yes)" "yes"

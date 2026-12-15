@@ -47,6 +47,30 @@ DevEx skills: improve agent capabilities, set context, change model mix, codebas
 
 Depends on: none
 
+## `leo-repo-engineering` (library)
+
+Engineering skills catalogue: product-engineering rules for backend (serverless, DDD/CQRS), frontend (React, routing, API layer, craft, Storybook), TypeScript and Zod conventions, security rules, coding principles, component extraction, coder spec-driven workflow, and eng reviewer audits.
+
+- skill `leo-product-eng-app-routing-rules`
+- skill `leo-product-eng-auth`
+- skill `leo-product-eng-coder-spec-driven`
+- skill `leo-product-eng-coding-principles`
+- skill `leo-product-eng-ddd-cqrs-backend`
+- skill `leo-product-eng-email`
+- skill `leo-product-eng-extract-components`
+- skill `leo-product-eng-frontend-api-layer`
+- skill `leo-product-eng-frontend-craft-rules`
+- skill `leo-product-eng-react-component-rules`
+- skill `leo-product-eng-reviewer-convention-audit`
+- skill `leo-product-eng-reviewer-frontend-load-speed`
+- skill `leo-product-eng-security-rules`
+- skill `leo-product-eng-serverless-backend`
+- skill `leo-product-eng-storybook-rules`
+- skill `leo-product-eng-typescript-rules`
+- skill `leo-product-eng-zod-schema-rules`
+
+Depends on: none
+
 ## `leo-repo-guard` (enforced)
 
 Session and tool hooks, workflow guards and Biome lint plugins. No skills, no agents, no registry entry: nothing calls it, it acts on tool calls, lint and test. Independent: it names no other module and no alias resolves into it.
@@ -96,39 +120,8 @@ Depends on: none
 
 ## `leo-repo-product` (library)
 
-Product team skills: leo-ux-researcher (idea to PRD to tracker), leo-ui-designer (canvas specs, UI motion, prototypes, user journeys, UX rules), leo-ui-designer-reviewer (leo-ui-designer critique), leo-eng (backend and frontend code), leo-eng-reviewer (convention audit, frontend load speed).
+Product flow coordination skill: the manager-owned flow across product roles — specs, reviews, canvas, prototype, code and review steps; each step is brief in, report + artifact out.
 
-- skill `leo-agentic-manager-product-design-canvas-spec`
-- skill `leo-agentic-manager-product-design-reviewer-critique-review`
-- skill `leo-agentic-manager-product-design-ui-copy-rules`
-- skill `leo-agentic-manager-product-design-ui-motion-rules`
-- skill `leo-agentic-manager-product-design-ui-prototype-design`
-- skill `leo-agentic-manager-product-design-user-journey-flow-design`
-- skill `leo-agentic-manager-product-design-ux-rules`
-- skill `leo-product-eng-app-routing-rules`
-- skill `leo-product-eng-auth`
-- skill `leo-product-eng-coder-spec-driven`
-- skill `leo-product-eng-coding-principles`
-- skill `leo-product-eng-ddd-cqrs-backend`
-- skill `leo-product-eng-email`
-- skill `leo-product-eng-extract-components`
-- skill `leo-product-eng-frontend-api-layer`
-- skill `leo-product-eng-frontend-craft-rules`
-- skill `leo-product-eng-react-component-rules`
-- skill `leo-product-eng-reviewer-convention-audit`
-- skill `leo-product-eng-reviewer-frontend-load-speed`
-- skill `leo-product-eng-security-rules`
-- skill `leo-product-eng-serverless-backend`
-- skill `leo-product-eng-storybook-rules`
-- skill `leo-product-eng-typescript-rules`
-- skill `leo-product-eng-zod-schema-rules`
-- skill `leo-product-ux-research-create-tracker-issue`
-- skill `leo-product-ux-research-email-practices`
-- skill `leo-product-ux-research-idea-to-prd`
-- skill `leo-product-ux-research-init-product-context`
-- skill `leo-product-ux-research-plg`
-- skill `leo-product-ux-research-prd-to-tracker-work`
-- skill `leo-product-ux-research-reviewing`
 - skill `leo-product-flow-coordination`
 
 Depends on: none
@@ -155,6 +148,22 @@ UI design as a library: design-system rules, tokens, components and contracts, c
 - skill `leo-ui-prototype-design`
 - skill `leo-user-journey-flow-design`
 - skill `leo-ux-rules`
+
+Depends on: none
+
+## `leo-repo-ux-research` (library)
+
+UX research and product skills catalogue: idea to PRD, PRD to tracker work, tracker issues, PRODUCT.md context, product email practices, PLG, site UI refresh, PRD review, and the leo-ux-researcher persona.
+
+- skill `leo-product-ux-research-create-tracker-issue`
+- skill `leo-product-ux-research-email-practices`
+- skill `leo-product-ux-research-idea-to-prd`
+- skill `leo-product-ux-research-init-product-context`
+- skill `leo-product-ux-research-plg`
+- skill `leo-product-ux-research-prd-to-tracker-work`
+- skill `leo-product-ux-research-reviewing`
+- skill `leo-product-ux-research-site-ui-refresh`
+- skill `leo-ux-researcher`
 
 Depends on: none
 
@@ -231,7 +240,7 @@ Request-type use cases for the entry shell: add content, bugfix, create feature,
 - skill `leo-use-case-umbrella-pr-ship`
 - skill `leo-use-case-write-docs`
 
-Depends on: leo-repo-ports (ports for tracker, support-inbox, error-monitor, library-docs), leo-repo-product (designer, eng, QA, librarian roles)
+Depends on: leo-repo-ports (ports for tracker, support-inbox, error-monitor, library-docs), leo-repo-product (flow coordination), leo-repo-engineering (eng), leo-repo-ux-research (ux research)
 
 Used by: leo-manager-entry (entry shell routes request types through use cases)
 
