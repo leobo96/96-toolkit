@@ -13,8 +13,20 @@
     {
       "name": "leo-agentic-manager-entry",
       "source": "./plugins/leo-agentic-manager-entry",
-      "description": "Entry shell and tech lead: holds the session tools and permissions, sizes and routes the person's request, is the only outside-system caller, and coordinates code review and QA sign-off. Hosts the composition root (alias table, modules map, repo vocabulary) and adapter skills for outside systems; links to leo-agentic-manager-entry-template for port contracts.",
+      "description": "Entry shell and tech lead: holds the session tools and permissions, sizes and routes the person's request, is the only outside-system caller, and coordinates code review and QA sign-off. Hosts the composition root (alias table, modules map, repo vocabulary) and adapter skills for outside systems; links to leo-repo-ports for port contracts and leo-repo-use-cases for use cases.",
       "version": "0.15.0"
+    },
+    {
+      "name": "leo-repo-ports",
+      "source": "./plugins/leo-repo-ports",
+      "description": "Port contracts for outside systems: tracker, support-inbox, error-monitor, library-docs, vocabulary, analytics. Defines vendor-neutral operations; the entry shell resolves each port through an adapter skill.",
+      "version": "0.1.0"
+    },
+    {
+      "name": "leo-repo-use-cases",
+      "source": "./plugins/leo-repo-use-cases",
+      "description": "Request-type use cases for the entry shell: add content, bugfix, create feature, docs consistency audit, refresh UI, refactor, umbrella PR ship, write docs, designer quality review. Routes each request type to the right domain role.",
+      "version": "0.1.0"
     },
     {
       "name": "leo-repo-shared",
@@ -92,12 +104,6 @@
       "name": "leo-souls",
       "source": "./plugins/leo-souls",
       "description": "Agent souls and personas \u2014 thin composition layers that load skill catalogues from domain plugins.",
-      "version": "0.1.0"
-    },
-    {
-      "name": "leo-template-agentic-manager-entry",
-      "source": "./plugins/leo-template-agentic-manager-entry",
-      "description": "Entry template: port contracts (tracker, support-inbox, error-monitor, library-docs, vocabulary) that define vendor-neutral outside-system operations. The entry shell resolves each port through an adapter.",
       "version": "0.1.0"
     },
     {

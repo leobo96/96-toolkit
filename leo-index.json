@@ -3,8 +3,8 @@
     "generated_by": "scripts/leo-build-index.py",
     "do_not_edit": true,
     "sources": [
-      "plugins/leo-template-agentic-manager-entry/registry.md",
-      "plugins/leo-template-agentic-manager-entry/modules.md",
+      "plugins/leo-agentic-manager-entry/registry.md",
+      "plugins/leo-agentic-manager-entry/modules.md",
       "plugins/*/skills/*/SKILL.md",
       "plugins/*/commands/*/SKILL.md",
       "plugins/*/agents/*.md"
@@ -46,6 +46,10 @@
       "kind": "library"
     },
     {
+      "name": "leo-repo-ports",
+      "kind": "library"
+    },
+    {
       "name": "leo-repo-prod-ops",
       "kind": "role"
     },
@@ -70,16 +74,16 @@
       "kind": "library"
     },
     {
+      "name": "leo-repo-use-cases",
+      "kind": "library"
+    },
+    {
       "name": "leo-repo-visual",
       "kind": "library"
     },
     {
       "name": "leo-souls",
       "kind": "role"
-    },
-    {
-      "name": "leo-template-agentic-manager-entry",
-      "kind": "library"
     }
   ],
   "aliases": [
@@ -266,11 +270,11 @@
     {
       "alias": "error-monitor",
       "type": "capability",
-      "plugin": "leo-template-agentic-manager-entry",
+      "plugin": "leo-repo-ports",
       "module_kind": "library",
       "target": "leo-agentic-manager-entry-port-error-monitor",
       "target_kind": "skill",
-      "target_path": "plugins/leo-template-agentic-manager-entry/skills/leo-agentic-manager-entry-port-error-monitor/SKILL.md",
+      "target_path": "plugins/leo-repo-ports/skills/leo-agentic-manager-entry-port-error-monitor/SKILL.md",
       "need": "optional"
     },
     {
@@ -316,11 +320,11 @@
     {
       "alias": "library-docs",
       "type": "capability",
-      "plugin": "leo-template-agentic-manager-entry",
+      "plugin": "leo-repo-ports",
       "module_kind": "library",
       "target": "leo-agentic-manager-entry-port-library-docs",
       "target_kind": "skill",
-      "target_path": "plugins/leo-template-agentic-manager-entry/skills/leo-agentic-manager-entry-port-library-docs/SKILL.md",
+      "target_path": "plugins/leo-repo-ports/skills/leo-agentic-manager-entry-port-library-docs/SKILL.md",
       "need": "optional"
     },
     {
@@ -466,11 +470,11 @@
     {
       "alias": "repo-vocabulary",
       "type": "knowledge",
-      "plugin": "leo-template-agentic-manager-entry",
+      "plugin": "leo-repo-ports",
       "module_kind": "library",
       "target": "leo-agentic-manager-entry-port-vocabulary",
       "target_kind": "skill",
-      "target_path": "plugins/leo-template-agentic-manager-entry/skills/leo-agentic-manager-entry-port-vocabulary/SKILL.md",
+      "target_path": "plugins/leo-repo-ports/skills/leo-agentic-manager-entry-port-vocabulary/SKILL.md",
       "need": "required"
     },
     {
@@ -486,11 +490,11 @@
     {
       "alias": "analytics",
       "type": "capability",
-      "plugin": "leo-template-agentic-manager-entry",
+      "plugin": "leo-repo-ports",
       "module_kind": "library",
       "target": "leo-agentic-manager-entry-port-analytics",
       "target_kind": "skill",
-      "target_path": "plugins/leo-template-agentic-manager-entry/skills/leo-agentic-manager-entry-port-analytics/SKILL.md",
+      "target_path": "plugins/leo-repo-ports/skills/leo-agentic-manager-entry-port-analytics/SKILL.md",
       "need": "optional"
     },
     {
@@ -676,11 +680,11 @@
     {
       "alias": "support-inbox",
       "type": "capability",
-      "plugin": "leo-template-agentic-manager-entry",
+      "plugin": "leo-repo-ports",
       "module_kind": "library",
       "target": "leo-agentic-manager-entry-port-support-inbox",
       "target_kind": "skill",
-      "target_path": "plugins/leo-template-agentic-manager-entry/skills/leo-agentic-manager-entry-port-support-inbox/SKILL.md",
+      "target_path": "plugins/leo-repo-ports/skills/leo-agentic-manager-entry-port-support-inbox/SKILL.md",
       "need": "optional"
     },
     {
@@ -706,11 +710,11 @@
     {
       "alias": "tracker",
       "type": "capability",
-      "plugin": "leo-template-agentic-manager-entry",
+      "plugin": "leo-repo-ports",
       "module_kind": "library",
       "target": "leo-agentic-manager-entry-port-tracker",
       "target_kind": "skill",
-      "target_path": "plugins/leo-template-agentic-manager-entry/skills/leo-agentic-manager-entry-port-tracker/SKILL.md",
+      "target_path": "plugins/leo-repo-ports/skills/leo-agentic-manager-entry-port-tracker/SKILL.md",
       "need": "optional"
     },
     {
@@ -1376,6 +1380,48 @@
       "path": "plugins/leo-repo-platform/skills/leo-agentic-platform-sst-stage-ops/SKILL.md"
     },
     {
+      "name": "leo-agentic-manager-entry-port-analytics",
+      "description": "Use when a skill needs the repo's product analytics (events, funnels, feature flags, insights) and must not name a vendor: this is the analytics port, it defines the operations and picks the adapter by the repo's `Analytics` key.",
+      "plugin": "leo-repo-ports",
+      "kind": "skill",
+      "path": "plugins/leo-repo-ports/skills/leo-agentic-manager-entry-port-analytics/SKILL.md"
+    },
+    {
+      "name": "leo-agentic-manager-entry-port-error-monitor",
+      "description": "Use when a skill needs the repo's error-monitoring tool (grouped issues, events, resources) and must not name a vendor: this is the error monitor port, it defines the operations and picks the adapter by the repo's `Error monitoring` key.",
+      "plugin": "leo-repo-ports",
+      "kind": "skill",
+      "path": "plugins/leo-repo-ports/skills/leo-agentic-manager-entry-port-error-monitor/SKILL.md"
+    },
+    {
+      "name": "leo-agentic-manager-entry-port-library-docs",
+      "description": "Use when current library or framework documentation is needed before writing code that uses it: the `ctx7` CLI commands that resolve a library id and fetch docs, with no Context7 MCP.",
+      "plugin": "leo-repo-ports",
+      "kind": "skill",
+      "path": "plugins/leo-repo-ports/skills/leo-agentic-manager-entry-port-library-docs/SKILL.md"
+    },
+    {
+      "name": "leo-agentic-manager-entry-port-support-inbox",
+      "description": "Use when a skill needs the repo's support inbox (conversations and help-center articles) and must not name a vendor: this is the support inbox port, it defines the operations and picks the adapter by the repo's `Support inbox` key.",
+      "plugin": "leo-repo-ports",
+      "kind": "skill",
+      "path": "plugins/leo-repo-ports/skills/leo-agentic-manager-entry-port-support-inbox/SKILL.md"
+    },
+    {
+      "name": "leo-agentic-manager-entry-port-tracker",
+      "description": "Use when a skill needs the repo's issue tracker (read or write issues, comments, projects, teams, statuses, labels) and must not name a vendor: this is the tracker port, it defines the operations and picks the adapter by the repo's `Tracker` key.",
+      "plugin": "leo-repo-ports",
+      "kind": "skill",
+      "path": "plugins/leo-repo-ports/skills/leo-agentic-manager-entry-port-tracker/SKILL.md"
+    },
+    {
+      "name": "leo-agentic-manager-entry-port-vocabulary",
+      "description": "Use when a skill or agent names a repo-specific concept such as the base branch, tracker, error-monitoring tool or typecheck command; stops and asks once if the key is undefined.",
+      "plugin": "leo-repo-ports",
+      "kind": "skill",
+      "path": "plugins/leo-repo-ports/skills/leo-agentic-manager-entry-port-vocabulary/SKILL.md"
+    },
+    {
       "name": "leo-repo-prod-ops-nonprod-error-triage",
       "description": "Use when listing and triaging unresolved NON-PROD error-monitoring issues (staging, dev, personal stages), grouped by stage then category, to catch regressions before promotion; report-only. Prod is `leo-repo-prod-ops-prod-error-triage`.",
       "plugin": "leo-repo-prod-ops",
@@ -1866,6 +1912,69 @@
       "path": "plugins/leo-repo-ui-design/skills/leo-repo-ui-design-ux-rules/SKILL.md"
     },
     {
+      "name": "leo-agentic-manager-entry-use-case-add-content",
+      "description": "Use when the person asks to add a new page, post, or note to the personal site; request type = add content.",
+      "plugin": "leo-repo-use-cases",
+      "kind": "skill",
+      "path": "plugins/leo-repo-use-cases/skills/leo-agentic-manager-entry-use-case-add-content/SKILL.md"
+    },
+    {
+      "name": "leo-agentic-manager-entry-use-case-bugfix",
+      "description": "Use when the person asks to fix or investigate a bug, a failing test, or unexpected behavior; request type = bugfix.",
+      "plugin": "leo-repo-use-cases",
+      "kind": "skill",
+      "path": "plugins/leo-repo-use-cases/skills/leo-agentic-manager-entry-use-case-bugfix/SKILL.md"
+    },
+    {
+      "name": "leo-agentic-manager-entry-use-case-create-feature",
+      "description": "Use when the person asks for a new feature, capability, or end-user-facing change that does not exist yet; request type = create feature.",
+      "plugin": "leo-repo-use-cases",
+      "kind": "skill",
+      "path": "plugins/leo-repo-use-cases/skills/leo-agentic-manager-entry-use-case-create-feature/SKILL.md"
+    },
+    {
+      "name": "leo-agentic-manager-entry-use-case-designer-quality-review",
+      "description": "Use when the person asks for a designer review pass, to style a surface with designer skills, or to remove AI slop from a visual output; request type = designer quality review.",
+      "plugin": "leo-repo-use-cases",
+      "kind": "skill",
+      "path": "plugins/leo-repo-use-cases/skills/leo-agentic-manager-entry-use-case-designer-quality-review/SKILL.md"
+    },
+    {
+      "name": "leo-agentic-manager-entry-use-case-docs-consistency-audit",
+      "description": "Use when the person asks to audit docs for stale, conflicting, or duplicated content, or to check that docs and code agree; request type = docs consistency audit.",
+      "plugin": "leo-repo-use-cases",
+      "kind": "skill",
+      "path": "plugins/leo-repo-use-cases/skills/leo-agentic-manager-entry-use-case-docs-consistency-audit/SKILL.md"
+    },
+    {
+      "name": "leo-agentic-manager-entry-use-case-refactor",
+      "description": "Use when the person asks to improve existing code, restructure, rename internals, or clean up without adding a capability and without anything being broken; request type = refactor.",
+      "plugin": "leo-repo-use-cases",
+      "kind": "skill",
+      "path": "plugins/leo-repo-use-cases/skills/leo-agentic-manager-entry-use-case-refactor/SKILL.md"
+    },
+    {
+      "name": "leo-agentic-manager-entry-use-case-refresh-ui",
+      "description": "Use when the person asks for a UI refresh, redesign pass or visual polish of a surface; request type = refresh ui.",
+      "plugin": "leo-repo-use-cases",
+      "kind": "skill",
+      "path": "plugins/leo-repo-use-cases/skills/leo-agentic-manager-entry-use-case-refresh-ui/SKILL.md"
+    },
+    {
+      "name": "leo-agentic-manager-entry-use-case-umbrella-pr-ship",
+      "description": "Use when the person asks to implement work under one umbrella PR, merge sub-PRs autonomously, or ship to staging; request type = umbrella PR ship.",
+      "plugin": "leo-repo-use-cases",
+      "kind": "skill",
+      "path": "plugins/leo-repo-use-cases/skills/leo-agentic-manager-entry-use-case-umbrella-pr-ship/SKILL.md"
+    },
+    {
+      "name": "leo-agentic-manager-entry-use-case-write-docs",
+      "description": "Use when the person asks to write documentation for a change, decision, or feature, saved as source of truth; request type = write docs.",
+      "plugin": "leo-repo-use-cases",
+      "kind": "skill",
+      "path": "plugins/leo-repo-use-cases/skills/leo-agentic-manager-entry-use-case-write-docs/SKILL.md"
+    },
+    {
       "name": "leo-agentic-visual-designer-visual-design",
       "description": "Use when asked to do visual design before implementation, or DESIGN.md init from real code. Outputs DESIGN.md, never source code.",
       "plugin": "leo-repo-visual",
@@ -1927,6 +2036,13 @@
       "plugin": "leo-souls",
       "kind": "skill",
       "path": "plugins/leo-souls/skills/leo-agentic-librarian-reviewer-agent-soul/SKILL.md"
+    },
+    {
+      "name": "leo-agentic-manager-entry-agent-soul",
+      "description": "Use when running the entry shell and tech lead role — sizes and routes the person's request, owns the composition root (alias table, modules map), dispatches to port contracts and use cases, coordinates code review and QA sign-off.",
+      "plugin": "leo-souls",
+      "kind": "skill",
+      "path": "plugins/leo-souls/skills/leo-agentic-manager-entry-agent-soul/SKILL.md"
     },
     {
       "name": "leo-agentic-manager-entry-template-agentic-design",
@@ -2039,111 +2155,6 @@
       "plugin": "leo-souls",
       "kind": "skill",
       "path": "plugins/leo-souls/skills/leo-ui-designer-prototype-reviewer-agent-soul/SKILL.md"
-    },
-    {
-      "name": "leo-agentic-manager-entry-port-analytics",
-      "description": "Use when a skill needs the repo's product analytics (events, funnels, feature flags, insights) and must not name a vendor: this is the analytics port, it defines the operations and picks the adapter by the repo's `Analytics` key.",
-      "plugin": "leo-template-agentic-manager-entry",
-      "kind": "skill",
-      "path": "plugins/leo-template-agentic-manager-entry/skills/leo-agentic-manager-entry-port-analytics/SKILL.md"
-    },
-    {
-      "name": "leo-agentic-manager-entry-port-error-monitor",
-      "description": "Use when a skill needs the repo's error-monitoring tool (grouped issues, events, resources) and must not name a vendor: this is the error monitor port, it defines the operations and picks the adapter by the repo's `Error monitoring` key.",
-      "plugin": "leo-template-agentic-manager-entry",
-      "kind": "skill",
-      "path": "plugins/leo-template-agentic-manager-entry/skills/leo-agentic-manager-entry-port-error-monitor/SKILL.md"
-    },
-    {
-      "name": "leo-agentic-manager-entry-port-library-docs",
-      "description": "Use when current library or framework documentation is needed before writing code that uses it: the `ctx7` CLI commands that resolve a library id and fetch docs, with no Context7 MCP.",
-      "plugin": "leo-template-agentic-manager-entry",
-      "kind": "skill",
-      "path": "plugins/leo-template-agentic-manager-entry/skills/leo-agentic-manager-entry-port-library-docs/SKILL.md"
-    },
-    {
-      "name": "leo-agentic-manager-entry-port-support-inbox",
-      "description": "Use when a skill needs the repo's support inbox (conversations and help-center articles) and must not name a vendor: this is the support inbox port, it defines the operations and picks the adapter by the repo's `Support inbox` key.",
-      "plugin": "leo-template-agentic-manager-entry",
-      "kind": "skill",
-      "path": "plugins/leo-template-agentic-manager-entry/skills/leo-agentic-manager-entry-port-support-inbox/SKILL.md"
-    },
-    {
-      "name": "leo-agentic-manager-entry-port-tracker",
-      "description": "Use when a skill needs the repo's issue tracker (read or write issues, comments, projects, teams, statuses, labels) and must not name a vendor: this is the tracker port, it defines the operations and picks the adapter by the repo's `Tracker` key.",
-      "plugin": "leo-template-agentic-manager-entry",
-      "kind": "skill",
-      "path": "plugins/leo-template-agentic-manager-entry/skills/leo-agentic-manager-entry-port-tracker/SKILL.md"
-    },
-    {
-      "name": "leo-agentic-manager-entry-port-vocabulary",
-      "description": "Use when a skill or agent names a repo-specific concept such as the base branch, tracker, error-monitoring tool or typecheck command; stops and asks once if the key is undefined.",
-      "plugin": "leo-template-agentic-manager-entry",
-      "kind": "skill",
-      "path": "plugins/leo-template-agentic-manager-entry/skills/leo-agentic-manager-entry-port-vocabulary/SKILL.md"
-    },
-    {
-      "name": "leo-agentic-manager-entry-use-case-add-content",
-      "description": "Use when the person asks to add a new page, post, or note to the personal site; request type = add content.",
-      "plugin": "leo-template-agentic-manager-entry",
-      "kind": "skill",
-      "path": "plugins/leo-template-agentic-manager-entry/skills/leo-agentic-manager-entry-use-case-add-content/SKILL.md"
-    },
-    {
-      "name": "leo-agentic-manager-entry-use-case-bugfix",
-      "description": "Use when the person asks to fix or investigate a bug, a failing test, or unexpected behavior; request type = bugfix.",
-      "plugin": "leo-template-agentic-manager-entry",
-      "kind": "skill",
-      "path": "plugins/leo-template-agentic-manager-entry/skills/leo-agentic-manager-entry-use-case-bugfix/SKILL.md"
-    },
-    {
-      "name": "leo-agentic-manager-entry-use-case-create-feature",
-      "description": "Use when the person asks for a new feature, capability, or end-user-facing change that does not exist yet; request type = create feature.",
-      "plugin": "leo-template-agentic-manager-entry",
-      "kind": "skill",
-      "path": "plugins/leo-template-agentic-manager-entry/skills/leo-agentic-manager-entry-use-case-create-feature/SKILL.md"
-    },
-    {
-      "name": "leo-agentic-manager-entry-use-case-designer-quality-review",
-      "description": "Use when the person asks for a designer review pass, to style a surface with designer skills, or to remove AI slop from a visual output; request type = designer quality review.",
-      "plugin": "leo-template-agentic-manager-entry",
-      "kind": "skill",
-      "path": "plugins/leo-template-agentic-manager-entry/skills/leo-agentic-manager-entry-use-case-designer-quality-review/SKILL.md"
-    },
-    {
-      "name": "leo-agentic-manager-entry-use-case-docs-consistency-audit",
-      "description": "Use when the person asks to audit docs for stale, conflicting, or duplicated content, or to check that docs and code agree; request type = docs consistency audit.",
-      "plugin": "leo-template-agentic-manager-entry",
-      "kind": "skill",
-      "path": "plugins/leo-template-agentic-manager-entry/skills/leo-agentic-manager-entry-use-case-docs-consistency-audit/SKILL.md"
-    },
-    {
-      "name": "leo-agentic-manager-entry-use-case-refactor",
-      "description": "Use when the person asks to improve existing code, restructure, rename internals, or clean up without adding a capability and without anything being broken; request type = refactor.",
-      "plugin": "leo-template-agentic-manager-entry",
-      "kind": "skill",
-      "path": "plugins/leo-template-agentic-manager-entry/skills/leo-agentic-manager-entry-use-case-refactor/SKILL.md"
-    },
-    {
-      "name": "leo-agentic-manager-entry-use-case-refresh-ui",
-      "description": "Use when the person asks for a UI refresh, redesign pass or visual polish of a surface; request type = refresh ui.",
-      "plugin": "leo-template-agentic-manager-entry",
-      "kind": "skill",
-      "path": "plugins/leo-template-agentic-manager-entry/skills/leo-agentic-manager-entry-use-case-refresh-ui/SKILL.md"
-    },
-    {
-      "name": "leo-agentic-manager-entry-use-case-umbrella-pr-ship",
-      "description": "Use when the person asks to implement work under one umbrella PR, merge sub-PRs autonomously, or ship to staging; request type = umbrella PR ship.",
-      "plugin": "leo-template-agentic-manager-entry",
-      "kind": "skill",
-      "path": "plugins/leo-template-agentic-manager-entry/skills/leo-agentic-manager-entry-use-case-umbrella-pr-ship/SKILL.md"
-    },
-    {
-      "name": "leo-agentic-manager-entry-use-case-write-docs",
-      "description": "Use when the person asks to write documentation for a change, decision, or feature, saved as source of truth; request type = write docs.",
-      "plugin": "leo-template-agentic-manager-entry",
-      "kind": "skill",
-      "path": "plugins/leo-template-agentic-manager-entry/skills/leo-agentic-manager-entry-use-case-write-docs/SKILL.md"
     }
   ],
   "agents": [
@@ -2167,6 +2178,13 @@
       "plugin": "leo-souls",
       "kind": "agent",
       "path": "plugins/leo-souls/agents/leo-agentic-librarian-reviewer.md"
+    },
+    {
+      "name": "leo-agentic-manager-entry",
+      "description": "Session entry shell and tech lead: holds the session tools and permissions, sizes and routes the person's request, is the only outside-system caller, and coordinates code review and QA sign-off.",
+      "plugin": "leo-souls",
+      "kind": "agent",
+      "path": "plugins/leo-souls/agents/leo-agentic-manager-entry.md"
     },
     {
       "name": "leo-agentic-visual-designer-visual-design-builder",

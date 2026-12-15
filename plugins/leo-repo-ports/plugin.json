@@ -1,8 +1,8 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
-  "name": "leo-template-agentic-manager-entry",
+  "name": "leo-repo-ports",
   "version": "0.1.0",
-  "description": "Entry template: port contracts (tracker, support-inbox, error-monitor, library-docs, vocabulary) that define vendor-neutral outside-system operations. The entry shell resolves each port through an adapter.",
+  "description": "Port contracts for outside systems: tracker, support-inbox, error-monitor, library-docs, vocabulary, analytics. Defines vendor-neutral operations; the entry shell resolves each port through an adapter skill.",
   "author": {
     "name": "Leo"
   },

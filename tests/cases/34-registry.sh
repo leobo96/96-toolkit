@@ -39,8 +39,8 @@ check "every registry target exists" "$(printf '%s' "$PROBLEMS" | grep -E '^targ
 check "no alias resolves to two targets" "$(printf '%s' "$PROBLEMS" | grep -E '^alias twice' | tr '\n' ';')" ""
 check "capability aliases into role modules target the agent" "$(printf '%s' "$PROBLEMS" | grep -E '^capability bypass' | tr '\n' ';')" ""
 check "every alias target plugin declares its module kind" "$(printf '%s' "$PROBLEMS" | grep -E '^module kind undeclared' | tr '\n' ';')" ""
-# the vocabulary lives in the registry plugin; its old name appears nowhere outside history
-check "vocabulary skill lives in the template plugin" "$(test -d "$SRC/plugins/leo-template-agentic-manager-entry/skills/leo-agentic-manager-entry-port-vocabulary" || echo missing)" ""
+# the vocabulary lives in the ports plugin
+check "vocabulary skill lives in the ports plugin" "$(test -d "$SRC/plugins/leo-repo-ports/skills/leo-agentic-manager-entry-port-vocabulary" || echo missing)" ""
 check "the old vocabulary skill name is gone" "$(grep -rl 'leo-shared-repo-concepts' "$SRC" --include=* 2>/dev/null | grep -vE '/(CHANGELOG\.md|\.git/|docs/raw_sources/(superpowers|dependency-map|audit-|REORG|plugin-reorg|role-mismatch|skills\.md))' | grep -v 'tests/cases/34-registry.sh' | grep -vE 'scripts/(leo-renames\.tsv|move_skills\.sh)' | tr '\n' ';')" ""
 # the independent plugins use no alias and name no other plugin
 for pdir in "$SRC"/plugins/leo-*; do

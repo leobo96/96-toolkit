@@ -188,7 +188,7 @@ Depends on: none
 
 ## `leo-agentic-manager-entry` (role)
 
-Entry shell and tech lead: holds the session tools and permissions, sizes and routes the person's request, is the only outside-system caller, and coordinates code review and QA sign-off. Hosts adapter skills for outside systems; links to leo-agentic-manager-entry-template for port contracts. The composition root (alias table and modules map) lives in leo-agentic-manager-entry-template.
+Entry shell and tech lead: holds the session tools and permissions, sizes and routes the person's request, is the only outside-system caller, and coordinates code review and QA sign-off. Hosts adapter skills for outside systems; links to leo-repo-ports for port contracts and leo-repo-use-cases for use cases. The composition root (alias table and modules map) lives here.
 
 - agent `leo-agentic-manager-entry`
 - skill `leo-agentic-manager-entry`
@@ -200,20 +200,40 @@ Entry shell and tech lead: holds the session tools and permissions, sizes and ro
 - skill `leo-agentic-manager-entry-adapters-slack`
 - skill `leo-agentic-manager-entry-adapters-vocabulary`
 
-Depends on: leo-agentic-manager-entry-template (port contracts for tracker, support-inbox, error-monitor, library-docs)
+Depends on: leo-repo-ports (port contracts for tracker, support-inbox, error-monitor, library-docs, vocabulary, analytics), leo-repo-use-cases (use-case request routing), leo-repo-adapters (real adapters for outside systems)
 
-## `leo-template-agentic-manager-entry` (library)
+## `leo-repo-ports` (library)
 
-Port contracts for outside systems: tracker, support-inbox, error-monitor, library-docs and vocabulary. Defines vendor-neutral operations; the entry shell resolves each port through an adapter skill.
+Port contracts for outside systems: tracker, support-inbox, error-monitor, library-docs, vocabulary and analytics. Defines vendor-neutral operations; the entry shell resolves each port through an adapter skill.
 
 - skill `leo-agentic-manager-entry-port-error-monitor`
 - skill `leo-agentic-manager-entry-port-library-docs`
 - skill `leo-agentic-manager-entry-port-support-inbox`
 - skill `leo-agentic-manager-entry-port-tracker`
 - skill `leo-agentic-manager-entry-port-vocabulary`
+- skill `leo-agentic-manager-entry-port-analytics`
 
-Depends on: domain modules via alias resolution (registry.md) — use cases reference domain skills/agents by alias (visual-color, design-critique, eng, qa, security, copy-builder, copy-reviewer, etc.)
+Depends on: domain modules via alias resolution (registry.md)
+
 Used by: leo-agentic-manager-entry (entry shell calls its port contracts through adapter skills)
+
+## `leo-repo-use-cases` (library)
+
+Request-type use cases for the entry shell: add content, bugfix, create feature, docs consistency audit, refresh UI, refactor, umbrella PR ship, write docs, designer quality review. Routes each request type to the right domain role.
+
+- skill `leo-agentic-manager-entry-use-case-add-content`
+- skill `leo-agentic-manager-entry-use-case-bugfix`
+- skill `leo-agentic-manager-entry-use-case-create-feature`
+- skill `leo-agentic-manager-entry-use-case-designer-quality-review`
+- skill `leo-agentic-manager-entry-use-case-docs-consistency-audit`
+- skill `leo-agentic-manager-entry-use-case-refactor`
+- skill `leo-agentic-manager-entry-use-case-refresh-ui`
+- skill `leo-agentic-manager-entry-use-case-umbrella-pr-ship`
+- skill `leo-agentic-manager-entry-use-case-write-docs`
+
+Depends on: leo-repo-ports (ports for tracker, support-inbox, error-monitor, library-docs), leo-repo-product (designer, eng, QA, librarian roles)
+
+Used by: leo-agentic-manager-entry (entry shell routes request types through use cases)
 
 
 ## `leo-repo-adapters-vocabulary` (library)

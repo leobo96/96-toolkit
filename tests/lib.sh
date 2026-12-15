@@ -19,7 +19,8 @@ SKILL_PLUGINS=(
   "$SRC/plugins/leo-repo-platform"
   "$SRC/plugins/leo-agentic-manager-entry"
     "$SRC/plugins/leo-repo-visual"
-    "$SRC/plugins/leo-template-agentic-manager-entry"
+    "$SRC/plugins/leo-repo-ports"
+    "$SRC/plugins/leo-repo-use-cases"
 )
 PASS=0; FAIL=0
 WORK="$(mktemp -d)"

@@ -128,8 +128,8 @@ Rough order: preflight, then PR hygiene, then ship, with merge-gate and promote 
 - Routing and ownership: `leo-repo-management-assign-issue`, `leo-agentic-manager-entry-manager-onboard`, `leo-repo-management-routing`,
   `leo-repo-management-impersonate-role`, `leo-shared-superpowers-stand-ins`, `leo-repo-management-agent-behavior-rules`,
   `leo-repo-admin-preferences`.
-- Registry: `leo-template-agentic-manager-entry`, `leo-agentic-manager-entry-port-vocabulary` (in template).
-- Adapters (tracker, error monitor, support inbox, library docs, and their Linear / Sentry / Intercom / LaunchDarkly / Slack / Airtable implementations): `leo-agentic-manager-entry-port-tracker`, `-port-support-inbox`, `-port-error-monitor`, `-port-library-docs` in `leo-agentic-manager-entry`; `leo-repo-adapters-linear`, `-intercom`, `-sentry`, `-launchdarkly`, `-slack`, `-airtable` in `leo-repo-adapters`.
+- Registry: `leo-agentic-manager-entry`, `leo-agentic-manager-entry-port-vocabulary` (in leo-repo-ports).
+- Adapters (tracker, error monitor, support inbox, library docs, and their Linear / Sentry / Intercom / LaunchDarkly / Slack / Airtable implementations): `leo-agentic-manager-entry-port-tracker`, `-port-support-inbox`, `-port-error-monitor`, `-port-library-docs` in `leo-repo-ports`; `leo-repo-adapters-linear`, `-intercom`, `-sentry`, `-launchdarkly`, `-slack`, `-airtable` in `leo-repo-adapters`.
 - One `-dependencies` skill per plugin (11): resolves "the `<alias>` dependency".
 
 ## Naming issues resolved (#179, 2026-12-10)

@@ -117,17 +117,17 @@ Agents (preloaded skills per agent are in each plugin's `agents/` folder): `leo-
 | `leo-agentic-manager-entry-manager-onboard` | leo-comms | Soft skills |
 | `leo-repo-management-agent-behavior-rules` | leo-shared | Soft skills |
 | `leo-shared-engineer-roles` | leo-shared | Soft skills |
-| `leo-agentic-manager-entry-port-analytics` | leo-template-agentic-manager-entry | Registry |
-| `leo-agentic-manager-entry-port-vocabulary` | leo-template-agentic-manager-entry | Registry |
-| `leo-agentic-manager-entry-use-case-refresh-ui` | leo-template-agentic-manager-entry | Tech Lead / EM |
-| `leo-agentic-manager-entry-use-case-bugfix` | leo-template-agentic-manager-entry | Tech Lead / EM |
-| `leo-agentic-manager-entry-use-case-create-feature` | leo-template-agentic-manager-entry | Tech Lead / EM |
-| `leo-agentic-manager-entry-use-case-refactor` | leo-template-agentic-manager-entry | Tech Lead / EM |
-| `leo-agentic-manager-entry-use-case-write-docs` | leo-template-agentic-manager-entry | Tech Lead / EM |
-| `leo-agentic-manager-entry-use-case-add-content` | leo-template-agentic-manager-entry | Tech Lead / EM |
-| `leo-agentic-manager-entry-use-case-docs-consistency-audit` | leo-template-agentic-manager-entry | Tech Lead / EM |
-| `leo-agentic-manager-entry-use-case-umbrella-pr-ship` | leo-template-agentic-manager-entry | Tech Lead / EM |
-| `leo-agentic-manager-entry-use-case-designer-quality-review` | leo-template-agentic-manager-entry | Tech Lead / EM |
+| `leo-agentic-manager-entry-port-analytics` | leo-repo-ports | Registry |
+| `leo-agentic-manager-entry-port-vocabulary` | leo-repo-ports | Registry |
+| `leo-agentic-manager-entry-use-case-refresh-ui` | leo-repo-use-cases | Tech Lead / EM |
+| `leo-agentic-manager-entry-use-case-bugfix` | leo-repo-use-cases | Tech Lead / EM |
+| `leo-agentic-manager-entry-use-case-create-feature` | leo-repo-use-cases | Tech Lead / EM |
+| `leo-agentic-manager-entry-use-case-refactor` | leo-repo-use-cases | Tech Lead / EM |
+| `leo-agentic-manager-entry-use-case-write-docs` | leo-repo-use-cases | Tech Lead / EM |
+| `leo-agentic-manager-entry-use-case-add-content` | leo-repo-use-cases | Tech Lead / EM |
+| `leo-agentic-manager-entry-use-case-docs-consistency-audit` | leo-repo-use-cases | Tech Lead / EM |
+| `leo-agentic-manager-entry-use-case-umbrella-pr-ship` | leo-repo-use-cases | Tech Lead / EM |
+| `leo-agentic-manager-entry-use-case-designer-quality-review` | leo-repo-use-cases | Tech Lead / EM |
 | `leo-agentic-manager-entry-adapters-airtable` | leo-agentic-manager-entry | Adapter |
 | `leo-agentic-manager-entry-adapters-intercom` | leo-agentic-manager-entry | Adapter |
 | `leo-agentic-manager-entry-adapters-launchdarkly` | leo-agentic-manager-entry | Adapter |
@@ -204,7 +204,7 @@ Every command in `plugins/leo-repo-admin/commands/` is a thin alias of a skill, 
 
 The skill folders are flat (`skills/<name>/`); each skill's spec-driven development phase is listed here.
 
-- **0-core:** `leo-repo-shared-create-slides-artifact`, `leo-repo-shared-handoff`, `leo-shared-superpowers-stand-ins`, `leo-repo-shared-write-team-messages`, `leo-agentic-manager-entry-port-vocabulary`, `leo-repo-adapters-vocabulary`, `leo-repo-shared-whats-next`, `leo-repo-shared-main`, `leo-repo-shared-auq`
+- **0-core:** `leo-repo-shared-create-slides-artifact`, `leo-repo-shared-handoff`, `leo-shared-superpowers-stand-ins`, `leo-repo-shared-write-team-messages`, `leo-agentic-manager-entry-port-vocabulary`, `leo-repo-adapters-vocabulary`, `leo-repo-shared-whats-next`, `leo-repo-shared-main`, `leo-repo-shared-auq`, `leo-agentic-manager-entry-agent-soul`
 - **1-specify:** `leo-agentic-manager-product-product-ux-research-idea-to-prd`, `leo-agentic-manager-product-design-ui-prototype-design`, `leo-repo-prod-ops-write-support-articles`, `leo-agentic-manager-product-design-ux-rules`
 - **2-plan:** `leo-agentic-manager-product-product-ux-research-create-tracker-issue`, `leo-agentic-manager-product-eng-coding-principles`, `leo-agentic-manager-product-product-ux-research-prd-to-tracker-work`, `leo-repo-prod-ops-prod-error-triage`, `leo-repo-prod-ops-nonprod-error-triage`, `leo-agentic-platform-preflight-checks`, `leo-agentic-platform-persisted-schema-migration` (platform)
 - **3-implement:** `leo-agentic-manager-product-eng-serverless-backend`, `leo-agentic-manager-product-eng-coder-spec-driven`, `leo-agentic-manager-product-eng-ddd-cqrs-backend`, `leo-agentic-manager-product-design-ui-motion-rules`, `leo-agentic-manager-product-eng-reviewer-frontend-load-speed`, `leo-product-eng-scaffold-backend-module`, `leo-agentic-manager-product-eng-react-component-rules`, `leo-agentic-manager-product-eng-frontend-api-layer`, `leo-agentic-manager-product-eng-app-routing-rules`, `leo-agentic-manager-product-eng-storybook-rules`, `leo-agentic-manager-product-eng-typescript-rules`, `leo-agentic-manager-product-eng-zod-schema-rules`
