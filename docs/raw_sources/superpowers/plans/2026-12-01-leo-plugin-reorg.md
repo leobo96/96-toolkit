@@ -67,7 +67,7 @@
 **Files:** Create `leo-leo-design/`, `leo-agentic-qa-test-suite-audit/`, extend `leo-agentic-platform-git-flow-release/` with `references/`; delete merged dirs; Modify agents' `skills:` lists, `leo-constitution-superpowers-stand-ins`, `docs/enforcement.md`
 - [ ] Design: merge `leo-agentic-manager-product-design-reviewer-critique-review`, `leo-agentic-manager-product-design-reviewer-critique-review`, `leo-agentic-manager-product-design-reviewer-critique-review`; description must keep every old trigger phrase.
 - [ ] Test audit: merge `leo-agentic-qa-test-suite-audit`, `leo-agentic-qa-test-suite-audit`, `leo-agentic-qa-test-suite-audit`.
-- [ ] Git: fold `leo-agentic-platform-retarget-branch`, `leo-agentic-platform-retarget-branch`, `leo-repo-dev-ex-repo-declutter-cleanup` as `references/` procedures. Keep user-invoked slash names working through thin stubs if needed.
+- [ ] Git: fold `leo-agentic-platform-retarget-branch`, `leo-agentic-platform-retarget-branch`, `leo-repo-declutter-cleanup` as `references/` procedures. Keep user-invoked slash names working through thin stubs if needed.
 - [ ] Add rename rows; run `python3 plugins/leo/bin/leo-apply-renames.py <repo> --dry-run`.
 - [ ] `bash tests/run.sh` Expected: PASS; frontmatter size limits from `docs/contributing/skill-skeletons.md` hold.
 

@@ -7,23 +7,23 @@ design system) stays with the product team.
 
 ## Skills
 
-- `leo-repo-visual-foundations-rules` — hierarchy, spacing, layout method,
+- `leo-foundations-rules` — hierarchy, spacing, layout method,
   surfaces, icons and illustrations.
-- `leo-repo-visual-color-rules` — OKLCH, tonal scales, APCA/WCAG contrast, dark
+- `leo-color-rules` — OKLCH, tonal scales, APCA/WCAG contrast, dark
   mode, gamut.
-- `leo-repo-visual-typography-rules` — typefaces, type scale, leading and
+- `leo-typography-rules` — typefaces, type scale, leading and
   tracking, line length, wrapping.
 
-- `leo-repo-visual-web-design-rules` — web surfaces a visitor reads or acts on
+- `leo-web-design-rules` — web surfaces a visitor reads or acts on
   (landing, pricing, docs, blog, portfolio): surface modes, macrostructure,
   material inventory, tiered gates, anti-defaults. Absorbed the former
   `marketing-pages.md` seed from foundations.
-- `leo-repo-visual-slide-design-rules` — decks and presentations on a fixed
+- `leo-slide-design-rules` — decks and presentations on a fixed
   canvas: sequence, action titles, diagram-first evidence, distance
   legibility, pacing, speaker notes, facts-only lint. Absorbed the slide
   design references formerly vendored in the comms slides skill.
 
-- `leo-repo-visual-reviewer-critique-review` — the shared visual critique base
+- `leo-visual-critique-review` — the shared visual critique base
   for every surface: modes (Persuade, Read, Experience, Operate) declared
   before scoring, cold passes, concept veto, detector taxonomy with
   reasoned ignores, seven-dimension critique, floor-gated visual score V.

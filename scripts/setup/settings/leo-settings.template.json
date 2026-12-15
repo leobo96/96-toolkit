@@ -1,6 +1,6 @@
 {
-  "agent": "leo-agentic-manager-entry:leo-agentic-manager-entry",
-  "defaultAgent": "leo-agentic-manager-entry:leo-agentic-manager-entry",
+  "agent": "leo-manager-entry:leo-manager-entry",
+  "defaultAgent": "leo-manager-entry:leo-manager-entry",
   "permissions": {
     "defaultMode": "auto"
   },

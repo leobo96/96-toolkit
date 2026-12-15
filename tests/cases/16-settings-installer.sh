@@ -15,8 +15,8 @@ check "install sets the nested leaf" "$(jq -r '.permissions.defaultMode' "$STARG
 check "install keeps the permissions sibling" "$(jq -c '.permissions.allow' "$STARGET")" '["Bash(ls:*)"]'
 check "install keeps unrelated keys" "$(jq -c '[.env.K, .extra]' "$STARGET")" '["v",[1,2]]'
 check "install overwrites a template key" "$(jq -r '.model' "$STARGET")" "sonnet"
-check "install sets leo-agentic-manager-entry as the default agent" "$(jq -r '.agent' "$STARGET")" "leo-agentic-manager-entry:leo-agentic-manager-entry"
-check "install sets leo-agentic-manager-entry as the default entry shell" "$(jq -r '.defaultAgent' "$STARGET")" "leo-agentic-manager-entry:leo-agentic-manager-entry"
+check "install sets leo-manager-entry as the default agent" "$(jq -r '.agent' "$STARGET")" "leo-manager-entry:leo-manager-entry"
+check "install sets leo-manager-entry as the default entry shell" "$(jq -r '.defaultAgent' "$STARGET")" "leo-manager-entry:leo-manager-entry"
 check "install keeps booleans typed" "$(jq -r '.verbose | type' "$STARGET")" "boolean"
 check "install backs up once" "$(baks)" "1"
 cmp -s "$WORK/settings-before.json" "$(ls "$(dirname "$STARGET")"/settings.json.bak-* | head -1)" && ok || bad "backup should hold the original bytes"
@@ -51,7 +51,7 @@ printf '{"hooks":{"PreToolUse":[1,{"matcher":"Bash","hooks":"x"},{"hooks":[null]
 inst --hooks-only 2>&1 | grep -q "NOTE the hooks point at this checkout" && ok || bad "a hooks install should warn that hooks pin this checkout"
 check "a hooks install over odd entries still adds the guards" "$(jq '[.hooks.PreToolUse[] | objects | .hooks | arrays | length] | add > 3' "$STARGET")" "true"
 # sentry-api.sh: plain http is refused, and a missing token stops before any request.
-SENTRY_SH="$SRC/plugins/leo-agentic-manager-entry/skills/leo-agentic-manager-entry-adapters-sentry/scripts/sentry-api.sh"
+SENTRY_SH="$SRC/plugins/leo-agentic-manager-entry/skills/leo-adapters-sentry/scripts/sentry-api.sh"
 SHOME2="$WORK/sentryhome"; mkdir -p "$SHOME2"; printf '[auth]\ntoken=sntryu_x\n' > "$SHOME2/.sentryclirc"
 HOME="$SHOME2" SENTRY_URL=http://example.invalid bash "$SENTRY_SH" GET x >/dev/null 2>&1; check "sentry-api.sh refuses a non-https SENTRY_URL" "$?" "2"
 HOME="$NSHOME" bash "$SENTRY_SH" GET x >/dev/null 2>&1; check "sentry-api.sh stops without a token" "$?" "1"

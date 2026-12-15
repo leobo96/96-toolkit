@@ -24,7 +24,7 @@ Role: infrastructure. Lives at `plugins/leo-core-plugin/skills/`
 |--------------|-------------|------------------------------------------|
 | `leo-shared-repo-concepts` | `leo-shared-repo-concepts` | Repo-specific concept vocabulary (Base branch, Tracker, Typecheck command, policy keys). Never products. |
 | `leo-agentic-manager-product-eng-typescript-rules` | `leo-agentic-manager-product-eng-typescript-rules` | TypeScript naming/typing: comments, naming data, constants, money, nullish, collections. |
-| `leo-repo-management-agent-behavior-rules` | `leo-repo-management-agent-behavior-rules` | Agent working style: token discipline, request conduct, output format, subagents, scheduled work. |
+| `leo-agent-behavior-rules` | `leo-agent-behavior-rules` | Agent working style: token discipline, request conduct, output format, subagents, scheduled work. |
 | `leo-skill-discovery-installer` | `leo-skill-discovery-installer` | Find and install skills from open agent skills ecosystem (`npx skills`). |
 
 Plus infrastructure folders (not skills): `hooks/`, `rules/`, `agents/`, `bin/`, `settings/`, `scripts/setup/prereqs/`, `biome-plugins/`, `evals/`.
@@ -41,14 +41,14 @@ Role: commands. Lives at `plugins/leo-admin-commands/commands/`
 | `leo-agentic-platform-backport` | `leo-agentic-platform-backport` | Back-port base branch into integration branch (real merge commit, temp worktree). |
 | `leo-agentic-librarian-curate-wiki` | `leo-agentic-librarian-curate-wiki` | Curate LLM wiki from raw sources; propose changes for human approval, never auto-write. |
 | `leo-repo-dev-ex-find-enforcement-opportunities` | `leo-repo-dev-ex-find-enforcement-opportunities` | Find skill rules a Grit lint rule or hook could enforce; report-only, writes nothing. |
-| `leo-repo-shared-handoff` | `leo-repo-shared-handoff` | Write handoff note for human teammate taking over work; TL;DR, done, risks, open items, verify, gotchas. |
+| `leo-handoff` | `leo-handoff` | Write handoff note for human teammate taking over work; TL;DR, done, risks, open items, verify, gotchas. |
 | `leo-agentic-platform-hotfix` | `leo-agentic-platform-hotfix` | Hotfix straight to base branch; branch from base, open draft PR, back-port. |
 | `leo-product-eng-scaffold-backend-module` | `leo-product-eng-scaffold-backend-module` | Scaffold new backend module (gen:module) or event-sourced subdomain (gen:es-module). |
 | `leo-agentic-platform-pr-hygiene-gate` | `leo-agentic-platform-pr-hygiene-gate` | Pre-PR hygiene gate: typecheck, lint, dead-code, git state, reviewer pass, PR body checks; report-only. |
 | `leo-branch-promotion-pr` | `leo-branch-promotion-pr` | Open promotion draft PR between long-lived branches; changelog by tracker issue; verify release deploy. |
 | `leo-ship-feature-pr-feature-pr` | `leo-ship-feature-pr-feature-pr` | Ship feature PR end to end: open PR, local gates, squash-merge, cleanup, back-port, promotion PR, tracker docs. |
 | `leo-agentic-platform-sst-stage-ops` | `leo-agentic-platform-sst-stage-ops` | SST ops: remove CloudFormation export, fix missing/unbound secret, wipe SST stage. |
-|| `leo-repo-shared-whats-next` | `leo-repo-shared-whats-next` | Report what's next: open PRs, runs, worktrees, rank at most 5 next actions, or print progress bar. |
+|| `leo-whats-next` | `leo-whats-next` | Report what's next: open PRs, runs, worktrees, rank at most 5 next actions, or print progress bar. |
 
 ---
 
@@ -89,8 +89,8 @@ Role: coder. Lives at `plugins/leo-coder-skills/skills/`
 | `leo-preflight-checks-checks` | `leo-preflight-checks-checks` | Report-only checks before tickets/hotfixes: overlap, base freshness, cloud account, ownership, tracker. |
 | `leo-agentic-platform-retarget-branch` | `leo-agentic-platform-retarget-branch` | Rebase PR with other PRs stacked on it; retarget branch to another base; safe order, recovery. |
 || `leo-shared-superpowers-stand-ins` | `leo-shared-superpowers-stand-ins` | Stand-ins when superpowers skills absent: brainstorm, plans, implement, review, receive review, finish, write skills. |
-| `leo-repo-prod-ops-write-support-articles` | `leo-repo-prod-ops-write-support-articles` | Write support-center articles for AI inbox deflection; evidence-based, one use case per article. |
-| `leo-repo-shared-write-team-messages` | `leo-repo-shared-write-team-messages` | Draft team channel messages and email copy; no intro line, thread title format, no closing pleasantry. |
+| `leo-write-support-articles` | `leo-write-support-articles` | Write support-center articles for AI inbox deflection; evidence-based, one use case per article. |
+| `leo-write-team-messages` | `leo-write-team-messages` | Draft team channel messages and email copy; no intro line, thread title format, no closing pleasantry. |
 | `leo-agentic-manager-product-eng-zod-schema-rules` | `leo-agentic-manager-product-eng-zod-schema-rules` | Zod schema conventions: Base/Read pair, optional vs nullable, Required/Clearable/Stated split, command derivation. |
 
 ---
@@ -117,13 +117,13 @@ Role: reviewer. Lives at `plugins/leo-reviewer-skills/skills/`
 | SKILL.md name | Folder name | What it does |
 |--------------|-------------|--------------|
 | `leo-agentic-manager-product-eng-reviewer-convention-audit` | `leo-agentic-manager-product-eng-reviewer-convention-audit` | Audit git diff against committed conventions; report violations as file:line with suggested fix. |
-| `leo-repo-dev-ex-repo-declutter-cleanup` | `leo-repo-dev-ex-repo-declutter-cleanup` | Repo hygiene: branches/worktrees, dead code/deps, stale comments, Claude setup + memory. |
+| `leo-repo-declutter-cleanup` | `leo-repo-declutter-cleanup` | Repo hygiene: branches/worktrees, dead code/deps, stale comments, Claude setup + memory. |
 | `leo-agentic-qa-ci-failure-fixer` | `leo-agentic-qa-ci-failure-fixer` | Diagnose and fix red CI in parallel; root-cause every failure, fix only new failures, verify on CI only. |
 | `leo-agentic-manager-product-eng-reviewer-frontend-load-speed` | `leo-agentic-manager-product-eng-reviewer-frontend-load-speed` | Frontend perceived speed: loading states, prefetching, optimistic updates, server data flow. |
-| `leo-repo-dev-ex-monorepo-health-check` | `leo-repo-dev-ex-monorepo-health-check` | Monorepo health: typechecking, dependency resolution, lockfile conflicts, workspace exports, Biome/Grit cost. |
+| `leo-monorepo-health-check` | `leo-monorepo-health-check` | Monorepo health: typechecking, dependency resolution, lockfile conflicts, workspace exports, Biome/Grit cost. |
 | `leo-agentic-qa-test-suite-audit` | `leo-agentic-qa-test-suite-audit` | Audit test suite: strategy, CI speed, flaky tests, import-time slowness, UI/e2e corpus scoring. |
 | `leo-agentic-qa-test-architecture-rules` | `leo-agentic-qa-test-architecture-rules` | Write/review tests: layer rules (static→unit→UI), e2e run policy, result-over-interaction, mocks/seams. |
-| `leo-repo-dev-ex-analytics-tracking-audit` | `leo-repo-dev-ex-analytics-tracking-audit` | Product analytics tracking: plan (questions→events), implement (fire through hook), audit (scorecard 0-10). |
+| `leo-analytics-tracking-audit` | `leo-analytics-tracking-audit` | Product analytics tracking: plan (questions→events), implement (fire through hook), audit (scorecard 0-10). |
 
 ---
 
@@ -148,8 +148,8 @@ Role: maintainer. Lives at `plugins/leo-maintainer-skills/skills/`
 
 | SKILL.md name | Folder name | What it does |
 |--------------|-------------|--------------|
-| `leo-repo-prod-ops-prod-error-triage` | `leo-repo-prod-ops-prod-error-triage` | Triaging prod error-monitoring issues; root-cause findings, umbrella PR with sub-PRs per fix. |
-| `leo-repo-prod-ops-nonprod-error-triage` | `leo-repo-prod-ops-nonprod-error-triage` | Triaging non-prod error-monitoring issues (staging, dev, personal); grouped by stage then category. |
+| `leo-prod-error-triage` | `leo-prod-error-triage` | Triaging prod error-monitoring issues; root-cause findings, umbrella PR with sub-PRs per fix. |
+| `leo-nonprod-error-triage` | `leo-nonprod-error-triage` | Triaging non-prod error-monitoring issues (staging, dev, personal); grouped by stage then category. |
 
 ---
 

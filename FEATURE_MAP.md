@@ -21,7 +21,7 @@ Each entry is verified at its own commit. An entry whose paths changed since the
 - **Backend:** `plugins/leo-repo-shared/skills/*` (4 skills).
 - **Specs:** `tests/cases/21-one-home-per-core-rule.sh`, `tests/cases/26-vocabulary.sh`.
 - **Terms:** vocabulary key: a named repo value such as Base branch.
-- **Entry points:** `plugins/leo-template-agentic-manager-entry/skills/leo-agentic-manager-entry-port-vocabulary/SKILL.md`, `plugins/leo-repo-adapters/skills/leo-repo-adapters-vocabulary/SKILL.md`, `plugins/leo-repo-shared/skills/leo-repo-management-agent-behavior-rules/SKILL.md`.
+- **Entry points:** `plugins/leo-template-agentic-manager-entry/skills/leo-port-vocabulary/SKILL.md`, `plugins/leo-repo-adapters/skills/leo-repo-adapters-vocabulary/SKILL.md`, `plugins/leo-repo-shared/skills/leo-agent-behavior-rules/SKILL.md`.
 - **Verified:** 61ff795d · 2026-12-08 · confidence medium
 
 ## Guard hooks
@@ -57,16 +57,16 @@ Each entry is verified at its own commit. An entry whose paths changed since the
 ## Manager and routing
 
 - **What:** the Tech Lead agent sizes a change (tier S, M, L), briefs coders, coordinates review and QA.
-- **Backend:** `plugins/leo-agentic-manager-entry/agents/leo-agentic-manager-entry.md`, `plugins/leo-repo-shared/skills/leo-repo-management-assign-issue`, `plugins/leo-repo-shared/skills/leo-repo-management-routing`, `plugins/leo-repo-shared/skills/leo-agentic-manager-entry-manager-onboard`.
-- **Specs:** `plugins/leo-repo-shared/skills/leo-repo-management-assign-issue/eval`, `plugins/leo-repo-shared/skills/leo-agentic-manager-entry-manager-onboard/eval`.
+- **Backend:** `plugins/leo-manager-entry/agents/leo-manager-entry.md`, `plugins/leo-repo-shared/skills/leo-assign-issue`, `plugins/leo-repo-shared/skills/leo-routing`, `plugins/leo-repo-shared/skills/leo-manager-entry-manager-onboard`.
+- **Specs:** `plugins/leo-repo-shared/skills/leo-assign-issue/eval`, `plugins/leo-repo-shared/skills/leo-manager-entry-manager-onboard/eval`.
 - **Terms:** tier S/M/L: change size that decides how much planning and review it gets.
-- **Entry points:** `plugins/leo-agentic-manager-entry/agents/leo-agentic-manager-entry.md`, `plugins/leo-repo-shared/skills/leo-repo-management-routing/SKILL.md`.
+- **Entry points:** `plugins/leo-manager-entry/agents/leo-manager-entry.md`, `plugins/leo-repo-shared/skills/leo-routing/SKILL.md`.
 - **Verified:** 5103afb8 (uncommitted changes on top) · 2026-12-08 · confidence medium
 
 ## Product team
 
 - **What:** PM, design and engineering roles: idea to PRD to tracker issues, canvas specs, prototypes, frontend and backend code, and their reviewers. Product roles report to the lead that dispatches them and never hand work to each other directly.
-- **Backend:** `plugins/leo-agentic-manager-product/agents/*` (leo-ux-researcher, leo-pm-reviewer, leo-ui-designer, leo-ui-designer-reviewer, leo-ui-designer-prototype-builder, leo-ui-designer-prototype-reviewer, leo-eng, leo-eng-reviewer), `plugins/leo-agentic-manager-product/skills/*` (31 skills: `leo-product-pm-*`, `leo-product-design-*`, `leo-product-eng-*`).
+- **Backend:** `plugins/leo-agentic-manager-product/agents/*` (leo-ux-researcher, leo-pm-reviewer, leo-ui-designer, leo-ui-designer-reviewer, leo-prototype-builder, leo-prototype-reviewer, leo-eng, leo-eng-reviewer), `plugins/leo-agentic-manager-product/skills/*` (31 skills: `leo-product-pm-*`, `leo-product-design-*`, `leo-product-eng-*`).
 - **Specs:** `plugins/leo-agentic-manager-product/evals`.
 - **Terms:** hand: a role bot; sidecar review: review that oversees work without being downstream of it.
 - **Entry points:** `plugins/leo-agentic-manager-product/agents/leo-ux-researcher.md`, `plugins/leo-agentic-manager-product/skills/leo-agentic-manager-product-eng-coder-spec-driven/SKILL.md`.
@@ -86,7 +86,7 @@ Each entry is verified at its own commit. An entry whose paths changed since the
 - **Backend:** `plugins/leo-repo-prod-ops/skills/*` (6 skills).
 - **Integrations:** Sentry, Dependabot, the support inbox.
 - **Terms:** umbrella PR: one PR with one sub-PR per fix; hotfix: a fix branched from the Base branch, needs an `Integration branch` key.
-- **Entry points:** `plugins/leo-repo-prod-ops/skills/leo-repo-prod-ops-prod-error-triage/SKILL.md`, `plugins/leo-agentic-platform/skills/leo-agentic-platform-hotfix/SKILL.md`.
+- **Entry points:** `plugins/leo-repo-prod-ops/skills/leo-prod-error-triage/SKILL.md`, `plugins/leo-agentic-platform/skills/leo-agentic-platform-hotfix/SKILL.md`.
 - **Verified:** 61ff795d · 2026-12-08 · confidence medium
 
 ## QA and security sign-off
@@ -120,7 +120,7 @@ Each entry is verified at its own commit. An entry whose paths changed since the
 
 - **What:** helpers outside the role hierarchy: feature map, dev servers, what's next, impersonating a role. Handoff, team messages and slides artifacts live in `leo-comms`.
 - **Backend:** `plugins/leo-repo-shared/skills/*` (7 skills, including impersonating a role), `plugins/leo-repo-shared/skills/*` (3 skills).
-- **Entry points:** `plugins/leo-repo-shared/skills/leo-repo-shared-feature-map/SKILL.md`, `plugins/leo-repo-shared/skills/leo-repo-shared-create-slides-artifact/SKILL.md`.
+- **Entry points:** `plugins/leo-repo-shared/skills/leo-feature-map/SKILL.md`, `plugins/leo-repo-shared/skills/leo-create-slides-artifact/SKILL.md`.
 - **Verified:** 61ff795d · 2026-12-08 · confidence medium
 
 ## Personal copy
@@ -134,17 +134,17 @@ Each entry is verified at its own commit. An entry whose paths changed since the
 ## Visual design (foundations, web, slides and review)
 
 - **What:** the visual foundations every surface shares (hierarchy, spacing, surfaces, color, typography) plus web design rules for landing, pricing, docs, blog and portfolio (surface modes, macrostructure, material inventory, tiered gates, anti-defaults; principles rewritten from Hallmark, Taste, Anthropic frontend-design and Impeccable with NOTICE attribution) and slide design rules for decks (sequence, action titles, diagrams, pacing, facts-only lint; baseline references moved from leo-comms, mechanisms rewritten from huashu-design), as a library extracted from leo-product; UI design stays in leo-product and comms keeps audience, message and artifact mechanics. The parallel visual reviewer judges web and slide output in a fresh context (modes before scoring, concept veto, detector taxonomy, seven-dimension critique); web and slide output is never self-scored.
-- **Backend:** `plugins/leo-repo-visual/skills/*` (7 skills: `leo-repo-visual-foundations-rules`, `leo-repo-visual-color-rules`, `leo-repo-visual-typography-rules`, `leo-repo-visual-web-design-rules`, `leo-repo-visual-slide-design-rules`, `leo-repo-visual-reviewer-critique-review`, `leo-repo-visual-init-design-context`).
+- **Backend:** `plugins/leo-repo-visual/skills/*` (7 skills: `leo-foundations-rules`, `leo-color-rules`, `leo-typography-rules`, `leo-web-design-rules`, `leo-slide-design-rules`, `leo-visual-critique-review`, `leo-repo-visual-init-design-context`).
 - **Specs:** `plugins/leo-repo-visual/evals`.
-- **Entry points:** `plugins/leo-repo-visual/README.md`, `plugins/leo-repo-visual/skills/leo-repo-visual-foundations-rules/SKILL.md`, `plugins/leo-repo-visual/skills/leo-repo-visual-web-design-rules/SKILL.md`, `plugins/leo-repo-visual/skills/leo-repo-visual-slide-design-rules/SKILL.md`, `plugins/leo-repo-visual/skills/leo-repo-visual-reviewer-critique-review/SKILL.md`, `plugins/leo-repo-visual/skills/leo-repo-visual-init-design-context/SKILL.md`.
+- **Entry points:** `plugins/leo-repo-visual/README.md`, `plugins/leo-repo-visual/skills/leo-foundations-rules/SKILL.md`, `plugins/leo-repo-visual/skills/leo-web-design-rules/SKILL.md`, `plugins/leo-repo-visual/skills/leo-slide-design-rules/SKILL.md`, `plugins/leo-repo-visual/skills/leo-visual-critique-review/SKILL.md`, `plugins/leo-repo-visual/skills/leo-repo-visual-init-design-context/SKILL.md`.
 - **Verified:** 2026-12-12 · confidence medium
 
 ## Router, registry and personal preferences
 
 - **What:** how the plugins compose: a module is a plugin that refers only to itself; every plugin depends only on the router, whose registry table defines each dependency alias and which holds the repo vocabulary; and the owner's personal working preferences.
-- **Backend:** `plugins/leo-agentic-manager-entry/skills/leo-agentic-manager-entry/SKILL.md`, `plugins/leo-repo-admin/skills/leo-repo-admin-preferences/SKILL.md`.
-- **Terms:** module: a plugin; dependency alias: a name for something in another module, defined only in the entry's registry table (`references/registry.md`); entry: what each module provides and depends on (the `leo-agentic-manager-entry` plugin); direct report: a role the tech lead delegates to (the product roles, QA, Security, the platform manager, the product maintainer, DevEx, the Librarian).
-- **Entry points:** `plugins/leo-agentic-manager-entry/skills/leo-agentic-manager-entry/SKILL.md`, `ARCHITECTURE.md` (Entry and registry).
+- **Backend:** `plugins/leo-manager-entry/skills/leo-manager-entry/SKILL.md`, `plugins/leo-repo-admin/skills/leo-preferences/SKILL.md`.
+- **Terms:** module: a plugin; dependency alias: a name for something in another module, defined only in the entry's registry table (`references/registry.md`); entry: what each module provides and depends on (the `leo-manager-entry` plugin); direct report: a role the tech lead delegates to (the product roles, QA, Security, the platform manager, the product maintainer, DevEx, the Librarian).
+- **Entry points:** `plugins/leo-manager-entry/skills/leo-manager-entry/SKILL.md`, `ARCHITECTURE.md` (Entry and registry).
 - **Verified:** not yet verified
 
 ## Shared

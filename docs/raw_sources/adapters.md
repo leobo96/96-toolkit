@@ -1,9 +1,9 @@
-# Ports and adapters (`leo-agentic-manager-entry` + `leo-repo-adapters`)
+# Ports and adapters (`leo-manager-entry` + `leo-repo-adapters`)
 
 How a skill reaches an outside tool (issue tracker, support inbox, error monitor) without naming the vendor or its CLI. The adapter is a library, not an agent: it translates a port operation to a command and holds no judgement, brief or report; the orchestrator is its only caller when roles are dispatched.
 
 ## The idea
-`leo-agentic-manager-entry` hosts the ports and is independent: it depends on no module and names none. The registry in `leo-agentic-manager-entry` only points callers at it; the vendor is injected by the repo's vocabulary key.
+`leo-manager-entry` hosts the ports and is independent: it depends on no module and names none. The registry in `leo-manager-entry` only points callers at it; the vendor is injected by the repo's vocabulary key.
 
 - A **port** is a vendor-neutral set of operations, such as `tracker`: get-issue, list-issues, save-issue, save-comment and so on. A skill says "the `tracker` dependency" and uses those operation names.
 - An **adapter** binds one port to one product's CLI or script (Linear for `tracker`, Sentry for `error-monitor`, `fin` for `support-inbox`); every current adapter is CLI-first. The adapter is the only place command names, connection steps and vendor quirks live. If a future adapter ever binds MCP tools instead, those names live there too.
@@ -11,8 +11,8 @@ How a skill reaches an outside tool (issue tracker, support inbox, error monitor
 
 ## How a call resolves
 1. A role skill says "the `tracker` dependency" (a capability alias, optional).
-2. The registry row for `tracker` names the plugin `leo-agentic-manager-entry` (the registry never names a skill for a capability).
-3. The registry in `leo-agentic-manager-entry` has a `## Provides` table that maps `tracker` to the port skill `leo-adapters-tracker`.
+2. The registry row for `tracker` names the plugin `leo-manager-entry` (the registry never names a skill for a capability).
+3. The registry in `leo-manager-entry` has a `## Provides` table that maps `tracker` to the port skill `leo-adapters-tracker`.
 4. The port skill lists the operations and a table "`Tracker` value to adapter skill". It reads the repo's `Tracker` key straight from the repo's vocabulary (CLAUDE.md `Repo values`), so the plugin needs no other module.
 5. The adapter skill (for example `leo-repo-adapters-linear`) maps each operation to a tool and carries `allowed-tools` for the read-only ones.
 
@@ -36,7 +36,7 @@ If no adapter is bound (key unset, vendor not listed, plugin not installed), the
 
 ## Add a new port
 1. Add a capability row to the registry (`registry.md`): `| <alias> | capability | leo-repo-adapters | - | optional |`.
-2. Add a `## Provides` row in `leo-agentic-manager-entry`'s registry mapping the alias to the new port skill.
+2. Add a `## Provides` row in `leo-manager-entry`'s registry mapping the alias to the new port skill.
 3. Write the port skill (operations table with read or write kind, adapter table, fallback line) and at least one adapter.
 4. Make a caller use "the `<alias>` dependency"; never name an MCP tool outside `leo-adapters`.
 
@@ -45,10 +45,10 @@ If no adapter is bound (key unset, vendor not listed, plugin not installed), the
 - The vendor conventions inside role skills (issue body format, wiki structure) are product method, not adapter content.
 
 ## Who calls an adapter
-- When roles are dispatched, only the orchestrator (`leo-agentic-manager-entry`) calls the adapters. It reads what the task needs through the port and puts it in an `Outside data` section of the brief; the role returns the changes it wants under `Outside requests` in its report; the orchestrator applies them and ends its report with an `Outside writes` log.
+- When roles are dispatched, only the orchestrator (`leo-manager-entry`) calls the adapters. It reads what the task needs through the port and puts it in an `Outside data` section of the brief; the role returns the changes it wants under `Outside requests` in its report; the orchestrator applies them and ends its report with an `Outside writes` log.
 - The person is asked, naming the requesting agent, before a delete, more than 5 changes in one run, a target the brief did not name, or a port with no adapter.
 - A skill run directly by the person in the main session still calls the port itself, as in "How a call resolves" above.
 - Role agents and role skills carry no outside tool; test `tests/cases/36-outside-requests.sh` enforces it. The rule is in the entry's `references/outside-requests.md`.
-- Agent permissions: roles hold no outside tool. Agents without the browser carry `disallowedTools: mcp__*`; agents that list the browser (`mcp__claude-in-chrome__*`) list no other MCP server, since the deny would block the browser. `leo-agentic-manager-entry`'s `tools:` line likewise carries only the browser MCP — adapters are reached through Bash plus the adapter skill's read-only `allowed-tools`, and writes prompt. Test case 36 enforces this shape, including that any future MCP-bound adapter's server appears in `leo-ctpo`'s tools line.
+- Agent permissions: roles hold no outside tool. Agents without the browser carry `disallowedTools: mcp__*`; agents that list the browser (`mcp__claude-in-chrome__*`) list no other MCP server, since the deny would block the browser. `leo-manager-entry`'s `tools:` line likewise carries only the browser MCP — adapters are reached through Bash plus the adapter skill's read-only `allowed-tools`, and writes prompt. Test case 36 enforces this shape, including that any future MCP-bound adapter's server appears in `leo-ctpo`'s tools line.
 
 - All current adapters are CLI-first (`linear`, `sentry-cli`, `fin`, `ctx7`, REST scripts in the adapter's `scripts/`); vendor MCP servers can be denied access (Sentry 403), the CLIs use the developer's own login.

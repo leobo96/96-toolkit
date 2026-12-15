@@ -116,7 +116,7 @@
       "lane": "product-operate",
       "col": 0,
       "type": "backend",
-      "label": "leo-repo-dev-ex-analytics-tracking-audit",
+      "label": "leo-analytics-tracking-audit",
       "sublabel": "Scorecard 0-10, gaps",
       "width": 185
     },
@@ -125,7 +125,7 @@
       "lane": "product-operate",
       "col": 1,
       "type": "backend",
-      "label": "leo-repo-prod-ops-write-support-articles",
+      "label": "leo-write-support-articles",
       "sublabel": "AI inbox deflection",
       "width": 171
     },

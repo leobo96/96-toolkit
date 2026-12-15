@@ -56,7 +56,7 @@ sequenceDiagram
 
 The lookup table is `plugins/leo-registry/skills/leo-registry/references/registry.md`.
 
-If the brief does not name the skill, the worker does not guess. It skips that step and says so in its report. The rule lives in `leo-repo-management-agent-behavior-rules/references/subagents.md`.
+If the brief does not name the skill, the worker does not guess. It skips that step and says so in its report. The rule lives in `leo-agent-behavior-rules/references/subagents.md`.
 
 ## 4. Example: a feature end to end
 

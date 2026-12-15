@@ -6,3 +6,8 @@
 - **Related-test command:** bash tests/run.sh
 - **Typecheck command:** n/a - no typechecked code
 - **CI wait policy:** advisory
+
+## Skill naming
+
+- Skill names are `leo-<skill-name>`, not `leo-<plugin-name>-<skill-name>`.
+- One skill per folder; plugin membership is declared by location, not by name prefix.

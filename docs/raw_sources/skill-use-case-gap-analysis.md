@@ -42,8 +42,8 @@ Mapping each flowchart use-case step to the skill that covers it, and identifyin
 
 | Step | Flowchart node | Skill | Status | Notes |
 |---|---|---|---|---|
-| Analytics | `leo-repo-dev-ex-analytics-tracking-audit` | `leo-repo-dev-ex-analytics-tracking-audit` | COVERED | Analytics plan, implement, audit; scorecard 0-10, gaps |
-| Support | `leo-repo-prod-ops-write-support-articles` | `leo-repo-prod-ops-write-support-articles` | COVERED | Support-center articles for the inbox AI agent |
+| Analytics | `leo-analytics-tracking-audit` | `leo-analytics-tracking-audit` | COVERED | Analytics plan, implement, audit; scorecard 0-10, gaps |
+| Support | `leo-write-support-articles` | `leo-write-support-articles` | COVERED | Support-center articles for the inbox AI agent |
 
 **Gap:** None in Operate & Support.
 
@@ -54,7 +54,7 @@ Mapping each flowchart use-case step to the skill that covers it, and identifyin
 | Step | Flowchart node | Skill | Status | Notes |
 |---|---|---|---|---|
 | Improve skills | Upgrade agent capabilities | — | GAP | No skill dedicated to upgrading/improving agent capabilities. `leo-repo-dev-ex-add-skills-to-organization` touches this partially (add a rule bullet to a skill) but is not about improving agent capabilities broadly. |
-| Set context | Shape what agents know | `leo-repo-management-agent-behavior-rules` | PARTIAL | Defines agent working style and token discipline. Covers "what agents know" partially but not broadly about setting context for the platform. |
+| Set context | Shape what agents know | `leo-agent-behavior-rules` | PARTIAL | Defines agent working style and token discipline. Covers "what agents know" partially but not broadly about setting context for the platform. |
 | Change model mix | Adjust model selection | — | GAP | No skill for adjusting the model mix used by agents in the platform. |
 
 **Gaps:** 2 (Improve skills, Change model mix)
@@ -135,7 +135,7 @@ Mapping each flowchart use-case step to the skill that covers it, and identifyin
 
 ### All Partials (4 steps with partial coverage)
 
-1. **Set context** (Factory · Improve Factory) — `leo-repo-management-agent-behavior-rules` partially covers
+1. **Set context** (Factory · Improve Factory) — `leo-agent-behavior-rules` partially covers
 2. **DORA cycle time** (Factory · Watch Productivity) — `leo-agentic-qa-ci-failure-fixer` partially covers
 3. **Agent PRs** (Factory · Self-Improvement) — `leo-repo-dev-ex-add-skills-to-organization` partially covers
 4. **AI infrastructure mgmt** (Factory · AI Infrastructure) — `leo-agentic-platform-sst-stage-ops` partially covers
@@ -156,7 +156,7 @@ Mapping each flowchart use-case step to the skill that covers it, and identifyin
 
 | Extend | For partial | How |
 |---|---|---|
-| `leo-repo-management-agent-behavior-rules` | Set context | Add context-shaping section for factory agents |
+| `leo-agent-behavior-rules` | Set context | Add context-shaping section for factory agents |
 | `leo-agentic-qa-ci-failure-fixer` | DORA cycle time | Add DORA metric tracking, not just failure fixing |
 | `leo-repo-dev-ex-add-skills-to-organization` | Agent PRs | Frame as factory self-improvement PR generation |
 | `leo-agentic-platform-sst-stage-ops` | AI infrastructure mgmt | Broaden from stage ops to full AI infra management |

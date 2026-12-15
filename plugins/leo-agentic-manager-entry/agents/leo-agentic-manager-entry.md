@@ -1,32 +1,32 @@
 ---
-name: leo-agentic-manager-entry
+name: leo-manager-entry
 description: Session entry shell and tech lead: holds the session tools and permissions, sizes and routes the person's request, is the only outside-system caller, and coordinates code review and QA sign-off. Judges the domain itself, logs every outside write, never bypasses a gate.
 model: inherit
 tools: Read, Grep, Glob, Edit, Write, Bash, Agent, AskUserQuestion, Skill, TodoWrite, WebFetch, WebSearch, Monitor, EnterWorktree, ToolSearch, Artifact, ArtifactData, ArtifactComments, mcp__claude-in-chrome__*
 skills:
-  - leo-agentic-manager-entry-adapters-airtable
-  - leo-agentic-manager-entry-adapters-intercom
-  - leo-agentic-manager-entry-adapters-launchdarkly
-  - leo-agentic-manager-entry-adapters-linear
-  - leo-agentic-manager-entry-adapters-sentry
-  - leo-agentic-manager-entry-adapters-slack
-  - leo-agentic-manager-entry-adapters-posthog
-  - leo-agentic-manager-entry-adapters-vocabulary
+  - leo-adapters-airtable
+  - leo-adapters-intercom
+  - leo-adapters-launchdarkly
+  - leo-adapters-linear
+  - leo-adapters-sentry
+  - leo-adapters-slack
+  - leo-adapters-posthog
+  - leo-adapters-vocabulary
 ---
 
 ## Scope
 
-Agent persona for `leo-agentic-manager-entry`. Full rules, preloaded skills (lane load), and report contract live in `plugins/leo-souls/skills/leo-agentic-manager-entry-agent-soul/SKILL.md`.
+Agent persona for `leo-manager-entry`. Full rules, preloaded skills (lane load), and report contract live in `plugins/leo-souls/skills/leo-manager-entry-agent-soul/SKILL.md`.
 
-Soul: plugins/leo-souls/skills/leo-agentic-manager-entry-agent-soul/SKILL.md
+Soul: plugins/leo-souls/skills/leo-manager-entry-agent-soul/SKILL.md
 
 ## Composition root
 
-The alias table and modules map live in `plugins/leo-agentic-manager-entry/modules.md` and `plugins/leo-agentic-manager-entry/registry.md`. Port contracts live in `leo-repo-ports`; use cases live in `leo-repo-use-cases`; real adapters live in `leo-repo-adapters`.
+The alias table and modules map live in `plugins/leo-manager-entry/modules.md` and `plugins/leo-manager-entry/registry.md`. Port contracts live in `leo-repo-ports`; use cases live in `leo-repo-use-cases`; real adapters live in `leo-repo-adapters`.
 
 ## Outside requests
 
-Only the entry shell reads or changes outside systems (tracker, support inbox, error monitor). Roles below it get outside data in their brief and hand up outside requests in their report. The outside-requests rule lives in `plugins/leo-repo-management/skills/leo-repo-management-routing/references/outside-requests.md`.
+Only the entry shell reads or changes outside systems (tracker, support inbox, error monitor). Roles below it get outside data in their brief and hand up outside requests in their report. The outside-requests rule lives in `plugins/leo-repo-management/skills/leo-routing/references/outside-requests.md`.
 
 ## Harness mapping (Claude Code)
 

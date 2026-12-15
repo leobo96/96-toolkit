@@ -80,13 +80,13 @@
     {
       "name": "leo-template-agentic-ui-designer",
       "source": "./plugins/leo-template-agentic-ui-designer",
-      "description": "UI designer team: leo-template-agentic-ui-design-builder (canvas specs, motion, prototypes, journeys, UX, copy) and leo-template-agentic-ui-design-reviewer (adversarial critique, scoring, design-system completeness). Capability skills live in leo-repo-ui-design.",
+      "description": "UI designer team: leo-ui-design-builder (canvas specs, motion, prototypes, journeys, UX, copy) and leo-ui-design-reviewer (adversarial critique, scoring, design-system completeness). Capability skills live in leo-repo-ui-design.",
       "version": "0.1.0"
     },
     {
       "name": "leo-repo-management",
       "source": "./plugins/leo-repo-management",
-      "description": "Management skills: issue assignment (leo-repo-management-assign-issue), role impersonation (leo-repo-management-impersonate-role), routing (leo-repo-management-routing), agent behavior rules (leo-repo-management-agent-behavior-rules).",
+      "description": "Management skills: issue assignment (leo-assign-issue), role impersonation (leo-impersonate-role), routing (leo-routing), agent behavior rules (leo-agent-behavior-rules).",
       "version": "0.1.0"
     },
     {

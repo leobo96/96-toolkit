@@ -6,7 +6,7 @@ A module is a plugin, of one of three kinds, declared in its heading. A **role**
 
 Admin skills for the plugin owner: user-invoked commands (hotfix, ship, promote, backport and more, each with disable-model-invocation: true) and the owner's personal working preferences.
 
-- skill `leo-repo-admin-preferences`
+- skill `leo-preferences`
 
 Depends on: none
 
@@ -14,10 +14,10 @@ Depends on: none
 
 Communication skills: write a handoff note for a human teammate, draft team-channel messages and transactional email copy, and build slide decks as Claude artifacts (audience, message and artifact mechanics; slide design itself is consumed through the `slide-design` dependency).
 
-- skill `leo-repo-shared-create-slides-artifact`
-- skill `leo-repo-shared-decision-artifact`
-- skill `leo-repo-shared-handoff`
-- skill `leo-repo-shared-write-team-messages`
+- skill `leo-create-slides-artifact`
+- skill `leo-decision-artifact`
+- skill `leo-handoff`
+- skill `leo-write-team-messages`
 
 Depends on: none
 
@@ -37,12 +37,12 @@ DevEx skills: improve agent capabilities, set context, change model mix, codebas
 - agent `leo-dev-ex-reviewer`
 - agent `leo-dev-ex`
 - skill `leo-repo-dev-ex-add-skills-to-organization`
-- skill `leo-repo-dev-ex-analytics-tracking-audit`
-- skill `leo-repo-dev-ex-command-to-skill-alias`
-- skill `leo-repo-dev-ex-cut-text`
+- skill `leo-analytics-tracking-audit`
+- skill `leo-command-to-skill-alias`
+- skill `leo-cut-text`
 - skill `leo-repo-dev-ex-find-enforcement-opportunities`
-- skill `leo-repo-dev-ex-monorepo-health-check`
-- skill `leo-repo-dev-ex-repo-declutter-cleanup`
+- skill `leo-monorepo-health-check`
+- skill `leo-repo-declutter-cleanup`
 - skill `leo-repo-dev-ex-session-prompt-audit`
 
 Depends on: none
@@ -85,12 +85,12 @@ Depends on: none
 
 Product operate & support skills: support articles, error tracker triage, Dependabot, inbox and PR-comment triage — codebase-wide audits and cleanups.
 
-- skill `leo-repo-prod-ops-nonprod-error-triage`
-- skill `leo-repo-prod-ops-prod-error-triage`
+- skill `leo-nonprod-error-triage`
+- skill `leo-prod-error-triage`
 - skill `leo-repo-prod-ops-triage-dependabot`
 - skill `leo-repo-prod-ops-triage-inbox`
 - skill `leo-repo-prod-ops-triage-pr-comments`
-- skill `leo-repo-prod-ops-write-support-articles`
+- skill `leo-write-support-articles`
 
 Depends on: none
 
@@ -138,23 +138,23 @@ Depends on: none
 UI design as a library: design-system rules, tokens, components and contracts, canvas specs, UI copy, motion, prototypes, user-journey flows, UX rules and the adversarial critique review for screens, flows and prototypes.
 
 - skill `leo-repo-ui-design`
-- skill `leo-repo-ui-design-canvas-spec`
-- skill `leo-repo-ui-design-design-system-agents-md`
-- skill `leo-repo-ui-design-design-system-cmp-checks`
-- skill `leo-repo-ui-design-design-system-components`
-- skill `leo-repo-ui-design-design-system-contracts`
-- skill `leo-repo-ui-design-design-system-decision-map`
-- skill `leo-repo-ui-design-design-system-harness`
-- skill `leo-repo-ui-design-design-system-rules`
-- skill `leo-repo-ui-design-design-system-templates`
-- skill `leo-repo-ui-design-design-system-tokens`
-- skill `leo-repo-ui-design-design-system-triage`
-- skill `leo-repo-ui-design-reviewer-critique-review`
-- skill `leo-repo-ui-design-ui-copy-rules`
-- skill `leo-repo-ui-design-ui-motion-rules`
-- skill `leo-repo-ui-design-ui-prototype-design`
-- skill `leo-repo-ui-design-user-journey-flow-design`
-- skill `leo-repo-ui-design-ux-rules`
+- skill `leo-canvas-spec`
+- skill `leo-design-system-agents-md`
+- skill `leo-design-system-cmp-checks`
+- skill `leo-design-system-components`
+- skill `leo-design-system-contracts`
+- skill `leo-design-system-decision-map`
+- skill `leo-design-system-harness`
+- skill `leo-design-system-rules`
+- skill `leo-design-system-templates`
+- skill `leo-design-system-tokens`
+- skill `leo-design-system-triage`
+- skill `leo-ui-critique-review`
+- skill `leo-ui-copy-rules`
+- skill `leo-ui-motion-rules`
+- skill `leo-ui-prototype-design`
+- skill `leo-user-journey-flow-design`
+- skill `leo-ux-rules`
 
 Depends on: none
 
@@ -162,12 +162,12 @@ Depends on: none
 
 Visual design shared by every surface, as a library: visual foundations (hierarchy, spacing, surfaces, icons), color rules (OKLCH, contrast, dark mode), typography rules (type scale, leading, fonts), web design rules (surface modes, macrostructure, gates for landing/pricing/docs/blog/portfolio) and slide design rules (sequence, action titles, diagrams, pacing, facts-only lint for decks) and the parallel visual reviewer that is the shared visual critique base for every surface (modes Persuade/Read/Experience/Operate declared before scoring, detector taxonomy, seven-dimension critique); product review potentiates it with an Operate lens in leo-product, and the DESIGN.md init skill that records a project's visual identity layer from its real code.
 
-- skill `leo-repo-visual-foundations-rules`
-- skill `leo-repo-visual-color-rules`
-- skill `leo-repo-visual-typography-rules`
-- skill `leo-repo-visual-web-design-rules`
-- skill `leo-repo-visual-slide-design-rules`
-- skill `leo-repo-visual-reviewer-critique-review`
+- skill `leo-foundations-rules`
+- skill `leo-color-rules`
+- skill `leo-typography-rules`
+- skill `leo-web-design-rules`
+- skill `leo-slide-design-rules`
+- skill `leo-visual-critique-review`
 - skill `leo-repo-visual-init-design-context`
 
 Depends on: none
@@ -190,15 +190,15 @@ Depends on: none
 
 Entry shell and tech lead: holds the session tools and permissions, sizes and routes the person's request, is the only outside-system caller, and coordinates code review and QA sign-off. Hosts adapter skills for outside systems; links to leo-repo-ports for port contracts and leo-repo-use-cases for use cases. The composition root (alias table and modules map) lives here.
 
-- agent `leo-agentic-manager-entry`
-- skill `leo-agentic-manager-entry`
-- skill `leo-agentic-manager-entry-adapters-airtable`
-- skill `leo-agentic-manager-entry-adapters-intercom`
-- skill `leo-agentic-manager-entry-adapters-launchdarkly`
-- skill `leo-agentic-manager-entry-adapters-linear`
-- skill `leo-agentic-manager-entry-adapters-sentry`
-- skill `leo-agentic-manager-entry-adapters-slack`
-- skill `leo-agentic-manager-entry-adapters-vocabulary`
+- agent `leo-manager-entry`
+- skill `leo-manager-entry`
+- skill `leo-adapters-airtable`
+- skill `leo-adapters-intercom`
+- skill `leo-adapters-launchdarkly`
+- skill `leo-adapters-linear`
+- skill `leo-adapters-sentry`
+- skill `leo-adapters-slack`
+- skill `leo-adapters-vocabulary`
 
 Depends on: leo-repo-ports (port contracts for tracker, support-inbox, error-monitor, library-docs, vocabulary, analytics), leo-repo-use-cases (use-case request routing), leo-repo-adapters (real adapters for outside systems)
 
@@ -206,39 +206,39 @@ Depends on: leo-repo-ports (port contracts for tracker, support-inbox, error-mon
 
 Port contracts for outside systems: tracker, support-inbox, error-monitor, library-docs, vocabulary and analytics. Defines vendor-neutral operations; the entry shell resolves each port through an adapter skill.
 
-- skill `leo-agentic-manager-entry-port-error-monitor`
-- skill `leo-agentic-manager-entry-port-library-docs`
-- skill `leo-agentic-manager-entry-port-support-inbox`
-- skill `leo-agentic-manager-entry-port-tracker`
-- skill `leo-agentic-manager-entry-port-vocabulary`
-- skill `leo-agentic-manager-entry-port-analytics`
+- skill `leo-port-error-monitor`
+- skill `leo-port-library-docs`
+- skill `leo-port-support-inbox`
+- skill `leo-port-tracker`
+- skill `leo-port-vocabulary`
+- skill `leo-port-analytics`
 
 Depends on: domain modules via alias resolution (registry.md)
 
-Used by: leo-agentic-manager-entry (entry shell calls its port contracts through adapter skills)
+Used by: leo-manager-entry (entry shell calls its port contracts through adapter skills)
 
 ## `leo-repo-use-cases` (library)
 
 Request-type use cases for the entry shell: add content, bugfix, create feature, docs consistency audit, refresh UI, refactor, umbrella PR ship, write docs, designer quality review. Routes each request type to the right domain role.
 
-- skill `leo-agentic-manager-entry-use-case-add-content`
-- skill `leo-agentic-manager-entry-use-case-bugfix`
-- skill `leo-agentic-manager-entry-use-case-create-feature`
-- skill `leo-agentic-manager-entry-use-case-designer-quality-review`
-- skill `leo-agentic-manager-entry-use-case-docs-consistency-audit`
-- skill `leo-agentic-manager-entry-use-case-refactor`
-- skill `leo-agentic-manager-entry-use-case-refresh-ui`
-- skill `leo-agentic-manager-entry-use-case-umbrella-pr-ship`
-- skill `leo-agentic-manager-entry-use-case-write-docs`
+- skill `leo-use-case-add-content`
+- skill `leo-use-case-bugfix`
+- skill `leo-use-case-create-feature`
+- skill `leo-use-case-designer-quality-review`
+- skill `leo-use-case-docs-consistency-audit`
+- skill `leo-use-case-refactor`
+- skill `leo-use-case-refresh-ui`
+- skill `leo-use-case-umbrella-pr-ship`
+- skill `leo-use-case-write-docs`
 
 Depends on: leo-repo-ports (ports for tracker, support-inbox, error-monitor, library-docs), leo-repo-product (designer, eng, QA, librarian roles)
 
-Used by: leo-agentic-manager-entry (entry shell routes request types through use cases)
+Used by: leo-manager-entry (entry shell routes request types through use cases)
 
 
 ## `leo-repo-adapters-vocabulary` (library)
 
-Adapter vocabulary for outside systems: adapter-specific concept keys (Linear project key, Sentry org slug, Intercom workspace id) that the repo binds to tools or values once, so each adapter skill works in any repo. Linked to leo-repo-adapters; leo-agentic-manager-entry remains the only caller of outside ports.
+Adapter vocabulary for outside systems: adapter-specific concept keys (Linear project key, Sentry org slug, Intercom workspace id) that the repo binds to tools or values once, so each adapter skill works in any repo. Linked to leo-repo-adapters; leo-manager-entry remains the only caller of outside ports.
 
 - skill `leo-repo-adapters-vocabulary`
 
@@ -255,7 +255,7 @@ Depends on: none
 
 ## `leo-repo-adapters` (library)
 
-Real adapter skills for outside systems: one adapter per product (Linear, Intercom, Sentry, LaunchDarkly, Slack, Airtable). Linked to leo-agentic-manager-entry; leo-agentic-manager-entry is the only caller.
+Real adapter skills for outside systems: one adapter per product (Linear, Intercom, Sentry, LaunchDarkly, Slack, Airtable). Linked to leo-manager-entry; leo-manager-entry is the only caller.
 
 - skill `leo-repo-adapters-airtable`
 - skill `leo-repo-adapters-intercom`
@@ -270,10 +270,10 @@ Depends on: none
 
 Shared rules and conventions that apply to every plugin: engineer roles, dev servers, feature map, what's next.
 
-- skill `leo-repo-shared-dev-servers`
+- skill `leo-dev-servers`
 - skill `leo-shared-engineer-roles`
-- skill `leo-repo-shared-feature-map`
-- skill `leo-repo-shared-whats-next`
+- skill `leo-feature-map`
+- skill `leo-whats-next`
 
 Depends on: none
 
@@ -281,10 +281,10 @@ Depends on: none
 
 Management skills: issue assignment, role impersonation, routing, agent behavior rules.
 
-- skill `leo-repo-management-assign-issue`
-- skill `leo-repo-management-agent-behavior-rules`
-- skill `leo-repo-management-impersonate-role`
-- skill `leo-repo-management-routing`
+- skill `leo-assign-issue`
+- skill `leo-agent-behavior-rules`
+- skill `leo-impersonate-role`
+- skill `leo-routing`
 
 Depends on: none
 
@@ -292,13 +292,13 @@ Depends on: none
 
 All agent personas — thin composition layers that load skill catalogues from domain plugins.
 
-- agent `leo-agentic-manager-entry`
+- agent `leo-manager-entry`
 - agent `leo-platform`
 - agent `leo-eng`
 - agent `leo-eng-reviewer`
 - agent `leo-ux-researcher`
-- agent `leo-ui-designer-prototype-builder`
-- agent `leo-ui-designer-prototype-reviewer`
+- agent `leo-prototype-builder`
+- agent `leo-prototype-reviewer`
 - agent `leo-pm-reviewer`
 - agent `leo-ui-designer-reviewer`
 - agent `leo-ui-designer`
@@ -306,11 +306,11 @@ All agent personas — thin composition layers that load skill catalogues from d
 - agent `leo-security`
 - agent `leo-copywriter-builder`
 - agent `leo-copywriter-reviewer`
-- agent `leo-agentic-librarian-builder`
-- agent `leo-agentic-librarian-reviewer`
-- agent `leo-agentic-visual-designer-visual-design-builder`
-- agent `leo-agentic-visual-designer-visual-design-reviewer`
-- agent `leo-template-agentic-ui-design-builder`
-- agent `leo-template-agentic-ui-design-reviewer`
+- agent `leo-librarian-builder`
+- agent `leo-librarian-reviewer`
+- agent `leo-visual-designer-visual-design-builder`
+- agent `leo-visual-designer-visual-design-reviewer`
+- agent `leo-ui-design-builder`
+- agent `leo-ui-design-reviewer`
 
 Depends on: none

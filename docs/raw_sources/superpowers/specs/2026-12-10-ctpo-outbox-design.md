@@ -32,7 +32,7 @@ Permissions for outside systems (Linear, Intercom, Sentry) are defined in two pl
 4. **Who is asked.** `leo-ctpo` decides ordinary requests (status move, comment, create or edit of an issue the brief named). The person is asked, with the requesting agent named, for unusual ones: any delete, a bulk set (more than 5 changes in one run), a target the brief did not name, or a port the repo has no adapter for.
 5. **Permissions.** Role agent files and role skills carry no `mcp__` tool and no `allowed-tools` for outside tools; only the adapter skills keep them, loaded by `leo-ctpo`. A test fails if a role agent or role skill names an outside tool.
 6. **Direct use.** Role skills describe the outside step by operation name. When `leo-ctpo` dispatched the agent, the step becomes a request; when the person runs the skill in the main session, the skill calls the port as it does today.
-7. **Who changes.** `leo-ctpo` (brief and apply steps, log format), the three role skills that use ports (`leo-agentic-manager-product-product-ux-research-create-tracker-issue`, `leo-agentic-manager-product-product-ux-research-prd-to-tracker-work`, `leo-repo-prod-ops-write-support-articles`), the report line in agents that use them, `docs/raw_sources/adapters.md`, and one test.
+7. **Who changes.** `leo-ctpo` (brief and apply steps, log format), the three role skills that use ports (`leo-agentic-manager-product-product-ux-research-create-tracker-issue`, `leo-agentic-manager-product-product-ux-research-prd-to-tracker-work`, `leo-write-support-articles`), the report line in agents that use them, `docs/raw_sources/adapters.md`, and one test.
 
 ## Constraints
 - Registry rules hold: role plugins name the port alias only; `leo-adapters` stays independent.

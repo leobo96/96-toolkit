@@ -1,13 +1,13 @@
-leo-shared	leo-repo-management-agent-behavior-rules	i need a big refactor of the whole auth module, just start	what is the capital of Portugal?
+leo-shared	leo-agent-behavior-rules	i need a big refactor of the whole auth module, just start	what is the capital of Portugal?
 leo-shared	leo-shared-engineer-roles	what is the difference between a product engineer and a platform engineer here?	write a bash one-liner that counts lines in all .ts files
 leo-registry	leo-registry-repo-concepts	what does the Base branch key mean in this repo's orchestrator section and where is it defined?	convert 72 Fahrenheit to Celsius
-leo-agentic-manager-entry	leo-repo-management-assign-issue	there are 5 issues from the tracker, size them and decide which role owns each	what does HTTP 418 mean?
+leo-manager-entry	leo-assign-issue	there are 5 issues from the tracker, size them and decide which role owns each	what does HTTP 418 mean?
 leo-dev-ex	leo-repo-dev-ex-add-skills-to-organization	i wrote a new skill, which plugin and role agent should own it?	write a haiku about the sea
-leo-dev-ex	leo-repo-dev-ex-analytics-tracking-audit	audit whether the tracking events for our signup flow actually work and reconcile	what is the boiling point of water at altitude?
-leo-dev-ex	leo-repo-dev-ex-command-to-skill-alias	convert the /leo-ship user command into a skill with an alias command	explain what a closure is in JavaScript
+leo-dev-ex	leo-analytics-tracking-audit	audit whether the tracking events for our signup flow actually work and reconcile	what is the boiling point of water at altitude?
+leo-dev-ex	leo-command-to-skill-alias	convert the /leo-ship user command into a skill with an alias command	explain what a closure is in JavaScript
 leo-dev-ex	leo-repo-dev-ex-find-enforcement-opportunities	which of our skill rules could be enforced by a Grit lint rule or a post-edit hook?	translate good morning into Italian
-leo-dev-ex	leo-repo-dev-ex-monorepo-health-check	run a monorepo health check: typecheck, lockfile conflicts, workspace exports	give me a recipe for pancakes
-leo-dev-ex	leo-repo-dev-ex-repo-declutter-cleanup	audit this repo for clutter and hygiene problems and propose cleanup batches	what year did the Berlin Wall fall?
+leo-dev-ex	leo-monorepo-health-check	run a monorepo health check: typecheck, lockfile conflicts, workspace exports	give me a recipe for pancakes
+leo-dev-ex	leo-repo-declutter-cleanup	audit this repo for clutter and hygiene problems and propose cleanup batches	what year did the Berlin Wall fall?
 leo-dev-ex	leo-repo-dev-ex-session-prompt-audit	audit my session logs for prompts I always answer the same way	sort the list [3,1,2] in Python
 leo-librarian	leo-agentic-librarian-curate-wiki	curate and refresh the repo's LLM wiki from its raw sources	who wrote Hamlet?
 leo-librarian	leo-agentic-librarian-docs-governance	audit that every doc we produced is saved in docs/raw_sources or .docs	how many days are in a leap year?
@@ -22,23 +22,23 @@ leo-platform	leo-agentic-platform-retarget-branch	my PR is CONFLICTING and needs
 leo-platform	leo-agentic-platform-satellite-app-linking	we are creating a new internal admin web app that the main app sends users to, set up addresses per stage	what is a palindrome?
 leo-platform	leo-agentic-platform-sst-stage-ops	this change removes a CloudFormation export, plan the two-wave removal	what is the square root of 144?
 leo-prod-ops	leo-agentic-platform-hotfix	prod is broken, I need a hotfix reaching production without waiting for the next promotion	tell me a joke about cats
-leo-prod-ops	leo-repo-prod-ops-nonprod-error-triage	triage the unresolved staging and dev error-monitoring issues before promotion	what is the largest planet?
-leo-prod-ops	leo-repo-prod-ops-prod-error-triage	triage the unresolved production Sentry issues ranked by user impact	spell necessary backwards
+leo-prod-ops	leo-nonprod-error-triage	triage the unresolved staging and dev error-monitoring issues before promotion	what is the largest planet?
+leo-prod-ops	leo-prod-error-triage	triage the unresolved production Sentry issues ranked by user impact	spell necessary backwards
 leo-prod-ops	leo-repo-prod-ops-triage-dependabot	triage the open Dependabot PRs with a verdict for each	what is the freezing point of water in Kelvin?
-leo-prod-ops	leo-repo-prod-ops-write-support-articles	write a support-center article so the inbox AI agent can auto-answer the recurring password-reset tickets	what is an adjective?
+leo-prod-ops	leo-write-support-articles	write a support-center article so the inbox AI agent can auto-answer the recurring password-reset tickets	what is an adjective?
 leo-product	leo-agentic-manager-product-design-canvas-spec	spec a canvas component for a pricing card before implementation: slots, props, variants	how many minutes are in a day?
-leo-visual	leo-repo-visual-color-rules	migrate our hex palette to OKLCH and check APCA contrast in dark mode	what is the capital of Japan?
+leo-visual	leo-color-rules	migrate our hex palette to OKLCH and check APCA contrast in dark mode	what is the capital of Japan?
 leo-product	leo-agentic-manager-product-design-reviewer-critique-review	give me a UI review and score of this checkout screen, is it ready?	what is 7 times 8?
-leo-visual	leo-repo-visual-typography-rules	pick a type scale and fix line length and leading for our blog text	name the days of the week in French
+leo-visual	leo-typography-rules	pick a type scale and fix line length and leading for our blog text	name the days of the week in French
 leo-product	leo-agentic-manager-product-design-ui-copy-rules	review the UI copy on this settings page and fix the tone, in Italian	what is the chemical symbol for gold?
 leo-product	leo-agentic-manager-product-design-ui-motion-rules	this drawer animation feels off, review easing, duration and reduced motion	what is a noun?
 leo-product	leo-agentic-manager-product-design-ui-prototype-design	prototype a dashboard page from these meeting notes with A/B/C variants to vote on	how far is the moon?
 leo-product	leo-agentic-manager-product-design-user-journey-flow-design	design the user journey flow for onboarding with states and edge cases before any code	what does CPU stand for?
 leo-product	leo-agentic-manager-product-design-ux-rules	review this add/edit/remove entity form for empty states, validation and destructive action patterns	who painted the Mona Lisa?
-leo-visual	leo-repo-visual-foundations-rules	this screen looks off, audit hierarchy, spacing and radii	how many continents are there?
-leo-visual	leo-repo-visual-web-design-rules	design a landing page and pricing page for our product, plus the docs and blog index	redesign the settings dashboard form and its empty states
-leo-visual	leo-repo-visual-slide-design-rules	design a slide deck for the quarterly review and restyle the handoff presentation	build a landing page with pricing and a blog index
-leo-visual	leo-repo-visual-reviewer-critique-review	critique our landing page, audit this slide deck, and score the visual layer of this settings dashboard	give the full product verdict on this dashboard: task completion, empty states and PRD completeness
+leo-visual	leo-foundations-rules	this screen looks off, audit hierarchy, spacing and radii	how many continents are there?
+leo-visual	leo-web-design-rules	design a landing page and pricing page for our product, plus the docs and blog index	redesign the settings dashboard form and its empty states
+leo-visual	leo-slide-design-rules	design a slide deck for the quarterly review and restyle the handoff presentation	build a landing page with pricing and a blog index
+leo-visual	leo-visual-critique-review	critique our landing page, audit this slide deck, and score the visual layer of this settings dashboard	give the full product verdict on this dashboard: task completion, empty states and PRD completeness
 leo-product	leo-agentic-manager-product-eng-app-routing-rules	add a new route with a layout guard in our TanStack Router code-based route tree	what is the opposite of hot?
 leo-product	leo-agentic-manager-product-eng-auth	implement email and password sign-in with two-factor using Better Auth	what is the currency of Canada?
 leo-product	leo-agentic-manager-product-eng-coder-spec-driven	implement a new endpoint that returns a customer's invoices; research first, write a spec, then implement and verify	how many legs does a spider have?
@@ -70,25 +70,25 @@ leo-qa	leo-agentic-qa-test-architecture-rules	restructure these vitest tests: ch
 leo-qa	leo-agentic-qa-test-suite-audit	our test suite is slow and flaky, audit it and speed up CI	what is the capital of Peru?
 leo-security	leo-agentic-security-pre-launch-sweep	do a security sweep before ship: ownership checks, headers, personal data in logs, dependencies	what is the opposite of big?
 leo-security	leo-agentic-security-sign-off	sign off this release for security before shipping to prod	how many sides does a hexagon have?
-leo-comms	leo-repo-shared-create-slides-artifact	make a slide deck about our Q3 results as a Claude artifact	what is the capital of Chile?
-leo-shared	leo-repo-shared-dev-servers	start the dev servers and Storybook for this worktree	what is 12 times 12?
-leo-shared	leo-repo-shared-feature-map	we are starting work in this repo, is there a feature map? map the codebase	what is the plural of leaf?
-leo-comms	leo-repo-shared-handoff	write a handoff note for a teammate taking over this work	what is the opposite of early?
-leo-agentic-manager-entry	leo-agentic-manager-entry-manager-onboard	the leo-agentic-manager-entry is stale, layer my personal orchestrator on this repo's	what is a rectangle with equal sides called?
-leo-shared	leo-repo-management-routing	size this change as tier S, M or L and brief the coders for it	what is the capital of Norway?
-leo-shared	leo-repo-shared-whats-next	what is next? where do things stand?	what is 20 percent of 50?
-leo-comms	leo-repo-shared-write-team-messages	draft a team-channel message announcing the release, for my approval before sending	what is the plural of foot?
-leo-admin	leo-repo-admin-preferences	check my personal preferences on whether to ask me for confirmation before this local command	what is the capital of Norway?
+leo-comms	leo-create-slides-artifact	make a slide deck about our Q3 results as a Claude artifact	what is the capital of Chile?
+leo-shared	leo-dev-servers	start the dev servers and Storybook for this worktree	what is 12 times 12?
+leo-shared	leo-feature-map	we are starting work in this repo, is there a feature map? map the codebase	what is the plural of leaf?
+leo-comms	leo-handoff	write a handoff note for a teammate taking over this work	what is the opposite of early?
+leo-manager-entry	leo-manager-entry-manager-onboard	the leo-manager-entry is stale, layer my personal orchestrator on this repo's	what is a rectangle with equal sides called?
+leo-shared	leo-routing	size this change as tier S, M or L and brief the coders for it	what is the capital of Norway?
+leo-shared	leo-whats-next	what is next? where do things stand?	what is 20 percent of 50?
+leo-comms	leo-write-team-messages	draft a team-channel message announcing the release, for my approval before sending	what is the plural of foot?
+leo-admin	leo-preferences	check my personal preferences on whether to ask me for confirmation before this local command	what is the capital of Norway?
 leo-registry	leo-registry	which agent or skill implements the engineering reviewer role here, and which plugin provides it?	what is the capital of Norway?
-leo-shared	leo-repo-management-impersonate-role	should I impersonate the coder role myself or spawn it as a subagent for this step?	what is the capital of Norway?
-leo-repo-adapters	leo-agentic-manager-entry-port-tracker	I need to read an issue and add a comment to it in our tracker without naming a vendor, which operations exist?	write a haiku about autumn
-leo-repo-adapters	leo-agentic-manager-entry-port-support-inbox	which operations can a skill use to search support conversations and read help-center articles?	convert 30 Celsius to Fahrenheit
-leo-repo-adapters	leo-agentic-manager-entry-port-error-monitor	which operations exist to search grouped errors and read one event from the error monitor?	what is the tallest mountain in Europe?
+leo-shared	leo-impersonate-role	should I impersonate the coder role myself or spawn it as a subagent for this step?	what is the capital of Norway?
+leo-repo-adapters	leo-port-tracker	I need to read an issue and add a comment to it in our tracker without naming a vendor, which operations exist?	write a haiku about autumn
+leo-repo-adapters	leo-port-support-inbox	which operations can a skill use to search support conversations and read help-center articles?	convert 30 Celsius to Fahrenheit
+leo-repo-adapters	leo-port-error-monitor	which operations exist to search grouped errors and read one event from the error monitor?	what is the tallest mountain in Europe?
 leo-repo-adapters	leo-repo-adapters-linear	our Tracker is Linear: how do I connect its CLI and which Linear command serves list-statuses?	translate good morning to Italian
 leo-repo-adapters	leo-repo-adapters-intercom	our Support inbox is Intercom: which Intercom command lists articles and what is not pre-approved?	what is 17 times 23?
 leo-repo-adapters	leo-repo-adapters-sentry	our Error monitoring is Sentry: which Sentry command serves search-issues and which call always prompts?	name three primary colors
 leo-repo-adapters	leo-repo-adapters-launchdarkly	I need to change a LaunchDarkly flag so it serves 10 to everybody: which script does it and why not a progressive rollout?	name the capital of Peru
-leo-repo-adapters	leo-agentic-manager-entry-port-library-docs	I need current Next.js docs before writing code: which commands resolve the library id and fetch the docs?	name the capital of Peru
+leo-repo-adapters	leo-port-library-docs	I need current Next.js docs before writing code: which commands resolve the library id and fetch the docs?	name the capital of Peru
 leo-repo-adapters	leo-repo-adapters-slack	I need to read a Slack thread and post a reply without the Slack MCP: which script and method serve it?	name the capital of Peru
 leo-repo-adapters	leo-repo-adapters-airtable	I need to list the records of an Airtable table without the Airtable MCP: which script and endpoint serve it?	name the capital of Peru
 leo-product	leo-agentic-manager-product-product-ux-research-init-product-context	initialize the PRODUCT.md context for this site before we redesign it - audience, surfaces and modes, proof ledger, anti-goals	review this landing page and score it, and rewrite the hero copy

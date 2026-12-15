@@ -19,8 +19,8 @@ The ten steps, in order:
 | 3. Visual-design completeness check | leo-ui-designer-reviewer | PRD + spec completeness bar | completeness verdict |
 | 4. Design canvas | leo-ui-designer | PRD + completeness verdict | canvas spec |
 | 5. Design canvas review | leo-ui-designer-reviewer | canvas spec | canvas audit report |
-| 6. Design prototype | leo-ui-designer-prototype-builder | canvas spec | interactive artifact + mechanics ledger |
-| 7. Design prototype review | leo-ui-designer-prototype-reviewer | artifact + ledger | usability scores + findings |
+| 6. Design prototype | leo-prototype-builder | canvas spec | interactive artifact + mechanics ledger |
+| 7. Design prototype review | leo-prototype-reviewer | artifact + ledger | usability scores + findings |
 | 8. Code | leo-eng | canvas spec + review verdicts | implemented code |
 | 9. Code review | leo-eng-reviewer | diff | convention audit + load-speed findings |
 | 10. Ship gate | QA → platform | code review verdict | release decision |

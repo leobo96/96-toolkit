@@ -78,14 +78,14 @@ Deleted or emptied: `leo-orchestrator-review`, `leo-orchestrator-plan` (replaced
 | leo-find-enforcement-opportunities | leo-repo-dev-ex-find-enforcement-opportunities |
 | leo-add-skills-to-organization | leo-repo-dev-ex-add-skills-to-organization |
 | leo-session-prompt-audit | leo-repo-dev-ex-session-prompt-audit |
-| leo-monorepo-health-check | leo-repo-dev-ex-monorepo-health-check |
-| leo-repo-declutter-cleanup | leo-repo-dev-ex-repo-declutter-cleanup |
-| leo-analytics-tracking-audit | leo-repo-dev-ex-analytics-tracking-audit |
+| leo-monorepo-health-check | leo-monorepo-health-check |
+| leo-repo-declutter-cleanup | leo-repo-declutter-cleanup |
+| leo-analytics-tracking-audit | leo-analytics-tracking-audit |
 | leo-hotfix | leo-agentic-platform-hotfix |
-| leo-prod-error-triage | leo-repo-prod-ops-prod-error-triage |
-| leo-nonprod-error-triage | leo-repo-prod-ops-nonprod-error-triage |
+| leo-prod-error-triage | leo-prod-error-triage |
+| leo-nonprod-error-triage | leo-nonprod-error-triage |
 | leo-triage-dependabot | leo-repo-prod-ops-triage-dependabot |
-| leo-write-support-articles | leo-repo-prod-ops-write-support-articles |
+| leo-write-support-articles | leo-write-support-articles |
 | leo-orchestrator-playbook-steps | leo-ctpo-manager-playbook |
 | leo-orchestrator-sync-personal | leo-ctpo-manager-onboard |
 | leo-skill-policy-exec-refactor | leo-dev-ex-skill-policy-exec-refactor |
@@ -94,7 +94,7 @@ Deleted or emptied: `leo-orchestrator-review`, `leo-orchestrator-plan` (replaced
 | leo-engineer-roles | leo-constitution-engineer-roles |
 | leo-superpowers-stand-ins | leo-constitution-superpowers-stand-ins |
 
-`leo-repo-dev-ex-command-to-skill-alias` stays in `leo-dev-ex` (not renamed).
+`leo-command-to-skill-alias` stays in `leo-dev-ex` (not renamed).
 
 ## What to touch per skill rename
 

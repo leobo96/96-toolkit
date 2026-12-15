@@ -74,7 +74,7 @@ A rule is **stated** when a skill carries the same rule in prose, **lint-only** 
 | Event | Matcher | Script | What it does | Stated in |
 |---|---|---|---|---|
 | SessionStart | `-` | `leo-prereqs.py` |  | hook-only |
-| SessionStart | `-` | `leo-session-preferences.sh` | SessionStart: inject the owner's personal preferences (leo-repo-admin-preferences) as context, | hook-only |
+| SessionStart | `-` | `leo-session-preferences.sh` | SessionStart: inject the owner's personal preferences (leo-preferences) as context, | hook-only |
 | PreToolUse | `Bash` | `leo-guard-worktree-rm.sh` | Worktrees hold huge node_modules; a foreground recursive delete times out. Require the background form (a segment ending in &). | hook-only |
 | PreToolUse | `Bash` | `leo-guard-git-footguns.sh` | Blocks blanket staging and git stash (206-file mis-push, lost untracked files). Quoted strings (commit messages) are ignored. | `../leo-repo-platform/skills/leo-agentic-platform-git-flow-release/SKILL.md` |
 | PreToolUse | `Bash` | `leo-guard-prod-curl-pkill.sh` | Asks before curl writes to prod hosts (regex in $LEO_PROD_HOST_PATTERN; unset = skip); denies (no prompt) pkill/killall by process name, sin | hook-only |
@@ -86,4 +86,4 @@ A rule is **stated** when a skill carries the same rule in prose, **lint-only** 
 | PostToolUse | `Write\|Edit` | `leo-prereqs.py` |  | hook-only |
 | PostToolUse | `Write\|Edit` | `leo-guard-new-suppression.sh` | Warns (never blocks) when a Write/Edit adds a lint or type suppression or a skipped test. | hook-only |
 | PostToolUse | `Bash` | `leo-report-push-sha.sh` | After a git push, surface the pushed commit's SHA and the CI lookup that avoids stale runs. | hook-only |
-| Stop | `-` | `leo-require-ask-user-question.sh` | Stop hook: when the turn ends on a question, a proposed next action ("Next:", "want me to") or a CI wait in prose, and AskUserQuestion was n | `../leo-repo-management/skills/leo-repo-management-agent-behavior-rules/SKILL.md` |
+| Stop | `-` | `leo-require-ask-user-question.sh` | Stop hook: when the turn ends on a question, a proposed next action ("Next:", "want me to") or a CI wait in prose, and AskUserQuestion was n | `../leo-repo-management/skills/leo-agent-behavior-rules/SKILL.md` |

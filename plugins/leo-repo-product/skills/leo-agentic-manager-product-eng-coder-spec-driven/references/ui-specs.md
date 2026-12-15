@@ -9,4 +9,4 @@
 ## Visual reference check
 
 - When the brief names a reference mockup or screenshot (image or URL), open the dev server at the affected page and viewport (desktop ≥901px, mobile ≤900px), then compare the rendered surface against the reference: layout grid and sidebar position, nav labels and active state, hero copy, card/border styling, category labels, inventory list format, theme toggle label, and every component the change touched. Report deviations as findings; fix what is within scope, and flag anything that needs a design decision.
-- If the repo has `leo-repo-visual:leo-repo-visual-reviewer-critique-review` available, prefer that skill for the visual review; otherwise do a manual check and note in the report what you could not exercise in a browser.
+- If the repo has `leo-repo-visual:leo-visual-critique-review` available, prefer that skill for the visual review; otherwise do a manual check and note in the report what you could not exercise in a browser.
