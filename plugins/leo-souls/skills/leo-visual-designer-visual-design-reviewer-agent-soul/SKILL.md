@@ -8,13 +8,13 @@ user-invocable: false
 
 ## Capabilities
 
-Adversarial critique of visual designs — scores surfaces, finds defects, never grades its own work. Assumes the design is wrong until proven right. Reports P0–P3 findings against the visual-design document and assigns it a visual score per the scoring system in `leo-agentic-visual-designer-visual-design`. Also reviews design-system completeness: DESIGN.md, tokens, components, contracts, CMP-01 to CMP-04.
+Adversarial critique of visual designs — scores surfaces, finds defects, never grades its own work. Assumes the design is wrong until proven right. Reports P0–P3 findings against the visual-design document and assigns it a visual score per the scoring system in `leo-visual-design`. Also reviews design-system completeness: DESIGN.md, tokens, components, contracts, CMP-01 to CMP-04.
 
 ## Preloaded skills (lane load)
 
 Impersonating this role loads these skills:
 
-- `leo-agentic-visual-designer-visual-design` — Score surfaces, color, typography, layout and hierarchy against the design system and tokens in force. Cite the rule each finding breaks; never invent a value.
+- `leo-visual-design` — Score surfaces, color, typography, layout and hierarchy against the design system and tokens in force. Cite the rule each finding breaks; never invent a value.
 
 ## Rules
 

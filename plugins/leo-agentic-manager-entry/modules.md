@@ -25,8 +25,8 @@ Depends on: none
 
 Copywriting skill catalogue: builder/reviewer split for personal-site copy and work notes. Domain skills consumed by copywriter agents in leo-agentic-souls.
 
-- skill `leo-agentic-copywriter-copy-builder`
-- skill `leo-agentic-copywriter-copy-reviewer`
+- skill `leo-copy-builder`
+- skill `leo-copy-reviewer`
 
 Depends on: none
 
@@ -58,7 +58,7 @@ Depends on: none (independent)
 Librarian skills: docs governance — every doc produced is saved in docs/raw_sources/ as the source of truth, and the curate-wiki process reads from raw_sources to keep the wiki updated. Builder/reviewer split: the builder drafts docs from raw sources, the reviewer audits them against governance rules.
 
 - skill `leo-agentic-librarian-curate-wiki`
-- skill `leo-agentic-librarian-docs-governance`
+- skill `leo-docs-governance`
 
 Depends on: none
 
@@ -67,17 +67,17 @@ Depends on: none
 Platform and release skills: SST stage ops, cloud infrastructure management, ship PRs, promotion PRs, git flow release, back-port, retarget branch, persisted schema migration — platform/release manager for prod deployments.
 
 - skill `leo-agentic-platform-backport`
-- skill `leo-agentic-platform-git-flow-release`
+- skill `leo-git-flow-release`
 - skill `leo-agentic-platform-hotfix`
-- skill `leo-agentic-platform-merge-gate`
-- skill `leo-agentic-platform-persisted-schema-migration`
-- skill `leo-agentic-platform-pr-hygiene-gate`
-- skill `leo-agentic-platform-preflight-checks`
+- skill `leo-merge-gate`
+- skill `leo-persisted-schema-migration`
+- skill `leo-pr-hygiene-gate`
+- skill `leo-preflight-checks`
 - skill `leo-agentic-platform-promote`
 - skill `leo-agentic-platform-retarget-branch`
-- skill `leo-agentic-platform-satellite-app-linking`
+- skill `leo-satellite-app-linking`
 - skill `leo-agentic-platform-ship`
-- skill `leo-agentic-platform-sst-stage-ops`
+- skill `leo-sst-stage-ops`
 
 Depends on: none
 
@@ -105,31 +105,31 @@ Product team skills: leo-ux-researcher (idea to PRD to tracker), leo-ui-designer
 - skill `leo-agentic-manager-product-design-ui-prototype-design`
 - skill `leo-agentic-manager-product-design-user-journey-flow-design`
 - skill `leo-agentic-manager-product-design-ux-rules`
-- skill `leo-agentic-manager-product-eng-app-routing-rules`
-- skill `leo-agentic-manager-product-eng-auth`
-- skill `leo-agentic-manager-product-eng-coder-spec-driven`
-- skill `leo-agentic-manager-product-eng-coding-principles`
-- skill `leo-agentic-manager-product-eng-ddd-cqrs-backend`
-- skill `leo-agentic-manager-product-eng-email`
-- skill `leo-agentic-manager-product-eng-extract-components`
-- skill `leo-agentic-manager-product-eng-frontend-api-layer`
-- skill `leo-agentic-manager-product-eng-frontend-craft-rules`
-- skill `leo-agentic-manager-product-eng-react-component-rules`
-- skill `leo-agentic-manager-product-eng-reviewer-convention-audit`
-- skill `leo-agentic-manager-product-eng-reviewer-frontend-load-speed`
-- skill `leo-agentic-manager-product-eng-security-rules`
-- skill `leo-agentic-manager-product-eng-serverless-backend`
-- skill `leo-agentic-manager-product-eng-storybook-rules`
-- skill `leo-agentic-manager-product-eng-typescript-rules`
-- skill `leo-agentic-manager-product-eng-zod-schema-rules`
-- skill `leo-agentic-manager-product-product-ux-research-create-tracker-issue`
-- skill `leo-agentic-manager-product-product-ux-research-email-practices`
-- skill `leo-agentic-manager-product-product-ux-research-idea-to-prd`
-- skill `leo-agentic-manager-product-product-ux-research-init-product-context`
-- skill `leo-agentic-manager-product-product-ux-research-plg`
-- skill `leo-agentic-manager-product-product-ux-research-prd-to-tracker-work`
-- skill `leo-agentic-manager-product-product-ux-research-reviewer`
-- skill `leo-agentic-manager-product-flow-coordination`
+- skill `leo-product-eng-app-routing-rules`
+- skill `leo-product-eng-auth`
+- skill `leo-product-eng-coder-spec-driven`
+- skill `leo-product-eng-coding-principles`
+- skill `leo-product-eng-ddd-cqrs-backend`
+- skill `leo-product-eng-email`
+- skill `leo-product-eng-extract-components`
+- skill `leo-product-eng-frontend-api-layer`
+- skill `leo-product-eng-frontend-craft-rules`
+- skill `leo-product-eng-react-component-rules`
+- skill `leo-product-eng-reviewer-convention-audit`
+- skill `leo-product-eng-reviewer-frontend-load-speed`
+- skill `leo-product-eng-security-rules`
+- skill `leo-product-eng-serverless-backend`
+- skill `leo-product-eng-storybook-rules`
+- skill `leo-product-eng-typescript-rules`
+- skill `leo-product-eng-zod-schema-rules`
+- skill `leo-product-ux-research-create-tracker-issue`
+- skill `leo-product-ux-research-email-practices`
+- skill `leo-product-ux-research-idea-to-prd`
+- skill `leo-product-ux-research-init-product-context`
+- skill `leo-product-ux-research-plg`
+- skill `leo-product-ux-research-prd-to-tracker-work`
+- skill `leo-product-ux-research-reviewer`
+- skill `leo-product-flow-coordination`
 
 Depends on: none
 
@@ -176,13 +176,13 @@ Depends on: none
 
 Quality assurance skills: independent verification before completion, test architecture and layers, test suite auditing, QA sign-off gate before shipping.
 
-- skill `leo-agentic-qa-ci-failure-fixer`
-- skill `leo-agentic-qa-debug-bug-fix-verification`
-- skill `leo-agentic-qa-journey-walk`
-- skill `leo-agentic-qa-pre-launch-sweep`
-- skill `leo-agentic-qa-sign-off`
-- skill `leo-agentic-qa-test-architecture-rules`
-- skill `leo-agentic-qa-test-suite-audit`
+- skill `leo-ci-failure-fixer`
+- skill `leo-debug-bug-fix-verification`
+- skill `leo-journey-walk`
+- skill `leo-pre-launch-sweep`
+- skill `leo-sign-off`
+- skill `leo-test-architecture-rules`
+- skill `leo-test-suite-audit`
 
 Depends on: none
 
@@ -248,8 +248,8 @@ Depends on: none
 
 Security verification skills: pre-launch security sweep, independent security sign-off gate before shipping.
 
-- skill `leo-agentic-security-pre-launch-sweep`
-- skill `leo-agentic-security-sign-off`
+- skill `leo-security-pre-launch-sweep`
+- skill `leo-security-sign-off`
 
 Depends on: none
 

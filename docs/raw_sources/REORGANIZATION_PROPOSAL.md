@@ -23,7 +23,7 @@ Role: infrastructure. Lives at `plugins/leo-core-plugin/skills/`
 | SKILL.md name | Folder name | What it does (from SKILL.md description) |
 |--------------|-------------|------------------------------------------|
 | `leo-shared-repo-concepts` | `leo-shared-repo-concepts` | Repo-specific concept vocabulary (Base branch, Tracker, Typecheck command, policy keys). Never products. |
-| `leo-agentic-manager-product-eng-typescript-rules` | `leo-agentic-manager-product-eng-typescript-rules` | TypeScript naming/typing: comments, naming data, constants, money, nullish, collections. |
+| `leo-product-eng-typescript-rules` | `leo-product-eng-typescript-rules` | TypeScript naming/typing: comments, naming data, constants, money, nullish, collections. |
 | `leo-agent-behavior-rules` | `leo-agent-behavior-rules` | Agent working style: token discipline, request conduct, output format, subagents, scheduled work. |
 | `leo-skill-discovery-installer` | `leo-skill-discovery-installer` | Find and install skills from open agent skills ecosystem (`npx skills`). |
 
@@ -44,10 +44,10 @@ Role: commands. Lives at `plugins/leo-admin-commands/commands/`
 | `leo-handoff` | `leo-handoff` | Write handoff note for human teammate taking over work; TL;DR, done, risks, open items, verify, gotchas. |
 | `leo-agentic-platform-hotfix` | `leo-agentic-platform-hotfix` | Hotfix straight to base branch; branch from base, open draft PR, back-port. |
 | `leo-product-eng-scaffold-backend-module` | `leo-product-eng-scaffold-backend-module` | Scaffold new backend module (gen:module) or event-sourced subdomain (gen:es-module). |
-| `leo-agentic-platform-pr-hygiene-gate` | `leo-agentic-platform-pr-hygiene-gate` | Pre-PR hygiene gate: typecheck, lint, dead-code, git state, reviewer pass, PR body checks; report-only. |
+| `leo-pr-hygiene-gate` | `leo-pr-hygiene-gate` | Pre-PR hygiene gate: typecheck, lint, dead-code, git state, reviewer pass, PR body checks; report-only. |
 | `leo-branch-promotion-pr` | `leo-branch-promotion-pr` | Open promotion draft PR between long-lived branches; changelog by tracker issue; verify release deploy. |
 | `leo-ship-feature-pr-feature-pr` | `leo-ship-feature-pr-feature-pr` | Ship feature PR end to end: open PR, local gates, squash-merge, cleanup, back-port, promotion PR, tracker docs. |
-| `leo-agentic-platform-sst-stage-ops` | `leo-agentic-platform-sst-stage-ops` | SST ops: remove CloudFormation export, fix missing/unbound secret, wipe SST stage. |
+| `leo-sst-stage-ops` | `leo-sst-stage-ops` | SST ops: remove CloudFormation export, fix missing/unbound secret, wipe SST stage. |
 || `leo-whats-next` | `leo-whats-next` | Report what's next: open PRs, runs, worktrees, rank at most 5 next actions, or print progress bar. |
 
 ---
@@ -60,38 +60,38 @@ Role: coder. Lives at `plugins/leo-coder-skills/skills/`
 
 | SKILL.md name | Folder name | What it does |
 |--------------|-------------|--------------|
-| `leo-agentic-manager-product-eng-serverless-backend` | `leo-agentic-manager-product-eng-serverless-backend` | AWS Lambda entry points, SST stacks/env, Hono routes, DynamoDB repos. Backend glue rules. |
-| `leo-agentic-manager-product-eng-ddd-cqrs-backend` | `leo-agentic-manager-product-eng-ddd-cqrs-backend` | DDD/CQRS/FCIS backend: module boundaries, aggregates, repos, DI, command/query handlers, engines. |
-| `leo-agentic-qa-debug-bug-fix-verification` | `leo-agentic-qa-debug-bug-fix-verification` | Find root cause of bugs/failing tests, prove fix before claiming done. Falls back to systematic debugging. |
-| `leo-agentic-platform-persisted-schema-migration` | `leo-agentic-platform-persisted-schema-migration` | Change persisted row shape, multi-PR safe deploy with heal/classify/close-out steps. |
+| `leo-product-eng-serverless-backend` | `leo-product-eng-serverless-backend` | AWS Lambda entry points, SST stacks/env, Hono routes, DynamoDB repos. Backend glue rules. |
+| `leo-product-eng-ddd-cqrs-backend` | `leo-product-eng-ddd-cqrs-backend` | DDD/CQRS/FCIS backend: module boundaries, aggregates, repos, DI, command/query handlers, engines. |
+| `leo-debug-bug-fix-verification` | `leo-debug-bug-fix-verification` | Find root cause of bugs/failing tests, prove fix before claiming done. Falls back to systematic debugging. |
+| `leo-persisted-schema-migration` | `leo-persisted-schema-migration` | Change persisted row shape, multi-PR safe deploy with heal/classify/close-out steps. |
 
 ### Frontend coding
 
 | SKILL.md name | Folder name | What it does |
 |--------------|-------------|--------------|
-| `leo-agentic-manager-product-eng-frontend-api-layer` | `leo-agentic-manager-product-eng-frontend-api-layer` | TanStack Query hooks, cache keys, optimistic mutations, react-hook-form naming, frontend error reporting. |
-| `leo-agentic-platform-satellite-app-linking` | `leo-agentic-platform-satellite-app-linking` | Link satellite app to main app: stage addresses, env, sign-in redirect, backend origin, hand-off link. |
-| `leo-agentic-manager-product-eng-react-component-rules` | `leo-agentic-manager-product-eng-react-component-rules` | React 19 + TypeScript + Tailwind: components, pages, containers/presentational, forms, contexts, tokens. |
-| `leo-agentic-manager-product-eng-app-routing-rules` | `leo-agentic-manager-product-eng-app-routing-rules` | Routing: TanStack Router route trees, layout guards, typed navigation, link wrapper, Next.js Pages Router. |
+| `leo-product-eng-frontend-api-layer` | `leo-product-eng-frontend-api-layer` | TanStack Query hooks, cache keys, optimistic mutations, react-hook-form naming, frontend error reporting. |
+| `leo-satellite-app-linking` | `leo-satellite-app-linking` | Link satellite app to main app: stage addresses, env, sign-in redirect, backend origin, hand-off link. |
+| `leo-product-eng-react-component-rules` | `leo-product-eng-react-component-rules` | React 19 + TypeScript + Tailwind: components, pages, containers/presentational, forms, contexts, tokens. |
+| `leo-product-eng-app-routing-rules` | `leo-product-eng-app-routing-rules` | Routing: TanStack Router route trees, layout guards, typed navigation, link wrapper, Next.js Pages Router. |
 | `leo-agentic-manager-product-design-ui-copy-rules` | `leo-agentic-manager-product-design-ui-copy-rules` | Copy/i18n glossary, shadcn primitive wrappers, Italian copy. |
-| `leo-agentic-manager-product-eng-storybook-rules` | `leo-agentic-manager-product-eng-storybook-rules` | Storybook stories, test providers, test copy assertions. |
+| `leo-product-eng-storybook-rules` | `leo-product-eng-storybook-rules` | Storybook stories, test providers, test copy assertions. |
 
 ### Shared coding
 
 | SKILL.md name | Folder name | What it does |
 |--------------|-------------|--------------|
 | `leo-install-prerequisites` | `leo-install-prerequisites` | Install missing repo prerequisites from templates; list first, never overwrite. |
-| `leo-agentic-manager-product-eng-extract-components` | `leo-agentic-manager-product-eng-extract-components` | Extract reusable components/leo-ui-designer tokens from app; setup new library or audit existing. |
-| `leo-agentic-manager-product-product-ux-research-create-tracker-issue` | `leo-agentic-manager-product-product-ux-research-create-tracker-issue` | Author tracker issue in two parts (engineer + agent context); Linear MCP support. |
+| `leo-product-eng-extract-components` | `leo-product-eng-extract-components` | Extract reusable components/leo-ui-designer tokens from app; setup new library or audit existing. |
+| `leo-product-ux-research-create-tracker-issue` | `leo-product-ux-research-create-tracker-issue` | Author tracker issue in two parts (engineer + agent context); Linear MCP support. |
 | `leo-start-dev-servers` | `leo-start-dev-servers` | Start dev servers and Storybook for a worktree; env files, preflight, port management. |
-| `leo-agentic-manager-product-eng-coding-principles` | `leo-agentic-manager-product-eng-coding-principles` | OOP, architecture, simplicity, surgical-change rules. Design classes/layers, abstraction decisions. |
-| `leo-agentic-platform-git-flow-release` | `leo-agentic-platform-git-flow-release` | Git branching, rebasing, force-push, PRs, releases, worktrees, consent for shared branches. |
+| `leo-product-eng-coding-principles` | `leo-product-eng-coding-principles` | OOP, architecture, simplicity, surgical-change rules. Design classes/layers, abstraction decisions. |
+| `leo-git-flow-release` | `leo-git-flow-release` | Git branching, rebasing, force-push, PRs, releases, worktrees, consent for shared branches. |
 | `leo-preflight-checks-checks` | `leo-preflight-checks-checks` | Report-only checks before tickets/hotfixes: overlap, base freshness, cloud account, ownership, tracker. |
 | `leo-agentic-platform-retarget-branch` | `leo-agentic-platform-retarget-branch` | Rebase PR with other PRs stacked on it; retarget branch to another base; safe order, recovery. |
 || `leo-shared-superpowers-stand-ins` | `leo-shared-superpowers-stand-ins` | Stand-ins when superpowers skills absent: brainstorm, plans, implement, review, receive review, finish, write skills. |
 | `leo-write-support-articles` | `leo-write-support-articles` | Write support-center articles for AI inbox deflection; evidence-based, one use case per article. |
 | `leo-write-team-messages` | `leo-write-team-messages` | Draft team channel messages and email copy; no intro line, thread title format, no closing pleasantry. |
-| `leo-agentic-manager-product-eng-zod-schema-rules` | `leo-agentic-manager-product-eng-zod-schema-rules` | Zod schema conventions: Base/Read pair, optional vs nullable, Required/Clearable/Stated split, command derivation. |
+| `leo-product-eng-zod-schema-rules` | `leo-product-eng-zod-schema-rules` | Zod schema conventions: Base/Read pair, optional vs nullable, Required/Clearable/Stated split, command derivation. |
 
 ---
 
@@ -116,13 +116,13 @@ Role: reviewer. Lives at `plugins/leo-reviewer-skills/skills/`
 
 | SKILL.md name | Folder name | What it does |
 |--------------|-------------|--------------|
-| `leo-agentic-manager-product-eng-reviewer-convention-audit` | `leo-agentic-manager-product-eng-reviewer-convention-audit` | Audit git diff against committed conventions; report violations as file:line with suggested fix. |
+| `leo-product-eng-reviewer-convention-audit` | `leo-product-eng-reviewer-convention-audit` | Audit git diff against committed conventions; report violations as file:line with suggested fix. |
 | `leo-repo-declutter-cleanup` | `leo-repo-declutter-cleanup` | Repo hygiene: branches/worktrees, dead code/deps, stale comments, Claude setup + memory. |
-| `leo-agentic-qa-ci-failure-fixer` | `leo-agentic-qa-ci-failure-fixer` | Diagnose and fix red CI in parallel; root-cause every failure, fix only new failures, verify on CI only. |
-| `leo-agentic-manager-product-eng-reviewer-frontend-load-speed` | `leo-agentic-manager-product-eng-reviewer-frontend-load-speed` | Frontend perceived speed: loading states, prefetching, optimistic updates, server data flow. |
+| `leo-ci-failure-fixer` | `leo-ci-failure-fixer` | Diagnose and fix red CI in parallel; root-cause every failure, fix only new failures, verify on CI only. |
+| `leo-product-eng-reviewer-frontend-load-speed` | `leo-product-eng-reviewer-frontend-load-speed` | Frontend perceived speed: loading states, prefetching, optimistic updates, server data flow. |
 | `leo-monorepo-health-check` | `leo-monorepo-health-check` | Monorepo health: typechecking, dependency resolution, lockfile conflicts, workspace exports, Biome/Grit cost. |
-| `leo-agentic-qa-test-suite-audit` | `leo-agentic-qa-test-suite-audit` | Audit test suite: strategy, CI speed, flaky tests, import-time slowness, UI/e2e corpus scoring. |
-| `leo-agentic-qa-test-architecture-rules` | `leo-agentic-qa-test-architecture-rules` | Write/review tests: layer rules (static→unit→UI), e2e run policy, result-over-interaction, mocks/seams. |
+| `leo-test-suite-audit` | `leo-test-suite-audit` | Audit test suite: strategy, CI speed, flaky tests, import-time slowness, UI/e2e corpus scoring. |
+| `leo-test-architecture-rules` | `leo-test-architecture-rules` | Write/review tests: layer rules (static→unit→UI), e2e run policy, result-over-interaction, mocks/seams. |
 | `leo-analytics-tracking-audit` | `leo-analytics-tracking-audit` | Product analytics tracking: plan (questions→events), implement (fire through hook), audit (scorecard 0-10). |
 
 ---
@@ -133,12 +133,12 @@ Role: orchestrator. Lives at `plugins/leo-orchestrator-skills/skills/`
 
 | SKILL.md name | Folder name | What it does |
 |--------------|-------------|--------------|
-| `leo-agentic-manager-product-product-ux-research-prd-to-tracker-work` | `leo-agentic-manager-product-product-ux-research-prd-to-tracker-work` | Turn PRD page into tracker milestones/issues; triage project issues against page version; build handoff. |
-| `leo-agentic-manager-product-product-ux-research-idea-to-prd` | `leo-agentic-manager-product-product-ux-research-idea-to-prd` | Turn product/marketing idea into PRD page with decisions tab; spec, code grounding, research, decide, communicate. |
+| `leo-product-ux-research-prd-to-tracker-work` | `leo-product-ux-research-prd-to-tracker-work` | Turn PRD page into tracker milestones/issues; triage project issues against page version; build handoff. |
+| `leo-product-ux-research-idea-to-prd` | `leo-product-ux-research-idea-to-prd` | Turn product/marketing idea into PRD page with decisions tab; spec, code grounding, research, decide, communicate. |
 | `leo-orchestrator-playbook-steps-steps` | `leo-orchestrator-playbook-steps-steps` | Long steps the orchestrator agent points to: tier L, e2e, CI, git, agent budget, review, tiers, plan-route-brief. |
 | `leo-orchestrator-sync-personal-personal` | `leo-orchestrator-sync-personal-personal` | Layer personal orchestrator on a repo's orchestrator; find conflicts, ask resolution, save answers. |
 | `leo-dev-ex-skill-policy-exec-refactor` | `leo-dev-ex-skill-policy-exec-refactor` | Refactor skills into policy/exec pattern: SKILL.md = policy, references/scripts = mechanics. Corpus audit, script extraction plan, refactor execution. |
-| `leo-agentic-manager-product-eng-coder-spec-driven` | `leo-agentic-manager-product-eng-coder-spec-driven` | Spec-driven development process for coder agents: brief, research, scope, red-first, verification, git, report. |
+| `leo-product-eng-coder-spec-driven` | `leo-product-eng-coder-spec-driven` | Spec-driven development process for coder agents: brief, research, scope, red-first, verification, git, report. |
 
 ---
 

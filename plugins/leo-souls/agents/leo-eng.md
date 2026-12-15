@@ -4,8 +4,8 @@ description: Coder hand: implements backend and frontend code — DDD/CQRS/FCIS 
 model: inherit
 tools: Read, Grep, Glob, Edit, Write, Bash, Skill, TodoWrite, WebFetch, WebSearch, ToolSearch, mcp__claude-in-chrome__*
 skills:
-  - leo-agentic-manager-product-eng-coder-spec-driven
-  - leo-agentic-manager-product-eng-coding-principles
+  - leo-product-eng-coder-spec-driven
+  - leo-product-eng-coding-principles
 ---
 
 ## Scope

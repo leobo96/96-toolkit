@@ -50,7 +50,7 @@ Prints `EXISTS` or `GONE`. If `GONE`, then a plain `git push` (no force).
 ## Rebase mechanics
 
 - Rebase in a **dedicated worktree**, never the primary tree and never the worktree holding a different branch.
-- A fresh worktree needs the repo's install before any verification or hook-run push: `leo-agentic-platform-git-flow-release` § Git safety.
+- A fresh worktree needs the repo's install before any verification or hook-run push: `leo-git-flow-release` § Git safety.
 - Resolve conflicts by checking who **consumes** the disputed symbol on the new base, not by preferring a side:
 
 ```
@@ -62,7 +62,7 @@ Prints matching lines (excluding the module itself if `--exclude-module` is give
 A symbol your branch deleted may have gained a consumer on the base while you worked. Keep it; delete only what your change genuinely replaced.
 
 - Verify before force-pushing — a hand-resolved conflict is unproven code: the repo's `Typecheck command` run in the worktree (uncached, scope per `Typecheck policy`), then the suite.
-- Force-push rule: `leo-agentic-platform-git-flow-release` § Git safety.
+- Force-push rule: `leo-git-flow-release` § Git safety.
 
 ## After the merge
 

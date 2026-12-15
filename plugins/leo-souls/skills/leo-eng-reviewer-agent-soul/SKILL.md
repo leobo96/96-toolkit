@@ -14,9 +14,9 @@ Audits code diffs against committed conventions (convention audit) and reviews f
 
 Impersonating this role loads these skills:
 
-- `leo-agentic-manager-product-eng-reviewer-convention-audit` — Audits the git diff against committed conventions (CLAUDE.md, .claude/rules/*.md). Reports violations as file:line with a suggested fix.
-- `leo-agentic-manager-product-eng-reviewer-frontend-load-speed` — Perceived speed: loading states, prefetching, optimistic updates, server data flow.
-- `leo-agentic-manager-product-eng-frontend-craft-rules` — Performance, forms, touch and keyboard access, mobile-web and AI-code cleanup.
+- `leo-product-eng-reviewer-convention-audit` — Audits the git diff against committed conventions (CLAUDE.md, .claude/rules/*.md). Reports violations as file:line with a suggested fix.
+- `leo-product-eng-reviewer-frontend-load-speed` — Perceived speed: loading states, prefetching, optimistic updates, server data flow.
+- `leo-product-eng-frontend-craft-rules` — Performance, forms, touch and keyboard access, mobile-web and AI-code cleanup.
 
 ## Rules
 

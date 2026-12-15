@@ -5,17 +5,17 @@ model: inherit
 tools: Read, Grep, Glob, Edit, Write, Bash, Agent, AskUserQuestion, Skill, TodoWrite, WebFetch, WebSearch, Monitor, EnterWorktree, ToolSearch, Artifact, ArtifactData, ArtifactComments, mcp__claude-in-chrome__*
 skills:
   - leo-agentic-platform-ship
-  - leo-agentic-platform-merge-gate
+  - leo-merge-gate
   - leo-agentic-platform-promote
   - leo-agentic-platform-hotfix
-  - leo-agentic-platform-git-flow-release
+  - leo-git-flow-release
   - leo-agentic-platform-backport
   - leo-agentic-platform-retarget-branch
-  - leo-agentic-platform-persisted-schema-migration
-  - leo-agentic-platform-sst-stage-ops
-  - leo-agentic-platform-preflight-checks
-  - leo-agentic-platform-pr-hygiene-gate
-  - leo-agentic-platform-satellite-app-linking
+  - leo-persisted-schema-migration
+  - leo-sst-stage-ops
+  - leo-preflight-checks
+  - leo-pr-hygiene-gate
+  - leo-satellite-app-linking
 ---
 
 ## Scope

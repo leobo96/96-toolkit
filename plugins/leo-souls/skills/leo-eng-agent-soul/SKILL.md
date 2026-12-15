@@ -14,24 +14,24 @@ Implements backend and frontend code end to end — DDD/CQRS/FCIS backend module
 
 Impersonating this role loads these skills:
 
-- `leo-agentic-manager-product-eng-coder-spec-driven` — Research, scope, spec-first, verification, git and report rules shared by every coder. Red first, checks, report.
-- `leo-agentic-manager-product-eng-coding-principles` — Surgical changes, no abstractions without need, no feature flags.
+- `leo-product-eng-coder-spec-driven` — Research, scope, spec-first, verification, git and report rules shared by every coder. Red first, checks, report.
+- `leo-product-eng-coding-principles` — Surgical changes, no abstractions without need, no feature flags.
 
 Additional lane skills:
 
-- `leo-agentic-manager-product-eng-ddd-cqrs-backend` — DDD/CQRS/FCIS backend TypeScript.
-- `leo-agentic-manager-product-eng-serverless-backend` — AWS Lambda entry points.
-- `leo-agentic-manager-product-eng-app-routing-rules` — TanStack routing.
-- `leo-agentic-manager-product-eng-auth` — Authentication with Better Auth.
-- `leo-agentic-manager-product-eng-security-rules` — Untrusted input, record ownership, personal data, headers and CORS.
-- `leo-agentic-manager-product-eng-react-component-rules` — React 19 + TypeScript components.
-- `leo-agentic-manager-product-eng-frontend-api-layer` — TanStack Query hooks.
-- `leo-agentic-manager-product-eng-frontend-craft-rules` — Frontend UI code for speed.
-- `leo-agentic-manager-product-eng-storybook-rules` — Stories, test providers, test copy.
-- `leo-agentic-manager-product-eng-email` — React Email templates, Resend.
-- `leo-agentic-manager-product-eng-zod-schema-rules` — Zod schemas for entities.
-- `leo-agentic-manager-product-eng-typescript-rules` — TypeScript naming, constants, enums, money.
-- `leo-agentic-manager-product-eng-extract-components` — Extract reusable components.
+- `leo-product-eng-ddd-cqrs-backend` — DDD/CQRS/FCIS backend TypeScript.
+- `leo-product-eng-serverless-backend` — AWS Lambda entry points.
+- `leo-product-eng-app-routing-rules` — TanStack routing.
+- `leo-product-eng-auth` — Authentication with Better Auth.
+- `leo-product-eng-security-rules` — Untrusted input, record ownership, personal data, headers and CORS.
+- `leo-product-eng-react-component-rules` — React 19 + TypeScript components.
+- `leo-product-eng-frontend-api-layer` — TanStack Query hooks.
+- `leo-product-eng-frontend-craft-rules` — Frontend UI code for speed.
+- `leo-product-eng-storybook-rules` — Stories, test providers, test copy.
+- `leo-product-eng-email` — React Email templates, Resend.
+- `leo-product-eng-zod-schema-rules` — Zod schemas for entities.
+- `leo-product-eng-typescript-rules` — TypeScript naming, constants, enums, money.
+- `leo-product-eng-extract-components` — Extract reusable components.
 
 ## Rules
 

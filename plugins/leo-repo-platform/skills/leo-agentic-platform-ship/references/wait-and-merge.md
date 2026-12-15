@@ -1,6 +1,6 @@
 # 5. Wait for checks, then merge
 
-First get the `leo-agentic-platform-merge-gate` verdict for this PR. Only `AUTO-MERGE` continues; report a `STOP` or `HUMAN-REVIEW` line as the run's result and end the run.
+First get the `leo-merge-gate` verdict for this PR. Only `AUTO-MERGE` continues; report a `STOP` or `HUMAN-REVIEW` line as the run's result and end the run.
 
 **A PR that is not ready (draft) has nothing to watch.** CI skips drafts, so its check list is all `skipped` and no run will start: do not call `wait-and-check`, do not arm a Monitor or `gh run watch`, and do not dispatch a workflow just to have something to watch. Take the PR out of draft first (the confirmed ship covers it), then wait for the checks that start; where the repo gives a PR no run of its own, start the one run the merge gate asks for and read that run on the head, once.
 

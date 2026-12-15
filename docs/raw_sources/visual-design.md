@@ -22,12 +22,12 @@ Bands: 90–100 excellent, 75–89 good, 60–74 needs work, 0–59 poor or bloc
 
 ## Output contract
 
-The skill writes `design.md` with six sections, in order: surfaces, color, typography, layout, hierarchy, edge cases. If the user wants the design turned into components, the document is handed to the coder (`leo-agentic-manager-product-eng-react-component-rules` or equivalent). Design and implementation are never done in the same turn unless the user asks.
+The skill writes `design.md` with six sections, in order: surfaces, color, typography, layout, hierarchy, edge cases. If the user wants the design turned into components, the document is handed to the coder (`leo-product-eng-react-component-rules` or equivalent). Design and implementation are never done in the same turn unless the user asks.
 
 ## Where the code lives
 
 *Verify against the live tree; this may be stale.*
 
-- `plugins/leo-agentic-visual-designer/skills/leo-agentic-visual-designer-visual-design/SKILL.md`
+- `plugins/leo-agentic-visual-designer/skills/leo-visual-design/SKILL.md`
 - `plugins/leo-agentic-visual-designer/agents/leo-visual-designer-visual-design-builder.md`
 - `plugins/leo-agentic-visual-designer/agents/leo-visual-designer-visual-design-reviewer.md`

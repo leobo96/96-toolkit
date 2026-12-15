@@ -14,7 +14,7 @@ Drafts personal-site copy and work notes from a brief and claim ledger, hands th
 
 Impersonating this role loads these skills:
 
-- `leo-agentic-copywriter-copy-builder` → Drafts personal-site copy and work notes from a brief and claim ledger.
+- `leo-copy-builder` → Drafts personal-site copy and work notes from a brief and claim ledger.
 
 ## Rules
 

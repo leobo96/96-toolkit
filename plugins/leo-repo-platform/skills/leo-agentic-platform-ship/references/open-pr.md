@@ -12,7 +12,7 @@ git -C <primary repo path> status --porcelain
 gh pr list --head "$(git -C <primary repo path> branch --show-current)" --state open --json number
 ```
 
-- **Dirty tree** → stage explicit paths (`leo-agentic-platform-git-flow-release` § Git safety) and
+- **Dirty tree** → stage explicit paths (`leo-git-flow-release` § Git safety) and
   commit. Untracked files belonging to the change get staged too — they are the
   easiest work to lose in step 6. After committing, eyeball `git show --stat HEAD`.
 - **Clean tree, unpushed commits** → push as-is.

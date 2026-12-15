@@ -23,7 +23,7 @@ A write-docs request produces documentation — a design doc, decision record, o
 
 ## Routing
 
-Handled by the entry shell (you) with `leo-agentic-librarian` (builder) and `leo-agentic-librarian-docs-governance`. Docs live in `docs/raw_sources/` first; the curate-wiki process publishes them. No design or coding of product surfaces, so this does not route to product.
+Handled by the entry shell (you) with `leo-agentic-librarian` (builder) and `leo-docs-governance`. Docs live in `docs/raw_sources/` first; the curate-wiki process publishes them. No design or coding of product surfaces, so this does not route to product.
 
 ## Consent boundary
 

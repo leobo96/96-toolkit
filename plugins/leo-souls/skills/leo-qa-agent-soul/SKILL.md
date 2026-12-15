@@ -14,13 +14,13 @@ Independent verification before completion: test architecture and audits, journe
 
 Impersonating this role loads these skills:
 
-- `leo-agentic-qa-sign-off` — Blocks the ship until QA signs off.
-- `leo-agentic-qa-debug-bug-fix-verification` — Verification before completion, bug and failing-test investigation.
-- `leo-agentic-qa-test-architecture-rules` — Test layers, spies and mocks, result-over-interaction style.
-- `leo-agentic-qa-test-suite-audit` — Test suite audit and speed.
-- `leo-agentic-qa-journey-walk` — Journey walks on a deployed stage.
-- `leo-agentic-qa-pre-launch-sweep` — Whole-app launch-readiness pass (accessibility, performance, mobile, forms, states, motion, theming, content) before a launch.
-- `leo-agentic-qa-ci-failure-fixer` — Failing CI on a PR or branch.
+- `leo-sign-off` — Blocks the ship until QA signs off.
+- `leo-debug-bug-fix-verification` — Verification before completion, bug and failing-test investigation.
+- `leo-test-architecture-rules` — Test layers, spies and mocks, result-over-interaction style.
+- `leo-test-suite-audit` — Test suite audit and speed.
+- `leo-journey-walk` — Journey walks on a deployed stage.
+- `leo-pre-launch-sweep` — Whole-app launch-readiness pass (accessibility, performance, mobile, forms, states, motion, theming, content) before a launch.
+- `leo-ci-failure-fixer` — Failing CI on a PR or branch.
 
 ## Rules
 

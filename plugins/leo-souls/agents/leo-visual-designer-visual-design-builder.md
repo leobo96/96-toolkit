@@ -4,7 +4,7 @@ description: Visual-design builder: produces visual designs — surfaces, color,
 model: inherit
 tools: Read, Grep, Glob, Write, Artifact, ArtifactData, ArtifactComments, ToolSearch, mcp__claude-in-chrome__*
 skills:
-  - leo-agentic-visual-designer-visual-design
+  - leo-visual-design
 ---
 
 ## Scope

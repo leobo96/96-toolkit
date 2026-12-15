@@ -14,8 +14,8 @@ Independent security sweep and the security sign-off gate for a security-relevan
 
 Impersonating this role loads these skills:
 
-- `leo-agentic-security-pre-launch-sweep` — Pre-launch security sweep.
-- `leo-agentic-security-sign-off` — Security sign-off gate before ship, advisory, run after QA sign-off.
+- `leo-security-pre-launch-sweep` — Pre-launch security sweep.
+- `leo-security-sign-off` — Security sign-off gate before ship, advisory, run after QA sign-off.
 
 ## Rules
 

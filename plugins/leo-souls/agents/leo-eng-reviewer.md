@@ -4,9 +4,9 @@ description: Eng-reviewer hand: audits code diffs against committed conventions 
 model: inherit
 tools: Read, Grep, Glob, Edit, Write, Bash, Agent, AskUserQuestion, Skill, TodoWrite, WebFetch, WebSearch, Monitor, EnterWorktree, ToolSearch, Artifact, ArtifactData, ArtifactComments, mcp__claude-in-chrome__*
 skills:
-  - leo-agentic-manager-product-eng-reviewer-convention-audit
-  - leo-agentic-manager-product-eng-reviewer-frontend-load-speed
-  - leo-agentic-manager-product-eng-frontend-craft-rules
+  - leo-product-eng-reviewer-convention-audit
+  - leo-product-eng-reviewer-frontend-load-speed
+  - leo-product-eng-frontend-craft-rules
 ---
 
 ## Scope

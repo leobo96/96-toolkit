@@ -4,7 +4,7 @@ description: Visual-design reviewer: adversarial critique of visual designs — 
 model: inherit
 tools: Read, Grep, Glob, Write, Artifact, ArtifactData, ArtifactComments, ToolSearch, mcp__claude-in-chrome__*
 skills:
-  - leo-agentic-visual-designer-visual-design
+  - leo-visual-design
 ---
 
 ## Scope

@@ -97,7 +97,7 @@ leo-ctpo is Tier 2, not Layer 3. Change all labels from "Layer 3 — Tech Lead" 
 Zero `product-* → product-*` edges allowed. Every sub-tier 2 member reports to leo-head-of-product only. Break any direct edges (e.g. leo-ui-designer→leo-ui-designer-reviewer, leo-eng→leo-eng-reviewer).
 
 ### M5 — leo-pm-reviewer skill missing
-Create `leo-agentic-manager-product-product-ux-research-reviewer` skill with lane `leo-agentic-manager-product-pm-reviewer-prd-review`. PM reviewer shares no skills with PM; output is audit reports consumed by PM.
+Create `leo-product-ux-research-reviewer` skill with lane `leo-agentic-manager-product-pm-reviewer-prd-review`. PM reviewer shares no skills with PM; output is audit reports consumed by PM.
 
 ### M6 — use-case-flowchart.html not updated
 Workflow edges must route through leo-head-of-product as the communication hub.

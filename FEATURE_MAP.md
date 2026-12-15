@@ -69,7 +69,7 @@ Each entry is verified at its own commit. An entry whose paths changed since the
 - **Backend:** `plugins/leo-agentic-manager-product/agents/*` (leo-ux-researcher, leo-pm-reviewer, leo-ui-designer, leo-ui-designer-reviewer, leo-prototype-builder, leo-prototype-reviewer, leo-eng, leo-eng-reviewer), `plugins/leo-agentic-manager-product/skills/*` (31 skills: `leo-product-pm-*`, `leo-product-design-*`, `leo-product-eng-*`).
 - **Specs:** `plugins/leo-agentic-manager-product/evals`.
 - **Terms:** hand: a role bot; sidecar review: review that oversees work without being downstream of it.
-- **Entry points:** `plugins/leo-agentic-manager-product/agents/leo-ux-researcher.md`, `plugins/leo-agentic-manager-product/skills/leo-agentic-manager-product-eng-coder-spec-driven/SKILL.md`.
+- **Entry points:** `plugins/leo-agentic-manager-product/agents/leo-ux-researcher.md`, `plugins/leo-agentic-manager-product/skills/leo-product-eng-coder-spec-driven/SKILL.md`.
 - **Verified:** 5103afb8 (uncommitted changes on top) · 2026-12-08 · confidence medium
 
 ## Platform and release
@@ -94,7 +94,7 @@ Each entry is verified at its own commit. An entry whose paths changed since the
 - **What:** independent verification, journey walks, test audits, pre-launch sweeps and sign-off gates before shipping.
 - **Backend:** `plugins/leo-agentic-qa/agents/leo-qa.md` and `plugins/leo-agentic-qa/skills/*` (7 skills), `plugins/leo-agentic-security/agents/leo-security.md` and `plugins/leo-agentic-security/skills/*` (2 skills).
 - **Terms:** sign-off gate: a user-invoked check before shipping; QA sign-off blocks the ship, security sign-off is advisory and runs after QA.
-- **Entry points:** `plugins/leo-agentic-qa/skills/leo-agentic-qa-sign-off/SKILL.md`, `plugins/leo-agentic-security/skills/leo-agentic-security-sign-off/SKILL.md`.
+- **Entry points:** `plugins/leo-agentic-qa/skills/leo-sign-off/SKILL.md`, `plugins/leo-agentic-security/skills/leo-security-sign-off/SKILL.md`.
 - **Verified:** 61ff795d · 2026-12-08 · confidence high
 
 ## DevEx
@@ -109,11 +109,11 @@ Each entry is verified at its own commit. An entry whose paths changed since the
 
 - **What:** every produced doc is saved under `docs/raw_sources/` as the source of truth; the wiki in `docs/wiki/` is curated from it, one approved page at a time, with a browser viewer.
 - **Surfaces:** `docs/wiki/index.html`, opened straight from disk; generated with the pages embedded.
-- **Backend:** `plugins/leo-agentic-librarian/skills/leo-agentic-librarian-docs-governance`, `plugins/leo-agentic-librarian/skills/leo-agentic-librarian-curate-wiki` (viewer template `assets/wiki-spa.html`, build script `scripts/leo-build-wiki-viewer.py` inside that skill, steps in `references/wiki-spa.md`).
+- **Backend:** `plugins/leo-agentic-librarian/skills/leo-docs-governance`, `plugins/leo-agentic-librarian/skills/leo-agentic-librarian-curate-wiki` (viewer template `assets/wiki-spa.html`, build script `scripts/leo-build-wiki-viewer.py` inside that skill, steps in `references/wiki-spa.md`).
 - **Data:** `docs/raw_sources/*`, `docs/wiki/*`, the `Wiki ...` keys in `.claude/repo-values.json`.
 - **Specs:** `plugins/leo-agentic-librarian/skills/leo-agentic-librarian-curate-wiki/eval`.
 - **Terms:** raw source: an append-only human doc the wiki reads; curated page: a wiki article written only after approval.
-- **Entry points:** `plugins/leo-agentic-librarian/skills/leo-agentic-librarian-docs-governance/SKILL.md`, `plugins/leo-agentic-librarian/skills/leo-agentic-librarian-curate-wiki/SKILL.md`.
+- **Entry points:** `plugins/leo-agentic-librarian/skills/leo-docs-governance/SKILL.md`, `plugins/leo-agentic-librarian/skills/leo-agentic-librarian-curate-wiki/SKILL.md`.
 - **Verified:** 5103afb8 (uncommitted changes on top) · 2026-12-08 · confidence high
 
 ## Soft skills
@@ -126,9 +126,9 @@ Each entry is verified at its own commit. An entry whose paths changed since the
 ## Personal copy
 
 - **What:** copy for Leo's personal surfaces as a builder/reviewer split: the builder drafts from a brief and claim ledger (only ledger claims may appear; missing proof is a marked placeholder), the reviewer judges in a fresh context with one hard review engine (diagnosis, seven sweeps, reader test, claim ledger, findings P0–P3, score); each has one reference per content type. Scope today is personal-site copy and work notes that do not pretend to be citable articles. The plugin is housed in this repo for now and is intended to move to its own repository later.
-- **Backend:** `plugins/leo-agentic-copywriter/skills/leo-agentic-copywriter-copy-builder` (SKILL.md plus brief/ledger and per-type drafting references) and `plugins/leo-agentic-copywriter/skills/leo-agentic-copywriter-copy-reviewer` (SKILL.md plus references for personal site, work notes, sweeps, claim ledger, scoring and anti-slop).
-- **Specs:** `plugins/leo-agentic-copywriter/evals`, `plugins/leo-agentic-copywriter/skills/leo-agentic-copywriter-copy-builder/eval`, `plugins/leo-agentic-copywriter/skills/leo-agentic-copywriter-copy-reviewer/eval`.
-- **Entry points:** `plugins/leo-agentic-copywriter/skills/leo-agentic-copywriter-copy-builder/SKILL.md`, `plugins/leo-agentic-copywriter/skills/leo-agentic-copywriter-copy-reviewer/SKILL.md`, `plugins/leo-agentic-copywriter/README.md`.
+- **Backend:** `plugins/leo-agentic-copywriter/skills/leo-copy-builder` (SKILL.md plus brief/ledger and per-type drafting references) and `plugins/leo-agentic-copywriter/skills/leo-copy-reviewer` (SKILL.md plus references for personal site, work notes, sweeps, claim ledger, scoring and anti-slop).
+- **Specs:** `plugins/leo-agentic-copywriter/evals`, `plugins/leo-agentic-copywriter/skills/leo-copy-builder/eval`, `plugins/leo-agentic-copywriter/skills/leo-copy-reviewer/eval`.
+- **Entry points:** `plugins/leo-agentic-copywriter/skills/leo-copy-builder/SKILL.md`, `plugins/leo-agentic-copywriter/skills/leo-copy-reviewer/SKILL.md`, `plugins/leo-agentic-copywriter/README.md`.
 - **Verified:** 2026-12-11 · confidence medium
 
 ## Visual design (foundations, web, slides and review)

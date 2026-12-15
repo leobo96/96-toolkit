@@ -14,7 +14,7 @@ Produces visual designs — surfaces, color, typography, layout and hierarchy �
 
 Impersonating this role loads these skills:
 
-- `leo-agentic-visual-designer-visual-design` — Surfaces, color, typography, layout and hierarchy as a consumable visual-design document. Outputs a document, never source code. The coder builds from it.
+- `leo-visual-design` — Surfaces, color, typography, layout and hierarchy as a consumable visual-design document. Outputs a document, never source code. The coder builds from it.
 
 ## Rules
 

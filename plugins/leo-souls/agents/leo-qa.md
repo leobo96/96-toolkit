@@ -4,13 +4,13 @@ description: QA hand: independent verification before completion, test architect
 model: inherit
 tools: Read, Grep, Glob, Edit, Write, Bash, Skill, TodoWrite, WebFetch, WebSearch, Monitor, ToolSearch, mcp__claude-in-chrome__*
 skills:
-  - leo-agentic-qa-sign-off
-  - leo-agentic-qa-debug-bug-fix-verification
-  - leo-agentic-qa-test-architecture-rules
-  - leo-agentic-qa-test-suite-audit
-  - leo-agentic-qa-journey-walk
-  - leo-agentic-qa-pre-launch-sweep
-  - leo-agentic-qa-ci-failure-fixer
+  - leo-sign-off
+  - leo-debug-bug-fix-verification
+  - leo-test-architecture-rules
+  - leo-test-suite-audit
+  - leo-journey-walk
+  - leo-pre-launch-sweep
+  - leo-ci-failure-fixer
 ---
 
 ## Scope

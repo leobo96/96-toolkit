@@ -12,7 +12,7 @@ Status: applied 2026-12-12, all three recommendations as written below.
   `docs/raw_sources/audit-2026-12-12-role-facade-meat-proxy.md`. Still open:
   recording ten real dispatches and closing with the `ARCHITECTURE.md`
   paragraph; until then the architecture is unchanged.
-- C, done: `leo-agentic-manager-product-product-ux-research-idea-to-prd` carries the callable-surface rule as
+- C, done: `leo-product-ux-research-idea-to-prd` carries the callable-surface rule as
   policy, with `references/agent-interface.md` as the mechanism and the standing
   decision card (`leo-product` 0.12.0).
 
@@ -189,7 +189,7 @@ authenticated, scoped API is a different proposition.
 ### Proposal
 
 One rule, housed where feature specs are written
-(`leo-agentic-manager-product-product-ux-research-idea-to-prd`, with the design lens in `leo-product` if needed),
+(`leo-product-ux-research-idea-to-prd`, with the design lens in `leo-product` if needed),
 stated as policy with the mechanism in a reference:
 
 - Every AI feature spec answers, before any chat UI is designed: what can the
@@ -238,7 +238,7 @@ stated as policy with the mechanism in a reference:
    index helps no one. MCP only on a named consumer.)
 2. Workstream B: run the audit, and over how many runs? (Recommendation: yes,
    ten dispatches, reviewed before any architecture change is proposed.)
-3. Workstream C: add the rule to `leo-agentic-manager-product-product-ux-research-idea-to-prd` as proposed, or
+3. Workstream C: add the rule to `leo-product-ux-research-idea-to-prd` as proposed, or
    house it elsewhere? (Recommendation: as proposed; it is a spec-time question,
    and that skill owns spec time.)
 

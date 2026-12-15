@@ -17,8 +17,8 @@ Mapping each flowchart use-case step to the skill that covers it, and identifyin
 | Step | Flowchart node | Skill | Status | Notes |
 |---|---|---|---|---|
 | Entry points | Ideate · fix · maintain | — | — | External trigger, not a skill |
-| PRD creation | `leo-agentic-manager-product-product-ux-research-idea-to-prd` | `leo-agentic-manager-product-product-ux-research-idea-to-prd` | COVERED | From marketing idea to decided PRD page |
-| Tracker work | `leo-agentic-manager-product-product-ux-research-prd-to-tracker-work` | `leo-agentic-manager-product-product-ux-research-prd-to-tracker-work` | COVERED | PRD page → milestones, sub-issues |
+| PRD creation | `leo-product-ux-research-idea-to-prd` | `leo-product-ux-research-idea-to-prd` | COVERED | From marketing idea to decided PRD page |
+| Tracker work | `leo-product-ux-research-prd-to-tracker-work` | `leo-product-ux-research-prd-to-tracker-work` | COVERED | PRD page → milestones, sub-issues |
 
 **Gap:** None in Ideate & Plan.
 
@@ -28,9 +28,9 @@ Mapping each flowchart use-case step to the skill that covers it, and identifyin
 
 | Step | Flowchart node | Skill | Status | Notes |
 |---|---|---|---|---|
-| Build | Build → Test conventions | `leo-agentic-manager-product-eng-coder-spec-driven` | COVERED | Research, scope, test-first, verify and report rules shared by every coder agent |
-| Test conventions | Build → Test conventions | `leo-agentic-qa-test-architecture-rules` | COVERED | Layer rules, result assertions (static → unit → UI) |
-| Hygiene gate | Hygiene gate → Ship | `leo-agentic-platform-pr-hygiene-gate` | COVERED | Pre-PR hygiene gate and PR body lint (report-only) |
+| Build | Build → Test conventions | `leo-product-eng-coder-spec-driven` | COVERED | Research, scope, test-first, verify and report rules shared by every coder agent |
+| Test conventions | Build → Test conventions | `leo-test-architecture-rules` | COVERED | Layer rules, result assertions (static → unit → UI) |
+| Hygiene gate | Hygiene gate → Ship | `leo-pr-hygiene-gate` | COVERED | Pre-PR hygiene gate and PR body lint (report-only) |
 | Ship PR | Ship PR | `leo-agentic-platform-ship` | COVERED | Ship a PR end to end (open → merge → tracker) |
 | Promote | Promote | `leo-branch-promotion-pr` | COVERED | Open draft PR between branches, verify deploy |
 
@@ -65,7 +65,7 @@ Mapping each flowchart use-case step to the skill that covers it, and identifyin
 
 | Step | Flowchart node | Skill | Status | Notes |
 |---|---|---|---|---|
-| DORA cycle time | Delivery speed | `leo-agentic-qa-ci-failure-fixer` | PARTIAL | Diagnoses and fixes CI failures. Covers part of delivery speed but not full DORA metrics tracking. |
+| DORA cycle time | Delivery speed | `leo-ci-failure-fixer` | PARTIAL | Diagnoses and fixes CI failures. Covers part of delivery speed but not full DORA metrics tracking. |
 | Spend | Infrastructure cost | — | GAP | No skill for tracking infrastructure spend/cost. |
 | LLM-judged scores | Agent run quality | — | GAP | No skill for LLM-judged scoring of agent runs. |
 
@@ -88,7 +88,7 @@ Mapping each flowchart use-case step to the skill that covers it, and identifyin
 
 | Step | Flowchart node | Skill | Status | Notes |
 |---|---|---|---|---|
-| AI infrastructure mgmt | Unrelated to product | `leo-agentic-platform-sst-stage-ops` | PARTIAL | CloudFormation export removal, secret fixes, full stage wipe. Covers ops but not full AI infrastructure management. |
+| AI infrastructure mgmt | Unrelated to product | `leo-sst-stage-ops` | PARTIAL | CloudFormation export removal, secret fixes, full stage wipe. Covers ops but not full AI infrastructure management. |
 
 **Gaps:** 1 partial (AI infrastructure mgmt); no full-coverage skill
 
@@ -98,10 +98,10 @@ Mapping each flowchart use-case step to the skill that covers it, and identifyin
 
 | Step | Flowchart node | Skill | Status | Notes |
 |---|---|---|---|---|
-| Preflight checks | Report-only | `leo-agentic-platform-preflight-checks` | COVERED | Report-only checks before a ticket |
-| Spec-driven build | Brief → research → red | `leo-agentic-manager-product-eng-coder-spec-driven` | COVERED | Research, scope, test-first, verify and report rules |
-| Write tests | Layer rules, asserts | `leo-agentic-qa-test-architecture-rules` | COVERED | Static → unit → UI layer placement |
-| Pre-PR gate | Typecheck, lint, review | `leo-agentic-platform-pr-hygiene-gate` | COVERED | Report-only pre-PR gate |
+| Preflight checks | Report-only | `leo-preflight-checks` | COVERED | Report-only checks before a ticket |
+| Spec-driven build | Brief → research → red | `leo-product-eng-coder-spec-driven` | COVERED | Research, scope, test-first, verify and report rules |
+| Write tests | Layer rules, asserts | `leo-test-architecture-rules` | COVERED | Static → unit → UI layer placement |
+| Pre-PR gate | Typecheck, lint, review | `leo-pr-hygiene-gate` | COVERED | Report-only pre-PR gate |
 | Ship PR | Squash, cleanup, tracker | `leo-agentic-platform-ship` | COVERED | Ship a PR end to end |
 | Promote | Draft PR, verify deploy | `leo-branch-promotion-pr` | COVERED | Open draft PR between branches |
 
@@ -136,9 +136,9 @@ Mapping each flowchart use-case step to the skill that covers it, and identifyin
 ### All Partials (4 steps with partial coverage)
 
 1. **Set context** (Factory · Improve Factory) — `leo-agent-behavior-rules` partially covers
-2. **DORA cycle time** (Factory · Watch Productivity) — `leo-agentic-qa-ci-failure-fixer` partially covers
+2. **DORA cycle time** (Factory · Watch Productivity) — `leo-ci-failure-fixer` partially covers
 3. **Agent PRs** (Factory · Self-Improvement) — `leo-repo-dev-ex-add-skills-to-organization` partially covers
-4. **AI infrastructure mgmt** (Factory · AI Infrastructure) — `leo-agentic-platform-sst-stage-ops` partially covers
+4. **AI infrastructure mgmt** (Factory · AI Infrastructure) — `leo-sst-stage-ops` partially covers
 
 ---
 
@@ -157,9 +157,9 @@ Mapping each flowchart use-case step to the skill that covers it, and identifyin
 | Extend | For partial | How |
 |---|---|---|
 | `leo-agent-behavior-rules` | Set context | Add context-shaping section for factory agents |
-| `leo-agentic-qa-ci-failure-fixer` | DORA cycle time | Add DORA metric tracking, not just failure fixing |
+| `leo-ci-failure-fixer` | DORA cycle time | Add DORA metric tracking, not just failure fixing |
 | `leo-repo-dev-ex-add-skills-to-organization` | Agent PRs | Frame as factory self-improvement PR generation |
-| `leo-agentic-platform-sst-stage-ops` | AI infrastructure mgmt | Broaden from stage ops to full AI infra management |
+| `leo-sst-stage-ops` | AI infrastructure mgmt | Broaden from stage ops to full AI infra management |
 
 ---
 

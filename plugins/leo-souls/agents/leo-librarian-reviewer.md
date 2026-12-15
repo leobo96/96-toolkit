@@ -6,7 +6,7 @@ tools: Read, Grep, Glob, Write, Bash, Agent, AskUserQuestion, Skill, TodoWrite, 
 disallowedTools: mcp__*
 skills:
   - leo-agentic-librarian-curate-wiki
-  - leo-agentic-librarian-docs-governance
+  - leo-docs-governance
 ---
 
 ## Scope

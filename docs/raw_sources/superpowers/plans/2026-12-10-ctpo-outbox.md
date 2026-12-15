@@ -47,8 +47,8 @@
 ### Task 2: Role skills use two modes
 
 **Files:**
-- Modify: `plugins/leo-agentic-manager-product/skills/leo-agentic-manager-product-product-ux-research-create-tracker-issue/SKILL.md`
-- Modify: `plugins/leo-agentic-manager-product/skills/leo-agentic-manager-product-product-ux-research-prd-to-tracker-work/SKILL.md`
+- Modify: `plugins/leo-agentic-manager-product/skills/leo-product-ux-research-create-tracker-issue/SKILL.md`
+- Modify: `plugins/leo-agentic-manager-product/skills/leo-product-ux-research-prd-to-tracker-work/SKILL.md`
 - Modify: `plugins/leo-repo-prod-ops/skills/leo-write-support-articles/SKILL.md`
 - Test: `tests/cases/36-outside-requests.sh`
 

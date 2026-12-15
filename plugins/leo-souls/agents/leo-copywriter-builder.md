@@ -5,7 +5,7 @@ model: inherit
 tools: Read, Grep, Glob, Write, Bash, Agent, AskUserQuestion, Skill, TodoWrite, WebFetch, WebSearch, Monitor, Artifact, ArtifactData, ArtifactComments
 disallowedTools: mcp__*
 skills:
-  - leo-agentic-copywriter-copy-builder
+  - leo-copy-builder
 ---
 
 ## Scope

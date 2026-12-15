@@ -5,9 +5,9 @@ model: inherit
 tools: Read, Grep, Glob, Write, Bash, Agent, AskUserQuestion, Skill, TodoWrite, WebFetch, WebSearch, Monitor, Artifact, ArtifactData, ArtifactComments
 disallowedTools: mcp__*
 skills:
-  - leo-agentic-manager-product-product-ux-research-idea-to-prd
-  - leo-agentic-manager-product-product-ux-research-prd-to-tracker-work
-  - leo-agentic-manager-product-product-ux-research-create-tracker-issue
+  - leo-product-ux-research-idea-to-prd
+  - leo-product-ux-research-prd-to-tracker-work
+  - leo-product-ux-research-create-tracker-issue
 ---
 
 ## Scope

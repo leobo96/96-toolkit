@@ -131,7 +131,7 @@
 ### Task 6: Optional `superpowers:` dependency
 
 **Files:**
-- Modify: `plugins/leo-agentic-manager-product/skills/leo-agentic-manager-product-eng-coder-spec-driven/references/coder-execution.md`, `plugins/leo-soft-skills/skills/leo-ctpo-manager-playbook/references/tiers.md`, `.../agent-budget.md`, `.../tier-l.md`, `plugins/leo-agentic-qa/skills/leo-agentic-qa-debug-bug-fix-verification/SKILL.md`, `plugins/leo-ctpo/agents/leo-ctpo.md`
+- Modify: `plugins/leo-agentic-manager-product/skills/leo-product-eng-coder-spec-driven/references/coder-execution.md`, `plugins/leo-soft-skills/skills/leo-ctpo-manager-playbook/references/tiers.md`, `.../agent-budget.md`, `.../tier-l.md`, `plugins/leo-agentic-qa/skills/leo-debug-bug-fix-verification/SKILL.md`, `plugins/leo-ctpo/agents/leo-ctpo.md`
 - Keep as is: `plugins/leo-constitution/skills/leo-constitution-superpowers-stand-ins/SKILL.md`
 - Create: `tests/cases/31-superpowers-optional.sh`
 

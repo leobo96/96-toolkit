@@ -23,7 +23,7 @@ A docs consistency audit request examines documentation for staleness, conflicts
 
 ## Routing
 
-Docs live in `docs/raw_sources/` as source of truth. Route to `leo-agentic-librarian` (builder/reviewer) and `leo-agentic-librarian-docs-governance`. No design or coding of product surfaces, so this does not route to product.
+Docs live in `docs/raw_sources/` as source of truth. Route to `leo-agentic-librarian` (builder/reviewer) and `leo-docs-governance`. No design or coding of product surfaces, so this does not route to product.
 
 ## Consent boundary
 

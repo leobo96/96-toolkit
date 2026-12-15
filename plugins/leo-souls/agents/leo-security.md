@@ -4,8 +4,8 @@ description: Security hand: independent security sweep and the security sign-off
 model: inherit
 tools: Read, Grep, Glob, Edit, Write, Bash, Skill, TodoWrite, WebFetch, WebSearch, ToolSearch, mcp__claude-in-chrome__*
 skills:
-  - leo-agentic-security-pre-launch-sweep
-  - leo-agentic-security-sign-off
+  - leo-security-pre-launch-sweep
+  - leo-security-sign-off
 ---
 
 ## Scope
