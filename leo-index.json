@@ -1013,7 +1013,7 @@
     },
     {
       "name": "auq",
-      "description": "Use when the user types /auq to make the agent put the pending decision or next step to them through the AskUserQuestion tool instead of prose.",
+      "description": "Use when the agent must put a pending decision or next step to the user instead of prose — alias for the `leo-repo-shared-auq` skill; see that skill for full rules, steps and output.",
       "plugin": "leo-repo-admin",
       "kind": "command",
       "path": "plugins/leo-repo-admin/commands/auq/SKILL.md"
@@ -1143,6 +1143,20 @@
       "plugin": "leo-repo-admin",
       "kind": "command",
       "path": "plugins/leo-repo-admin/commands/leo-triage-sentry-prod/SKILL.md"
+    },
+    {
+      "name": "leo-whats-next",
+      "description": "Use when asked what is next, where things stand, or for a progress bar (\"pb\") — alias for the `leo-repo-shared-whats-next` skill; see that skill for full rules, steps and output.",
+      "plugin": "leo-repo-admin",
+      "kind": "command",
+      "path": "plugins/leo-repo-admin/commands/leo-whats-next/SKILL.md"
+    },
+    {
+      "name": "pb",
+      "description": "Use when asked for a progress bar or \"pb\" — alias for the `leo-repo-shared-pb` skill; see that skill for full rules, steps and output.",
+      "plugin": "leo-repo-admin",
+      "kind": "command",
+      "path": "plugins/leo-repo-admin/commands/pb/SKILL.md"
     },
     {
       "name": "leo-agentic-copywriter-copy-builder",
@@ -1649,6 +1663,13 @@
       "path": "plugins/leo-repo-security/skills/leo-agentic-security-sign-off/SKILL.md"
     },
     {
+      "name": "leo-repo-shared-auq",
+      "description": "Use when the agent must put a pending decision or next step to the user through the AskUserQuestion tool instead of prose, so the person decides before any write.",
+      "plugin": "leo-repo-shared",
+      "kind": "skill",
+      "path": "plugins/leo-repo-shared/skills/leo-repo-shared-auq/SKILL.md"
+    },
+    {
       "name": "leo-repo-shared-create-slides-artifact",
       "description": "Use when asked to make a slide deck, presentation or handoff deck as a Claude artifact, or to restyle or extend one, so the design system is resolved before any colour or typeface is chosen.",
       "plugin": "leo-repo-shared",
@@ -1675,6 +1696,13 @@
       "plugin": "leo-repo-shared",
       "kind": "skill",
       "path": "plugins/leo-repo-shared/skills/leo-repo-shared-handoff/SKILL.md"
+    },
+    {
+      "name": "leo-repo-shared-pb",
+      "description": "Use when asked for a progress bar or \"pb\": prints a 20-cell bar with percent, the step list and one next action for where the current work stands. Report-only.",
+      "plugin": "leo-repo-shared",
+      "kind": "skill",
+      "path": "plugins/leo-repo-shared/skills/leo-repo-shared-pb/SKILL.md"
     },
     {
       "name": "leo-repo-shared-whats-next",

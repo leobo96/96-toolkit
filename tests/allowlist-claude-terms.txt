@@ -8,4 +8,4 @@ plugins/leo-agentic-manager-entry/skills/leo-agentic-manager-entry-adapters-voca
 plugins/leo-repo-guardians/hooks/guards/leo-require-ask-user-question.sh
 plugins/leo-repo-dev-ex/skills/leo-repo-dev-ex-session-prompt-audit/scripts/leo-audit-prompts.py
 scripts/setup/settings/leo-settings.template.json
-plugins/leo-repo-admin/commands/auq/SKILL.md
+plugins/leo-repo-shared/skills/leo-repo-shared-auq/SKILL.md
