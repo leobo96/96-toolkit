@@ -8,7 +8,7 @@ Admin skills for the plugin owner: user-invoked commands (hotfix, ship, promote,
 
 - skill `leo-repo-admin-preferences`
 
-Depends on: `leo-template-agentic-manager-entry`
+Depends on: none
 
 ## `leo-repo-shared` (library)
 
@@ -18,7 +18,7 @@ Communication skills: write a handoff note for a human teammate, draft team-chan
 - skill `leo-repo-shared-handoff`
 - skill `leo-repo-shared-write-team-messages`
 
-Depends on: `leo-template-agentic-manager-entry`
+Depends on: none
 
 ## `leo-repo-copywriting` (library)
 
@@ -27,7 +27,7 @@ Copywriting skill catalogue: builder/reviewer split for personal-site copy and w
 - skill `leo-agentic-copywriter-copy-builder`
 - skill `leo-agentic-copywriter-copy-reviewer`
 
-Depends on: `leo-template-agentic-manager-entry`
+Depends on: none
 
 ## `leo-repo-dev-ex` (role)
 
@@ -44,7 +44,7 @@ DevEx skills: improve agent capabilities, set context, change model mix, codebas
 - skill `leo-repo-dev-ex-repo-declutter-cleanup`
 - skill `leo-repo-dev-ex-session-prompt-audit`
 
-Depends on: `leo-template-agentic-manager-entry`
+Depends on: none
 
 ## `leo-repo-guardians` (enforced)
 
@@ -59,7 +59,7 @@ Librarian skills: docs governance — every doc produced is saved in docs/raw_so
 - skill `leo-agentic-librarian-curate-wiki`
 - skill `leo-agentic-librarian-docs-governance`
 
-Depends on: `leo-template-agentic-manager-entry`
+Depends on: none
 
 ## `leo-repo-platform` (library)
 
@@ -78,7 +78,7 @@ Platform and release skills: SST stage ops, cloud infrastructure management, shi
 - skill `leo-agentic-platform-ship`
 - skill `leo-agentic-platform-sst-stage-ops`
 
-Depends on: `leo-template-agentic-manager-entry`
+Depends on: none
 
 ## `leo-repo-prod-ops` (role)
 
@@ -91,7 +91,7 @@ Product operate & support skills: support articles, error tracker triage, Depend
 - skill `leo-repo-prod-ops-triage-pr-comments`
 - skill `leo-repo-prod-ops-write-support-articles`
 
-Depends on: `leo-template-agentic-manager-entry`
+Depends on: none
 
 ## `leo-repo-product` (library)
 
@@ -130,7 +130,7 @@ Product team skills: leo-ux-researcher (idea to PRD to tracker), leo-ui-designer
 - skill `leo-agentic-manager-product-product-ux-research-reviewer`
 - skill `leo-agentic-manager-product-flow-coordination`
 
-Depends on: `leo-template-agentic-manager-entry`
+Depends on: none
 
 ## `leo-repo-visual` (library)
 
@@ -144,7 +144,7 @@ Visual design shared by every surface, as a library: visual foundations (hierarc
 - skill `leo-repo-visual-reviewer-critique-review`
 - skill `leo-repo-visual-init-design-context`
 
-Depends on: `leo-template-agentic-manager-entry`
+Depends on: none
 
 ## `leo-repo-qa` (library)
 
@@ -158,7 +158,7 @@ Quality assurance skills: independent verification before completion, test archi
 - skill `leo-agentic-qa-test-architecture-rules`
 - skill `leo-agentic-qa-test-suite-audit`
 
-Depends on: `leo-template-agentic-manager-entry`
+Depends on: none
 
 ## `leo-agentic-manager-entry` (role)
 
@@ -187,7 +187,7 @@ Port contracts for outside systems: tracker, support-inbox, error-monitor, libra
 - skill `leo-agentic-manager-entry-port-vocabulary`
 
 Depends on: none
-Used by: leo-agentic-manager-entry (entry shell calls its port contracts through adapter skills); all domain modules (alias resolution via registry.md)
+Used by: leo-agentic-manager-entry (entry shell calls its port contracts through adapter skills); domain modules resolve aliases through registry.md but declare no module dependency
 
 
 ## `leo-repo-adapters-vocabulary` (library)
@@ -196,7 +196,7 @@ Adapter vocabulary for outside systems: adapter-specific concept keys (Linear pr
 
 - skill `leo-repo-adapters-vocabulary`
 
-Depends on: `leo-template-agentic-manager-entry`
+Depends on: none
 
 ## `leo-repo-security` (library)
 
@@ -205,7 +205,7 @@ Security verification skills: pre-launch security sweep, independent security si
 - skill `leo-agentic-security-pre-launch-sweep`
 - skill `leo-agentic-security-sign-off`
 
-Depends on: `leo-template-agentic-manager-entry`
+Depends on: none
 
 ## `leo-repo-adapters` (library)
 
@@ -218,7 +218,7 @@ Real adapter skills for outside systems: one adapter per product (Linear, Interc
 - skill `leo-repo-adapters-sentry`
 - skill `leo-repo-adapters-slack`
 
-Depends on: `leo-template-agentic-manager-entry`
+Depends on: none
 
 ## `leo-repo-shared` (library)
 
@@ -229,7 +229,7 @@ Shared rules and conventions that apply to every plugin: engineer roles, dev ser
 - skill `leo-repo-shared-feature-map`
 - skill `leo-repo-shared-whats-next`
 
-Depends on: `leo-template-agentic-manager-entry`
+Depends on: none
 
 ## `leo-repo-management` (library)
 
@@ -240,7 +240,7 @@ Management skills: issue assignment, role impersonation, routing, agent behavior
 - skill `leo-repo-management-impersonate-role`
 - skill `leo-repo-management-routing`
 
-Depends on: `leo-template-agentic-manager-entry`
+Depends on: none
 
 ## `leo-souls` (role)
 
@@ -267,4 +267,4 @@ All agent personas — thin composition layers that load skill catalogues from d
 - agent `leo-template-agentic-ui-design-builder`
 - agent `leo-template-agentic-ui-design-reviewer`
 
-Depends on: `leo-template-agentic-manager-entry`
+Depends on: none
