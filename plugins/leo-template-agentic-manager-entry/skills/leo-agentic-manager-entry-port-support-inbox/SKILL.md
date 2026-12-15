@@ -1,6 +1,6 @@
 ---
 name: leo-agentic-manager-entry-port-support-inbox
-description: "Use when a skill needs the repo's support inbox (conversations and help-center articles) and must not name a vendor: this is the support inbox port, it defines the operations and picks the adapter by the repo's `Support inbox` key."
+description: Use when a skill needs the repo's support inbox (conversations and help-center articles) and must not name a vendor: this is the support inbox port, it defines the operations and picks the adapter by the repo's `Support inbox` key.
 user-invocable: false
 ---
 
@@ -26,6 +26,6 @@ Read the repo's `Support inbox` key straight from its vocabulary (the `Repo valu
 
 | `Support inbox` value | Adapter |
 |---|---|
-| Intercom | risolto dal registry (`leo-agentic-manager-entry/references/registry.md`) |
+| Intercom | risolto dal registry (the registry table at the plugin root, `registry.md`) |
 
 Unset or not listed: ask once (ask-user) and suggest saving the answer under `Support inbox`. With no adapter, say this access is unavailable and work from the data the user pastes.

@@ -116,7 +116,8 @@ Agents (preloaded skills per agent are in each plugin's `agents/` folder): `leo-
 | `leo-agentic-manager-entry-manager-onboard` | leo-comms | Soft skills |
 | `leo-repo-management-agent-behavior-rules` | leo-shared | Soft skills |
 | `leo-shared-engineer-roles` | leo-shared | Soft skills |
-| `leo-agentic-manager-entry-port-vocabulary` | leo-agentic-manager-entry | Registry |
+| `leo-agentic-manager-entry-port-analytics` | leo-template-agentic-manager-entry | Registry |
+| `leo-agentic-manager-entry-port-vocabulary` | leo-template-agentic-manager-entry | Registry |
 | `leo-agentic-manager-entry-use-case-refresh-ui` | leo-template-agentic-manager-entry | Tech Lead / EM |
 | `leo-agentic-manager-entry-use-case-bugfix` | leo-template-agentic-manager-entry | Tech Lead / EM |
 | `leo-agentic-manager-entry-use-case-create-feature` | leo-template-agentic-manager-entry | Tech Lead / EM |

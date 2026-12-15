@@ -1,6 +1,6 @@
 ---
 name: leo-agentic-manager-entry-port-error-monitor
-description: "Use when a skill needs the repo's error-monitoring tool (grouped issues, events, resources) and must not name a vendor: this is the error monitor port, it defines the operations and picks the adapter by the repo's `Error monitoring` key."
+description: Use when a skill needs the repo's error-monitoring tool (grouped issues, events, resources) and must not name a vendor: this is the error monitor port, it defines the operations and picks the adapter by the repo's `Error monitoring` key.
 user-invocable: false
 ---
 
@@ -25,6 +25,6 @@ Read the repo's `Error monitoring` key straight from its vocabulary (the `Repo v
 
 | `Error monitoring` value | Adapter |
 |---|---|
-| Sentry | risolto dal registry (`leo-agentic-manager-entry/references/registry.md`) |
+| Sentry | risolto dal registry (the registry table at the plugin root, `registry.md`) |
 
 Unset or not listed: ask once (ask-user) and suggest saving the answer under `Error monitoring`. With no adapter, say this access is unavailable and work from the data the user pastes.

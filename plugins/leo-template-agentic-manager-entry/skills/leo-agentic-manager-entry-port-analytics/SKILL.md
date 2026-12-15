@@ -1,6 +1,6 @@
 ---
 name: leo-agentic-manager-entry-port-analytics
-description: "Use when a skill needs the repo's product analytics (events, funnels, feature flags, insights) and must not name a vendor: this is the analytics port, it defines the operations and picks the adapter by the repo's `Analytics` key."
+description: Use when a skill needs the repo's product analytics (events, funnels, feature flags, insights) and must not name a vendor: this is the analytics port, it defines the operations and picks the adapter by the repo's `Analytics` key.
 user-invocable: false
 ---
 
@@ -28,6 +28,6 @@ Read the repo's `Analytics` key straight from its vocabulary (the `Repo values` 
 
 | `Analytics` value | Adapter |
 |---|---|
-| PostHog | risolto dal registry (`leo-agentic-manager-entry/references/registry.md`) |
+| PostHog | risolto dal registry (the registry table at the plugin root, `registry.md`) |
 
 Unset or not listed: ask once (ask-user) and suggest saving the answer under `Analytics`. With no adapter, say this access is unavailable and work from the data the user pastes.

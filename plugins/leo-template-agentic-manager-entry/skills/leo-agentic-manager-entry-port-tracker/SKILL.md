@@ -1,6 +1,6 @@
 ---
 name: leo-agentic-manager-entry-port-tracker
-description: "Use when a skill needs the repo's issue tracker (read or write issues, comments, projects, teams, statuses, labels) and must not name a vendor: this is the tracker port, it defines the operations and picks the adapter by the repo's `Tracker` key."
+description: Use when a skill needs the repo's issue tracker (read or write issues, comments, projects, teams, statuses, labels) and must not name a vendor: this is the tracker port, it defines the operations and picks the adapter by the repo's `Tracker` key.
 user-invocable: false
 ---
 
@@ -30,6 +30,6 @@ Read the repo's `Tracker` key straight from its vocabulary (the `Repo values` se
 
 | `Tracker` value | Adapter |
 |---|---|
-| Linear | risolto dal registry (`leo-agentic-manager-entry/references/registry.md`) |
+| Linear | risolto dal registry (the registry table at the plugin root, `registry.md`) |
 
 Unset or not listed: ask once (ask-user) and suggest saving the answer under `Tracker`. With no adapter, say this access is unavailable and work from the data the user pastes.
