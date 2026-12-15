@@ -6,17 +6,17 @@ Agents (preloaded skills per agent are in each plugin's `agents/` folder): `leo-
 
 | Skill | Plugin | Role |
 |---|---|---|
-| `leo-product-ux-research-idea-to-prd` | leo-product | leo-ux-researcher |
-| `leo-product-ux-research-init-product-context` | leo-product | leo-ux-researcher |
-| `leo-product-ux-research-prd-to-tracker-work` | leo-product | leo-ux-researcher |
-| `leo-product-ux-research-create-tracker-issue` | leo-product | leo-ux-researcher |
-| `leo-product-ux-research-reviewing` | leo-product | leo-ux-researcher |
-| `leo-product-ux-research-email-practices` | leo-product | leo-ui-designer |
-| `leo-product-eng-auth` | leo-product | leo-eng |
-| `leo-product-eng-email` | leo-product | leo-eng |
-| `leo-product-ux-research-plg` | leo-product | leo-ux-researcher |
-| `leo-product-ux-research-site-ui-refresh` | leo-product | leo-ux-researcher |
-| `leo-ux-researcher` | leo-product | leo-ux-researcher |
+| `leo-product-ux-research-idea-to-prd` | leo-product-research | leo-ux-researcher |
+| `leo-product-ux-research-init-product-context` | leo-product-research | leo-ux-researcher |
+| `leo-product-ux-research-prd-to-tracker-work` | leo-product-research | leo-ux-researcher |
+| `leo-product-ux-research-create-tracker-issue` | leo-product-research | leo-ux-researcher |
+| `leo-product-ux-research-reviewing` | leo-product-research | leo-ux-researcher |
+|| `leo-product-ux-research-email-practices` | leo-product-research | leo-ui-designer |
+| `leo-product-eng-auth` | leo-engineering | leo-eng |
+| `leo-product-eng-email` | leo-engineering | leo-eng |
+| `leo-product-ux-research-plg` | leo-product-research | leo-ux-researcher |
+| `leo-product-ux-research-site-ui-refresh` | leo-product-research | leo-ux-researcher |
+| `leo-ux-researcher` | leo-product-research | leo-ux-researcher |
 | `leo-agentic-manager-product-design-canvas-spec` | leo-product | leo-ui-designer |
 | `leo-agentic-manager-product-design-ui-motion-rules` | leo-product | leo-ui-designer |
 | `leo-agentic-manager-product-design-ui-prototype-design` | leo-product | leo-ui-designer |
@@ -32,31 +32,31 @@ Agents (preloaded skills per agent are in each plugin's `agents/` folder): `leo-
 | `leo-agentic-manager-product-design-user-journey-flow-design` | leo-product | leo-ui-designer |
 | `leo-agentic-manager-product-design-ux-rules` | leo-product | leo-ui-designer |
 | `leo-agentic-manager-product-design-reviewer-critique-review` | leo-product | leo-ui-designer-reviewer |
-| `leo-product-eng-coder-spec-driven` | leo-product | leo-eng |
-| `leo-product-eng-ddd-cqrs-backend` | leo-product | leo-eng |
-| `leo-product-eng-serverless-backend` | leo-product | leo-eng |
-| `leo-product-eng-frontend-api-layer` | leo-product | leo-eng |
-| `leo-product-eng-react-component-rules` | leo-product | leo-eng |
-| `leo-product-eng-frontend-craft-rules` | leo-product | leo-eng |
-| `leo-product-eng-app-routing-rules` | leo-product | leo-eng |
-| `leo-product-eng-typescript-rules` | leo-product | leo-eng |
-| `leo-product-eng-zod-schema-rules` | leo-product | leo-eng |
-| `leo-product-eng-coding-principles` | leo-product | leo-eng |
-| `leo-product-eng-scaffold-backend-module` | leo-product | leo-eng |
-| `leo-product-eng-extract-components` | leo-product | leo-eng |
+| `leo-product-eng-coder-spec-driven` | leo-engineering | leo-eng |
+| `leo-product-eng-ddd-cqrs-backend` | leo-engineering | leo-eng |
+| `leo-product-eng-serverless-backend` | leo-engineering | leo-eng |
+| `leo-product-eng-frontend-api-layer` | leo-engineering | leo-eng |
+| `leo-product-eng-react-component-rules` | leo-engineering | leo-eng |
+| `leo-product-eng-frontend-craft-rules` | leo-engineering | leo-eng |
+| `leo-product-eng-app-routing-rules` | leo-engineering | leo-eng |
+| `leo-product-eng-typescript-rules` | leo-engineering | leo-eng |
+| `leo-product-eng-zod-schema-rules` | leo-engineering | leo-eng |
+| `leo-product-eng-coding-principles` | leo-engineering | leo-eng |
+| `leo-product-eng-scaffold-backend-module` | leo-engineering | leo-eng |
+| `leo-product-eng-extract-components` | leo-engineering | leo-eng |
 | `leo-satellite-app-linking` | leo-product | leo-eng |
 | `leo-ci-failure-fixing` | leo-product | leo-eng |
 | `leo-preflight-checks` | leo-product | leo-eng |
 | `leo-pr-hygiene-gate` | leo-product | leo-eng |
-| `leo-product-eng-reviewer-convention-audit` | leo-product | leo-eng-reviewer |
-| `leo-product-eng-reviewer-frontend-load-speed` | leo-product | leo-eng-reviewer |
+| `leo-product-eng-reviewer-convention-audit` | leo-engineering | leo-eng-reviewer |
+| `leo-product-eng-reviewer-frontend-load-speed` | leo-engineering | leo-eng-reviewer |
 | `leo-debug-bug-fix-verification` | leo-qa | QA |
 | `leo-test-architecture-rules` | leo-qa | QA |
 | `leo-test-suite-audit` | leo-qa | QA |
 | `leo-sign-off` | leo-qa | QA |
 | `leo-pre-launch-sweep` | leo-qa | QA |
 | `leo-journey-walk` | leo-qa | QA |
-| `leo-product-eng-security-rules` | leo-product | leo-eng |
+| `leo-product-eng-security-rules` | leo-engineering | leo-eng |
 | `leo-security-pre-launch-sweep` | leo-security | Security |
 | `leo-security-sign-off` | leo-security | Security |
 | `leo-analytics-tracking-audit` | leo-dev-ex | DevEx |
@@ -147,7 +147,7 @@ Agents (preloaded skills per agent are in each plugin's `agents/` folder): `leo-
 | `leo-wiki-guidelines` | leo-agentic-librarian | Librarian (wiki guidelines) |
 | `leo-assign-issue` | leo-comms | Tech Lead / EM |
 | `leo-docs-governance` | leo-agentic-librarian | Librarian (docs governance) |
-||| `leo-product-flow-coordination` | leo-agentic-manager-product | Product flow coordination |
+||| `leo-product-flow-coordination` | leo-product | Product flow coordination |
 || `leo-copy-building` | leo-copywriter | Personal copy |
 || `leo-copy-reviewing` | leo-copywriter | Personal copy |
 ||| `leo-visual-design` | leo-agentic-visual-designer | leo-visual-designer-builder / leo-visual-designer-reviewer |
@@ -204,7 +204,7 @@ Every command in `plugins/leo-repo-administration/commands/` is a thin alias of 
 
 The skill folders are flat (`skills/<name>/`); each skill's spec-driven development phase is listed here.
 
-- **0-core:** `leo-create-slides-artifact`, `leo-handoff`, `leo-shared-superpowers-stand-ins`, `leo-write-team-messages`, `leo-port-vocabulary`, `leo-repo-adapters-vocabulary`, `leo-whats-next`, `leo-main`, `leo-auq`, `leo-manager-entry-agent-soul`, `leo-repo-shared-pb`
+- **0-core:** `leo-create-slides-artifact`, `leo-handoff`, `leo-shared-superpowers-stand-ins`, `leo-write-team-messages`, `leo-port-vocabulary`, `leo-repo-adapters-vocabulary`, `leo-whats-next`, `leo-main`, `leo-auq`, `leo-manager-entry-agent-soul`, `leo-repo-shared-pb`, `leo-composition-root`
 - **1-specify:** `leo-product-ux-research-idea-to-prd`, `leo-agentic-manager-product-design-ui-prototype-design`, `leo-write-support-articles`, `leo-agentic-manager-product-design-ux-rules`
 - **2-plan:** `leo-product-ux-research-create-tracker-issue`, `leo-product-eng-coding-principles`, `leo-product-ux-research-prd-to-tracker-work`, `leo-prod-error-triage`, `leo-nonprod-error-triage`, `leo-preflight-checks`, `leo-persisted-schema-migration` (platform)
 - **3-implement:** `leo-product-eng-serverless-backend`, `leo-product-eng-coder-spec-driven`, `leo-product-eng-ddd-cqrs-backend`, `leo-agentic-manager-product-design-ui-motion-rules`, `leo-product-eng-reviewer-frontend-load-speed`, `leo-product-eng-scaffold-backend-module`, `leo-product-eng-react-component-rules`, `leo-product-eng-frontend-api-layer`, `leo-product-eng-app-routing-rules`, `leo-product-eng-storybook-rules`, `leo-product-eng-typescript-rules`, `leo-product-eng-zod-schema-rules`

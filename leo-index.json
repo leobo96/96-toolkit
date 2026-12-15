@@ -3,8 +3,8 @@
     "generated_by": "scripts/leo-build-index.py",
     "do_not_edit": true,
     "sources": [
-      "plugins/leo-agentic-manager-entry/registry.md",
-      "plugins/leo-agentic-manager-entry/modules.md",
+      "plugins/leo-repo-management/registry.md",
+      "plugins/leo-repo-management/modules.md",
       "plugins/*/skills/*/SKILL.md",
       "plugins/*/commands/*/SKILL.md",
       "plugins/*/agents/*.md"
@@ -14,8 +14,8 @@
   },
   "modules": [
     {
-      "name": "leo-agentic-manager-entry",
-      "kind": "role"
+      "name": "leo-repo-adapters",
+      "kind": "library"
     },
     {
       "name": "leo-repo-administration",
@@ -62,6 +62,10 @@
       "kind": "library"
     },
     {
+      "name": "leo-repo-product-research",
+      "kind": "library"
+    },
+    {
       "name": "leo-repo-qa",
       "kind": "library"
     },
@@ -79,10 +83,6 @@
     },
     {
       "name": "leo-repo-use-cases",
-      "kind": "library"
-    },
-    {
-      "name": "leo-repo-ux-research",
       "kind": "library"
     },
     {
@@ -418,21 +418,21 @@
     {
       "alias": "product-context",
       "type": "knowledge",
-      "plugin": "leo-repo-ux-research",
+      "plugin": "leo-repo-product-research",
       "module_kind": "library",
       "target": "leo-product-ux-research-init-product-context",
       "target_kind": "skill",
-      "target_path": "plugins/leo-repo-ux-research/skills/leo-product-ux-research-init-product-context/SKILL.md",
+      "target_path": "plugins/leo-repo-product-research/skills/leo-product-ux-research-init-product-context/SKILL.md",
       "need": "optional"
     },
     {
       "alias": "maintainer",
       "type": "capability",
-      "plugin": "leo-agentic-manager-entry",
+      "plugin": "leo-souls",
       "module_kind": "role",
       "target": "leo-manager-entry",
       "target_kind": "agent",
-      "target_path": "plugins/leo-agentic-manager-entry/agents/leo-agentic-manager-entry.md",
+      "target_path": "plugins/leo-souls/agents/leo-manager-entry.md",
       "need": "optional"
     },
     {
@@ -468,11 +468,11 @@
     {
       "alias": "registry",
       "type": "knowledge",
-      "plugin": "leo-agentic-manager-entry",
-      "module_kind": "role",
-      "target": "leo-manager-entry",
-      "target_kind": "agent",
-      "target_path": "plugins/leo-agentic-manager-entry/agents/leo-agentic-manager-entry.md",
+      "plugin": "leo-repo-management",
+      "module_kind": "library",
+      "target": "leo-composition-root",
+      "target_kind": "skill",
+      "target_path": "plugins/leo-repo-management/skills/leo-composition-root/SKILL.md",
       "need": "required"
     },
     {
@@ -488,11 +488,11 @@
     {
       "alias": "adapters-vocabulary",
       "type": "knowledge",
-      "plugin": "leo-agentic-manager-entry",
-      "module_kind": "role",
+      "plugin": "leo-repo-adapters",
+      "module_kind": "library",
       "target": "leo-adapters-vocabulary",
       "target_kind": "skill",
-      "target_path": "plugins/leo-agentic-manager-entry/skills/leo-adapters-vocabulary/SKILL.md",
+      "target_path": "plugins/leo-repo-adapters/skills/leo-adapters-vocabulary/SKILL.md",
       "need": "optional"
     },
     {
@@ -518,11 +518,11 @@
     {
       "alias": "router",
       "type": "capability",
-      "plugin": "leo-agentic-manager-entry",
+      "plugin": "leo-souls",
       "module_kind": "role",
       "target": "leo-manager-entry",
       "target_kind": "agent",
-      "target_path": "plugins/leo-agentic-manager-entry/agents/leo-agentic-manager-entry.md",
+      "target_path": "plugins/leo-souls/agents/leo-manager-entry.md",
       "need": "optional"
     },
     {
@@ -538,71 +538,71 @@
     {
       "alias": "airtable",
       "type": "capability",
-      "plugin": "leo-agentic-manager-entry",
-      "module_kind": "role",
+      "plugin": "leo-repo-adapters",
+      "module_kind": "library",
       "target": "leo-adapters-airtable",
       "target_kind": "skill",
-      "target_path": "plugins/leo-agentic-manager-entry/skills/leo-adapters-airtable/SKILL.md",
+      "target_path": "plugins/leo-repo-adapters/skills/leo-adapters-airtable/SKILL.md",
       "need": "optional"
     },
     {
       "alias": "intercom",
       "type": "capability",
-      "plugin": "leo-agentic-manager-entry",
-      "module_kind": "role",
+      "plugin": "leo-repo-adapters",
+      "module_kind": "library",
       "target": "leo-adapters-intercom",
       "target_kind": "skill",
-      "target_path": "plugins/leo-agentic-manager-entry/skills/leo-adapters-intercom/SKILL.md",
+      "target_path": "plugins/leo-repo-adapters/skills/leo-adapters-intercom/SKILL.md",
       "need": "optional"
     },
     {
       "alias": "launchdarkly",
       "type": "capability",
-      "plugin": "leo-agentic-manager-entry",
-      "module_kind": "role",
+      "plugin": "leo-repo-adapters",
+      "module_kind": "library",
       "target": "leo-adapters-launchdarkly",
       "target_kind": "skill",
-      "target_path": "plugins/leo-agentic-manager-entry/skills/leo-adapters-launchdarkly/SKILL.md",
+      "target_path": "plugins/leo-repo-adapters/skills/leo-adapters-launchdarkly/SKILL.md",
       "need": "optional"
     },
     {
       "alias": "linear",
       "type": "capability",
-      "plugin": "leo-agentic-manager-entry",
-      "module_kind": "role",
+      "plugin": "leo-repo-adapters",
+      "module_kind": "library",
       "target": "leo-adapters-linear",
       "target_kind": "skill",
-      "target_path": "plugins/leo-agentic-manager-entry/skills/leo-adapters-linear/SKILL.md",
+      "target_path": "plugins/leo-repo-adapters/skills/leo-adapters-linear/SKILL.md",
       "need": "optional"
     },
     {
       "alias": "sentry",
       "type": "capability",
-      "plugin": "leo-agentic-manager-entry",
-      "module_kind": "role",
+      "plugin": "leo-repo-adapters",
+      "module_kind": "library",
       "target": "leo-adapters-sentry",
       "target_kind": "skill",
-      "target_path": "plugins/leo-agentic-manager-entry/skills/leo-adapters-sentry/SKILL.md",
+      "target_path": "plugins/leo-repo-adapters/skills/leo-adapters-sentry/SKILL.md",
       "need": "optional"
     },
     {
       "alias": "slack",
       "type": "capability",
-      "plugin": "leo-agentic-manager-entry",
-      "module_kind": "role",
+      "plugin": "leo-repo-adapters",
+      "module_kind": "library",
       "target": "leo-adapters-slack",
       "target_kind": "skill",
-      "target_path": "plugins/leo-agentic-manager-entry/skills/leo-adapters-slack/SKILL.md",
+      "target_path": "plugins/leo-repo-adapters/skills/leo-adapters-slack/SKILL.md",
       "need": "optional"
     },
     {
       "alias": "posthog",
       "type": "capability",
-      "plugin": "leo-agentic-manager-entry",
-      "module_kind": "role",
+      "plugin": "leo-repo-adapters",
+      "module_kind": "library",
       "target": "leo-adapters-posthog",
       "target_kind": "skill",
-      "target_path": "plugins/leo-agentic-manager-entry/skills/leo-adapters-posthog/SKILL.md",
+      "target_path": "plugins/leo-repo-adapters/skills/leo-adapters-posthog/SKILL.md",
       "need": "optional"
     },
     {
@@ -830,65 +830,58 @@
     {
       "name": "leo-adapters-airtable",
       "description": "Use when a skill needs to read or change Airtable bases, tables or records with the Airtable REST API through `curl` and no Airtable MCP: the token, the endpoint per operation, and the permissions.",
-      "plugin": "leo-agentic-manager-entry",
+      "plugin": "leo-repo-adapters",
       "kind": "skill",
-      "path": "plugins/leo-agentic-manager-entry/skills/leo-adapters-airtable/SKILL.md"
+      "path": "plugins/leo-repo-adapters/skills/leo-adapters-airtable/SKILL.md"
     },
     {
       "name": "leo-adapters-intercom",
       "description": "Use when the repo's `Support inbox` is Intercom and a support-inbox operation is needed: which Intercom CLI (`fin`) command serves each port operation, signing in with an access token, and the permissions.",
-      "plugin": "leo-agentic-manager-entry",
+      "plugin": "leo-repo-adapters",
       "kind": "skill",
-      "path": "plugins/leo-agentic-manager-entry/skills/leo-adapters-intercom/SKILL.md"
+      "path": "plugins/leo-repo-adapters/skills/leo-adapters-intercom/SKILL.md"
     },
     {
       "name": "leo-adapters-launchdarkly",
       "description": "Use when the repo uses LaunchDarkly feature flags and a flag must be read or changed: the `ldcli` commands, the helper scripts, the permissions, and why a progressive rollout does not fit a flag that carries a number.",
-      "plugin": "leo-agentic-manager-entry",
+      "plugin": "leo-repo-adapters",
       "kind": "skill",
-      "path": "plugins/leo-agentic-manager-entry/skills/leo-adapters-launchdarkly/SKILL.md"
+      "path": "plugins/leo-repo-adapters/skills/leo-adapters-launchdarkly/SKILL.md"
     },
     {
       "name": "leo-adapters-linear",
       "description": "Use when the repo's `Tracker` is Linear and a tracker operation is needed: which `linear` CLI command serves each port operation, the helper scripts for recurring queries, and the permissions.",
-      "plugin": "leo-agentic-manager-entry",
+      "plugin": "leo-repo-adapters",
       "kind": "skill",
-      "path": "plugins/leo-agentic-manager-entry/skills/leo-adapters-linear/SKILL.md"
+      "path": "plugins/leo-repo-adapters/skills/leo-adapters-linear/SKILL.md"
     },
     {
       "name": "leo-adapters-posthog",
       "description": "Use when the repo's `Analytics` is PostHog and an analytics operation is needed: which `posthog` CLI command serves each port operation, helper scripts, and permissions.",
-      "plugin": "leo-agentic-manager-entry",
+      "plugin": "leo-repo-adapters",
       "kind": "skill",
-      "path": "plugins/leo-agentic-manager-entry/skills/leo-adapters-posthog/SKILL.md"
+      "path": "plugins/leo-repo-adapters/skills/leo-adapters-posthog/SKILL.md"
     },
     {
       "name": "leo-adapters-sentry",
       "description": "Use when the repo's `Error monitoring` is Sentry and an error-monitor operation is needed: the CLI and REST commands that serve each port operation, the helper scripts for recurring queries, and the permissions.",
-      "plugin": "leo-agentic-manager-entry",
+      "plugin": "leo-repo-adapters",
       "kind": "skill",
-      "path": "plugins/leo-agentic-manager-entry/skills/leo-adapters-sentry/SKILL.md"
+      "path": "plugins/leo-repo-adapters/skills/leo-adapters-sentry/SKILL.md"
     },
     {
       "name": "leo-adapters-slack",
       "description": "Use when a skill needs to read Slack channels or threads, search messages or post one, with the Slack Web API through `curl` and no Slack MCP: the token, the method per operation, and the permissions.",
-      "plugin": "leo-agentic-manager-entry",
+      "plugin": "leo-repo-adapters",
       "kind": "skill",
-      "path": "plugins/leo-agentic-manager-entry/skills/leo-adapters-slack/SKILL.md"
+      "path": "plugins/leo-repo-adapters/skills/leo-adapters-slack/SKILL.md"
     },
     {
       "name": "leo-adapters-vocabulary",
       "description": "Use when a skill or agent names an adapter-specific concept such as the Linear CLI command, the Sentry API endpoint, the Intercom access token, or any adapter-specific key, or when a key it needs is not defined in the adapter vocabulary.",
-      "plugin": "leo-agentic-manager-entry",
+      "plugin": "leo-repo-adapters",
       "kind": "skill",
-      "path": "plugins/leo-agentic-manager-entry/skills/leo-adapters-vocabulary/SKILL.md"
-    },
-    {
-      "name": "leo-manager-entry",
-      "description": "Use when you meet \"the `<alias>` dependency\" in any leo plugin and need the module and skill or agent it stands for, what to do when it is not installed, or when adding a dependency; also to see how the modules compose.",
-      "plugin": "leo-agentic-manager-entry",
-      "kind": "skill",
-      "path": "plugins/leo-agentic-manager-entry/skills/leo-agentic-manager-entry/SKILL.md"
+      "path": "plugins/leo-repo-adapters/skills/leo-adapters-vocabulary/SKILL.md"
     },
     {
       "name": "leo-add-rule",
@@ -1402,6 +1395,13 @@
       "path": "plugins/leo-repo-management/skills/leo-assign-issue/SKILL.md"
     },
     {
+      "name": "leo-composition-root",
+      "description": "Use when you meet \"the `<alias>` dependency\" in any leo plugin and need the module and skill or agent it stands for, what to do when it is not installed, or when adding a dependency; also to see how the modules compose.",
+      "plugin": "leo-repo-management",
+      "kind": "skill",
+      "path": "plugins/leo-repo-management/skills/leo-composition-root/SKILL.md"
+    },
+    {
       "name": "leo-impersonate-role",
       "description": "Use when a lead must carry a role's work, when choosing between impersonating a role and spawning it as a subagent, or when switching roles inside one session.",
       "plugin": "leo-repo-management",
@@ -1589,6 +1589,69 @@
       "plugin": "leo-repo-product",
       "kind": "skill",
       "path": "plugins/leo-repo-product/skills/leo-product-flow-coordination/SKILL.md"
+    },
+    {
+      "name": "leo-product-ux-research-create-tracker-issue",
+      "description": "Use when authoring a tracker issue in two parts (engineer view, then agent context); tracker, key and language come from the parent issue or the repo's vocabulary, with the tracker's tools reached through the `tracker` dependency.",
+      "plugin": "leo-repo-product-research",
+      "kind": "skill",
+      "path": "plugins/leo-repo-product-research/skills/leo-product-ux-research-create-tracker-issue/SKILL.md"
+    },
+    {
+      "name": "leo-product-ux-research-email-practices",
+      "description": "Use when deciding product email strategy before any template is built - which emails to send, the transactional catalog, lifecycle and marketing emails, signup and capture forms, list management and unsubscribes, and legal compliance (CAN-SPAM, GDPR, CASL).",
+      "plugin": "leo-repo-product-research",
+      "kind": "skill",
+      "path": "plugins/leo-repo-product-research/skills/leo-product-ux-research-email-practices/SKILL.md"
+    },
+    {
+      "name": "leo-product-ux-research-idea-to-prd",
+      "description": "Use when a marketing or product idea (campaign, offer, pricing, new flow) has to become a spec and a PRD page with a decisions tab, or when new input arrives for a feature that already has one. Product thinking only, never the tracker.",
+      "plugin": "leo-repo-product-research",
+      "kind": "skill",
+      "path": "plugins/leo-repo-product-research/skills/leo-product-ux-research-idea-to-prd/SKILL.md"
+    },
+    {
+      "name": "leo-product-ux-research-init-product-context",
+      "description": "Use when initializing or updating a project's PRODUCT.md context layer - audience and jobs, surfaces and modes, proof ledger, constraints, anti-goals, success signals - before design or copy work. Not for page review, copywriting, or a feature PRD.",
+      "plugin": "leo-repo-product-research",
+      "kind": "skill",
+      "path": "plugins/leo-repo-product-research/skills/leo-product-ux-research-init-product-context/SKILL.md"
+    },
+    {
+      "name": "leo-product-ux-research-plg",
+      "description": "Use when planning or reviewing product-led growth for a feature - design a PLG strategy from an issue, or audit an implementation against PLG principles.",
+      "plugin": "leo-repo-product-research",
+      "kind": "skill",
+      "path": "plugins/leo-repo-product-research/skills/leo-product-ux-research-plg/SKILL.md"
+    },
+    {
+      "name": "leo-product-ux-research-prd-to-tracker-work",
+      "description": "Use when a feature with a PRD page has to become or stay tracker work (milestones, macro issues, sub-issues, triage, due dates), or when the PRD page version changed and the tracker must follow.",
+      "plugin": "leo-repo-product-research",
+      "kind": "skill",
+      "path": "plugins/leo-repo-product-research/skills/leo-product-ux-research-prd-to-tracker-work/SKILL.md"
+    },
+    {
+      "name": "leo-product-ux-research-reviewing",
+      "description": "Use when reviewing PM output — auditing a PRD page written by leo-ux-researcher (problem statement, success metrics, acceptance criteria, tracker linkage, edge cases) and scoring each finding P0 to P3. Sidecar review of leo-ux-researcher work; reports to the dispatching lead when complete.",
+      "plugin": "leo-repo-product-research",
+      "kind": "skill",
+      "path": "plugins/leo-repo-product-research/skills/leo-product-ux-research-reviewing/SKILL.md"
+    },
+    {
+      "name": "leo-product-ux-research-site-ui-refresh",
+      "description": "Use when refreshing the site UI per DESIGN.md tokens.",
+      "plugin": "leo-repo-product-research",
+      "kind": "skill",
+      "path": "plugins/leo-repo-product-research/skills/leo-product-ux-research-site-ui-refresh/SKILL.md"
+    },
+    {
+      "name": "leo-ux-researcher",
+      "description": "Use when product scope or user-research insight is needed.",
+      "plugin": "leo-repo-product-research",
+      "kind": "skill",
+      "path": "plugins/leo-repo-product-research/skills/leo-ux-researcher/SKILL.md"
     },
     {
       "name": "leo-ci-failure-fixing",
@@ -1913,69 +1976,6 @@
       "path": "plugins/leo-repo-use-cases/skills/leo-use-case-write-docs/SKILL.md"
     },
     {
-      "name": "leo-product-ux-research-create-tracker-issue",
-      "description": "Use when authoring a tracker issue in two parts (engineer view, then agent context); tracker, key and language come from the parent issue or the repo's vocabulary, with the tracker's tools reached through the `tracker` dependency.",
-      "plugin": "leo-repo-ux-research",
-      "kind": "skill",
-      "path": "plugins/leo-repo-ux-research/skills/leo-product-ux-research-create-tracker-issue/SKILL.md"
-    },
-    {
-      "name": "leo-product-ux-research-email-practices",
-      "description": "Use when deciding product email strategy before any template is built - which emails to send, the transactional catalog, lifecycle and marketing emails, signup and capture forms, list management and unsubscribes, and legal compliance (CAN-SPAM, GDPR, CASL).",
-      "plugin": "leo-repo-ux-research",
-      "kind": "skill",
-      "path": "plugins/leo-repo-ux-research/skills/leo-product-ux-research-email-practices/SKILL.md"
-    },
-    {
-      "name": "leo-product-ux-research-idea-to-prd",
-      "description": "Use when a marketing or product idea (campaign, offer, pricing, new flow) has to become a spec and a PRD page with a decisions tab, or when new input arrives for a feature that already has one. Product thinking only, never the tracker.",
-      "plugin": "leo-repo-ux-research",
-      "kind": "skill",
-      "path": "plugins/leo-repo-ux-research/skills/leo-product-ux-research-idea-to-prd/SKILL.md"
-    },
-    {
-      "name": "leo-product-ux-research-init-product-context",
-      "description": "Use when initializing or updating a project's PRODUCT.md context layer - audience and jobs, surfaces and modes, proof ledger, constraints, anti-goals, success signals - before design or copy work. Not for page review, copywriting, or a feature PRD.",
-      "plugin": "leo-repo-ux-research",
-      "kind": "skill",
-      "path": "plugins/leo-repo-ux-research/skills/leo-product-ux-research-init-product-context/SKILL.md"
-    },
-    {
-      "name": "leo-product-ux-research-plg",
-      "description": "Use when planning or reviewing product-led growth for a feature - design a PLG strategy from an issue, or audit an implementation against PLG principles.",
-      "plugin": "leo-repo-ux-research",
-      "kind": "skill",
-      "path": "plugins/leo-repo-ux-research/skills/leo-product-ux-research-plg/SKILL.md"
-    },
-    {
-      "name": "leo-product-ux-research-prd-to-tracker-work",
-      "description": "Use when a feature with a PRD page has to become or stay tracker work (milestones, macro issues, sub-issues, triage, due dates), or when the PRD page version changed and the tracker must follow.",
-      "plugin": "leo-repo-ux-research",
-      "kind": "skill",
-      "path": "plugins/leo-repo-ux-research/skills/leo-product-ux-research-prd-to-tracker-work/SKILL.md"
-    },
-    {
-      "name": "leo-product-ux-research-reviewing",
-      "description": "Use when reviewing PM output — auditing a PRD page written by leo-ux-researcher (problem statement, success metrics, acceptance criteria, tracker linkage, edge cases) and scoring each finding P0 to P3. Sidecar review of leo-ux-researcher work; reports to the dispatching lead when complete.",
-      "plugin": "leo-repo-ux-research",
-      "kind": "skill",
-      "path": "plugins/leo-repo-ux-research/skills/leo-product-ux-research-reviewing/SKILL.md"
-    },
-    {
-      "name": "leo-product-ux-research-site-ui-refresh",
-      "description": "Use when refreshing the site UI per DESIGN.md tokens.",
-      "plugin": "leo-repo-ux-research",
-      "kind": "skill",
-      "path": "plugins/leo-repo-ux-research/skills/leo-product-ux-research-site-ui-refresh/SKILL.md"
-    },
-    {
-      "name": "leo-ux-researcher",
-      "description": "Use when product scope or user-research insight is needed.",
-      "plugin": "leo-repo-ux-research",
-      "kind": "skill",
-      "path": "plugins/leo-repo-ux-research/skills/leo-ux-researcher/SKILL.md"
-    },
-    {
       "name": "leo-color-rules",
       "description": "Use when picking, converting or auditing CSS colors in OKLCH - hex or HSL migration, tonal scales and palettes, dark mode, APCA and WCAG contrast, sRGB or Display P3 gamut, Tailwind v4 theme tokens.",
       "plugin": "leo-repo-visual",
@@ -2159,13 +2159,6 @@
     }
   ],
   "agents": [
-    {
-      "name": "leo-manager-entry",
-      "description": "Session entry shell and tech lead: holds the session tools and permissions, sizes and routes the person's request, is the only outside-system caller, and coordinates code review and QA sign-off. Judges the domain itself, logs every outside write, never bypasses a gate.",
-      "plugin": "leo-agentic-manager-entry",
-      "kind": "agent",
-      "path": "plugins/leo-agentic-manager-entry/agents/leo-agentic-manager-entry.md"
-    },
     {
       "name": "leo-copywriter-builder",
       "description": "Copy builder: drafts personal-site copy and work notes from a brief and claim ledger, hands the draft to the reviewer, never reviews its own draft.",

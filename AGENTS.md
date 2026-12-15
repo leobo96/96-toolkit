@@ -11,3 +11,8 @@
 
 - Skill names are `leo-<skill-name>`, not `leo-<plugin-name>-<skill-name>`.
 - One skill per folder; plugin membership is declared by location, not by name prefix.
+
+## Agent naming and soul skills
+
+- Agents are lean composition layers; their description and rules are delegated to the `leo-<agent-name>-soul` skill inside the `leo-souls` plugin.
+- The agent file in `plugins/leo-souls/agents/` preloads the matching `leo-<skill-name>` skills from their owning domain plugins.

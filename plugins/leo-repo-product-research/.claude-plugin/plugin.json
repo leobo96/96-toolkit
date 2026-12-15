@@ -1,8 +1,8 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
-  "name": "leo-repo-ux-research",
+  "name": "leo-repo-product-research",
   "version": "0.1.0",
-  "description": "UX research and product skills catalogue.",
+  "description": "Product research skills catalogue.",
   "skills": [
     "./skills/"
   ]

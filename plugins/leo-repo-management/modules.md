@@ -151,9 +151,9 @@ UI design as a library: design-system rules, tokens, components and contracts, c
 
 Depends on: none
 
-## `leo-repo-ux-research` (library)
+## `leo-repo-product-research` (library)
 
-UX research and product skills catalogue: idea to PRD, PRD to tracker work, tracker issues, PRODUCT.md context, product email practices, PLG, site UI refresh, PRD review, and the leo-ux-researcher persona.
+Product research skills catalogue: idea to PRD, PRD to tracker work, tracker issues, PRODUCT.md context, product email practices, PLG, site UI refresh, PRD review, and the leo-ux-researcher persona.
 
 - skill `leo-product-ux-research-create-tracker-issue`
 - skill `leo-product-ux-research-email-practices`
@@ -195,21 +195,17 @@ Quality assurance skills: independent verification before completion, test archi
 
 Depends on: none
 
-## `leo-agentic-manager-entry` (role)
+## `leo-repo-management` (library)
 
-Entry shell and tech lead: holds the session tools and permissions, sizes and routes the person's request, is the only outside-system caller, and coordinates code review and QA sign-off. Hosts adapter skills for outside systems; links to leo-repo-ports for port contracts and leo-repo-use-cases for use cases. The composition root (alias table and modules map) lives here.
+Management skills: issue assignment, role impersonation, routing, agent behavior rules, composition root (alias table and modules map).
 
-- agent `leo-manager-entry`
-- skill `leo-manager-entry`
-- skill `leo-adapters-airtable`
-- skill `leo-adapters-intercom`
-- skill `leo-adapters-launchdarkly`
-- skill `leo-adapters-linear`
-- skill `leo-adapters-sentry`
-- skill `leo-adapters-slack`
-- skill `leo-adapters-vocabulary`
+- skill `leo-assign-issue`
+- skill `leo-agent-behavior-rules`
+- skill `leo-composition-root`
+- skill `leo-impersonate-role`
+- skill `leo-routing`
 
-Depends on: leo-repo-ports (port contracts for tracker, support-inbox, error-monitor, library-docs, vocabulary, analytics), leo-repo-use-cases (use-case request routing), leo-repo-adapters (real adapters for outside systems)
+Depends on: none
 
 ## `leo-repo-ports` (library)
 
@@ -224,7 +220,7 @@ Port contracts for outside systems: tracker, support-inbox, error-monitor, libra
 
 Depends on: domain modules via alias resolution (registry.md)
 
-Used by: leo-manager-entry (entry shell calls its port contracts through adapter skills)
+Used by: leo-repo-management (composition root calls its port contracts through adapter skills)
 
 ## `leo-repo-use-cases` (library)
 
@@ -240,14 +236,13 @@ Request-type use cases for the entry shell: add content, bugfix, create feature,
 - skill `leo-use-case-umbrella-pr-ship`
 - skill `leo-use-case-write-docs`
 
-Depends on: leo-repo-ports (ports for tracker, support-inbox, error-monitor, library-docs), leo-repo-product (flow coordination), leo-repo-engineering (eng), leo-repo-ux-research (ux research)
+Depends on: leo-repo-ports (ports for tracker, support-inbox, error-monitor, library-docs), leo-repo-product (flow coordination), leo-repo-engineering (eng), leo-repo-product-research (product research)
 
-Used by: leo-manager-entry (entry shell routes request types through use cases)
-
+Used by: leo-repo-management (composition root routes request types through use cases)
 
 ## `leo-repo-adapters-vocabulary` (library)
 
-Adapter vocabulary for outside systems: adapter-specific concept keys (Linear project key, Sentry org slug, Intercom workspace id) that the repo binds to tools or values once, so each adapter skill works in any repo. Linked to leo-repo-adapters; leo-manager-entry remains the only caller of outside ports.
+Adapter vocabulary for outside systems: adapter-specific concept keys (Linear project key, Sentry org slug, Intercom workspace id) that the repo binds to tools or values once, so each adapter skill works in any repo. Linked to leo-repo-adapters; leo-repo-management remains the only caller of outside ports.
 
 - skill `leo-repo-adapters-vocabulary`
 
@@ -264,7 +259,7 @@ Depends on: none
 
 ## `leo-repo-adapters` (library)
 
-Real adapter skills for outside systems: one adapter per product (Linear, Intercom, Sentry, LaunchDarkly, Slack, Airtable). Linked to leo-manager-entry; leo-manager-entry is the only caller.
+Real adapter skills for outside systems: one adapter per product (Linear, Intercom, Sentry, LaunchDarkly, Slack, Airtable). Linked to leo-repo-management; leo-repo-management is the only caller.
 
 - skill `leo-repo-adapters-airtable`
 - skill `leo-repo-adapters-intercom`
@@ -283,17 +278,6 @@ Shared rules and conventions that apply to every plugin: engineer roles, dev ser
 - skill `leo-shared-engineer-roles`
 - skill `leo-feature-map`
 - skill `leo-whats-next`
-
-Depends on: none
-
-## `leo-repo-management` (library)
-
-Management skills: issue assignment, role impersonation, routing, agent behavior rules.
-
-- skill `leo-assign-issue`
-- skill `leo-agent-behavior-rules`
-- skill `leo-impersonate-role`
-- skill `leo-routing`
 
 Depends on: none
 
