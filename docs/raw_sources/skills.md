@@ -76,6 +76,7 @@ Agents (preloaded skills per agent are in each plugin's `agents/` folder): `leo-
 | `leo-repo-shared-handoff` | leo-comms | Communication |
 | `leo-repo-shared-write-team-messages` | leo-comms | Communication |
 | `leo-repo-shared-create-slides-artifact` | leo-comms | Communication |
+| `leo-repo-shared-decision-artifact` | leo-comms | Communication |
 | `leo-dev-ex-dependencies` | leo-dev-ex | Dependencies |
 | `leo-agentic-manager-entry-port-tracker` | leo-agentic-manager-entry | Adapters |
 | `leo-agentic-manager-entry-port-support-inbox` | leo-agentic-manager-entry | Adapters |

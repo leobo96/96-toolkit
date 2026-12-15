@@ -15,6 +15,7 @@ Depends on: none
 Communication skills: write a handoff note for a human teammate, draft team-channel messages and transactional email copy, and build slide decks as Claude artifacts (audience, message and artifact mechanics; slide design itself is consumed through the `slide-design` dependency).
 
 - skill `leo-repo-shared-create-slides-artifact`
+- skill `leo-repo-shared-decision-artifact`
 - skill `leo-repo-shared-handoff`
 - skill `leo-repo-shared-write-team-messages`
 

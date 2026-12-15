@@ -1684,6 +1684,13 @@
       "path": "plugins/leo-repo-shared/skills/leo-repo-shared-create-slides-artifact/SKILL.md"
     },
     {
+      "name": "leo-repo-shared-decision-artifact",
+      "description": "Use when the user's decisions from a triage, audit or plan are collected on an artifact page (a decision sheet with options and notes), when asked to build, update or check one, or when told to \"check the decision artifact\" before acting.",
+      "plugin": "leo-repo-shared",
+      "kind": "skill",
+      "path": "plugins/leo-repo-shared/skills/leo-repo-shared-decision-artifact/SKILL.md"
+    },
+    {
       "name": "leo-repo-shared-dev-servers",
       "description": "Use when starting the dev servers or Storybook for the current worktree, after checking the gitignored env files and any local auth database; Storybook picks a free port and narrows to the changed stories.",
       "plugin": "leo-repo-shared",

@@ -98,6 +98,7 @@ Rough order: preflight, then PR hygiene, then ship, with merge-gate and promote 
 | See where things stand / progress bar | `leo-repo-shared-whats-next` |
 | Draft a team message or transactional email | `leo-repo-shared-write-team-messages` |
 | Make a slide deck artifact | `leo-repo-shared-create-slides-artifact` |
+| Build, update or check a decision artifact (answers stored in the page) | `leo-repo-shared-decision-artifact` |
 | Start dev servers or Storybook | `leo-repo-shared-dev-servers` |
 | Use the repo feature map | `leo-repo-shared-feature-map` |
 | Compare product and platform engineer roles | `leo-shared-engineer-roles` |
