@@ -90,7 +90,7 @@
 ### Task 4: Replace direct plugin names with alias words (batches)
 
 **Files:**
-- Modify, one batch per commit in this order: `leo-soft-skills`, `leo-constitution`, `leo-security`, `leo-repo-guardians`, `leo-librarian`, `leo-prod-ops`, `leo-platform`, `leo-qa`, `leo-product`, `leo-dev-ex`, `leo-ctpo`, `leo-admin`. The file list per batch is the output of the scan below.
+- Modify, one batch per commit in this order: `leo-soft-skills`, `leo-constitution`, `leo-security`, `leo-repo-guard`, `leo-librarian`, `leo-prod-ops`, `leo-platform`, `leo-qa`, `leo-product`, `leo-dev-ex`, `leo-ctpo`, `leo-admin`. The file list per batch is the output of the scan below.
 - Test: case 34 check `"no plugin outside the registry names another plugin or skill"` in report-only mode (prints hits, does not fail).
 
 **Interfaces:**

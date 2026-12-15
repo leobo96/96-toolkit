@@ -2,7 +2,7 @@
 echo "== modules are plugins; each reaches others only through registry aliases"
 MOD="$SRC/plugins/leo-agentic-manager-entry/modules.md"
 # independent plugins use no alias, name no module and have no registry entry
-INDEPENDENT=" leo-repo-guardians "
+INDEPENDENT=" leo-repo-guard "
 plugins=$(ls "$SRC/plugins" | grep '^leo-' | grep -v -x -F -f <(printf '%s\n' $INDEPENDENT) | sort)
 described=$(grep -oE '^## `leo-[a-z-]+`' "$MOD" | grep -oE 'leo-[a-z-]+' | sort)
 check "every plugin is described in the composition root" "$(comm -23 <(printf '%s\n' "$plugins") <(printf '%s\n' "$described") | tr '\n' ' ')" ""

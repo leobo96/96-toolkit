@@ -231,7 +231,7 @@ skill	leo-manager-entry-use-case-refactor	leo-use-case-refactor	word
 skill	leo-manager-entry-use-case-refresh-ui	leo-use-case-refresh-ui	word
 skill	leo-manager-entry-use-case-umbrella-pr-ship	leo-use-case-umbrella-pr-ship	word
 skill	leo-manager-entry-use-case-write-docs	leo-use-case-write-docs	word
-skill	leo-repo-admin-preferences	leo-preferences	word
+skill	leo-repo-administration-preferences	leo-preferences	word
 skill	leo-repo-dev-ex-analytics-tracking-audit	leo-analytics-tracking-audit	word
 skill	leo-repo-dev-ex-command-to-skill-alias	leo-command-to-skill-alias	word
 skill	leo-repo-dev-ex-cut-text	leo-cut-text	word

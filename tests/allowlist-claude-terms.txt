@@ -6,7 +6,7 @@ plugins/leo-repo-ports/skills/leo-port-vocabulary/references/harness-mapping.md
 plugins/leo-agentic-manager-entry/skills/leo-adapters-vocabulary/references/concepts.md
 plugins/leo-agentic-manager-entry/skills/leo-adapters-vocabulary/references/harness-mapping.md
 plugins/leo-souls/agents/leo-manager-entry.md
-plugins/leo-repo-guardians/hooks/guards/leo-require-ask-user-question.sh
+plugins/leo-repo-guard/hooks/guards/leo-require-ask-user-question.sh
 plugins/leo-repo-dev-ex/skills/leo-repo-dev-ex-session-prompt-audit/scripts/leo-audit-prompts.py
 scripts/setup/settings/leo-settings.template.json
 plugins/leo-repo-shared/skills/leo-auq/SKILL.md

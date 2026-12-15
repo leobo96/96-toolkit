@@ -45,7 +45,7 @@ check "the old vocabulary skill name is gone" "$(grep -rl 'leo-shared-repo-conce
 # the independent plugins use no alias and name no other plugin
 for pdir in "$SRC"/plugins/leo-*; do
   pl="$(basename "$pdir")"
-  if [[ "$pl" == leo-repo-guardians ]]; then
+  if [[ "$pl" == leo-repo-guard ]]; then
     check "$pl is independent: no skills, no alias, no other plugin named" "$(ls "$pdir/skills" 2>/dev/null; grep -rlE '[a-z0-9-]+` dependenc(y|ies)|leo-(entry|shared|product|qa|security|platform|dev-ex|prod-ops|librarian|admin|adapters)\b' "$pdir" --include=*.md --include=*.sh --include=*.json 2>/dev/null | grep -v biome-plugins/__fixtures__)" ""
   fi
 done

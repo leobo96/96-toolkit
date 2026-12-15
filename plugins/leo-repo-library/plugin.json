@@ -1,6 +1,6 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
-  "name": "leo-repo-librarian",
+  "name": "leo-repo-library",
   "version": "0.1.0",
   "description": "Librarian skills catalogue: docs governance, curate-wiki, wiki guidelines.",
   "author": { "name": "Leo" },

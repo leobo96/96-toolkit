@@ -6,8 +6,8 @@
   "harness": "hermes",
   "plugins": [
     {
-      "name": "leo-repo-guardians",
-      "source": "./plugins/leo-repo-guardians",
+      "name": "leo-repo-guard",
+      "source": "./plugins/leo-repo-guard",
       "description": "Leo's guard plugin: SessionStart/PreToolUse/Stop hooks, workflow guards, and Biome GritQL lint plugins.",
       "version": "0.4.3"
     },
@@ -36,8 +36,8 @@
       "version": "0.11.0"
     },
     {
-      "name": "leo-repo-admin",
-      "source": "./plugins/leo-repo-admin",
+      "name": "leo-repo-administration",
+      "source": "./plugins/leo-repo-administration",
       "description": "Admin skills for the plugin owner: user-invoked commands (hotfix, ship, promote, backport and more, each with disable-model-invocation: true) and the owner's personal working preferences.",
       "version": "0.7.0"
     },

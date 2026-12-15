@@ -53,7 +53,7 @@ replace our agent with an MCP server" but three narrower ones:
   (`plugins/leo-registry/skills/leo-registry/references/registry.md`).
 - Three module kinds (`ARCHITECTURE.md`): 7 role modules where the agent is the
   interface, 8 library modules with no agent facade, 1 enforced module
-  (`leo-repo-guardians`). This split was settled by the agent-interface refactor
+  (`leo-repo-guard`). This split was settled by the agent-interface refactor
   completed 2026-12-12 and is not reopened by this proposal; workstream B only
   asks what it costs in practice.
 - One payload, two harnesses (Claude Code, Hermes). For anything else,

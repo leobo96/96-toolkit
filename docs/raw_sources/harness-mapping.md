@@ -20,12 +20,12 @@ The names are also optional vocabulary keys (`Ask-user tool`, `Cheap model`, `St
 
 1. Add a column to the table above and fill in each row; leave `unmapped` where the harness has no equivalent.
 2. Provide the mapping to the agent the way that harness loads standing instructions (its instructions file or session hook).
-3. Hooks are a separate seam: see `plugins/leo-repo-guardians/hooks/leo-guard-contract.md`.
+3. Hooks are a separate seam: see `plugins/leo-repo-guard/hooks/leo-guard-contract.md`.
 
 ## Install paths
 
 - **Claude Code:** `.claude-plugin/marketplace.json` and `claude plugin install <name>@leo-agent-plugins`; hooks come from each plugin's `hooks/hooks.settings.json`.
-- **Anything else:** discover capabilities through `leo-index.json` / `scripts/leo.py` (see README), then read the plain `SKILL.md` files it points at and the repo's `AGENTS.md` directly. Repo values resolve from `AGENTS.md`, then `CLAUDE.md`, then `.claude/repo-values.json` (`leo-lib.sh`, `scripts/setup`). The guards are not wired; `plugins/leo-repo-guardians/hooks/leo-guard-contract.md` says what each needs.
+- **Anything else:** discover capabilities through `leo-index.json` / `scripts/leo.py` (see README), then read the plain `SKILL.md` files it points at and the repo's `AGENTS.md` directly. Repo values resolve from `AGENTS.md`, then `CLAUDE.md`, then `.claude/repo-values.json` (`leo-lib.sh`, `scripts/setup`). The guards are not wired; `plugins/leo-repo-guard/hooks/leo-guard-contract.md` says what each needs.
 - **Hermes:** each plugin carries an Agent Plugins v1 `plugin.json` at its root (`ARCHITECTURE.md`, Decision 3); `tests/cases/07` keeps its name and version in step with the Claude manifest. No Hermes install has been tested.
 
 ## Permanent exceptions

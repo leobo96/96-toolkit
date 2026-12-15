@@ -22,7 +22,7 @@ Permissions for outside systems (Linear, Intercom, Sentry) are defined in two pl
 
 ## Approaches
 - **A. Outbox (chosen).** Agents get outside data in the brief and return requested outside changes in their report; `leo-ctpo` applies them. No mid-run asking.
-- B. Hook gate: agents call adapters, a `leo-repo-guardians` hook enforces a per-agent allow list. Works mid-run, but is a fixed list, not `leo-ctpo`'s judgement.
+- B. Hook gate: agents call adapters, a `leo-repo-guard` hook enforces a per-agent allow list. Works mid-run, but is a fixed list, not `leo-ctpo`'s judgement.
 - C. Live relay: closest to the drawing, impossible with the current harness.
 
 ## Design (A)

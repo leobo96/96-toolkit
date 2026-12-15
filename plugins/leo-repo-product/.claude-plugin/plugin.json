@@ -2,7 +2,7 @@
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "leo-repo-product",
   "version": "0.1.0",
-  "description": "Product team skills catalogue.",
+  "description": "Product flow coordination skill.",
   "author": { "name": "Leo" },
   "license": "MIT",
   "skills": [

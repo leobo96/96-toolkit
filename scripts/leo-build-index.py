@@ -105,7 +105,7 @@ def collect():
             "sources": [REGISTRY, MODULES, "plugins/*/skills/*/SKILL.md",
                         "plugins/*/commands/*/SKILL.md", "plugins/*/agents/*.md"],
             "note": "Alias names are intent names for the repo owner, not a stable public API. "
-                    "Hooks and the enforced module (leo-repo-guardians) are not callable through this "
+                    "Hooks and the enforced module (leo-repo-guard) are not callable through this "
                     "index: reading the rules is not the guards running.",
             "reader": "scripts/leo.py list|resolve|show",
         },

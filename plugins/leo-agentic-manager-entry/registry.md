@@ -24,7 +24,7 @@ The only place an alias is bound to a plugin. A plugin's text says "the `<alias>
 | `design-context` | knowledge | `leo-repo-visual` | `leo-visual-design` | optional |
 | `design-critique` | knowledge | `leo-repo-ui-design` | `leo-ui-critique-review` | optional |
 | `design-reviewer` | capability | `leo-souls` | `leo-ui-design-reviewer` | optional |
-| `docs-policy` | capability | `leo-repo-librarian` | `leo-docs-governance` | optional |
+| `docs-policy` | capability | `leo-repo-library` | `leo-docs-governance` | optional |
 | `error-monitor` | capability | `leo-repo-ports` | `leo-port-error-monitor` | optional |
 | `handoff` | knowledge | `leo-repo-shared` | `leo-handoff` | optional |
 | `interface-copy` | knowledge | `leo-repo-ui-design` | `leo-ui-copy-rules` | optional |
@@ -32,7 +32,7 @@ The only place an alias is bound to a plugin. A plugin's text says "the `<alias>
 | `launch-readiness` | capability | `leo-souls` | `leo-qa` | optional |
 | `library-docs` | capability | `leo-repo-ports` | `leo-port-library-docs` | optional |
 | `local-servers` | knowledge | `leo-repo-shared` | `leo-dev-servers` | optional |
-| `owner-preferences` | knowledge | `leo-repo-admin` | `leo-preferences` | optional |
+| `owner-preferences` | knowledge | `leo-repo-administration` | `leo-preferences` | optional |
 | `pipeline-repair` | capability | `leo-souls` | `leo-qa` | optional |
 | `platform-operator` | capability | `leo-souls` | `leo-platform` | optional |
 | `pr-readiness` | capability | `leo-souls` | `leo-platform` | optional |
@@ -78,8 +78,8 @@ The only place an alias is bound to a plugin. A plugin's text says "the `<alias>
 | `visual-review` | knowledge | `leo-repo-visual` | `leo-visual-critique-review` | optional |
 | `visual-typography` | knowledge | `leo-repo-visual` | `leo-typography-rules` | optional |
 | `web-design` | knowledge | `leo-repo-visual` | `leo-web-design-rules` | optional |
-| `wiki-curation` | capability | `leo-repo-librarian` | `leo-agentic-librarian-curate-wiki` | optional |
-| `wiki-guidelines` | knowledge | `leo-repo-librarian` | `leo-wiki-guidelines` | optional |
+| `wiki-curation` | capability | `leo-repo-library` | `leo-agentic-librarian-curate-wiki` | optional |
+| `wiki-guidelines` | knowledge | `leo-repo-library` | `leo-wiki-guidelines` | optional |
 
 Names that stay literal because the harness needs them: an agent's `skills:` preload, hook scripts, templates and config values, and the `leo-admin` commands. A slash command needs a fixed target, so each command names the skill it aliases.
 

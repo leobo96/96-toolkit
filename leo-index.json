@@ -9,7 +9,7 @@
       "plugins/*/commands/*/SKILL.md",
       "plugins/*/agents/*.md"
     ],
-    "note": "Alias names are intent names for the repo owner, not a stable public API. Hooks and the enforced module (leo-repo-guardians) are not callable through this index: reading the rules is not the guards running.",
+    "note": "Alias names are intent names for the repo owner, not a stable public API. Hooks and the enforced module (leo-repo-guard) are not callable through this index: reading the rules is not the guards running.",
     "reader": "scripts/leo.py list|resolve|show"
   },
   "modules": [
@@ -18,7 +18,7 @@
       "kind": "role"
     },
     {
-      "name": "leo-repo-admin",
+      "name": "leo-repo-administration",
       "kind": "library"
     },
     {
@@ -30,11 +30,11 @@
       "kind": "role"
     },
     {
-      "name": "leo-repo-guardians",
+      "name": "leo-repo-guard",
       "kind": "enforced"
     },
     {
-      "name": "leo-repo-librarian",
+      "name": "leo-repo-library",
       "kind": "library"
     },
     {
@@ -260,11 +260,11 @@
     {
       "alias": "docs-policy",
       "type": "capability",
-      "plugin": "leo-repo-librarian",
+      "plugin": "leo-repo-library",
       "module_kind": "library",
       "target": "leo-docs-governance",
       "target_kind": "skill",
-      "target_path": "plugins/leo-repo-librarian/skills/leo-docs-governance/SKILL.md",
+      "target_path": "plugins/leo-repo-library/skills/leo-docs-governance/SKILL.md",
       "need": "optional"
     },
     {
@@ -340,11 +340,11 @@
     {
       "alias": "owner-preferences",
       "type": "knowledge",
-      "plugin": "leo-repo-admin",
+      "plugin": "leo-repo-administration",
       "module_kind": "library",
       "target": "leo-preferences",
       "target_kind": "skill",
-      "target_path": "plugins/leo-repo-admin/skills/leo-preferences/SKILL.md",
+      "target_path": "plugins/leo-repo-administration/skills/leo-preferences/SKILL.md",
       "need": "optional"
     },
     {
@@ -800,21 +800,21 @@
     {
       "alias": "wiki-curation",
       "type": "capability",
-      "plugin": "leo-repo-librarian",
+      "plugin": "leo-repo-library",
       "module_kind": "library",
       "target": "leo-agentic-librarian-curate-wiki",
       "target_kind": "skill",
-      "target_path": "plugins/leo-repo-librarian/skills/leo-agentic-librarian-curate-wiki/SKILL.md",
+      "target_path": "plugins/leo-repo-library/skills/leo-agentic-librarian-curate-wiki/SKILL.md",
       "need": "optional"
     },
     {
       "alias": "wiki-guidelines",
       "type": "knowledge",
-      "plugin": "leo-repo-librarian",
+      "plugin": "leo-repo-library",
       "module_kind": "library",
       "target": "leo-wiki-guidelines",
       "target_kind": "skill",
-      "target_path": "plugins/leo-repo-librarian/skills/leo-wiki-guidelines/SKILL.md",
+      "target_path": "plugins/leo-repo-library/skills/leo-wiki-guidelines/SKILL.md",
       "need": "optional"
     }
   ],
@@ -885,282 +885,282 @@
     {
       "name": "leo-add-rule",
       "description": "Use when adding one rule bullet to a skill, or turning PR review comments into rules — alias for the add-one-rule mode of the `leo-repo-dev-ex-add-skills-to-organization` skill; see that skill for full rules, steps and output.",
-      "plugin": "leo-repo-admin",
+      "plugin": "leo-repo-administration",
       "kind": "skill",
-      "path": "plugins/leo-repo-admin/skills/leo-add-rule/SKILL.md"
+      "path": "plugins/leo-repo-administration/skills/leo-add-rule/SKILL.md"
     },
     {
       "name": "leo-add-skills-to-organization",
       "description": "Use when new knowledge enters the organization — placing skills in their owning plugin and agents, folding a rule corpus, or extracting from an external package — alias for the `leo-repo-dev-ex-add-skills-to-organization` skill; see that skill for full rules, steps and output.",
-      "plugin": "leo-repo-admin",
+      "plugin": "leo-repo-administration",
       "kind": "skill",
-      "path": "plugins/leo-repo-admin/skills/leo-add-skills-to-organization/SKILL.md"
+      "path": "plugins/leo-repo-administration/skills/leo-add-skills-to-organization/SKILL.md"
     },
     {
       "name": "leo-backport",
       "description": "Use when the base branch must be merged back into the integration branch — alias for the `leo-agentic-platform-backport` skill; see that skill for full rules, steps and output.",
-      "plugin": "leo-repo-admin",
+      "plugin": "leo-repo-administration",
       "kind": "skill",
-      "path": "plugins/leo-repo-admin/skills/leo-backport/SKILL.md"
+      "path": "plugins/leo-repo-administration/skills/leo-backport/SKILL.md"
     },
     {
       "name": "leo-create-tracker-issue",
       "description": "Use when authoring a tracker issue in two parts (engineer view, then agent context) — alias for the `leo-product-ux-research-create-tracker-issue` skill; see that skill for full rules, steps and output.",
-      "plugin": "leo-repo-admin",
+      "plugin": "leo-repo-administration",
       "kind": "skill",
-      "path": "plugins/leo-repo-admin/skills/leo-create-tracker-issue/SKILL.md"
+      "path": "plugins/leo-repo-administration/skills/leo-create-tracker-issue/SKILL.md"
     },
     {
       "name": "leo-curate-wiki",
       "description": "Use when asked to curate or refresh a repo's LLM wiki from its raw sources — alias for the `leo-agentic-librarian-curate-wiki` skill; see that skill for full rules, steps and output.",
-      "plugin": "leo-repo-admin",
+      "plugin": "leo-repo-administration",
       "kind": "skill",
-      "path": "plugins/leo-repo-admin/skills/leo-curate-wiki/SKILL.md"
+      "path": "plugins/leo-repo-administration/skills/leo-curate-wiki/SKILL.md"
     },
     {
       "name": "leo-extract-components",
       "description": "Use when extracting reusable components or leo-ui-designer tokens from an app codebase — alias for the `leo-product-eng-extract-components` skill; see that skill for full rules, steps and output.",
-      "plugin": "leo-repo-admin",
+      "plugin": "leo-repo-administration",
       "kind": "skill",
-      "path": "plugins/leo-repo-admin/skills/leo-extract-components/SKILL.md"
+      "path": "plugins/leo-repo-administration/skills/leo-extract-components/SKILL.md"
     },
     {
       "name": "leo-find-enforcement-opportunities",
       "description": "Use when looking for skill rules that a Grit lint rule or a post-edit hook could enforce — alias for the `leo-repo-dev-ex-find-enforcement-opportunities` skill; see that skill for full rules, steps and output.",
-      "plugin": "leo-repo-admin",
+      "plugin": "leo-repo-administration",
       "kind": "skill",
-      "path": "plugins/leo-repo-admin/skills/leo-find-enforcement-opportunities/SKILL.md"
+      "path": "plugins/leo-repo-administration/skills/leo-find-enforcement-opportunities/SKILL.md"
     },
     {
       "name": "leo-hotfix",
       "description": "Use when a fix must reach production without waiting for the next integration-to-base promotion — alias for the `leo-agentic-platform-hotfix` skill; see that skill for full rules, steps and output.",
-      "plugin": "leo-repo-admin",
+      "plugin": "leo-repo-administration",
       "kind": "skill",
-      "path": "plugins/leo-repo-admin/skills/leo-hotfix/SKILL.md"
+      "path": "plugins/leo-repo-administration/skills/leo-hotfix/SKILL.md"
     },
     {
       "name": "leo-init-product",
       "description": "Use when initializing or updating a project's PRODUCT.md context layer — alias for the `leo-product-ux-research-init-product-context` skill; see that skill for full rules, steps and output.",
-      "plugin": "leo-repo-admin",
+      "plugin": "leo-repo-administration",
       "kind": "skill",
-      "path": "plugins/leo-repo-admin/skills/leo-init-product/SKILL.md"
+      "path": "plugins/leo-repo-administration/skills/leo-init-product/SKILL.md"
     },
     {
       "name": "leo-preferences",
       "description": "Use when about to ask the user for a confirmation, approval, decision or next step, when ending a reply, or when choosing how much to check in before acting. Holds the plugin owner's personal working preferences; they apply only where this plugin is installed.",
-      "plugin": "leo-repo-admin",
+      "plugin": "leo-repo-administration",
       "kind": "skill",
-      "path": "plugins/leo-repo-admin/skills/leo-preferences/SKILL.md"
+      "path": "plugins/leo-repo-administration/skills/leo-preferences/SKILL.md"
     },
     {
       "name": "leo-promote",
       "description": "Use when opening or updating a promotion draft PR between long-lived branches — alias for the `leo-agentic-platform-promote` skill; see that skill for full rules, steps and output.",
-      "plugin": "leo-repo-admin",
+      "plugin": "leo-repo-administration",
       "kind": "skill",
-      "path": "plugins/leo-repo-admin/skills/leo-promote/SKILL.md"
+      "path": "plugins/leo-repo-administration/skills/leo-promote/SKILL.md"
     },
     {
       "name": "leo-retarget-branch",
       "description": "Use when a PR is CONFLICTING and must be rebased, or when a feature branch and its PR must move to another base — alias for the `leo-agentic-platform-retarget-branch` skill; see that skill for full rules, steps and output.",
-      "plugin": "leo-repo-admin",
+      "plugin": "leo-repo-administration",
       "kind": "skill",
-      "path": "plugins/leo-repo-admin/skills/leo-retarget-branch/SKILL.md"
+      "path": "plugins/leo-repo-administration/skills/leo-retarget-branch/SKILL.md"
     },
     {
       "name": "leo-session-prompt-audit",
       "description": "Use when auditing session prompts — alias for the `leo-repo-dev-ex-session-prompt-audit` skill; see that skill for full rules, steps and output.",
-      "plugin": "leo-repo-admin",
+      "plugin": "leo-repo-administration",
       "kind": "skill",
-      "path": "plugins/leo-repo-admin/skills/leo-session-prompt-audit/SKILL.md"
+      "path": "plugins/leo-repo-administration/skills/leo-session-prompt-audit/SKILL.md"
     },
     {
       "name": "leo-ship",
       "description": "Use when asked to ship or merge and clean up a PR — alias for the `leo-agentic-platform-ship` skill; see that skill for full rules, steps and output.",
-      "plugin": "leo-repo-admin",
+      "plugin": "leo-repo-administration",
       "kind": "skill",
-      "path": "plugins/leo-repo-admin/skills/leo-ship/SKILL.md"
+      "path": "plugins/leo-repo-administration/skills/leo-ship/SKILL.md"
     },
     {
       "name": "leo-triage-dependabot",
       "description": "Use when asked to triage open Dependabot PRs, giving one verdict per PR — alias for the `leo-repo-prod-ops-triage-dependabot` skill; see that skill for full rules, steps and output.",
-      "plugin": "leo-repo-admin",
+      "plugin": "leo-repo-administration",
       "kind": "skill",
-      "path": "plugins/leo-repo-admin/skills/leo-triage-dependabot/SKILL.md"
+      "path": "plugins/leo-repo-administration/skills/leo-triage-dependabot/SKILL.md"
     },
     {
       "name": "leo-triage-inbox",
       "description": "Use when running the `leo-repo-prod-ops-triage-inbox` skill by command. Alias for that skill — see it for full rules, steps and output.",
-      "plugin": "leo-repo-admin",
+      "plugin": "leo-repo-administration",
       "kind": "skill",
-      "path": "plugins/leo-repo-admin/skills/leo-triage-inbox/SKILL.md"
+      "path": "plugins/leo-repo-administration/skills/leo-triage-inbox/SKILL.md"
     },
     {
       "name": "leo-triage-pr-comments",
       "description": "Use when running the `leo-repo-prod-ops-triage-pr-comments` skill by command. Alias for that skill — see it for full rules, steps and output.",
-      "plugin": "leo-repo-admin",
+      "plugin": "leo-repo-administration",
       "kind": "skill",
-      "path": "plugins/leo-repo-admin/skills/leo-triage-pr-comments/SKILL.md"
+      "path": "plugins/leo-repo-administration/skills/leo-triage-pr-comments/SKILL.md"
     },
     {
       "name": "leo-triage-sentry-nonprod",
       "description": "Use when listing and triaging unresolved NON-PROD error-monitoring issues. Alias for the `leo-nonprod-error-triage` skill — see that skill for full rules, steps and output.",
-      "plugin": "leo-repo-admin",
+      "plugin": "leo-repo-administration",
       "kind": "skill",
-      "path": "plugins/leo-repo-admin/skills/leo-triage-sentry-nonprod/SKILL.md"
+      "path": "plugins/leo-repo-administration/skills/leo-triage-sentry-nonprod/SKILL.md"
     },
     {
       "name": "leo-triage-sentry-prod",
       "description": "Use when triaging unresolved PROD error-monitoring issues. Alias for the `leo-prod-error-triage` skill — see that skill for full rules, steps and output.",
-      "plugin": "leo-repo-admin",
+      "plugin": "leo-repo-administration",
       "kind": "skill",
-      "path": "plugins/leo-repo-admin/skills/leo-triage-sentry-prod/SKILL.md"
+      "path": "plugins/leo-repo-administration/skills/leo-triage-sentry-prod/SKILL.md"
     },
     {
       "name": "auq",
       "description": "Use when the agent must put a pending decision or next step to the user instead of prose — alias for the `leo-auq` skill; see that skill for full rules, steps and output.",
-      "plugin": "leo-repo-admin",
+      "plugin": "leo-repo-administration",
       "kind": "command",
-      "path": "plugins/leo-repo-admin/commands/auq/SKILL.md"
+      "path": "plugins/leo-repo-administration/commands/auq/SKILL.md"
     },
     {
       "name": "leo-add-rule",
       "description": "Use when adding one rule bullet to a skill, or turning PR review comments into rules — alias for the add-one-rule mode of the `leo-repo-dev-ex-add-skills-to-organization` skill; see that skill for full rules, steps and output.",
-      "plugin": "leo-repo-admin",
+      "plugin": "leo-repo-administration",
       "kind": "command",
-      "path": "plugins/leo-repo-admin/commands/leo-add-rule/SKILL.md"
+      "path": "plugins/leo-repo-administration/commands/leo-add-rule/SKILL.md"
     },
     {
       "name": "leo-add-skills-to-organization",
       "description": "Use when new knowledge enters the organization — placing skills in their owning plugin and agents, folding a rule corpus, or extracting from an external package — alias for the `leo-repo-dev-ex-add-skills-to-organization` skill; see that skill for full rules, steps and output.",
-      "plugin": "leo-repo-admin",
+      "plugin": "leo-repo-administration",
       "kind": "command",
-      "path": "plugins/leo-repo-admin/commands/leo-add-skills-to-organization/SKILL.md"
+      "path": "plugins/leo-repo-administration/commands/leo-add-skills-to-organization/SKILL.md"
     },
     {
       "name": "leo-backport",
       "description": "Use when the base branch must be merged back into the integration branch — alias for the `leo-agentic-platform-backport` skill; see that skill for full rules, steps and output.",
-      "plugin": "leo-repo-admin",
+      "plugin": "leo-repo-administration",
       "kind": "command",
-      "path": "plugins/leo-repo-admin/commands/leo-backport/SKILL.md"
+      "path": "plugins/leo-repo-administration/commands/leo-backport/SKILL.md"
     },
     {
       "name": "leo-create-tracker-issue",
       "description": "Use when authoring a tracker issue in two parts (engineer view, then agent context) — alias for the `leo-product-ux-research-create-tracker-issue` skill; see that skill for full rules, steps and output.",
-      "plugin": "leo-repo-admin",
+      "plugin": "leo-repo-administration",
       "kind": "command",
-      "path": "plugins/leo-repo-admin/commands/leo-create-tracker-issue/SKILL.md"
+      "path": "plugins/leo-repo-administration/commands/leo-create-tracker-issue/SKILL.md"
     },
     {
       "name": "leo-curate-wiki",
       "description": "Use when asked to curate or refresh a repo's LLM wiki from its raw sources — alias for the `leo-agentic-librarian-curate-wiki` skill; see that skill for full rules, steps and output.",
-      "plugin": "leo-repo-admin",
+      "plugin": "leo-repo-administration",
       "kind": "command",
-      "path": "plugins/leo-repo-admin/commands/leo-curate-wiki/SKILL.md"
+      "path": "plugins/leo-repo-administration/commands/leo-curate-wiki/SKILL.md"
     },
     {
       "name": "leo-extract-components",
       "description": "Use when extracting reusable components or leo-ui-designer tokens from an app codebase — alias for the `leo-product-eng-extract-components` skill; see that skill for full rules, steps and output.",
-      "plugin": "leo-repo-admin",
+      "plugin": "leo-repo-administration",
       "kind": "command",
-      "path": "plugins/leo-repo-admin/commands/leo-extract-components/SKILL.md"
+      "path": "plugins/leo-repo-administration/commands/leo-extract-components/SKILL.md"
     },
     {
       "name": "leo-find-enforcement-opportunities",
       "description": "Use when looking for skill rules that a Grit lint rule or a post-edit hook could enforce — alias for the `leo-repo-dev-ex-find-enforcement-opportunities` skill; see that skill for full rules, steps and output.",
-      "plugin": "leo-repo-admin",
+      "plugin": "leo-repo-administration",
       "kind": "command",
-      "path": "plugins/leo-repo-admin/commands/leo-find-enforcement-opportunities/SKILL.md"
+      "path": "plugins/leo-repo-administration/commands/leo-find-enforcement-opportunities/SKILL.md"
     },
     {
       "name": "leo-hotfix",
       "description": "Use when a fix must reach production without waiting for the next integration-to-base promotion — alias for the `leo-agentic-platform-hotfix` skill; see that skill for full rules, steps and output.",
-      "plugin": "leo-repo-admin",
+      "plugin": "leo-repo-administration",
       "kind": "command",
-      "path": "plugins/leo-repo-admin/commands/leo-hotfix/SKILL.md"
+      "path": "plugins/leo-repo-administration/commands/leo-hotfix/SKILL.md"
     },
     {
       "name": "leo-init-product",
       "description": "Use when initializing or updating a project's PRODUCT.md context layer — alias for the `leo-product-ux-research-init-product-context` skill; see that skill for full rules, steps and output.",
-      "plugin": "leo-repo-admin",
+      "plugin": "leo-repo-administration",
       "kind": "command",
-      "path": "plugins/leo-repo-admin/commands/leo-init-product/SKILL.md"
+      "path": "plugins/leo-repo-administration/commands/leo-init-product/SKILL.md"
     },
     {
       "name": "leo-promote",
       "description": "Use when opening or updating a promotion draft PR between long-lived branches — alias for the `leo-agentic-platform-promote` skill; see that skill for full rules, steps and output.",
-      "plugin": "leo-repo-admin",
+      "plugin": "leo-repo-administration",
       "kind": "command",
-      "path": "plugins/leo-repo-admin/commands/leo-promote/SKILL.md"
+      "path": "plugins/leo-repo-administration/commands/leo-promote/SKILL.md"
     },
     {
       "name": "leo-retarget-branch",
       "description": "Use when a PR is CONFLICTING and must be rebased, or when a feature branch and its PR must move to another base — alias for the `leo-agentic-platform-retarget-branch` skill; see that skill for full rules, steps and output.",
-      "plugin": "leo-repo-admin",
+      "plugin": "leo-repo-administration",
       "kind": "command",
-      "path": "plugins/leo-repo-admin/commands/leo-retarget-branch/SKILL.md"
+      "path": "plugins/leo-repo-administration/commands/leo-retarget-branch/SKILL.md"
     },
     {
       "name": "leo-session-prompt-audit",
       "description": "Use when auditing session prompts — alias for the `leo-repo-dev-ex-session-prompt-audit` skill; see that skill for full rules, steps and output.",
-      "plugin": "leo-repo-admin",
+      "plugin": "leo-repo-administration",
       "kind": "command",
-      "path": "plugins/leo-repo-admin/commands/leo-session-prompt-audit/SKILL.md"
+      "path": "plugins/leo-repo-administration/commands/leo-session-prompt-audit/SKILL.md"
     },
     {
       "name": "leo-ship",
       "description": "Use when asked to ship or merge and clean up a PR — alias for the `leo-agentic-platform-ship` skill; see that skill for full rules, steps and output.",
-      "plugin": "leo-repo-admin",
+      "plugin": "leo-repo-administration",
       "kind": "command",
-      "path": "plugins/leo-repo-admin/commands/leo-ship/SKILL.md"
+      "path": "plugins/leo-repo-administration/commands/leo-ship/SKILL.md"
     },
     {
       "name": "leo-triage-dependabot",
       "description": "Use when asked to triage open Dependabot PRs, giving one verdict per PR — alias for the `leo-repo-prod-ops-triage-dependabot` skill; see that skill for full rules, steps and output.",
-      "plugin": "leo-repo-admin",
+      "plugin": "leo-repo-administration",
       "kind": "command",
-      "path": "plugins/leo-repo-admin/commands/leo-triage-dependabot/SKILL.md"
+      "path": "plugins/leo-repo-administration/commands/leo-triage-dependabot/SKILL.md"
     },
     {
       "name": "leo-triage-inbox",
       "description": "Use when running the `leo-repo-prod-ops-triage-inbox` skill by command. Alias for that skill — see it for full rules, steps and output.",
-      "plugin": "leo-repo-admin",
+      "plugin": "leo-repo-administration",
       "kind": "command",
-      "path": "plugins/leo-repo-admin/commands/leo-triage-inbox/SKILL.md"
+      "path": "plugins/leo-repo-administration/commands/leo-triage-inbox/SKILL.md"
     },
     {
       "name": "leo-triage-pr-comments",
       "description": "Use when running the `leo-repo-prod-ops-triage-pr-comments` skill by command. Alias for that skill — see it for full rules, steps and output.",
-      "plugin": "leo-repo-admin",
+      "plugin": "leo-repo-administration",
       "kind": "command",
-      "path": "plugins/leo-repo-admin/commands/leo-triage-pr-comments/SKILL.md"
+      "path": "plugins/leo-repo-administration/commands/leo-triage-pr-comments/SKILL.md"
     },
     {
       "name": "leo-triage-sentry-nonprod",
       "description": "Use when listing and triaging unresolved NON-PROD error-monitoring issues. Alias for the `leo-nonprod-error-triage` skill — see that skill for full rules, steps and output.",
-      "plugin": "leo-repo-admin",
+      "plugin": "leo-repo-administration",
       "kind": "command",
-      "path": "plugins/leo-repo-admin/commands/leo-triage-sentry-nonprod/SKILL.md"
+      "path": "plugins/leo-repo-administration/commands/leo-triage-sentry-nonprod/SKILL.md"
     },
     {
       "name": "leo-triage-sentry-prod",
       "description": "Use when triaging unresolved PROD error-monitoring issues. Alias for the `leo-prod-error-triage` skill — see that skill for full rules, steps and output.",
-      "plugin": "leo-repo-admin",
+      "plugin": "leo-repo-administration",
       "kind": "command",
-      "path": "plugins/leo-repo-admin/commands/leo-triage-sentry-prod/SKILL.md"
+      "path": "plugins/leo-repo-administration/commands/leo-triage-sentry-prod/SKILL.md"
     },
     {
       "name": "leo-whats-next",
       "description": "Use when asked what is next, where things stand, or for a progress bar (\"pb\") — alias for the `leo-whats-next` skill; see that skill for full rules, steps and output.",
-      "plugin": "leo-repo-admin",
+      "plugin": "leo-repo-administration",
       "kind": "command",
-      "path": "plugins/leo-repo-admin/commands/leo-whats-next/SKILL.md"
+      "path": "plugins/leo-repo-administration/commands/leo-whats-next/SKILL.md"
     },
     {
       "name": "main",
       "description": "Use when starting or resuming the main body of work in a session — alias for the `leo-main` skill; see that skill for full rules, steps and output.",
-      "plugin": "leo-repo-admin",
+      "plugin": "leo-repo-administration",
       "kind": "command",
-      "path": "plugins/leo-repo-admin/commands/main/SKILL.md"
+      "path": "plugins/leo-repo-administration/commands/main/SKILL.md"
     },
     {
       "name": "leo-copy-building",
@@ -1235,30 +1235,30 @@
     {
       "name": "leo-agentic-librarian-curate-wiki",
       "description": "Use when asked to curate or refresh a repo's LLM wiki from its raw sources, reviewing every page and writing each presentation-style slide directly, then reporting a before and after summary. Paths come from the repo's wiki keys.",
-      "plugin": "leo-repo-librarian",
+      "plugin": "leo-repo-library",
       "kind": "skill",
-      "path": "plugins/leo-repo-librarian/skills/leo-agentic-librarian-curate-wiki/SKILL.md"
+      "path": "plugins/leo-repo-library/skills/leo-agentic-librarian-curate-wiki/SKILL.md"
     },
     {
       "name": "leo-docs-governance",
       "description": "Use when auditing that every doc produced is saved in docs/raw_sources/ (committed) or .docs/ (gitignored working docs) as the source of truth, and that the curate-wiki process reads from raw_sources to keep the wiki updated.",
-      "plugin": "leo-repo-librarian",
+      "plugin": "leo-repo-library",
       "kind": "skill",
-      "path": "plugins/leo-repo-librarian/skills/leo-docs-governance/SKILL.md"
+      "path": "plugins/leo-repo-library/skills/leo-docs-governance/SKILL.md"
     },
     {
       "name": "leo-rebuild-wiki",
       "description": "Use when rebuilding the entire wiki from scratch: rewrite every page from raw sources and agent files, then rebuild the viewer index.html so the wiki opens from disk.",
-      "plugin": "leo-repo-librarian",
+      "plugin": "leo-repo-library",
       "kind": "skill",
-      "path": "plugins/leo-repo-librarian/skills/leo-rebuild-wiki/SKILL.md"
+      "path": "plugins/leo-repo-library/skills/leo-rebuild-wiki/SKILL.md"
     },
     {
       "name": "leo-wiki-guidelines",
       "description": "Use when writing or reviewing any wiki page: charts are the main way to explain concepts, words serve the chart, and every page follows the page-style reference.",
-      "plugin": "leo-repo-librarian",
+      "plugin": "leo-repo-library",
       "kind": "skill",
-      "path": "plugins/leo-repo-librarian/skills/leo-wiki-guidelines/SKILL.md"
+      "path": "plugins/leo-repo-library/skills/leo-wiki-guidelines/SKILL.md"
     },
     {
       "name": "leo-agent-behavior-rules",

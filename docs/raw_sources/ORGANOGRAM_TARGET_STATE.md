@@ -17,7 +17,7 @@
 ### Layer 1 — Base (no deps)
 - `core-plugin` — Core + FCIS
 - `leo-librarian` — Docs governance and wiki curation. Linked only to the core plugin (leo-constitution): nothing else feeds it and no role depends on it.
-- `leo-repo-guardians` — Session and tool hooks, workflow guards, Biome lint plugins; loads the constitution core. Linked only to the core plugin: no role depends on it.
+- `leo-repo-guard` — Session and tool hooks, workflow guards, Biome lint plugins; loads the constitution core. Linked only to the core plugin: no role depends on it.
 
 ### User-Only Commands
 - `commands` — User-invoked entry points
@@ -78,7 +78,7 @@
 | core-plugin | leo-ctpo | feeds |
 | core-plugin | commands | feeds |
 | core-plugin | leo-librarian | feeds |
-| core-plugin | leo-repo-guardians | feeds |
+| core-plugin | leo-repo-guard | feeds |
 
 **Rule: Zero direct peer-to-peer edges among sub-tier 2 members.** leo-ux-researcher does not talk to leo-ui-designer, leo-eng does not talk to leo-ui-designer-reviewer, etc. All internal product team communication goes through leo-head-of-product.
 

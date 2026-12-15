@@ -31,8 +31,8 @@ Fires on nothing directly; sourced by:
 Base branch, Integration branch, Release branch, Tracker, Tracker key, Human-only statuses, Error monitoring, Analytics, Support inbox, Deploy host, Environments, Package manager, Typecheck command, Related-test command, Lint command, Dead-code command, Issue language, Copy language. An unset key means that category is not used here — hooks stay inert.
 
 ## Where it lives
-`plugins/leo-repo-guardians/hooks/leo-lib.sh`
+`plugins/leo-repo-guard/hooks/leo-lib.sh`
 
 ## Related
-- `plugins/leo-repo-guardians/hooks/hooks.json` — hook registration
-- `plugins/leo-repo-guardians/hooks/guards/*.sh` — the guard scripts that source this file
+- `plugins/leo-repo-guard/hooks/hooks.json` — hook registration
+- `plugins/leo-repo-guard/hooks/guards/*.sh` — the guard scripts that source this file

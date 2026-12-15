@@ -1,10 +1,8 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
-  "name": "leo-repo-librarian",
+  "name": "leo-repo-ux-research",
   "version": "0.1.0",
-  "description": "Librarian skills catalogue.",
-  "author": { "name": "Leo" },
-  "license": "MIT",
+  "description": "UX research and product skills catalogue.",
   "skills": [
     "./skills/"
   ]

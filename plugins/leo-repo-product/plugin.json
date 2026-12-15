@@ -2,7 +2,7 @@
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "leo-repo-product",
   "version": "0.1.0",
-  "description": "Product team skills catalogue: UX research, eng rules, UI design rules, flow coordination.",
+  "description": "Product flow coordination skill: the manager-owned flow across product roles — specs, reviews, canvas, prototype, code and review steps; each step is brief in, report + artifact out.",
   "author": { "name": "Leo" },
   "license": "MIT",
   "extensions": {

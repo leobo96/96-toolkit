@@ -6,8 +6,8 @@ plugins/leo-repo-dev-ex/skills/leo-command-to-skill-alias/SKILL.md|leo-triage-se
 plugins/leo-repo-dev-ex/skills/leo-repo-dev-ex-add-skills-to-organization/references/organization-map.md|leo-admin
 plugins/leo-repo-dev-ex/skills/leo-repo-dev-ex-add-skills-to-organization/references/apply-placement.md|leo-admin
 # enforcement targets: where a hook or lint rule lives on disk.
-plugins/leo-repo-dev-ex/skills/leo-repo-dev-ex-add-skills-to-organization/references/fold-corpus.md|leo-repo-guardians
-plugins/leo-repo-dev-ex/skills/leo-repo-dev-ex-add-skills-to-organization/references/fold-corpus-execution.md|leo-repo-guardians
+plugins/leo-repo-dev-ex/skills/leo-repo-dev-ex-add-skills-to-organization/references/fold-corpus.md|leo-repo-guard
+plugins/leo-repo-dev-ex/skills/leo-repo-dev-ex-add-skills-to-organization/references/fold-corpus-execution.md|leo-repo-guard
 # installed-catalog layout: a path the harness fixes.
 plugins/leo-repo-dev-ex/skills/leo-repo-dev-ex-add-skills-to-organization/references/add-rule-execution.md|leo-shared
 # own command/script name mentioned by the knowledge-entry skill.

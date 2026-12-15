@@ -37,7 +37,7 @@ ARCHITECTURE.md rewritten with Mermaid charts as the main way to explain concept
 
 ## Unreleased: all skills follow [plugin]-[skill-name] convention
 
-Every skill directory across all 15 plugins renamed to follow the `[plugin-name]-[skill-name]` convention. In particular `leo-repo-shared` skills renamed from `leo-comms-*` / `leo-shared-*` to `leo-repo-shared-*`, `leo-manager-entry` skills from `leo-entry-*` to `leo-manager-entry-*`, `leo-agentic-manager-product` skills from `leo-product-*` to `leo-agentic-manager-product-*`, `leo-agentic-platform` from `leo-platform-*`, `leo-agentic-qa` from `leo-qa-*`, `leo-agentic-security` from `leo-security-*`, `leo-repo-adapters` from `leo-repo-adapter-*` to `leo-repo-adapters-*`, `leo-repo-admin` from `leo-admin-*`, `leo-repo-dev-ex` from `leo-dev-ex-*`, `leo-repo-management` from `leo-entry-*` / `leo-shared-*` to `leo-repo-management-*`, `leo-agentic-copywriter` from `leo-copywriter-*`, `leo-repo-visual` from `leo-visual-*`. All eval directories, registry aliases, modules, marketplace, settings, tests, docs and wiki updated accordingly. Residual `leo-shared-engineer-roles` eval removed.
+Every skill directory across all 15 plugins renamed to follow the `[plugin-name]-[skill-name]` convention. In particular `leo-repo-shared` skills renamed from `leo-comms-*` / `leo-shared-*` to `leo-repo-shared-*`, `leo-manager-entry` skills from `leo-entry-*` to `leo-manager-entry-*`, `leo-agentic-manager-product` skills from `leo-product-*` to `leo-agentic-manager-product-*`, `leo-agentic-platform` from `leo-platform-*`, `leo-agentic-qa` from `leo-qa-*`, `leo-agentic-security` from `leo-security-*`, `leo-repo-adapters` from `leo-repo-adapter-*` to `leo-repo-adapters-*`, `leo-repo-administration` from `leo-admin-*`, `leo-repo-dev-ex` from `leo-dev-ex-*`, `leo-repo-management` from `leo-entry-*` / `leo-shared-*` to `leo-repo-management-*`, `leo-agentic-copywriter` from `leo-copywriter-*`, `leo-repo-visual` from `leo-visual-*`. All eval directories, registry aliases, modules, marketplace, settings, tests, docs and wiki updated accordingly. Residual `leo-shared-engineer-roles` eval removed.
 
 ## Unreleased: copywriter → leo-agentic-copywriter, builder + reviewer agents, product-maintain removed
 
@@ -49,7 +49,7 @@ Every skill directory across all 15 plugins renamed to follow the `[plugin-name]
 
 ## Unreleased: prod-ops → leo-repo-prod-ops, librarian → leo-agentic-librarian, skill naming convention
 
-`leo-agentic-prod-ops` renamed to `leo-repo-prod-ops`; all its skills renamed to `leo-repo-prod-ops-*` convention. `leo-repo-librarian` renamed to `leo-agentic-librarian`; all its skills renamed to `leo-agentic-librarian-*`. All eval directories renamed to match skill names. All skills across the repo now follow the `[plugin-name]-[skill-name]` naming convention.
+`leo-agentic-prod-ops` renamed to `leo-repo-prod-ops`; all its skills renamed to `leo-repo-prod-ops-*` convention. `leo-repo-library` renamed to `leo-agentic-librarian`; all its skills renamed to `leo-agentic-librarian-*`. All eval directories renamed to match skill names. All skills across the repo now follow the `[plugin-name]-[skill-name]` naming convention.
 
 `leo-repo-prod-ops` keeps agent `leo-product-maintain` and skills `leo-repo-prod-ops-*` (triage, error monitoring, support articles). `leo-agentic-librarian` keeps skills `leo-agentic-librarian-curate-wiki` and `leo-docs-governance`.
 

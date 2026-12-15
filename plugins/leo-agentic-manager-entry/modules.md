@@ -2,7 +2,7 @@
 
 A module is a plugin, of one of three kinds, declared in its heading. A **role** module's interface is its agent (or agents): capability aliases that resolve into it name the agent, and its skills are the role's private implementation. A **library** module has no agent facade: its interface is the skill or port an alias names. An **enforced** module exposes nothing to call: hooks and lint rules act on their own. Each section lists what the module provides (its agents and skills; each one's own description says when to use it) and which modules it depends on. Aliases resolve in `registry.md`; this file only describes the composition.
 
-## `leo-repo-admin` (library)
+## `leo-repo-administration` (library)
 
 Admin skills for the plugin owner: user-invoked commands (hotfix, ship, promote, backport and more, each with disable-model-invocation: true) and the owner's personal working preferences.
 
@@ -47,13 +47,13 @@ DevEx skills: improve agent capabilities, set context, change model mix, codebas
 
 Depends on: none
 
-## `leo-repo-guardians` (enforced)
+## `leo-repo-guard` (enforced)
 
 Session and tool hooks, workflow guards and Biome lint plugins. No skills, no agents, no registry entry: nothing calls it, it acts on tool calls, lint and test. Independent: it names no other module and no alias resolves into it.
 
 Depends on: none (independent)
 
-## `leo-repo-librarian` (library)
+## `leo-repo-library` (library)
 
 Librarian skills: docs governance — every doc produced is saved in docs/raw_sources/ as the source of truth, and the curate-wiki process reads from raw_sources to keep the wiki updated. Builder/reviewer split: the builder drafts docs from raw sources, the reviewer audits them against governance rules.
 
