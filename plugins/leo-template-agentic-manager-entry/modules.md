@@ -186,8 +186,8 @@ Port contracts for outside systems: tracker, support-inbox, error-monitor, libra
 - skill `leo-agentic-manager-entry-port-tracker`
 - skill `leo-agentic-manager-entry-port-vocabulary`
 
-Depends on: none
-Used by: leo-agentic-manager-entry (entry shell calls its port contracts through adapter skills); domain modules resolve aliases through registry.md but declare no module dependency
+Depends on: domain modules via alias resolution (registry.md) — use cases reference domain skills/agents by alias (visual-color, design-critique, eng, qa, security, copy-builder, copy-reviewer, etc.)
+Used by: leo-agentic-manager-entry (entry shell calls its port contracts through adapter skills)
 
 
 ## `leo-repo-adapters-vocabulary` (library)
