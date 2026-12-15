@@ -1,0 +1,68 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Hermes Agent Manifest",
+  "description": "Schema for agent manifest files in plugins/<plugin>/agents/<agent-name>.md frontmatter",
+  "type": "object",
+  "required": ["name", "description", "model", "tools", "skills"],
+  "properties": {
+    "name": {
+      "type": "string",
+      "description": "Agent name, matches the folder and soul skill name",
+      "pattern": "^leo-[a-z0-9-]+$"
+    },
+    "description": {
+      "type": "string",
+      "description": "Human-readable description of the agent's role and capabilities",
+      "minLength": 10
+    },
+    "model": {
+      "type": "string",
+      "enum": ["inherit"],
+      "description": "Model routing: inherit means the orchestrator's model is used"
+    },
+    "tools": {
+      "type": "array",
+      "description": "List of tools available to this agent",
+      "items": {
+        "type": "string"
+      },
+      "minItems": 1
+    },
+    "skills": {
+      "type": "array",
+      "description": "List of skill names preloaded when this agent is impersonated",
+      "items": {
+        "type": "string",
+        "pattern": "^leo-[a-z0-9-]+$"
+      },
+      "minItems": 1
+    },
+    "soul_skill": {
+      "type": "string",
+      "pattern": "^leo-[a-z0-9-]+-agent-soul$",
+      "description": "Name of the soul skill that holds the full rules for this agent"
+    },
+    "disallowed_tools": {
+      "type": "array",
+      "description": "Tools this agent is not allowed to use",
+      "items": {
+        "type": "string"
+      }
+    },
+    "reports_to": {
+      "type": "string",
+      "pattern": "^leo-[a-z0-9-]+$",
+      "description": "Agent that receives this agent's reports (defaults to leo-manager-entry)"
+    },
+    "can_spawn": {
+      "type": "boolean",
+      "description": "Whether this agent can spawn subagents"
+    },
+    "impersonation_mode": {
+      "type": "string",
+      "enum": ["default", "explicit"],
+      "description": "How this agent is invoked: default (auto) or explicit (user must request)"
+    }
+  },
+  "additionalProperties": false
+}

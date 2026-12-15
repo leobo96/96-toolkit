@@ -11,7 +11,7 @@ Command mechanics behind the add-one-rule mode of `leo-domain-dev-ex-add-skills-
 ```bash
 find <skill dir>/../skills -name SKILL.md
 ```
-or `.agent-catalog/plugins/leo-domain-shared/skills` and `.agent-catalog/skills` when running from the vendored copy.
+or `.agent-catalog/plugins/leo-common/skills` and `.agent-catalog/skills` when running from the vendored copy.
 
 ## Steps
 

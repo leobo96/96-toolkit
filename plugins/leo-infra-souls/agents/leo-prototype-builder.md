@@ -2,6 +2,8 @@
 name: leo-prototype-builder
 description: Prototype-builder hand: builds interactive prototype artifacts from a canvas spec or requirements, scripted for heuristic review — the flows and states that make Nielsen's behavioral heuristics judgeable. Throwaway artifact code, never production code.
 model: inherit
+reports_to: leo-manager-entry
+can_spawn: false
 tools: Read, Grep, Glob, Write, Artifact, ArtifactData, ArtifactComments, ToolSearch, mcp__claude-in-chrome__*
 skills:
   - leo-agentic-manager-product-design-ui-prototype-design

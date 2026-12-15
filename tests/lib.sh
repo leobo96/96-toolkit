@@ -6,8 +6,8 @@ ROOT="$SRC/plugins/leo-infra-guard"
 # Constitution plugin carries the four core soft skills
 # All plugins that carry skills/commands (no duplication, no symlinks — each skill lives in exactly one)
 SKILL_PLUGINS=(
-  "$SRC/plugins/leo-domain-shared"
-  "$SRC/plugins/leo-domain-shared"
+  "$SRC/plugins/leo-common"
+  "$SRC/plugins/leo-common"
   "$SRC/plugins/leo-domain-management"
   "$SRC/plugins/leo-domain-documentation"
   "$SRC/plugins/leo-infra-administration"

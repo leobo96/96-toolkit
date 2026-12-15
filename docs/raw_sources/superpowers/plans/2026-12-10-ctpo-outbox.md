@@ -29,8 +29,8 @@
 ### Task 1: The rule, in the routing skill and the agent
 
 **Files:**
-- Create: `plugins/leo-domain-shared/skills/leo-routing/references/outside-requests.md`
-- Modify: `plugins/leo-domain-shared/skills/leo-routing/SKILL.md` (list the new reference)
+- Create: `plugins/leo-common/skills/leo-routing/references/outside-requests.md`
+- Modify: `plugins/leo-common/skills/leo-routing/SKILL.md` (list the new reference)
 - Modify: `plugins/leo-ctpo/agents/leo-ctpo.md` (one line in step 3)
 - Test: `tests/cases/36-outside-requests.sh`
 

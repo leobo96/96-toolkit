@@ -88,6 +88,8 @@ skill	leo-release-sequencing	leo-persisted-schema-migration	word
 skill	leo-frontend-checklist	leo-convention-audit	word
 skill	leo-plan-fixes	leo-use-case-prod-error-triage	word
 plugin	leo-coding-harness	leo-core-plugin	word
+plugin	leo-domain-shared	leo-common	word
+
 
 command	leo-capture-session-learnings	leo-check-learnings	word
 command	leo-curate-knowledge-wiki	leo-curate-wiki	word

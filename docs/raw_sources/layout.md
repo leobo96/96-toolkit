@@ -43,7 +43,7 @@
 |---|---|---|
 | Vocabulary key | `Feature map` names the map file; fallback `FEATURE_MAP.md`, `n/a` means the repo has none | `leo-port-vocabulary/references/concepts.md`, repo instructions file (`AGENTS.md`, else `CLAUDE.md`) `## Orchestrator` |
 | Setup (report only) | `scan` returns `featureMap` (`present` with entry count, `missing`, `n/a`); the TUI Apply screen shows it and points to the skill when missing. Setup never builds or edits the map | `scripts/setup/leo-setup.py` (`feature_map_status`), `scripts/setup/README.md` |
-| Skill (rules and build) | When to read the map, how to update it when a PR adds, moves or removes a mapped path, how to build it | `plugins/leo-domain-shared/skills/leo-feature-map/` (`references/format.md`, `update.md`, `build.md`) |
+| Skill (rules and build) | When to read the map, how to update it when a PR adds, moves or removes a mapped path, how to build it | `plugins/leo-common/skills/leo-feature-map/` (`references/format.md`, `update.md`, `build.md`) |
 | Users | `leo-manager-entry` reads it before planning and briefing and keeps it current; coders get the relevant entries in the brief and do not load the skill | `leo-manager-entry` agent, briefs |
 
 Flow: setup `scan` shows `missing` → an agent runs the skill's `build.md` → later PRs follow `update.md` → `scan` shows `present` and the entry count.

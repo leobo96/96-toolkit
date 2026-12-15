@@ -18,20 +18,20 @@ flowchart TD
     MGR -->|brief| OPS[leo-application<br/>use cases]
     MGR -->|brief| DEX[leo-domain-dev-ex]
     MGR -->|brief| LIB[leo-domain-documentation]
-    CONST[(leo-domain-shared<br/>shared rules, vocabulary)]
+    CONST[(leo-common<br/>shared rules, vocabulary)]
     QA & SEC & PLAT & OPS & DEX & LIB & PM & DES & DR & ENG & ER -.reads.-> CONST
 ```
 
 - Solid arrows are work going down and a report coming back up.
-- Dotted arrows are the only dependency a worker has: the constitution (shared rules and the repo vocabulary) and `leo-domain-shared`.
+- Dotted arrows are the only dependency a worker has: the constitution (shared rules and the repo vocabulary) and `leo-common`.
 - Workers never point at each other. A test (`tests/cases/33-composition-root-modules.sh`) fails if a worker's dependencies skill names another worker.
 
 ## 2. Who knows what
 
 | Plugin | Knows |
 |---|---|
-| `leo-domain-shared` | nothing |
-| `leo-domain-shared` | the constitution |
+| `leo-common` | nothing |
+| `leo-common` | the constitution |
 | `leo-domain-product`, `leo-domain-platform`, `leo-domain-qa`, `leo-domain-security`, `leo-domain-dev-ex`, `leo-application`, `leo-domain-documentation`, `leo-domain-management` | the constitution and soft-skills only |
 | `leo-manager-entry` | every worker (its `<plugin>-dependencies` skill maps each alias) |
 | `leo-manager-entry` | the full list of modules and what each provides |
@@ -100,13 +100,13 @@ The designer never hands a spec to the coder. It reports to `leo-manager-entry`,
 
 ## 6. Example: a missing dependency
 
-The user installs only `leo-domain-platform` and `leo-domain-shared`. Platform's ship skill says "check the quality gate verdict". No manager briefed it, so it does not know a QA skill. It says: "the brief did not name the quality gate, so I did not check for a verdict", skips that step, and reports.
+The user installs only `leo-domain-platform` and `leo-common`. Platform's ship skill says "check the quality gate verdict". No manager briefed it, so it does not know a QA skill. It says: "the brief did not name the quality gate, so I did not check for a verdict", skips that step, and reports.
 
 Every worker's own `<plugin>-dependencies` skill states what happens when something it relies on is absent: optional means skip and continue, required means stop and ask.
 
 ## 7. Adding a new worker
 
-1. Create the plugin in the appropriate layer (`leo-domain-*`, `leo-application`, or `leo-infra-*`). Its dependencies skill lists at most `leo-domain-shared`.
+1. Create the plugin in the appropriate layer (`leo-domain-*`, `leo-application`, or `leo-infra-*`). Its dependencies skill lists at most `leo-common`.
 2. In its skills, name other roles by plain words only.
 3. In `leo-manager-entry`, add the worker to its dependencies table and add each new role word to `registry.md`.
 4. Add the worker to `leo-manager-entry`.

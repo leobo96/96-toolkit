@@ -6,7 +6,7 @@ The leo plugins work with the `superpowers` plugin but does not require it. Inst
 - **Why not a manifest dependency:** `plugin.json` `dependencies` are always hard. A hard dependency would disable the leo plugins whenever `superpowers` is off, and the fallback would never run.
 - **With superpowers:** its skills (brainstorming, writing-plans, TDD, debugging, review, ...) are used, under the user's rules (5-bullet plan and "go" gate, no per-task typecheck, coders never create worktrees, consent only for shared branches).
 - **Without it:** `leo-shared-superpowers-stand-ins` maps each superpowers skill to a stand-in: `leo-product-eng-coder-spec-driven`, `leo-debug-bug-fix-verification`, `leo-agent-behavior-rules`, `leo-git-flow-release`, or a compact section in the fallback skill itself (brainstorm, plan, subagent and inline execution, request and receive review, finish a branch, write a skill).
-- **Adding a leo skill that overlaps a superpowers one:** add a row to the coverage map in `plugins/leo-domain-shared/skills/leo-shared-superpowers-stand-ins/SKILL.md`.
+- **Adding a leo skill that overlaps a superpowers one:** add a row to the coverage map in `plugins/leo-common/skills/leo-shared-superpowers-stand-ins/SKILL.md`.
 
 
 ## Prerequisites

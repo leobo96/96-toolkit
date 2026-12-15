@@ -18,10 +18,10 @@ Each entry is verified at its own commit. An entry whose paths changed since the
 ## Core behavior rules
 
 - **What:** the always-on rules every agent follows: behavior, engineer roles, repo vocabulary.
-- **Backend:** `plugins/leo-domain-shared/skills/*` (4 skills).
+- **Backend:** `plugins/leo-common/skills/*` (4 skills).
 - **Specs:** `tests/cases/21-one-home-per-core-rule.sh`, `tests/cases/26-vocabulary.sh`.
 - **Terms:** vocabulary key: a named repo value such as Base branch.
-- **Entry points:** `plugins/leo-template-agentic-manager-entry/skills/leo-port-vocabulary/SKILL.md`, `plugins/leo-infra-adapters/skills/leo-infra-adapters-vocabulary/SKILL.md`, `plugins/leo-domain-shared/skills/leo-agent-behavior-rules/SKILL.md`.
+- **Entry points:** `plugins/leo-template-agentic-manager-entry/skills/leo-port-vocabulary/SKILL.md`, `plugins/leo-infra-adapters/skills/leo-infra-adapters-vocabulary/SKILL.md`, `plugins/leo-common/skills/leo-agent-behavior-rules/SKILL.md`.
 - **Verified:** 61ff795d · 2026-12-08 · confidence medium
 
 ## Guard hooks
@@ -57,10 +57,10 @@ Each entry is verified at its own commit. An entry whose paths changed since the
 ## Manager and routing
 
 - **What:** the Tech Lead agent sizes a change (tier S, M, L), briefs coders, coordinates review and QA.
-- **Backend:** `plugins/leo-manager-entry/agents/leo-manager-entry.md`, `plugins/leo-domain-shared/skills/leo-assign-issue`, `plugins/leo-domain-shared/skills/leo-routing`, `plugins/leo-domain-shared/skills/leo-manager-entry-manager-onboard`.
-- **Specs:** `plugins/leo-domain-shared/skills/leo-assign-issue/eval`, `plugins/leo-domain-shared/skills/leo-manager-entry-manager-onboard/eval`.
+- **Backend:** `plugins/leo-manager-entry/agents/leo-manager-entry.md`, `plugins/leo-common/skills/leo-assign-issue`, `plugins/leo-common/skills/leo-routing`, `plugins/leo-common/skills/leo-manager-entry-manager-onboard`.
+- **Specs:** `plugins/leo-common/skills/leo-assign-issue/eval`, `plugins/leo-common/skills/leo-manager-entry-manager-onboard/eval`.
 - **Terms:** tier S/M/L: change size that decides how much planning and review it gets.
-- **Entry points:** `plugins/leo-manager-entry/agents/leo-manager-entry.md`, `plugins/leo-domain-shared/skills/leo-routing/SKILL.md`.
+- **Entry points:** `plugins/leo-manager-entry/agents/leo-manager-entry.md`, `plugins/leo-common/skills/leo-routing/SKILL.md`.
 - **Verified:** 5103afb8 (uncommitted changes on top) · 2026-12-08 · confidence medium
 
 ## Product team
@@ -119,8 +119,8 @@ Each entry is verified at its own commit. An entry whose paths changed since the
 ## Soft skills
 
 - **What:** helpers outside the role hierarchy: feature map, dev servers, what's next, impersonating a role. Handoff, team messages and slides artifacts live in `leo-comms`.
-- **Backend:** `plugins/leo-domain-shared/skills/*` (7 skills, including impersonating a role), `plugins/leo-domain-shared/skills/*` (3 skills).
-- **Entry points:** `plugins/leo-domain-shared/skills/leo-feature-map/SKILL.md`, `plugins/leo-domain-shared/skills/leo-create-slides-artifact/SKILL.md`.
+- **Backend:** `plugins/leo-common/skills/*` (7 skills, including impersonating a role), `plugins/leo-common/skills/*` (3 skills).
+- **Entry points:** `plugins/leo-common/skills/leo-feature-map/SKILL.md`, `plugins/leo-common/skills/leo-create-slides-artifact/SKILL.md`.
 - **Verified:** 61ff795d · 2026-12-08 · confidence medium
 
 ## Personal copy

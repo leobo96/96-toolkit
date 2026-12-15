@@ -26,12 +26,12 @@ The only place an alias is bound to a plugin. A plugin's text says "the `<alias>
 | `design-reviewer` | capability | `leo-infra-souls` | `leo-ui-design-reviewer` | optional |
 | `docs-policy` | capability | `leo-domain-documentation` | `leo-docs-governance` | optional |
 | `error-monitor` | capability | `leo-domain-ports` | `leo-port-error-monitor` | optional |
-| `handoff` | knowledge | `leo-domain-shared` | `leo-handoff` | optional |
+| `handoff` | knowledge | `leo-common` | `leo-handoff` | optional |
 | `interface-copy` | knowledge | `leo-domain-ui-design` | `leo-ui-copy-rules` | optional |
 | `issue-creation` | capability | `leo-infra-souls` | `leo-ux-researcher` | optional |
 | `launch-readiness` | capability | `leo-infra-souls` | `leo-qa` | optional |
 | `library-docs` | capability | `leo-domain-ports` | `leo-port-library-docs` | optional |
-| `local-servers` | knowledge | `leo-domain-shared` | `leo-dev-servers` | optional |
+| `local-servers` | knowledge | `leo-common` | `leo-dev-servers` | optional |
 | `owner-preferences` | knowledge | `leo-infra-administration` | `leo-preferences` | optional |
 | `pipeline-repair` | capability | `leo-infra-souls` | `leo-qa` | optional |
 | `platform-operator` | capability | `leo-infra-souls` | `leo-platform` | optional |
@@ -67,7 +67,7 @@ The only place an alias is bound to a plugin. A plugin's text says "the `<alias>
 | `slide-design` | knowledge | `leo-domain-visual` | `leo-slide-design-rules` | optional |
 | `spec-driven-coding` | knowledge | `leo-domain-engineering` | `leo-product-eng-coder-spec-driven` | optional |
 | `support-inbox` | capability | `leo-domain-ports` | `leo-port-support-inbox` | optional |
-| `team-messaging` | knowledge | `leo-domain-shared` | `leo-write-team-messages` | optional |
+| `team-messaging` | knowledge | `leo-common` | `leo-write-team-messages` | optional |
 | `test-strategy` | knowledge | `leo-domain-qa` | `leo-test-architecture-rules` | optional |
 | `tracker` | capability | `leo-domain-ports` | `leo-port-tracker` | optional |
 | `typed-language-rules` | knowledge | `leo-domain-engineering` | `leo-product-eng-typescript-rules` | optional |

@@ -17,16 +17,16 @@ plugins/leo-domain-dev-ex/skills/leo-domain-dev-ex-add-skills-to-organization/re
 plugins/leo-domain-dev-ex/skills/leo-domain-dev-ex-add-skills-to-organization/references/apply-pr-comments.md|leo-add-rule
 plugins/leo-domain-dev-ex/skills/leo-domain-dev-ex-add-skills-to-organization/scripts/leo-add-rule.py|leo-add-rule
 # leo-comms hosts the entry skills; they reference leo-manager-entry
-plugins/leo-domain-shared/skills/leo-manager-entry-manager-onboard/SKILL.md|leo-manager-entry
-plugins/leo-domain-shared/skills/leo-manager-entry-manager-onboard/SKILL.md|leo-manager-entry
-plugins/leo-domain-shared/skills/leo-manager-entry-manager-onboard/references/orchestrator-sync-execution.md|leo-manager-entry
-plugins/leo-domain-shared/skills/leo-manager-entry-manager-onboard/references/orchestrator-sync-execution.md|leo-manager-entry
-plugins/leo-domain-shared/skills/leo-manager-entry-manager-onboard/scripts/build-entry.py|leo-manager-entry
-plugins/leo-domain-shared/skills/leo-manager-entry-manager-onboard/scripts/build-agent.py|leo-manager-entry
-plugins/leo-domain-shared/skills/leo-manager-entry-manager-onboard/scripts/test-build-agent.sh|leo-manager-entry
-plugins/leo-domain-shared/skills/leo-manager-entry-manager-onboard/scripts/resolve-repo-orchestrator.py|leo-manager-entry
-plugins/leo-domain-shared/skills/leo-manager-entry-manager-onboard/scripts/test-resolve.sh|leo-manager-entry
-plugins/leo-domain-shared/skills/leo-assign-issue/SKILL.md|leo-manager-entry
-plugins/leo-domain-shared/skills/leo-assign-issue/references/role-assignment.md|leo-manager-entry
+plugins/leo-common/skills/leo-manager-entry-manager-onboard/SKILL.md|leo-manager-entry
+plugins/leo-common/skills/leo-manager-entry-manager-onboard/SKILL.md|leo-manager-entry
+plugins/leo-common/skills/leo-manager-entry-manager-onboard/references/orchestrator-sync-execution.md|leo-manager-entry
+plugins/leo-common/skills/leo-manager-entry-manager-onboard/references/orchestrator-sync-execution.md|leo-manager-entry
+plugins/leo-common/skills/leo-manager-entry-manager-onboard/scripts/build-entry.py|leo-manager-entry
+plugins/leo-common/skills/leo-manager-entry-manager-onboard/scripts/build-agent.py|leo-manager-entry
+plugins/leo-common/skills/leo-manager-entry-manager-onboard/scripts/test-build-agent.sh|leo-manager-entry
+plugins/leo-common/skills/leo-manager-entry-manager-onboard/scripts/resolve-repo-orchestrator.py|leo-manager-entry
+plugins/leo-common/skills/leo-manager-entry-manager-onboard/scripts/test-resolve.sh|leo-manager-entry
+plugins/leo-common/skills/leo-assign-issue/SKILL.md|leo-manager-entry
+plugins/leo-common/skills/leo-assign-issue/references/role-assignment.md|leo-manager-entry
 # composition root now lives in leo-template-agentic-manager-entry; the entry shell skill references it
 plugins/leo-manager-entry/skills/leo-manager-entry/SKILL.md|leo-template-agentic-manager-entry

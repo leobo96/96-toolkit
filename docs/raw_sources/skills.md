@@ -70,12 +70,12 @@ Agents (preloaded skills per agent are in each plugin's `agents/` folder): `leo-
 | `leo-preferences` | leo-infra-administration | infra | Personal |
 | `leo-admin-dependencies` | leo-infra-administration | infra | Dependencies |
 | `leo-manager-entry-dependencies` | leo-infra-management | infra | Dependencies |
-| `leo-shared-dependencies` | leo-domain-shared | domain | Dependencies |
+| `leo-shared-dependencies` | leo-common | domain | Dependencies |
 | `leo-comms-dependencies` | leo-domain-management | domain | Dependencies |
-| `leo-handoff` | leo-domain-shared | domain | Communication |
-| `leo-write-team-messages` | leo-domain-shared | domain | Communication |
-| `leo-create-slides-artifact` | leo-domain-shared | domain | Communication |
-| `leo-decision-artifact` | leo-domain-shared | domain | Communication |
+| `leo-handoff` | leo-common | domain | Communication |
+| `leo-write-team-messages` | leo-common | domain | Communication |
+| `leo-create-slides-artifact` | leo-common | domain | Communication |
+| `leo-decision-artifact` | leo-common | domain | Communication |
 | `leo-dev-ex-dependencies` | leo-domain-dev-ex | domain | Dependencies |
 | `leo-port-tracker` | leo-domain-ports | domain | Adapters |
 | `leo-port-support-inbox` | leo-domain-ports | domain | Adapters |
@@ -89,11 +89,11 @@ Agents (preloaded skills per agent are in each plugin's `agents/` folder): `leo-
 | `leo-infra-adapters-slack` | leo-infra-adapters | infra | Adapters |
 | `leo-infra-adapters-posthog` | leo-infra-adapters | infra | Adapters |
 | `leo-infra-adapters-vocabulary` | leo-infra-adapters | infra | Registry |
-|| `leo-agent-behavior-rules` | leo-domain-shared | domain | Soft skills ||
-|| `leo-routing` | leo-domain-shared | domain | Soft skills ||
+|| `leo-agent-behavior-rules` | leo-common | domain | Soft skills ||
+|| `leo-routing` | leo-common | domain | Soft skills ||
 || `leo-manager-entry-manager-onboard` | leo-domain-management | domain | Soft skills ||
-|| `leo-shared-engineer-roles` | leo-domain-shared | domain | Soft skills ||
-|| `leo-dev-servers` | leo-domain-shared | domain | Soft skills ||
+|| `leo-shared-engineer-roles` | leo-common | domain | Soft skills ||
+|| `leo-dev-servers` | leo-common | domain | Soft skills ||
 || `leo-impersonate-role` | leo-domain-management | domain | Soft skills ||
 || `leo-rebuild-wiki` | leo-domain-documentation | domain | Librarian (wiki rebuild) ||
 || `leo-wiki-guidelines` | leo-domain-documentation | domain | Librarian (wiki guidelines) ||

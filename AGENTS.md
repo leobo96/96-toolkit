@@ -33,3 +33,16 @@
 - Every `SKILL.md` frontmatter includes a `capabilities` block declaring `inputs`, `outputs`, `preconditions`, `effects` and `eval`.
 - The orchestrator reads this frontmatter (not prose) to validate that preconditions are met before dispatching a skill, and to parse structured input/output between steps.
 - Admin commands keep their `disable-model-invocation: true` and are thin aliases pointing at the skill that holds the rules.
+
+## Agent manifest and contract
+
+- Agent manifests live in `plugins/leo-infra-souls/agents/<agent-name>.md` and are validated against `schemas/agent.schema.json`.
+- Each manifest declares `name`, `description`, `model`, `tools`, `skills` (preloaded capabilities), plus optional `soul_skill`, `reports_to`, `can_spawn`, `disallowed_tools` and `impersonation_mode`.
+- The full rules for each agent live in its soul skill: `plugins/leo-infra-souls/skills/leo-<agent-name>-agent-soul/SKILL.md`.
+- The agent registry (`plugins/leo-infra-souls/registry.md`) maps every agent to its soul skill, reporting line, spawn permission and preloaded skills.
+- Agents exchange structured briefs and reports per `schemas/handoff.schema.json`:
+  - **Brief** (input): agent, task, acceptance criteria, context, allowed tools, timeout, outside_requests_allowed.
+  - **Report** (output): status (done/partial/blocked/needs_context), outcome, changed files, checks, unverified items, open risks, artifacts, outside_requests, next_steps, asks_user.
+- Agent state persists across turns in `.hermes/agents/<agent-name>/state.json` (template in `plugins/leo-infra-souls/references/agent-state-template.md`).
+- Outside requests in reports are fulfilled by the orchestrator through infra adapters — agents never call adapters directly.
+

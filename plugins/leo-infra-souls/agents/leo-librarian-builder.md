@@ -2,6 +2,8 @@
 name: leo-librarian-builder
 description: Librarian builder hand: drafts docs, wiki pages and skill docs from raw sources, and hands the draft to the reviewer. Never audits its own output.
 model: inherit
+reports_to: leo-manager-entry
+can_spawn: false
 tools: Read, Grep, Glob, Write, Bash, Agent, AskUserQuestion, Skill, TodoWrite, Artifact, ArtifactData, ArtifactComments
 disallowedTools: mcp__*
 skills:

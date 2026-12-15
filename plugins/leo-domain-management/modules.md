@@ -10,7 +10,7 @@ Admin skills for the plugin owner: user-invoked commands (hotfix, ship, promote,
 
 Depends on: none
 
-## `leo-domain-shared` (library)
+## `leo-common` (library)
 
 Communication skills: write a handoff note for a human teammate, draft team-channel messages and transactional email copy, and build slide decks as Claude artifacts (audience, message and artifact mechanics; slide design itself is consumed through the `slide-design` dependency).
 
@@ -295,7 +295,7 @@ Real adapter skills for outside systems: one adapter per product (Linear, Interc
 
 Depends on: none
 
-## `leo-domain-shared` (library)
+## `leo-common` (library)
 
 Shared rules and conventions that apply to every plugin: engineer roles, dev servers, feature map, what's next.
 

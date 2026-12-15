@@ -18,6 +18,10 @@
       "kind": "role"
     },
     {
+      "name": "leo-common",
+      "kind": "library"
+    },
+    {
       "name": "leo-domain-copywriting",
       "kind": "library"
     },
@@ -59,10 +63,6 @@
     },
     {
       "name": "leo-domain-security",
-      "kind": "library"
-    },
-    {
-      "name": "leo-domain-shared",
       "kind": "library"
     },
     {
@@ -284,11 +284,11 @@
     {
       "alias": "handoff",
       "type": "knowledge",
-      "plugin": "leo-domain-shared",
+      "plugin": "leo-common",
       "module_kind": "library",
       "target": "leo-handoff",
       "target_kind": "skill",
-      "target_path": "plugins/leo-domain-shared/skills/leo-handoff/SKILL.md",
+      "target_path": "plugins/leo-common/skills/leo-handoff/SKILL.md",
       "need": "optional"
     },
     {
@@ -334,11 +334,11 @@
     {
       "alias": "local-servers",
       "type": "knowledge",
-      "plugin": "leo-domain-shared",
+      "plugin": "leo-common",
       "module_kind": "library",
       "target": "leo-dev-servers",
       "target_kind": "skill",
-      "target_path": "plugins/leo-domain-shared/skills/leo-dev-servers/SKILL.md",
+      "target_path": "plugins/leo-common/skills/leo-dev-servers/SKILL.md",
       "need": "optional"
     },
     {
@@ -694,11 +694,11 @@
     {
       "alias": "team-messaging",
       "type": "knowledge",
-      "plugin": "leo-domain-shared",
+      "plugin": "leo-common",
       "module_kind": "library",
       "target": "leo-write-team-messages",
       "target_kind": "skill",
-      "target_path": "plugins/leo-domain-shared/skills/leo-write-team-messages/SKILL.md",
+      "target_path": "plugins/leo-common/skills/leo-write-team-messages/SKILL.md",
       "need": "optional"
     },
     {
@@ -955,6 +955,76 @@
       "plugin": "leo-application",
       "kind": "skill",
       "path": "plugins/leo-application/skills/leo-use-case-write-support-articles/SKILL.md"
+    },
+    {
+      "name": "leo-auq",
+      "description": "Use when the agent must put a pending decision or next step to the user through the AskUserQuestion tool instead of prose, so the person decides before any write.",
+      "plugin": "leo-common",
+      "kind": "skill",
+      "path": "plugins/leo-common/skills/leo-auq/SKILL.md"
+    },
+    {
+      "name": "leo-create-slides-artifact",
+      "description": "Use when asked to make a slide deck, presentation or handoff deck as a Claude artifact, or to restyle or extend one, so the design system is resolved before any colour or typeface is chosen.",
+      "plugin": "leo-common",
+      "kind": "skill",
+      "path": "plugins/leo-common/skills/leo-create-slides-artifact/SKILL.md"
+    },
+    {
+      "name": "leo-decision-artifact",
+      "description": "Use when the user's decisions from a triage, audit or plan are collected on an artifact page (a decision sheet with options and notes), when asked to build, update or check one, or when told to \"check the decision artifact\" before acting.",
+      "plugin": "leo-common",
+      "kind": "skill",
+      "path": "plugins/leo-common/skills/leo-decision-artifact/SKILL.md"
+    },
+    {
+      "name": "leo-dev-servers",
+      "description": "Use when starting the dev servers or Storybook for the current worktree, after checking the gitignored env files and any local auth database; Storybook picks a free port and narrows to the changed stories.",
+      "plugin": "leo-common",
+      "kind": "skill",
+      "path": "plugins/leo-common/skills/leo-dev-servers/SKILL.md"
+    },
+    {
+      "name": "leo-domain-shared-pb",
+      "description": "Use when asked for a progress bar or \"pb\": prints a 20-cell bar with percent, the step list and one next action for where the current work stands. Report-only.",
+      "plugin": "leo-common",
+      "kind": "skill",
+      "path": "plugins/leo-common/skills/leo-domain-shared-pb/SKILL.md"
+    },
+    {
+      "name": "leo-feature-map",
+      "description": "Use when starting work in a repo and a feature map exists or is missing, before planning or briefing a change, when a PR adds, moves or removes a mapped path, or when asked to map, re-map or update the codebase map.",
+      "plugin": "leo-common",
+      "kind": "skill",
+      "path": "plugins/leo-common/skills/leo-feature-map/SKILL.md"
+    },
+    {
+      "name": "leo-handoff",
+      "description": "Use when writing a handoff note for a human teammate taking over this work - TL;DR, what is done, risks, open items with owners, how to verify and gotchas, with secrets redacted.",
+      "plugin": "leo-common",
+      "kind": "skill",
+      "path": "plugins/leo-common/skills/leo-handoff/SKILL.md"
+    },
+    {
+      "name": "leo-main",
+      "description": "Use when starting or resuming the main body of work in a session — confirm the base branch and the current main task, then name the single next action on it. Report-only.",
+      "plugin": "leo-common",
+      "kind": "skill",
+      "path": "plugins/leo-common/skills/leo-main/SKILL.md"
+    },
+    {
+      "name": "leo-whats-next",
+      "description": "Use when asked what is next, where things stand, or for a progress bar (\"pb\"), reporting open PRs, runs, worktrees and open items and ranking at most five next actions, or printing a 20-cell progress bar with percent and one next action. Report-only.",
+      "plugin": "leo-common",
+      "kind": "skill",
+      "path": "plugins/leo-common/skills/leo-whats-next/SKILL.md"
+    },
+    {
+      "name": "leo-write-team-messages",
+      "description": "Use when drafting a team-channel message or transactional email copy that introduces a sequence with a colon; writes drafts for user consent before sending.",
+      "plugin": "leo-common",
+      "kind": "skill",
+      "path": "plugins/leo-common/skills/leo-write-team-messages/SKILL.md"
     },
     {
       "name": "leo-copy-building",
@@ -1396,76 +1466,6 @@
       "plugin": "leo-domain-security",
       "kind": "skill",
       "path": "plugins/leo-domain-security/skills/leo-security-sign-off/SKILL.md"
-    },
-    {
-      "name": "leo-auq",
-      "description": "Use when the agent must put a pending decision or next step to the user through the AskUserQuestion tool instead of prose, so the person decides before any write.",
-      "plugin": "leo-domain-shared",
-      "kind": "skill",
-      "path": "plugins/leo-domain-shared/skills/leo-auq/SKILL.md"
-    },
-    {
-      "name": "leo-create-slides-artifact",
-      "description": "Use when asked to make a slide deck, presentation or handoff deck as a Claude artifact, or to restyle or extend one, so the design system is resolved before any colour or typeface is chosen.",
-      "plugin": "leo-domain-shared",
-      "kind": "skill",
-      "path": "plugins/leo-domain-shared/skills/leo-create-slides-artifact/SKILL.md"
-    },
-    {
-      "name": "leo-decision-artifact",
-      "description": "Use when the user's decisions from a triage, audit or plan are collected on an artifact page (a decision sheet with options and notes), when asked to build, update or check one, or when told to \"check the decision artifact\" before acting.",
-      "plugin": "leo-domain-shared",
-      "kind": "skill",
-      "path": "plugins/leo-domain-shared/skills/leo-decision-artifact/SKILL.md"
-    },
-    {
-      "name": "leo-dev-servers",
-      "description": "Use when starting the dev servers or Storybook for the current worktree, after checking the gitignored env files and any local auth database; Storybook picks a free port and narrows to the changed stories.",
-      "plugin": "leo-domain-shared",
-      "kind": "skill",
-      "path": "plugins/leo-domain-shared/skills/leo-dev-servers/SKILL.md"
-    },
-    {
-      "name": "leo-domain-shared-pb",
-      "description": "Use when asked for a progress bar or \"pb\": prints a 20-cell bar with percent, the step list and one next action for where the current work stands. Report-only.",
-      "plugin": "leo-domain-shared",
-      "kind": "skill",
-      "path": "plugins/leo-domain-shared/skills/leo-domain-shared-pb/SKILL.md"
-    },
-    {
-      "name": "leo-feature-map",
-      "description": "Use when starting work in a repo and a feature map exists or is missing, before planning or briefing a change, when a PR adds, moves or removes a mapped path, or when asked to map, re-map or update the codebase map.",
-      "plugin": "leo-domain-shared",
-      "kind": "skill",
-      "path": "plugins/leo-domain-shared/skills/leo-feature-map/SKILL.md"
-    },
-    {
-      "name": "leo-handoff",
-      "description": "Use when writing a handoff note for a human teammate taking over this work - TL;DR, what is done, risks, open items with owners, how to verify and gotchas, with secrets redacted.",
-      "plugin": "leo-domain-shared",
-      "kind": "skill",
-      "path": "plugins/leo-domain-shared/skills/leo-handoff/SKILL.md"
-    },
-    {
-      "name": "leo-main",
-      "description": "Use when starting or resuming the main body of work in a session — confirm the base branch and the current main task, then name the single next action on it. Report-only.",
-      "plugin": "leo-domain-shared",
-      "kind": "skill",
-      "path": "plugins/leo-domain-shared/skills/leo-main/SKILL.md"
-    },
-    {
-      "name": "leo-whats-next",
-      "description": "Use when asked what is next, where things stand, or for a progress bar (\"pb\"), reporting open PRs, runs, worktrees and open items and ranking at most five next actions, or printing a 20-cell progress bar with percent and one next action. Report-only.",
-      "plugin": "leo-domain-shared",
-      "kind": "skill",
-      "path": "plugins/leo-domain-shared/skills/leo-whats-next/SKILL.md"
-    },
-    {
-      "name": "leo-write-team-messages",
-      "description": "Use when drafting a team-channel message or transactional email copy that introduces a sequence with a colon; writes drafts for user consent before sending.",
-      "plugin": "leo-domain-shared",
-      "kind": "skill",
-      "path": "plugins/leo-domain-shared/skills/leo-write-team-messages/SKILL.md"
     },
     {
       "name": "leo-canvas-spec",

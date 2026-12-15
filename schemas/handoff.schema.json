@@ -1,0 +1,157 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Hermes Agent Handoff Protocol",
+  "description": "Schema for structured briefs (agent input) and reports (agent output) in multi-agent workflows",
+  "brief": {
+    "type": "object",
+    "required": ["agent", "task", "context"],
+    "properties": {
+      "agent": {
+        "type": "string",
+        "pattern": "^leo-[a-z0-9-]+$",
+        "description": "Name of the agent being dispatched"
+      },
+      "task": {
+        "type": "string",
+        "description": "The task or work item assigned to this agent"
+      },
+      "acceptance_criteria": {
+        "type": "array",
+        "items": { "type": "string" },
+        "description": "Criteria that must be met for the task to be considered complete"
+      },
+      "context": {
+        "type": "object",
+        "description": "Turn-scoped context passed from the orchestrator or previous agent",
+        "properties": {
+          "session_id": { "type": "string" },
+          "workflow_id": { "type": "string" },
+          "step_id": { "type": "string" },
+          "parent_agent": { "type": "string", "pattern": "^leo-[a-z0-9-]+$" },
+          "previous_reports": {
+            "type": "array",
+            "items": { "$ref": "#/definitions/report" }
+          },
+          "outside_data": {
+            "type": "object",
+            "description": "Read-only data from outside systems (tracker, support inbox, error monitor)"
+          }
+        },
+        "additionalProperties": true
+      },
+      "allowed_tools": {
+        "type": "array",
+        "items": { "type": "string" },
+        "description": "Subset of tools this agent may use for this task"
+      },
+      "timeout_seconds": {
+        "type": "integer",
+        "minimum": 1,
+        "description": "Maximum time allowed for this agent to complete"
+      },
+      "can_ask_user": {
+        "type": "boolean",
+        "description": "Whether this agent may ask the user questions during execution"
+      },
+      "outside_requests_allowed": {
+        "type": "boolean",
+        "description": "Whether this agent may return outside_requests to be fulfilled by the orchestrator"
+      }
+    },
+    "additionalProperties": false
+  },
+  "report": {
+    "type": "object",
+    "required": ["status", "outcome"],
+    "properties": {
+      "status": {
+        "type": "string",
+        "enum": ["done", "partial", "blocked", "needs_context"],
+        "description": "Execution status of the task"
+      },
+      "outcome": {
+        "type": "string",
+        "description": "One-line outcome against the brief's acceptance criteria"
+      },
+      "changed": {
+        "type": "array",
+        "items": { "type": "string" },
+        "description": "List of files changed, or empty array if none"
+      },
+      "checks": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "required": ["name", "result"],
+          "properties": {
+            "name": { "type": "string" },
+            "result": { "type": "string", "enum": ["pass", "fail", "skipped", "not_run"] },
+            "details": { "type": "string" }
+          }
+        },
+        "description": "Checks run with their results"
+      },
+      "unverified": {
+        "type": "array",
+        "items": { "type": "string" },
+        "description": "Items that were not checked"
+      },
+      "open_risks": {
+        "type": "array",
+        "items": { "type": "string" },
+        "description": "Risks for the reviewer or lead to examine"
+      },
+      "artifacts": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "required": ["path", "type"],
+          "properties": {
+            "path": { "type": "string" },
+            "type": { "type": "string", "enum": ["file", "page", "issue", "pr", "comment"] },
+            "description": { "type": "string" }
+          }
+        },
+        "description": "Artifacts produced by this agent"
+      },
+      "outside_requests": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "required": ["port", "operation"],
+          "properties": {
+            "port": { "type": "string" },
+            "operation": { "type": "string" },
+            "payload": { "type": "object" },
+            "reason": { "type": "string" }
+          }
+        },
+        "description": "Requests to outside systems that the orchestrator must fulfill"
+      },
+      "next_steps": {
+        "type": "array",
+        "items": { "type": "string" },
+        "description": "Suggested next steps for the orchestrator"
+      },
+      "asks_user": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "required": ["question", "options"],
+          "properties": {
+            "question": { "type": "string" },
+            "options": { "type": "array", "items": { "type": "string" } },
+            "recommended": { "type": "string" }
+          }
+        },
+        "description": "Questions for the user if this agent cannot proceed autonomously"
+      }
+    },
+    "additionalProperties": false
+  },
+  "definitions": {
+    "report": {
+      "$ref": "#/report"
+    }
+  }
+}

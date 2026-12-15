@@ -23,8 +23,8 @@
       "version": "0.1.0"
     },
     {
-      "name": "leo-domain-shared",
-      "source": "./plugins/leo-domain-shared",
+      "name": "leo-common",
+      "source": "./plugins/leo-common",
       "description": "Shared rules and conventions that apply to every plugin: engineer roles, dev servers, feature map, what's next.",
       "version": "0.11.0"
     },
