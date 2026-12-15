@@ -17,12 +17,6 @@
       "version": "0.15.0"
     },
     {
-      "name": "leo-agentic-manager-entry-template",
-      "source": "./plugins/leo-agentic-manager-entry-template",
-      "description": "Entry template: port contracts (tracker, support-inbox, error-monitor, library-docs, vocabulary) that define vendor-neutral outside-system operations. The entry shell resolves each port through an adapter.",
-      "version": "0.1.0"
-    },
-    {
       "name": "leo-repo-shared",
       "source": "./plugins/leo-repo-shared",
       "description": "Shared rules and conventions that apply to every plugin: engineer roles, dev servers, feature map, what's next.",
@@ -97,7 +91,19 @@
     {
       "name": "leo-souls",
       "source": "./plugins/leo-souls",
-      "description": "Agent souls and personas — thin composition layers that load skill catalogues from domain plugins.",
+      "description": "Agent souls and personas \u2014 thin composition layers that load skill catalogues from domain plugins.",
+      "version": "0.1.0"
+    },
+    {
+      "name": "leo-template-agentic-manager-entry",
+      "source": "./plugins/leo-template-agentic-manager-entry",
+      "description": "Entry template: port contracts (tracker, support-inbox, error-monitor, library-docs, vocabulary) that define vendor-neutral outside-system operations. The entry shell resolves each port through an adapter.",
+      "version": "0.1.0"
+    },
+    {
+      "name": "leo-repo-ui-design",
+      "source": "./plugins/leo-repo-ui-design",
+      "description": "Repo UI design skills: reusable UI/UX and design-system capabilities for building and reviewing designs.",
       "version": "0.1.0"
     }
   ]

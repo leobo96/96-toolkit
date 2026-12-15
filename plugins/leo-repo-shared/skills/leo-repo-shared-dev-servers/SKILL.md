@@ -23,6 +23,9 @@ Run the checks `Dev server preflight` names (a repo may require env values point
 ## 3. Start every server
 Run each in the background from `$W`, leading with `pwd`. Then wait with ONE blocking loop per server on its output file (no repeated polls): its ready pattern means up, its failure pattern means stop and show the tail. A tool that never exits is watched, not waited on, and killed by PID.
 
+## Before any browser or e2e check on a local app
+Start the servers through this skill, never a bare web command: the repo's `Dev servers` and `Dev server preflight` exist because the web app alone renders a broken page (a backend that answers text instead of JSON, an auth database missing a table) and the browser shows a JSON parse error such as `Unexpected token ... is not valid JSON`. That error means the preflight was skipped: read the repo's failure signatures, fix the stack, and do not retry sign-in or drive the page until a backend health call returns JSON. A password is never typed by the agent: the person signs in, or the check waits.
+
 ## 4. Report
 One line per file checked or copied, one per server with its URL and worktree, then how to sign in if the repo says so. Servers stay up until the user says stop; kill them and their children before the worktree is removed or the session ends.
 

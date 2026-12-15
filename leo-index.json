@@ -1152,6 +1152,13 @@
       "path": "plugins/leo-repo-admin/commands/leo-whats-next/SKILL.md"
     },
     {
+      "name": "main",
+      "description": "Use when starting or resuming the main body of work in a session — alias for the `leo-repo-shared-main` skill; see that skill for full rules, steps and output.",
+      "plugin": "leo-repo-admin",
+      "kind": "command",
+      "path": "plugins/leo-repo-admin/commands/main/SKILL.md"
+    },
+    {
       "name": "pb",
       "description": "Use when asked for a progress bar or \"pb\" — alias for the `leo-repo-shared-pb` skill; see that skill for full rules, steps and output.",
       "plugin": "leo-repo-admin",
@@ -1696,6 +1703,13 @@
       "plugin": "leo-repo-shared",
       "kind": "skill",
       "path": "plugins/leo-repo-shared/skills/leo-repo-shared-handoff/SKILL.md"
+    },
+    {
+      "name": "leo-repo-shared-main",
+      "description": "Use when starting or resuming the main body of work in a session — confirm the base branch and the current main task, then name the single next action on it. Report-only.",
+      "plugin": "leo-repo-shared",
+      "kind": "skill",
+      "path": "plugins/leo-repo-shared/skills/leo-repo-shared-main/SKILL.md"
     },
     {
       "name": "leo-repo-shared-pb",
