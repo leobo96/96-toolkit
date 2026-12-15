@@ -10,7 +10,7 @@ flowchart TD
     hook -->|chiedi| utente[("Conferma all'utente")]
 ```
 
-- gli script di guardia stanno nel plugin `leo-repo-guard`
+- gli script di guardia stanno nel plugin `leo-infra-guard`
 - un hook esce con 0 per consentire, con 2 per bloccare, con JSON per chiedere
 - git footguns, force push, merge CI gate e test in watch sono bloccati
 - `curl` in produzione e scritture live su Stripe chiedono conferma

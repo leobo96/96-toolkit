@@ -13,8 +13,8 @@ Reorganize `leo-agent-plugins` into plugins that mirror real company roles. Ever
 | leo-product | Product team (separate agents; PM impersonates all) | `plugins/leo-agentic-manager-product/` |
 | leo-qa | Independent QA | `plugins/leo-agentic-qa/` |
 | leo-platform | Platform / DevOps (release manager: promotion to prod, ship PRs, CI/CD) | `plugins/leo-agentic-platform/` |
-| leo-dev-ex | DevEx | `plugins/leo-repo-dev-ex/` |
-| leo-prod-ops | Product Ops / SRE | `plugins/leo-repo-prod-ops/` |
+| leo-dev-ex | DevEx | `plugins/leo-infra-dev-ex/` |
+| leo-prod-ops | Product Ops / SRE | `plugins/leo-domain-prod-ops/` |
 | leo-ctpo | Tech Lead / EM (org-wide orchestrator) | `plugins/leo-ctpo/` |
 | leo-soft-skills | Soft skills (outside role hierarchy, every agent relies on them) | `plugins/leo-soft-skills/` |
 || leo-constitution | Cross-cutting infrastructure | `plugins/leo-constitution/` |
@@ -74,17 +74,17 @@ Deleted or emptied: `leo-orchestrator-review`, `leo-orchestrator-plan` (replaced
 | leo-retarget-branch | leo-retarget-branch |
 | leo-persisted-schema-migration | leo-persisted-schema-migration |
 | leo-sst-stage-ops | leo-sst-stage-ops |
-| leo-add-rule | leo-repo-dev-ex-add-skills-to-organization |
-| leo-find-enforcement-opportunities | leo-repo-dev-ex-find-enforcement-opportunities |
-| leo-add-skills-to-organization | leo-repo-dev-ex-add-skills-to-organization |
-| leo-session-prompt-audit | leo-repo-dev-ex-session-prompt-audit |
+| leo-add-rule | leo-infra-dev-ex-add-skills-to-organization |
+| leo-find-enforcement-opportunities | leo-infra-dev-ex-find-enforcement-opportunities |
+| leo-add-skills-to-organization | leo-infra-dev-ex-add-skills-to-organization |
+| leo-session-prompt-audit | leo-infra-dev-ex-session-prompt-audit |
 | leo-monorepo-health-check | leo-monorepo-health-check |
-| leo-repo-declutter-cleanup | leo-repo-declutter-cleanup |
+| leo-infra-dev-ex-declutter-cleanup | leo-infra-dev-ex-declutter-cleanup |
 | leo-analytics-tracking-audit | leo-analytics-tracking-audit |
 | leo-hotfix | leo-hotfix |
 | leo-prod-error-triage | leo-prod-error-triage |
 | leo-nonprod-error-triage | leo-nonprod-error-triage |
-| leo-triage-dependabot | leo-repo-prod-ops-triage-dependabot |
+| leo-triage-dependabot | leo-domain-prod-ops-triage-dependabot |
 | leo-write-support-articles | leo-write-support-articles |
 | leo-orchestrator-playbook-steps | leo-ctpo-manager-playbook |
 | leo-orchestrator-sync-personal | leo-ctpo-manager-onboard |

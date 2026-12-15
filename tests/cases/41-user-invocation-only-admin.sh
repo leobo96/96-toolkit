@@ -1,6 +1,6 @@
 # sourced by tests/run.sh; uses its helpers and variables
 echo "== user invocation only on admin commands =="
-ADMIN_COMMANDS_DIR="$SRC/plugins/leo-repo-administration/commands"
+ADMIN_COMMANDS_DIR="$SRC/plugins/leo-infra-administration/commands"
 # 1. Every admin command skill must have disable-model-invocation: true
 for f in "$ADMIN_COMMANDS_DIR"/*/SKILL.md; do
   [[ -f "$f" ]] || continue
@@ -26,7 +26,7 @@ for f in "$SRC"/plugins/*/skills/*/SKILL.md; do
   dir="$(basename "$(dirname "$f")")"
   plugin="$(basename "$(dirname "$(dirname "$f")")")"
   # Skip the admin commands/skills plugin entirely
-  [[ "$plugin" == "leo-repo-administration" ]] && continue
+  [[ "$plugin" == "leo-infra-administration" ]] && continue
   # Skip skills aliased by admin commands
   echo " $alias_skills " | grep -q " $dir " && continue
   # Check only frontmatter lines (between the first two --- markers), not code blocks

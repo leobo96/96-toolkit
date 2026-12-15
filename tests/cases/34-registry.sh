@@ -40,12 +40,12 @@ check "no alias resolves to two targets" "$(printf '%s' "$PROBLEMS" | grep -E '^
 check "capability aliases into role modules target the agent" "$(printf '%s' "$PROBLEMS" | grep -E '^capability bypass' | tr '\n' ';')" ""
 check "every alias target plugin declares its module kind" "$(printf '%s' "$PROBLEMS" | grep -E '^module kind undeclared' | tr '\n' ';')" ""
 # the vocabulary lives in the ports plugin
-check "vocabulary skill lives in the ports plugin" "$(test -d "$SRC/plugins/leo-repo-ports/skills/leo-port-vocabulary" || echo missing)" ""
+check "vocabulary skill lives in the ports plugin" "$(test -d "$SRC/plugins/leo-domain-ports/skills/leo-port-vocabulary" || echo missing)" ""
 check "the old vocabulary skill name is gone" "$(grep -rl 'leo-shared-repo-concepts' "$SRC" --include=* 2>/dev/null | grep -vE '/(CHANGELOG\.md|\.git/|docs/raw_sources/(superpowers|dependency-map|audit-|REORG|plugin-reorg|role-mismatch|skills\.md))' | grep -v 'tests/cases/34-registry.sh' | grep -vE 'scripts/(leo-renames\.tsv|move_skills\.sh)' | tr '\n' ';')" ""
 # the independent plugins use no alias and name no other plugin
 for pdir in "$SRC"/plugins/leo-*; do
   pl="$(basename "$pdir")"
-  if [[ "$pl" == leo-repo-guard ]]; then
+  if [[ "$pl" == leo-infra-guard ]]; then
     check "$pl is independent: no skills, no alias, no other plugin named" "$(ls "$pdir/skills" 2>/dev/null; grep -rlE '[a-z0-9-]+` dependenc(y|ies)|leo-(entry|shared|product|qa|security|platform|dev-ex|prod-ops|librarian|admin|adapters)\b' "$pdir" --include=*.md --include=*.sh --include=*.json 2>/dev/null | grep -v biome-plugins/__fixtures__)" ""
   fi
 done

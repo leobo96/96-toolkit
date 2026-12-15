@@ -2,13 +2,13 @@ leo-shared	leo-agent-behavior-rules	i need a big refactor of the whole auth modu
 leo-shared	leo-shared-engineer-roles	what is the difference between a product engineer and a platform engineer here?	write a bash one-liner that counts lines in all .ts files
 leo-registry	leo-registry-repo-concepts	what does the Base branch key mean in this repo's orchestrator section and where is it defined?	convert 72 Fahrenheit to Celsius
 leo-manager-entry	leo-assign-issue	there are 5 issues from the tracker, size them and decide which role owns each	what does HTTP 418 mean?
-leo-dev-ex	leo-repo-dev-ex-add-skills-to-organization	i wrote a new skill, which plugin and role agent should own it?	write a haiku about the sea
+leo-dev-ex	leo-infra-dev-ex-add-skills-to-organization	i wrote a new skill, which plugin and role agent should own it?	write a haiku about the sea
 leo-dev-ex	leo-analytics-tracking-audit	audit whether the tracking events for our signup flow actually work and reconcile	what is the boiling point of water at altitude?
 leo-dev-ex	leo-command-to-skill-alias	convert the /leo-ship user command into a skill with an alias command	explain what a closure is in JavaScript
-leo-dev-ex	leo-repo-dev-ex-find-enforcement-opportunities	which of our skill rules could be enforced by a Grit lint rule or a post-edit hook?	translate good morning into Italian
+leo-dev-ex	leo-infra-dev-ex-find-enforcement-opportunities	which of our skill rules could be enforced by a Grit lint rule or a post-edit hook?	translate good morning into Italian
 leo-dev-ex	leo-monorepo-health-check	run a monorepo health check: typecheck, lockfile conflicts, workspace exports	give me a recipe for pancakes
-leo-dev-ex	leo-repo-declutter-cleanup	audit this repo for clutter and hygiene problems and propose cleanup batches	what year did the Berlin Wall fall?
-leo-dev-ex	leo-repo-dev-ex-session-prompt-audit	audit my session logs for prompts I always answer the same way	sort the list [3,1,2] in Python
+leo-dev-ex	leo-infra-dev-ex-declutter-cleanup	audit this repo for clutter and hygiene problems and propose cleanup batches	what year did the Berlin Wall fall?
+leo-dev-ex	leo-infra-dev-ex-session-prompt-audit	audit my session logs for prompts I always answer the same way	sort the list [3,1,2] in Python
 leo-librarian	leo-curate-wiki	curate and refresh the repo's LLM wiki from its raw sources	who wrote Hamlet?
 leo-librarian	leo-docs-governance	audit that every doc we produced is saved in docs/raw_sources or .docs	how many days are in a leap year?
 leo-platform	leo-backport	merge the base branch back into the integration branch after the squash release	what is 15 percent of 240?
@@ -24,7 +24,7 @@ leo-platform	leo-sst-stage-ops	this change removes a CloudFormation export, plan
 leo-prod-ops	leo-hotfix	prod is broken, I need a hotfix reaching production without waiting for the next promotion	tell me a joke about cats
 leo-prod-ops	leo-nonprod-error-triage	triage the unresolved staging and dev error-monitoring issues before promotion	what is the largest planet?
 leo-prod-ops	leo-prod-error-triage	triage the unresolved production Sentry issues ranked by user impact	spell necessary backwards
-leo-prod-ops	leo-repo-prod-ops-triage-dependabot	triage the open Dependabot PRs with a verdict for each	what is the freezing point of water in Kelvin?
+leo-prod-ops	leo-domain-prod-ops-triage-dependabot	triage the open Dependabot PRs with a verdict for each	what is the freezing point of water in Kelvin?
 leo-prod-ops	leo-write-support-articles	write a support-center article so the inbox AI agent can auto-answer the recurring password-reset tickets	what is an adjective?
 leo-product	leo-agentic-manager-product-design-canvas-spec	spec a canvas component for a pricing card before implementation: slots, props, variants	how many minutes are in a day?
 leo-visual	leo-color-rules	migrate our hex palette to OKLCH and check APCA contrast in dark mode	what is the capital of Japan?
@@ -55,12 +55,12 @@ leo-product	leo-product-eng-security-rules	review this endpoint that loads a rec
 leo-product	leo-product-eng-serverless-backend	write a Lambda entry point with a Hono route and a DynamoDB repository using query not scan	what is the opposite of up?
 leo-product	leo-product-eng-storybook-rules	write Storybook stories for this component with a shadcn wrapper and test providers	what is a verb?
 leo-product	leo-product-eng-typescript-rules	review this TypeScript for comment style, money fields and enum-like unions	how many seconds in an hour?
-leo-repo-product-research	leo-create-tracker-issue	author a tracker issue in two parts, engineer view then agent context, for adding CSV export	what is the capital of Egypt?
-leo-repo-product-research	leo-email-practices	decide our product email strategy: transactional catalog, lifecycle emails and compliance	what is the chemical formula for water?
-leo-repo-product-research	leo-idea-to-prd	turn this pricing idea into a spec and a PRD page with a decisions tab	what is the opposite of fast?
-leo-repo-product-research	leo-plg	design a product-led growth strategy for our new invite feature	what is a triangle with equal sides called?
-leo-repo-product-research	leo-prd-to-tracker-work	turn this PRD page into milestones, macro issues and sub-issues in the tracker	what is the past tense of run?
-leo-repo-product-research	leo-reviewing	review this PRD for quality and acceptance criteria clarity	what is 9 plus 10?
+leo-domain-product-research	leo-create-tracker-issue	author a tracker issue in two parts, engineer view then agent context, for adding CSV export	what is the capital of Egypt?
+leo-domain-product-research	leo-email-practices	decide our product email strategy: transactional catalog, lifecycle emails and compliance	what is the chemical formula for water?
+leo-application	leo-idea-to-prd	turn this pricing idea into a spec and a PRD page with a decisions tab	what is the opposite of fast?
+leo-domain-product-research	leo-plg	design a product-led growth strategy for our new invite feature	what is a triangle with equal sides called?
+leo-application	leo-prd-to-tracker-work	turn this PRD page into milestones, macro issues and sub-issues in the tracker	what is the past tense of run?
+leo-domain-product-research	leo-reviewing	review this PRD for quality and acceptance criteria clarity	what is 9 plus 10?
 leo-qa	leo-ci-failure-fixing	CI is failing on my PR, diagnose each failing shard and fix the new failures	what is the capital of Kenya?
 leo-qa	leo-debug-bug-fix-verification	fix this bug: the total shows NaN when the cart is empty, and prove it is fixed	what color is the sky?
 leo-qa	leo-journey-walk	walk every persona through the purchase and redeem flow on the deployed stage	what is 3 cubed?
@@ -81,15 +81,15 @@ leo-comms	leo-write-team-messages	draft a team-channel message announcing the re
 leo-admin	leo-preferences	check my personal preferences on whether to ask me for confirmation before this local command	what is the capital of Norway?
 leo-registry	leo-registry	which agent or skill implements the engineering reviewer role here, and which plugin provides it?	what is the capital of Norway?
 leo-shared	leo-impersonate-role	should I impersonate the coder role myself or spawn it as a subagent for this step?	what is the capital of Norway?
-leo-repo-adapters	leo-port-tracker	I need to read an issue and add a comment to it in our tracker without naming a vendor, which operations exist?	write a haiku about autumn
-leo-repo-adapters	leo-port-support-inbox	which operations can a skill use to search support conversations and read help-center articles?	convert 30 Celsius to Fahrenheit
-leo-repo-adapters	leo-port-error-monitor	which operations exist to search grouped errors and read one event from the error monitor?	what is the tallest mountain in Europe?
-leo-repo-adapters	leo-repo-adapters-linear	our Tracker is Linear: how do I connect its CLI and which Linear command serves list-statuses?	translate good morning to Italian
-leo-repo-adapters	leo-repo-adapters-intercom	our Support inbox is Intercom: which Intercom command lists articles and what is not pre-approved?	what is 17 times 23?
-leo-repo-adapters	leo-repo-adapters-sentry	our Error monitoring is Sentry: which Sentry command serves search-issues and which call always prompts?	name three primary colors
-leo-repo-adapters	leo-repo-adapters-launchdarkly	I need to change a LaunchDarkly flag so it serves 10 to everybody: which script does it and why not a progressive rollout?	name the capital of Peru
-leo-repo-adapters	leo-port-library-docs	I need current Next.js docs before writing code: which commands resolve the library id and fetch the docs?	name the capital of Peru
-leo-repo-adapters	leo-repo-adapters-slack	I need to read a Slack thread and post a reply without the Slack MCP: which script and method serve it?	name the capital of Peru
-leo-repo-adapters	leo-repo-adapters-airtable	I need to list the records of an Airtable table without the Airtable MCP: which script and endpoint serve it?	name the capital of Peru
-leo-repo-product-research	leo-init-product-context	initialize the PRODUCT.md context for this site before we redesign it - audience, surfaces and modes, proof ledger, anti-goals	review this landing page and score it, and rewrite the hero copy
-leo-visual	leo-repo-visual-init-design-context	initialize DESIGN.md for this app from the existing CSS tokens, with named rules and validated contrast pairings	critique this slide deck and tell me if it ships
+leo-infra-adapters	leo-port-tracker	I need to read an issue and add a comment to it in our tracker without naming a vendor, which operations exist?	write a haiku about autumn
+leo-infra-adapters	leo-port-support-inbox	which operations can a skill use to search support conversations and read help-center articles?	convert 30 Celsius to Fahrenheit
+leo-infra-adapters	leo-port-error-monitor	which operations exist to search grouped errors and read one event from the error monitor?	what is the tallest mountain in Europe?
+leo-infra-adapters	leo-infra-adapters-linear	our Tracker is Linear: how do I connect its CLI and which Linear command serves list-statuses?	translate good morning to Italian
+leo-infra-adapters	leo-infra-adapters-intercom	our Support inbox is Intercom: which Intercom command lists articles and what is not pre-approved?	what is 17 times 23?
+leo-infra-adapters	leo-infra-adapters-sentry	our Error monitoring is Sentry: which Sentry command serves search-issues and which call always prompts?	name three primary colors
+leo-infra-adapters	leo-infra-adapters-launchdarkly	I need to change a LaunchDarkly flag so it serves 10 to everybody: which script does it and why not a progressive rollout?	name the capital of Peru
+leo-infra-adapters	leo-port-library-docs	I need current Next.js docs before writing code: which commands resolve the library id and fetch the docs?	name the capital of Peru
+leo-infra-adapters	leo-infra-adapters-slack	I need to read a Slack thread and post a reply without the Slack MCP: which script and method serve it?	name the capital of Peru
+leo-infra-adapters	leo-infra-adapters-airtable	I need to list the records of an Airtable table without the Airtable MCP: which script and endpoint serve it?	name the capital of Peru
+leo-domain-product-research	leo-init-product-context	initialize the PRODUCT.md context for this site before we redesign it - audience, surfaces and modes, proof ledger, anti-goals	review this landing page and score it, and rewrite the hero copy
+leo-visual	leo-domain-visual-init-design-context	initialize DESIGN.md for this app from the existing CSS tokens, with named rules and validated contrast pairings	critique this slide deck and tell me if it ships

@@ -6,62 +6,62 @@
   "harness": "hermes",
   "plugins": [
     {
-      "name": "leo-repo-guard",
-      "source": "./plugins/leo-repo-guard",
+      "name": "leo-infra-guard",
+      "source": "./plugins/leo-infra-guard",
       "description": "Leo's guard plugin: SessionStart/PreToolUse/Stop hooks, workflow guards, and Biome GritQL lint plugins.",
       "version": "0.4.3"
     },
     {
       "name": "leo-agentic-manager-entry",
       "source": "./plugins/leo-agentic-manager-entry",
-      "description": "Entry shell and tech lead: holds the session tools and permissions, sizes and routes the person's request, is the only outside-system caller, and coordinates code review and QA sign-off. Hosts the composition root (alias table, modules map, repo vocabulary) and adapter skills for outside systems; links to leo-repo-ports for port contracts and leo-repo-use-cases for use cases.",
+      "description": "Entry shell and tech lead: holds the session tools and permissions, sizes and routes the person's request, is the only outside-system caller, and coordinates code review and QA sign-off. Hosts the composition root (alias table, modules map, repo vocabulary) and adapter skills for outside systems; links to leo-domain-ports for port contracts and leo-application for use cases.",
       "version": "0.15.0"
     },
     {
-      "name": "leo-repo-ports",
-      "source": "./plugins/leo-repo-ports",
+      "name": "leo-domain-ports",
+      "source": "./plugins/leo-domain-ports",
       "description": "Port contracts for outside systems: tracker, support-inbox, error-monitor, library-docs, vocabulary, analytics. Defines vendor-neutral operations; the entry shell resolves each port through an adapter skill.",
       "version": "0.1.0"
     },
     {
-      "name": "leo-repo-use-cases",
-      "source": "./plugins/leo-repo-use-cases",
+      "name": "leo-application",
+      "source": "./plugins/leo-application",
       "description": "Request-type use cases for the entry shell: add content, bugfix, create feature, docs consistency audit, refresh UI, refactor, umbrella PR ship, write docs, designer quality review. Routes each request type to the right domain role.",
       "version": "0.1.0"
     },
     {
-      "name": "leo-repo-shared",
-      "source": "./plugins/leo-repo-shared",
+      "name": "leo-infra-shared",
+      "source": "./plugins/leo-infra-shared",
       "description": "Shared rules and conventions that apply to every plugin: agent behavior rules, engineer roles, impersonating a role, dev servers, feature map, what's next.",
       "version": "0.11.0"
     },
     {
-      "name": "leo-repo-administration",
-      "source": "./plugins/leo-repo-administration",
+      "name": "leo-infra-administration",
+      "source": "./plugins/leo-infra-administration",
       "description": "Admin skills for the plugin owner: user-invoked commands (hotfix, ship, promote, backport and more, each with disable-model-invocation: true) and the owner's personal working preferences.",
       "version": "0.7.0"
     },
     {
-      "name": "leo-repo-adapters",
-      "source": "./plugins/leo-repo-adapters",
-      "description": "Real adapter skills for outside systems: one adapter per product (Linear, Intercom, Sentry, LaunchDarkly, Slack, Airtable). Linked to leo-repo-management; leo-repo-management is the only caller.",
+      "name": "leo-infra-adapters",
+      "source": "./plugins/leo-infra-adapters",
+      "description": "Real adapter skills for outside systems: one adapter per product (Linear, Intercom, Sentry, LaunchDarkly, Slack, Airtable). Linked to leo-infra-management; leo-infra-management is the only caller.",
       "version": "0.1.0"
     },
     {
-      "name": "leo-repo-prod-ops",
-      "source": "./plugins/leo-repo-prod-ops",
+      "name": "leo-domain-prod-ops",
+      "source": "./plugins/leo-domain-prod-ops",
       "description": "Product operate & support skills: analytics tracking audit, support articles, error tracker triage, Dependabot, hotfix \u2014 codebase-wide audits and cleanups.",
       "version": "0.5.0"
     },
     {
-      "name": "leo-repo-dev-ex",
-      "source": "./plugins/leo-repo-dev-ex",
+      "name": "leo-infra-dev-ex",
+      "source": "./plugins/leo-infra-dev-ex",
       "description": "DevEx skill packet: codebase health (monorepo, declutter), enforcement discovery, add-skills-to-organization, command-to-skill-alias. (Library \u2014 no agent.)",
       "version": "0.7.0"
     },
     {
-      "name": "leo-repo-engineering",
-      "source": "./plugins/leo-repo-engineering",
+      "name": "leo-domain-engineering",
+      "source": "./plugins/leo-domain-engineering",
       "description": "Engineering skills catalogue: product-engineering rules for backend (serverless, DDD/CQRS), frontend (React, routing, API layer, craft, Storybook), TypeScript and Zod conventions, security rules, coding principles, component extraction, coder spec-driven workflow, and eng reviewer audits.",
       "version": "0.1.0"
     },
@@ -72,44 +72,44 @@
       "version": "0.2.0"
     },
     {
-      "name": "leo-repo-copywriting",
-      "source": "./plugins/leo-repo-copywriting",
+      "name": "leo-domain-copywriting",
+      "source": "./plugins/leo-domain-copywriting",
       "description": "Copywriting skill catalogue: builder/reviewer split for personal-site copy and work notes.",
       "version": "0.1.0"
     },
     {
-      "name": "leo-repo-visual",
-      "source": "./plugins/leo-repo-visual",
+      "name": "leo-domain-visual",
+      "source": "./plugins/leo-domain-visual",
       "description": "Visual design foundations shared by every surface, as a library: visual foundations (hierarchy, spacing, surfaces, icons), color rules (OKLCH, contrast, dark mode) and typography rules (type scale, leading, fonts). Web design rules for landing, pricing, docs, blog and portfolio and slide design rules for decks and presentations build on these foundations, judged by the parallel visual reviewer, the shared visual critique base every surface consumes; product review adds its Operate lens on top; DESIGN.md init records a project's visual identity from its real code.",
       "version": "0.6.0"
     },
     {
-      "name": "leo-repo-ui-design",
-      "source": "./plugins/leo-repo-ui-design",
+      "name": "leo-domain-ui-design",
+      "source": "./plugins/leo-domain-ui-design",
       "description": "Repo UI design skills: reusable UI/UX and design-system capabilities for building and reviewing designs \u2014 canvas specs, UI motion, prototypes, user journeys, UX rules, copy rules, design-system tokens, components, templates, contracts, rules, decision map, AGENTS.md, harness, CMP checks, triage.",
       "version": "0.1.0"
     },
     {
-      "name": "leo-repo-product-research",
-      "source": "./plugins/leo-repo-product-research",
+      "name": "leo-domain-product-research",
+      "source": "./plugins/leo-domain-product-research",
       "description": "Product research skills catalogue: idea to PRD, PRD to tracker work, tracker issues, PRODUCT.md context, product email practices, PLG, site UI refresh, PRD review, and the leo-ux-researcher persona.",
       "version": "0.1.0"
     },
     {
       "name": "leo-template-agentic-ui-designer",
       "source": "./plugins/leo-template-agentic-ui-designer",
-      "description": "UI designer team: leo-ui-design-builder (canvas specs, motion, prototypes, journeys, UX, copy) and leo-ui-design-reviewer (adversarial critique, scoring, design-system completeness). Capability skills live in leo-repo-ui-design.",
+      "description": "UI designer team: leo-ui-design-builder (canvas specs, motion, prototypes, journeys, UX, copy) and leo-ui-design-reviewer (adversarial critique, scoring, design-system completeness). Capability skills live in leo-domain-ui-design.",
       "version": "0.1.0"
     },
     {
-      "name": "leo-repo-management",
-      "source": "./plugins/leo-repo-management",
+      "name": "leo-infra-management",
+      "source": "./plugins/leo-infra-management",
       "description": "Management skills: issue assignment (leo-assign-issue), role impersonation (leo-impersonate-role), routing (leo-routing), agent behavior rules (leo-agent-behavior-rules).",
       "version": "0.1.0"
     },
     {
-      "name": "leo-souls",
-      "source": "./plugins/leo-souls",
+      "name": "leo-infra-souls",
+      "source": "./plugins/leo-infra-souls",
       "description": "Agent souls and personas \u2014 thin composition layers that load skill catalogues from domain plugins.",
       "version": "0.1.0"
     }

@@ -46,12 +46,12 @@ _plugin_env = os.environ.get("CLAUDE_PLUGIN_ROOT")
 if _plugin_env:
     _candidate = Path(_plugin_env)
     # If CLAUDE_PLUGIN_ROOT points to the repo root (not the plugin dir),
-    # look for plugins/leo-repo-guard inside it.
+    # look for plugins/leo-infra-guard inside it.
     if not (_candidate / "hooks" / "hooks.settings.json").is_file():
-        _alt = _candidate / "plugins" / "leo-repo-guard"
+        _alt = _candidate / "plugins" / "leo-infra-guard"
         if _alt.is_dir():
             _plugin_env = str(_alt)
-PLUGIN = Path(_plugin_env) if _plugin_env else Path(__file__).resolve().parents[2] / "plugins" / "leo-repo-guard"
+PLUGIN = Path(_plugin_env) if _plugin_env else Path(__file__).resolve().parents[2] / "plugins" / "leo-infra-guard"
 # Prerequisites (manifest + templates) live in scripts/setup/prereqs/.
 ROOT = Path(os.environ.get("CLAUDE_PROJECT_DIR") or os.getcwd())
 PREREQS_DIR = Path(__file__).resolve().parent / "prereqs"
@@ -132,7 +132,7 @@ def guardians_hook_status(root: Path) -> dict[str, Any]:
     try:
         out = subprocess.run([claude_bin(), "plugin", "list", "--json"], capture_output=True, text=True, timeout=60).stdout
         for item in json.loads(out):
-            if item.get("id") == f"leo-repo-guard@{MARKETPLACE}":
+            if item.get("id") == f"leo-infra-guard@{MARKETPLACE}":
                 state = "enabled" if item.get("enabled") else "disabled"
     except (OSError, ValueError, subprocess.SubprocessError):
         state = "unknown"
@@ -760,7 +760,7 @@ class SummaryScreen(Screen):
         fmap = feature_map_status(self.app.root_path, self.app.existing_keys)
         lines.append(f"Feature map: {fmap['state']} ({fmap['path']})" + ("; ask an agent to build it with leo-feature-map" if fmap["state"] == "missing" else ""))
         hooks = guardians_hook_status(self.app.root_path)
-        lines.append(f"Hooks: {'wired' if hooks['wired'] else 'not wired'} (leo-repo-guard {hooks['leoGuardians']})"
+        lines.append(f"Hooks: {'wired' if hooks['wired'] else 'not wired'} (leo-infra-guard {hooks['leoGuardians']})"
                      + (f"; {len(hooks['missingHooks'])} guard hook(s) not registered, run apply --global-settings" if hooks["missingHooks"] else "")
                      + (f"; the same guard is registered in {', '.join(hooks['duplicateHookEntries'])}" if hooks["duplicateHookEntries"] else ""))
         if not lines:

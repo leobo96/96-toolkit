@@ -30,7 +30,7 @@ listed under "Naming issues resolved". Regenerate it when skills are added, rena
 | Design a landing, pricing, docs, blog or portfolio page | `leo-web-design-rules` |
 | Design or restyle a slide deck or presentation | `leo-slide-design-rules` |
 | Review or critique a landing page, slide deck, or the visual layer of an app screen | `leo-visual-critique-review` |
-| Initialise a project's DESIGN.md from its real tokens | `leo-repo-visual-init-design-context` |
+| Initialise a project's DESIGN.md from its real tokens | `leo-domain-visual-init-design-context` |
 | Check design rules: UX, visuals, colour, type, motion, copy | `leo-agentic-manager-product-design-ux-rules`, `leo-foundations-rules`, `leo-color-rules`, `leo-typography-rules`, `leo-agentic-manager-product-design-ui-motion-rules`, `leo-agentic-manager-product-design-ui-copy-rules` |
 
 ## Build (engineering)
@@ -84,11 +84,11 @@ Rough order: preflight, then PR hygiene, then ship, with merge-gate and promote 
 
 | I want to... | Skill |
 |---|---|
-| Triage errors, inbox and CI in one pass | `leo-repo-prod-ops-triage-inbox` |
+| Triage errors, inbox and CI in one pass | `leo-domain-prod-ops-triage-inbox` |
 | Triage prod or non-prod errors | `leo-prod-error-triage`, `leo-nonprod-error-triage` |
 | Fix triaged errors (umbrella PR) and resolve them in the monitor | `leo-prod-error-resolution` |
-| Triage Dependabot PRs | `leo-repo-prod-ops-triage-dependabot` |
-| Triage comments on my PRs | `leo-repo-prod-ops-triage-pr-comments` |
+| Triage Dependabot PRs | `leo-domain-prod-ops-triage-dependabot` |
+| Triage comments on my PRs | `leo-domain-prod-ops-triage-pr-comments` |
 | Write support-center articles | `leo-write-support-articles` |
 
 ## Communicate and hand over
@@ -112,16 +112,16 @@ Rough order: preflight, then PR hygiene, then ship, with merge-gate and promote 
 
 | I want to... | Skill |
 |---|---|
-| Add a rule to a skill | `leo-repo-dev-ex-add-skills-to-organization` |
-| Place a new skill in a plugin and role | `leo-repo-dev-ex-add-skills-to-organization` |
-| Fold a corpus of rules into skills | `leo-repo-dev-ex-add-skills-to-organization` |
-| Extract knowledge from an external package | `leo-repo-dev-ex-add-skills-to-organization` |
+| Add a rule to a skill | `leo-infra-dev-ex-add-skills-to-organization` |
+| Place a new skill in a plugin and role | `leo-infra-dev-ex-add-skills-to-organization` |
+| Fold a corpus of rules into skills | `leo-infra-dev-ex-add-skills-to-organization` |
+| Extract knowledge from an external package | `leo-infra-dev-ex-add-skills-to-organization` |
 | Cut text without losing facts | `leo-cut-text` |
 | Split a skill's policy from its execution | `leo-dev-ex-skill-policy-exec-refactor` |
 | Convert a command to a skill alias | `leo-command-to-skill-alias` |
-| Find rules a lint or hook could enforce | `leo-repo-dev-ex-find-enforcement-opportunities` |
-| Audit session prompts for silent defaults | `leo-repo-dev-ex-session-prompt-audit` |
-| Audit monorepo health or repo clutter | `leo-monorepo-health-check`, `leo-repo-declutter-cleanup` |
+| Find rules a lint or hook could enforce | `leo-infra-dev-ex-find-enforcement-opportunities` |
+| Audit session prompts for silent defaults | `leo-infra-dev-ex-session-prompt-audit` |
+| Audit monorepo health or repo clutter | `leo-monorepo-health-check`, `leo-infra-dev-ex-declutter-cleanup` |
 | Audit product analytics tracking | `leo-analytics-tracking-audit` |
 
 ## Orchestration and plumbing (rarely invoked by a human)
@@ -129,8 +129,8 @@ Rough order: preflight, then PR hygiene, then ship, with merge-gate and promote 
 - Routing and ownership: `leo-assign-issue`, `leo-manager-entry-manager-onboard`, `leo-routing`,
   `leo-impersonate-role`, `leo-shared-superpowers-stand-ins`, `leo-agent-behavior-rules`,
   `leo-preferences`.
-- Registry: `leo-manager-entry`, `leo-port-vocabulary` (in leo-repo-ports).
-- Adapters (tracker, error monitor, support inbox, library docs, and their Linear / Sentry / Intercom / LaunchDarkly / Slack / Airtable implementations): `leo-port-tracker`, `-port-support-inbox`, `-port-error-monitor`, `-port-library-docs` in `leo-repo-ports`; `leo-repo-adapters-linear`, `-intercom`, `-sentry`, `-launchdarkly`, `-slack`, `-airtable` in `leo-repo-adapters`.
+- Registry: `leo-manager-entry`, `leo-port-vocabulary` (in leo-domain-ports).
+- Adapters (tracker, error monitor, support inbox, library docs, and their Linear / Sentry / Intercom / LaunchDarkly / Slack / Airtable implementations): `leo-port-tracker`, `-port-support-inbox`, `-port-error-monitor`, `-port-library-docs` in `leo-domain-ports`; `leo-infra-adapters-linear`, `-intercom`, `-sentry`, `-launchdarkly`, `-slack`, `-airtable` in `leo-infra-adapters`.
 - One `-dependencies` skill per plugin (11): resolves "the `<alias>` dependency".
 
 ## Naming issues resolved (#179, 2026-12-10)
@@ -139,5 +139,5 @@ Rough order: preflight, then PR hygiene, then ship, with merge-gate and promote 
   one is `leo-security-pre-launch-sweep`, so the plugin prefix says which lens each covers.
 - The satellite-app skill is `leo-satellite-app-linking`, so it no longer collides with
   `leo-handoff` (a note for a human teammate). Its capability alias `satellite-app-handoff` is unchanged.
-- `leo-hotfix` lives in `leo-platform` (it was `leo-repo-prod-ops-hotfix`); the `urgent-fix` alias moved with it. <!-- renames-skip -->
+- `leo-hotfix` lives in `leo-platform` (it was `leo-domain-prod-ops-hotfix`); the `urgent-fix` alias moved with it. <!-- renames-skip -->
 - The PRD checks are folded into `leo-product-ux-research-reviewing` (the former `-prd-review` skill is gone).

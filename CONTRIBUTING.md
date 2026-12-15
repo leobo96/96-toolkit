@@ -58,7 +58,7 @@ optional:
 
 - A **hook** is a shell script under `hooks/` wired in `hooks/hooks.json`. The scripts
   read a JSON payload on stdin and print a JSON decision; see
-  `plugins/leo-repo-guard/hooks/leo-lib.sh` for the shared helpers.
+  `plugins/leo-infra-guard/hooks/leo-lib.sh` for the shared helpers.
 - A **script** a skill calls lives in that skill's `scripts/` folder, so its path is
   relative to the skill folder and resolves the same way in every harness. Repo-wide tooling
   lives in `scripts/`; plugins have no `bin/`.
@@ -80,7 +80,7 @@ Renaming the **plugin** touches more than the manifest:
 - `.claude-plugin/marketplace.json` (the name and the `source` path)
 - `plugins/<plugin>/.claude-plugin/plugin.json` (the name)
 - `tests/lib.sh` (`ROOT` points at the plugin folder; the whole suite breaks without it)
-- the vendored-copy detection in `scripts/setup/leo-prereqs.py` and `plugins/leo-repo-guard/hooks/leo-lib.sh` (they match
+- the vendored-copy detection in `scripts/setup/leo-prereqs.py` and `plugins/leo-infra-guard/hooks/leo-lib.sh` (they match
   on the plugin's name and on `.agent-catalog/plugins/<plugin>/`)
 - any other plugin that declares a dependency on it
 
@@ -99,7 +99,7 @@ the Grit checks.
 Every skill is checked by `tests/skill-structure-check.sh <skill-dir>`: SKILL.md frontmatter,
 every `references/` link resolves, and every file in `scripts/` passes a syntax check
 (`py_compile` for Python, `bash -n` for shell, `node --check` for mjs). Skills with executable
-mechanics add a behavioral smoke test as `eval/<skill>-eval.sh`, for example `leo-repo-dev-ex-add-skills-to-organization`
+mechanics add a behavioral smoke test as `eval/<skill>-eval.sh`, for example `leo-infra-dev-ex-add-skills-to-organization`
 asserts dry-run writes nothing, the real run applies, and a re-run is idempotent.
 
 Case `tests/cases/27-skill-evals.sh` runs the structural check on every skill and every

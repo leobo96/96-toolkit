@@ -35,7 +35,7 @@
 ### Task 1: Instructions-file lookup in `leo-lib.sh`
 
 **Files:**
-- Modify: `plugins/leo-repo-guard/hooks/leo-lib.sh` (the `leo_claude_md` line near the top; the `leo_base_branch` fallback loop uses it)
+- Modify: `plugins/leo-infra-guard/hooks/leo-lib.sh` (the `leo_claude_md` line near the top; the `leo_base_branch` fallback loop uses it)
 - Create: `tests/cases/28-agents-md-lookup.sh`
 
 **Interfaces:**
@@ -55,7 +55,7 @@
 
 - [ ] **Step 4: Run `bash tests/run.sh`**; expected: `failed: 0`.
 
-- [ ] **Step 5: Commit** `git add plugins/leo-repo-guard/hooks/leo-lib.sh tests/cases/28-agents-md-lookup.sh && git commit -m "Read AGENTS.md before CLAUDE.md for repo values"`
+- [ ] **Step 5: Commit** `git add plugins/leo-infra-guard/hooks/leo-lib.sh tests/cases/28-agents-md-lookup.sh && git commit -m "Read AGENTS.md before CLAUDE.md for repo values"`
 
 ### Task 2: `scripts/setup` reads `AGENTS.md`
 
@@ -80,7 +80,7 @@
 ### Task 3: Docs and skills name the instructions file, not only `CLAUDE.md`
 
 **Files:**
-- Modify: `docs/raw_sources/repo-values.md`, `plugins/leo-constitution/skills/leo-constitution-repo-concepts/SKILL.md` (line 11 and line 17), `plugins/leo-constitution/skills/leo-constitution-repo-concepts/references/concepts.md`, `plugins/leo-repo-guard/hooks/leo-lib.md`, `scripts/setup/SKILL.md`, `scripts/setup/README.md`, `plugins/leo-soft-skills/skills/leo-ctpo-manager-onboard/` files that cite `CLAUDE.md` `## Orchestrator`, and the remaining files `grep -rl 'CLAUDE.md `## Orchestrator`' plugins docs scripts` lists.
+- Modify: `docs/raw_sources/repo-values.md`, `plugins/leo-constitution/skills/leo-constitution-repo-concepts/SKILL.md` (line 11 and line 17), `plugins/leo-constitution/skills/leo-constitution-repo-concepts/references/concepts.md`, `plugins/leo-infra-guard/hooks/leo-lib.md`, `scripts/setup/SKILL.md`, `scripts/setup/README.md`, `plugins/leo-soft-skills/skills/leo-ctpo-manager-onboard/` files that cite `CLAUDE.md` `## Orchestrator`, and the remaining files `grep -rl 'CLAUDE.md `## Orchestrator`' plugins docs scripts` lists.
 - Test: `tests/cases/28-agents-md-lookup.sh` (add one case)
 
 **Interfaces:**
@@ -98,13 +98,13 @@
 **Files:**
 - Create: `docs/raw_sources/harness-mapping.md`, `tests/cases/29-capability-wording.sh`, `tests/allowlist-claude-terms.txt`
 - Modify: the files `grep -rEl 'AskUserQuestion|\bhaiku\b|\bsonnet\b|\bopus\b|mcp__' plugins scripts` lists (about 54 for `AskUserQuestion`), in four sub-PRs: (a) `leo-soft-skills`, `leo-constitution`; (b) `leo-product`; (c) `leo-platform`, `leo-prod-ops`, `leo-dev-ex`; (d) `leo-qa`, `leo-ctpo`, `leo-security`, `leo-librarian`, `leo-admin-commands`, `scripts/`
-- Modify: `plugins/leo-repo-guard/hooks/guards/leo-load-core.sh` so SessionStart output includes the Claude mapping lines
+- Modify: `plugins/leo-infra-guard/hooks/guards/leo-load-core.sh` so SessionStart output includes the Claude mapping lines
 
 **Interfaces:**
 - Produces: capability phrases, used verbatim in skill text: "ask the user" (tool: `AskUserQuestion`), "delegate to a subagent" (tool: `Agent`), "cheap model" / "standard model" / "strong model" (haiku / sonnet / opus). `harness-mapping.md` has one table per phrase with a Claude Code column filled in and other columns left as `unmapped`.
 - `tests/allowlist-claude-terms.txt` lists the files still allowed to contain Claude-specific terms (the mapping doc, `leo-require-ask-user-question.*`, `plugins/*/agents/*.md` frontmatter lines `model:` and `tools:`, `plugins/*/evals/**`, `scripts/leo-enforcement-map.py`). Test: the set of files matching the term regex equals the allowlist's set minus entries that no longer match.
 
-- [ ] **Step 1: Write `tests/cases/29-capability-wording.sh`**: fails while any non-allowlisted file contains `AskUserQuestion|\bhaiku\b|\bsonnet\b|\bopus\b|mcp__`. Add a second assertion: `bash plugins/leo-repo-guard/hooks/guards/leo-load-core.sh < /dev/null` output contains `AskUserQuestion` and `Agent`.
+- [ ] **Step 1: Write `tests/cases/29-capability-wording.sh`**: fails while any non-allowlisted file contains `AskUserQuestion|\bhaiku\b|\bsonnet\b|\bopus\b|mcp__`. Add a second assertion: `bash plugins/leo-infra-guard/hooks/guards/leo-load-core.sh < /dev/null` output contains `AskUserQuestion` and `Agent`.
 - [ ] **Step 2: Run it**; expected FAIL listing the offending files; seed `tests/allowlist-claude-terms.txt` with the permanent entries plus every currently offending file so the suite is green, then shrink it in each sub-PR.
 - [ ] **Step 3: Write `docs/raw_sources/harness-mapping.md`** with the three tables above and a short "adding a harness" section (copy a column, fill in the tool or model names).
 - [ ] **Step 4: Extend `leo-load-core.sh`** to append the Claude column as two or three lines (phrase to tool). Keep the injected core under the existing size budget.
@@ -114,8 +114,8 @@
 ### Task 5: Hook seam
 
 **Files:**
-- Modify: `plugins/leo-repo-guard/hooks/leo-lib.sh`, the 12 guard scripts in `plugins/leo-repo-guard/hooks/guards/` that call `jq` on hook input (`grep -l 'tool_input\|jq ' plugins/leo-repo-guard/hooks/guards/*.sh`)
-- Create: `plugins/leo-repo-guard/hooks/leo-guard-contract.md`, `tests/cases/30-hook-contract.sh`
+- Modify: `plugins/leo-infra-guard/hooks/leo-lib.sh`, the 12 guard scripts in `plugins/leo-infra-guard/hooks/guards/` that call `jq` on hook input (`grep -l 'tool_input\|jq ' plugins/leo-infra-guard/hooks/guards/*.sh`)
+- Create: `plugins/leo-infra-guard/hooks/leo-guard-contract.md`, `tests/cases/30-hook-contract.sh`
 
 **Interfaces:**
 - Produces in `leo-lib.sh`: `leo_hook_field <input> <jq-path>` prints the field or nothing (never fails on empty or malformed input); `leo_hook_command <input>` = `leo_hook_field "$1" '.tool_input.command'`.

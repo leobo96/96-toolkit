@@ -1,0 +1,16 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "leo-domain-product-research",
+  "version": "0.1.0",
+  "description": "Product research skills catalogue: idea to PRD, PRD to tracker work, tracker issues, PRODUCT.md context, product email practices, PLG, site UI refresh, PRD review, and the leo-ux-researcher persona.",
+  "author": { "name": "Leo" },
+  "license": "MIT",
+  "extensions": {
+    "com.nousresearch.hermes": {
+      "skills": "skills"
+    }
+  },
+  "skills": [
+    "./skills/"
+  ]
+}

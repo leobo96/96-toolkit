@@ -33,7 +33,7 @@ python3 "$SETUP" apply --root "$R" --set "Base branch=main" >/dev/null
 check "a key already in CLAUDE.md is updated there" "$(grep -c '^- \*\*Base branch:\*\* main' "$R/CLAUDE.md")" "1"
 check "an updated CLAUDE.md key is not duplicated into the file" "$(jq -r 'has("Base branch")' "$R/.claude/repo-values.json")" "false"
 check "scan reports each key's home" "$(python3 "$SETUP" scan --root "$R" | jq -r '[.keys[] | select(.name=="Tracker") | .home][0]')" "repo-values.json"
-check "the hook reader finds a cold key" "$(bash -c 'source "$1/plugins/leo-repo-guard/hooks/leo-lib.sh"; leo_repo_value "tracker" "$2"' _ "$SRC" "$R")" "Linear"
+check "the hook reader finds a cold key" "$(bash -c 'source "$1/plugins/leo-infra-guard/hooks/leo-lib.sh"; leo_repo_value "tracker" "$2"' _ "$SRC" "$R")" "Linear"
 check "apply records the path override" "$(jq -r '."api-client-request".path' "$R/.claude/prereqs.json")" "bruno"
 check "apply installs the prerequisite template" "$(test -f "$R/bruno/example-endpoint.http" && echo yes)" "yes"
 python3 "$SETUP" apply --root "$R" --ignore api-client-request > /dev/null
@@ -44,20 +44,20 @@ P="$WORK/partial-repo"; rm -rf "$P"; mkdir -p "$P"; git -C "$P" init -q -b main
 printf '# Repo\n\n## Orchestrator\n\n- **Base branch:** staging\n' > "$P/CLAUDE.md"
 check "session start warns about undefined keys" "$(session_text "$P" | grep -c 'vocabulary key(s) have no value')" "1"
 check "the warning names a missing key" "$(session_text "$P" | grep -c 'Integration branch')" "1"
-FAKE="$WORK/fake-claude"; printf '#!/bin/bash\nif [ "$2" = list ]; then echo "[{\\"id\\":\\"leo-repo-guard@leo-agent-plugins\\"}]"; else echo "$@" >> "%s/claude-calls"; fi\n' "$WORK" > "$FAKE"; chmod +x "$FAKE"
+FAKE="$WORK/fake-claude"; printf '#!/bin/bash\nif [ "$2" = list ]; then echo "[{\\"id\\":\\"leo-infra-guard@leo-agent-plugins\\"}]"; else echo "$@" >> "%s/claude-calls"; fi\n' "$WORK" > "$FAKE"; chmod +x "$FAKE"
 pscan="$(LEO_CLAUDE_BIN="$FAKE" python3 "$SETUP" scan --root "$R")"
-check "scan lists the marketplace plugins not yet installed" "$(jq -r '.missingPlugins | index("leo-repo-shared") != null and index("leo-repo-guard") == null' <<<"$pscan")" "true"
+check "scan lists the marketplace plugins not yet installed" "$(jq -r '.missingPlugins | index("leo-infra-shared") != null and index("leo-infra-guard") == null' <<<"$pscan")" "true"
 LEO_CLAUDE_BIN="$FAKE" python3 "$SETUP" apply --root "$R" --dry-run --install-plugin all | jq -e '.pluginLog | length > 5' >/dev/null
 check "a dry run installs no plugin" "$(test -f "$WORK/claude-calls" && echo yes || echo no)" "no"
 LEO_CLAUDE_BIN="$FAKE" python3 "$SETUP" apply --root "$R" --install-plugin all >/dev/null
 check "apply installs each missing plugin and skips installed ones" "$(grep -c 'plugin install' "$WORK/claude-calls")" "$(jq '.missingPlugins | length' <<<"$pscan")"
-check "an installed plugin is not reinstalled" "$(grep -c 'leo-repo-guard@leo-agent-plugins' "$WORK/claude-calls")" "0"
-printf '#!/bin/bash\nif [ "$2" = list ]; then echo "[{\\"id\\":\\"leo-repo-guard@leo-agent-plugins\\",\\"enabled\\":true}]"; fi\n' > "$FAKE"
+check "an installed plugin is not reinstalled" "$(grep -c 'leo-infra-guard@leo-agent-plugins' "$WORK/claude-calls")" "0"
+printf '#!/bin/bash\nif [ "$2" = list ]; then echo "[{\\"id\\":\\"leo-infra-guard@leo-agent-plugins\\",\\"enabled\\":true}]"; fi\n' > "$FAKE"
 HK="$WORK/hooks-home"; rm -rf "$HK"; mkdir -p "$HK/.claude" "$R/.claude"; rm -f "$R/.claude/settings.local.json"; UB="$(python3 -m site --user-base)"
 hook_scan() { HOME="$HK" PYTHONUSERBASE="$UB" LEO_CLAUDE_BIN="$FAKE" python3 "$SETUP" scan --root "$R" | jq -r "$1"; }
 install_hooks() { HOME="$HK" PYTHONUSERBASE="$UB" python3 "$SRC/scripts/setup/leo-install-settings.py" --hooks-only "$@" >/dev/null; }
 check "an enabled plugin alone does not wire the hooks" "$(hook_scan '.hooks.wired')" "false"
-check "every unregistered guard is listed" "$(hook_scan '.hooks.missingHooks | length')" "$(jq '[.hooks[][].hooks[]] | length' "$SRC/plugins/leo-repo-guard/hooks/hooks.settings.json")"
+check "every unregistered guard is listed" "$(hook_scan '.hooks.missingHooks | length')" "$(jq '[.hooks[][].hooks[]] | length' "$SRC/plugins/leo-infra-guard/hooks/hooks.settings.json")"
 install_hooks
 check "hooks registered in user settings are wired" "$(hook_scan '.hooks.wired')" "true"
 install_hooks --target "$R/.claude/settings.local.json"
@@ -67,14 +67,14 @@ rm "$HK/.claude/settings.json"
 check "hooks registered for one repo only are wired" "$(hook_scan '.hooks.wired')" "true"
 rm "$R/.claude/settings.local.json"
 printf '#!/bin/bash\necho "[]"\n' > "$FAKE"
-check "a missing leo-repo-guard is reported" "$(LEO_CLAUDE_BIN="$FAKE" python3 "$SETUP" scan --root "$R" | jq -r '.hooks.leoGuardians')" "missing"
+check "a missing leo-infra-guard is reported" "$(LEO_CLAUDE_BIN="$FAKE" python3 "$SETUP" scan --root "$R" | jq -r '.hooks.leoGuardians')" "missing"
 printf '#!/bin/bash\nif [ "$2" = list ]; then echo "[]"; fi\n' > "$FAKE"
 echo '{"theme":"x","enabledPlugins":{"other@x":true}}' > "$R/.claude/settings.local.json"
 check "scan lists plugins not enabled in settings.local.json" "$(LEO_CLAUDE_BIN="$FAKE" python3 "$SETUP" scan --root "$R" | jq -r '.pluginsNotEnabledLocally | length > 5')" "true"
 LEO_CLAUDE_BIN="$FAKE" python3 "$SETUP" apply --root "$R" --dry-run --install-plugin all >/dev/null
 check "a dry run enables nothing locally" "$(jq -r '.enabledPlugins | length' "$R/.claude/settings.local.json")" "1"
 LEO_CLAUDE_BIN="$FAKE" python3 "$SETUP" apply --root "$R" --install-plugin all >/dev/null
-check "apply enables every leo-agent-plugins plugin in settings.local.json" "$(jq -r '.enabledPlugins["leo-repo-guard@leo-agent-plugins"]' "$R/.claude/settings.local.json")" "true"
+check "apply enables every leo-agent-plugins plugin in settings.local.json" "$(jq -r '.enabledPlugins["leo-infra-guard@leo-agent-plugins"]' "$R/.claude/settings.local.json")" "true"
 check "apply keeps other settings.local.json content" "$(jq -r '.theme + (.enabledPlugins["other@x"]|tostring)' "$R/.claude/settings.local.json")" "xtrue"
 GH="$WORK/global-home"; mkdir -p "$GH/.claude"; UB="$(python3 -m site --user-base)"; echo '{"model":"opus","keep":1}' > "$GH/.claude/settings.json"
 HOME="$GH" PYTHONUSERBASE="$UB" python3 "$SETUP" apply --root "$R" --dry-run --global-settings | jq -e '.globalSettingsLog | map(test("CHANGE")) | any' >/dev/null

@@ -3,7 +3,7 @@
  "diagram_type": "architecture",
  "meta": {
   "title": "Plugin Dependency Map",
-  "subtitle": "Bottom-up: leo-soft-skills (root) → leo-constitution → tier 1 (leo-librarian, leo-repo-guard: constitution only) → role plugins (product, qa, security, platform, prod-ops, dev-ex) → leo-ctpo. Every plugin reaches leo-soft-skills through leo-constitution; role plugins also ship commands through leo-admin-commands.",
+  "subtitle": "Bottom-up: leo-soft-skills (root) → leo-constitution → tier 1 (leo-librarian, leo-infra-guard: constitution only) → role plugins (product, qa, security, platform, prod-ops, dev-ex) → leo-ctpo. Every plugin reaches leo-soft-skills through leo-constitution; role plugins also ship commands through leo-admin-commands.",
   "animation": "none",
   "visual_preset": "blueprint",
   "quality_profile": "showcase",
@@ -108,9 +108,9 @@
    "col": 4
   },
   {
-   "id": "leo-repo-guard",
+   "id": "leo-infra-guard",
    "type": "messagebus",
-   "label": "leo-repo-guard",
+   "label": "leo-infra-guard",
    "sublabel": "hooks, guards, lint",
    "row": 3,
    "col": 1
@@ -148,7 +148,7 @@
    "label": "Layer 1 — Librarian, Guardians",
    "wraps": [
     "leo-librarian",
-    "leo-repo-guard"
+    "leo-infra-guard"
    ]
   },
   {
@@ -283,7 +283,7 @@
   },
   {
    "id": "e17-guardians-constitution",
-   "from": "leo-repo-guard",
+   "from": "leo-infra-guard",
    "to": "leo-constitution",
    "label": "depends on",
    "variant": "default"

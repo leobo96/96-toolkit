@@ -1,4 +1,4 @@
-# Ports and adapters (`leo-manager-entry` + `leo-repo-adapters`)
+# Ports and adapters (`leo-manager-entry` + `leo-infra-adapters`)
 
 How a skill reaches an outside tool (issue tracker, support inbox, error monitor) without naming the vendor or its CLI. The adapter is a library, not an agent: it translates a port operation to a command and holds no judgement, brief or report; the orchestrator is its only caller when roles are dispatched.
 
@@ -14,7 +14,7 @@ How a skill reaches an outside tool (issue tracker, support inbox, error monitor
 2. The registry row for `tracker` names the plugin `leo-manager-entry` (the registry never names a skill for a capability).
 3. The registry in `leo-manager-entry` has a `## Provides` table that maps `tracker` to the port skill `leo-adapters-tracker`.
 4. The port skill lists the operations and a table "`Tracker` value to adapter skill". It reads the repo's `Tracker` key straight from the repo's vocabulary (CLAUDE.md `Repo values`), so the plugin needs no other module.
-5. The adapter skill (for example `leo-repo-adapters-linear`) maps each operation to a tool and carries `allowed-tools` for the read-only ones.
+5. The adapter skill (for example `leo-infra-adapters-linear`) maps each operation to a tool and carries `allowed-tools` for the read-only ones.
 
 If no adapter is bound (key unset, vendor not listed, plugin not installed), the skill follows the registry's optional rule: say which dependency is missing, skip the step, and work from the data the user pastes.
 
@@ -24,18 +24,18 @@ If no adapter is bound (key unset, vendor not listed, plugin not installed), the
 - Current adapters allowlist read-only `Bash(...)` commands; writes are never allowlisted and always prompt. An MCP-bound adapter would allowlist its server's read tools the same way.
 
 ## Rules
-- MCP tool names (`mcp__`) appear only in `leo-repo-adapters` (the test `tests/cases/29-capability-wording.sh` and `tests/allowlist-claude-terms.txt` enforce it).
+- MCP tool names (`mcp__`) appear only in `leo-infra-adapters` (the test `tests/cases/29-capability-wording.sh` and `tests/allowlist-claude-terms.txt` enforce it).
 - Role agents and the entry shell name no tool and no adapter skill; they use the port alias.
 - Vendor words in role skills (Linear conventions such as `<KEY>-NNN`) may stay; tool permissions, connection steps and per-tool traps move to the adapter's `references/mechanics.md`.
 
 ## Add an adapter for a new product (same port)
-1. Create `plugins/leo-repo-adapters/skills/leo-repo-adapter-<product>/SKILL.md`: description "Use when the repo's `<Key>` is <Product>...", `allowed-tools` with the read-only tools, a table "port operation to tool", a Permissions section, and `references/mechanics.md` for traps.
+1. Create `plugins/leo-infra-adapters/skills/leo-repo-adapter-<product>/SKILL.md`: description "Use when the repo's `<Key>` is <Product>...", `allowed-tools` with the read-only tools, a table "port operation to tool", a Permissions section, and `references/mechanics.md` for traps.
 2. Add the product to the port skill's table ("`<Key>` value to adapter skill").
 3. Add `eval/leo-repo-adapter-<product>-eval.sh`, a row in `scripts/evals/cases.tsv` (then `python3 -I scripts/evals/generate-cases.py`), rows in `docs/raw_sources/skills.md` and the plugin's section of `modules.md`, and the SKILL.md path in `tests/allowlist-claude-terms.txt` if its body names `mcp__`.
 4. Run `bash tests/run.sh`; tests/cases/34-registry.sh` checks that every adapter a port names exists.
 
 ## Add a new port
-1. Add a capability row to the registry (`registry.md`): `| <alias> | capability | leo-repo-adapters | - | optional |`.
+1. Add a capability row to the registry (`registry.md`): `| <alias> | capability | leo-infra-adapters | - | optional |`.
 2. Add a `## Provides` row in `leo-manager-entry`'s registry mapping the alias to the new port skill.
 3. Write the port skill (operations table with read or write kind, adapter table, fallback line) and at least one adapter.
 4. Make a caller use "the `<alias>` dependency"; never name an MCP tool outside `leo-adapters`.

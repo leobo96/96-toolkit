@@ -722,7 +722,7 @@
                 },
                 "right": {
                   "id": "e17-guardians-constitution",
-                  "from": "leo-repo-guard",
+                  "from": "leo-infra-guard",
                   "to": "leo-constitution",
                   "label": "depends on",
                   "collectionIndex": 17,
