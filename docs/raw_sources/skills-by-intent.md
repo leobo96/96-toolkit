@@ -86,6 +86,7 @@ Rough order: preflight, then PR hygiene, then ship, with merge-gate and promote 
 |---|---|
 | Triage errors, inbox and CI in one pass | `leo-repo-prod-ops-triage-inbox` |
 | Triage prod or non-prod errors | `leo-prod-error-triage`, `leo-nonprod-error-triage` |
+| Fix triaged errors (umbrella PR) and resolve them in the monitor | `leo-prod-error-resolution` |
 | Triage Dependabot PRs | `leo-repo-prod-ops-triage-dependabot` |
 | Triage comments on my PRs | `leo-repo-prod-ops-triage-pr-comments` |
 | Write support-center articles | `leo-write-support-articles` |

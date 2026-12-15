@@ -1,6 +1,6 @@
 # Triage error-monitoring issues
 
-Keys come from the repo's vocabulary (the `repo-vocabulary` dependency): `Error monitoring` (the tool; no value means say so and stop), `Error monitoring org`, `Prod environments`, `Non-prod environments`, `Excluded projects`, and `Triage script` when the repo ships one. Tool calls and gotchas are in the tool's file under `references/` (the `sentry` reference). Default window 7 days; accept an override. Read-only: never resolve, ignore or assign unless the user asks this turn.
+Keys come from the repo's vocabulary (the `repo-vocabulary` dependency): `Error monitoring` (the tool; no value means say so and stop), `Error monitoring org`, `Prod environments`, `Non-prod environments`, `Excluded projects`, and `Triage script` when the repo ships one. Tool calls and gotchas are in the tool's file under `references/` (the `sentry` reference). Default window 7 days; accept an override. Read-only: never resolve, ignore or assign here; that is `leo-prod-error-resolution`.
 
 ## Run it
 1. When `Triage script` is set, run it and relay its table; do not re-derive it.
@@ -16,8 +16,8 @@ Keys come from the repo's vocabulary (the `repo-vocabulary` dependency): `Error 
 - **Git:** the deployed release is in a recent event's release tag. A fix SHA that is an ancestor of it (`git merge-base --is-ancestor`) is authoritative yes; a no is inconclusive when the repo squash-merges.
 - **Tool activity:** a regression after a resolved-in-release means a shipped fix that recurred. A bulk reopen at one timestamp means someone is mid-triage: surface it and coordinate.
 
-## Changing an issue (only on explicit request)
-Resolve only what is deployed to prod and git-confirmed; use resolved-in-next-release for merged but not deployed; ignore expected noise with the tool's until-escalating mode rather than forever; pass a reason, and verify a bulk change by re-querying.
+## Changing an issue
+Not here: resolving, ignoring and assigning belong to `leo-prod-error-resolution`.
 
 ## Output
 Keep it scannable in under a minute: the table and a rollup, no per-issue essays, no closing offer to dig deeper.

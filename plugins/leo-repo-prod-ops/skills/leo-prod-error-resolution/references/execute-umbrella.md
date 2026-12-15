@@ -1,6 +1,6 @@
 # Execute the umbrella (only after the user's go)
 
-Use this after step 6 of `SKILL.md` got an explicit yes on the umbrella and the sub-PR split. Until then nothing here runs.
+Use this after step 2 of `SKILL.md` got an explicit yes on the umbrella and the sub-PR split. Until then nothing here runs.
 
 1. Create the umbrella (the persisted-schema-migration skill, Umbrella mechanics).
 2. One coder per sub-PR: branch off the umbrella, PR into the umbrella , a reviewer on each. Squash each sub-PR into the umbrella; sub-PRs never reach the Base branch.

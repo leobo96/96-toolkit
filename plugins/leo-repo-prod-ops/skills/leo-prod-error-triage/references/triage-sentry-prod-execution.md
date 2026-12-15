@@ -1,6 +1,6 @@
 # Triage sentry prod execution
 
-Command mechanics behind the `leo-prod-error-triage` policy. `SKILL.md` carries the guard rails, disposition rules and output format; this file carries the exact shell invocations referenced in those rules.
+Command mechanics behind the `leo-prod-error-triage` policy. `SKILL.md` carries the guard rails and output format; this file carries the exact shell invocations referenced in those rules.
 
 ## "Live in prod" check
 
@@ -9,10 +9,6 @@ git merge-base --is-ancestor <sha> origin/<release>
 ```
 
 and a green production deploy run for that SHA (`Release deploy checks`). A merge to `<base>` alone is not enough.
-
-## Output
-
-Findings per cluster (one line each, from the investigation), the TL;DR table, the plan path, then the ask-user. No per-issue essays in chat — the plan file holds the detail.
 
 ## Also covers
 

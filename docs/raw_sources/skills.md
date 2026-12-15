@@ -63,6 +63,7 @@ Agents (preloaded skills per agent are in each plugin's `agents/` folder): `leo-
 | `leo-agentic-platform-hotfix` | leo-prod-ops | Product Ops |
 | `leo-nonprod-error-triage` | leo-prod-ops | Product Ops |
 | `leo-prod-error-triage` | leo-prod-ops | Product Ops |
+| `leo-prod-error-resolution` | leo-prod-ops | Product Ops |
 | `leo-repo-prod-ops-triage-dependabot` | leo-prod-ops | Product Ops |
 | `leo-repo-prod-ops-triage-inbox` | leo-prod-ops | Product Ops |
 | `leo-repo-prod-ops-triage-pr-comments` | leo-prod-ops | Product Ops |

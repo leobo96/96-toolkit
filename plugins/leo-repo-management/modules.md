@@ -111,6 +111,7 @@ Product operate & support skills: support articles, error tracker triage, Depend
 
 - skill `leo-nonprod-error-triage`
 - skill `leo-prod-error-triage`
+- skill `leo-prod-error-resolution`
 - skill `leo-repo-prod-ops-triage-dependabot`
 - skill `leo-repo-prod-ops-triage-inbox`
 - skill `leo-repo-prod-ops-triage-pr-comments`

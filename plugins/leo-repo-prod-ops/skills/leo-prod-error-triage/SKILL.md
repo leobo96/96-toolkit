@@ -1,30 +1,26 @@
 ---
 name: leo-prod-error-triage
-description: Use when triaging unresolved PROD error-monitoring issues (ranked by user and revenue impact), or when findings (triage, audit, review) need root-causing and one umbrella PR with one sub-PR per fix, planning first and building only after the user says yes.
-argument-hint: "[error-monitoring issue ids, or empty = the findings in this conversation]"
+description: Use when triaging unresolved PROD error-monitoring issues (ranked by user and revenue impact) and root-causing each one; investigation only, report-only. Fixing and resolving the issues is `leo-prod-error-resolution`.
+argument-hint: "[error-monitoring issue ids, or empty = list the unresolved prod issues]"
 allowed-tools: ''
 user-invocable: false
 ---
 
-# Triage prod error-monitoring issues, then plan fixes (umbrella PR)
+# Triage prod error-monitoring issues (investigation)
 
-see `references/triage-sentry-prod-execution.md`.
+Input = `$ARGUMENTS` if given, else the unresolved error-monitoring issues of every `Prod environments` entry for the last 30 days (`references/triage-errors.md`, prod scope; non-prod is `leo-nonprod-error-triage`). Mechanics: `references/triage-sentry-prod-execution.md`.
 
-Input = `$ARGUMENTS` if given, else the findings already in this conversation (e.g. an error-monitoring triage output, an audit, a review). If there are none, list the unresolved error-monitoring issues of every `Prod environments` entry (`references/triage-errors.md`, prod scope; non-prod is `leo-nonprod-error-triage`) for the last 30 days and use those. **Read-only until the user approves** — no branch, worktree, PR, or code.
-
-Umbrella rule: multi-PR work that deploys independently gets one umbrella PR into the Base branch plus sub-PRs. "Ship" on a sub-PR = squash it into the umbrella, with no back-port (when the repo's vocabulary sets an Integration branch). PRs that must deploy in order get `HOLD` and target the Base branch directly.
-
-Enforced at planning: the plan always names ONE umbrella PR and one sub-PR per fix (two or more fixes), listing every fix of the triage, including the ones waiting on a decision (marked held, with the decision it waits on). The agent budget (one coder or none) changes who writes the sub-PRs, never the PR shape: never plan, or build, several fixes as one flat PR on one branch. The plan's ask-user shows the umbrella and its sub-PR rows before any worktree exists.
+**Report-only.** Never create a branch, worktree, PR or code, and never resolve, ignore or assign an issue unless the user asks this turn. Writing to the tracker is the triage umbrella's job, not this skill's.
 
 ## Steps
-
-see `references/triage-sentry-prod-execution.md`.
+1. List and rank the issues (`references/triage-errors.md`).
+2. Root-cause each cluster from the code and the events: what emits it, since when, who is hit, what the evidence proves and what is still a hypothesis (say so).
+3. Class each finding (regression, flaky, log-only, data coverage, unclear) and name the outcome it points to: fix, defer, resolve, decision.
+4. Hand the findings to `leo-prod-error-resolution` when the user wants them fixed.
 
 ## Output
-
-Findings per cluster (one line each, from the investigation), the TL;DR table, the plan path, then the ask-user. No per-issue essays in chat — the plan file holds the detail.
+Findings per cluster (one line each), the TL;DR table, then the ask-user. No per-issue essays in chat.
 
 ## Also covers
-
-- **Triage error-monitoring issues:** When listing and categorizing unresolved error-monitoring issues: read `references/triage-errors.md`.
-- **Error-monitoring tool specifics:** When the triage needs the tool's query and field details: read the triage notes of the `error-monitor` dependency's adapter (load it first).
+- **Triage error-monitoring issues:** listing and categorizing: `references/triage-errors.md`.
+- **Error-monitoring tool specifics:** the triage notes of the `error-monitor` dependency's adapter (load it first).

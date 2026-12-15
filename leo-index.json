@@ -1549,8 +1549,15 @@
       "path": "plugins/leo-repo-prod-ops/skills/leo-nonprod-error-triage/SKILL.md"
     },
     {
+      "name": "leo-prod-error-resolution",
+      "description": "Use when findings from a prod error triage, audit or review need fixing (one umbrella PR with one sub-PR per fix, planning first and building only after the user says yes) or when error-monitoring issues must be resolved after a fix merged. Investigation is `leo-prod-error-triage`.",
+      "plugin": "leo-repo-prod-ops",
+      "kind": "skill",
+      "path": "plugins/leo-repo-prod-ops/skills/leo-prod-error-resolution/SKILL.md"
+    },
+    {
       "name": "leo-prod-error-triage",
-      "description": "Use when triaging unresolved PROD error-monitoring issues (ranked by user and revenue impact), or when findings (triage, audit, review) need root-causing and one umbrella PR with one sub-PR per fix, planning first and building only after the user says yes.",
+      "description": "Use when triaging unresolved PROD error-monitoring issues (ranked by user and revenue impact) and root-causing each one; investigation only, report-only. Fixing and resolving the issues is `leo-prod-error-resolution`.",
       "plugin": "leo-repo-prod-ops",
       "kind": "skill",
       "path": "plugins/leo-repo-prod-ops/skills/leo-prod-error-triage/SKILL.md"

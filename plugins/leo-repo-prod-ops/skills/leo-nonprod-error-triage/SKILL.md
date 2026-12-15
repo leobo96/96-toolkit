@@ -11,7 +11,7 @@ Run `leo-prod-error-triage` with the **non-prod** scope: the `Non-prod environme
 
 1. **Run it.** When the repo sets a `Triage script`, run it for the non-prod scope and relay its table; otherwise follow `triage-errors.md` "Run it" steps 2 to 4.
 2. **Rank per its "Non-prod" rule:** group by stage, then category. Say loudly any staging error that is absent from prod, because it is a likely pre-promotion regression. Test-data crashes, half-finished features and other people's personal stages are low.
-3. **Read-only.** Never resolve, ignore or assign unless the user asks this turn. A fix for a finding goes through `leo-prod-error-triage` step 1 onwards (plan, then the umbrella after the go).
+3. **Read-only.** Never resolve, ignore or assign unless the user asks this turn. A fix for a finding goes through `leo-prod-error-resolution` (plan, then the umbrella after the go).
 
 ## Output
 
