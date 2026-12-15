@@ -112,16 +112,16 @@ Rough order: preflight, then PR hygiene, then ship, with merge-gate and promote 
 
 | I want to... | Skill |
 |---|---|
-| Add a rule to a skill | `leo-infra-dev-ex-add-skills-to-organization` |
-| Place a new skill in a plugin and role | `leo-infra-dev-ex-add-skills-to-organization` |
-| Fold a corpus of rules into skills | `leo-infra-dev-ex-add-skills-to-organization` |
-| Extract knowledge from an external package | `leo-infra-dev-ex-add-skills-to-organization` |
+| Add a rule to a skill | `leo-domain-dev-ex-add-skills-to-organization` |
+| Place a new skill in a plugin and role | `leo-domain-dev-ex-add-skills-to-organization` |
+| Fold a corpus of rules into skills | `leo-domain-dev-ex-add-skills-to-organization` |
+| Extract knowledge from an external package | `leo-domain-dev-ex-add-skills-to-organization` |
 | Cut text without losing facts | `leo-cut-text` |
 | Split a skill's policy from its execution | `leo-dev-ex-skill-policy-exec-refactor` |
 | Convert a command to a skill alias | `leo-command-to-skill-alias` |
-| Find rules a lint or hook could enforce | `leo-infra-dev-ex-find-enforcement-opportunities` |
-| Audit session prompts for silent defaults | `leo-infra-dev-ex-session-prompt-audit` |
-| Audit monorepo health or repo clutter | `leo-monorepo-health-check`, `leo-infra-dev-ex-declutter-cleanup` |
+| Find rules a lint or hook could enforce | `leo-domain-dev-ex-find-enforcement-opportunities` |
+| Audit session prompts for silent defaults | `leo-domain-dev-ex-session-prompt-audit` |
+| Audit monorepo health or repo clutter | `leo-monorepo-health-check`, `leo-domain-dev-ex-declutter-cleanup` |
 | Audit product analytics tracking | `leo-analytics-tracking-audit` |
 
 ## Orchestration and plumbing (rarely invoked by a human)

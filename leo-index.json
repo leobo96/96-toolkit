@@ -3,8 +3,8 @@
     "generated_by": "scripts/leo-build-index.py",
     "do_not_edit": true,
     "sources": [
-      "plugins/leo-infra-management/registry.md",
-      "plugins/leo-infra-management/modules.md",
+      "plugins/leo-domain-management/registry.md",
+      "plugins/leo-domain-management/modules.md",
       "plugins/*/skills/*/SKILL.md",
       "plugins/*/commands/*/SKILL.md",
       "plugins/*/agents/*.md"
@@ -22,7 +22,19 @@
       "kind": "library"
     },
     {
+      "name": "leo-domain-dev-ex",
+      "kind": "role"
+    },
+    {
+      "name": "leo-domain-documentation",
+      "kind": "library"
+    },
+    {
       "name": "leo-domain-engineering",
+      "kind": "library"
+    },
+    {
+      "name": "leo-domain-management",
       "kind": "library"
     },
     {
@@ -54,6 +66,10 @@
       "kind": "library"
     },
     {
+      "name": "leo-domain-shared",
+      "kind": "library"
+    },
+    {
       "name": "leo-domain-ui-design",
       "kind": "library"
     },
@@ -70,24 +86,8 @@
       "kind": "library"
     },
     {
-      "name": "leo-infra-dev-ex",
-      "kind": "role"
-    },
-    {
-      "name": "leo-infra-documentation",
-      "kind": "library"
-    },
-    {
       "name": "leo-infra-guard",
       "kind": "enforced"
-    },
-    {
-      "name": "leo-infra-management",
-      "kind": "library"
-    },
-    {
-      "name": "leo-infra-shared",
-      "kind": "library"
     },
     {
       "name": "leo-infra-souls",
@@ -98,11 +98,11 @@
     {
       "alias": "agent-conduct",
       "type": "knowledge",
-      "plugin": "leo-infra-management",
+      "plugin": "leo-domain-management",
       "module_kind": "library",
       "target": "leo-agent-behavior-rules",
       "target_kind": "skill",
-      "target_path": "plugins/leo-infra-management/skills/leo-agent-behavior-rules/SKILL.md",
+      "target_path": "plugins/leo-domain-management/skills/leo-agent-behavior-rules/SKILL.md",
       "need": "optional"
     },
     {
@@ -268,11 +268,11 @@
     {
       "alias": "docs-policy",
       "type": "capability",
-      "plugin": "leo-infra-documentation",
+      "plugin": "leo-domain-documentation",
       "module_kind": "library",
       "target": "leo-docs-governance",
       "target_kind": "skill",
-      "target_path": "plugins/leo-infra-documentation/skills/leo-docs-governance/SKILL.md",
+      "target_path": "plugins/leo-domain-documentation/skills/leo-docs-governance/SKILL.md",
       "need": "optional"
     },
     {
@@ -288,11 +288,11 @@
     {
       "alias": "handoff",
       "type": "knowledge",
-      "plugin": "leo-infra-shared",
+      "plugin": "leo-domain-shared",
       "module_kind": "library",
       "target": "leo-handoff",
       "target_kind": "skill",
-      "target_path": "plugins/leo-infra-shared/skills/leo-handoff/SKILL.md",
+      "target_path": "plugins/leo-domain-shared/skills/leo-handoff/SKILL.md",
       "need": "optional"
     },
     {
@@ -338,11 +338,11 @@
     {
       "alias": "local-servers",
       "type": "knowledge",
-      "plugin": "leo-infra-shared",
+      "plugin": "leo-domain-shared",
       "module_kind": "library",
       "target": "leo-dev-servers",
       "target_kind": "skill",
-      "target_path": "plugins/leo-infra-shared/skills/leo-dev-servers/SKILL.md",
+      "target_path": "plugins/leo-domain-shared/skills/leo-dev-servers/SKILL.md",
       "need": "optional"
     },
     {
@@ -468,11 +468,11 @@
     {
       "alias": "registry",
       "type": "knowledge",
-      "plugin": "leo-infra-management",
+      "plugin": "leo-domain-management",
       "module_kind": "library",
       "target": "leo-composition-root",
       "target_kind": "skill",
-      "target_path": "plugins/leo-infra-management/skills/leo-composition-root/SKILL.md",
+      "target_path": "plugins/leo-domain-management/skills/leo-composition-root/SKILL.md",
       "need": "required"
     },
     {
@@ -508,11 +508,11 @@
     {
       "alias": "role-playing",
       "type": "knowledge",
-      "plugin": "leo-infra-management",
+      "plugin": "leo-domain-management",
       "module_kind": "library",
       "target": "leo-impersonate-role",
       "target_kind": "skill",
-      "target_path": "plugins/leo-infra-management/skills/leo-impersonate-role/SKILL.md",
+      "target_path": "plugins/leo-domain-management/skills/leo-impersonate-role/SKILL.md",
       "need": "optional"
     },
     {
@@ -528,11 +528,11 @@
     {
       "alias": "routing",
       "type": "knowledge",
-      "plugin": "leo-infra-management",
+      "plugin": "leo-domain-management",
       "module_kind": "library",
       "target": "leo-routing",
       "target_kind": "skill",
-      "target_path": "plugins/leo-infra-management/skills/leo-routing/SKILL.md",
+      "target_path": "plugins/leo-domain-management/skills/leo-routing/SKILL.md",
       "need": "optional"
     },
     {
@@ -698,11 +698,11 @@
     {
       "alias": "team-messaging",
       "type": "knowledge",
-      "plugin": "leo-infra-shared",
+      "plugin": "leo-domain-shared",
       "module_kind": "library",
       "target": "leo-write-team-messages",
       "target_kind": "skill",
-      "target_path": "plugins/leo-infra-shared/skills/leo-write-team-messages/SKILL.md",
+      "target_path": "plugins/leo-domain-shared/skills/leo-write-team-messages/SKILL.md",
       "need": "optional"
     },
     {
@@ -818,11 +818,11 @@
     {
       "alias": "wiki-guidelines",
       "type": "knowledge",
-      "plugin": "leo-infra-documentation",
+      "plugin": "leo-domain-documentation",
       "module_kind": "library",
       "target": "leo-wiki-guidelines",
       "target_kind": "skill",
-      "target_path": "plugins/leo-infra-documentation/skills/leo-wiki-guidelines/SKILL.md",
+      "target_path": "plugins/leo-domain-documentation/skills/leo-wiki-guidelines/SKILL.md",
       "need": "optional"
     }
   ],
@@ -924,6 +924,83 @@
       "plugin": "leo-domain-copywriting",
       "kind": "skill",
       "path": "plugins/leo-domain-copywriting/skills/leo-copy-reviewing/SKILL.md"
+    },
+    {
+      "name": "leo-analytics-tracking-audit",
+      "description": "Use when auditing, planning or implementing product-analytics tracking for a feature, or when asked whether a flow's tracking works, scores or reconciles. Three modes (plan, implement, audit) with a scorecard; needs the repo's `Analytics` key.",
+      "plugin": "leo-domain-dev-ex",
+      "kind": "skill",
+      "path": "plugins/leo-domain-dev-ex/skills/leo-analytics-tracking-audit/SKILL.md"
+    },
+    {
+      "name": "leo-command-to-skill-alias",
+      "description": "Use when converting a user-invoked command into a skill with an alias command.",
+      "plugin": "leo-domain-dev-ex",
+      "kind": "skill",
+      "path": "plugins/leo-domain-dev-ex/skills/leo-command-to-skill-alias/SKILL.md"
+    },
+    {
+      "name": "leo-cut-text",
+      "description": "Use when text must get shorter without losing a fact - a skill, agent prompt, CLAUDE.md block, README, doc or bloated reply that is too long, or a length check rejected it.",
+      "plugin": "leo-domain-dev-ex",
+      "kind": "skill",
+      "path": "plugins/leo-domain-dev-ex/skills/leo-cut-text/SKILL.md"
+    },
+    {
+      "name": "leo-domain-dev-ex-add-skills-to-organization",
+      "description": "Use when new knowledge enters the organization — placing skills in their owning plugin and agents, folding a rule corpus into references, extracting from an external package, or adding one rule bullet to a skill (including PR review comments into rules).",
+      "plugin": "leo-domain-dev-ex",
+      "kind": "skill",
+      "path": "plugins/leo-domain-dev-ex/skills/leo-domain-dev-ex-add-skills-to-organization/SKILL.md"
+    },
+    {
+      "name": "leo-domain-dev-ex-declutter-cleanup",
+      "description": "Use when auditing repo-plus-setup hygiene — scouts find, the developer picks, edits land in small verified batches, everything outward goes through a draft PR.",
+      "plugin": "leo-domain-dev-ex",
+      "kind": "skill",
+      "path": "plugins/leo-domain-dev-ex/skills/leo-domain-dev-ex-declutter-cleanup/SKILL.md"
+    },
+    {
+      "name": "leo-domain-dev-ex-find-enforcement-opportunities",
+      "description": "Use when looking for skill rules that a Grit lint rule or a post-edit hook could enforce, measuring existing hits and proposing the cheapest enforcement; report only, writes nothing.",
+      "plugin": "leo-domain-dev-ex",
+      "kind": "skill",
+      "path": "plugins/leo-domain-dev-ex/skills/leo-domain-dev-ex-find-enforcement-opportunities/SKILL.md"
+    },
+    {
+      "name": "leo-domain-dev-ex-session-prompt-audit",
+      "description": "Use when auditing session logs for prompts the user always answers the same way, or making the orchestrator ask less: finds options accepted every time, manual approvals, one-word replies and hook denials, proposes silent defaults and applies the approved ones.",
+      "plugin": "leo-domain-dev-ex",
+      "kind": "skill",
+      "path": "plugins/leo-domain-dev-ex/skills/leo-domain-dev-ex-session-prompt-audit/SKILL.md"
+    },
+    {
+      "name": "leo-monorepo-health-check",
+      "description": "Use when auditing monorepo health — typechecking, dependency resolution, lockfile conflicts, workspace exports, Biome/Grit plugin cost.",
+      "plugin": "leo-domain-dev-ex",
+      "kind": "skill",
+      "path": "plugins/leo-domain-dev-ex/skills/leo-monorepo-health-check/SKILL.md"
+    },
+    {
+      "name": "leo-docs-governance",
+      "description": "Use when auditing that every doc produced is saved in docs/raw_sources/ (committed) or .docs/ (gitignored working docs) as the source of truth, and that the curate-wiki process reads from raw_sources to keep the wiki updated.",
+      "plugin": "leo-domain-documentation",
+      "kind": "skill",
+      "path": "plugins/leo-domain-documentation/skills/leo-docs-governance/SKILL.md"
+    },
+    {
+      "name": "leo-rebuild-wiki",
+      "description": "Use when rebuilding the entire wiki from scratch: rewrite every page from raw sources and agent files, then rebuild the viewer index.html so the wiki opens from disk.",
+      "plugin": "leo-domain-documentation",
+      "kind": "skill",
+      "path": "plugins/leo-domain-documentation/skills/leo-rebuild-wiki/SKILL.md"
+    },
+    {
+      "name": "leo-wiki-guidelines",
+      "description": "Use when writing or reviewing any wiki page: charts are the main way to explain concepts, words serve the chart, and every page follows the page-style reference.",
+      "plugin": "leo-domain-documentation",
+      "kind": "skill",
+      "path": "plugins/leo-domain-documentation/skills/leo-wiki-guidelines/SKILL.md"
     },
     {
       "name": "leo-product-eng-app-routing-rules",
@@ -1043,6 +1120,41 @@
       "plugin": "leo-domain-engineering",
       "kind": "skill",
       "path": "plugins/leo-domain-engineering/skills/leo-product-eng-zod-schema-rules/SKILL.md"
+    },
+    {
+      "name": "leo-agent-behavior-rules",
+      "description": "Use when a request is ambiguous or large, when answering or reviewing in chat, spawning subagents, before a costly operation, for anything scheduled, headless or cloud-run, or when weighing adding a skill, rule or always-loaded instruction.",
+      "plugin": "leo-domain-management",
+      "kind": "skill",
+      "path": "plugins/leo-domain-management/skills/leo-agent-behavior-rules/SKILL.md"
+    },
+    {
+      "name": "leo-assign-issue",
+      "description": "Use when a set of issues or use-cases is owned by leo-manager-entry: size each one, decide which role one layer below is responsible, load that role's lane before it acts, and verify each task is completed before reporting.",
+      "plugin": "leo-domain-management",
+      "kind": "skill",
+      "path": "plugins/leo-domain-management/skills/leo-assign-issue/SKILL.md"
+    },
+    {
+      "name": "leo-composition-root",
+      "description": "Use when you meet \"the `<alias>` dependency\" in any leo plugin and need the module and skill or agent it stands for, what to do when it is not installed, or when adding a dependency; also to see how the modules compose.",
+      "plugin": "leo-domain-management",
+      "kind": "skill",
+      "path": "plugins/leo-domain-management/skills/leo-composition-root/SKILL.md"
+    },
+    {
+      "name": "leo-impersonate-role",
+      "description": "Use when a lead must carry a role's work, when choosing between impersonating a role and spawning it as a subagent, or when switching roles inside one session.",
+      "plugin": "leo-domain-management",
+      "kind": "skill",
+      "path": "plugins/leo-domain-management/skills/leo-impersonate-role/SKILL.md"
+    },
+    {
+      "name": "leo-routing",
+      "description": "Use when a lead (the orchestrator) sizes a change (tier S, M, L), plans, routes or briefs the roles below it, runs a tier L plan, proposes an e2e run, waits on CI, or checks git, PR and worktree preconditions; holds the long steps the lead agents cite.",
+      "plugin": "leo-domain-management",
+      "kind": "skill",
+      "path": "plugins/leo-domain-management/skills/leo-routing/SKILL.md"
     },
     {
       "name": "leo-git-flow-release",
@@ -1290,6 +1402,76 @@
       "path": "plugins/leo-domain-security/skills/leo-security-sign-off/SKILL.md"
     },
     {
+      "name": "leo-auq",
+      "description": "Use when the agent must put a pending decision or next step to the user through the AskUserQuestion tool instead of prose, so the person decides before any write.",
+      "plugin": "leo-domain-shared",
+      "kind": "skill",
+      "path": "plugins/leo-domain-shared/skills/leo-auq/SKILL.md"
+    },
+    {
+      "name": "leo-create-slides-artifact",
+      "description": "Use when asked to make a slide deck, presentation or handoff deck as a Claude artifact, or to restyle or extend one, so the design system is resolved before any colour or typeface is chosen.",
+      "plugin": "leo-domain-shared",
+      "kind": "skill",
+      "path": "plugins/leo-domain-shared/skills/leo-create-slides-artifact/SKILL.md"
+    },
+    {
+      "name": "leo-decision-artifact",
+      "description": "Use when the user's decisions from a triage, audit or plan are collected on an artifact page (a decision sheet with options and notes), when asked to build, update or check one, or when told to \"check the decision artifact\" before acting.",
+      "plugin": "leo-domain-shared",
+      "kind": "skill",
+      "path": "plugins/leo-domain-shared/skills/leo-decision-artifact/SKILL.md"
+    },
+    {
+      "name": "leo-dev-servers",
+      "description": "Use when starting the dev servers or Storybook for the current worktree, after checking the gitignored env files and any local auth database; Storybook picks a free port and narrows to the changed stories.",
+      "plugin": "leo-domain-shared",
+      "kind": "skill",
+      "path": "plugins/leo-domain-shared/skills/leo-dev-servers/SKILL.md"
+    },
+    {
+      "name": "leo-domain-shared-pb",
+      "description": "Use when asked for a progress bar or \"pb\": prints a 20-cell bar with percent, the step list and one next action for where the current work stands. Report-only.",
+      "plugin": "leo-domain-shared",
+      "kind": "skill",
+      "path": "plugins/leo-domain-shared/skills/leo-domain-shared-pb/SKILL.md"
+    },
+    {
+      "name": "leo-feature-map",
+      "description": "Use when starting work in a repo and a feature map exists or is missing, before planning or briefing a change, when a PR adds, moves or removes a mapped path, or when asked to map, re-map or update the codebase map.",
+      "plugin": "leo-domain-shared",
+      "kind": "skill",
+      "path": "plugins/leo-domain-shared/skills/leo-feature-map/SKILL.md"
+    },
+    {
+      "name": "leo-handoff",
+      "description": "Use when writing a handoff note for a human teammate taking over this work - TL;DR, what is done, risks, open items with owners, how to verify and gotchas, with secrets redacted.",
+      "plugin": "leo-domain-shared",
+      "kind": "skill",
+      "path": "plugins/leo-domain-shared/skills/leo-handoff/SKILL.md"
+    },
+    {
+      "name": "leo-main",
+      "description": "Use when starting or resuming the main body of work in a session — confirm the base branch and the current main task, then name the single next action on it. Report-only.",
+      "plugin": "leo-domain-shared",
+      "kind": "skill",
+      "path": "plugins/leo-domain-shared/skills/leo-main/SKILL.md"
+    },
+    {
+      "name": "leo-whats-next",
+      "description": "Use when asked what is next, where things stand, or for a progress bar (\"pb\"), reporting open PRs, runs, worktrees and open items and ranking at most five next actions, or printing a 20-cell progress bar with percent and one next action. Report-only.",
+      "plugin": "leo-domain-shared",
+      "kind": "skill",
+      "path": "plugins/leo-domain-shared/skills/leo-whats-next/SKILL.md"
+    },
+    {
+      "name": "leo-write-team-messages",
+      "description": "Use when drafting a team-channel message or transactional email copy that introduces a sequence with a colon; writes drafts for user consent before sending.",
+      "plugin": "leo-domain-shared",
+      "kind": "skill",
+      "path": "plugins/leo-domain-shared/skills/leo-write-team-messages/SKILL.md"
+    },
+    {
       "name": "leo-canvas-spec",
       "description": "Use when creating canvas component specs — slots, props, responsive behavior, variants and edge cases as a consumable document.",
       "plugin": "leo-domain-ui-design",
@@ -1522,14 +1704,14 @@
     },
     {
       "name": "leo-add-rule",
-      "description": "Use when adding one rule bullet to a skill, or turning PR review comments into rules — alias for the add-one-rule mode of the `leo-infra-dev-ex-add-skills-to-organization` skill; see that skill for full rules, steps and output.",
+      "description": "Use when adding one rule bullet to a skill, or turning PR review comments into rules — alias for the add-one-rule mode of the `leo-domain-dev-ex-add-skills-to-organization` skill; see that skill for full rules, steps and output.",
       "plugin": "leo-infra-administration",
       "kind": "skill",
       "path": "plugins/leo-infra-administration/skills/leo-add-rule/SKILL.md"
     },
     {
       "name": "leo-add-skills-to-organization",
-      "description": "Use when new knowledge enters the organization — placing skills in their owning plugin and agents, folding a rule corpus, or extracting from an external package — alias for the `leo-infra-dev-ex-add-skills-to-organization` skill; see that skill for full rules, steps and output.",
+      "description": "Use when new knowledge enters the organization — placing skills in their owning plugin and agents, folding a rule corpus, or extracting from an external package — alias for the `leo-domain-dev-ex-add-skills-to-organization` skill; see that skill for full rules, steps and output.",
       "plugin": "leo-infra-administration",
       "kind": "skill",
       "path": "plugins/leo-infra-administration/skills/leo-add-skills-to-organization/SKILL.md"
@@ -1564,7 +1746,7 @@
     },
     {
       "name": "leo-find-enforcement-opportunities",
-      "description": "Use when looking for skill rules that a Grit lint rule or a post-edit hook could enforce — alias for the `leo-infra-dev-ex-find-enforcement-opportunities` skill; see that skill for full rules, steps and output.",
+      "description": "Use when looking for skill rules that a Grit lint rule or a post-edit hook could enforce — alias for the `leo-domain-dev-ex-find-enforcement-opportunities` skill; see that skill for full rules, steps and output.",
       "plugin": "leo-infra-administration",
       "kind": "skill",
       "path": "plugins/leo-infra-administration/skills/leo-find-enforcement-opportunities/SKILL.md"
@@ -1606,7 +1788,7 @@
     },
     {
       "name": "leo-session-prompt-audit",
-      "description": "Use when auditing session prompts — alias for the `leo-infra-dev-ex-session-prompt-audit` skill; see that skill for full rules, steps and output.",
+      "description": "Use when auditing session prompts — alias for the `leo-domain-dev-ex-session-prompt-audit` skill; see that skill for full rules, steps and output.",
       "plugin": "leo-infra-administration",
       "kind": "skill",
       "path": "plugins/leo-infra-administration/skills/leo-session-prompt-audit/SKILL.md"
@@ -1662,14 +1844,14 @@
     },
     {
       "name": "leo-add-rule",
-      "description": "Use when adding one rule bullet to a skill, or turning PR review comments into rules — alias for the add-one-rule mode of the `leo-infra-dev-ex-add-skills-to-organization` skill; see that skill for full rules, steps and output.",
+      "description": "Use when adding one rule bullet to a skill, or turning PR review comments into rules — alias for the add-one-rule mode of the `leo-domain-dev-ex-add-skills-to-organization` skill; see that skill for full rules, steps and output.",
       "plugin": "leo-infra-administration",
       "kind": "command",
       "path": "plugins/leo-infra-administration/commands/leo-add-rule/SKILL.md"
     },
     {
       "name": "leo-add-skills-to-organization",
-      "description": "Use when new knowledge enters the organization — placing skills in their owning plugin and agents, folding a rule corpus, or extracting from an external package — alias for the `leo-infra-dev-ex-add-skills-to-organization` skill; see that skill for full rules, steps and output.",
+      "description": "Use when new knowledge enters the organization — placing skills in their owning plugin and agents, folding a rule corpus, or extracting from an external package — alias for the `leo-domain-dev-ex-add-skills-to-organization` skill; see that skill for full rules, steps and output.",
       "plugin": "leo-infra-administration",
       "kind": "command",
       "path": "plugins/leo-infra-administration/commands/leo-add-skills-to-organization/SKILL.md"
@@ -1704,7 +1886,7 @@
     },
     {
       "name": "leo-find-enforcement-opportunities",
-      "description": "Use when looking for skill rules that a Grit lint rule or a post-edit hook could enforce — alias for the `leo-infra-dev-ex-find-enforcement-opportunities` skill; see that skill for full rules, steps and output.",
+      "description": "Use when looking for skill rules that a Grit lint rule or a post-edit hook could enforce — alias for the `leo-domain-dev-ex-find-enforcement-opportunities` skill; see that skill for full rules, steps and output.",
       "plugin": "leo-infra-administration",
       "kind": "command",
       "path": "plugins/leo-infra-administration/commands/leo-find-enforcement-opportunities/SKILL.md"
@@ -1739,7 +1921,7 @@
     },
     {
       "name": "leo-session-prompt-audit",
-      "description": "Use when auditing session prompts — alias for the `leo-infra-dev-ex-session-prompt-audit` skill; see that skill for full rules, steps and output.",
+      "description": "Use when auditing session prompts — alias for the `leo-domain-dev-ex-session-prompt-audit` skill; see that skill for full rules, steps and output.",
       "plugin": "leo-infra-administration",
       "kind": "command",
       "path": "plugins/leo-infra-administration/commands/leo-session-prompt-audit/SKILL.md"
@@ -1799,188 +1981,6 @@
       "plugin": "leo-infra-administration",
       "kind": "command",
       "path": "plugins/leo-infra-administration/commands/main/SKILL.md"
-    },
-    {
-      "name": "leo-analytics-tracking-audit",
-      "description": "Use when auditing, planning or implementing product-analytics tracking for a feature, or when asked whether a flow's tracking works, scores or reconciles. Three modes (plan, implement, audit) with a scorecard; needs the repo's `Analytics` key.",
-      "plugin": "leo-infra-dev-ex",
-      "kind": "skill",
-      "path": "plugins/leo-infra-dev-ex/skills/leo-analytics-tracking-audit/SKILL.md"
-    },
-    {
-      "name": "leo-command-to-skill-alias",
-      "description": "Use when converting a user-invoked command into a skill with an alias command.",
-      "plugin": "leo-infra-dev-ex",
-      "kind": "skill",
-      "path": "plugins/leo-infra-dev-ex/skills/leo-command-to-skill-alias/SKILL.md"
-    },
-    {
-      "name": "leo-cut-text",
-      "description": "Use when text must get shorter without losing a fact - a skill, agent prompt, CLAUDE.md block, README, doc or bloated reply that is too long, or a length check rejected it.",
-      "plugin": "leo-infra-dev-ex",
-      "kind": "skill",
-      "path": "plugins/leo-infra-dev-ex/skills/leo-cut-text/SKILL.md"
-    },
-    {
-      "name": "leo-infra-dev-ex-add-skills-to-organization",
-      "description": "Use when new knowledge enters the organization — placing skills in their owning plugin and agents, folding a rule corpus into references, extracting from an external package, or adding one rule bullet to a skill (including PR review comments into rules).",
-      "plugin": "leo-infra-dev-ex",
-      "kind": "skill",
-      "path": "plugins/leo-infra-dev-ex/skills/leo-infra-dev-ex-add-skills-to-organization/SKILL.md"
-    },
-    {
-      "name": "leo-infra-dev-ex-declutter-cleanup",
-      "description": "Use when auditing repo-plus-setup hygiene — scouts find, the developer picks, edits land in small verified batches, everything outward goes through a draft PR.",
-      "plugin": "leo-infra-dev-ex",
-      "kind": "skill",
-      "path": "plugins/leo-infra-dev-ex/skills/leo-infra-dev-ex-declutter-cleanup/SKILL.md"
-    },
-    {
-      "name": "leo-infra-dev-ex-find-enforcement-opportunities",
-      "description": "Use when looking for skill rules that a Grit lint rule or a post-edit hook could enforce, measuring existing hits and proposing the cheapest enforcement; report only, writes nothing.",
-      "plugin": "leo-infra-dev-ex",
-      "kind": "skill",
-      "path": "plugins/leo-infra-dev-ex/skills/leo-infra-dev-ex-find-enforcement-opportunities/SKILL.md"
-    },
-    {
-      "name": "leo-infra-dev-ex-session-prompt-audit",
-      "description": "Use when auditing session logs for prompts the user always answers the same way, or making the orchestrator ask less: finds options accepted every time, manual approvals, one-word replies and hook denials, proposes silent defaults and applies the approved ones.",
-      "plugin": "leo-infra-dev-ex",
-      "kind": "skill",
-      "path": "plugins/leo-infra-dev-ex/skills/leo-infra-dev-ex-session-prompt-audit/SKILL.md"
-    },
-    {
-      "name": "leo-monorepo-health-check",
-      "description": "Use when auditing monorepo health — typechecking, dependency resolution, lockfile conflicts, workspace exports, Biome/Grit plugin cost.",
-      "plugin": "leo-infra-dev-ex",
-      "kind": "skill",
-      "path": "plugins/leo-infra-dev-ex/skills/leo-monorepo-health-check/SKILL.md"
-    },
-    {
-      "name": "leo-docs-governance",
-      "description": "Use when auditing that every doc produced is saved in docs/raw_sources/ (committed) or .docs/ (gitignored working docs) as the source of truth, and that the curate-wiki process reads from raw_sources to keep the wiki updated.",
-      "plugin": "leo-infra-documentation",
-      "kind": "skill",
-      "path": "plugins/leo-infra-documentation/skills/leo-docs-governance/SKILL.md"
-    },
-    {
-      "name": "leo-rebuild-wiki",
-      "description": "Use when rebuilding the entire wiki from scratch: rewrite every page from raw sources and agent files, then rebuild the viewer index.html so the wiki opens from disk.",
-      "plugin": "leo-infra-documentation",
-      "kind": "skill",
-      "path": "plugins/leo-infra-documentation/skills/leo-rebuild-wiki/SKILL.md"
-    },
-    {
-      "name": "leo-wiki-guidelines",
-      "description": "Use when writing or reviewing any wiki page: charts are the main way to explain concepts, words serve the chart, and every page follows the page-style reference.",
-      "plugin": "leo-infra-documentation",
-      "kind": "skill",
-      "path": "plugins/leo-infra-documentation/skills/leo-wiki-guidelines/SKILL.md"
-    },
-    {
-      "name": "leo-agent-behavior-rules",
-      "description": "Use when a request is ambiguous or large, when answering or reviewing in chat, spawning subagents, before a costly operation, for anything scheduled, headless or cloud-run, or when weighing adding a skill, rule or always-loaded instruction.",
-      "plugin": "leo-infra-management",
-      "kind": "skill",
-      "path": "plugins/leo-infra-management/skills/leo-agent-behavior-rules/SKILL.md"
-    },
-    {
-      "name": "leo-assign-issue",
-      "description": "Use when a set of issues or use-cases is owned by leo-manager-entry: size each one, decide which role one layer below is responsible, load that role's lane before it acts, and verify each task is completed before reporting.",
-      "plugin": "leo-infra-management",
-      "kind": "skill",
-      "path": "plugins/leo-infra-management/skills/leo-assign-issue/SKILL.md"
-    },
-    {
-      "name": "leo-composition-root",
-      "description": "Use when you meet \"the `<alias>` dependency\" in any leo plugin and need the module and skill or agent it stands for, what to do when it is not installed, or when adding a dependency; also to see how the modules compose.",
-      "plugin": "leo-infra-management",
-      "kind": "skill",
-      "path": "plugins/leo-infra-management/skills/leo-composition-root/SKILL.md"
-    },
-    {
-      "name": "leo-impersonate-role",
-      "description": "Use when a lead must carry a role's work, when choosing between impersonating a role and spawning it as a subagent, or when switching roles inside one session.",
-      "plugin": "leo-infra-management",
-      "kind": "skill",
-      "path": "plugins/leo-infra-management/skills/leo-impersonate-role/SKILL.md"
-    },
-    {
-      "name": "leo-routing",
-      "description": "Use when a lead (the orchestrator) sizes a change (tier S, M, L), plans, routes or briefs the roles below it, runs a tier L plan, proposes an e2e run, waits on CI, or checks git, PR and worktree preconditions; holds the long steps the lead agents cite.",
-      "plugin": "leo-infra-management",
-      "kind": "skill",
-      "path": "plugins/leo-infra-management/skills/leo-routing/SKILL.md"
-    },
-    {
-      "name": "leo-auq",
-      "description": "Use when the agent must put a pending decision or next step to the user through the AskUserQuestion tool instead of prose, so the person decides before any write.",
-      "plugin": "leo-infra-shared",
-      "kind": "skill",
-      "path": "plugins/leo-infra-shared/skills/leo-auq/SKILL.md"
-    },
-    {
-      "name": "leo-create-slides-artifact",
-      "description": "Use when asked to make a slide deck, presentation or handoff deck as a Claude artifact, or to restyle or extend one, so the design system is resolved before any colour or typeface is chosen.",
-      "plugin": "leo-infra-shared",
-      "kind": "skill",
-      "path": "plugins/leo-infra-shared/skills/leo-create-slides-artifact/SKILL.md"
-    },
-    {
-      "name": "leo-decision-artifact",
-      "description": "Use when the user's decisions from a triage, audit or plan are collected on an artifact page (a decision sheet with options and notes), when asked to build, update or check one, or when told to \"check the decision artifact\" before acting.",
-      "plugin": "leo-infra-shared",
-      "kind": "skill",
-      "path": "plugins/leo-infra-shared/skills/leo-decision-artifact/SKILL.md"
-    },
-    {
-      "name": "leo-dev-servers",
-      "description": "Use when starting the dev servers or Storybook for the current worktree, after checking the gitignored env files and any local auth database; Storybook picks a free port and narrows to the changed stories.",
-      "plugin": "leo-infra-shared",
-      "kind": "skill",
-      "path": "plugins/leo-infra-shared/skills/leo-dev-servers/SKILL.md"
-    },
-    {
-      "name": "leo-feature-map",
-      "description": "Use when starting work in a repo and a feature map exists or is missing, before planning or briefing a change, when a PR adds, moves or removes a mapped path, or when asked to map, re-map or update the codebase map.",
-      "plugin": "leo-infra-shared",
-      "kind": "skill",
-      "path": "plugins/leo-infra-shared/skills/leo-feature-map/SKILL.md"
-    },
-    {
-      "name": "leo-handoff",
-      "description": "Use when writing a handoff note for a human teammate taking over this work - TL;DR, what is done, risks, open items with owners, how to verify and gotchas, with secrets redacted.",
-      "plugin": "leo-infra-shared",
-      "kind": "skill",
-      "path": "plugins/leo-infra-shared/skills/leo-handoff/SKILL.md"
-    },
-    {
-      "name": "leo-infra-shared-pb",
-      "description": "Use when asked for a progress bar or \"pb\": prints a 20-cell bar with percent, the step list and one next action for where the current work stands. Report-only.",
-      "plugin": "leo-infra-shared",
-      "kind": "skill",
-      "path": "plugins/leo-infra-shared/skills/leo-infra-shared-pb/SKILL.md"
-    },
-    {
-      "name": "leo-main",
-      "description": "Use when starting or resuming the main body of work in a session — confirm the base branch and the current main task, then name the single next action on it. Report-only.",
-      "plugin": "leo-infra-shared",
-      "kind": "skill",
-      "path": "plugins/leo-infra-shared/skills/leo-main/SKILL.md"
-    },
-    {
-      "name": "leo-whats-next",
-      "description": "Use when asked what is next, where things stand, or for a progress bar (\"pb\"), reporting open PRs, runs, worktrees and open items and ranking at most five next actions, or printing a 20-cell progress bar with percent and one next action. Report-only.",
-      "plugin": "leo-infra-shared",
-      "kind": "skill",
-      "path": "plugins/leo-infra-shared/skills/leo-whats-next/SKILL.md"
-    },
-    {
-      "name": "leo-write-team-messages",
-      "description": "Use when drafting a team-channel message or transactional email copy that introduces a sequence with a colon; writes drafts for user consent before sending.",
-      "plugin": "leo-infra-shared",
-      "kind": "skill",
-      "path": "plugins/leo-infra-shared/skills/leo-write-team-messages/SKILL.md"
     },
     {
       "name": "leo-copywriter-builder-agent-soul",

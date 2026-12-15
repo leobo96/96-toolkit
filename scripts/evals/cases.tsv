@@ -2,13 +2,13 @@ leo-shared	leo-agent-behavior-rules	i need a big refactor of the whole auth modu
 leo-shared	leo-shared-engineer-roles	what is the difference between a product engineer and a platform engineer here?	write a bash one-liner that counts lines in all .ts files
 leo-registry	leo-registry-repo-concepts	what does the Base branch key mean in this repo's orchestrator section and where is it defined?	convert 72 Fahrenheit to Celsius
 leo-manager-entry	leo-assign-issue	there are 5 issues from the tracker, size them and decide which role owns each	what does HTTP 418 mean?
-leo-dev-ex	leo-infra-dev-ex-add-skills-to-organization	i wrote a new skill, which plugin and role agent should own it?	write a haiku about the sea
+leo-dev-ex	leo-domain-dev-ex-add-skills-to-organization	i wrote a new skill, which plugin and role agent should own it?	write a haiku about the sea
 leo-dev-ex	leo-analytics-tracking-audit	audit whether the tracking events for our signup flow actually work and reconcile	what is the boiling point of water at altitude?
 leo-dev-ex	leo-command-to-skill-alias	convert the /leo-ship user command into a skill with an alias command	explain what a closure is in JavaScript
-leo-dev-ex	leo-infra-dev-ex-find-enforcement-opportunities	which of our skill rules could be enforced by a Grit lint rule or a post-edit hook?	translate good morning into Italian
+leo-dev-ex	leo-domain-dev-ex-find-enforcement-opportunities	which of our skill rules could be enforced by a Grit lint rule or a post-edit hook?	translate good morning into Italian
 leo-dev-ex	leo-monorepo-health-check	run a monorepo health check: typecheck, lockfile conflicts, workspace exports	give me a recipe for pancakes
-leo-dev-ex	leo-infra-dev-ex-declutter-cleanup	audit this repo for clutter and hygiene problems and propose cleanup batches	what year did the Berlin Wall fall?
-leo-dev-ex	leo-infra-dev-ex-session-prompt-audit	audit my session logs for prompts I always answer the same way	sort the list [3,1,2] in Python
+leo-dev-ex	leo-domain-dev-ex-declutter-cleanup	audit this repo for clutter and hygiene problems and propose cleanup batches	what year did the Berlin Wall fall?
+leo-dev-ex	leo-domain-dev-ex-session-prompt-audit	audit my session logs for prompts I always answer the same way	sort the list [3,1,2] in Python
 leo-librarian	leo-curate-wiki	curate and refresh the repo's LLM wiki from its raw sources	who wrote Hamlet?
 leo-librarian	leo-docs-governance	audit that every doc we produced is saved in docs/raw_sources or .docs	how many days are in a leap year?
 leo-platform	leo-backport	merge the base branch back into the integration branch after the squash release	what is 15 percent of 240?

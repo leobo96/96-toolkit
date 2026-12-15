@@ -6,8 +6,8 @@ Usage:
   leo-build-index.py --check  exit 1 if leo-index.json is stale or a target does not resolve
 
 Sources (the index is a projection, never a second home):
-  plugins/leo-infra-management/registry.md  alias table
-  plugins/leo-infra-management/modules.md   module kinds
+  plugins/leo-domain-management/registry.md  alias table
+  plugins/leo-domain-management/modules.md   module kinds
   plugins/*/skills/*/SKILL.md, plugins/*/commands/*/SKILL.md        skill frontmatter
   plugins/*/agents/*.md                                             agent frontmatter
 Read it back with scripts/leo.py.
@@ -16,8 +16,8 @@ import json, os, re, sys
 
 REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT = os.path.join(REPO, "leo-index.json")
-REGISTRY = "plugins/leo-infra-management/registry.md"
-MODULES = "plugins/leo-infra-management/modules.md"
+REGISTRY = "plugins/leo-domain-management/registry.md"
+MODULES = "plugins/leo-domain-management/modules.md"
 
 
 def read(rel):

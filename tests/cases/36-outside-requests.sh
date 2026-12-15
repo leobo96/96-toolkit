@@ -1,6 +1,6 @@
 # sourced by tests/run.sh; uses its helpers and variables
 echo "== outside requests: only the orchestrator calls adapters; roles hand requests up"
-REF="$SRC/plugins/leo-infra-management/skills/leo-routing/references/outside-requests.md"
+REF="$SRC/plugins/leo-domain-management/skills/leo-routing/references/outside-requests.md"
 CTPO="$SRC/plugins/leo-infra-souls/agents/leo-manager-entry.md"
 for s in 'Outside data' 'Outside requests' 'Outside writes' 'delete' 'more than 5' 'the brief did not name' 'none'; do
   check "the outside-requests rule says: $s" "$(grep -qF -- "$s" "$REF" 2>/dev/null && echo yes)" "yes"

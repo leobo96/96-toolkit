@@ -15,11 +15,11 @@ Soul: skills/leo-manager-entry-agent-soul/SKILL.md
 
 ## Outside requests
 
-Only the entry shell reads or changes outside systems (tracker, support inbox, error monitor). Roles below it get outside data in their brief and hand up outside requests in their report. The outside-requests rule lives in `plugins/leo-infra-management/skills/leo-routing/references/outside-requests.md`.
+Only the entry shell reads or changes outside systems (tracker, support inbox, error monitor). Roles below it get outside data in their brief and hand up outside requests in their report. The outside-requests rule lives in `plugins/leo-domain-management/skills/leo-routing/references/outside-requests.md`.
 
 ## Composition root
 
-The alias table and modules map live in `plugins/leo-infra-management/modules.md` and `plugins/leo-infra-management/registry.md`. Port contracts live in `leo-domain-ports`; use cases live in `leo-application`; real adapters live in `leo-infra-adapters`.
+The alias table and modules map live in `plugins/leo-domain-management/modules.md` and `plugins/leo-domain-management/registry.md`. Port contracts live in `leo-domain-ports`; use cases live in `leo-application`; real adapters live in `leo-infra-adapters`.
 
 ## Harness mapping (Claude Code)
 

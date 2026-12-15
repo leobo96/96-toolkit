@@ -9,10 +9,10 @@ allowed-tools: ''
 
 This command is an alias for the `leo-whats-next` skill. All rules, guard rails, steps and output are defined there:
 
-- `plugins/leo-infra-shared/skills/leo-whats-next/SKILL.md` — policy, guard rails, steps, output
-- `plugins/leo-infra-shared/skills/leo-whats-next/references/` — execution mechanics (whats-next and progress bar)
+- `plugins/leo-domain-shared/skills/leo-whats-next/SKILL.md` — policy, guard rails, steps, output
+- `plugins/leo-domain-shared/skills/leo-whats-next/references/` — execution mechanics (whats-next and progress bar)
 
 ## Progress bar ("pb")
-Asking for a progress bar or "pb" is handled by this same command: it prints a 20-cell bar (█ done, ░ left, percent) plus a `Next:` line, per `plugins/leo-infra-shared/skills/leo-whats-next/references/progress-bar.md`.
+Asking for a progress bar or "pb" is handled by this same command: it prints a 20-cell bar (█ done, ░ left, percent) plus a `Next:` line, per `plugins/leo-domain-shared/skills/leo-whats-next/references/progress-bar.md`.
 
 Invoke the `leo-whats-next` skill directly rather than this alias when possible.

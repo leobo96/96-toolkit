@@ -30,8 +30,8 @@
       "version": "0.1.0"
     },
     {
-      "name": "leo-infra-shared",
-      "source": "./plugins/leo-infra-shared",
+      "name": "leo-domain-shared",
+      "source": "./plugins/leo-domain-shared",
       "description": "Shared rules and conventions that apply to every plugin: agent behavior rules, engineer roles, impersonating a role, dev servers, feature map, what's next.",
       "version": "0.11.0"
     },
@@ -44,7 +44,7 @@
     {
       "name": "leo-infra-adapters",
       "source": "./plugins/leo-infra-adapters",
-      "description": "Real adapter skills for outside systems: one adapter per product (Linear, Intercom, Sentry, LaunchDarkly, Slack, Airtable). Linked to leo-infra-management; leo-infra-management is the only caller.",
+      "description": "Real adapter skills for outside systems: one adapter per product (Linear, Intercom, Sentry, LaunchDarkly, Slack, Airtable). Linked to leo-domain-management; leo-domain-management is the only caller.",
       "version": "0.1.0"
     },
     {
@@ -54,8 +54,8 @@
       "version": "0.5.0"
     },
     {
-      "name": "leo-infra-dev-ex",
-      "source": "./plugins/leo-infra-dev-ex",
+      "name": "leo-domain-dev-ex",
+      "source": "./plugins/leo-domain-dev-ex",
       "description": "DevEx skill packet: codebase health (monorepo, declutter), enforcement discovery, add-skills-to-organization, command-to-skill-alias. (Library \u2014 no agent.)",
       "version": "0.7.0"
     },
@@ -102,8 +102,8 @@
       "version": "0.1.0"
     },
     {
-      "name": "leo-infra-management",
-      "source": "./plugins/leo-infra-management",
+      "name": "leo-domain-management",
+      "source": "./plugins/leo-domain-management",
       "description": "Management skills: issue assignment (leo-assign-issue), role impersonation (leo-impersonate-role), routing (leo-routing), agent behavior rules (leo-agent-behavior-rules).",
       "version": "0.1.0"
     },

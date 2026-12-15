@@ -13,7 +13,7 @@ Reorganize `leo-agent-plugins` into plugins that mirror real company roles. Ever
 | leo-product | Product team (separate agents; PM impersonates all) | `plugins/leo-agentic-manager-product/` |
 | leo-qa | Independent QA | `plugins/leo-agentic-qa/` |
 | leo-platform | Platform / DevOps (release manager: promotion to prod, ship PRs, CI/CD) | `plugins/leo-agentic-platform/` |
-| leo-dev-ex | DevEx | `plugins/leo-infra-dev-ex/` |
+| leo-dev-ex | DevEx | `plugins/leo-domain-dev-ex/` |
 | leo-prod-ops | Product Ops / SRE | `plugins/leo-domain-prod-ops/` |
 | leo-ctpo | Tech Lead / EM (org-wide orchestrator) | `plugins/leo-ctpo/` |
 | leo-soft-skills | Soft skills (outside role hierarchy, every agent relies on them) | `plugins/leo-soft-skills/` |
@@ -74,12 +74,12 @@ Deleted or emptied: `leo-orchestrator-review`, `leo-orchestrator-plan` (replaced
 | leo-retarget-branch | leo-retarget-branch |
 | leo-persisted-schema-migration | leo-persisted-schema-migration |
 | leo-sst-stage-ops | leo-sst-stage-ops |
-| leo-add-rule | leo-infra-dev-ex-add-skills-to-organization |
-| leo-find-enforcement-opportunities | leo-infra-dev-ex-find-enforcement-opportunities |
-| leo-add-skills-to-organization | leo-infra-dev-ex-add-skills-to-organization |
-| leo-session-prompt-audit | leo-infra-dev-ex-session-prompt-audit |
+| leo-add-rule | leo-domain-dev-ex-add-skills-to-organization |
+| leo-find-enforcement-opportunities | leo-domain-dev-ex-find-enforcement-opportunities |
+| leo-add-skills-to-organization | leo-domain-dev-ex-add-skills-to-organization |
+| leo-session-prompt-audit | leo-domain-dev-ex-session-prompt-audit |
 | leo-monorepo-health-check | leo-monorepo-health-check |
-| leo-infra-dev-ex-declutter-cleanup | leo-infra-dev-ex-declutter-cleanup |
+| leo-domain-dev-ex-declutter-cleanup | leo-domain-dev-ex-declutter-cleanup |
 | leo-analytics-tracking-audit | leo-analytics-tracking-audit |
 | leo-hotfix | leo-hotfix |
 | leo-prod-error-triage | leo-prod-error-triage |

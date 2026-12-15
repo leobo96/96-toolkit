@@ -16,7 +16,7 @@
 | Prerequisites | Utils, guard tests, test doubles and configs the rules assume exist | `scripts/setup/prereqs/` |
 | Agents | `leo-ux-researcher`, `leo-ui-designer`, `leo-ui-designer-reviewer`, `leo-eng`, `leo-eng-reviewer` (read-only convention audit), `leo-manager-entry`, `leo-platform` (release manager), `leo-dev-ex`, `leo-dev-ex-reviewer` (read-only leftovers and scope check after a bulk rewrite); each preloads the matching `leo-*` skills (verified: plugin subagents preload the plugin's own skills by short or namespaced name) | `plugins/<name>/agents/` |
 | Commands | A command is a thin alias of a skill (the one exception is `auq`, which has no skill and triggers `ask-user`): `plugins/leo-infra-administration/commands/<name>/SKILL.md` sets `disable-model-invocation: true`, points at the skill that holds the rules, and keeps its own `eval/`. There are 16 commands (plus the `leo-admin-dependencies` stub), for example `leo-ship` (`leo-ship`), `leo-promote`, `leo-hotfix`, `leo-backport`, `leo-retarget-branch`, `leo-find-enforcement-opportunities` and `leo-triage-sentry-prod`. Skill evals are `<skill>/eval/*-eval.sh`, run by `tests/cases/27` | `plugins/leo-infra-administration/commands/` |
-| Regression suite | Frontmatter, manifest, hook checks, scan + gate, leo-infra-dev-ex-add-skills-to-organization, Grit | `tests/run.sh [biome-binary]` (helpers in `tests/lib.sh`, one file per section in `tests/cases/`) |
+| Regression suite | Frontmatter, manifest, hook checks, scan + gate, leo-domain-dev-ex-add-skills-to-organization, Grit | `tests/run.sh [biome-binary]` (helpers in `tests/lib.sh`, one file per section in `tests/cases/`) |
 
 **Repo-neutral hooks.** Branch names, tracker keys, hosts and languages come from the vocabulary keys below or from env (`LEO_PROD_HOST_PATTERN`); a repo that sets none gets the static fallbacks (long-lived branches `main|master|staging|dev|develop`) or an inert hook.
 
@@ -26,7 +26,7 @@
 |---|---|---|
 | Vocabulary key | `Feature map` names the map file; fallback `FEATURE_MAP.md`, `n/a` means the repo has none | `leo-port-vocabulary/references/concepts.md`, repo instructions file (`AGENTS.md`, else `CLAUDE.md`) `## Orchestrator` |
 | Setup (report only) | `scan` returns `featureMap` (`present` with entry count, `missing`, `n/a`); the TUI Apply screen shows it and points to the skill when missing. Setup never builds or edits the map | `scripts/setup/leo-setup.py` (`feature_map_status`), `scripts/setup/README.md` |
-| Skill (rules and build) | When to read the map, how to update it when a PR adds, moves or removes a mapped path, how to build it | `plugins/leo-infra-shared/skills/leo-feature-map/` (`references/format.md`, `update.md`, `build.md`) |
+| Skill (rules and build) | When to read the map, how to update it when a PR adds, moves or removes a mapped path, how to build it | `plugins/leo-domain-shared/skills/leo-feature-map/` (`references/format.md`, `update.md`, `build.md`) |
 | Users | `leo-manager-entry` reads it before planning and briefing and keeps it current; coders get the relevant entries in the brief and do not load the skill | `leo-manager-entry` agent, briefs |
 
 Flow: setup `scan` shows `missing` → an agent runs the skill's `build.md` → later PRs follow `update.md` → `scan` shows `present` and the entry count.

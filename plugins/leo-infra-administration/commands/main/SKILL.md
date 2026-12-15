@@ -9,6 +9,6 @@ allowed-tools: ''
 
 This command is an alias for the `leo-main` skill. All rules, steps and output are defined there:
 
-- `plugins/leo-infra-shared/skills/leo-main/SKILL.md` — policy, steps, output
+- `plugins/leo-domain-shared/skills/leo-main/SKILL.md` — policy, steps, output
 
 Invoke the `leo-main` skill directly rather than this alias when possible.

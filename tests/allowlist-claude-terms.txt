@@ -6,6 +6,6 @@ plugins/leo-domain-ports/skills/leo-port-vocabulary/references/harness-mapping.m
 plugins/leo-infra-adapters/skills/leo-adapters-vocabulary/references/concepts.md
 plugins/leo-infra-adapters/skills/leo-adapters-vocabulary/references/harness-mapping.md
 plugins/leo-infra-guard/hooks/guards/leo-require-ask-user-question.sh
-plugins/leo-infra-dev-ex/skills/leo-infra-dev-ex-session-prompt-audit/scripts/leo-audit-prompts.py
+plugins/leo-domain-dev-ex/skills/leo-domain-dev-ex-session-prompt-audit/scripts/leo-audit-prompts.py
 scripts/setup/settings/leo-settings.template.json
-plugins/leo-infra-shared/skills/leo-auq/SKILL.md
+plugins/leo-domain-shared/skills/leo-auq/SKILL.md
