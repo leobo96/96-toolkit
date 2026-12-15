@@ -9,7 +9,7 @@ disable-model-invocation: true
 
 This command is an alias for the `leo-prod-error-triage` skill. All rules, steps and output are defined there:
 
-- `plugins/leo-domain-prod-ops/skills/leo-prod-error-triage/SKILL.md` — policy, guard rails, steps, output
-- `plugins/leo-domain-prod-ops/skills/leo-prod-error-triage/references/` — execution mechanics
+- `plugins/leo-application-prod-ops/skills/leo-prod-error-triage/SKILL.md` — policy, guard rails, steps, output
+- `plugins/leo-application-prod-ops/skills/leo-prod-error-triage/references/` — execution mechanics
 
 Invoke the `leo-prod-error-triage` skill directly rather than this alias when possible.

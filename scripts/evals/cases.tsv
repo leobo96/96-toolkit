@@ -24,7 +24,7 @@ leo-platform	leo-sst-stage-ops	this change removes a CloudFormation export, plan
 leo-prod-ops	leo-hotfix	prod is broken, I need a hotfix reaching production without waiting for the next promotion	tell me a joke about cats
 leo-prod-ops	leo-nonprod-error-triage	triage the unresolved staging and dev error-monitoring issues before promotion	what is the largest planet?
 leo-prod-ops	leo-prod-error-triage	triage the unresolved production Sentry issues ranked by user impact	spell necessary backwards
-leo-prod-ops	leo-domain-prod-ops-triage-dependabot	triage the open Dependabot PRs with a verdict for each	what is the freezing point of water in Kelvin?
+leo-prod-ops	leo-application-prod-ops-triage-dependabot	triage the open Dependabot PRs with a verdict for each	what is the freezing point of water in Kelvin?
 leo-prod-ops	leo-write-support-articles	write a support-center article so the inbox AI agent can auto-answer the recurring password-reset tickets	what is an adjective?
 leo-product	leo-agentic-manager-product-design-canvas-spec	spec a canvas component for a pricing card before implementation: slots, props, variants	how many minutes are in a day?
 leo-visual	leo-color-rules	migrate our hex palette to OKLCH and check APCA contrast in dark mode	what is the capital of Japan?

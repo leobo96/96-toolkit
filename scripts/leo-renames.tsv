@@ -132,11 +132,11 @@ skill	leo-product-operate-analytics-tracking-audit	leo-domain-dev-ex-analytics-t
 skill	leo-manager-onboard	leo-soft-skills-manager-onboard	word
 skill	leo-manager-playbook	leo-soft-skills-manager-playbook	word
 plugin	leo-product-operate	leo-prod-ops	word
-skill	leo-product-operate-hotfix	leo-domain-prod-ops-hotfix	word
-skill	leo-product-operate-nonprod-error-triage	leo-domain-prod-ops-nonprod-error-triage	word
-skill	leo-product-operate-prod-error-triage	leo-domain-prod-ops-prod-error-triage	word
-skill	leo-product-operate-triage-dependabot	leo-domain-prod-ops-triage-dependabot	word
-skill	leo-product-operate-write-support-articles	leo-domain-prod-ops-write-support-articles	word
+skill	leo-product-operate-hotfix	leo-application-prod-ops-hotfix	word
+skill	leo-product-operate-nonprod-error-triage	leo-application-prod-ops-nonprod-error-triage	word
+skill	leo-product-operate-prod-error-triage	leo-application-prod-ops-prod-error-triage	word
+skill	leo-product-operate-triage-dependabot	leo-application-prod-ops-triage-dependabot	word
+skill	leo-product-operate-write-support-articles	leo-application-prod-ops-write-support-articles	word
 
 
 command	leo-dependabot-pr-triage	leo-triage-dependabot	word
@@ -153,7 +153,7 @@ skill	leo-soft-skills-manager-onboard	leo-agentic-manager-entry-manager-onboard	
 skill	leo-soft-skills-manager-playbook	leo-ctpo-manager-playbook	word
 skill	leo-product-eng-pre-launch-sweep	leo-agentic-qa-pre-launch-sweep	word
 skill	leo-platform-satellite-app-handoff	leo-agentic-platform-satellite-app-linking	word
-skill	leo-domain-prod-ops-hotfix	leo-hotfix	word
+skill	leo-application-prod-ops-hotfix	leo-hotfix	word
 skill	leo-shared-handoff	leo-domain-shared-handoff	word
 skill	leo-shared-write-team-messages	leo-domain-shared-write-team-messages	word
 skill	leo-shared-create-slides-artifact	leo-domain-shared-create-slides-artifact	word
@@ -240,9 +240,9 @@ skill	leo-domain-management-agent-behavior-rules	leo-agent-behavior-rules	word
 skill	leo-domain-management-assign-issue	leo-assign-issue	word
 skill	leo-domain-management-impersonate-role	leo-impersonate-role	word
 skill	leo-domain-management-routing	leo-routing	word
-skill	leo-domain-prod-ops-nonprod-error-triage	leo-nonprod-error-triage	word
-skill	leo-domain-prod-ops-prod-error-triage	leo-prod-error-triage	word
-skill	leo-domain-prod-ops-write-support-articles	leo-write-support-articles	word
+skill	leo-application-prod-ops-nonprod-error-triage	leo-nonprod-error-triage	word
+skill	leo-application-prod-ops-prod-error-triage	leo-prod-error-triage	word
+skill	leo-application-prod-ops-write-support-articles	leo-write-support-articles	word
 skill	leo-domain-shared-auq	leo-auq	word
 skill	leo-domain-shared-create-slides-artifact	leo-create-slides-artifact	word
 skill	leo-domain-shared-decision-artifact	leo-decision-artifact	word

@@ -84,11 +84,11 @@ Rough order: preflight, then PR hygiene, then ship, with merge-gate and promote 
 
 | I want to... | Skill |
 |---|---|
-| Triage errors, inbox and CI in one pass | `leo-domain-prod-ops-triage-inbox` |
+| Triage errors, inbox and CI in one pass | `leo-application-prod-ops-triage-inbox` |
 | Triage prod or non-prod errors | `leo-prod-error-triage`, `leo-nonprod-error-triage` |
 | Fix triaged errors (umbrella PR) and resolve them in the monitor | `leo-prod-error-resolution` |
-| Triage Dependabot PRs | `leo-domain-prod-ops-triage-dependabot` |
-| Triage comments on my PRs | `leo-domain-prod-ops-triage-pr-comments` |
+| Triage Dependabot PRs | `leo-application-prod-ops-triage-dependabot` |
+| Triage comments on my PRs | `leo-application-prod-ops-triage-pr-comments` |
 | Write support-center articles | `leo-write-support-articles` |
 
 ## Communicate and hand over
@@ -139,5 +139,5 @@ Rough order: preflight, then PR hygiene, then ship, with merge-gate and promote 
   one is `leo-security-pre-launch-sweep`, so the plugin prefix says which lens each covers.
 - The satellite-app skill is `leo-satellite-app-linking`, so it no longer collides with
   `leo-handoff` (a note for a human teammate). Its capability alias `satellite-app-handoff` is unchanged.
-- `leo-hotfix` lives in `leo-platform` (it was `leo-domain-prod-ops-hotfix`); the `urgent-fix` alias moved with it. <!-- renames-skip -->
+- `leo-hotfix` lives in `leo-platform` (it was `leo-application-prod-ops-hotfix`); the `urgent-fix` alias moved with it. <!-- renames-skip -->
 - The PRD checks are folded into `leo-product-ux-research-reviewing` (the former `-prd-review` skill is gone).

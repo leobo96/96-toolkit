@@ -18,6 +18,10 @@
       "kind": "library"
     },
     {
+      "name": "leo-application-prod-ops",
+      "kind": "role"
+    },
+    {
       "name": "leo-domain-copywriting",
       "kind": "library"
     },
@@ -44,10 +48,6 @@
     {
       "name": "leo-domain-ports",
       "kind": "library"
-    },
-    {
-      "name": "leo-domain-prod-ops",
-      "kind": "role"
     },
     {
       "name": "leo-domain-product",
@@ -912,6 +912,55 @@
       "path": "plugins/leo-application/skills/leo-use-case-write-docs/SKILL.md"
     },
     {
+      "name": "leo-application-prod-ops-triage-dependabot",
+      "description": "Use when asked to triage open Dependabot PRs, giving one verdict per PR (READY, NEEDS-WORK or BLOCK) from the manifest diff, pin leaks, hazard packages and CI by head SHA. Report-only; needs `Base branch` and `Package manager`.",
+      "plugin": "leo-application-prod-ops",
+      "kind": "skill",
+      "path": "plugins/leo-application-prod-ops/skills/leo-application-prod-ops-triage-dependabot/SKILL.md"
+    },
+    {
+      "name": "leo-application-prod-ops-triage-inbox",
+      "description": "Use when asked to triage CI, error monitoring, support inbox and Linear inbox together. Opens tracker umbrella issue with 3-line TL;DR plus one table per inbox, root-causes every item, specs rest as related issues, then stops. Never implements.",
+      "plugin": "leo-application-prod-ops",
+      "kind": "skill",
+      "path": "plugins/leo-application-prod-ops/skills/leo-application-prod-ops-triage-inbox/SKILL.md"
+    },
+    {
+      "name": "leo-application-prod-ops-triage-pr-comments",
+      "description": "Use when asked to triage the human comments on the user's own PRs (open and merged) and on the linked tracker issues, fix what they raise in one umbrella PR, and reply on the PR and the tracker.",
+      "plugin": "leo-application-prod-ops",
+      "kind": "skill",
+      "path": "plugins/leo-application-prod-ops/skills/leo-application-prod-ops-triage-pr-comments/SKILL.md"
+    },
+    {
+      "name": "leo-nonprod-error-triage",
+      "description": "Use when listing and triaging unresolved NON-PROD error-monitoring issues (staging, dev, personal stages), grouped by stage then category, to catch regressions before promotion; report-only. Prod is `leo-prod-error-triage`.",
+      "plugin": "leo-application-prod-ops",
+      "kind": "skill",
+      "path": "plugins/leo-application-prod-ops/skills/leo-nonprod-error-triage/SKILL.md"
+    },
+    {
+      "name": "leo-prod-error-resolution",
+      "description": "Use when findings from a prod error triage, audit or review need fixing (one umbrella PR with one sub-PR per fix, planning first and building only after the user says yes) or when error-monitoring issues must be resolved after a fix merged. Investigation is `leo-prod-error-triage`.",
+      "plugin": "leo-application-prod-ops",
+      "kind": "skill",
+      "path": "plugins/leo-application-prod-ops/skills/leo-prod-error-resolution/SKILL.md"
+    },
+    {
+      "name": "leo-prod-error-triage",
+      "description": "Use when triaging unresolved PROD error-monitoring issues (ranked by user and revenue impact) and root-causing each one; investigation only, report-only. Fixing and resolving the issues is `leo-prod-error-resolution`.",
+      "plugin": "leo-application-prod-ops",
+      "kind": "skill",
+      "path": "plugins/leo-application-prod-ops/skills/leo-prod-error-triage/SKILL.md"
+    },
+    {
+      "name": "leo-write-support-articles",
+      "description": "Use when writing or revising support-center articles so the inbox's AI agent can auto-answer recurring tickets, or when mining resolved conversations for that content. Evidence-based authoring and ticket-versus-bug triage; needs the `Support inbox` key.",
+      "plugin": "leo-application-prod-ops",
+      "kind": "skill",
+      "path": "plugins/leo-application-prod-ops/skills/leo-write-support-articles/SKILL.md"
+    },
+    {
       "name": "leo-copy-building",
       "description": "Use when drafting new personal-site copy or a work note from a brief, when turning facts and a claim ledger into a first draft, or when applying accepted review findings to a draft. Not for judging existing copy; that is the copy reviewer.",
       "plugin": "leo-domain-copywriting",
@@ -1246,55 +1295,6 @@
       "plugin": "leo-domain-ports",
       "kind": "skill",
       "path": "plugins/leo-domain-ports/skills/leo-port-vocabulary/SKILL.md"
-    },
-    {
-      "name": "leo-domain-prod-ops-triage-dependabot",
-      "description": "Use when asked to triage open Dependabot PRs, giving one verdict per PR (READY, NEEDS-WORK or BLOCK) from the manifest diff, pin leaks, hazard packages and CI by head SHA. Report-only; needs `Base branch` and `Package manager`.",
-      "plugin": "leo-domain-prod-ops",
-      "kind": "skill",
-      "path": "plugins/leo-domain-prod-ops/skills/leo-domain-prod-ops-triage-dependabot/SKILL.md"
-    },
-    {
-      "name": "leo-domain-prod-ops-triage-inbox",
-      "description": "Use when asked to triage CI, error monitoring, support inbox and Linear inbox together. Opens tracker umbrella issue with 3-line TL;DR plus one table per inbox, root-causes every item, specs rest as related issues, then stops. Never implements.",
-      "plugin": "leo-domain-prod-ops",
-      "kind": "skill",
-      "path": "plugins/leo-domain-prod-ops/skills/leo-domain-prod-ops-triage-inbox/SKILL.md"
-    },
-    {
-      "name": "leo-domain-prod-ops-triage-pr-comments",
-      "description": "Use when asked to triage the human comments on the user's own PRs (open and merged) and on the linked tracker issues, fix what they raise in one umbrella PR, and reply on the PR and the tracker.",
-      "plugin": "leo-domain-prod-ops",
-      "kind": "skill",
-      "path": "plugins/leo-domain-prod-ops/skills/leo-domain-prod-ops-triage-pr-comments/SKILL.md"
-    },
-    {
-      "name": "leo-nonprod-error-triage",
-      "description": "Use when listing and triaging unresolved NON-PROD error-monitoring issues (staging, dev, personal stages), grouped by stage then category, to catch regressions before promotion; report-only. Prod is `leo-prod-error-triage`.",
-      "plugin": "leo-domain-prod-ops",
-      "kind": "skill",
-      "path": "plugins/leo-domain-prod-ops/skills/leo-nonprod-error-triage/SKILL.md"
-    },
-    {
-      "name": "leo-prod-error-resolution",
-      "description": "Use when findings from a prod error triage, audit or review need fixing (one umbrella PR with one sub-PR per fix, planning first and building only after the user says yes) or when error-monitoring issues must be resolved after a fix merged. Investigation is `leo-prod-error-triage`.",
-      "plugin": "leo-domain-prod-ops",
-      "kind": "skill",
-      "path": "plugins/leo-domain-prod-ops/skills/leo-prod-error-resolution/SKILL.md"
-    },
-    {
-      "name": "leo-prod-error-triage",
-      "description": "Use when triaging unresolved PROD error-monitoring issues (ranked by user and revenue impact) and root-causing each one; investigation only, report-only. Fixing and resolving the issues is `leo-prod-error-resolution`.",
-      "plugin": "leo-domain-prod-ops",
-      "kind": "skill",
-      "path": "plugins/leo-domain-prod-ops/skills/leo-prod-error-triage/SKILL.md"
-    },
-    {
-      "name": "leo-write-support-articles",
-      "description": "Use when writing or revising support-center articles so the inbox's AI agent can auto-answer recurring tickets, or when mining resolved conversations for that content. Evidence-based authoring and ticket-versus-bug triage; needs the `Support inbox` key.",
-      "plugin": "leo-domain-prod-ops",
-      "kind": "skill",
-      "path": "plugins/leo-domain-prod-ops/skills/leo-write-support-articles/SKILL.md"
     },
     {
       "name": "leo-create-tracker-issue",
@@ -1802,21 +1802,21 @@
     },
     {
       "name": "leo-triage-dependabot",
-      "description": "Use when asked to triage open Dependabot PRs, giving one verdict per PR — alias for the `leo-domain-prod-ops-triage-dependabot` skill; see that skill for full rules, steps and output.",
+      "description": "Use when asked to triage open Dependabot PRs, giving one verdict per PR — alias for the `leo-application-prod-ops-triage-dependabot` skill; see that skill for full rules, steps and output.",
       "plugin": "leo-infra-administration",
       "kind": "skill",
       "path": "plugins/leo-infra-administration/skills/leo-triage-dependabot/SKILL.md"
     },
     {
       "name": "leo-triage-inbox",
-      "description": "Use when running the `leo-domain-prod-ops-triage-inbox` skill by command. Alias for that skill — see it for full rules, steps and output.",
+      "description": "Use when running the `leo-application-prod-ops-triage-inbox` skill by command. Alias for that skill — see it for full rules, steps and output.",
       "plugin": "leo-infra-administration",
       "kind": "skill",
       "path": "plugins/leo-infra-administration/skills/leo-triage-inbox/SKILL.md"
     },
     {
       "name": "leo-triage-pr-comments",
-      "description": "Use when running the `leo-domain-prod-ops-triage-pr-comments` skill by command. Alias for that skill — see it for full rules, steps and output.",
+      "description": "Use when running the `leo-application-prod-ops-triage-pr-comments` skill by command. Alias for that skill — see it for full rules, steps and output.",
       "plugin": "leo-infra-administration",
       "kind": "skill",
       "path": "plugins/leo-infra-administration/skills/leo-triage-pr-comments/SKILL.md"
@@ -1935,21 +1935,21 @@
     },
     {
       "name": "leo-triage-dependabot",
-      "description": "Use when asked to triage open Dependabot PRs, giving one verdict per PR — alias for the `leo-domain-prod-ops-triage-dependabot` skill; see that skill for full rules, steps and output.",
+      "description": "Use when asked to triage open Dependabot PRs, giving one verdict per PR — alias for the `leo-application-prod-ops-triage-dependabot` skill; see that skill for full rules, steps and output.",
       "plugin": "leo-infra-administration",
       "kind": "command",
       "path": "plugins/leo-infra-administration/commands/leo-triage-dependabot/SKILL.md"
     },
     {
       "name": "leo-triage-inbox",
-      "description": "Use when running the `leo-domain-prod-ops-triage-inbox` skill by command. Alias for that skill — see it for full rules, steps and output.",
+      "description": "Use when running the `leo-application-prod-ops-triage-inbox` skill by command. Alias for that skill — see it for full rules, steps and output.",
       "plugin": "leo-infra-administration",
       "kind": "command",
       "path": "plugins/leo-infra-administration/commands/leo-triage-inbox/SKILL.md"
     },
     {
       "name": "leo-triage-pr-comments",
-      "description": "Use when running the `leo-domain-prod-ops-triage-pr-comments` skill by command. Alias for that skill — see it for full rules, steps and output.",
+      "description": "Use when running the `leo-application-prod-ops-triage-pr-comments` skill by command. Alias for that skill — see it for full rules, steps and output.",
       "plugin": "leo-infra-administration",
       "kind": "command",
       "path": "plugins/leo-infra-administration/commands/leo-triage-pr-comments/SKILL.md"

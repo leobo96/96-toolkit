@@ -105,16 +105,16 @@ Platform and release skills: SST stage ops, cloud infrastructure management, shi
 
 Depends on: none
 
-## `leo-domain-prod-ops` (role)
+## `leo-application-prod-ops` (role)
 
 Product operate & support skills: support articles, error tracker triage, Dependabot, inbox and PR-comment triage — codebase-wide audits and cleanups.
 
 - skill `leo-nonprod-error-triage`
 - skill `leo-prod-error-triage`
 - skill `leo-prod-error-resolution`
-- skill `leo-domain-prod-ops-triage-dependabot`
-- skill `leo-domain-prod-ops-triage-inbox`
-- skill `leo-domain-prod-ops-triage-pr-comments`
+- skill `leo-application-prod-ops-triage-dependabot`
+- skill `leo-application-prod-ops-triage-inbox`
+- skill `leo-application-prod-ops-triage-pr-comments`
 - skill `leo-write-support-articles`
 
 Depends on: none

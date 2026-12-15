@@ -254,7 +254,7 @@ flowchart LR
 
 Every module is one of three kinds, declared in its `modules.md` heading — that heading is the one home of the classification:
 
-- **Role** (`leo-manager-entry`, `leo-agentic-manager-product`, `leo-agentic-qa`, `leo-agentic-security`, `leo-agentic-platform`, `leo-domain-prod-ops`, `leo-domain-dev-ex`): **the agent is the interface**. A capability alias into a role module names the intent and resolves to the role's agent, never to one of its skills; the skills are the role's private implementation, reached through the lanes the agent file declares (intent → skill, so the role picks its own lane). The agent file is the contract — scope, lanes, prohibitions, report, handoff. `leo-agentic-manager-product` is the multi-agent case: it has no single facade, the interface is the sub-role's agent (`leo-ux-researcher`, `leo-ui-designer`, `leo-eng`, and their reviewers).
+- **Role** (`leo-manager-entry`, `leo-agentic-manager-product`, `leo-agentic-qa`, `leo-agentic-security`, `leo-agentic-platform`, `leo-application-prod-ops`, `leo-domain-dev-ex`): **the agent is the interface**. A capability alias into a role module names the intent and resolves to the role's agent, never to one of its skills; the skills are the role's private implementation, reached through the lanes the agent file declares (intent → skill, so the role picks its own lane). The agent file is the contract — scope, lanes, prohibitions, report, handoff. `leo-agentic-manager-product` is the multi-agent case: it has no single facade, the interface is the sub-role's agent (`leo-ux-researcher`, `leo-ui-designer`, `leo-eng`, and their reviewers).
 - **Library** (`leo-domain-shared`, `leo-agentic-librarian`, `leo-infra-adapters`, `leo-agentic-copywriter`, `leo-domain-visual`, `leo-infra-administration`): no agent facade, fake or otherwise. The interface is the skill or port an alias names — a procedure to load, a port to call, a command to invoke — and a capability alias into a library module resolves to that skill.
 - **Enforced** (`leo-infra-guard`): hooks and lint rules that act on their own. It exposes nothing to call, no alias resolves into it, and it names no other plugin.
 
@@ -288,7 +288,7 @@ flowchart TB
         QA[("leo-agentic-qa<br/>QA sign-off gate")]:::t3
         SEC[("leo-agentic-security<br/>security sign-off gate")]:::t3
         PLAT[("leo-agentic-platform<br/>CI/CD, ship, promote")]:::t3
-        OPS[("leo-domain-prod-ops<br/>triage, support ops")]:::t3
+        OPS[("leo-application-prod-ops<br/>triage, support ops")]:::t3
     end
 
     E -->|directs| S
@@ -326,7 +326,7 @@ The repo's roles follow a tiered organigram. Every role is separate. `leo-manage
 | Tier 3 | `leo-agentic-qa` | Independent verification, pre-launch sweep, sign-off gate. |
 | Tier 3 | `leo-agentic-security` | Independent security verification, sign-off gate after QA. Outside `leo-agentic-manager-product`, like QA. |
 | Tier 3 | `leo-agentic-platform` | CI/CD, git flow, SST ops, release & infra. |
-| Tier 3 | `leo-domain-prod-ops` | Triage, Dependabot, Sentry, live product ops. |
+| Tier 3 | `leo-application-prod-ops` | Triage, Dependabot, Sentry, live product ops. |
 
 ### Product team
 
@@ -469,4 +469,4 @@ Reviewers are the independence case of the two transports: spawned or run in a f
 
 ## Dependency layers
 
-The module graph is a star: every plugin depends on `leo-manager-entry` and on nothing else, except `leo-infra-guard`, which depend on nothing, and the registry depends on nothing (tested). Who directs whom is unchanged: `leo-manager-entry` delegates to the role modules `leo-domain-dev-ex`, `leo-agentic-platform`, `leo-agentic-qa`, `leo-agentic-security`, `leo-agentic-manager-product` and `leo-domain-prod-ops` — impersonating their agents by default — and reaches the `leo-agentic-librarian` library through its skill aliases, while `leo-infra-administration` holds the commands and preferences the person uses. The constitution and soft-skills content now lives in `leo-domain-shared`, reached through registry aliases.
+The module graph is a star: every plugin depends on `leo-manager-entry` and on nothing else, except `leo-infra-guard`, which depend on nothing, and the registry depends on nothing (tested). Who directs whom is unchanged: `leo-manager-entry` delegates to the role modules `leo-domain-dev-ex`, `leo-agentic-platform`, `leo-agentic-qa`, `leo-agentic-security`, `leo-agentic-manager-product` and `leo-application-prod-ops` — impersonating their agents by default — and reaches the `leo-agentic-librarian` library through its skill aliases, while `leo-infra-administration` holds the commands and preferences the person uses. The constitution and soft-skills content now lives in `leo-domain-shared`, reached through registry aliases.
