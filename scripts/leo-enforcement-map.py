@@ -102,6 +102,7 @@ NO_SOURCE = {
     'leo-guard-prod-curl-pkill.sh',
     'leo-guard-aws-stripe-destructive.sh',
     'leo-report-push-sha.sh',
+    'leo-session-preferences.sh',
 }
 
 

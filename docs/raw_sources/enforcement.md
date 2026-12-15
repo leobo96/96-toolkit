@@ -74,6 +74,7 @@ A rule is **stated** when a skill carries the same rule in prose, **lint-only** 
 | Event | Matcher | Script | What it does | Stated in |
 |---|---|---|---|---|
 | SessionStart | `-` | `leo-prereqs.py` |  | hook-only |
+| SessionStart | `-` | `leo-session-preferences.sh` | SessionStart: inject the owner's personal preferences (leo-repo-admin-preferences) as context, | hook-only |
 | PreToolUse | `Bash` | `leo-guard-worktree-rm.sh` | Worktrees hold huge node_modules; a foreground recursive delete times out. Require the background form (a segment ending in &). | hook-only |
 | PreToolUse | `Bash` | `leo-guard-git-footguns.sh` | Blocks blanket staging and git stash (206-file mis-push, lost untracked files). Quoted strings (commit messages) are ignored. | `../leo-repo-platform/skills/leo-agentic-platform-git-flow-release/SKILL.md` |
 | PreToolUse | `Bash` | `leo-guard-prod-curl-pkill.sh` | Asks before curl writes to prod hosts (regex in $LEO_PROD_HOST_PATTERN; unset = skip); denies (no prompt) pkill/killall by process name, sin | hook-only |
