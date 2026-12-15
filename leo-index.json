@@ -3,8 +3,8 @@
     "generated_by": "scripts/leo-build-index.py",
     "do_not_edit": true,
     "sources": [
-      "plugins/leo-agentic-manager-entry/skills/leo-agentic-manager-entry/references/registry.md",
-      "plugins/leo-agentic-manager-entry/skills/leo-agentic-manager-entry/references/modules.md",
+      "plugins/leo-agentic-manager-entry/registry.md",
+      "plugins/leo-agentic-manager-entry/modules.md",
       "plugins/*/skills/*/SKILL.md",
       "plugins/*/commands/*/SKILL.md",
       "plugins/*/agents/*.md"
@@ -396,11 +396,11 @@
     {
       "alias": "maintainer",
       "type": "capability",
-      "plugin": "leo-souls",
+      "plugin": "leo-agentic-manager-entry",
       "module_kind": "role",
       "target": "leo-agentic-manager-entry",
       "target_kind": "agent",
-      "target_path": "plugins/leo-souls/agents/leo-agentic-manager-entry.md",
+      "target_path": "plugins/leo-agentic-manager-entry/agents/leo-agentic-manager-entry.md",
       "need": "optional"
     },
     {
@@ -436,11 +436,11 @@
     {
       "alias": "registry",
       "type": "knowledge",
-      "plugin": "leo-souls",
+      "plugin": "leo-agentic-manager-entry",
       "module_kind": "role",
       "target": "leo-agentic-manager-entry",
       "target_kind": "agent",
-      "target_path": "plugins/leo-souls/agents/leo-agentic-manager-entry.md",
+      "target_path": "plugins/leo-agentic-manager-entry/agents/leo-agentic-manager-entry.md",
       "need": "required"
     },
     {
@@ -486,11 +486,11 @@
     {
       "alias": "router",
       "type": "capability",
-      "plugin": "leo-souls",
+      "plugin": "leo-agentic-manager-entry",
       "module_kind": "role",
       "target": "leo-agentic-manager-entry",
       "target_kind": "agent",
-      "target_path": "plugins/leo-souls/agents/leo-agentic-manager-entry.md",
+      "target_path": "plugins/leo-agentic-manager-entry/agents/leo-agentic-manager-entry.md",
       "need": "optional"
     },
     {
@@ -2021,70 +2021,77 @@
       "path": "plugins/leo-template-agentic-manager-entry/skills/leo-agentic-manager-entry-port-vocabulary/SKILL.md"
     },
     {
-      "name": "leo-agentic-manager-entry-request-add-content",
+      "name": "leo-agentic-manager-entry-use-case-add-content",
       "description": "Use when the person asks to add a new page, post, or note to the personal site; request type = add content.",
       "plugin": "leo-template-agentic-manager-entry",
       "kind": "skill",
-      "path": "plugins/leo-template-agentic-manager-entry/skills/leo-agentic-manager-entry-request-add-content/SKILL.md"
+      "path": "plugins/leo-template-agentic-manager-entry/skills/leo-agentic-manager-entry-use-case-add-content/SKILL.md"
     },
     {
-      "name": "leo-agentic-manager-entry-request-bugfix",
+      "name": "leo-agentic-manager-entry-use-case-bugfix",
       "description": "Use when the person asks to fix or investigate a bug, a failing test, or unexpected behavior; request type = bugfix.",
       "plugin": "leo-template-agentic-manager-entry",
       "kind": "skill",
-      "path": "plugins/leo-template-agentic-manager-entry/skills/leo-agentic-manager-entry-request-bugfix/SKILL.md"
+      "path": "plugins/leo-template-agentic-manager-entry/skills/leo-agentic-manager-entry-use-case-bugfix/SKILL.md"
     },
     {
-      "name": "leo-agentic-manager-entry-request-create-feature",
+      "name": "leo-agentic-manager-entry-use-case-create-feature",
       "description": "Use when the person asks for a new feature, capability, or end-user-facing change that does not exist yet; request type = create feature.",
       "plugin": "leo-template-agentic-manager-entry",
       "kind": "skill",
-      "path": "plugins/leo-template-agentic-manager-entry/skills/leo-agentic-manager-entry-request-create-feature/SKILL.md"
+      "path": "plugins/leo-template-agentic-manager-entry/skills/leo-agentic-manager-entry-use-case-create-feature/SKILL.md"
     },
     {
-      "name": "leo-agentic-manager-entry-request-designer-quality-review",
+      "name": "leo-agentic-manager-entry-use-case-designer-quality-review",
       "description": "Use when the person asks for a designer review pass, to style a surface with designer skills, or to remove AI slop from a visual output; request type = designer quality review.",
       "plugin": "leo-template-agentic-manager-entry",
       "kind": "skill",
-      "path": "plugins/leo-template-agentic-manager-entry/skills/leo-agentic-manager-entry-request-designer-quality-review/SKILL.md"
+      "path": "plugins/leo-template-agentic-manager-entry/skills/leo-agentic-manager-entry-use-case-designer-quality-review/SKILL.md"
     },
     {
-      "name": "leo-agentic-manager-entry-request-docs-consistency-audit",
+      "name": "leo-agentic-manager-entry-use-case-docs-consistency-audit",
       "description": "Use when the person asks to audit docs for stale, conflicting, or duplicated content, or to check that docs and code agree; request type = docs consistency audit.",
       "plugin": "leo-template-agentic-manager-entry",
       "kind": "skill",
-      "path": "plugins/leo-template-agentic-manager-entry/skills/leo-agentic-manager-entry-request-docs-consistency-audit/SKILL.md"
+      "path": "plugins/leo-template-agentic-manager-entry/skills/leo-agentic-manager-entry-use-case-docs-consistency-audit/SKILL.md"
     },
     {
-      "name": "leo-agentic-manager-entry-request-refactor",
+      "name": "leo-agentic-manager-entry-use-case-refactor",
       "description": "Use when the person asks to improve existing code, restructure, rename internals, or clean up without adding a capability and without anything being broken; request type = refactor.",
       "plugin": "leo-template-agentic-manager-entry",
       "kind": "skill",
-      "path": "plugins/leo-template-agentic-manager-entry/skills/leo-agentic-manager-entry-request-refactor/SKILL.md"
+      "path": "plugins/leo-template-agentic-manager-entry/skills/leo-agentic-manager-entry-use-case-refactor/SKILL.md"
     },
     {
-      "name": "leo-agentic-manager-entry-request-refresh-ui",
+      "name": "leo-agentic-manager-entry-use-case-refresh-ui",
       "description": "Use when the person asks for a UI refresh, redesign pass or visual polish of a surface; request type = refresh ui.",
       "plugin": "leo-template-agentic-manager-entry",
       "kind": "skill",
-      "path": "plugins/leo-template-agentic-manager-entry/skills/leo-agentic-manager-entry-request-refresh-ui/SKILL.md"
+      "path": "plugins/leo-template-agentic-manager-entry/skills/leo-agentic-manager-entry-use-case-refresh-ui/SKILL.md"
     },
     {
-      "name": "leo-agentic-manager-entry-request-umbrella-pr-ship",
+      "name": "leo-agentic-manager-entry-use-case-umbrella-pr-ship",
       "description": "Use when the person asks to implement work under one umbrella PR, merge sub-PRs autonomously, or ship to staging; request type = umbrella PR ship.",
       "plugin": "leo-template-agentic-manager-entry",
       "kind": "skill",
-      "path": "plugins/leo-template-agentic-manager-entry/skills/leo-agentic-manager-entry-request-umbrella-pr-ship/SKILL.md"
+      "path": "plugins/leo-template-agentic-manager-entry/skills/leo-agentic-manager-entry-use-case-umbrella-pr-ship/SKILL.md"
     },
     {
-      "name": "leo-agentic-manager-entry-request-write-docs",
+      "name": "leo-agentic-manager-entry-use-case-write-docs",
       "description": "Use when the person asks to write documentation for a change, decision, or feature, saved as source of truth; request type = write docs.",
       "plugin": "leo-template-agentic-manager-entry",
       "kind": "skill",
-      "path": "plugins/leo-template-agentic-manager-entry/skills/leo-agentic-manager-entry-request-write-docs/SKILL.md"
+      "path": "plugins/leo-template-agentic-manager-entry/skills/leo-agentic-manager-entry-use-case-write-docs/SKILL.md"
     }
   ],
   "agents": [
+    {
+      "name": "leo-agentic-manager-entry",
+      "description": "Session entry shell and tech lead: holds the session tools and permissions, sizes and routes the person's request, is the only outside-system caller, and coordinates code review and QA sign-off. Judges the domain itself, logs every outside write, never bypasses a gate.",
+      "plugin": "leo-agentic-manager-entry",
+      "kind": "agent",
+      "path": "plugins/leo-agentic-manager-entry/agents/leo-agentic-manager-entry.md"
+    },
     {
       "name": "leo-agentic-librarian-builder",
       "description": "Librarian builder hand: drafts docs, wiki pages and skill docs from raw sources, and hands the draft to the reviewer. Never audits its own output.",
@@ -2098,13 +2105,6 @@
       "plugin": "leo-souls",
       "kind": "agent",
       "path": "plugins/leo-souls/agents/leo-agentic-librarian-reviewer.md"
-    },
-    {
-      "name": "leo-agentic-manager-entry",
-      "description": "Session entry shell and tech lead: holds the session tools and permissions, sizes and routes the person's request, is the only outside-system caller, and coordinates code review and QA sign-off. Judges the domain itself, logs every outside write, never bypasses a gate.",
-      "plugin": "leo-souls",
-      "kind": "agent",
-      "path": "plugins/leo-souls/agents/leo-agentic-manager-entry.md"
     },
     {
       "name": "leo-agentic-visual-designer-visual-design-builder",

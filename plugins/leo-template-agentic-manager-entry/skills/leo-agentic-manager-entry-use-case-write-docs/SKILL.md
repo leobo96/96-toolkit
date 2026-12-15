@@ -1,5 +1,5 @@
 ---
-name: leo-agentic-manager-entry-request-write-docs
+name: leo-agentic-manager-entry-use-case-write-docs
 description: Use when the person asks to write documentation for a change, decision, or feature, saved as source of truth; request type = write docs.
 allowed-tools: ''
 user-invocable: false

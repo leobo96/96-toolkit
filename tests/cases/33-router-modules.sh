@@ -1,6 +1,6 @@
 # sourced by tests/run.sh; uses its helpers and variables
 echo "== modules are plugins; each reaches others only through registry aliases"
-MOD="$SRC/plugins/leo-agentic-manager-entry/skills/leo-agentic-manager-entry/references/modules.md"
+MOD="$SRC/plugins/leo-agentic-manager-entry/modules.md"
 # independent plugins use no alias, name no module and have no registry entry
 INDEPENDENT=" leo-repo-guardians "
 plugins=$(ls "$SRC/plugins" | grep '^leo-' | grep -v -x -F -f <(printf '%s\n' $INDEPENDENT) | sort)
@@ -9,7 +9,7 @@ check "every plugin is described in the composition root" "$(comm -23 <(printf '
 bad=""
 for p in "$SRC"/plugins/leo-*; do
   n="$(basename "$p")"; [[ "$n" == leo-registry ]] && continue
-  defined=$(grep -oE '^\| `[a-z0-9-]+` \|' "$SRC/plugins/leo-agentic-manager-entry/skills/leo-agentic-manager-entry/references/registry.md" | grep -oE '[a-z0-9-]+' | sort -u)
+  defined=$(grep -oE '^\| `[a-z0-9-]+` \|' "$SRC/plugins/leo-agentic-manager-entry/registry.md" | grep -oE '[a-z0-9-]+' | sort -u)
   used=$(find "$p" -name '*.md' -not -path '*/evals/*' -not -path '*/eval/*' -print0 2>/dev/null | xargs -0 grep -hoE '`[a-z0-9-]+` dependenc(y|ies)' 2>/dev/null | grep -oE '`[a-z0-9-]+`' | tr -d '`' | sort -u)
   undefined=$(comm -13 <(printf '%s\n' "$defined") <(printf '%s\n' "$used") | grep -v '^$' | tr '\n' ' ')
   [[ -z "$undefined" ]] || bad="$bad$n:$undefined"

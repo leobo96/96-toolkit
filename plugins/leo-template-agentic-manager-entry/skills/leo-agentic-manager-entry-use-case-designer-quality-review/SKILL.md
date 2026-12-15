@@ -1,5 +1,5 @@
 ---
-name: leo-agentic-manager-entry-request-designer-quality-review
+name: leo-agentic-manager-entry-use-case-designer-quality-review
 description: Use when the person asks for a designer review pass, to style a surface with designer skills, or to remove AI slop from a visual output; request type = designer quality review.
 allowed-tools: ''
 user-invocable: false

@@ -117,15 +117,15 @@ Agents (preloaded skills per agent are in each plugin's `agents/` folder): `leo-
 | `leo-repo-management-agent-behavior-rules` | leo-shared | Soft skills |
 | `leo-shared-engineer-roles` | leo-shared | Soft skills |
 | `leo-agentic-manager-entry-port-vocabulary` | leo-agentic-manager-entry | Registry |
-| `leo-agentic-manager-entry-request-refresh-ui` | leo-template-agentic-manager-entry | Tech Lead / EM |
-| `leo-agentic-manager-entry-request-bugfix` | leo-template-agentic-manager-entry | Tech Lead / EM |
-| `leo-agentic-manager-entry-request-create-feature` | leo-template-agentic-manager-entry | Tech Lead / EM |
-| `leo-agentic-manager-entry-request-refactor` | leo-template-agentic-manager-entry | Tech Lead / EM |
-| `leo-agentic-manager-entry-request-write-docs` | leo-template-agentic-manager-entry | Tech Lead / EM |
-| `leo-agentic-manager-entry-request-add-content` | leo-template-agentic-manager-entry | Tech Lead / EM |
-| `leo-agentic-manager-entry-request-docs-consistency-audit` | leo-template-agentic-manager-entry | Tech Lead / EM |
-| `leo-agentic-manager-entry-request-umbrella-pr-ship` | leo-template-agentic-manager-entry | Tech Lead / EM |
-| `leo-agentic-manager-entry-request-designer-quality-review` | leo-template-agentic-manager-entry | Tech Lead / EM |
+| `leo-agentic-manager-entry-use-case-refresh-ui` | leo-template-agentic-manager-entry | Tech Lead / EM |
+| `leo-agentic-manager-entry-use-case-bugfix` | leo-template-agentic-manager-entry | Tech Lead / EM |
+| `leo-agentic-manager-entry-use-case-create-feature` | leo-template-agentic-manager-entry | Tech Lead / EM |
+| `leo-agentic-manager-entry-use-case-refactor` | leo-template-agentic-manager-entry | Tech Lead / EM |
+| `leo-agentic-manager-entry-use-case-write-docs` | leo-template-agentic-manager-entry | Tech Lead / EM |
+| `leo-agentic-manager-entry-use-case-add-content` | leo-template-agentic-manager-entry | Tech Lead / EM |
+| `leo-agentic-manager-entry-use-case-docs-consistency-audit` | leo-template-agentic-manager-entry | Tech Lead / EM |
+| `leo-agentic-manager-entry-use-case-umbrella-pr-ship` | leo-template-agentic-manager-entry | Tech Lead / EM |
+| `leo-agentic-manager-entry-use-case-designer-quality-review` | leo-template-agentic-manager-entry | Tech Lead / EM |
 | `leo-agentic-manager-entry-adapters-airtable` | leo-agentic-manager-entry | Adapter |
 | `leo-agentic-manager-entry-adapters-intercom` | leo-agentic-manager-entry | Adapter |
 | `leo-agentic-manager-entry-adapters-launchdarkly` | leo-agentic-manager-entry | Adapter |

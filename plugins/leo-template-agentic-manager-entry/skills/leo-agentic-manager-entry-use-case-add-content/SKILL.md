@@ -1,5 +1,5 @@
 ---
-name: leo-agentic-manager-entry-request-add-content
+name: leo-agentic-manager-entry-use-case-add-content
 description: Use when the person asks to add a new page, post, or note to the personal site; request type = add content.
 allowed-tools: ''
 user-invocable: false

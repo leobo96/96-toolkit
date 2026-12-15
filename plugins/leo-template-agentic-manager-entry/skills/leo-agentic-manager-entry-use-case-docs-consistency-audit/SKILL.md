@@ -1,5 +1,5 @@
 ---
-name: leo-agentic-manager-entry-request-docs-consistency-audit
+name: leo-agentic-manager-entry-use-case-docs-consistency-audit
 description: Use when the person asks to audit docs for stale, conflicting, or duplicated content, or to check that docs and code agree; request type = docs consistency audit.
 allowed-tools: ''
 user-invocable: false
