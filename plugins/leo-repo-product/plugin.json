@@ -1,0 +1,13 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "leo-repo-product",
+  "version": "0.1.0",
+  "description": "Product team skills catalogue: UX research, eng rules, UI design rules, flow coordination.",
+  "author": { "name": "Leo" },
+  "license": "MIT",
+  "extensions": {
+    "com.nousresearch.hermes": {
+      "skills": "skills"
+    }
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "leo-repo-qa",
+  "version": "0.1.0",
+  "description": "Quality assurance skills catalogue.",
+  "author": { "name": "Leo" },
+  "license": "MIT",
+  "skills": [
+    "./skills/"
+  ]
+}

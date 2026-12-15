@@ -52,7 +52,7 @@ Session and tool hooks, workflow guards and Biome lint plugins. No skills, no ag
 
 Depends on: none (independent)
 
-## `leo-agentic-librarian` (library)
+## `leo-repo-librarian` (library)
 
 Librarian skills: docs governance — every doc produced is saved in docs/raw_sources/ as the source of truth, and the curate-wiki process reads from raw_sources to keep the wiki updated. Builder/reviewer split: the builder drafts docs from raw sources, the reviewer audits them against governance rules.
 
@@ -61,7 +61,7 @@ Librarian skills: docs governance — every doc produced is saved in docs/raw_so
 
 Depends on: `leo-agentic-manager-entry`
 
-## `leo-agentic-platform` (library)
+## `leo-repo-platform` (library)
 
 Platform and release skills: SST stage ops, cloud infrastructure management, ship PRs, promotion PRs, git flow release, back-port, retarget branch, persisted schema migration — platform/release manager for prod deployments.
 
@@ -93,7 +93,7 @@ Product operate & support skills: support articles, error tracker triage, Depend
 
 Depends on: `leo-agentic-manager-entry`
 
-## `leo-agentic-manager-product` (library)
+## `leo-repo-product` (library)
 
 Product team skills: leo-ux-researcher (idea to PRD to tracker), leo-ui-designer (canvas specs, UI motion, prototypes, user journeys, UX rules), leo-ui-designer-reviewer (leo-ui-designer critique), leo-eng (backend and frontend code), leo-eng-reviewer (convention audit, frontend load speed).
 
@@ -146,7 +146,7 @@ Visual design shared by every surface, as a library: visual foundations (hierarc
 
 Depends on: `leo-agentic-manager-entry`
 
-## `leo-agentic-qa` (library)
+## `leo-repo-qa` (library)
 
 Quality assurance skills: independent verification before completion, test architecture and layers, test suite auditing, QA sign-off gate before shipping.
 
@@ -189,15 +189,6 @@ Port contracts for outside systems: tracker, support-inbox, error-monitor, libra
 Depends on: none
 Used by: leo-agentic-manager-entry (entry shell calls its port contracts through adapter skills)
 
-## `leo-agentic-visual-designer` (library)
-
-Visual design foundations shared by every surface: visual foundations, color rules, typography rules, web design rules, slide design rules, visual reviewer, and DESIGN.md init. The visual design team agents (builder and reviewer) live in leo-agentic-souls.
-
-- skill `leo-agentic-visual-designer-visual-design`
-- skill `leo-agentic-visual-designer-visual-design-builder-agent-soul`
-- skill `leo-agentic-visual-designer-visual-design-reviewer-agent-soul`
-
-Depends on: none
 
 ## `leo-repo-adapters-vocabulary` (library)
 
@@ -207,7 +198,7 @@ Adapter vocabulary for outside systems: adapter-specific concept keys (Linear pr
 
 Depends on: `leo-agentic-manager-entry`
 
-## `leo-agentic-security` (library)
+## `leo-repo-security` (library)
 
 Security verification skills: pre-launch security sweep, independent security sign-off gate before shipping.
 
@@ -251,7 +242,7 @@ Management skills: issue assignment, role impersonation, routing, agent behavior
 
 Depends on: `leo-agentic-manager-entry`
 
-## `leo-agentic-souls` (role)
+## `leo-souls` (role)
 
 All agent personas — thin composition layers that load skill catalogues from domain plugins.
 

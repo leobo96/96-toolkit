@@ -30,51 +30,21 @@
       "version": "0.11.0"
     },
     {
-      "name": "leo-agentic-librarian",
-      "source": "./plugins/leo-agentic-librarian",
-      "description": "Librarian skills: docs governance — every doc produced is saved in docs/raw_sources/ as the source of truth, and the curate-wiki process reads from raw_sources to keep the wiki updated.",
-      "version": "0.4.3"
-    },
-    {
       "name": "leo-repo-admin",
       "source": "./plugins/leo-repo-admin",
       "description": "Admin skills for the plugin owner: user-invoked commands (hotfix, ship, promote, backport and more, each with disable-model-invocation: true) and the owner's personal working preferences.",
       "version": "0.7.0"
     },
     {
-      "name": "leo-agentic-manager-product",
-      "source": "./plugins/leo-agentic-manager-product",
-      "description": "Product team skills: leo-ux-researcher (idea to PRD to tracker), leo-pm-reviewer (PRD review), leo-ui-designer (canvas specs, UI motion, prototypes, user journeys, UX rules), leo-ui-designer-reviewer (leo-ui-designer critique), leo-eng (backend and frontend code), leo-eng-reviewer (convention audit, frontend load speed).",
-      "version": "0.13.0"
-    },
-    {
       "name": "leo-repo-prod-ops",
       "source": "./plugins/leo-repo-prod-ops",
-      "description": "Product operate & support skills: analytics tracking audit, support articles, error tracker triage, Dependabot, hotfix — codebase-wide audits and cleanups.",
+      "description": "Product operate & support skills: analytics tracking audit, support articles, error tracker triage, Dependabot, hotfix \u2014 codebase-wide audits and cleanups.",
       "version": "0.5.0"
-    },
-    {
-      "name": "leo-agentic-qa",
-      "source": "./plugins/leo-agentic-qa",
-      "description": "Quality assurance skills: independent verification before completion, test architecture and layers, test suite auditing, QA sign-off gate before shipping.",
-      "version": "0.8.0"
-    },
-    {
-      "name": "leo-agentic-security",
-      "source": "./plugins/leo-agentic-security",
-      "description": "Security verification skills: pre-launch security sweep, independent security sign-off gate before shipping.",
-      "version": "0.5.0"
-    },
-    {
-      "name": "leo-agentic-platform",
-      "source": "./plugins/leo-agentic-platform",
-      "description": "Platform and release skills: SST stage ops, cloud infrastructure management, ship PRs, promotion PRs, git flow release, back-port, retarget branch, persisted schema migration — platform/release manager for prod deployments.",
-      "version": "0.6.0"
     },
     {
       "name": "leo-repo-dev-ex",
       "source": "./plugins/leo-repo-dev-ex",
-      "description": "DevEx skill packet: codebase health (monorepo, declutter), enforcement discovery, add-skills-to-organization, command-to-skill-alias. (Library — no agent.)",
+      "description": "DevEx skill packet: codebase health (monorepo, declutter), enforcement discovery, add-skills-to-organization, command-to-skill-alias. (Library \u2014 no agent.)",
       "version": "0.7.0"
     },
     {
@@ -98,7 +68,7 @@
     {
       "name": "leo-repo-ui-design",
       "source": "./plugins/leo-repo-ui-design",
-      "description": "Repo UI design skills: reusable UI/UX and design-system capabilities for building and reviewing designs — canvas specs, UI motion, prototypes, user journeys, UX rules, copy rules, design-system tokens, components, templates, contracts, rules, decision map, AGENTS.md, harness, CMP checks, triage.",
+      "description": "Repo UI design skills: reusable UI/UX and design-system capabilities for building and reviewing designs \u2014 canvas specs, UI motion, prototypes, user journeys, UX rules, copy rules, design-system tokens, components, templates, contracts, rules, decision map, AGENTS.md, harness, CMP checks, triage.",
       "version": "0.1.0"
     },
     {
@@ -114,15 +84,9 @@
       "version": "0.1.0"
     },
     {
-      "name": "leo-agentic-visual-designer",
-      "source": "./plugins/leo-agentic-visual-designer",
-      "description": "Visual design team: leo-visual-designer-builder (builds visual designs from briefs) and leo-visual-designer-reviewer (adversarial critique and scoring).",
-      "version": "0.1.0"
-    },
-    {
-      "name": "leo-agentic-souls",
-      "source": "./plugins/leo-agentic-souls",
-      "description": "Agent souls and personas — thin composition layers that load skill catalogues from domain plugins.",
+      "name": "leo-souls",
+      "source": "./plugins/leo-souls",
+      "description": "Agent souls and personas \u2014 thin composition layers that load skill catalogues from domain plugins.",
       "version": "0.1.0"
     }
   ]
