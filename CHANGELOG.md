@@ -41,17 +41,17 @@ Every skill directory across all 15 plugins renamed to follow the `[plugin-name]
 
 ## Unreleased: copywriter → leo-agentic-copywriter, builder + reviewer agents, product-maintain removed
 
-`leo-repo-copywriter` renamed to `leo-agentic-copywriter`. New agents `leo-copywriter-builder` and `leo-copywriter-reviewer` created in `plugins/leo-agentic-copywriter/agents/`, each preloading its matching skill (`leo-copy-building`, `leo-copy-reviewing`). Agent `leo-product-maintain` deleted from `leo-application-prod-ops`; its `maintainer` capability alias now resolves to `leo-manager-entry` in the registry.
+`leo-repo-copywriter` renamed to `leo-agentic-copywriter`. New agents `leo-copywriter-builder` and `leo-copywriter-reviewer` created in `plugins/leo-agentic-copywriter/agents/`, each preloading its matching skill (`leo-copy-building`, `leo-copy-reviewing`). Agent `leo-product-maintain` deleted from `leo-application`; its `maintainer` capability alias now resolves to `leo-manager-entry` in the registry.
 
 ## Unreleased: repo-vocabulary → leo-port-vocabulary, adapters-vocabulary
 
 `leo-manager-entry-repo-concepts` renamed to `leo-port-vocabulary` (lives in `leo-manager-entry/skills/`). New `leo-infra-adapters-vocabulary` skill lives in `leo-infra-adapters/skills/` and maps adapter-specific concept keys (Linear project key, Sentry org slug, Intercom workspace id) that the repo binds once via `.claude/repo-values.json`. Registry alias `repo-vocabulary` now resolves to `leo-port-vocabulary`; new alias `adapters-vocabulary` resolves to `leo-infra-adapters-vocabulary`. Both are knowledge aliases: `repo-vocabulary` is required, `adapters-vocabulary` is optional.
 
-## Unreleased: prod-ops → leo-application-prod-ops, librarian → leo-agentic-librarian, skill naming convention
+## Unreleased: prod-ops → leo-application, librarian → leo-agentic-librarian, skill naming convention
 
-`leo-agentic-prod-ops` renamed to `leo-application-prod-ops`; all its skills renamed to `leo-application-prod-ops-*` convention. `leo-domain-documentation` renamed to `leo-agentic-librarian`; all its skills renamed to `leo-agentic-librarian-*`. All eval directories renamed to match skill names. All skills across the repo now follow the `[plugin-name]-[skill-name]` naming convention.
+`leo-agentic-prod-ops` renamed to `leo-application`; all its skills renamed to `leo-application-*` convention. `leo-domain-documentation` renamed to `leo-agentic-librarian`; all its skills renamed to `leo-agentic-librarian-*`. All eval directories renamed to match skill names. All skills across the repo now follow the `[plugin-name]-[skill-name]` naming convention.
 
-`leo-application-prod-ops` keeps agent `leo-product-maintain` and skills `leo-application-prod-ops-*` (triage, error monitoring, support articles). `leo-agentic-librarian` keeps skills `leo-curate-wiki` and `leo-docs-governance`.
+`leo-application` keeps agent `leo-product-maintain` and skills `leo-application-*` (triage, error monitoring, support articles). `leo-agentic-librarian` keeps skills `leo-curate-wiki` and `leo-docs-governance`.
 
 Previous entries below.
 ## Unreleased: leo-manager-entry owns the registry (composition root)

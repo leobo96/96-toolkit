@@ -60,13 +60,13 @@ Agents (preloaded skills per agent are in each plugin's `agents/` folder): `leo-
 | `leo-security-sign-off` | leo-security | Security |
 | `leo-analytics-tracking-audit` | leo-dev-ex | DevEx |
 | `leo-hotfix` | leo-prod-ops | Product Ops |
-| `leo-nonprod-error-triage` | leo-prod-ops | Product Ops |
-| `leo-prod-error-triage` | leo-prod-ops | Product Ops |
-| `leo-prod-error-resolution` | leo-prod-ops | Product Ops |
-| `leo-application-prod-ops-triage-dependabot` | leo-prod-ops | Product Ops |
-| `leo-application-prod-ops-triage-inbox` | leo-prod-ops | Product Ops |
-| `leo-application-prod-ops-triage-pr-comments` | leo-prod-ops | Product Ops |
-| `leo-write-support-articles` | leo-prod-ops | Product Ops |
+| `leo-use-case-nonprod-error-triage` | leo-prod-ops | Product Ops |
+| `leo-use-case-prod-error-triage` | leo-prod-ops | Product Ops |
+| `leo-use-case-prod-error-resolution` | leo-prod-ops | Product Ops |
+| `leo-use-case-triage-dependabot` | leo-prod-ops | Product Ops |
+| `leo-use-case-triage-inbox` | leo-prod-ops | Product Ops |
+| `leo-use-case-triage-pr-comments` | leo-prod-ops | Product Ops |
+| `leo-use-case-write-support-articles` | leo-prod-ops | Product Ops |
 | `leo-ship` | leo-platform | platform |
 | `leo-preferences` | leo-admin | Personal |
 | `leo-admin-dependencies` | leo-admin | Dependencies |
@@ -90,7 +90,7 @@ Agents (preloaded skills per agent are in each plugin's `agents/` folder): `leo-
 | `leo-infra-adapters-slack` | leo-infra-adapters | Adapters |
 | `leo-agentic-librarian-dependencies` | leo-librarian | Dependencies |
 | `leo-platform-dependencies` | leo-platform | Dependencies |
-| `leo-application-prod-ops-dependencies` | leo-prod-ops | Dependencies |
+| `leo-application-dependencies` | leo-prod-ops | Dependencies |
 | `leo-product-dependencies` | leo-product | Dependencies |
 | `leo-qa-dependencies` | leo-qa | Dependencies |
 | `leo-security-dependencies` | leo-security | Dependencies |
@@ -168,7 +168,7 @@ Agents (preloaded skills per agent are in each plugin's `agents/` folder): `leo-
 ||| `leo-librarian-reviewer-agent-soul` | leo-agentic-librarian | Librarian |
 ||| `leo-platform-agent-soul` | leo-agentic-platform | platform |
 
-Every command in `plugins/leo-infra-administration/commands/` is a thin alias of a skill, except `auq`, a standalone command that calls `ask-user` on the pending decision ("auq" means ask-user). `leo-triage-sentry-nonprod` and `leo-triage-sentry-prod` alias `leo-nonprod-error-triage` and `leo-prod-error-triage`, `leo-add-skills-to-organization` and `leo-add-rule` alias `leo-domain-dev-ex-add-skills-to-organization` (the latter its add-one-rule mode). `leo-init-product` and `leo-init-design` alias `leo-init-product-context` and `leo-domain-visual-init-design-context`. `leo-triage-inbox` and `leo-triage-pr-comments` alias `leo-application-prod-ops-triage-inbox` and `leo-application-prod-ops-triage-pr-comments`. `leo-whats-next` aliases `leo-whats-next` ("what is next"); `pb` aliases `leo-whats-next` (the progress bar). Commands that share their skill's name: `leo-curate-wiki`, `leo-hotfix`, `leo-ship`, `leo-promote`, `leo-backport`, `leo-retarget-branch`, `leo-create-tracker-issue`, `leo-extract-components`, `leo-scaffold-backend-module`, `leo-session-prompt-audit`, `leo-triage-dependabot`, `leo-find-enforcement-opportunities`.
+Every command in `plugins/leo-infra-administration/commands/` is a thin alias of a skill, except `auq`, a standalone command that calls `ask-user` on the pending decision ("auq" means ask-user). `leo-triage-sentry-nonprod` and `leo-triage-sentry-prod` alias `leo-use-case-nonprod-error-triage` and `leo-use-case-prod-error-triage`, `leo-add-skills-to-organization` and `leo-add-rule` alias `leo-domain-dev-ex-add-skills-to-organization` (the latter its add-one-rule mode). `leo-init-product` and `leo-init-design` alias `leo-init-product-context` and `leo-domain-visual-init-design-context`. `leo-triage-inbox` and `leo-triage-pr-comments` alias `leo-use-case-triage-inbox` and `leo-use-case-triage-pr-comments`. `leo-whats-next` aliases `leo-whats-next` ("what is next"); `pb` aliases `leo-whats-next` (the progress bar). Commands that share their skill's name: `leo-curate-wiki`, `leo-hotfix`, `leo-ship`, `leo-promote`, `leo-backport`, `leo-retarget-branch`, `leo-create-tracker-issue`, `leo-extract-components`, `leo-scaffold-backend-module`, `leo-session-prompt-audit`, `leo-triage-dependabot`, `leo-find-enforcement-opportunities`.
 
 ## Skill notes
 
@@ -178,7 +178,7 @@ Every command in `plugins/leo-infra-administration/commands/` is a thin alias of
 - **Backend:** `leo-product-eng-ddd-cqrs-backend`, `leo-product-eng-serverless-backend`.
 - **Context and CI:** `leo-agent-behavior-rules` (weigh per-session token cost; also scheduled, headless and cloud-run work), `leo-ci-failure-fixing` (parallel CI diagnose-and-fix).
 - **Git flow by repo roles:** `leo-preflight-checks` (report-only checks before a ticket), `leo-hotfix`, `leo-backport` (merges the base into the integration branch); they read the base, integration and release branches and the tool keys from the repo's vocabulary (concepts in `leo-port-vocabulary`).
-- **Generalized:** `leo-ship` (ship a PR end to end by repo roles), `leo-prod-error-triage`, `leo-nonprod-error-triage`, `leo-application-prod-ops-triage-dependabot`, `leo-analytics-tracking-audit`, `leo-idea-to-prd`, `leo-prd-to-tracker-work`, `leo-write-support-articles`, `leo-test-suite-audit`, `leo-persisted-schema-migration` (also PR split and release sequencing), `leo-sst-stage-ops` (CloudFormation export removal, secret fixes, full stage wipe); each reads its tools and paths from the repo's vocabulary keys.
+- **Generalized:** `leo-ship` (ship a PR end to end by repo roles), `leo-use-case-prod-error-triage`, `leo-use-case-nonprod-error-triage`, `leo-use-case-triage-dependabot`, `leo-analytics-tracking-audit`, `leo-idea-to-prd`, `leo-prd-to-tracker-work`, `leo-use-case-write-support-articles`, `leo-test-suite-audit`, `leo-persisted-schema-migration` (also PR split and release sequencing), `leo-sst-stage-ops` (CloudFormation export removal, secret fixes, full stage wipe); each reads its tools and paths from the repo's vocabulary keys.
 - **New apps:** `leo-satellite-app-linking`.
 - **Shell and environment:** `plugins/leo-infra-guard/hooks/guards/` (`leo-guard-prod-curl-pkill.sh`, `leo-guard-aws-stripe-destructive.sh`, `leo-guard-lockfiles.sh`, `leo-guard-worktree-rm.sh`, `leo-guard-test-invocation.sh`).
 - **Working style:** `leo-product-eng-coding-principles`, `leo-debug-bug-fix-verification` (QA), `leo-agent-behavior-rules`, `leo-monorepo-health-check` (dev-ex), `leo-shared-engineer-roles`.
@@ -205,8 +205,8 @@ Every command in `plugins/leo-infra-administration/commands/` is a thin alias of
 The skill folders are flat (`skills/<name>/`); each skill's spec-driven development phase is listed here.
 
 - **0-core:** `leo-create-slides-artifact`, `leo-handoff`, `leo-shared-superpowers-stand-ins`, `leo-write-team-messages`, `leo-port-vocabulary`, `leo-infra-adapters-vocabulary`, `leo-whats-next`, `leo-main`, `leo-auq`, `leo-manager-entry-agent-soul`, `leo-domain-shared-pb`, `leo-composition-root`
-- **1-specify:** `leo-product-ux-research-idea-to-prd`, `leo-agentic-manager-product-design-ui-prototype-design`, `leo-write-support-articles`, `leo-agentic-manager-product-design-ux-rules`
-- **2-plan:** `leo-product-ux-research-create-tracker-issue`, `leo-product-eng-coding-principles`, `leo-product-ux-research-prd-to-tracker-work`, `leo-prod-error-triage`, `leo-nonprod-error-triage`, `leo-preflight-checks`, `leo-persisted-schema-migration` (platform)
+- **1-specify:** `leo-product-ux-research-idea-to-prd`, `leo-agentic-manager-product-design-ui-prototype-design`, `leo-use-case-write-support-articles`, `leo-agentic-manager-product-design-ux-rules`
+- **2-plan:** `leo-product-ux-research-create-tracker-issue`, `leo-product-eng-coding-principles`, `leo-product-ux-research-prd-to-tracker-work`, `leo-use-case-prod-error-triage`, `leo-use-case-nonprod-error-triage`, `leo-preflight-checks`, `leo-persisted-schema-migration` (platform)
 - **3-implement:** `leo-product-eng-serverless-backend`, `leo-product-eng-coder-spec-driven`, `leo-product-eng-ddd-cqrs-backend`, `leo-agentic-manager-product-design-ui-motion-rules`, `leo-product-eng-reviewer-frontend-load-speed`, `leo-product-eng-scaffold-backend-module`, `leo-product-eng-react-component-rules`, `leo-product-eng-frontend-api-layer`, `leo-product-eng-app-routing-rules`, `leo-product-eng-storybook-rules`, `leo-product-eng-typescript-rules`, `leo-product-eng-zod-schema-rules`
 - **4-verify:** `leo-product-eng-reviewer-convention-audit` (leo-eng-reviewer), `leo-debug-bug-fix-verification` (QA), `leo-agentic-manager-product-design-reviewer-critique-review` (leo-ui-designer-reviewer), `leo-pr-hygiene-gate`, `leo-test-architecture-rules` (QA) `leo-pre-launch-sweep` (QA; whole-app ship check before a launch), `leo-product-eng-frontend-craft-rules` (leo-eng-reviewer; UI diff standards).
 - **5-ship:** `leo-git-flow-release` (platform), `leo-backport` (platform), `leo-retarget-branch` (platform); `leo-ship`, `leo-promote` (platform — release manager); `leo-sign-off` (QA — independent sign-off before ship)

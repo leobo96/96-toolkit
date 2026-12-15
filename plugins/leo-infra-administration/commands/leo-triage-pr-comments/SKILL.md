@@ -1,15 +1,15 @@
 ---
 name: leo-triage-pr-comments
-description: Use when running the `leo-application-prod-ops-triage-pr-comments` skill by command. Alias for that skill — see it for full rules, steps and output.
+description: Use when running the `leo-use-case-triage-pr-comments` skill by command. Alias for that skill — see it for full rules, steps and output.
 argument-hint: "[repo (default: current)] [--since 14d]"
 disable-model-invocation: true
 ---
 
 # leo-triage-pr-comments (alias)
 
-This command is an alias for the `leo-application-prod-ops-triage-pr-comments` skill. All rules, steps and output are defined there:
+This command is an alias for the `leo-use-case-triage-pr-comments` skill. All rules, steps and output are defined there:
 
-- `plugins/leo-application-prod-ops/skills/leo-application-prod-ops-triage-pr-comments/SKILL.md` — policy, steps, output
-- `plugins/leo-application-prod-ops/skills/leo-application-prod-ops-triage-pr-comments/references/` — execution mechanics
+- `plugins/leo-application/skills/leo-use-case-triage-pr-comments/SKILL.md` — policy, steps, output
+- `plugins/leo-application/skills/leo-use-case-triage-pr-comments/references/` — execution mechanics
 
-Invoke the `leo-application-prod-ops-triage-pr-comments` skill directly rather than this alias when possible.
+Invoke the `leo-use-case-triage-pr-comments` skill directly rather than this alias when possible.

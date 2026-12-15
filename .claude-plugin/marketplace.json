@@ -46,12 +46,7 @@
       "description": "Real adapter skills for outside systems: one adapter per product (Linear, Intercom, Sentry, LaunchDarkly, Slack, Airtable). Linked to leo-domain-management; leo-domain-management is the only caller.",
       "version": "0.1.0"
     },
-    {
-      "name": "leo-application-prod-ops",
-      "source": "./plugins/leo-application-prod-ops",
-      "description": "Product operate & support skills: analytics tracking audit, support articles, error tracker triage, Dependabot, hotfix \u2014 codebase-wide audits and cleanups.",
-      "version": "0.5.0"
-    },
+
     {
       "name": "leo-domain-dev-ex",
       "source": "./plugins/leo-domain-dev-ex",

@@ -43,7 +43,7 @@ Mapping each flowchart use-case step to the skill that covers it, and identifyin
 | Step | Flowchart node | Skill | Status | Notes |
 |---|---|---|---|---|
 | Analytics | `leo-analytics-tracking-audit` | `leo-analytics-tracking-audit` | COVERED | Analytics plan, implement, audit; scorecard 0-10, gaps |
-| Support | `leo-write-support-articles` | `leo-write-support-articles` | COVERED | Support-center articles for the inbox AI agent |
+| Support | `leo-use-case-write-support-articles` | `leo-use-case-write-support-articles` | COVERED | Support-center articles for the inbox AI agent |
 
 **Gap:** None in Operate & Support.
 
