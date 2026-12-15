@@ -67,7 +67,7 @@
     },
     {
       "name": "leo-repo-ui-design",
-      "kind": "unknown"
+      "kind": "library"
     },
     {
       "name": "leo-repo-visual",
@@ -79,7 +79,7 @@
     },
     {
       "name": "leo-template-agentic-manager-entry",
-      "kind": "unknown"
+      "kind": "library"
     }
   ],
   "aliases": [
@@ -224,6 +224,26 @@
       "need": "optional"
     },
     {
+      "alias": "design-context",
+      "type": "knowledge",
+      "plugin": "leo-repo-visual",
+      "module_kind": "library",
+      "target": "leo-agentic-visual-designer-visual-design",
+      "target_kind": "skill",
+      "target_path": "plugins/leo-repo-visual/skills/leo-agentic-visual-designer-visual-design/SKILL.md",
+      "need": "optional"
+    },
+    {
+      "alias": "design-critique",
+      "type": "knowledge",
+      "plugin": "leo-repo-ui-design",
+      "module_kind": "library",
+      "target": "leo-repo-ui-design-reviewer-critique-review",
+      "target_kind": "skill",
+      "target_path": "plugins/leo-repo-ui-design/skills/leo-repo-ui-design-reviewer-critique-review/SKILL.md",
+      "need": "optional"
+    },
+    {
       "alias": "design-reviewer",
       "type": "capability",
       "plugin": "leo-souls",
@@ -247,7 +267,7 @@
       "alias": "error-monitor",
       "type": "capability",
       "plugin": "leo-template-agentic-manager-entry",
-      "module_kind": "unknown",
+      "module_kind": "library",
       "target": "leo-agentic-manager-entry-port-error-monitor",
       "target_kind": "skill",
       "target_path": "plugins/leo-template-agentic-manager-entry/skills/leo-agentic-manager-entry-port-error-monitor/SKILL.md",
@@ -267,7 +287,7 @@
       "alias": "interface-copy",
       "type": "knowledge",
       "plugin": "leo-repo-ui-design",
-      "module_kind": "unknown",
+      "module_kind": "library",
       "target": "leo-repo-ui-design-ui-copy-rules",
       "target_kind": "skill",
       "target_path": "plugins/leo-repo-ui-design/skills/leo-repo-ui-design-ui-copy-rules/SKILL.md",
@@ -297,7 +317,7 @@
       "alias": "library-docs",
       "type": "capability",
       "plugin": "leo-template-agentic-manager-entry",
-      "module_kind": "unknown",
+      "module_kind": "library",
       "target": "leo-agentic-manager-entry-port-library-docs",
       "target_kind": "skill",
       "target_path": "plugins/leo-template-agentic-manager-entry/skills/leo-agentic-manager-entry-port-library-docs/SKILL.md",
@@ -447,7 +467,7 @@
       "alias": "repo-vocabulary",
       "type": "knowledge",
       "plugin": "leo-template-agentic-manager-entry",
-      "module_kind": "unknown",
+      "module_kind": "library",
       "target": "leo-agentic-manager-entry-port-vocabulary",
       "target_kind": "skill",
       "target_path": "plugins/leo-template-agentic-manager-entry/skills/leo-agentic-manager-entry-port-vocabulary/SKILL.md",
@@ -467,7 +487,7 @@
       "alias": "analytics",
       "type": "capability",
       "plugin": "leo-template-agentic-manager-entry",
-      "module_kind": "unknown",
+      "module_kind": "library",
       "target": "leo-agentic-manager-entry-port-analytics",
       "target_kind": "skill",
       "target_path": "plugins/leo-template-agentic-manager-entry/skills/leo-agentic-manager-entry-port-analytics/SKILL.md",
@@ -657,7 +677,7 @@
       "alias": "support-inbox",
       "type": "capability",
       "plugin": "leo-template-agentic-manager-entry",
-      "module_kind": "unknown",
+      "module_kind": "library",
       "target": "leo-agentic-manager-entry-port-support-inbox",
       "target_kind": "skill",
       "target_path": "plugins/leo-template-agentic-manager-entry/skills/leo-agentic-manager-entry-port-support-inbox/SKILL.md",
@@ -687,7 +707,7 @@
       "alias": "tracker",
       "type": "capability",
       "plugin": "leo-template-agentic-manager-entry",
-      "module_kind": "unknown",
+      "module_kind": "library",
       "target": "leo-agentic-manager-entry-port-tracker",
       "target_kind": "skill",
       "target_path": "plugins/leo-template-agentic-manager-entry/skills/leo-agentic-manager-entry-port-tracker/SKILL.md",
@@ -1357,7 +1377,7 @@
     },
     {
       "name": "leo-repo-prod-ops-triage-inbox",
-      "description": "Use when asked to triage CI, error monitoring, support inbox and Linear inbox together. Opens tracker umbrella issue with 3-line TL;DR plus one table per inbox, root-causes every item, specs rest as sub-issues, then stops. Never implements.",
+      "description": "Use when asked to triage CI, error monitoring, support inbox and Linear inbox together. Opens tracker umbrella issue with 3-line TL;DR plus one table per inbox, root-causes every item, specs rest as related issues, then stops. Never implements.",
       "plugin": "leo-repo-prod-ops",
       "kind": "skill",
       "path": "plugins/leo-repo-prod-ops/skills/leo-repo-prod-ops-triage-inbox/SKILL.md"

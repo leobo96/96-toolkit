@@ -132,6 +132,31 @@ Product team skills: leo-ux-researcher (idea to PRD to tracker), leo-ui-designer
 
 Depends on: none
 
+## `leo-repo-ui-design` (library)
+
+UI design as a library: design-system rules, tokens, components and contracts, canvas specs, UI copy, motion, prototypes, user-journey flows, UX rules and the adversarial critique review for screens, flows and prototypes.
+
+- skill `leo-repo-ui-design`
+- skill `leo-repo-ui-design-canvas-spec`
+- skill `leo-repo-ui-design-design-system-agents-md`
+- skill `leo-repo-ui-design-design-system-cmp-checks`
+- skill `leo-repo-ui-design-design-system-components`
+- skill `leo-repo-ui-design-design-system-contracts`
+- skill `leo-repo-ui-design-design-system-decision-map`
+- skill `leo-repo-ui-design-design-system-harness`
+- skill `leo-repo-ui-design-design-system-rules`
+- skill `leo-repo-ui-design-design-system-templates`
+- skill `leo-repo-ui-design-design-system-tokens`
+- skill `leo-repo-ui-design-design-system-triage`
+- skill `leo-repo-ui-design-reviewer-critique-review`
+- skill `leo-repo-ui-design-ui-copy-rules`
+- skill `leo-repo-ui-design-ui-motion-rules`
+- skill `leo-repo-ui-design-ui-prototype-design`
+- skill `leo-repo-ui-design-user-journey-flow-design`
+- skill `leo-repo-ui-design-ux-rules`
+
+Depends on: none
+
 ## `leo-repo-visual` (library)
 
 Visual design shared by every surface, as a library: visual foundations (hierarchy, spacing, surfaces, icons), color rules (OKLCH, contrast, dark mode), typography rules (type scale, leading, fonts), web design rules (surface modes, macrostructure, gates for landing/pricing/docs/blog/portfolio) and slide design rules (sequence, action titles, diagrams, pacing, facts-only lint for decks) and the parallel visual reviewer that is the shared visual critique base for every surface (modes Persuade/Read/Experience/Operate declared before scoring, detector taxonomy, seven-dimension critique); product review potentiates it with an Operate lens in leo-product, and the DESIGN.md init skill that records a project's visual identity layer from its real code.
@@ -176,7 +201,7 @@ Entry shell and tech lead: holds the session tools and permissions, sizes and ro
 
 Depends on: leo-agentic-manager-entry-template (port contracts for tracker, support-inbox, error-monitor, library-docs)
 
-## `leo-agentic-manager-entry-template` (library)
+## `leo-template-agentic-manager-entry` (library)
 
 Port contracts for outside systems: tracker, support-inbox, error-monitor, library-docs and vocabulary. Defines vendor-neutral operations; the entry shell resolves each port through an adapter skill.
 

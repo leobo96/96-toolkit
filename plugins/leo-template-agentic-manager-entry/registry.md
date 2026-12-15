@@ -21,6 +21,8 @@ The only place an alias is bound to a plugin. A plugin's text says "the `<alias>
 | `copy-review` | capability | `leo-repo-copywriting` | `leo-agentic-copywriter-copy-reviewer` | optional |
 | `data-migration` | capability | `leo-souls` | `leo-platform` | optional |
 | `designer` | capability | `leo-souls` | `leo-template-agentic-ui-design-builder` | optional |
+| `design-context` | knowledge | `leo-repo-visual` | `leo-agentic-visual-designer-visual-design` | optional |
+| `design-critique` | knowledge | `leo-repo-ui-design` | `leo-repo-ui-design-reviewer-critique-review` | optional |
 | `design-reviewer` | capability | `leo-souls` | `leo-template-agentic-ui-design-reviewer` | optional |
 | `docs-policy` | capability | `leo-repo-librarian` | `leo-agentic-librarian-docs-governance` | optional |
 | `error-monitor` | capability | `leo-template-agentic-manager-entry` | `leo-agentic-manager-entry-port-error-monitor` | optional |
