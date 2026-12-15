@@ -1,8 +1,8 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
-  "name": "leo-repo-library",
+  "name": "leo-repo-documentation",
   "version": "0.1.0",
-  "description": "Librarian skills catalogue: docs governance, curate-wiki, wiki guidelines.",
+  "description": "Documentation skills catalogue: docs governance, curate-wiki, wiki guidelines.",
   "author": { "name": "Leo" },
   "license": "MIT",
   "extensions": {

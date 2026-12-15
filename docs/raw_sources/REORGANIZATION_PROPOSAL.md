@@ -38,11 +38,11 @@ Role: commands. Lives at `plugins/leo-admin-commands/commands/`
 | SKILL.md name | Folder name | What it does |
 |--------------|-------------|--------------|
 | `leo-repo-dev-ex-add-skills-to-organization` | `leo-repo-dev-ex-add-skills-to-organization` | Add a coding rule as one bullet to a skill; dry-run, edit plugin + repo copy, never commits. |
-| `leo-agentic-platform-backport` | `leo-agentic-platform-backport` | Back-port base branch into integration branch (real merge commit, temp worktree). |
-| `leo-agentic-librarian-curate-wiki` | `leo-agentic-librarian-curate-wiki` | Curate LLM wiki from raw sources; propose changes for human approval, never auto-write. |
+| `leo-backport` | `leo-backport` | Back-port base branch into integration branch (real merge commit, temp worktree). |
+| `leo-curate-wiki` | `leo-curate-wiki` | Curate LLM wiki from raw sources; propose changes for human approval, never auto-write. |
 | `leo-repo-dev-ex-find-enforcement-opportunities` | `leo-repo-dev-ex-find-enforcement-opportunities` | Find skill rules a Grit lint rule or hook could enforce; report-only, writes nothing. |
 | `leo-handoff` | `leo-handoff` | Write handoff note for human teammate taking over work; TL;DR, done, risks, open items, verify, gotchas. |
-| `leo-agentic-platform-hotfix` | `leo-agentic-platform-hotfix` | Hotfix straight to base branch; branch from base, open draft PR, back-port. |
+| `leo-hotfix` | `leo-hotfix` | Hotfix straight to base branch; branch from base, open draft PR, back-port. |
 | `leo-product-eng-scaffold-backend-module` | `leo-product-eng-scaffold-backend-module` | Scaffold new backend module (gen:module) or event-sourced subdomain (gen:es-module). |
 | `leo-pr-hygiene-gate` | `leo-pr-hygiene-gate` | Pre-PR hygiene gate: typecheck, lint, dead-code, git state, reviewer pass, PR body checks; report-only. |
 | `leo-branch-promotion-pr` | `leo-branch-promotion-pr` | Open promotion draft PR between long-lived branches; changelog by tracker issue; verify release deploy. |
@@ -87,7 +87,7 @@ Role: coder. Lives at `plugins/leo-coder-skills/skills/`
 | `leo-product-eng-coding-principles` | `leo-product-eng-coding-principles` | OOP, architecture, simplicity, surgical-change rules. Design classes/layers, abstraction decisions. |
 | `leo-git-flow-release` | `leo-git-flow-release` | Git branching, rebasing, force-push, PRs, releases, worktrees, consent for shared branches. |
 | `leo-preflight-checks-checks` | `leo-preflight-checks-checks` | Report-only checks before tickets/hotfixes: overlap, base freshness, cloud account, ownership, tracker. |
-| `leo-agentic-platform-retarget-branch` | `leo-agentic-platform-retarget-branch` | Rebase PR with other PRs stacked on it; retarget branch to another base; safe order, recovery. |
+| `leo-retarget-branch` | `leo-retarget-branch` | Rebase PR with other PRs stacked on it; retarget branch to another base; safe order, recovery. |
 || `leo-shared-superpowers-stand-ins` | `leo-shared-superpowers-stand-ins` | Stand-ins when superpowers skills absent: brainstorm, plans, implement, review, receive review, finish, write skills. |
 | `leo-write-support-articles` | `leo-write-support-articles` | Write support-center articles for AI inbox deflection; evidence-based, one use case per article. |
 | `leo-write-team-messages` | `leo-write-team-messages` | Draft team channel messages and email copy; no intro line, thread title format, no closing pleasantry. |

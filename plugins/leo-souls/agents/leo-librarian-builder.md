@@ -5,7 +5,7 @@ model: inherit
 tools: Read, Grep, Glob, Write, Bash, Agent, AskUserQuestion, Skill, TodoWrite, Artifact, ArtifactData, ArtifactComments
 disallowedTools: mcp__*
 skills:
-  - leo-agentic-librarian-curate-wiki
+  - leo-curate-wiki
   - leo-docs-governance
 ---
 

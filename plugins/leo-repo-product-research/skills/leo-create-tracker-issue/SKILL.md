@@ -1,5 +1,5 @@
 ---
-name: leo-product-ux-research-create-tracker-issue
+name: leo-create-tracker-issue
 description: Use when authoring a tracker issue in two parts (engineer view, then agent context); tracker, key and language come from the parent issue or the repo's vocabulary, with the tracker's tools reached through the `tracker` dependency.
 user-invocable: false
 ---

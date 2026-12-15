@@ -5,16 +5,15 @@ model: inherit
 tools: Read, Grep, Glob, Write, Bash, Agent, AskUserQuestion, Skill, TodoWrite, WebFetch, WebSearch, Monitor, Artifact, ArtifactData, ArtifactComments
 disallowedTools: mcp__*
 skills:
-  - leo-product-ux-research-idea-to-prd
-  - leo-product-ux-research-prd-to-tracker-work
-  - leo-product-ux-research-create-tracker-issue
+  - leo-idea-to-prd
+  - leo-prd-to-tracker-work
+  - leo-create-tracker-issue
 ---
-
 ## Scope
 
-Agent persona for `leo-ux-researcher`. Full rules, preloaded skills (lane load), and report contract live in `skills/leo-ux-researcher/SKILL.md`.
+Agent persona for `leo-ux-researcher`. Full rules, preloaded skills (lane load), and report contract live in `plugins/leo-souls/skills/leo-ux-researcher-agent-soul/SKILL.md`.
 
-Soul: skills/leo-ux-researcher/SKILL.md
+Soul: plugins/leo-souls/skills/leo-ux-researcher-agent-soul/SKILL.md
 
 ## Outside requests
 

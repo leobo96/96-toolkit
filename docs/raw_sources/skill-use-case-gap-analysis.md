@@ -31,7 +31,7 @@ Mapping each flowchart use-case step to the skill that covers it, and identifyin
 | Build | Build → Test conventions | `leo-product-eng-coder-spec-driven` | COVERED | Research, scope, test-first, verify and report rules shared by every coder agent |
 | Test conventions | Build → Test conventions | `leo-test-architecture-rules` | COVERED | Layer rules, result assertions (static → unit → UI) |
 | Hygiene gate | Hygiene gate → Ship | `leo-pr-hygiene-gate` | COVERED | Pre-PR hygiene gate and PR body lint (report-only) |
-| Ship PR | Ship PR | `leo-agentic-platform-ship` | COVERED | Ship a PR end to end (open → merge → tracker) |
+| Ship PR | Ship PR | `leo-ship` | COVERED | Ship a PR end to end (open → merge → tracker) |
 | Promote | Promote | `leo-branch-promotion-pr` | COVERED | Open draft PR between branches, verify deploy |
 
 **Gap:** None in Build & Ship.
@@ -102,7 +102,7 @@ Mapping each flowchart use-case step to the skill that covers it, and identifyin
 | Spec-driven build | Brief → research → red | `leo-product-eng-coder-spec-driven` | COVERED | Research, scope, test-first, verify and report rules |
 | Write tests | Layer rules, asserts | `leo-test-architecture-rules` | COVERED | Static → unit → UI layer placement |
 | Pre-PR gate | Typecheck, lint, review | `leo-pr-hygiene-gate` | COVERED | Report-only pre-PR gate |
-| Ship PR | Squash, cleanup, tracker | `leo-agentic-platform-ship` | COVERED | Ship a PR end to end |
+| Ship PR | Squash, cleanup, tracker | `leo-ship` | COVERED | Ship a PR end to end |
 | Promote | Draft PR, verify deploy | `leo-branch-promotion-pr` | COVERED | Open draft PR between branches |
 
 **Gap:** None in Shared.

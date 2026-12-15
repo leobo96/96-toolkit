@@ -1,6 +1,6 @@
 # Prompt for Marketing: from idea to spec
 
-Paste it into a chat with Claude (claude.ai). The person with the idea (Marketing, PM) runs it; it produces the PRD draft that `leo-product-ux-research-idea-to-prd` turns into the page with decisions. The user needs no code knowledge.
+Paste it into a chat with Claude (claude.ai). The person with the idea (Marketing, PM) runs it; it produces the PRD draft that `leo-idea-to-prd` turns into the page with decisions. The user needs no code knowledge.
 
 Before pasting: write the product context (what we sell, plans or offers, to whom) into the placeholder, and replace `<language>` with the repo's `Issue language`.
 
@@ -43,4 +43,4 @@ List all OPEN questions separately, each with who must decide.
 
 ---
 
-When the PRD is ready: hand it to the technical owner, who runs `/leo-product-ux-research-idea-to-prd` (page and decisions) and then `/leo-product-ux-research-prd-to-tracker-work` (tracker).
+When the PRD is ready: hand it to the technical owner, who runs `/leo-idea-to-prd` (page and decisions) and then `/leo-prd-to-tracker-work` (tracker).

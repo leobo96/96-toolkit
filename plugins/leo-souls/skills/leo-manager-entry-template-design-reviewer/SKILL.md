@@ -1,5 +1,5 @@
 ---
-name: leo-manager-entry-template-agentic-design-reviewer
+name: leo-manager-entry-template-design-reviewer
 description: Use when running adversarial design reviews and critiques (template entry). Design-review hand: runs adversarial design reviews and critiques (rendered and usability lenses; the code lens is run by the code reviewer), scores screens, flows and prototypes with an adversarial stance, and outputs the designer audit reports. Sidecar oversight of the designer work — never downstream, never writes production code.
 allowed-tools: ''
 user-invocable: false

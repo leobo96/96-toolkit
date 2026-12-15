@@ -9,5 +9,8 @@
     "com.nousresearch.hermes": {
       "skills": "skills"
     }
-  }
+  },
+  "skills": [
+    "./skills/"
+  ]
 }

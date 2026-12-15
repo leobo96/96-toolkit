@@ -1,8 +1,8 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
-  "name": "leo-repo-library",
+  "name": "leo-repo-documentation",
   "version": "0.1.0",
-  "description": "Librarian skills catalogue.",
+  "description": "Documentation skills catalogue.",
   "author": { "name": "Leo" },
   "license": "MIT",
   "skills": [

@@ -11,13 +11,13 @@ listed under "Naming issues resolved". Regenerate it when skills are added, rena
 
 | I want to... | Skill |
 |---|---|
-| Turn a product or marketing idea into a PRD | `leo-product-ux-research-idea-to-prd` |
-| Initialise a project's PRODUCT.md context layer | `leo-product-ux-research-init-product-context` |
-| Turn a PRD into tracker work | `leo-product-ux-research-prd-to-tracker-work` |
-| Write one tracker issue (engineer view, then agent context) | `leo-product-ux-research-create-tracker-issue` |
-| Plan product-led growth for a feature | `leo-product-ux-research-plg` |
-| Decide email strategy before building templates | `leo-product-ux-research-email-practices` |
-| Review a PRD (checks, P0 to P3) | `leo-product-ux-research-reviewing` |
+| Turn a product or marketing idea into a PRD | `leo-idea-to-prd` |
+| Initialise a project's PRODUCT.md context layer | `leo-init-product-context` |
+| Turn a PRD into tracker work | `leo-prd-to-tracker-work` |
+| Write one tracker issue (engineer view, then agent context) | `leo-create-tracker-issue` |
+| Plan product-led growth for a feature | `leo-plg` |
+| Decide email strategy before building templates | `leo-email-practices` |
+| Review a PRD (checks, P0 to P3) | `leo-reviewing` |
 
 ## Design
 
@@ -71,14 +71,14 @@ Rough order: preflight, then PR hygiene, then ship, with merge-gate and promote 
 | Commit, branch, rebase, open or merge a PR | `leo-git-flow-release` |
 | Run the pre-PR hygiene gate | `leo-pr-hygiene-gate` |
 | Get an auto-merge / ask / stop verdict | `leo-merge-gate` |
-| Ship a PR (open, gate, merge, clean up) | `leo-agentic-platform-ship` |
-| Open or update a promotion PR | `leo-agentic-platform-promote` |
-| Back-port the base branch into integration | `leo-agentic-platform-backport` |
-| Rebase a conflicting PR onto a new target | `leo-agentic-platform-retarget-branch` |
+| Ship a PR (open, gate, merge, clean up) | `leo-ship` |
+| Open or update a promotion PR | `leo-promote` |
+| Back-port the base branch into integration | `leo-backport` |
+| Rebase a conflicting PR onto a new target | `leo-retarget-branch` |
 | Change a persisted row shape | `leo-persisted-schema-migration` |
 | Remove a CloudFormation export, SST stage ops | `leo-sst-stage-ops` |
 | Wire a new satellite app to the main app | `leo-satellite-app-linking` |
-| Send a fix straight to production | `leo-agentic-platform-hotfix` |
+| Send a fix straight to production | `leo-hotfix` |
 
 ## Operate and support
 
@@ -106,7 +106,7 @@ Rough order: preflight, then PR hygiene, then ship, with merge-gate and promote 
 
 ## Docs and wiki
 
-`leo-docs-governance` (every produced doc saved as a source of truth), `leo-agentic-librarian-curate-wiki`.
+`leo-docs-governance` (every produced doc saved as a source of truth), `leo-curate-wiki`.
 
 ## Maintain the skills system itself (DevEx)
 
@@ -139,5 +139,5 @@ Rough order: preflight, then PR hygiene, then ship, with merge-gate and promote 
   one is `leo-security-pre-launch-sweep`, so the plugin prefix says which lens each covers.
 - The satellite-app skill is `leo-satellite-app-linking`, so it no longer collides with
   `leo-handoff` (a note for a human teammate). Its capability alias `satellite-app-handoff` is unchanged.
-- `leo-agentic-platform-hotfix` lives in `leo-platform` (it was `leo-repo-prod-ops-hotfix`); the `urgent-fix` alias moved with it. <!-- renames-skip -->
+- `leo-hotfix` lives in `leo-platform` (it was `leo-repo-prod-ops-hotfix`); the `urgent-fix` alias moved with it. <!-- renames-skip -->
 - The PRD checks are folded into `leo-product-ux-research-reviewing` (the former `-prd-review` skill is gone).

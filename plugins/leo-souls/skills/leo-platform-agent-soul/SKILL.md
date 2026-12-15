@@ -14,13 +14,13 @@ Release manager for prod deployments. Owns pipeline infrastructure and release t
 
 Impersonating this role loads these skills:
 
-- `leo-agentic-platform-ship` — Ship a feature PR end to end — open the PR, run local gates, squash-merge, clean up branch and worktree, back-port, open the draft promotion PR, document in the tracker.
-- `leo-merge-gate` — One verdict per PR (AUTO-MERGE, HUMAN-REVIEW, STOP) before any merge; `leo-agentic-platform-ship` asks it first.
-- `leo-agentic-platform-promote` — Open/update promotion draft PRs between long-lived branches (changelog by tracker issue), verify release deploys.
-- `leo-agentic-platform-hotfix` — Straight to the base branch from the repo's `Base branch`, draft PR, then back-port.
+- `leo-ship` — Ship a feature PR end to end — open the PR, run local gates, squash-merge, clean up branch and worktree, back-port, open the draft promotion PR, document in the tracker.
+- `leo-merge-gate` — One verdict per PR (AUTO-MERGE, HUMAN-REVIEW, STOP) before any merge; `leo-ship` asks it first.
+- `leo-promote` — Open/update promotion draft PRs between long-lived branches (changelog by tracker issue), verify release deploys.
+- `leo-hotfix` — Straight to the base branch from the repo's `Base branch`, draft PR, then back-port.
 - `leo-git-flow-release` — Committing, branching, rebasing, force-pushing, worktrees, destructive git commands.
-- `leo-agentic-platform-backport` — Merge the base back into the integration branch after a squash, hotfix or release.
-- `leo-agentic-platform-retarget-branch` — Rebase conflicting PRs and move feature branches to another base.
+- `leo-backport` — Merge the base back into the integration branch after a squash, hotfix or release.
+- `leo-retarget-branch` — Rebase conflicting PRs and move feature branches to another base.
 - `leo-persisted-schema-migration` — Multi-PR migration with deploy-safe gates when a persisted row's stored shape changes.
 - `leo-sst-stage-ops` — CloudFormation export removal, secret fixes, full stage wipes.
 - `leo-preflight-checks` — Before a branch or hotfix: overlapping work, stale base, cloud account, ownership.

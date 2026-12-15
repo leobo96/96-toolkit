@@ -71,8 +71,8 @@
       "version": "0.1.0"
     },
     {
-      "name": "leo-repo-library",
-      "source": "./plugins/leo-repo-library",
+      "name": "leo-repo-documentation",
+      "source": "./plugins/leo-repo-documentation",
       "description": "Librarian skills catalogue: docs governance, curate-wiki, wiki guidelines.",
       "version": "0.1.0"
     },

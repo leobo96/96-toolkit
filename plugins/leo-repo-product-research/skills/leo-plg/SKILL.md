@@ -1,5 +1,5 @@
 ---
-name: leo-product-ux-research-plg
+name: leo-plg
 description: Use when planning or reviewing product-led growth for a feature - design a PLG strategy from an issue, or audit an implementation against PLG principles.
 user-invocable: false
 ---

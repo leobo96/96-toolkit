@@ -1,15 +1,15 @@
 ---
-name: leo-product-ux-research-idea-to-prd
+name: leo-idea-to-prd
 description: Use when a marketing or product idea (campaign, offer, pricing, new flow) has to become a spec and a PRD page with a decisions tab, or when new input arrives for a feature that already has one. Product thinking only, never the tracker.
 allowed-tools: ''
 user-invocable: false
 ---
 
-# leo-product-ux-research-idea-to-prd: from a marketing idea to decided specs
+# leo-idea-to-prd: from a marketing idea to decided specs
 
 One **PRD page** (a claude.ai artifact: document tab + decisions tab with a shared database) is the source of truth for a feature. This skill builds and evolves it: spec, code grounding, research, decisions. Every run moves the feature forward from where it is: a rerun reads the current state, applies the new input, and skips every stage that has nothing new.
 
-**This skill never touches the tracker**: no reads, no writes, no project or issue links. Turning the page into milestones and issues is `leo-product-ux-research-prd-to-tracker-work`, run after this skill whenever the page version changes.
+**This skill never touches the tracker**: no reads, no writes, no project or issue links. Turning the page into milestones and issues is `leo-prd-to-tracker-work`, run after this skill whenever the page version changes.
 
 Product work, done by the main session (not coders). Page text in the repo's `Issue language` (else English); this skill in English. Keys come from the repo's vocabulary (the `repo-vocabulary` dependency): `Domains` (domain rules to respect), `Issue language`.
 
@@ -28,7 +28,7 @@ Product work, done by the main session (not coders). Page text in the repo's `Is
 | 4 Page | page version matches the last decisions | any input or decision changed it |
 | 5 Decisions | no open card owned by the person running | open cards they own, or a conflict |
 | 6 Communication | owners of open cards were asked | new cards for someone else |
-| 7 Handoff | the runner knows to run `leo-product-ux-research-prd-to-tracker-work` | the page version changed in this run |
+| 7 Handoff | the runner knows to run `leo-prd-to-tracker-work` | the page version changed in this run |
 
 ## 1. Spec (new features only)
 
@@ -61,7 +61,7 @@ Read `references/decide.md` before working on this topic.
 
 ## 7. Handoff
 
-End every run that changed the page with one line: the new page version, what changed, and "run `/leo-product-ux-research-prd-to-tracker-work <page link>` to update the tracker". This skill stops there.
+End every run that changed the page with one line: the new page version, what changed, and "run `/leo-prd-to-tracker-work <page link>` to update the tracker". This skill stops there.
 
 ## Artifact mechanics that bite
 

@@ -48,7 +48,7 @@ Each entry is verified at its own commit. An entry whose paths changed since the
 
 - **What:** 19 commands only the user can invoke: ship, promote, hotfix, backport, retarget, triage, add rule, add skills, init product, init design and more.
 - **Surfaces:** `/leo-*` slash commands.
-- **Backend:** `plugins/leo-repo-administration/commands/<name>/SKILL.md`; each sets `disable-model-invocation: true` and mostly aliases a skill in another plugin (`leo-ship` is `leo-agentic-platform-ship`).
+- **Backend:** `plugins/leo-repo-administration/commands/<name>/SKILL.md`; each sets `disable-model-invocation: true` and mostly aliases a skill in another plugin (`leo-ship` is `leo-ship`).
 - **Specs:** `plugins/leo-repo-administration/commands/<name>/eval`, `tests/cases/14-add-rule.sh`, `tests/cases/20-docs-list-every-skill.sh`.
 - **Terms:** alias: a command that only points to the skill holding the rules.
 - **Entry points:** `plugins/leo-repo-administration/commands/leo-ship/SKILL.md`, `plugins/leo-repo-administration/commands/leo-hotfix/SKILL.md`.
@@ -77,7 +77,7 @@ Each entry is verified at its own commit. An entry whose paths changed since the
 - **What:** the release manager: ship PRs, promotion, git-flow release, backport, retarget, schema migration, SST stage ops.
 - **Backend:** `plugins/leo-agentic-platform/agents/leo-platform.md`, `plugins/leo-agentic-platform/skills/*` (12 skills).
 - **Specs:** `plugins/leo-agentic-platform/evals`.
-- **Entry points:** `plugins/leo-agentic-platform/agents/leo-platform.md`, `plugins/leo-agentic-platform/skills/leo-agentic-platform-ship/SKILL.md`.
+- **Entry points:** `plugins/leo-agentic-platform/agents/leo-platform.md`, `plugins/leo-agentic-platform/skills/leo-ship/SKILL.md`.
 - **Verified:** 61ff795d · 2026-12-08 · confidence medium
 
 ## Product operations
@@ -86,7 +86,7 @@ Each entry is verified at its own commit. An entry whose paths changed since the
 - **Backend:** `plugins/leo-repo-prod-ops/skills/*` (6 skills).
 - **Integrations:** Sentry, Dependabot, the support inbox.
 - **Terms:** umbrella PR: one PR with one sub-PR per fix; hotfix: a fix branched from the Base branch, needs an `Integration branch` key.
-- **Entry points:** `plugins/leo-repo-prod-ops/skills/leo-prod-error-triage/SKILL.md`, `plugins/leo-agentic-platform/skills/leo-agentic-platform-hotfix/SKILL.md`.
+- **Entry points:** `plugins/leo-repo-prod-ops/skills/leo-prod-error-triage/SKILL.md`, `plugins/leo-agentic-platform/skills/leo-hotfix/SKILL.md`.
 - **Verified:** 61ff795d · 2026-12-08 · confidence medium
 
 ## QA and security sign-off
@@ -109,11 +109,11 @@ Each entry is verified at its own commit. An entry whose paths changed since the
 
 - **What:** every produced doc is saved under `docs/raw_sources/` as the source of truth; the wiki in `docs/wiki/` is curated from it, one approved page at a time, with a browser viewer.
 - **Surfaces:** `docs/wiki/index.html`, opened straight from disk; generated with the pages embedded.
-- **Backend:** `plugins/leo-agentic-librarian/skills/leo-docs-governance`, `plugins/leo-agentic-librarian/skills/leo-agentic-librarian-curate-wiki` (viewer template `assets/wiki-spa.html`, build script `scripts/leo-build-wiki-viewer.py` inside that skill, steps in `references/wiki-spa.md`).
+- **Backend:** `plugins/leo-agentic-librarian/skills/leo-docs-governance`, `plugins/leo-agentic-librarian/skills/leo-curate-wiki` (viewer template `assets/wiki-spa.html`, build script `scripts/leo-build-wiki-viewer.py` inside that skill, steps in `references/wiki-spa.md`).
 - **Data:** `docs/raw_sources/*`, `docs/wiki/*`, the `Wiki ...` keys in `.claude/repo-values.json`.
-- **Specs:** `plugins/leo-agentic-librarian/skills/leo-agentic-librarian-curate-wiki/eval`.
+- **Specs:** `plugins/leo-agentic-librarian/skills/leo-curate-wiki/eval`.
 - **Terms:** raw source: an append-only human doc the wiki reads; curated page: a wiki article written only after approval.
-- **Entry points:** `plugins/leo-agentic-librarian/skills/leo-docs-governance/SKILL.md`, `plugins/leo-agentic-librarian/skills/leo-agentic-librarian-curate-wiki/SKILL.md`.
+- **Entry points:** `plugins/leo-agentic-librarian/skills/leo-docs-governance/SKILL.md`, `plugins/leo-agentic-librarian/skills/leo-curate-wiki/SKILL.md`.
 - **Verified:** 5103afb8 (uncommitted changes on top) · 2026-12-08 · confidence high
 
 ## Soft skills

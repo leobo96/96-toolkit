@@ -1,5 +1,5 @@
 ---
-name: leo-manager-entry-template-agentic-design
+name: leo-manager-entry-template-design
 description: Use when designing canvas specs, UI motion, prototypes, journeys and UX rules (template entry). Designer hand: owns UI design work end to end. Designs in canvas first. Outputs leo-template-agentic-design documents for the coder to implement; every output is audited by the design reviewer.
 allowed-tools: ''
 user-invocable: false

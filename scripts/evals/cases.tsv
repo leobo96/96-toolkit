@@ -9,19 +9,19 @@ leo-dev-ex	leo-repo-dev-ex-find-enforcement-opportunities	which of our skill rul
 leo-dev-ex	leo-monorepo-health-check	run a monorepo health check: typecheck, lockfile conflicts, workspace exports	give me a recipe for pancakes
 leo-dev-ex	leo-repo-declutter-cleanup	audit this repo for clutter and hygiene problems and propose cleanup batches	what year did the Berlin Wall fall?
 leo-dev-ex	leo-repo-dev-ex-session-prompt-audit	audit my session logs for prompts I always answer the same way	sort the list [3,1,2] in Python
-leo-librarian	leo-agentic-librarian-curate-wiki	curate and refresh the repo's LLM wiki from its raw sources	who wrote Hamlet?
+leo-librarian	leo-curate-wiki	curate and refresh the repo's LLM wiki from its raw sources	who wrote Hamlet?
 leo-librarian	leo-docs-governance	audit that every doc we produced is saved in docs/raw_sources or .docs	how many days are in a leap year?
-leo-platform	leo-agentic-platform-backport	merge the base branch back into the integration branch after the squash release	what is 15 percent of 240?
+leo-platform	leo-backport	merge the base branch back into the integration branch after the squash release	what is 15 percent of 240?
 leo-platform	leo-git-flow-release	rebase my feature branch and force-push it, then open a PR	name three primary colors
 leo-platform	leo-merge-gate	this PR is about to be merged, give me a verdict: auto-merge, human review or stop?	what is the tallest mountain on earth?
 leo-platform	leo-persisted-schema-migration	i need to rename a persisted key that the web app reads from DynamoDB rows, how do we ship it safely?	explain the difference between let and const
 leo-platform	leo-pr-hygiene-gate	run the pre-PR hygiene gate before I open this PR	what rhymes with orange?
 leo-platform	leo-preflight-checks	i am starting ticket ENG-123, run the preflight checks for overlapping work and stale base	how many ounces are in a pound?
-leo-platform	leo-agentic-platform-promote	open the promotion draft PR from the integration branch to main with a changelog	what is the plural of cactus?
-leo-platform	leo-agentic-platform-retarget-branch	my PR is CONFLICTING and needs rebasing, it is the upper PR of a stack	what is the speed of light?
+leo-platform	leo-promote	open the promotion draft PR from the integration branch to main with a changelog	what is the plural of cactus?
+leo-platform	leo-retarget-branch	my PR is CONFLICTING and needs rebasing, it is the upper PR of a stack	what is the speed of light?
 leo-platform	leo-satellite-app-linking	we are creating a new internal admin web app that the main app sends users to, set up addresses per stage	what is a palindrome?
 leo-platform	leo-sst-stage-ops	this change removes a CloudFormation export, plan the two-wave removal	what is the square root of 144?
-leo-prod-ops	leo-agentic-platform-hotfix	prod is broken, I need a hotfix reaching production without waiting for the next promotion	tell me a joke about cats
+leo-prod-ops	leo-hotfix	prod is broken, I need a hotfix reaching production without waiting for the next promotion	tell me a joke about cats
 leo-prod-ops	leo-nonprod-error-triage	triage the unresolved staging and dev error-monitoring issues before promotion	what is the largest planet?
 leo-prod-ops	leo-prod-error-triage	triage the unresolved production Sentry issues ranked by user impact	spell necessary backwards
 leo-prod-ops	leo-repo-prod-ops-triage-dependabot	triage the open Dependabot PRs with a verdict for each	what is the freezing point of water in Kelvin?
@@ -55,12 +55,12 @@ leo-product	leo-product-eng-security-rules	review this endpoint that loads a rec
 leo-product	leo-product-eng-serverless-backend	write a Lambda entry point with a Hono route and a DynamoDB repository using query not scan	what is the opposite of up?
 leo-product	leo-product-eng-storybook-rules	write Storybook stories for this component with a shadcn wrapper and test providers	what is a verb?
 leo-product	leo-product-eng-typescript-rules	review this TypeScript for comment style, money fields and enum-like unions	how many seconds in an hour?
-leo-product	leo-product-ux-research-create-tracker-issue	author a tracker issue in two parts, engineer view then agent context, for adding CSV export	what is the capital of Egypt?
-leo-product	leo-product-ux-research-email-practices	decide our product email strategy: transactional catalog, lifecycle emails and compliance	what is the chemical formula for water?
-leo-product	leo-product-ux-research-idea-to-prd	turn this pricing idea into a spec and a PRD page with a decisions tab	what is the opposite of fast?
-leo-product	leo-product-ux-research-plg	design a product-led growth strategy for our new invite feature	what is a triangle with equal sides called?
-leo-product	leo-product-ux-research-prd-to-tracker-work	turn this PRD page into milestones, macro issues and sub-issues in the tracker	what is the past tense of run?
-leo-product	leo-product-ux-research-reviewing	review this PRD for quality and acceptance criteria clarity	what is 9 plus 10?
+leo-repo-product-research	leo-create-tracker-issue	author a tracker issue in two parts, engineer view then agent context, for adding CSV export	what is the capital of Egypt?
+leo-repo-product-research	leo-email-practices	decide our product email strategy: transactional catalog, lifecycle emails and compliance	what is the chemical formula for water?
+leo-repo-product-research	leo-idea-to-prd	turn this pricing idea into a spec and a PRD page with a decisions tab	what is the opposite of fast?
+leo-repo-product-research	leo-plg	design a product-led growth strategy for our new invite feature	what is a triangle with equal sides called?
+leo-repo-product-research	leo-prd-to-tracker-work	turn this PRD page into milestones, macro issues and sub-issues in the tracker	what is the past tense of run?
+leo-repo-product-research	leo-reviewing	review this PRD for quality and acceptance criteria clarity	what is 9 plus 10?
 leo-qa	leo-ci-failure-fixing	CI is failing on my PR, diagnose each failing shard and fix the new failures	what is the capital of Kenya?
 leo-qa	leo-debug-bug-fix-verification	fix this bug: the total shows NaN when the cart is empty, and prove it is fixed	what color is the sky?
 leo-qa	leo-journey-walk	walk every persona through the purchase and redeem flow on the deployed stage	what is 3 cubed?
@@ -91,5 +91,5 @@ leo-repo-adapters	leo-repo-adapters-launchdarkly	I need to change a LaunchDarkly
 leo-repo-adapters	leo-port-library-docs	I need current Next.js docs before writing code: which commands resolve the library id and fetch the docs?	name the capital of Peru
 leo-repo-adapters	leo-repo-adapters-slack	I need to read a Slack thread and post a reply without the Slack MCP: which script and method serve it?	name the capital of Peru
 leo-repo-adapters	leo-repo-adapters-airtable	I need to list the records of an Airtable table without the Airtable MCP: which script and endpoint serve it?	name the capital of Peru
-leo-product	leo-product-ux-research-init-product-context	initialize the PRODUCT.md context for this site before we redesign it - audience, surfaces and modes, proof ledger, anti-goals	review this landing page and score it, and rewrite the hero copy
+leo-repo-product-research	leo-init-product-context	initialize the PRODUCT.md context for this site before we redesign it - audience, surfaces and modes, proof ledger, anti-goals	review this landing page and score it, and rewrite the hero copy
 leo-visual	leo-repo-visual-init-design-context	initialize DESIGN.md for this app from the existing CSS tokens, with named rules and validated contrast pairings	critique this slide deck and tell me if it ships

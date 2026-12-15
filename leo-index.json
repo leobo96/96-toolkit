@@ -30,16 +30,16 @@
       "kind": "role"
     },
     {
+      "name": "leo-repo-documentation",
+      "kind": "library"
+    },
+    {
       "name": "leo-repo-engineering",
       "kind": "library"
     },
     {
       "name": "leo-repo-guard",
       "kind": "enforced"
-    },
-    {
-      "name": "leo-repo-library",
-      "kind": "library"
     },
     {
       "name": "leo-repo-management",
@@ -268,11 +268,11 @@
     {
       "alias": "docs-policy",
       "type": "capability",
-      "plugin": "leo-repo-library",
+      "plugin": "leo-repo-documentation",
       "module_kind": "library",
       "target": "leo-docs-governance",
       "target_kind": "skill",
-      "target_path": "plugins/leo-repo-library/skills/leo-docs-governance/SKILL.md",
+      "target_path": "plugins/leo-repo-documentation/skills/leo-docs-governance/SKILL.md",
       "need": "optional"
     },
     {
@@ -420,9 +420,9 @@
       "type": "knowledge",
       "plugin": "leo-repo-product-research",
       "module_kind": "library",
-      "target": "leo-product-ux-research-init-product-context",
+      "target": "leo-init-product-context",
       "target_kind": "skill",
-      "target_path": "plugins/leo-repo-product-research/skills/leo-product-ux-research-init-product-context/SKILL.md",
+      "target_path": "plugins/leo-repo-product-research/skills/leo-init-product-context/SKILL.md",
       "need": "optional"
     },
     {
@@ -808,21 +808,21 @@
     {
       "alias": "wiki-curation",
       "type": "capability",
-      "plugin": "leo-repo-library",
+      "plugin": "leo-repo-administration",
       "module_kind": "library",
-      "target": "leo-agentic-librarian-curate-wiki",
-      "target_kind": "skill",
-      "target_path": "plugins/leo-repo-library/skills/leo-agentic-librarian-curate-wiki/SKILL.md",
+      "target": "leo-curate-wiki",
+      "target_kind": "command",
+      "target_path": "plugins/leo-repo-administration/commands/leo-curate-wiki/SKILL.md",
       "need": "optional"
     },
     {
       "alias": "wiki-guidelines",
       "type": "knowledge",
-      "plugin": "leo-repo-library",
+      "plugin": "leo-repo-documentation",
       "module_kind": "library",
       "target": "leo-wiki-guidelines",
       "target_kind": "skill",
-      "target_path": "plugins/leo-repo-library/skills/leo-wiki-guidelines/SKILL.md",
+      "target_path": "plugins/leo-repo-documentation/skills/leo-wiki-guidelines/SKILL.md",
       "need": "optional"
     }
   ],
@@ -899,21 +899,21 @@
     },
     {
       "name": "leo-backport",
-      "description": "Use when the base branch must be merged back into the integration branch — alias for the `leo-agentic-platform-backport` skill; see that skill for full rules, steps and output.",
+      "description": "Use when the base branch must be merged back into the integration branch — alias for the `leo-backport` skill; see that skill for full rules, steps and output.",
       "plugin": "leo-repo-administration",
       "kind": "skill",
       "path": "plugins/leo-repo-administration/skills/leo-backport/SKILL.md"
     },
     {
       "name": "leo-create-tracker-issue",
-      "description": "Use when authoring a tracker issue in two parts (engineer view, then agent context) — alias for the `leo-product-ux-research-create-tracker-issue` skill; see that skill for full rules, steps and output.",
+      "description": "Use when authoring a tracker issue in two parts (engineer view, then agent context) — the `leo-create-tracker-issue` skill in `leo-repo-product-research`; see that skill for full rules, steps and output.",
       "plugin": "leo-repo-administration",
       "kind": "skill",
       "path": "plugins/leo-repo-administration/skills/leo-create-tracker-issue/SKILL.md"
     },
     {
       "name": "leo-curate-wiki",
-      "description": "Use when asked to curate or refresh a repo's LLM wiki from its raw sources — alias for the `leo-agentic-librarian-curate-wiki` skill; see that skill for full rules, steps and output.",
+      "description": "Use when asked to curate or refresh a repo's LLM wiki from its raw sources — alias for the `leo-curate-wiki` skill; see that skill for full rules, steps and output.",
       "plugin": "leo-repo-administration",
       "kind": "skill",
       "path": "plugins/leo-repo-administration/skills/leo-curate-wiki/SKILL.md"
@@ -934,14 +934,14 @@
     },
     {
       "name": "leo-hotfix",
-      "description": "Use when a fix must reach production without waiting for the next integration-to-base promotion — alias for the `leo-agentic-platform-hotfix` skill; see that skill for full rules, steps and output.",
+      "description": "Use when a fix must reach production without waiting for the next integration-to-base promotion — alias for the `leo-hotfix` skill; see that skill for full rules, steps and output.",
       "plugin": "leo-repo-administration",
       "kind": "skill",
       "path": "plugins/leo-repo-administration/skills/leo-hotfix/SKILL.md"
     },
     {
       "name": "leo-init-product",
-      "description": "Use when initializing or updating a project's PRODUCT.md context layer — alias for the `leo-product-ux-research-init-product-context` skill; see that skill for full rules, steps and output.",
+      "description": "Use when initializing or updating a project's PRODUCT.md context layer — the `leo-init-product-context` skill in `leo-repo-product-research`; see that skill for full rules, steps and output.",
       "plugin": "leo-repo-administration",
       "kind": "skill",
       "path": "plugins/leo-repo-administration/skills/leo-init-product/SKILL.md"
@@ -955,14 +955,14 @@
     },
     {
       "name": "leo-promote",
-      "description": "Use when opening or updating a promotion draft PR between long-lived branches — alias for the `leo-agentic-platform-promote` skill; see that skill for full rules, steps and output.",
+      "description": "Use when opening or updating a promotion draft PR between long-lived branches — alias for the `leo-promote` skill; see that skill for full rules, steps and output.",
       "plugin": "leo-repo-administration",
       "kind": "skill",
       "path": "plugins/leo-repo-administration/skills/leo-promote/SKILL.md"
     },
     {
       "name": "leo-retarget-branch",
-      "description": "Use when a PR is CONFLICTING and must be rebased, or when a feature branch and its PR must move to another base — alias for the `leo-agentic-platform-retarget-branch` skill; see that skill for full rules, steps and output.",
+      "description": "Use when a PR is CONFLICTING and must be rebased, or when a feature branch and its PR must move to another base — alias for the `leo-retarget-branch` skill; see that skill for full rules, steps and output.",
       "plugin": "leo-repo-administration",
       "kind": "skill",
       "path": "plugins/leo-repo-administration/skills/leo-retarget-branch/SKILL.md"
@@ -976,7 +976,7 @@
     },
     {
       "name": "leo-ship",
-      "description": "Use when asked to ship or merge and clean up a PR — alias for the `leo-agentic-platform-ship` skill; see that skill for full rules, steps and output.",
+      "description": "Use when asked to ship or merge and clean up a PR — alias for the `leo-ship` skill; see that skill for full rules, steps and output.",
       "plugin": "leo-repo-administration",
       "kind": "skill",
       "path": "plugins/leo-repo-administration/skills/leo-ship/SKILL.md"
@@ -1039,21 +1039,21 @@
     },
     {
       "name": "leo-backport",
-      "description": "Use when the base branch must be merged back into the integration branch — alias for the `leo-agentic-platform-backport` skill; see that skill for full rules, steps and output.",
+      "description": "Use when the base branch must be merged back into the integration branch — alias for the `leo-backport` skill; see that skill for full rules, steps and output.",
       "plugin": "leo-repo-administration",
       "kind": "command",
       "path": "plugins/leo-repo-administration/commands/leo-backport/SKILL.md"
     },
     {
       "name": "leo-create-tracker-issue",
-      "description": "Use when authoring a tracker issue in two parts (engineer view, then agent context) — alias for the `leo-product-ux-research-create-tracker-issue` skill; see that skill for full rules, steps and output.",
+      "description": "Use when authoring a tracker issue in two parts (engineer view, then agent context) — the `leo-create-tracker-issue` skill in `leo-repo-product-research`; see that skill for full rules, steps and output.",
       "plugin": "leo-repo-administration",
       "kind": "command",
       "path": "plugins/leo-repo-administration/commands/leo-create-tracker-issue/SKILL.md"
     },
     {
       "name": "leo-curate-wiki",
-      "description": "Use when asked to curate or refresh a repo's LLM wiki from its raw sources — alias for the `leo-agentic-librarian-curate-wiki` skill; see that skill for full rules, steps and output.",
+      "description": "Use when asked to curate or refresh a repo's LLM wiki from its raw sources — alias for the `leo-curate-wiki` skill; see that skill for full rules, steps and output.",
       "plugin": "leo-repo-administration",
       "kind": "command",
       "path": "plugins/leo-repo-administration/commands/leo-curate-wiki/SKILL.md"
@@ -1074,28 +1074,28 @@
     },
     {
       "name": "leo-hotfix",
-      "description": "Use when a fix must reach production without waiting for the next integration-to-base promotion — alias for the `leo-agentic-platform-hotfix` skill; see that skill for full rules, steps and output.",
+      "description": "Use when a fix must reach production without waiting for the next integration-to-base promotion — alias for the `leo-hotfix` skill; see that skill for full rules, steps and output.",
       "plugin": "leo-repo-administration",
       "kind": "command",
       "path": "plugins/leo-repo-administration/commands/leo-hotfix/SKILL.md"
     },
     {
       "name": "leo-init-product",
-      "description": "Use when initializing or updating a project's PRODUCT.md context layer — alias for the `leo-product-ux-research-init-product-context` skill; see that skill for full rules, steps and output.",
+      "description": "Use when initializing or updating a project's PRODUCT.md context layer — the `leo-init-product-context` skill in `leo-repo-product-research`; see that skill for full rules, steps and output.",
       "plugin": "leo-repo-administration",
       "kind": "command",
       "path": "plugins/leo-repo-administration/commands/leo-init-product/SKILL.md"
     },
     {
       "name": "leo-promote",
-      "description": "Use when opening or updating a promotion draft PR between long-lived branches — alias for the `leo-agentic-platform-promote` skill; see that skill for full rules, steps and output.",
+      "description": "Use when opening or updating a promotion draft PR between long-lived branches — alias for the `leo-promote` skill; see that skill for full rules, steps and output.",
       "plugin": "leo-repo-administration",
       "kind": "command",
       "path": "plugins/leo-repo-administration/commands/leo-promote/SKILL.md"
     },
     {
       "name": "leo-retarget-branch",
-      "description": "Use when a PR is CONFLICTING and must be rebased, or when a feature branch and its PR must move to another base — alias for the `leo-agentic-platform-retarget-branch` skill; see that skill for full rules, steps and output.",
+      "description": "Use when a PR is CONFLICTING and must be rebased, or when a feature branch and its PR must move to another base — alias for the `leo-retarget-branch` skill; see that skill for full rules, steps and output.",
       "plugin": "leo-repo-administration",
       "kind": "command",
       "path": "plugins/leo-repo-administration/commands/leo-retarget-branch/SKILL.md"
@@ -1109,7 +1109,7 @@
     },
     {
       "name": "leo-ship",
-      "description": "Use when asked to ship or merge and clean up a PR — alias for the `leo-agentic-platform-ship` skill; see that skill for full rules, steps and output.",
+      "description": "Use when asked to ship or merge and clean up a PR — alias for the `leo-ship` skill; see that skill for full rules, steps and output.",
       "plugin": "leo-repo-administration",
       "kind": "command",
       "path": "plugins/leo-repo-administration/commands/leo-ship/SKILL.md"
@@ -1234,6 +1234,27 @@
       "path": "plugins/leo-repo-dev-ex/skills/leo-repo-dev-ex-session-prompt-audit/SKILL.md"
     },
     {
+      "name": "leo-docs-governance",
+      "description": "Use when auditing that every doc produced is saved in docs/raw_sources/ (committed) or .docs/ (gitignored working docs) as the source of truth, and that the curate-wiki process reads from raw_sources to keep the wiki updated.",
+      "plugin": "leo-repo-documentation",
+      "kind": "skill",
+      "path": "plugins/leo-repo-documentation/skills/leo-docs-governance/SKILL.md"
+    },
+    {
+      "name": "leo-rebuild-wiki",
+      "description": "Use when rebuilding the entire wiki from scratch: rewrite every page from raw sources and agent files, then rebuild the viewer index.html so the wiki opens from disk.",
+      "plugin": "leo-repo-documentation",
+      "kind": "skill",
+      "path": "plugins/leo-repo-documentation/skills/leo-rebuild-wiki/SKILL.md"
+    },
+    {
+      "name": "leo-wiki-guidelines",
+      "description": "Use when writing or reviewing any wiki page: charts are the main way to explain concepts, words serve the chart, and every page follows the page-style reference.",
+      "plugin": "leo-repo-documentation",
+      "kind": "skill",
+      "path": "plugins/leo-repo-documentation/skills/leo-wiki-guidelines/SKILL.md"
+    },
+    {
       "name": "leo-product-eng-app-routing-rules",
       "description": "Use when writing or reviewing routing code - TanStack Router code-based route trees, layout guards, typed navigation and the link wrapper, or Next.js Pages Router pages, query params, auth and navigation callbacks. Pages layer vs framework-agnostic modules.",
       "plugin": "leo-repo-engineering",
@@ -1353,34 +1374,6 @@
       "path": "plugins/leo-repo-engineering/skills/leo-product-eng-zod-schema-rules/SKILL.md"
     },
     {
-      "name": "leo-agentic-librarian-curate-wiki",
-      "description": "Use when asked to curate or refresh a repo's LLM wiki from its raw sources, reviewing every page and writing each presentation-style slide directly, then reporting a before and after summary. Paths come from the repo's wiki keys.",
-      "plugin": "leo-repo-library",
-      "kind": "skill",
-      "path": "plugins/leo-repo-library/skills/leo-agentic-librarian-curate-wiki/SKILL.md"
-    },
-    {
-      "name": "leo-docs-governance",
-      "description": "Use when auditing that every doc produced is saved in docs/raw_sources/ (committed) or .docs/ (gitignored working docs) as the source of truth, and that the curate-wiki process reads from raw_sources to keep the wiki updated.",
-      "plugin": "leo-repo-library",
-      "kind": "skill",
-      "path": "plugins/leo-repo-library/skills/leo-docs-governance/SKILL.md"
-    },
-    {
-      "name": "leo-rebuild-wiki",
-      "description": "Use when rebuilding the entire wiki from scratch: rewrite every page from raw sources and agent files, then rebuild the viewer index.html so the wiki opens from disk.",
-      "plugin": "leo-repo-library",
-      "kind": "skill",
-      "path": "plugins/leo-repo-library/skills/leo-rebuild-wiki/SKILL.md"
-    },
-    {
-      "name": "leo-wiki-guidelines",
-      "description": "Use when writing or reviewing any wiki page: charts are the main way to explain concepts, words serve the chart, and every page follows the page-style reference.",
-      "plugin": "leo-repo-library",
-      "kind": "skill",
-      "path": "plugins/leo-repo-library/skills/leo-wiki-guidelines/SKILL.md"
-    },
-    {
       "name": "leo-agent-behavior-rules",
       "description": "Use when a request is ambiguous or large, when answering or reviewing in chat, spawning subagents, before a costly operation, for anything scheduled, headless or cloud-run, or when weighing adding a skill, rule or always-loaded instruction.",
       "plugin": "leo-repo-management",
@@ -1414,41 +1407,6 @@
       "plugin": "leo-repo-management",
       "kind": "skill",
       "path": "plugins/leo-repo-management/skills/leo-routing/SKILL.md"
-    },
-    {
-      "name": "leo-agentic-platform-backport",
-      "description": "Use when the base branch must be merged back into the integration branch after a squash, a hotfix or a release (a real merge commit, in a temporary worktree). Needs an `Integration branch` key.",
-      "plugin": "leo-repo-platform",
-      "kind": "skill",
-      "path": "plugins/leo-repo-platform/skills/leo-agentic-platform-backport/SKILL.md"
-    },
-    {
-      "name": "leo-agentic-platform-hotfix",
-      "description": "Use when a fix must reach production without waiting for the next integration-to-base promotion, branching from the base branch, opening a draft PR into it and back-porting. Needs an `Integration branch` key.",
-      "plugin": "leo-repo-platform",
-      "kind": "skill",
-      "path": "plugins/leo-repo-platform/skills/leo-agentic-platform-hotfix/SKILL.md"
-    },
-    {
-      "name": "leo-agentic-platform-promote",
-      "description": "Use when opening or updating a promotion draft PR between long-lived branches (changelog by tracker issue), or verifying a release deploy. Needs a `Release branch` or `Integration branch`.",
-      "plugin": "leo-repo-platform",
-      "kind": "skill",
-      "path": "plugins/leo-repo-platform/skills/leo-agentic-platform-promote/SKILL.md"
-    },
-    {
-      "name": "leo-agentic-platform-retarget-branch",
-      "description": "Use when a PR is CONFLICTING and must be rebased (rebasing the lower branch of a stack silently closes the upper PR), or when a feature branch and its PR must move to another base (rebase --onto, retarget). Safe order, recovery and verification.",
-      "plugin": "leo-repo-platform",
-      "kind": "skill",
-      "path": "plugins/leo-repo-platform/skills/leo-agentic-platform-retarget-branch/SKILL.md"
-    },
-    {
-      "name": "leo-agentic-platform-ship",
-      "description": "Use when asked to ship or merge and clean up a PR - opens the PR if none exists, runs the local gates, squash-merges, cleans up branch and worktree, back-ports, opens the draft promotion PR and documents the work in the tracker.",
-      "plugin": "leo-repo-platform",
-      "kind": "skill",
-      "path": "plugins/leo-repo-platform/skills/leo-agentic-platform-ship/SKILL.md"
     },
     {
       "name": "leo-git-flow-release",
@@ -1598,67 +1556,60 @@
       "path": "plugins/leo-repo-product/skills/leo-product-flow-coordination/SKILL.md"
     },
     {
-      "name": "leo-product-ux-research-create-tracker-issue",
+      "name": "leo-create-tracker-issue",
       "description": "Use when authoring a tracker issue in two parts (engineer view, then agent context); tracker, key and language come from the parent issue or the repo's vocabulary, with the tracker's tools reached through the `tracker` dependency.",
       "plugin": "leo-repo-product-research",
       "kind": "skill",
-      "path": "plugins/leo-repo-product-research/skills/leo-product-ux-research-create-tracker-issue/SKILL.md"
+      "path": "plugins/leo-repo-product-research/skills/leo-create-tracker-issue/SKILL.md"
     },
     {
-      "name": "leo-product-ux-research-email-practices",
+      "name": "leo-email-practices",
       "description": "Use when deciding product email strategy before any template is built - which emails to send, the transactional catalog, lifecycle and marketing emails, signup and capture forms, list management and unsubscribes, and legal compliance (CAN-SPAM, GDPR, CASL).",
       "plugin": "leo-repo-product-research",
       "kind": "skill",
-      "path": "plugins/leo-repo-product-research/skills/leo-product-ux-research-email-practices/SKILL.md"
+      "path": "plugins/leo-repo-product-research/skills/leo-email-practices/SKILL.md"
     },
     {
-      "name": "leo-product-ux-research-idea-to-prd",
+      "name": "leo-idea-to-prd",
       "description": "Use when a marketing or product idea (campaign, offer, pricing, new flow) has to become a spec and a PRD page with a decisions tab, or when new input arrives for a feature that already has one. Product thinking only, never the tracker.",
       "plugin": "leo-repo-product-research",
       "kind": "skill",
-      "path": "plugins/leo-repo-product-research/skills/leo-product-ux-research-idea-to-prd/SKILL.md"
+      "path": "plugins/leo-repo-product-research/skills/leo-idea-to-prd/SKILL.md"
     },
     {
-      "name": "leo-product-ux-research-init-product-context",
+      "name": "leo-init-product-context",
       "description": "Use when initializing or updating a project's PRODUCT.md context layer - audience and jobs, surfaces and modes, proof ledger, constraints, anti-goals, success signals - before design or copy work. Not for page review, copywriting, or a feature PRD.",
       "plugin": "leo-repo-product-research",
       "kind": "skill",
-      "path": "plugins/leo-repo-product-research/skills/leo-product-ux-research-init-product-context/SKILL.md"
+      "path": "plugins/leo-repo-product-research/skills/leo-init-product-context/SKILL.md"
     },
     {
-      "name": "leo-product-ux-research-plg",
+      "name": "leo-plg",
       "description": "Use when planning or reviewing product-led growth for a feature - design a PLG strategy from an issue, or audit an implementation against PLG principles.",
       "plugin": "leo-repo-product-research",
       "kind": "skill",
-      "path": "plugins/leo-repo-product-research/skills/leo-product-ux-research-plg/SKILL.md"
+      "path": "plugins/leo-repo-product-research/skills/leo-plg/SKILL.md"
     },
     {
-      "name": "leo-product-ux-research-prd-to-tracker-work",
+      "name": "leo-prd-to-tracker-work",
       "description": "Use when a feature with a PRD page has to become or stay tracker work (milestones, macro issues, sub-issues, triage, due dates), or when the PRD page version changed and the tracker must follow.",
       "plugin": "leo-repo-product-research",
       "kind": "skill",
-      "path": "plugins/leo-repo-product-research/skills/leo-product-ux-research-prd-to-tracker-work/SKILL.md"
+      "path": "plugins/leo-repo-product-research/skills/leo-prd-to-tracker-work/SKILL.md"
     },
     {
-      "name": "leo-product-ux-research-reviewing",
+      "name": "leo-reviewing",
       "description": "Use when reviewing PM output — auditing a PRD page written by leo-ux-researcher (problem statement, success metrics, acceptance criteria, tracker linkage, edge cases) and scoring each finding P0 to P3. Sidecar review of leo-ux-researcher work; reports to the dispatching lead when complete.",
       "plugin": "leo-repo-product-research",
       "kind": "skill",
-      "path": "plugins/leo-repo-product-research/skills/leo-product-ux-research-reviewing/SKILL.md"
+      "path": "plugins/leo-repo-product-research/skills/leo-reviewing/SKILL.md"
     },
     {
-      "name": "leo-product-ux-research-site-ui-refresh",
+      "name": "leo-site-ui-refresh",
       "description": "Use when refreshing the site UI per DESIGN.md tokens.",
       "plugin": "leo-repo-product-research",
       "kind": "skill",
-      "path": "plugins/leo-repo-product-research/skills/leo-product-ux-research-site-ui-refresh/SKILL.md"
-    },
-    {
-      "name": "leo-ux-researcher",
-      "description": "Use when product scope or user-research insight is needed.",
-      "plugin": "leo-repo-product-research",
-      "kind": "skill",
-      "path": "plugins/leo-repo-product-research/skills/leo-ux-researcher/SKILL.md"
+      "path": "plugins/leo-repo-product-research/skills/leo-site-ui-refresh/SKILL.md"
     },
     {
       "name": "leo-ci-failure-fixing",
@@ -2081,18 +2032,18 @@
       "path": "plugins/leo-souls/skills/leo-manager-entry-agent-soul/SKILL.md"
     },
     {
-      "name": "leo-manager-entry-template-agentic-design",
+      "name": "leo-manager-entry-template-design",
       "description": "Use when designing canvas specs, UI motion, prototypes, journeys and UX rules (template entry). Designer hand: owns UI design work end to end. Designs in canvas first. Outputs leo-template-agentic-design documents for the coder to implement; every output is audited by the design reviewer.",
       "plugin": "leo-souls",
       "kind": "skill",
-      "path": "plugins/leo-souls/skills/leo-manager-entry-template-agentic-design/SKILL.md"
+      "path": "plugins/leo-souls/skills/leo-manager-entry-template-design/SKILL.md"
     },
     {
-      "name": "leo-manager-entry-template-agentic-design-reviewer",
+      "name": "leo-manager-entry-template-design-reviewer",
       "description": "Use when running adversarial design reviews and critiques (template entry). Design-review hand: runs adversarial design reviews and critiques (rendered and usability lenses; the code lens is run by the code reviewer), scores screens, flows and prototypes with an adversarial stance, and outputs the designer audit reports. Sidecar oversight of the designer work — never downstream, never writes production code.",
       "plugin": "leo-souls",
       "kind": "skill",
-      "path": "plugins/leo-souls/skills/leo-manager-entry-template-agentic-design-reviewer/SKILL.md"
+      "path": "plugins/leo-souls/skills/leo-manager-entry-template-design-reviewer/SKILL.md"
     },
     {
       "name": "leo-platform-agent-soul",
@@ -2149,6 +2100,13 @@
       "plugin": "leo-souls",
       "kind": "skill",
       "path": "plugins/leo-souls/skills/leo-ui-design-reviewer-soul/SKILL.md"
+    },
+    {
+      "name": "leo-ux-researcher-agent-soul",
+      "description": "Use when product scope or user-research insight is needed — decides scope, priorities and trade-offs, gathers user evidence, and hands implementation and design work to the lead that dispatched it.",
+      "plugin": "leo-souls",
+      "kind": "skill",
+      "path": "plugins/leo-souls/skills/leo-ux-researcher-agent-soul/SKILL.md"
     },
     {
       "name": "leo-visual-designer-visual-design-builder-agent-soul",

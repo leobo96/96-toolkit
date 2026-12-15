@@ -30,7 +30,7 @@ A skill's description and body should concern its plugin's role. E.g., an i18n/g
 An agent should primarily reference skills from its own role (plus soft skills). A PM agent referencing platform git-flow skills, or a QA agent referencing eng routing rules, suggests a misplaced skill.
 
 ### 4. Command → skill alias mismatch
-Alias commands under `plugins/leo-admin-commands/commands/` are thin wrappers for skills. Check each wraps the right skill (e.g., `leo-backport` command wraps `leo-agentic-platform-backport` skill).
+Alias commands under `plugins/leo-admin-commands/commands/` are thin wrappers for skills. Check each wraps the right skill (e.g., `leo-backport` command wraps `leo-backport` skill).
 
 ## Execution steps
 

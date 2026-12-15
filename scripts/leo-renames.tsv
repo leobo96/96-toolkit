@@ -153,7 +153,7 @@ skill	leo-soft-skills-manager-onboard	leo-agentic-manager-entry-manager-onboard	
 skill	leo-soft-skills-manager-playbook	leo-ctpo-manager-playbook	word
 skill	leo-product-eng-pre-launch-sweep	leo-agentic-qa-pre-launch-sweep	word
 skill	leo-platform-satellite-app-handoff	leo-agentic-platform-satellite-app-linking	word
-skill	leo-repo-prod-ops-hotfix	leo-agentic-platform-hotfix	word
+skill	leo-repo-prod-ops-hotfix	leo-hotfix	word
 skill	leo-shared-handoff	leo-repo-shared-handoff	word
 skill	leo-shared-write-team-messages	leo-repo-shared-write-team-messages	word
 skill	leo-shared-create-slides-artifact	leo-repo-shared-create-slides-artifact	word
@@ -180,7 +180,6 @@ skill	leo-agentic-manager-product-pm-init-product-context	leo-agentic-manager-pr
 skill	leo-agentic-manager-product-pm-plg	leo-agentic-manager-product-product-ux-research-plg	word
 skill	leo-agentic-manager-product-pm-prd-to-tracker-work	leo-agentic-manager-product-product-ux-research-prd-to-tracker-work	word
 skill	leo-agentic-manager-product-pm-reviewer	leo-agentic-manager-product-product-ux-research-reviewer	word
-skill	leo-site-ui-refresh	leo-agentic-manager-product-product-ux-research-site-ui-refresh	word
 
 skill	leo-agentic-librarian-builder	leo-librarian-builder	word
 skill	leo-agentic-librarian-builder-agent-soul	leo-librarian-builder-agent-soul	word
@@ -201,8 +200,8 @@ skill	leo-agentic-manager-entry-port-library-docs	leo-port-library-docs	word
 skill	leo-agentic-manager-entry-port-support-inbox	leo-port-support-inbox	word
 skill	leo-agentic-manager-entry-port-tracker	leo-port-tracker	word
 skill	leo-agentic-manager-entry-port-vocabulary	leo-port-vocabulary	word
-skill	leo-agentic-manager-entry-template-agentic-design	leo-manager-entry-template-agentic-design	word
-skill	leo-agentic-manager-entry-template-agentic-design-reviewer	leo-manager-entry-template-agentic-design-reviewer	word
+skill	leo-agentic-manager-entry-template-agentic-design	leo-manager-entry-template-design	word
+skill	leo-agentic-manager-entry-template-agentic-design-reviewer	leo-manager-entry-template-design-reviewer	word
 skill	leo-agentic-manager-entry-use-case-add-content	leo-use-case-add-content	word
 skill	leo-agentic-manager-entry-use-case-bugfix	leo-use-case-bugfix	word
 skill	leo-agentic-manager-entry-use-case-create-feature	leo-use-case-create-feature	word

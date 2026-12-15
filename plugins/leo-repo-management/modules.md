@@ -77,11 +77,11 @@ Session and tool hooks, workflow guards and Biome lint plugins. No skills, no ag
 
 Depends on: none (independent)
 
-## `leo-repo-library` (library)
+## `leo-repo-documentation` (library)
 
-Librarian skills: docs governance — every doc produced is saved in docs/raw_sources/ as the source of truth, and the curate-wiki process reads from raw_sources to keep the wiki updated. Builder/reviewer split: the builder drafts docs from raw sources, the reviewer audits them against governance rules.
+Documentation skills: docs governance — every doc produced is saved in docs/raw_sources/ as the source of truth, and the curate-wiki process reads from raw_sources to keep the wiki updated. Builder/reviewer split: the builder drafts docs from raw sources, the reviewer audits them against governance rules.
 
-- skill `leo-agentic-librarian-curate-wiki`
+- skill `leo-curate-wiki`
 - skill `leo-docs-governance`
 
 Depends on: none
@@ -90,17 +90,17 @@ Depends on: none
 
 Platform and release skills: SST stage ops, cloud infrastructure management, ship PRs, promotion PRs, git flow release, back-port, retarget branch, persisted schema migration — platform/release manager for prod deployments.
 
-- skill `leo-agentic-platform-backport`
+- skill `leo-backport`
 - skill `leo-git-flow-release`
-- skill `leo-agentic-platform-hotfix`
+- skill `leo-hotfix`
 - skill `leo-merge-gate`
 - skill `leo-persisted-schema-migration`
 - skill `leo-pr-hygiene-gate`
 - skill `leo-preflight-checks`
-- skill `leo-agentic-platform-promote`
-- skill `leo-agentic-platform-retarget-branch`
+- skill `leo-promote`
+- skill `leo-retarget-branch`
 - skill `leo-satellite-app-linking`
-- skill `leo-agentic-platform-ship`
+- skill `leo-ship`
 - skill `leo-sst-stage-ops`
 
 Depends on: none
@@ -154,17 +154,16 @@ Depends on: none
 
 ## `leo-repo-product-research` (library)
 
-Product research skills catalogue: idea to PRD, PRD to tracker work, tracker issues, PRODUCT.md context, product email practices, PLG, site UI refresh, PRD review, and the leo-ux-researcher persona.
+Product research skills catalogue: idea to PRD, PRD to tracker work, tracker issues, PRODUCT.md context, product email practices, PLG, site UI refresh and PRD review. The `leo-ux-researcher` role is delegated to the `leo-ux-researcher-agent-soul` skill in `leo-souls`.
 
-- skill `leo-product-ux-research-create-tracker-issue`
-- skill `leo-product-ux-research-email-practices`
-- skill `leo-product-ux-research-idea-to-prd`
-- skill `leo-product-ux-research-init-product-context`
-- skill `leo-product-ux-research-plg`
-- skill `leo-product-ux-research-prd-to-tracker-work`
-- skill `leo-product-ux-research-reviewing`
-- skill `leo-product-ux-research-site-ui-refresh`
-- skill `leo-ux-researcher`
+- skill `leo-create-tracker-issue`
+- skill `leo-email-practices`
+- skill `leo-idea-to-prd`
+- skill `leo-init-product-context`
+- skill `leo-plg`
+- skill `leo-prd-to-tracker-work`
+- skill `leo-reviewing`
+- skill `leo-site-ui-refresh`
 
 Depends on: none
 

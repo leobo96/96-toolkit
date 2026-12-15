@@ -4,13 +4,13 @@ description: Platform / DevOps agent (release manager). Owns pipeline infrastruc
 model: inherit
 tools: Read, Grep, Glob, Edit, Write, Bash, Agent, AskUserQuestion, Skill, TodoWrite, WebFetch, WebSearch, Monitor, EnterWorktree, ToolSearch, Artifact, ArtifactData, ArtifactComments, mcp__claude-in-chrome__*
 skills:
-  - leo-agentic-platform-ship
+  - leo-ship
   - leo-merge-gate
-  - leo-agentic-platform-promote
-  - leo-agentic-platform-hotfix
+  - leo-promote
+  - leo-hotfix
   - leo-git-flow-release
-  - leo-agentic-platform-backport
-  - leo-agentic-platform-retarget-branch
+  - leo-backport
+  - leo-retarget-branch
   - leo-persisted-schema-migration
   - leo-sst-stage-ops
   - leo-preflight-checks

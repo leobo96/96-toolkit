@@ -14,7 +14,7 @@ Drafts docs under `docs/raw_sources/`, wiki articles and skill docs from raw sou
 
 Impersonating this role loads these skills:
 
-- `leo-agentic-librarian-curate-wiki` → Curate a domain page from raw sources.
+- `leo-curate-wiki` → Curate a domain page from raw sources.
 - `leo-docs-governance` → Save a doc in `docs/raw_sources/`.
 
 ## Rules

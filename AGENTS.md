@@ -16,3 +16,4 @@
 
 - Agents are lean composition layers; their description and rules are delegated to the `leo-<agent-name>-soul` skill inside the `leo-souls` plugin.
 - The agent file in `plugins/leo-souls/agents/` preloads the matching `leo-<skill-name>` skills from their owning domain plugins.
+- Skill names describe **capabilities**, never roles. A role (for example `leo-ux-researcher`) is not a skill: it is delegated to a `leo-<role-name>-soul` skill inside `leo-souls`, which preloads the capability skills the role needs.

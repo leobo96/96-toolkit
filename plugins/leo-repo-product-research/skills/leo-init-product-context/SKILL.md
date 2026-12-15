@@ -1,5 +1,5 @@
 ---
-name: leo-product-ux-research-init-product-context
+name: leo-init-product-context
 description: Use when initializing or updating a project's PRODUCT.md context layer - audience and jobs, surfaces and modes, proof ledger, constraints, anti-goals, success signals - before design or copy work. Not for page review, copywriting, or a feature PRD.
 allowed-tools: ''
 user-invocable: false

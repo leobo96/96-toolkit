@@ -23,7 +23,7 @@ Wiki viewer: default theme is light (no longer follows OS preference); every lan
 
 ## Unreleased: curate-wiki and rebuild-wiki follow wiki-guidelines
 
-`leo-agentic-librarian-curate-wiki` and `leo-rebuild-wiki` rewritten chart-first: every page that explains a concept, flow, structure or relationship opens with a Mermaid diagram; words serve the chart, never replace it. Both skills follow `leo-wiki-guidelines` (standfirst, sentence case, max ~10 nodes, no `timeline`, index pointers on one line, viewer rebuilt once after all writes).
+`leo-curate-wiki` and `leo-rebuild-wiki` rewritten chart-first: every page that explains a concept, flow, structure or relationship opens with a Mermaid diagram; words serve the chart, never replace it. Both skills follow `leo-wiki-guidelines` (standfirst, sentence case, max ~10 nodes, no `timeline`, index pointers on one line, viewer rebuilt once after all writes).
 
 ## Unreleased: product flow, entry flow with bugfixes to QA, librarian builder/reviewer, architecture as charts
 
@@ -31,7 +31,7 @@ The manager-product now owns a ten-step product flow through the new `leo-produc
 
 The entry flow is use-case driven: a new feature is routed to the manager-product (leo-ux-researcher + flow-coordination skill), then QA, security and documentation. A bugfix instead goes directly to QA (`quality-gate` alias → `leo-agentic-qa`), skipping the manager-product entirely.
 
-`leo-repo-documentation` renamed to `leo-agentic-librarian` with builder (`leo-librarian-builder`) and reviewer (`leo-librarian-reviewer`) agents; common skills (`leo-agentic-librarian-curate-wiki`, `leo-docs-governance`) live in the skills folder.
+`leo-repo-documentation` renamed to `leo-agentic-librarian` with builder (`leo-librarian-builder`) and reviewer (`leo-librarian-reviewer`) agents; common skills (`leo-curate-wiki`, `leo-docs-governance`) live in the skills folder.
 
 ARCHITECTURE.md rewritten with Mermaid charts as the main way to explain concepts; words serve the charts.
 
@@ -49,9 +49,9 @@ Every skill directory across all 15 plugins renamed to follow the `[plugin-name]
 
 ## Unreleased: prod-ops → leo-repo-prod-ops, librarian → leo-agentic-librarian, skill naming convention
 
-`leo-agentic-prod-ops` renamed to `leo-repo-prod-ops`; all its skills renamed to `leo-repo-prod-ops-*` convention. `leo-repo-library` renamed to `leo-agentic-librarian`; all its skills renamed to `leo-agentic-librarian-*`. All eval directories renamed to match skill names. All skills across the repo now follow the `[plugin-name]-[skill-name]` naming convention.
+`leo-agentic-prod-ops` renamed to `leo-repo-prod-ops`; all its skills renamed to `leo-repo-prod-ops-*` convention. `leo-repo-documentation` renamed to `leo-agentic-librarian`; all its skills renamed to `leo-agentic-librarian-*`. All eval directories renamed to match skill names. All skills across the repo now follow the `[plugin-name]-[skill-name]` naming convention.
 
-`leo-repo-prod-ops` keeps agent `leo-product-maintain` and skills `leo-repo-prod-ops-*` (triage, error monitoring, support articles). `leo-agentic-librarian` keeps skills `leo-agentic-librarian-curate-wiki` and `leo-docs-governance`.
+`leo-repo-prod-ops` keeps agent `leo-product-maintain` and skills `leo-repo-prod-ops-*` (triage, error monitoring, support articles). `leo-agentic-librarian` keeps skills `leo-curate-wiki` and `leo-docs-governance`.
 
 Previous entries below.
 ## Unreleased: leo-manager-entry owns the registry (composition root)

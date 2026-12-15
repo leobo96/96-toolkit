@@ -28,7 +28,7 @@ Preconditions and consent boundary.
 ## 1. <step> ... N. <step>   (stop conditions inline)
 ## Report   (the exact output format)
 ```
-Steps stay in `SKILL.md` when they are read linearly; a long or conditional step becomes a heading plus a pointer to `references/<step>.md`, with the step number kept. Examples: `leo-agentic-platform-ship`, `leo-ci-failure-fixing`.
+Steps stay in `SKILL.md` when they are read linearly; a long or conditional step becomes a heading plus a pointer to `references/<step>.md`, with the step number kept. Examples: `leo-ship`, `leo-ci-failure-fixing`.
 
 ## 3. Audit (read-only report)
 ```

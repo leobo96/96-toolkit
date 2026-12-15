@@ -67,11 +67,11 @@ Deleted or emptied: `leo-orchestrator-review`, `leo-orchestrator-plan` (replaced
 | leo-debug-bug-fix-verification | leo-debug-bug-fix-verification |
 | leo-test-architecture-rules | leo-test-architecture-rules |
 | leo-test-suite-audit | leo-test-suite-audit |
-| leo-ship | leo-agentic-platform-ship |
-| leo-promote | leo-agentic-platform-promote |
+| leo-ship | leo-ship |
+| leo-promote | leo-promote |
 | leo-git-flow-release | leo-git-flow-release |
-| leo-backport | leo-agentic-platform-backport |
-| leo-retarget-branch | leo-agentic-platform-retarget-branch |
+| leo-backport | leo-backport |
+| leo-retarget-branch | leo-retarget-branch |
 | leo-persisted-schema-migration | leo-persisted-schema-migration |
 | leo-sst-stage-ops | leo-sst-stage-ops |
 | leo-add-rule | leo-repo-dev-ex-add-skills-to-organization |
@@ -81,7 +81,7 @@ Deleted or emptied: `leo-orchestrator-review`, `leo-orchestrator-plan` (replaced
 | leo-monorepo-health-check | leo-monorepo-health-check |
 | leo-repo-declutter-cleanup | leo-repo-declutter-cleanup |
 | leo-analytics-tracking-audit | leo-analytics-tracking-audit |
-| leo-hotfix | leo-agentic-platform-hotfix |
+| leo-hotfix | leo-hotfix |
 | leo-prod-error-triage | leo-prod-error-triage |
 | leo-nonprod-error-triage | leo-nonprod-error-triage |
 | leo-triage-dependabot | leo-repo-prod-ops-triage-dependabot |

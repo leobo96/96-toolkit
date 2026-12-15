@@ -15,7 +15,7 @@ Audits docs under `docs/raw_sources/` and wiki pages against docs governance —
 Impersonating this role loads these skills:
 
 - `leo-docs-governance` → Audit where docs live; audit a skill doc against its references.
-- `leo-agentic-librarian-curate-wiki` → Audit a curated page against raw sources.
+- `leo-curate-wiki` → Audit a curated page against raw sources.
 
 ## Rules
 
