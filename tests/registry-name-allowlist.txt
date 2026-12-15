@@ -28,3 +28,5 @@ plugins/leo-repo-shared/skills/leo-agentic-manager-entry-manager-onboard/scripts
 plugins/leo-repo-shared/skills/leo-agentic-manager-entry-manager-onboard/scripts/test-resolve.sh|leo-agentic-manager-entry
 plugins/leo-repo-shared/skills/leo-repo-management-assign-issue/SKILL.md|leo-agentic-manager-entry
 plugins/leo-repo-shared/skills/leo-repo-management-assign-issue/references/role-assignment.md|leo-agentic-manager-entry
+# composition root now lives in leo-template-agentic-manager-entry; the entry shell skill references it
+plugins/leo-agentic-manager-entry/skills/leo-agentic-manager-entry/SKILL.md|leo-template-agentic-manager-entry

@@ -1,11 +1,11 @@
 # sourced by tests/run.sh; uses its helpers and variables
 echo "== registry"
-REG="$SRC/plugins/leo-agentic-manager-entry/registry.md"
+REG="$SRC/plugins/leo-template-agentic-manager-entry/registry.md"
 # prints one problem per line; empty output means every registry row resolves
 registry_problems() {
 python3 - "$SRC" <<'PY'
 import re,glob,os,sys
-src=sys.argv[1]; reg=src+'/plugins/leo-agentic-manager-entry/registry.md'
+src=sys.argv[1]; reg=src+'/plugins/leo-template-agentic-manager-entry/registry.md'
 if not os.path.isfile(reg): print("registry.md missing"); sys.exit()
 def target_ok(p,n):
     base=f'{src}/plugins/{p}'
@@ -19,7 +19,7 @@ for l in open(reg):
         rows[a]=(t,p,n.strip('`'),need)
 # module kinds are declared once, in the modules.md headings
 kinds={}
-mod=src+'/plugins/leo-agentic-manager-entry/modules.md'
+mod=src+'/plugins/leo-template-agentic-manager-entry/modules.md'
 for l in open(mod):
     m=re.match(r'## `(leo-[a-z-]+)` \((role|library|enforced)\)',l)
     if m: kinds[m.group(1)]=m.group(2)

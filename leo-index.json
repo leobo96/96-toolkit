@@ -3,8 +3,8 @@
     "generated_by": "scripts/leo-build-index.py",
     "do_not_edit": true,
     "sources": [
-      "plugins/leo-agentic-manager-entry/registry.md",
-      "plugins/leo-agentic-manager-entry/modules.md",
+      "plugins/leo-template-agentic-manager-entry/registry.md",
+      "plugins/leo-template-agentic-manager-entry/modules.md",
       "plugins/*/skills/*/SKILL.md",
       "plugins/*/commands/*/SKILL.md",
       "plugins/*/agents/*.md"
