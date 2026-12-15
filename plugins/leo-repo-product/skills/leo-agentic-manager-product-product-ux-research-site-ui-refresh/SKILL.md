@@ -35,8 +35,7 @@ orchestrator, not straight to code:
 1. **Product decision (leo-ux-researcher):** scope the refresh — which surfaces
    change, what trade-offs (e.g. focus rings vs. visual minimalism), whether a
    PRD/tracker issue is needed. Decided before any code is written.
-2. **Design (designer, routed via the lead):** canvas spec / visual spec per
-   DESIGN.md tokens, approved by the design reviewer.
+2. **Design (designer, routed via the lead):** canvas spec / visual spec per DESIGN.md tokens, approved by the design reviewer. The designer's DESIGN.md output is reported as the canvas artifact through OpenDesign — select the claude design system in OpenDesign's Design System surface (daemon at `http://127.0.0.1:52797`) and provide the DESIGN.md as the brief; OpenDesign applies tokens at artifact-generation time.
 3. **Implementation (coder, routed via the lead):** edits to src/styles and
    src/components per this skill's procedure.
 4. **QA sign-off (qa):** typecheck, build, lint, browser verification
