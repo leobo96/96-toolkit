@@ -14,6 +14,8 @@ Input = `$ARGUMENTS` if given, else the findings already in this conversation (e
 
 Umbrella rule: multi-PR work that deploys independently gets one umbrella PR into the Base branch plus sub-PRs. "Ship" on a sub-PR = squash it into the umbrella, with no back-port (when the repo's vocabulary sets an Integration branch). PRs that must deploy in order get `HOLD` and target the Base branch directly.
 
+Enforced at planning: the plan always names ONE umbrella PR and one sub-PR per fix (two or more fixes), listing every fix of the triage, including the ones waiting on a decision (marked held, with the decision it waits on). The agent budget (one coder or none) changes who writes the sub-PRs, never the PR shape: never plan, or build, several fixes as one flat PR on one branch. The plan's ask-user shows the umbrella and its sub-PR rows before any worktree exists.
+
 ## Steps
 
 see `references/triage-sentry-prod-execution.md`.
