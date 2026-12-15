@@ -3,7 +3,23 @@ name: leo-debug-bug-fix-verification
 description: Use when asked to fix or investigate a bug or failing test, to prove something exists, is still used or is gone (a repo-wide search, logs, data), or before claiming work is done, fixed or passing (typecheck, lint, tests, UI checks).
 allowed-tools: ''
 user-invocable: false
+capabilities:
+  inputs:
+  outputs:
+    - name: result
+      type: string
+      description: Result of the skill execution
+  preconditions:
+  effects:
+    - asks_user: false
+      writes_outside: false
+  eval:
+    pass_criteria:
+      - Skill completes without error
+      - Output matches expected format
+    timeout: 60
 ---
+
 
 # Debugging and verification
 

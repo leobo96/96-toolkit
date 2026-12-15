@@ -8,7 +8,7 @@ A rule is **stated** when a skill carries the same rule in prose, **lint-only** 
 
 | Rule | What it flags | Stated in |
 |---|---|---|
-| `leo-handler-deps-repositories-only` | A module handler is injected with repositories only; another module's facts are read-only repos in core/repos; the current time is `now` on  | `../leo-domain-engineering/skills/leo-product-eng-ddd-cqrs-backend/SKILL.md` |
+| `leo-handler-deps-repositories-only` | A module handler is injected with repositories only; another module's facts are read-only repos in core/repos; the current time is `now` on  | `../leo-domain-engineering/skills/leo-product-eng-ddd-cqrs-backend/references/di-and-module-interfaces.md` |
 | `leo-no-arbitrary-tailwind-size` | Arbitrary Tailwind size (e.g. max-w-[560px]); use a named size token. | `../leo-domain-engineering/skills/leo-product-eng-react-component-rules/SKILL.md` |
 | `leo-no-as-cast` | No `as` casts except `as const`; narrow with safeParse or fix the upstream type. | `../leo-domain-engineering/skills/leo-product-eng-typescript-rules/SKILL.md` |
 | `leo-no-bare-use-require-permission` | Bare .use(requirePermission(...)); scope it with a path: .use("/x", ...) and "/x/*". | `../leo-domain-engineering/skills/leo-product-eng-serverless-backend/references/hono-routes.md` |
@@ -42,14 +42,14 @@ A rule is **stated** when a skill carries the same rule in prose, **lint-only** 
 | `leo-no-onclick-navigate` | Navigate with Link href (wrapping Button), not onClick router.push/navigate. | `../leo-domain-engineering/skills/leo-product-eng-app-routing-rules/references/nextjs.md` |
 | `leo-no-original-display-wrapper` | No { original, display } wrapper; use two sibling keys `xxx` + `xxx_in_display_currency`. | `../leo-domain-engineering/skills/leo-product-eng-typescript-rules/SKILL.md` |
 | `leo-no-partial-on-nullable-schema` | .partial() on a Nullable schema half; build the command with Required.extend(unwrapNullable(Nullable).shape). | `../leo-domain-engineering/skills/leo-product-eng-zod-schema-rules/SKILL.md` |
-| `leo-no-process-env-in-core` | No process.env in core/: take the value in through the module factory arguments. | `../leo-domain-engineering/skills/leo-product-eng-ddd-cqrs-backend/SKILL.md` |
-| `leo-no-randomness-in-mutator` | A mutator never mints randomness: generate the id or token in the handler and pass it in; only static create mints its own id. | `../leo-domain-engineering/skills/leo-product-eng-ddd-cqrs-backend/SKILL.md` |
+| `leo-no-process-env-in-core` | No process.env in core/: take the value in through the module factory arguments. | `../leo-domain-engineering/skills/leo-product-eng-ddd-cqrs-backend/references/overview.md` |
+| `leo-no-randomness-in-mutator` | A mutator never mints randomness: generate the id or token in the handler and pass it in; only static create mints its own id. | `../leo-domain-engineering/skills/leo-product-eng-ddd-cqrs-backend/references/overview.md` |
 | `leo-no-raw-form-elements` | No raw input/select/textarea/label; use the shared form primitives (exempt the primitive package via biome overrides). | `../leo-domain-engineering/skills/leo-product-eng-react-component-rules/references/components.md` |
 | `leo-no-raw-table-elements` | No raw table markup; use the shared Table primitive (exempt the primitive itself via biome overrides). | `../leo-domain-engineering/skills/leo-product-eng-react-component-rules/references/components.md` |
 | `leo-no-raw-tailwind-spacing` | Raw numeric Tailwind spacing in className; use the semantic spacing tokens. | `../leo-domain-engineering/skills/leo-product-eng-react-component-rules/references/design-tokens-and-layout.md` |
 | `leo-no-render-smoke-test-name` | Render-only smoke test; assert a behavior or a state the user can see change. | `../leo-domain-qa/skills/leo-test-architecture-rules/SKILL.md` |
-| `leo-no-repo-extends-persistence` | Repo composes the Db handle through its constructor; it never inherits persistence. | `../leo-domain-engineering/skills/leo-product-eng-ddd-cqrs-backend/SKILL.md` |
-| `leo-no-repo-private-normalize` | Repo owns no private normalize/heal; read-boundary reconciliation lives on the Sanitizer. | `../leo-domain-engineering/skills/leo-product-eng-ddd-cqrs-backend/SKILL.md` |
+| `leo-no-repo-extends-persistence` | Repo composes the Db handle through its constructor; it never inherits persistence. | `../leo-domain-engineering/skills/leo-product-eng-ddd-cqrs-backend/references/overview.md` |
+| `leo-no-repo-private-normalize` | Repo owns no private normalize/heal; read-boundary reconciliation lives on the Sanitizer. | `../leo-domain-engineering/skills/leo-product-eng-ddd-cqrs-backend/references/overview.md` |
 | `leo-no-returntype-of-module-factory` | Declare the module interface; never ReturnType<typeof createXModule>. | lint-only |
 | `leo-no-route-factory-test-deps-seam` | No makeXRoutes(deps?) seam that exists only for tests; extract a pure function instead. | `../leo-domain-engineering/skills/leo-product-eng-serverless-backend/references/hono-routes.md` |
 | `leo-no-screaming-case-list` | ALL_CAPS is for numbers, never lists; name taxonomy arrays in camelCase (`coverageTypes`). | `../leo-domain-engineering/skills/leo-product-eng-typescript-rules/SKILL.md` |

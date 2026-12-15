@@ -2,7 +2,35 @@
 name: leo-product-eng-react-component-rules
 description: Use when writing or reviewing React 19 + TypeScript + Tailwind UI code - components, pages, containers/presentational splits, forms, contexts, module layout, leo-ui-designer tokens, layout or motion. Component, page-architecture and styling conventions.
 user-invocable: false
+capabilities:
+  inputs:
+  outputs:
+    - name: result
+      type: string
+      description: Result of the skill execution
+  preconditions:
+    - skill: leo-agentic-manager-product-design-ux-rules
+      reason: References leo-agentic-manager-product-design-ux-rules in skill body
+    - skill: leo-product-eng-zod-schema-rules
+      reason: References leo-product-eng-zod-schema-rules in skill body
+    - skill: leo-product-eng-storybook-rules
+      reason: References leo-product-eng-storybook-rules in skill body
+    - skill: leo-product-eng-frontend-craft-rules
+      reason: References leo-product-eng-frontend-craft-rules in skill body
+    - skill: leo-agentic-manager-product-design-ui-copy-rules
+      reason: References leo-agentic-manager-product-design-ui-copy-rules in skill body
+    - skill: leo-product-eng-frontend-api-layer
+      reason: References leo-product-eng-frontend-api-layer in skill body
+  effects:
+    - asks_user: false
+      writes_outside: false
+  eval:
+    pass_criteria:
+      - Skill completes without error
+      - Output matches expected format
+    timeout: 60
 ---
+
 
 # React component conventions
 

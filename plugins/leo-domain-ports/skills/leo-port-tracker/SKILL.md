@@ -2,7 +2,29 @@
 name: leo-port-tracker
 description: Use when a skill needs the repo's issue tracker (read or write issues, comments, projects, teams, statuses, labels) and must not name a vendor: this is the tracker port, it defines the operations and picks the adapter by the repo's `Tracker` key.
 user-invocable: false
+capabilities:
+  inputs:
+  outputs:
+    - name: issue
+      type: string
+      description: Created or updated issue reference
+  preconditions:
+    - skill: tracker
+      reason: Requires tracker dependency port
+  effects:
+    - writes_file: true
+      paths:
+        - <skill-specific>
+      reason: Skill description indicates writing or creating content
+    - asks_user: true
+      writes_outside: false
+  eval:
+    pass_criteria:
+      - Skill completes without error
+      - Output matches expected format
+    timeout: 60
 ---
+
 
 # Tracker port
 

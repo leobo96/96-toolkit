@@ -2,7 +2,25 @@
 name: leo-product-eng-storybook-rules
 description: Use when writing or reviewing Storybook stories, i18n glossary implementation, shadcn primitive wrappers, test providers, or test copy assertions. The coder's Storybook and UI-copy mechanics.
 user-invocable: false
+capabilities:
+  inputs:
+  outputs:
+    - name: result
+      type: string
+      description: Result of the skill execution
+  preconditions:
+    - skill: leo-product-eng-react-component-rules
+      reason: References leo-product-eng-react-component-rules in skill body
+  effects:
+    - asks_user: false
+      writes_outside: false
+  eval:
+    pass_criteria:
+      - Skill completes without error
+      - Output matches expected format
+    timeout: 60
 ---
+
 
 # Storybook and i18n rules
 

@@ -4,7 +4,31 @@ description: Use when new knowledge enters the organization — placing skills i
 argument-hint: <skill path | corpus folder | external package | the rule, in one sentence>
 allowed-tools: ''
 user-invocable: false
+capabilities:
+  inputs:
+    - name: <skill
+      type: string
+      required: false
+      description: <skill path | corpus folder | external package | the rule
+    - name: in
+      type: string
+      required: false
+      description: in one sentence>
+  outputs:
+    - name: result
+      type: string
+      description: Result of the skill execution
+  preconditions:
+  effects:
+    - asks_user: true
+      writes_outside: false
+  eval:
+    pass_criteria:
+      - Skill produces expected output format
+      - All preconditions are met before execution
+    timeout: 120
 ---
+
 
 # Add skills to organization
 

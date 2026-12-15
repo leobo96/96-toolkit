@@ -2,7 +2,25 @@
 name: leo-create-tracker-issue
 description: Use when authoring a tracker issue in two parts (engineer view, then agent context); tracker, key and language come from the parent issue or the repo's vocabulary, with the tracker's tools reached through the `tracker` dependency.
 user-invocable: false
+capabilities:
+  inputs:
+  outputs:
+    - name: issue
+      type: string
+      description: Created or updated issue reference
+  preconditions:
+    - skill: tracker
+      reason: Requires tracker dependency port
+  effects:
+    - asks_user: true
+      writes_outside: false
+  eval:
+    pass_criteria:
+      - Skill completes without error
+      - Output matches expected format
+    timeout: 60
 ---
+
 
 # Create Issue
 

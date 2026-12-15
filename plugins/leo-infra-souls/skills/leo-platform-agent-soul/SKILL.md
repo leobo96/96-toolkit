@@ -3,7 +3,47 @@ name: leo-platform-agent-soul
 description: Use when releasing to prod — ship, promote, CI/CD, git flow
 allowed-tools: ''
 user-invocable: false
+capabilities:
+  inputs:
+  outputs:
+    - name: result
+      type: string
+      description: Result of the skill execution
+  preconditions:
+    - skill: leo-git-flow-release
+      reason: References leo-git-flow-release in skill body
+    - skill: leo-retarget-branch
+      reason: References leo-retarget-branch in skill body
+    - skill: leo-sst-stage-ops
+      reason: References leo-sst-stage-ops in skill body
+    - skill: leo-hotfix
+      reason: References leo-hotfix in skill body
+    - skill: leo-promote
+      reason: References leo-promote in skill body
+    - skill: leo-ship
+      reason: References leo-ship in skill body
+    - skill: leo-persisted-schema-migration
+      reason: References leo-persisted-schema-migration in skill body
+    - skill: leo-satellite-app-linking
+      reason: References leo-satellite-app-linking in skill body
+    - skill: leo-merge-gate
+      reason: References leo-merge-gate in skill body
+    - skill: leo-backport
+      reason: References leo-backport in skill body
+    - skill: leo-pr-hygiene-gate
+      reason: References leo-pr-hygiene-gate in skill body
+    - skill: leo-preflight-checks
+      reason: References leo-preflight-checks in skill body
+  effects:
+    - asks_user: false
+      writes_outside: false
+  eval:
+    pass_criteria:
+      - Skill completes without error
+      - Output matches expected format
+    timeout: 60
 ---
+
 # Platform / DevOps agent (leo-platform)
 
 ## Capabilities

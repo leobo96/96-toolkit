@@ -3,7 +3,27 @@ name: leo-adapters-sentry
 description: Use when the repo's `Error monitoring` is Sentry and an error-monitor operation is needed: the CLI and REST commands that serve each port operation, the helper scripts for recurring queries, and the permissions.
 allowed-tools: 'Bash(*/leo-adapters-sentry/scripts/sentry-issues.sh:*), Bash(*/leo-adapters-sentry/scripts/sentry-issue.sh:*), Bash(*/leo-adapters-sentry/scripts/sentry-api.sh:*), Bash(*/leo-adapters-sentry/scripts/sentry-resolve.sh:*), Bash(sentry-cli organizations list:*), Bash(sentry-cli projects list:*)'
 user-invocable: false
+capabilities:
+  inputs:
+  outputs:
+    - name: result
+      type: string
+      description: Result of the skill execution
+  preconditions:
+  effects:
+    - writes_file: true
+      paths:
+        - <skill-specific>
+      reason: Uses write/edit tools
+    - asks_user: false
+      writes_outside: false
+  eval:
+    pass_criteria:
+      - Skill completes without error
+      - Output matches expected format
+    timeout: 60
 ---
+
 
 # Sentry adapter
 

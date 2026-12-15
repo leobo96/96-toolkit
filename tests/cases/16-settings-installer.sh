@@ -51,7 +51,7 @@ printf '{"hooks":{"PreToolUse":[1,{"matcher":"Bash","hooks":"x"},{"hooks":[null]
 inst --hooks-only 2>&1 | grep -q "NOTE the hooks point at this checkout" && ok || bad "a hooks install should warn that hooks pin this checkout"
 check "a hooks install over odd entries still adds the guards" "$(jq '[.hooks.PreToolUse[] | objects | .hooks | arrays | length] | add > 3' "$STARGET")" "true"
 # sentry-api.sh: plain http is refused, and a missing token stops before any request.
-SENTRY_SH="$SRC/plugins/leo-agentic-manager-entry/skills/leo-adapters-sentry/scripts/sentry-api.sh"
+SENTRY_SH="$SRC/plugins/leo-infra-adapters/skills/leo-adapters-sentry/scripts/sentry-api.sh"
 SHOME2="$WORK/sentryhome"; mkdir -p "$SHOME2"; printf '[auth]\ntoken=sntryu_x\n' > "$SHOME2/.sentryclirc"
 HOME="$SHOME2" SENTRY_URL=http://example.invalid bash "$SENTRY_SH" GET x >/dev/null 2>&1; check "sentry-api.sh refuses a non-https SENTRY_URL" "$?" "2"
 HOME="$NSHOME" bash "$SENTRY_SH" GET x >/dev/null 2>&1; check "sentry-api.sh stops without a token" "$?" "1"

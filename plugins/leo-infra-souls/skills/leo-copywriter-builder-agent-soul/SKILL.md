@@ -3,7 +3,29 @@ name: leo-copywriter-builder-agent-soul
 description: Use when drafting personal-site copy or work notes from a brief
 allowed-tools: ''
 user-invocable: false
+capabilities:
+  inputs:
+    - name: brief
+      type: string
+      required: true
+      description: The user's brief or request
+  outputs:
+    - name: draft
+      type: string
+      description: Draft content
+  preconditions:
+    - skill: leo-copy-building
+      reason: References leo-copy-building in skill body
+  effects:
+    - asks_user: false
+      writes_outside: false
+  eval:
+    pass_criteria:
+      - Skill completes without error
+      - Output matches expected format
+    timeout: 60
 ---
+
 # Copy builder (leo-copywriter-builder)
 
 ## Capabilities

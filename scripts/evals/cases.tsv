@@ -57,9 +57,9 @@ leo-product	leo-product-eng-storybook-rules	write Storybook stories for this com
 leo-product	leo-product-eng-typescript-rules	review this TypeScript for comment style, money fields and enum-like unions	how many seconds in an hour?
 leo-domain-product-research	leo-create-tracker-issue	author a tracker issue in two parts, engineer view then agent context, for adding CSV export	what is the capital of Egypt?
 leo-domain-product-research	leo-email-practices	decide our product email strategy: transactional catalog, lifecycle emails and compliance	what is the chemical formula for water?
-leo-application	leo-idea-to-prd	turn this pricing idea into a spec and a PRD page with a decisions tab	what is the opposite of fast?
+leo-application	leo-use-case-idea-to-prd	turn this pricing idea into a spec and a PRD page with a decisions tab	what is the opposite of fast?
 leo-domain-product-research	leo-plg	design a product-led growth strategy for our new invite feature	what is a triangle with equal sides called?
-leo-application	leo-prd-to-tracker-work	turn this PRD page into milestones, macro issues and sub-issues in the tracker	what is the past tense of run?
+leo-application	leo-use-case-prd-to-tracker-work	turn this PRD page into milestones, macro issues and sub-issues in the tracker	what is the past tense of run?
 leo-domain-product-research	leo-reviewing	review this PRD for quality and acceptance criteria clarity	what is 9 plus 10?
 leo-qa	leo-ci-failure-fixing	CI is failing on my PR, diagnose each failing shard and fix the new failures	what is the capital of Kenya?
 leo-qa	leo-debug-bug-fix-verification	fix this bug: the total shows NaN when the cart is empty, and prove it is fixed	what color is the sky?

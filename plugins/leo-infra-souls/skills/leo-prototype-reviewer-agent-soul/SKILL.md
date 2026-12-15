@@ -3,7 +3,31 @@ name: leo-prototype-reviewer-agent-soul
 description: Use when reviewing prototype artifacts — usability scoring
 allowed-tools: ''
 user-invocable: false
+capabilities:
+  inputs:
+  outputs:
+    - name: result
+      type: string
+      description: Result of the skill execution
+  preconditions:
+    - skill: leo-agentic-manager-product-design-ux-rules
+      reason: References leo-agentic-manager-product-design-ux-rules in skill body
+    - skill: leo-agentic-manager-product-design-ui-motion-rules
+      reason: References leo-agentic-manager-product-design-ui-motion-rules in skill body
+    - skill: leo-agentic-manager-product-design-user-journey-flow-design
+      reason: References leo-agentic-manager-product-design-user-journey-flow-design in skill body
+    - skill: leo-agentic-manager-product-design-reviewer-critique-review
+      reason: References leo-agentic-manager-product-design-reviewer-critique-review in skill body
+  effects:
+    - asks_user: false
+      writes_outside: false
+  eval:
+    pass_criteria:
+      - Skill completes without error
+      - Output matches expected format
+    timeout: 60
 ---
+
 # Prototype-review hand (leo-prototype-reviewer)
 
 ## Capabilities

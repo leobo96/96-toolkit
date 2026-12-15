@@ -2,12 +2,22 @@
 name: leo-curate-wiki
 description: Use when asked to curate or refresh a repo's LLM wiki from its raw sources — alias for the `leo-curate-wiki` skill; see that skill for full rules, steps and output.
 disable-model-invocation: true
+capabilities:
+  inputs:
+  outputs:
+    - name: result
+      type: string
+      description: Result of the skill execution
+  preconditions:
+  effects:
+    - asks_user: false
+      writes_outside: false
+  eval:
+    pass_criteria:
+      - Skill completes without error
+      - Output matches expected format
+    timeout: 60
+
 ---
 
-# Curate wiki (alias)
-
-This command is an alias for the `leo-curate-wiki` skill. All rules, guard rails, steps and output are defined there:
-
-- `plugins/leo-agentic-librarian/skills/leo-curate-wiki/SKILL.md` — policy, guard rails, steps, output
-
-Invoke the `leo-curate-wiki` skill directly rather than this alias when possible.
+Alias for `leo-curate-wiki`.

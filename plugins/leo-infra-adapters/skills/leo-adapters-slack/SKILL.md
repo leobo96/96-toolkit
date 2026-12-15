@@ -3,7 +3,27 @@ name: leo-adapters-slack
 description: Use when a skill needs to read Slack channels or threads, search messages or post one, with the Slack Web API through `curl` and no Slack MCP: the token, the method per operation, and the permissions.
 allowed-tools: 'Bash(*/leo-adapters-slack/scripts/slack-api.sh conversations.history:*), Bash(*/leo-adapters-slack/scripts/slack-api.sh conversations.replies:*), Bash(*/leo-adapters-slack/scripts/slack-api.sh conversations.list:*), Bash(*/leo-adapters-slack/scripts/slack-api.sh search.messages:*), Bash(*/leo-adapters-slack/scripts/slack-api.sh users.info:*)'
 user-invocable: false
+capabilities:
+  inputs:
+  outputs:
+    - name: result
+      type: string
+      description: Result of the skill execution
+  preconditions:
+  effects:
+    - writes_file: true
+      paths:
+        - <skill-specific>
+      reason: Uses write/edit tools
+    - asks_user: false
+      writes_outside: false
+  eval:
+    pass_criteria:
+      - Skill completes without error
+      - Output matches expected format
+    timeout: 60
 ---
+
 
 # Slack adapter
 

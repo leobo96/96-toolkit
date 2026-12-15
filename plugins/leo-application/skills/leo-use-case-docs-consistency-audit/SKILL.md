@@ -3,7 +3,27 @@ name: leo-use-case-docs-consistency-audit
 description: Use when the person asks to audit docs for stale, conflicting, or duplicated content, or to check that docs and code agree; request type = docs consistency audit.
 allowed-tools: ''
 user-invocable: false
+capabilities:
+  inputs:
+  outputs:
+    - name: result
+      type: string
+      description: Result of the skill execution
+  preconditions:
+    - skill: leo-agentic-librarian
+      reason: References leo-agentic-librarian in skill body
+    - skill: leo-docs-governance
+      reason: References leo-docs-governance in skill body
+  effects:
+    - asks_user: false
+      writes_outside: false
+  eval:
+    pass_criteria:
+      - Skill completes without error
+      - Output matches expected format
+    timeout: 60
 ---
+
 
 # Request type: docs consistency audit
 

@@ -3,7 +3,33 @@ name: leo-routing
 description: Use when a lead (the orchestrator) sizes a change (tier S, M, L), plans, routes or briefs the roles below it, runs a tier L plan, proposes an e2e run, waits on CI, or checks git, PR and worktree preconditions; holds the long steps the lead agents cite.
 allowed-tools: ''
 user-invocable: false
+capabilities:
+  inputs:
+    - name: brief
+      type: string
+      required: true
+      description: The user's brief or request
+    - name: pr_number
+      type: string
+      required: false
+      description: PR number or empty to infer from current branch
+  outputs:
+    - name: result
+      type: string
+      description: Result of the skill execution
+  preconditions:
+    - skill: registry
+      reason: Requires registry dependency port
+  effects:
+    - asks_user: false
+      writes_outside: false
+  eval:
+    pass_criteria:
+      - Skill completes without error
+      - Output matches expected format
+    timeout: 60
 ---
+
 
 # Routing method
 

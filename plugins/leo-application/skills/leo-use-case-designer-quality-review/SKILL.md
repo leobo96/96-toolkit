@@ -3,7 +3,29 @@ name: leo-use-case-designer-quality-review
 description: Use when the person asks for a designer review pass, to style a surface with designer skills, or to remove AI slop from a visual output; request type = designer quality review.
 allowed-tools: ''
 user-invocable: false
+capabilities:
+  inputs:
+  outputs:
+    - name: result
+      type: string
+      description: Result of the skill execution
+  preconditions:
+    - skill: leo-ui-designer-reviewer
+      reason: References leo-ui-designer-reviewer in skill body
+    - skill: leo-ui-designer
+      reason: References leo-ui-designer in skill body
+    - skill: leo-agentic-manager-product
+      reason: References leo-agentic-manager-product in skill body
+  effects:
+    - asks_user: false
+      writes_outside: false
+  eval:
+    pass_criteria:
+      - Skill completes without error
+      - Output matches expected format
+    timeout: 60
 ---
+
 
 # Request type: designer quality review
 

@@ -1,10 +1,30 @@
 ---
-name: leo-product-flow-coordination
+name: leo-use-case-product-flow-coordination
 description: Use when coordinating the product flow across roles: specs, reviews, canvas, prototype, code and review steps; each step is brief in, report + artifact out. The manager owns the flow and never does the step's work itself.
 user-invocable: false
+capabilities:
+  inputs:
+    - name: brief
+      type: string
+      required: true
+      description: The user's brief or request
+  outputs:
+    - name: report
+      type: string
+      description: Structured report with outcome, findings, and recommendations
+  preconditions:
+  effects:
+    - asks_user: false
+      writes_outside: false
+  eval:
+    pass_criteria:
+      - Skill produces expected output format
+      - All preconditions are met before execution
+    timeout: 120
 ---
 
-# Product flow coordination (leo-product-flow-coordination)
+
+# Product flow coordination (leo-use-case-product-flow-coordination)
 
 The manager coordinates the product flow. Each step is a separate role with its own agent file, skill preload, brief contract, and report+artifact output. The manager resolves intent → role through the registry, writes the brief for each step, routes to the role, collects the report and artifact, and passes the artifact forward as input to the next step.
 

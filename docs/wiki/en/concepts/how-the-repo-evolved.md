@@ -18,4 +18,4 @@ flowchart TD
 - lo stress test del 30 novembre ha trovato contraddizioni e drift con le copie più vecchie nella home dell'utente
 - il 7 dicembre le competenze sono state raggruppate in sette cluster, poi suddivise in plugin che rispecchiano i ruoli aziendali
 - il 9 dicembre i plugin sono diventati indipendenti: ciascuno nomina solo se stesso e dichiara ciò di cui ha bisogno in una competenza di dipendenze
-- il 13 dicembre le skill e l'agente PM sono stati rinominati in product-ux-research: le skill `leo-*pm-*` diventano `leo-*product-ux-research-*` e l'agente `leo-pm` diventa `leo-ux-researcher`
+- il 13 dicembre le skill e l'agente PM sono stati rinominati in product-ux-research: le skill `leo-*pm-*` diventano `leo-*product-ux-research-*` e l'agente `leo-ux-researcher` diventa `leo-ux-researcher`

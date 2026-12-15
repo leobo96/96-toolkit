@@ -3,7 +3,31 @@ name: leo-foundations-rules
 description: Use when designing or auditing how a surface looks - hierarchy, spacing, icons, shadows and borders, nested radii, dark-mode depth, finishing details - or when a screen or page looks off and needs a visual audit. The foundations shared by UI, web and slide design.
 allowed-tools: ''
 user-invocable: false
+capabilities:
+  inputs:
+  outputs:
+    - name: result
+      type: string
+      description: Result of the skill execution
+  preconditions:
+    - skill: leo-color-rules
+      reason: References leo-color-rules in skill body
+    - skill: leo-typography-rules
+      reason: References leo-typography-rules in skill body
+    - skill: designer
+      reason: Requires designer dependency port
+    - skill: web-design
+      reason: Requires web-design dependency port
+  effects:
+    - asks_user: false
+      writes_outside: false
+  eval:
+    pass_criteria:
+      - Skill completes without error
+      - Output matches expected format
+    timeout: 60
 ---
+
 
 # Visual foundations
 

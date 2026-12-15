@@ -3,7 +3,29 @@ name: leo-visual-designer-visual-design-builder-agent-soul
 description: Use when building visual designs from briefs — surfaces, color, typography
 allowed-tools: ''
 user-invocable: false
+capabilities:
+  inputs:
+    - name: brief
+      type: string
+      required: true
+      description: The user's brief or request
+  outputs:
+    - name: result
+      type: string
+      description: Result of the skill execution
+  preconditions:
+    - skill: leo-visual-design
+      reason: References leo-visual-design in skill body
+  effects:
+    - asks_user: false
+      writes_outside: false
+  eval:
+    pass_criteria:
+      - Skill completes without error
+      - Output matches expected format
+    timeout: 60
 ---
+
 # Visual-design builder (leo-visual-designer-visual-design-builder)
 
 ## Capabilities

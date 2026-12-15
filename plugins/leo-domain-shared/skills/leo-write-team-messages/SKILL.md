@@ -3,7 +3,29 @@ name: leo-write-team-messages
 description: Use when drafting a team-channel message or transactional email copy that introduces a sequence with a colon; writes drafts for user consent before sending.
 allowed-tools: ''
 user-invocable: false
+capabilities:
+  inputs:
+  outputs:
+    - name: draft
+      type: string
+      description: Draft content
+  preconditions:
+    - skill: repo-vocabulary
+      reason: Requires repo-vocabulary dependency port
+  effects:
+    - writes_file: true
+      paths:
+        - <skill-specific>
+      reason: Skill description indicates writing or creating content
+    - asks_user: true
+      writes_outside: false
+  eval:
+    pass_criteria:
+      - Skill completes without error
+      - Output matches expected format
+    timeout: 60
 ---
+
 
 # Team messages and email copy
 

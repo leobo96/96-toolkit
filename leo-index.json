@@ -15,7 +15,7 @@
   "modules": [
     {
       "name": "leo-application",
-      "kind": "library"
+      "kind": "role"
     },
     {
       "name": "leo-domain-copywriting",
@@ -405,10 +405,10 @@
       "alias": "product-flow",
       "type": "capability",
       "plugin": "leo-application",
-      "module_kind": "library",
-      "target": "leo-product-flow-coordination",
+      "module_kind": "role",
+      "target": "leo-use-case-product-flow-coordination",
       "target_kind": "skill",
-      "target_path": "plugins/leo-application/skills/leo-product-flow-coordination/SKILL.md",
+      "target_path": "plugins/leo-application/skills/leo-use-case-product-flow-coordination/SKILL.md",
       "need": "optional"
     },
     {
@@ -824,27 +824,6 @@
   ],
   "skills": [
     {
-      "name": "leo-idea-to-prd",
-      "description": "Use when a marketing or product idea (campaign, offer, pricing, new flow) has to become a spec and a PRD page with a decisions tab, or when new input arrives for a feature that already has one. Product thinking only, never the tracker.",
-      "plugin": "leo-application",
-      "kind": "skill",
-      "path": "plugins/leo-application/skills/leo-idea-to-prd/SKILL.md"
-    },
-    {
-      "name": "leo-prd-to-tracker-work",
-      "description": "Use when a feature with a PRD page has to become or stay tracker work (milestones, macro issues, sub-issues, triage, due dates), or when the PRD page version changed and the tracker must follow.",
-      "plugin": "leo-application",
-      "kind": "skill",
-      "path": "plugins/leo-application/skills/leo-prd-to-tracker-work/SKILL.md"
-    },
-    {
-      "name": "leo-product-flow-coordination",
-      "description": "Use when coordinating the product flow across roles: specs, reviews, canvas, prototype, code and review steps; each step is brief in, report + artifact out. The manager owns the flow and never does the step's work itself.",
-      "plugin": "leo-application",
-      "kind": "skill",
-      "path": "plugins/leo-application/skills/leo-product-flow-coordination/SKILL.md"
-    },
-    {
       "name": "leo-use-case-add-content",
       "description": "Use when the person asks to add a new page, post, or note to the personal site; request type = add content.",
       "plugin": "leo-application",
@@ -880,11 +859,25 @@
       "path": "plugins/leo-application/skills/leo-use-case-docs-consistency-audit/SKILL.md"
     },
     {
+      "name": "leo-use-case-idea-to-prd",
+      "description": "Use when a marketing or product idea (campaign, offer, pricing, new flow) has to become a spec and a PRD page with a decisions tab, or when new input arrives for a feature that already has one. Product thinking only, never the tracker.",
+      "plugin": "leo-application",
+      "kind": "skill",
+      "path": "plugins/leo-application/skills/leo-use-case-idea-to-prd/SKILL.md"
+    },
+    {
       "name": "leo-use-case-nonprod-error-triage",
       "description": "Use when listing and triaging unresolved NON-PROD error-monitoring issues (staging, dev, personal stages), grouped by stage then category, to catch regressions before promotion; report-only. Prod is `leo-use-case-prod-error-triage`.",
       "plugin": "leo-application",
       "kind": "skill",
       "path": "plugins/leo-application/skills/leo-use-case-nonprod-error-triage/SKILL.md"
+    },
+    {
+      "name": "leo-use-case-prd-to-tracker-work",
+      "description": "Use when a feature with a PRD page has to become or stay tracker work (milestones, macro issues, sub-issues, triage, due dates), or when the PRD page version changed and the tracker must follow.",
+      "plugin": "leo-application",
+      "kind": "skill",
+      "path": "plugins/leo-application/skills/leo-use-case-prd-to-tracker-work/SKILL.md"
     },
     {
       "name": "leo-use-case-prod-error-resolution",
@@ -899,6 +892,13 @@
       "plugin": "leo-application",
       "kind": "skill",
       "path": "plugins/leo-application/skills/leo-use-case-prod-error-triage/SKILL.md"
+    },
+    {
+      "name": "leo-use-case-product-flow-coordination",
+      "description": "Use when coordinating the product flow across roles: specs, reviews, canvas, prototype, code and review steps; each step is brief in, report + artifact out. The manager owns the flow and never does the step's work itself.",
+      "plugin": "leo-application",
+      "kind": "skill",
+      "path": "plugins/leo-application/skills/leo-use-case-product-flow-coordination/SKILL.md"
     },
     {
       "name": "leo-use-case-refactor",

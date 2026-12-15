@@ -2,7 +2,31 @@
 name: leo-product-eng-reviewer-frontend-load-speed
 description: Use when building or reviewing frontend screens for perceived speed (loading states, prefetching, optimistic updates, parallel reads) or code that fetches, caches, persists, saves or redirects on server data (save panels, failure cases).
 user-invocable: false
+capabilities:
+  inputs:
+  outputs:
+    - name: result
+      type: string
+      description: Result of the skill execution
+  preconditions:
+    - skill: leo-product-eng-react-component-rules
+      reason: References leo-product-eng-react-component-rules in skill body
+    - skill: leo-agentic-manager-product-design-ui-motion-rules
+      reason: References leo-agentic-manager-product-design-ui-motion-rules in skill body
+  effects:
+    - writes_file: true
+      paths:
+        - <skill-specific>
+      reason: Skill description indicates writing or creating content
+    - asks_user: false
+      writes_outside: false
+  eval:
+    pass_criteria:
+      - Skill completes without error
+      - Output matches expected format
+    timeout: 60
 ---
+
 
 # Frontend performance (perceived speed)
 

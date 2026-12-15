@@ -2,7 +2,31 @@
 name: leo-slide-design-rules
 description: Use when designing, restyling or auditing a slide deck or presentation - cover, section dividers, action titles, diagrams, pacing, speaker notes. Not for a landing or web page, and not for app UI.
 user-invocable: false
+capabilities:
+  inputs:
+  outputs:
+    - name: result
+      type: string
+      description: Result of the skill execution
+  preconditions:
+    - skill: visual-review
+      reason: Requires visual-review dependency port
+    - skill: visual-color
+      reason: Requires visual-color dependency port
+    - skill: visual-typography
+      reason: Requires visual-typography dependency port
+    - skill: visual-foundations
+      reason: Requires visual-foundations dependency port
+  effects:
+    - asks_user: false
+      writes_outside: false
+  eval:
+    pass_criteria:
+      - Skill completes without error
+      - Output matches expected format
+    timeout: 60
 ---
+
 
 # Slide design
 

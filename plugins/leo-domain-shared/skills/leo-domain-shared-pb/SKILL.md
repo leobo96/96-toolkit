@@ -4,7 +4,35 @@ description: Use when asked for a progress bar or "pb": prints a 20-cell bar wit
 argument-hint: "[percent 0-100, or empty = infer from the task list or plan]"
 disallowed-tools: Edit Write NotebookEdit
 user-invocable: false
+capabilities:
+  inputs:
+    - name: percent
+      type: string
+      required: false
+      description: percent 0-100
+    - name: empty
+      type: string
+      required: false
+      description: empty = infer from the task list
+    - name: plan
+      type: string
+      required: false
+      description: plan
+  outputs:
+    - name: report
+      type: string
+      description: Structured report with outcome, findings, and recommendations
+  preconditions:
+  effects:
+    - asks_user: true
+      writes_outside: false
+  eval:
+    pass_criteria:
+      - Skill completes without error
+      - Output matches expected format
+    timeout: 60
 ---
+
 
 # Progress bar (pb)
 

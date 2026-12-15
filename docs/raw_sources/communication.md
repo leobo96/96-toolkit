@@ -1,42 +1,42 @@
 # How the plugins communicate
 
-The plugins form a star. Workers know nothing about each other. A manager (`leo-ctpo`, or a repo's own orchestrator) knows all of them, hands each one its work in a brief, and collects the reports. This page explains the rules and walks through examples.
+The plugins form a star. Workers know nothing about each other. A manager (`leo-manager-entry`, or a repo's own orchestrator) knows all of them, hands each one its work in a brief, and collects the reports. This page explains the rules and walks through examples.
 
 ## 1. The shape
 
 ```mermaid
 flowchart TD
-    U([User]) --> CTPO[leo-ctpo<br/>tech lead / manager]
-    CTPO -->|brief| PM[PM]
-    CTPO -->|brief| DES[designer]
-    CTPO -->|brief| DR[design reviewer]
-    CTPO -->|brief| ENG[coder]
-    CTPO -->|brief| ER[code reviewer]
-    CTPO -->|brief| QA[leo-qa]
-    CTPO -->|brief| SEC[leo-security]
-    CTPO -->|brief| PLAT[leo-platform]
-    CTPO -->|brief| PROD[leo-prod-ops]
-    CTPO -->|brief| DEX[leo-dev-ex]
-    CTPO -->|brief| LIB[leo-librarian]
-    CONST[(leo-shared<br/>shared rules, vocabulary)]
-    QA & SEC & PLAT & PROD & DEX & LIB & PM & DES & DR & ENG & ER -.reads.-> CONST
+    U([User]) --> MGR[leo-manager-entry<br/>tech lead / orchestrator]
+    MGR -->|brief| PM[PM / ux-researcher]
+    MGR -->|brief| DES[designer / ui-designer]
+    MGR -->|brief| DR[design reviewer]
+    MGR -->|brief| ENG[coder / eng]
+    MGR -->|brief| ER[code reviewer / eng-reviewer]
+    MGR -->|brief| QA[leo-domain-qa]
+    MGR -->|brief| SEC[leo-domain-security]
+    MGR -->|brief| PLAT[leo-domain-platform]
+    MGR -->|brief| OPS[leo-application<br/>use cases]
+    MGR -->|brief| DEX[leo-domain-dev-ex]
+    MGR -->|brief| LIB[leo-domain-documentation]
+    CONST[(leo-domain-shared<br/>shared rules, vocabulary)]
+    QA & SEC & PLAT & OPS & DEX & LIB & PM & DES & DR & ENG & ER -.reads.-> CONST
 ```
 
 - Solid arrows are work going down and a report coming back up.
-- Dotted arrows are the only dependency a worker has: the constitution (shared rules and the repo vocabulary) and `leo-shared`.
+- Dotted arrows are the only dependency a worker has: the constitution (shared rules and the repo vocabulary) and `leo-domain-shared`.
 - Workers never point at each other. A test (`tests/cases/33-composition-root-modules.sh`) fails if a worker's dependencies skill names another worker.
 
 ## 2. Who knows what
 
 | Plugin | Knows |
 |---|---|
-| `leo-shared` | nothing |
-| `leo-shared` | the constitution |
-| `leo-product`, `leo-platform`, `leo-qa`, `leo-security`, `leo-dev-ex`, `leo-prod-ops`, `leo-librarian`, `leo-comms` | the constitution and soft-skills only |
-| `leo-ctpo` | every worker (its `<plugin>-dependencies` skill maps each alias) |
-| `leo-ctpo` | the full list of modules and what each provides |
+| `leo-domain-shared` | nothing |
+| `leo-domain-shared` | the constitution |
+| `leo-domain-product`, `leo-domain-platform`, `leo-domain-qa`, `leo-domain-security`, `leo-domain-dev-ex`, `leo-application`, `leo-domain-documentation`, `leo-domain-management` | the constitution and soft-skills only |
+| `leo-manager-entry` | every worker (its `<plugin>-dependencies` skill maps each alias) |
+| `leo-manager-entry` | the full list of modules and what each provides |
 
-Inside `leo-product`, the PM, designer, design reviewer, coder and code reviewer are dispatched one at a time by `leo-ctpo` and report back to it. They refer to one another by role words ("the coder", "the code reviewer").
+Inside `leo-domain-product`, the PM, designer, design reviewer, coder and code reviewer are dispatched one at a time by `leo-manager-entry` and report back to it. They refer to one another by role words ("the coder", "the code reviewer").
 
 ## 3. Role words and the brief
 
@@ -44,9 +44,9 @@ A worker that needs another role's rule says it in plain words. The manager writ
 
 ```mermaid
 sequenceDiagram
-    participant M as Manager (leo-ctpo)
-    participant P as leo-platform
-    participant Q as leo-qa
+    participant M as Manager (leo-manager-entry)
+    participant P as leo-domain-platform
+    participant Q as leo-domain-qa
     M->>M: look up "quality gate" in registry.md
     M->>P: Brief: ship PR 42. The quality gate is leo-sign-off.
     P->>P: its ship skill says "check the quality gate verdict"
@@ -54,7 +54,7 @@ sequenceDiagram
     P-->>M: report: PR carries PASS, merged
 ```
 
-The lookup table is `plugins/leo-registry/skills/leo-registry/references/registry.md`.
+The lookup table is `plugins/leo-domain-management/registry.md`.
 
 If the brief does not name the skill, the worker does not guess. It skips that step and says so in its report. The rule lives in `leo-agent-behavior-rules/references/subagents.md`.
 
@@ -63,12 +63,12 @@ If the brief does not name the skill, the worker does not guess. It skips that s
 ```mermaid
 sequenceDiagram
     participant U as User
-    participant M as leo-ctpo
+    participant M as leo-manager-entry
     participant C as coder
     participant R as code reviewer
-    participant Q as leo-qa
-    participant S as leo-security
-    participant P as leo-platform
+    participant Q as leo-domain-qa
+    participant S as leo-domain-security
+    participant P as leo-domain-platform
     U->>M: add an invite flow
     M->>C: brief: conventions skill; goal, files, acceptance
     C-->>M: files changed, checks, open risks
@@ -83,31 +83,31 @@ sequenceDiagram
     M-->>U: outcome first, then what changed
 ```
 
-`leo-ctpo` dispatches each product role itself, one at a time, so every role stays one dispatch deep. There is no product hub agent.
+`leo-manager-entry` dispatches each product role itself, one at a time, so every role stays one dispatch deep. There is no product hub agent.
 
 ## 5. Example: product roles never talk directly
 
 ```mermaid
 flowchart LR
-    DES[designer] -- report --> CTPO[leo-ctpo]
-    CTPO -- design doc in the brief --> ENG[coder]
-    ENG -- report --> CTPO
-    CTPO -- diff in the brief --> ER[code reviewer]
-    ER -- findings --> CTPO
+    DES[designer] -- report --> MGR[leo-manager-entry]
+    MGR -- design doc in the brief --> ENG[coder]
+    ENG -- report --> MGR
+    MGR -- diff in the brief --> ER[code reviewer]
+    ER -- findings --> MGR
 ```
 
-The designer never hands a spec to the coder. It reports to `leo-ctpo`, which passes the spec on in the next brief.
+The designer never hands a spec to the coder. It reports to `leo-manager-entry`, which passes the spec on in the next brief.
 
 ## 6. Example: a missing dependency
 
-The user installs only `leo-platform` and `leo-shared`. Platform's ship skill says "check the quality gate verdict". No manager briefed it, so it does not know a QA skill. It says: "the brief did not name the quality gate, so I did not check for a verdict", skips that step, and reports.
+The user installs only `leo-domain-platform` and `leo-domain-shared`. Platform's ship skill says "check the quality gate verdict". No manager briefed it, so it does not know a QA skill. It says: "the brief did not name the quality gate, so I did not check for a verdict", skips that step, and reports.
 
 Every worker's own `<plugin>-dependencies` skill states what happens when something it relies on is absent: optional means skip and continue, required means stop and ask.
 
 ## 7. Adding a new worker
 
-1. Create the plugin. Its dependencies skill lists at most `leo-shared` and `leo-shared`.
+1. Create the plugin in the appropriate layer (`leo-domain-*`, `leo-application`, or `leo-infra-*`). Its dependencies skill lists at most `leo-domain-shared`.
 2. In its skills, name other roles by plain words only.
-3. In `leo-ctpo`, add the worker to its `leo-ctpo-dependencies` table and add each new role word to `registry.md`.
-4. Add the worker to `leo-ctpo`.
+3. In `leo-manager-entry`, add the worker to its dependencies table and add each new role word to `registry.md`.
+4. Add the worker to `leo-manager-entry`.
 5. Run `bash tests/run.sh`. The layering test fails if the worker names another worker.

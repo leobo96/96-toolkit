@@ -1,0 +1,37 @@
+name: leo-use-case-write-support-articles
+kind: workflow
+description: "Write or revise support-center articles so the inbox's AI agent can auto-answer recurring tickets. Evidence-based authoring and ticket-versus-bug triage."
+depends_on:
+  - skill: leo-port-support-inbox
+    reason: "Reads support inbox conversations for recurring themes"
+steps:
+  - id: mine-tickets
+    skill: leo-use-case-write-support-articles
+    inputs:
+      team: "{{ inputs.team }}"
+      themes: "{{ inputs.themes }}"
+    outputs:
+      - recurring_themes
+      - resolved_conversations
+    depends_on: []
+  - id: draft-articles
+    skill: leo-use-case-write-support-articles
+    inputs:
+      themes: "{{ steps.mine-tickets.outputs.recurring_themes }}"
+      conversations: "{{ steps.mine-tickets.outputs.resolved_conversations }}"
+    outputs:
+      - draft_articles
+    depends_on:
+      - mine-tickets
+  - id: publish-articles
+    skill: leo-use-case-write-support-articles
+    inputs:
+      draft_articles: "{{ steps.draft-articles.outputs.draft_articles }}"
+    outputs:
+      - published_articles
+    depends_on:
+      - draft-articles
+timeout: 1800
+retries: 2
+on_failure: escalate_to_user
+idempotency_key: "{{ workflow_id }}:write-support-articles"

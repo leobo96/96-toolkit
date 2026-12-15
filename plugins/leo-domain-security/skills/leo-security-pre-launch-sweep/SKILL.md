@@ -3,7 +3,27 @@ name: leo-security-pre-launch-sweep
 description: Use when a release or a security-relevant change needs a security sweep before ship: ownership checks, headers and CORS, personal data in logs and telemetry, dependencies and secrets, integration spot-checks, listing what needs a deployed stage or a human.
 allowed-tools: ''
 user-invocable: false
+capabilities:
+  inputs:
+  outputs:
+    - name: result
+      type: string
+      description: Result of the skill execution
+  preconditions:
+    - skill: leo-security-sign-off
+      reason: References leo-security-sign-off in skill body
+    - skill: repo-vocabulary
+      reason: Requires repo-vocabulary dependency port
+  effects:
+    - asks_user: false
+      writes_outside: false
+  eval:
+    pass_criteria:
+      - Skill completes without error
+      - Output matches expected format
+    timeout: 60
 ---
+
 
 # Security pre-launch sweep
 

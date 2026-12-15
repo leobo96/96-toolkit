@@ -3,7 +3,27 @@ name: leo-use-case-triage-pr-comments
 description: Use when asked to triage the human comments on the user's own PRs (open and merged) and on the linked tracker issues, fix what they raise in one umbrella PR, and reply on the PR and the tracker.
 argument-hint: "[repo (default: current)] [--since 14d]"
 user-invocable: false
+capabilities:
+  inputs:
+    - name: repo
+      type: string
+      required: false
+      description: repo (default: current)] [--since 14d
+  outputs:
+    - name: issue
+      type: string
+      description: Created or updated issue reference
+  preconditions:
+  effects:
+    - asks_user: true
+      writes_outside: false
+  eval:
+    pass_criteria:
+      - Skill completes without error
+      - Output matches expected format
+    timeout: 60
 ---
+
 
 # Triage comments on my PRs
 

@@ -2,7 +2,57 @@
 name: leo-domain-ui-design
 description: Common knowledge for UI design and design-system work — references every skill in the plugin: canvas spec, motion, prototypes, journeys, UX rules, copy, critique review, and design system (tokens, components, templates, contracts, rules, harness, CMP checks, triage).
 user-invocable: false
+capabilities:
+  inputs:
+  outputs:
+    - name: result
+      type: string
+      description: Result of the skill execution
+  preconditions:
+    - skill: leo-design-system-rules
+      reason: References leo-design-system-rules in skill body
+    - skill: leo-design-system-agents-md
+      reason: References leo-design-system-agents-md in skill body
+    - skill: leo-design-system-harness
+      reason: References leo-design-system-harness in skill body
+    - skill: leo-ui-copy-rules
+      reason: References leo-ui-copy-rules in skill body
+    - skill: leo-ui-prototype-design
+      reason: References leo-ui-prototype-design in skill body
+    - skill: leo-design-system-decision-map
+      reason: References leo-design-system-decision-map in skill body
+    - skill: leo-design-system-triage
+      reason: References leo-design-system-triage in skill body
+    - skill: leo-design-system-contracts
+      reason: References leo-design-system-contracts in skill body
+    - skill: leo-design-system-components
+      reason: References leo-design-system-components in skill body
+    - skill: leo-ux-rules
+      reason: References leo-ux-rules in skill body
+    - skill: leo-ui-motion-rules
+      reason: References leo-ui-motion-rules in skill body
+    - skill: leo-canvas-spec
+      reason: References leo-canvas-spec in skill body
+    - skill: leo-ui-critique-review
+      reason: References leo-ui-critique-review in skill body
+    - skill: leo-design-system-tokens
+      reason: References leo-design-system-tokens in skill body
+    - skill: leo-design-system-templates
+      reason: References leo-design-system-templates in skill body
+    - skill: leo-design-system-cmp-checks
+      reason: References leo-design-system-cmp-checks in skill body
+    - skill: leo-user-journey-flow-design
+      reason: References leo-user-journey-flow-design in skill body
+  effects:
+    - asks_user: false
+      writes_outside: false
+  eval:
+    pass_criteria:
+      - Skill completes without error
+      - Output matches expected format
+    timeout: 60
 ---
+
 
 # UI design — common knowledge
 

@@ -3,7 +3,23 @@ name: leo-use-case-bugfix
 description: Use when the person asks to fix or investigate a bug, a failing test, or unexpected behavior; request type = bugfix.
 allowed-tools: ''
 user-invocable: false
+capabilities:
+  inputs:
+  outputs:
+    - name: result
+      type: string
+      description: Result of the skill execution
+  preconditions:
+  effects:
+    - asks_user: false
+      writes_outside: false
+  eval:
+    pass_criteria:
+      - Skill completes without error
+      - Output matches expected format
+    timeout: 60
 ---
+
 
 # Request type: bugfix
 

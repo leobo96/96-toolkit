@@ -1,15 +1,24 @@
 ---
 name: leo-command-to-skill-alias
 description: Use when converting a user-invoked command into a skill with an alias command.
-version: 0.1.0
-author: {name: Leo}
-license: MIT
-metadata:
-  hermes:
-    tags: [rename, command, skill, alias]
-    related_skills: [leo-plugin-rename]
 user-invocable: false
+capabilities:
+  inputs:
+  outputs:
+    - name: result
+      type: string
+      description: Result of the skill execution
+  preconditions:
+  effects:
+    - asks_user: false
+      writes_outside: false
+  eval:
+    pass_criteria:
+      - Skill completes without error
+      - Output matches expected format
+    timeout: 60
 ---
+
 
 # Move command to skill with alias command
 

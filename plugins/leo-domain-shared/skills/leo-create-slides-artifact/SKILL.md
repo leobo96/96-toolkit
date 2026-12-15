@@ -3,7 +3,35 @@ name: leo-create-slides-artifact
 description: Use when asked to make a slide deck, presentation or handoff deck as a Claude artifact, or to restyle or extend one, so the design system is resolved before any colour or typeface is chosen.
 argument-hint: "Topic, audience and any design system link"
 user-invocable: false
+capabilities:
+  inputs:
+    - name: Topic
+      type: string
+      required: false
+      description: Topic
+    - name: audience
+      type: string
+      required: false
+      description: audience and any design system link
+  outputs:
+    - name: handoff
+      type: string
+      description: Handoff note for the next step
+  preconditions:
+    - skill: slide-design
+      reason: Requires slide-design dependency port
+    - skill: design-critique
+      reason: Requires design-critique dependency port
+  effects:
+    - asks_user: true
+      writes_outside: false
+  eval:
+    pass_criteria:
+      - Skill completes without error
+      - Output matches expected format
+    timeout: 60
 ---
+
 
 # Create a slides artifact
 

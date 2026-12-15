@@ -3,7 +3,37 @@ name: leo-feature-map
 description: Use when starting work in a repo and a feature map exists or is missing, before planning or briefing a change, when a PR adds, moves or removes a mapped path, or when asked to map, re-map or update the codebase map.
 allowed-tools: ''
 user-invocable: false
+capabilities:
+  inputs:
+    - name: brief
+      type: string
+      required: true
+      description: The user's brief or request
+    - name: pr_number
+      type: string
+      required: false
+      description: PR number or empty to infer from current branch
+  outputs:
+    - name: result
+      type: string
+      description: Result of the skill execution
+  preconditions:
+    - skill: agent-conduct
+      reason: Requires agent-conduct dependency port
+  effects:
+    - writes_file: true
+      paths:
+        - <skill-specific>
+      reason: Skill description indicates writing or creating content
+    - asks_user: false
+      writes_outside: false
+  eval:
+    pass_criteria:
+      - Skill completes without error
+      - Output matches expected format
+    timeout: 60
 ---
+
 
 # Feature map
 

@@ -2,7 +2,25 @@
 name: leo-product-eng-extract-components
 description: Use when extracting reusable components or leo-ui-designer tokens from an app codebase, consolidating duplicated UI, or setting up or restructuring a component library or leo-ui-designer system (tokens, variants, a11y, Storybook, packaging, adoption).
 user-invocable: false
+capabilities:
+  inputs:
+  outputs:
+    - name: result
+      type: string
+      description: Result of the skill execution
+  preconditions:
+    - skill: leo-product-eng-react-component-rules
+      reason: References leo-product-eng-react-component-rules in skill body
+  effects:
+    - asks_user: true
+      writes_outside: false
+  eval:
+    pass_criteria:
+      - Skill completes without error
+      - Output matches expected format
+    timeout: 60
 ---
+
 
 # Component Library: Extract and Set Up
 

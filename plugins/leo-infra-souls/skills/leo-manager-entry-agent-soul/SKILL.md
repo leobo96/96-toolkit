@@ -3,7 +3,69 @@ name: leo-manager-entry-agent-soul
 description: Use when running the entry shell and tech lead role — sizes and routes the person's request, owns the composition root (alias table, modules map), dispatches to port contracts and use cases, coordinates code review and QA sign-off.
 allowed-tools: ''
 user-invocable: false
+capabilities:
+  inputs:
+  outputs:
+    - name: result
+      type: string
+      description: Result of the skill execution
+  preconditions:
+    - skill: leo-adapters-intercom
+      reason: References leo-adapters-intercom in skill body
+    - skill: leo-adapters-vocabulary
+      reason: References leo-adapters-vocabulary in skill body
+    - skill: leo-adapters-launchdarkly
+      reason: References leo-adapters-launchdarkly in skill body
+    - skill: leo-port-vocabulary
+      reason: References leo-port-vocabulary in skill body
+    - skill: leo-adapters-sentry
+      reason: References leo-adapters-sentry in skill body
+    - skill: leo-use-case-add-content
+      reason: References leo-use-case-add-content in skill body
+    - skill: leo-use-case-create-feature
+      reason: References leo-use-case-create-feature in skill body
+    - skill: leo-port-error-monitor
+      reason: References leo-port-error-monitor in skill body
+    - skill: leo-use-case-docs-consistency-audit
+      reason: References leo-use-case-docs-consistency-audit in skill body
+    - skill: leo-adapters-linear
+      reason: References leo-adapters-linear in skill body
+    - skill: leo-use-case-write-docs
+      reason: References leo-use-case-write-docs in skill body
+    - skill: leo-port-support-inbox
+      reason: References leo-port-support-inbox in skill body
+    - skill: leo-use-case-bugfix
+      reason: References leo-use-case-bugfix in skill body
+    - skill: leo-use-case-refresh-ui
+      reason: References leo-use-case-refresh-ui in skill body
+    - skill: leo-use-case-umbrella-pr-ship
+      reason: References leo-use-case-umbrella-pr-ship in skill body
+    - skill: leo-use-case-refactor
+      reason: References leo-use-case-refactor in skill body
+    - skill: leo-adapters-slack
+      reason: References leo-adapters-slack in skill body
+    - skill: leo-adapters-airtable
+      reason: References leo-adapters-airtable in skill body
+    - skill: leo-adapters-posthog
+      reason: References leo-adapters-posthog in skill body
+    - skill: leo-port-tracker
+      reason: References leo-port-tracker in skill body
+    - skill: leo-port-library-docs
+      reason: References leo-port-library-docs in skill body
+    - skill: leo-use-case-designer-quality-review
+      reason: References leo-use-case-designer-quality-review in skill body
+    - skill: leo-port-analytics
+      reason: References leo-port-analytics in skill body
+  effects:
+    - asks_user: false
+      writes_outside: false
+  eval:
+    pass_criteria:
+      - Skill completes without error
+      - Output matches expected format
+    timeout: 60
 ---
+
 
 # Entry shell and tech lead (leo-manager-entry)
 

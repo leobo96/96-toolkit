@@ -2,7 +2,29 @@
 name: leo-composition-root
 description: Use when you meet "the `<alias>` dependency" in any leo plugin and need the module and skill or agent it stands for, what to do when it is not installed, or when adding a dependency; also to see how the modules compose.
 user-invocable: false
+capabilities:
+  inputs:
+  outputs:
+    - name: result
+      type: string
+      description: Result of the skill execution
+  preconditions:
+    - skill: leo-port-vocabulary
+      reason: References leo-port-vocabulary in skill body
+    - skill: leo-domain-management
+      reason: References leo-domain-management in skill body
+    - skill: leo-domain-ports
+      reason: References leo-domain-ports in skill body
+  effects:
+    - asks_user: false
+      writes_outside: false
+  eval:
+    pass_criteria:
+      - Skill completes without error
+      - Output matches expected format
+    timeout: 60
 ---
+
 
 # Composition root
 

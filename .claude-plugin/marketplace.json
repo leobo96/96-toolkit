@@ -11,12 +11,6 @@
       "version": "0.4.3"
     },
     {
-      "name": "leo-agentic-manager-entry",
-      "source": "./plugins/leo-agentic-manager-entry",
-      "description": "Entry shell and tech lead: holds the session tools and permissions, sizes and routes the person's request, is the only outside-system caller, and coordinates code review and QA sign-off. Hosts the composition root (alias table, modules map, repo vocabulary) and adapter skills for outside systems; links to leo-domain-ports for port contracts and leo-application for use cases.",
-      "version": "0.15.0"
-    },
-    {
       "name": "leo-domain-ports",
       "source": "./plugins/leo-domain-ports",
       "description": "Port contracts for outside systems: tracker, support-inbox, error-monitor, library-docs, vocabulary, analytics. Defines vendor-neutral operations; the entry shell resolves each port through an adapter skill.",

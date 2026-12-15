@@ -3,7 +3,29 @@ name: leo-use-case-umbrella-pr-ship
 description: Use when the person asks to implement work under one umbrella PR, merge sub-PRs autonomously, or ship to staging; request type = umbrella PR ship.
 allowed-tools: ''
 user-invocable: false
+capabilities:
+  inputs:
+    - name: pr_number
+      type: string
+      required: false
+      description: PR number or empty to infer from current branch
+  outputs:
+    - name: result
+      type: string
+      description: Result of the skill execution
+  preconditions:
+    - skill: leo-agentic-platform
+      reason: References leo-agentic-platform in skill body
+  effects:
+    - asks_user: false
+      writes_outside: false
+  eval:
+    pass_criteria:
+      - Skill completes without error
+      - Output matches expected format
+    timeout: 60
 ---
+
 
 # Request type: umbrella PR ship
 

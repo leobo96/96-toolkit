@@ -2,7 +2,23 @@
 name: leo-design-system-agents-md
 description: Use when writing AGENTS.md — the ordered read list for AI coding tools: rules, decision map, then relevant contracts.
 user-invocable: false
+capabilities:
+  inputs:
+  outputs:
+    - name: result
+      type: string
+      description: Result of the skill execution
+  preconditions:
+  effects:
+    - asks_user: false
+      writes_outside: false
+  eval:
+    pass_criteria:
+      - Skill completes without error
+      - Output matches expected format
+    timeout: 60
 ---
+
 # AGENTS.md
 
 Every AI coding tool starts at `AGENTS.md` in the repository root. Read order: rules → decision map → relevant contracts.

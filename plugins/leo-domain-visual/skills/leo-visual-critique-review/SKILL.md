@@ -3,7 +3,33 @@ name: leo-visual-critique-review
 description: Use when reviewing or critiquing a visual layer — landing, docs, blog, portfolio, slide deck, app screen or form. Reports findings P0-P3 and score; never grades its own work.
 allowed-tools: ''
 user-invocable: false
+capabilities:
+  inputs:
+  outputs:
+    - name: report
+      type: string
+      description: Structured report with outcome, findings, and recommendations
+  preconditions:
+    - skill: visual-review
+      reason: Requires visual-review dependency port
+    - skill: visual-typography
+      reason: Requires visual-typography dependency port
+    - skill: design-critique
+      reason: Requires design-critique dependency port
+    - skill: visual-color
+      reason: Requires visual-color dependency port
+    - skill: visual-foundations
+      reason: Requires visual-foundations dependency port
+  effects:
+    - asks_user: true
+      writes_outside: false
+  eval:
+    pass_criteria:
+      - Skill completes without error
+      - Output matches expected format
+    timeout: 60
 ---
+
 
 # Visual review
 

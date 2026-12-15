@@ -3,7 +3,41 @@ name: leo-manager-entry-template-design-reviewer
 description: Use when running adversarial design reviews and critiques (template entry). Design-review hand: runs adversarial design reviews and critiques (rendered and usability lenses; the code lens is run by the code reviewer), scores screens, flows and prototypes with an adversarial stance, and outputs the designer audit reports. Sidecar oversight of the designer work — never downstream, never writes production code.
 allowed-tools: ''
 user-invocable: false
+capabilities:
+  inputs:
+  outputs:
+    - name: report
+      type: string
+      description: Structured report with outcome, findings, and recommendations
+  preconditions:
+    - skill: leo-agentic-manager-product-design-ux-rules
+      reason: References leo-agentic-manager-product-design-ux-rules in skill body
+    - skill: leo-agentic-manager-product-design-ui-motion-rules
+      reason: References leo-agentic-manager-product-design-ui-motion-rules in skill body
+    - skill: leo-agentic-manager-product-design-user-journey-flow-design
+      reason: References leo-agentic-manager-product-design-user-journey-flow-design in skill body
+    - skill: leo-agentic-manager-product-design-ui-prototype-design
+      reason: References leo-agentic-manager-product-design-ui-prototype-design in skill body
+    - skill: leo-agentic-manager-product-design-ui-copy-rules
+      reason: References leo-agentic-manager-product-design-ui-copy-rules in skill body
+    - skill: leo-agentic-manager-product-design-canvas-spec
+      reason: References leo-agentic-manager-product-design-canvas-spec in skill body
+    - skill: leo-agentic-manager-product-design-reviewer-critique-review
+      reason: References leo-agentic-manager-product-design-reviewer-critique-review in skill body
+  effects:
+    - writes_file: true
+      paths:
+        - <skill-specific>
+      reason: Skill description indicates writing or creating content
+    - asks_user: false
+      writes_outside: false
+  eval:
+    pass_criteria:
+      - Skill completes without error
+      - Output matches expected format
+    timeout: 60
 ---
+
 
 # Design-review hand (leo-template-agentic-design-reviewer)
 

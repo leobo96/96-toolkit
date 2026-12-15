@@ -2,7 +2,39 @@
 name: leo-decision-artifact
 description: Use when the user's decisions from a triage, audit or plan are collected on an artifact page (a decision sheet with options and notes), when asked to build, update or check one, or when told to "check the decision artifact" before acting.
 argument-hint: "Artifact link or slug, or the decisions to put on a new sheet"
+capabilities:
+  inputs:
+    - name: Artifact
+      type: string
+      required: false
+      description: Artifact link
+    - name: slug
+      type: string
+      required: false
+      description: slug
+    - name: the
+      type: string
+      required: false
+      description: the decisions to put on a new sheet
+  outputs:
+    - name: result
+      type: string
+      description: Result of the skill execution
+  preconditions:
+  effects:
+    - writes_file: true
+      paths:
+        - <skill-specific>
+      reason: Skill description indicates writing or creating content
+    - asks_user: true
+      writes_outside: false
+  eval:
+    pass_criteria:
+      - Skill completes without error
+      - Output matches expected format
+    timeout: 60
 ---
+
 
 # Decision artifact
 

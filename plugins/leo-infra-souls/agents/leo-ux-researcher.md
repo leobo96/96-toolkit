@@ -5,8 +5,8 @@ model: inherit
 tools: Read, Grep, Glob, Write, Bash, Agent, AskUserQuestion, Skill, TodoWrite, WebFetch, WebSearch, Monitor, Artifact, ArtifactData, ArtifactComments
 disallowedTools: mcp__*
 skills:
-  - leo-idea-to-prd
-  - leo-prd-to-tracker-work
+  - leo-use-case-idea-to-prd
+  - leo-use-case-prd-to-tracker-work
   - leo-create-tracker-issue
 ---
 ## Scope

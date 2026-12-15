@@ -15,5 +15,5 @@ flowchart LR
 - il 30 novembre uno stress test ha trovato contraddizioni tra skill e copie locali
 - il 7 dicembre le skill sono state raggruppate in plugin per ruolo aziendale
 - il 9 dicembre i plugin sono diventati indipendenti senza cicli tra moduli
-- il 13 dicembre le skill e l'agente PM sono stati rinominati in product-ux-research: `leo-*pm-*` diventa `leo-*product-ux-research-*`, `leo-pm` diventa `leo-ux-researcher`
+- il 13 dicembre le skill e l'agente PM sono stati rinominati in product-ux-research: `leo-*pm-*` diventa `leo-*product-ux-research-*`, `leo-ux-researcher` diventa `leo-ux-researcher`
 - script e tabelle in `scripts/` gestiscono le rinomine di skill, plugin e comandi

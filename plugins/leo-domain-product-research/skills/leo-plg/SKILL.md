@@ -2,7 +2,23 @@
 name: leo-plg
 description: Use when planning or reviewing product-led growth for a feature - design a PLG strategy from an issue, or audit an implementation against PLG principles.
 user-invocable: false
+capabilities:
+  inputs:
+  outputs:
+    - name: issue
+      type: string
+      description: Created or updated issue reference
+  preconditions:
+  effects:
+    - asks_user: false
+      writes_outside: false
+  eval:
+    pass_criteria:
+      - Skill completes without error
+      - Output matches expected format
+    timeout: 60
 ---
+
 
 # Product-led growth
 

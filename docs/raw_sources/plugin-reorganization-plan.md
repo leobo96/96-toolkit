@@ -39,7 +39,7 @@ Deleted or emptied: `leo-orchestrator-review`, `leo-orchestrator-plan` (replaced
 | From | To |
 |---|---|
 | leo-product-idea-to-prd | leo-product-ux-research-idea-to-prd |
-| leo-prd-to-tracker-work | leo-product-ux-research-prd-to-tracker-work |
+| leo-use-case-prd-to-tracker-work | leo-product-ux-research-prd-to-tracker-work |
 | leo-create-tracker-issue | leo-product-ux-research-create-tracker-issue |
 | leo-leo-design-canvas-spec | leo-agentic-manager-product-design-canvas-spec |
 | leo-ui-motion-rules | leo-agentic-manager-product-design-ui-motion-rules |

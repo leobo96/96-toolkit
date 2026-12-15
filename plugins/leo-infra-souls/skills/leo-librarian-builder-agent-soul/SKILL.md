@@ -3,7 +3,27 @@ name: leo-librarian-builder-agent-soul
 description: Use when drafting docs, wiki pages and skill docs from raw sources
 allowed-tools: ''
 user-invocable: false
+capabilities:
+  inputs:
+  outputs:
+    - name: draft
+      type: string
+      description: Draft content
+  preconditions:
+    - skill: leo-curate-wiki
+      reason: References leo-curate-wiki in skill body
+    - skill: leo-docs-governance
+      reason: References leo-docs-governance in skill body
+  effects:
+    - asks_user: false
+      writes_outside: false
+  eval:
+    pass_criteria:
+      - Skill completes without error
+      - Output matches expected format
+    timeout: 60
 ---
+
 # Librarian builder hand (leo-librarian-builder)
 
 ## Capabilities

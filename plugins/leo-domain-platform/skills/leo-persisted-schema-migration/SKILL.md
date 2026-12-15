@@ -2,7 +2,29 @@
 name: leo-persisted-schema-migration
 description: Use when changing a persisted row's stored shape or renaming persisted keys the web reads, or deciding whether two PRs ship separately (backfills, projections, schema). Deploy-safe multi-PR migration; needs `Release branch`, `Data store`, `Identity stores`.
 user-invocable: false
+capabilities:
+  inputs:
+    - name: pr_number
+      type: string
+      required: false
+      description: PR number or empty to infer from current branch
+  outputs:
+    - name: result
+      type: string
+      description: Result of the skill execution
+  preconditions:
+    - skill: repo-vocabulary
+      reason: Requires repo-vocabulary dependency port
+  effects:
+    - asks_user: true
+      writes_outside: false
+  eval:
+    pass_criteria:
+      - Skill completes without error
+      - Output matches expected format
+    timeout: 60
 ---
+
 
 # Stored-shape migration
 

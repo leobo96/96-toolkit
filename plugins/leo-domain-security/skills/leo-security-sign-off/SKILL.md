@@ -4,7 +4,35 @@ description: Use when asked to sign off a PR or release for security before ship
 argument-hint: '[PR number or branch]'
 allowed-tools: ''
 user-invocable: false
+capabilities:
+  inputs:
+    - name: PR
+      type: string
+      required: false
+      description: PR number
+    - name: branch
+      type: string
+      required: false
+      description: branch
+  outputs:
+    - name: result
+      type: string
+      description: Result of the skill execution
+  preconditions:
+    - skill: leo-security-pre-launch-sweep
+      reason: References leo-security-pre-launch-sweep in skill body
+    - skill: repo-vocabulary
+      reason: Requires repo-vocabulary dependency port
+  effects:
+    - asks_user: false
+      writes_outside: false
+  eval:
+    pass_criteria:
+      - Skill completes without error
+      - Output matches expected format
+    timeout: 60
 ---
+
 
 # Security sign-off gate
 

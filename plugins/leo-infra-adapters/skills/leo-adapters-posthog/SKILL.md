@@ -3,7 +3,27 @@ name: leo-adapters-posthog
 description: Use when the repo's `Analytics` is PostHog and an analytics operation is needed: which `posthog` CLI command serves each port operation, helper scripts, and permissions.
 allowed-tools: 'Bash(posthog insights list:*), Bash(posthog events query:*), Bash(posthog feature-flags list:*), Bash(posthog feature-flags view:*), Bash(posthog capture:*), Bash(posthog feature-flags set:*), Bash(posthog auth whoami:*)'
 user-invocable: false
+capabilities:
+  inputs:
+  outputs:
+    - name: result
+      type: string
+      description: Result of the skill execution
+  preconditions:
+  effects:
+    - writes_file: true
+      paths:
+        - <skill-specific>
+      reason: Uses write/edit tools
+    - asks_user: false
+      writes_outside: false
+  eval:
+    pass_criteria:
+      - Skill completes without error
+      - Output matches expected format
+    timeout: 60
 ---
+
 
 # PostHog adapter
 

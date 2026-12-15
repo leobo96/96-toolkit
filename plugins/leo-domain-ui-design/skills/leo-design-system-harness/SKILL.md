@@ -2,7 +2,23 @@
 name: leo-design-system-harness
 description: Use when running the design-system harness — headless browser checks at desktop and phone widths, scoring, failure output naming rule and file.
 user-invocable: false
+capabilities:
+  inputs:
+  outputs:
+    - name: result
+      type: string
+      description: Result of the skill execution
+  preconditions:
+  effects:
+    - asks_user: false
+      writes_outside: false
+  eval:
+    pass_criteria:
+      - Skill completes without error
+      - Output matches expected format
+    timeout: 60
 ---
+
 # Design-system harness
 
 Runs on every pull request. Opens each screen headless at desktop and phone widths and runs the checks.

@@ -4,7 +4,37 @@ description: Use when asked to triage CI, error monitoring, support inbox and Li
 argument-hint: "[--since 7d]"
 allowed-tools: ''
 user-invocable: false
+capabilities:
+  inputs:
+    - name: --since
+      type: string
+      required: false
+      description: --since 7d
+  outputs:
+    - name: issue
+      type: string
+      description: Created or updated issue reference
+  preconditions:
+    - skill: leo-use-case-write-support-articles
+      reason: References leo-use-case-write-support-articles in skill body
+    - skill: leo-use-case-nonprod-error-triage
+      reason: References leo-use-case-nonprod-error-triage in skill body
+    - skill: leo-use-case-triage-pr-comments
+      reason: References leo-use-case-triage-pr-comments in skill body
+    - skill: leo-use-case-prod-error-triage
+      reason: References leo-use-case-prod-error-triage in skill body
+    - skill: tracker
+      reason: Requires tracker dependency port
+  effects:
+    - asks_user: true
+      writes_outside: false
+  eval:
+    pass_criteria:
+      - Skill completes without error
+      - Output matches expected format
+    timeout: 60
 ---
+
 
 # Triage inbox
 

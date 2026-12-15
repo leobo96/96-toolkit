@@ -3,7 +3,37 @@ name: leo-qa-agent-soul
 description: Use when verifying before completion — QA sign-off, test audits, journey walks, pre-launch sweeps, CI fixes
 allowed-tools: ''
 user-invocable: false
+capabilities:
+  inputs:
+  outputs:
+    - name: result
+      type: string
+      description: Result of the skill execution
+  preconditions:
+    - skill: leo-pre-launch-sweep
+      reason: References leo-pre-launch-sweep in skill body
+    - skill: leo-sign-off
+      reason: References leo-sign-off in skill body
+    - skill: leo-ci-failure-fixing
+      reason: References leo-ci-failure-fixing in skill body
+    - skill: leo-test-suite-audit
+      reason: References leo-test-suite-audit in skill body
+    - skill: leo-test-architecture-rules
+      reason: References leo-test-architecture-rules in skill body
+    - skill: leo-journey-walk
+      reason: References leo-journey-walk in skill body
+    - skill: leo-debug-bug-fix-verification
+      reason: References leo-debug-bug-fix-verification in skill body
+  effects:
+    - asks_user: false
+      writes_outside: false
+  eval:
+    pass_criteria:
+      - Skill completes without error
+      - Output matches expected format
+    timeout: 60
 ---
+
 # QA hand (leo-qa)
 
 ## Capabilities

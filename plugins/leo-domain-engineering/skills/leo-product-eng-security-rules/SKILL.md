@@ -2,7 +2,35 @@
 name: leo-product-eng-security-rules
 description: Use when writing or reviewing code that takes untrusted input, loads a record for a caller, stores or sends personal data, sets headers or CORS, or adds a dependency; threat model and resource-ownership rules.
 user-invocable: false
+capabilities:
+  inputs:
+  outputs:
+    - name: result
+      type: string
+      description: Result of the skill execution
+  preconditions:
+    - skill: leo-product-eng-ddd-cqrs-backend
+      reason: References leo-product-eng-ddd-cqrs-backend in skill body
+    - skill: leo-product-eng-zod-schema-rules
+      reason: References leo-product-eng-zod-schema-rules in skill body
+    - skill: leo-product-eng-coding-principles
+      reason: References leo-product-eng-coding-principles in skill body
+    - skill: leo-product-eng-reviewer-convention-audit
+      reason: References leo-product-eng-reviewer-convention-audit in skill body
+    - skill: leo-product-eng-serverless-backend
+      reason: References leo-product-eng-serverless-backend in skill body
+    - skill: leo-product-eng-auth
+      reason: References leo-product-eng-auth in skill body
+  effects:
+    - asks_user: false
+      writes_outside: false
+  eval:
+    pass_criteria:
+      - Skill completes without error
+      - Output matches expected format
+    timeout: 60
 ---
+
 
 # Security rules
 

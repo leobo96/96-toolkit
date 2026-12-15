@@ -2,7 +2,33 @@
 name: leo-docs-governance
 description: Use when auditing that every doc produced is saved in docs/raw_sources/ (committed) or .docs/ (gitignored working docs) as the source of truth, and that the curate-wiki process reads from raw_sources to keep the wiki updated.
 user-invocable: false
+capabilities:
+  inputs:
+  outputs:
+    - name: result
+      type: string
+      description: Result of the skill execution
+  preconditions:
+    - skill: repo-vocabulary
+      reason: Requires repo-vocabulary dependency port
+    - skill: handoff
+      reason: Requires handoff dependency port
+    - skill: wiki-curation
+      reason: Requires wiki-curation dependency port
+  effects:
+    - writes_file: true
+      paths:
+        - <skill-specific>
+      reason: Skill description indicates writing or creating content
+    - asks_user: false
+      writes_outside: false
+  eval:
+    pass_criteria:
+      - Skill completes without error
+      - Output matches expected format
+    timeout: 60
 ---
+
 
 # Librarian — docs governance
 

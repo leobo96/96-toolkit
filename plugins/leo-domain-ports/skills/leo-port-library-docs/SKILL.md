@@ -3,7 +3,27 @@ name: leo-port-library-docs
 description: Use when current library or framework documentation is needed before writing code that uses it: the `ctx7` CLI commands that resolve a library id and fetch docs, with no Context7 MCP.
 allowed-tools: 'Bash(ctx7 library:*), Bash(ctx7 docs:*), Bash(npx --yes ctx7 library:*), Bash(npx --yes ctx7 docs:*)'
 user-invocable: false
+capabilities:
+  inputs:
+  outputs:
+    - name: result
+      type: string
+      description: Result of the skill execution
+  preconditions:
+  effects:
+    - writes_file: true
+      paths:
+        - <skill-specific>
+      reason: Uses write/edit tools
+    - asks_user: false
+      writes_outside: false
+  eval:
+    pass_criteria:
+      - Skill completes without error
+      - Output matches expected format
+    timeout: 60
 ---
+
 
 # Context7 adapter
 

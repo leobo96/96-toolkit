@@ -2,7 +2,23 @@
 name: leo-ui-copy-rules
 description: Use when writing or reviewing user-facing copy, translation/glossary content, and Italian copy: voice, tone and language conventions.
 user-invocable: false
+capabilities:
+  inputs:
+  outputs:
+    - name: result
+      type: string
+      description: Result of the skill execution
+  preconditions:
+  effects:
+    - asks_user: false
+      writes_outside: false
+  eval:
+    pass_criteria:
+      - Skill completes without error
+      - Output matches expected format
+    timeout: 60
 ---
+
 # UI copy rules
 
 Defines writing and review conventions for user-facing copy.

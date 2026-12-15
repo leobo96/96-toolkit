@@ -2,7 +2,25 @@
 name: leo-product-eng-frontend-api-layer
 description: Use when writing or reviewing TanStack Query hooks, query/command files, cache keys, mock fixtures for fetched shapes, optimistic mutations, mutation toasts, react-hook-form field naming, or frontend error reporting. The user's API-layer conventions.
 user-invocable: false
+capabilities:
+  inputs:
+  outputs:
+    - name: report
+      type: string
+      description: Structured report with outcome, findings, and recommendations
+  preconditions:
+    - skill: leo-product-eng-zod-schema-rules
+      reason: References leo-product-eng-zod-schema-rules in skill body
+  effects:
+    - asks_user: false
+      writes_outside: false
+  eval:
+    pass_criteria:
+      - Skill completes without error
+      - Output matches expected format
+    timeout: 60
 ---
+
 
 # React Query API layer, mutations, error reporting
 

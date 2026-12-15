@@ -2,7 +2,23 @@
 name: leo-user-journey-flow-design
 description: Use when designing interaction flows — states, transitions, edge cases before implementation.
 user-invocable: false
+capabilities:
+  inputs:
+  outputs:
+    - name: result
+      type: string
+      description: Result of the skill execution
+  preconditions:
+  effects:
+    - asks_user: false
+      writes_outside: false
+  eval:
+    pass_criteria:
+      - Skill completes without error
+      - Output matches expected format
+    timeout: 60
 ---
+
 # User journey flow design
 
 Designs interaction flows (states, transitions, edge cases) before implementation.

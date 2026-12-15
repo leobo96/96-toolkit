@@ -3,7 +3,53 @@ name: leo-eng-agent-soul
 description: Use when implementing backend and frontend code — DDD/CQRS, React, TypeScript
 allowed-tools: ''
 user-invocable: false
+capabilities:
+  inputs:
+  outputs:
+    - name: result
+      type: string
+      description: Result of the skill execution
+  preconditions:
+    - skill: leo-product-eng-coder-spec-driven
+      reason: References leo-product-eng-coder-spec-driven in skill body
+    - skill: leo-product-eng-ddd-cqrs-backend
+      reason: References leo-product-eng-ddd-cqrs-backend in skill body
+    - skill: leo-product-eng-zod-schema-rules
+      reason: References leo-product-eng-zod-schema-rules in skill body
+    - skill: leo-product-eng-coding-principles
+      reason: References leo-product-eng-coding-principles in skill body
+    - skill: leo-product-eng-storybook-rules
+      reason: References leo-product-eng-storybook-rules in skill body
+    - skill: leo-product-eng-react-component-rules
+      reason: References leo-product-eng-react-component-rules in skill body
+    - skill: leo-product-eng-frontend-craft-rules
+      reason: References leo-product-eng-frontend-craft-rules in skill body
+    - skill: leo-product-eng-app-routing-rules
+      reason: References leo-product-eng-app-routing-rules in skill body
+    - skill: leo-product-eng-typescript-rules
+      reason: References leo-product-eng-typescript-rules in skill body
+    - skill: leo-product-eng-extract-components
+      reason: References leo-product-eng-extract-components in skill body
+    - skill: leo-product-eng-serverless-backend
+      reason: References leo-product-eng-serverless-backend in skill body
+    - skill: leo-product-eng-security-rules
+      reason: References leo-product-eng-security-rules in skill body
+    - skill: leo-product-eng-auth
+      reason: References leo-product-eng-auth in skill body
+    - skill: leo-product-eng-frontend-api-layer
+      reason: References leo-product-eng-frontend-api-layer in skill body
+    - skill: leo-product-eng-email
+      reason: References leo-product-eng-email in skill body
+  effects:
+    - asks_user: false
+      writes_outside: false
+  eval:
+    pass_criteria:
+      - Skill completes without error
+      - Output matches expected format
+    timeout: 60
 ---
+
 # Coder hand (leo-eng)
 
 ## Capabilities

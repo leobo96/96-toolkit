@@ -3,7 +3,39 @@ name: leo-use-case-create-feature
 description: Use when the person asks for a new feature, capability, or end-user-facing change that does not exist yet; request type = create feature.
 allowed-tools: ''
 user-invocable: false
+capabilities:
+  inputs:
+  outputs:
+    - name: result
+      type: string
+      description: Result of the skill execution
+  preconditions:
+    - skill: leo-ux-researcher
+      reason: References leo-ux-researcher in skill body
+    - skill: leo-ui-designer
+      reason: References leo-ui-designer in skill body
+    - skill: leo-eng
+      reason: References leo-eng in skill body
+    - skill: leo-pm-reviewer
+      reason: References leo-pm-reviewer in skill body
+    - skill: leo-ui-designer-reviewer
+      reason: References leo-ui-designer-reviewer in skill body
+    - skill: leo-eng-reviewer
+      reason: References leo-eng-reviewer in skill body
+  effects:
+    - writes_file: true
+      paths:
+        - <skill-specific>
+      reason: Skill description indicates writing or creating content
+    - asks_user: false
+      writes_outside: false
+  eval:
+    pass_criteria:
+      - Skill completes without error
+      - Output matches expected format
+    timeout: 60
 ---
+
 
 # Request type: create feature
 

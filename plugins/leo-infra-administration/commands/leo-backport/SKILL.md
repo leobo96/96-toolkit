@@ -2,13 +2,26 @@
 name: leo-backport
 description: Use when the base branch must be merged back into the integration branch — alias for the `leo-backport` skill; see that skill for full rules, steps and output.
 disable-model-invocation: true
+capabilities:
+  inputs:
+    - name: base_branch
+      type: string
+      required: true
+      description: The base branch name
+  outputs:
+    - name: result
+      type: string
+      description: Result of the skill execution
+  preconditions:
+  effects:
+    - asks_user: false
+      writes_outside: false
+  eval:
+    pass_criteria:
+      - Skill completes without error
+      - Output matches expected format
+    timeout: 60
+
 ---
 
-# Back-port the base branch (alias)
-
-This command is an alias for the `leo-backport` skill. All rules, steps and output are defined there:
-
-- `plugins/leo-agentic-platform/skills/leo-backport/SKILL.md` — policy, guard rails, steps, output
-- `plugins/leo-agentic-platform/skills/leo-backport/references/` — execution mechanics
-
-Invoke the `leo-backport` skill directly rather than this alias when possible.
+Alias for `leo-backport`.

@@ -4,7 +4,41 @@ description: Use when the agent must put a pending decision or next step to the 
 argument-hint: "[topic or decision to ask about, or empty = the pending next step]"
 allowed-tools: ''
 user-invocable: false
+capabilities:
+  inputs:
+    - name: topic
+      type: string
+      required: false
+      description: topic
+    - name: decision
+      type: string
+      required: false
+      description: decision to ask about
+    - name: empty
+      type: string
+      required: false
+      description: empty = the pending next step
+  outputs:
+    - name: result
+      type: string
+      description: Result of the skill execution
+  preconditions:
+    - skill: leo-preferences
+      reason: References leo-preferences in skill body
+  effects:
+    - writes_file: true
+      paths:
+        - <skill-specific>
+      reason: Skill description indicates writing or creating content
+    - asks_user: true
+      writes_outside: false
+  eval:
+    pass_criteria:
+      - Skill completes without error
+      - Output matches expected format
+    timeout: 60
 ---
+
 
 # Ask user question (auq)
 

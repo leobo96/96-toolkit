@@ -2,7 +2,35 @@
 name: leo-product-eng-coding-principles
 description: Use when designing classes or layers, deciding whether to add an abstraction, dependency, flag or config option, writing a plan or PR description, or reviewing a change for scope creep. OOP, architecture, simplicity and surgical-change rules.
 user-invocable: false
+capabilities:
+  inputs:
+    - name: pr_number
+      type: string
+      required: false
+      description: PR number or empty to infer from current branch
+  outputs:
+    - name: result
+      type: string
+      description: Result of the skill execution
+  preconditions:
+    - skill: leo-product-eng-ddd-cqrs-backend
+      reason: References leo-product-eng-ddd-cqrs-backend in skill body
+    - skill: leo-agentic-manager-product-design-ui-copy-rules
+      reason: References leo-agentic-manager-product-design-ui-copy-rules in skill body
+    - skill: library-docs
+      reason: Requires library-docs dependency port
+    - skill: agent-conduct
+      reason: Requires agent-conduct dependency port
+  effects:
+    - asks_user: false
+      writes_outside: false
+  eval:
+    pass_criteria:
+      - Skill completes without error
+      - Output matches expected format
+    timeout: 60
 ---
+
 
 # Engineering principles
 

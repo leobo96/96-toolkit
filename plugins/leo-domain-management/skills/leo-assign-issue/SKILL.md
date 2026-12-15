@@ -3,7 +3,34 @@ name: leo-assign-issue
 description: Use when a set of issues or use-cases is owned by leo-manager-entry: size each one, decide which role one layer below is responsible, load that role's lane before it acts, and verify each task is completed before reporting.
 allowed-tools: ''
 user-invocable: false
+capabilities:
+  inputs:
+  outputs:
+    - name: report
+      type: string
+      description: Structured report with outcome, findings, and recommendations
+    - name: issue
+      type: string
+      description: Created or updated issue reference
+  preconditions:
+    - skill: platform-operator
+      reason: Requires platform-operator dependency port
+    - skill: role-playing
+      reason: Requires role-playing dependency port
+    - skill: maintainer
+      reason: Requires maintainer dependency port
+    - skill: code-reviewer
+      reason: Requires code-reviewer dependency port
+  effects:
+    - asks_user: false
+      writes_outside: false
+  eval:
+    pass_criteria:
+      - Skill produces expected output format
+      - All preconditions are met before execution
+    timeout: 120
 ---
+
 
 # leo-assign-issue: assign owned issues to the role below and load its lane
 

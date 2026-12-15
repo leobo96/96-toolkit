@@ -2,9 +2,30 @@
 name: leo-copy-building
 description: Use when drafting new personal-site copy or a work note from a brief, when turning facts and a claim ledger into a first draft, or when applying accepted review findings to a draft. Not for judging existing copy; that is the copy reviewer.
 allowed-tools: ''
-dependencies: [leo-copy-reviewing]
 user-invocable: false
+capabilities:
+  inputs:
+    - name: brief
+      type: string
+      required: true
+      description: The user's brief or request
+  outputs:
+    - name: draft
+      type: string
+      description: Draft content
+  preconditions:
+    - skill: leo-copy-reviewing
+      reason: References leo-copy-reviewing in skill body
+  effects:
+    - asks_user: false
+      writes_outside: false
+  eval:
+    pass_criteria:
+      - Skill produces expected output format
+      - All preconditions are met before execution
+    timeout: 120
 ---
+
 
 # Copy building
 

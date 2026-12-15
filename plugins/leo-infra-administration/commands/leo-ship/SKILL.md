@@ -4,13 +4,30 @@ description: Use when asked to ship or merge and clean up a PR — alias for the
 argument-hint: "[PR number, or empty = infer from current branch]"
 disable-model-invocation: true
 allowed-tools: ''
+capabilities:
+  inputs:
+    - name: PR
+      type: string
+      required: false
+      description: PR number
+    - name: empty
+      type: string
+      required: false
+      description: empty = infer from current branch
+  outputs:
+    - name: result
+      type: string
+      description: Result of the skill execution
+  preconditions:
+  effects:
+    - asks_user: false
+      writes_outside: false
+  eval:
+    pass_criteria:
+      - Skill completes without error
+      - Output matches expected format
+    timeout: 60
+
 ---
 
-# Ship a PR (alias)
-
-This command is an alias for the `leo-ship` skill. All rules, guard rails, steps and output are defined there:
-
-- `plugins/leo-agentic-platform/skills/leo-ship/SKILL.md` — policy, guard rails, steps, output
-- `plugins/leo-agentic-platform/skills/leo-ship/references/` — execution mechanics
-
-Invoke the `leo-ship` skill directly rather than this alias when possible.
+Alias for `leo-ship`.

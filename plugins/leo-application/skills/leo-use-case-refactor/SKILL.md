@@ -3,7 +3,31 @@ name: leo-use-case-refactor
 description: Use when the person asks to improve existing code, restructure, rename internals, or clean up without adding a capability and without anything being broken; request type = refactor.
 allowed-tools: ''
 user-invocable: false
+capabilities:
+  inputs:
+  outputs:
+    - name: result
+      type: string
+      description: Result of the skill execution
+  preconditions:
+    - skill: leo-eng-reviewer
+      reason: References leo-eng-reviewer in skill body
+    - skill: leo-agentic-manager-product
+      reason: References leo-agentic-manager-product in skill body
+    - skill: leo-eng
+      reason: References leo-eng in skill body
+    - skill: leo-agentic-manager-product-request-refactor
+      reason: References leo-agentic-manager-product-request-refactor in skill body
+  effects:
+    - asks_user: false
+      writes_outside: false
+  eval:
+    pass_criteria:
+      - Skill completes without error
+      - Output matches expected format
+    timeout: 60
 ---
+
 
 # Request type: refactor
 

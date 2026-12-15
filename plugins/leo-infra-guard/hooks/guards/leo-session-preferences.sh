@@ -7,5 +7,9 @@ file="$dir/SKILL.md"
 [[ -f "$file" ]] || exit 0
 command -v jq >/dev/null 2>&1 || exit 0
 body="$(awk 'BEGIN{n=0} /^---$/{n++; next} n>=2' "$file")"
+ref="$dir/references/preferences.md"
+[[ -f "$ref" ]] && body="$body
+
+$(cat "$ref")"
 jq -n --arg c "Owner's personal preferences (loaded at session start; follow them for every reply and decision):
 $body" '{hookSpecificOutput:{hookEventName:"SessionStart",additionalContext:$c}}'

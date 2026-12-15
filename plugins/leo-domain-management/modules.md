@@ -107,23 +107,66 @@ Depends on: none
 
 ## `leo-application` (role)
 
-Product operate & support skills: support articles, error tracker triage, Dependabot, inbox and PR-comment triage — codebase-wide audits and cleanups.
+Product operate & support skills: support articles, error tracker triage, Dependabot, inbox and PR-comment triage — codebase-wide audits and cleanups. Plus the general use-case skills: add content, bugfix, create feature, docs consistency audit, refresh UI, refactor, umbrella PR ship, write docs, designer quality review. Routes each request type to the right domain role.
 
+- skill `leo-use-case-add-content`
+- skill `leo-use-case-bugfix`
+- skill `leo-use-case-create-feature`
+- skill `leo-use-case-designer-quality-review`
+- skill `leo-use-case-docs-consistency-audit`
 - skill `leo-use-case-nonprod-error-triage`
-- skill `leo-use-case-prod-error-triage`
 - skill `leo-use-case-prod-error-resolution`
+- skill `leo-use-case-prod-error-triage`
+- skill `leo-use-case-prd-to-tracker-work`
+- skill `leo-use-case-refactor`
+- skill `leo-use-case-refresh-ui`
 - skill `leo-use-case-triage-dependabot`
 - skill `leo-use-case-triage-inbox`
 - skill `leo-use-case-triage-pr-comments`
+- skill `leo-use-case-umbrella-pr-ship`
+- skill `leo-use-case-write-docs`
 - skill `leo-use-case-write-support-articles`
+- skill `leo-use-case-idea-to-prd`
+- skill `leo-use-case-product-flow-coordination`
+
+Depends on: leo-domain-ports (ports for tracker, support-inbox, error-monitor, library-docs), leo-domain-product-research (product research)
+
+Used by: leo-domain-management (composition root routes request types through use cases)
+
+## `leo-infra-adapters-vocabulary` (library)
+
+Adapter vocabulary for outside systems: adapter-specific concept keys (Linear project key, Sentry org slug, Intercom workspace id) that the repo binds to tools or values once, so each adapter skill works in any repo. Linked to leo-infra-adapters; leo-domain-management remains the only caller of outside ports.
+
+- skill `leo-infra-adapters-vocabulary`
 
 Depends on: none
 
 ## `leo-domain-product` (library)
 
-Product flow coordination skill: the manager-owned flow across product roles — specs, reviews, canvas, prototype, code and review steps; each step is brief in, report + artifact out.
+Product platform and product-feature skills: code review conventions, frontend load speed, coder spec-driven workflow, DDD/CQRS backend, serverless backend, frontend API layer, React components, routing, TypeScript/Zod, Storybook, security rules, coding principles, component extraction, scaffold, CI failure fixing, preflight checks, PR hygiene gate.
 
-- skill `leo-product-flow-coordination`
+- skill `leo-product-eng-app-routing-rules`
+- skill `leo-product-eng-auth`
+- skill `leo-product-eng-coder-spec-driven`
+- skill `leo-product-eng-coding-principles`
+- skill `leo-product-eng-ddd-cqrs-backend`
+- skill `leo-product-eng-email`
+- skill `leo-product-eng-extract-components`
+- skill `leo-product-eng-frontend-api-layer`
+- skill `leo-product-eng-frontend-craft-rules`
+- skill `leo-product-eng-react-component-rules`
+- skill `leo-product-eng-reviewer-convention-audit`
+- skill `leo-product-eng-reviewer-frontend-load-speed`
+- skill `leo-product-eng-security-rules`
+- skill `leo-product-eng-serverless-backend`
+- skill `leo-product-eng-storybook-rules`
+- skill `leo-product-eng-typescript-rules`
+- skill `leo-product-eng-zod-schema-rules`
+- skill `leo-product-eng-scaffold-backend-module`
+- skill `leo-ci-failure-fixing`
+- skill `leo-preflight-checks`
+- skill `leo-pr-hygiene-gate`
+- skill `leo-satellite-app-linking`
 
 Depends on: none
 
@@ -158,10 +201,10 @@ Product research skills catalogue: idea to PRD, PRD to tracker work, tracker iss
 
 - skill `leo-create-tracker-issue`
 - skill `leo-email-practices`
-- skill `leo-idea-to-prd`
+- skill `leo-use-case-idea-to-prd`
 - skill `leo-init-product-context`
 - skill `leo-plg`
-- skill `leo-prd-to-tracker-work`
+- skill `leo-use-case-prd-to-tracker-work`
 - skill `leo-reviewing`
 - skill `leo-site-ui-refresh`
 
@@ -221,24 +264,6 @@ Port contracts for outside systems: tracker, support-inbox, error-monitor, libra
 Depends on: domain modules via alias resolution (registry.md)
 
 Used by: leo-domain-management (composition root calls its port contracts through adapter skills)
-
-## `leo-application` (library)
-
-Request-type use cases for the entry shell: add content, bugfix, create feature, docs consistency audit, refresh UI, refactor, umbrella PR ship, write docs, designer quality review. Routes each request type to the right domain role.
-
-- skill `leo-use-case-add-content`
-- skill `leo-use-case-bugfix`
-- skill `leo-use-case-create-feature`
-- skill `leo-use-case-designer-quality-review`
-- skill `leo-use-case-docs-consistency-audit`
-- skill `leo-use-case-refactor`
-- skill `leo-use-case-refresh-ui`
-- skill `leo-use-case-umbrella-pr-ship`
-- skill `leo-use-case-write-docs`
-
-Depends on: leo-domain-ports (ports for tracker, support-inbox, error-monitor, library-docs), leo-domain-product (flow coordination), leo-domain-engineering (eng), leo-domain-product-research (product research)
-
-Used by: leo-domain-management (composition root routes request types through use cases)
 
 ## `leo-infra-adapters-vocabulary` (library)
 

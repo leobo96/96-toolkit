@@ -4,7 +4,33 @@ description: Use when asked to triage open Dependabot PRs, giving one verdict pe
 argument-hint: "[PR numbers, or empty = every open Dependabot PR]"
 allowed-tools: ''
 user-invocable: false
+capabilities:
+  inputs:
+    - name: PR
+      type: string
+      required: false
+      description: PR numbers
+    - name: empty
+      type: string
+      required: false
+      description: empty = every open Dependabot PR
+  outputs:
+    - name: report
+      type: string
+      description: Structured report with outcome, findings, and recommendations
+  preconditions:
+    - skill: repo-vocabulary
+      reason: Requires repo-vocabulary dependency port
+  effects:
+    - asks_user: false
+      writes_outside: false
+  eval:
+    pass_criteria:
+      - Skill completes without error
+      - Output matches expected format
+    timeout: 60
 ---
+
 
 # Triage Dependabot PRs
 

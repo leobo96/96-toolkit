@@ -3,15 +3,28 @@ name: leo-triage-inbox
 description: Use when running the `leo-use-case-triage-inbox` skill by command. Alias for that skill — see it for full rules, steps and output.
 argument-hint: "[--since 7d]"
 disable-model-invocation: true
+capabilities:
+  inputs:
+    - name: --since
+      type: string
+      required: false
+      description: --since 7d
+  outputs:
+    - name: result
+      type: string
+      description: Result of the skill execution
+  preconditions:
+    - skill: leo-use-case-triage-inbox
+      reason: References leo-use-case-triage-inbox in skill body
+  effects:
+    - asks_user: false
+      writes_outside: false
+  eval:
+    pass_criteria:
+      - Skill completes without error
+      - Output matches expected format
+    timeout: 60
+
 ---
 
-# leo-triage-inbox (alias)
-
-This command is an alias for the `leo-use-case-triage-inbox` skill. All rules, steps and output are defined there:
-
-- `plugins/leo-application/skills/leo-use-case-triage-inbox/SKILL.md` — policy, steps, output
-- `plugins/leo-application/skills/leo-use-case-triage-inbox/references/` — execution mechanics
-
-**Autonomous:** the command runs from trigger to report with no question and no wait for feedback. It collects every source, investigates each item one by one, opens the umbrella and sub-issues in the tracker as the skill prescribes, then reports the work done. Anything that needs a decision (customer reply, prod write, cancellation signal, copy, PR) goes into the "Decisions for you" artifact (one decision box each, recommended option preselected, copyable answers), linked in the report, never asked mid-run. See "Autonomous run" in the skill.
-
-Invoke the `leo-use-case-triage-inbox` skill directly rather than this alias when possible.
+Alias for `leo-use-case-triage-inbox`.

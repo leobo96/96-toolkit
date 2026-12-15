@@ -3,7 +3,35 @@ name: leo-use-case-refresh-ui
 description: Use when the person asks for a UI refresh, redesign pass or visual polish of a surface; request type = refresh ui.
 allowed-tools: ''
 user-invocable: false
+capabilities:
+  inputs:
+  outputs:
+    - name: result
+      type: string
+      description: Result of the skill execution
+  preconditions:
+    - skill: leo-ui-designer
+      reason: References leo-ui-designer in skill body
+    - skill: leo-agentic-manager-product
+      reason: References leo-agentic-manager-product in skill body
+    - skill: leo-prototype-reviewer
+      reason: References leo-prototype-reviewer in skill body
+    - skill: leo-eng
+      reason: References leo-eng in skill body
+    - skill: leo-ui-designer-reviewer
+      reason: References leo-ui-designer-reviewer in skill body
+    - skill: leo-eng-reviewer
+      reason: References leo-eng-reviewer in skill body
+  effects:
+    - asks_user: false
+      writes_outside: false
+  eval:
+    pass_criteria:
+      - Skill completes without error
+      - Output matches expected format
+    timeout: 60
 ---
+
 
 # Request type: refresh ui
 

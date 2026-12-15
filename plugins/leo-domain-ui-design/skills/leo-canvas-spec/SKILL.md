@@ -2,7 +2,23 @@
 name: leo-canvas-spec
 description: Use when creating canvas component specs — slots, props, responsive behavior, variants and edge cases as a consumable document.
 user-invocable: false
+capabilities:
+  inputs:
+  outputs:
+    - name: result
+      type: string
+      description: Result of the skill execution
+  preconditions:
+  effects:
+    - asks_user: false
+      writes_outside: false
+  eval:
+    pass_criteria:
+      - Skill completes without error
+      - Output matches expected format
+    timeout: 60
 ---
+
 # Canvas spec
 
 Canvas component specs define slots, props, responsive behavior, variants and edge cases as a consumable document that an implementation skill can build from.

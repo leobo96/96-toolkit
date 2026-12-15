@@ -2,7 +2,35 @@
 name: leo-git-flow-release
 description: Use when committing, branching, rebasing, force-pushing, opening or merging a PR, working with git worktrees, or running destructive git commands (promotion, back-port and CI triage have their own skills).
 user-invocable: false
+capabilities:
+  inputs:
+  outputs:
+    - name: result
+      type: string
+      description: Result of the skill execution
+  preconditions:
+    - skill: leo-promote
+      reason: References leo-promote in skill body
+    - skill: leo-ship
+      reason: References leo-ship in skill body
+    - skill: leo-backport
+      reason: References leo-backport in skill body
+    - skill: leo-preflight-checks
+      reason: References leo-preflight-checks in skill body
+    - skill: repo-vocabulary
+      reason: Requires repo-vocabulary dependency port
+    - skill: owner-preferences
+      reason: Requires owner-preferences dependency port
+  effects:
+    - asks_user: true
+      writes_outside: false
+  eval:
+    pass_criteria:
+      - Skill completes without error
+      - Output matches expected format
+    timeout: 60
 ---
+
 
 # Git and release workflow
 

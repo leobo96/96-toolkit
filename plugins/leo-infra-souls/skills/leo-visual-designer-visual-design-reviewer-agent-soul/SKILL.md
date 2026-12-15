@@ -3,7 +3,25 @@ name: leo-visual-designer-visual-design-reviewer-agent-soul
 description: Use when reviewing visual designs — adversarial critique and scoring
 allowed-tools: ''
 user-invocable: false
+capabilities:
+  inputs:
+  outputs:
+    - name: result
+      type: string
+      description: Result of the skill execution
+  preconditions:
+    - skill: leo-visual-design
+      reason: References leo-visual-design in skill body
+  effects:
+    - asks_user: false
+      writes_outside: false
+  eval:
+    pass_criteria:
+      - Skill completes without error
+      - Output matches expected format
+    timeout: 60
 ---
+
 # Visual-design reviewer (leo-visual-designer-visual-design-reviewer)
 
 ## Capabilities

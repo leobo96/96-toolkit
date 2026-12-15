@@ -4,7 +4,31 @@ description: Use when CI is failing on a PR or branch, or when reading the advis
 argument-hint: '[watch]'
 allowed-tools: ''
 user-invocable: false
+capabilities:
+  inputs:
+    - name: watch
+      type: string
+      required: false
+      description: watch
+  outputs:
+    - name: result
+      type: string
+      description: Result of the skill execution
+  preconditions:
+    - skill: leo-test-architecture-rules
+      reason: References leo-test-architecture-rules in skill body
+    - skill: owner-preferences
+      reason: Requires owner-preferences dependency port
+  effects:
+    - asks_user: true
+      writes_outside: false
+  eval:
+    pass_criteria:
+      - Skill completes without error
+      - Output matches expected format
+    timeout: 60
 ---
+
 
 # Fix CI (autonomous, parallel, second pass)
 

@@ -2,7 +2,31 @@
 name: leo-pre-launch-sweep
 description: Use when a web app is about to launch or a release needs a pre-launch sweep across accessibility, performance, mobile, forms, states, motion, theming, content and marketing, fixing what a diff can fix and listing what needs a device or a human.
 user-invocable: false
+capabilities:
+  inputs:
+  outputs:
+    - name: result
+      type: string
+      description: Result of the skill execution
+  preconditions:
+    - skill: leo-sign-off
+      reason: References leo-sign-off in skill body
+    - skill: design-reviewer
+      reason: Requires design-reviewer dependency port
+    - skill: designer
+      reason: Requires designer dependency port
+    - skill: code-reviewer
+      reason: Requires code-reviewer dependency port
+  effects:
+    - asks_user: false
+      writes_outside: false
+  eval:
+    pass_criteria:
+      - Skill completes without error
+      - Output matches expected format
+    timeout: 60
 ---
+
 
 # Pre-launch sweep
 

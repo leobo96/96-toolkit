@@ -2,7 +2,23 @@
 name: leo-design-system-triage
 description: Use when routing labelled new parts to triage — each labelled part reaches the design-system owner, who decides whether a component changes.
 user-invocable: false
+capabilities:
+  inputs:
+  outputs:
+    - name: result
+      type: string
+      description: Result of the skill execution
+  preconditions:
+  effects:
+    - asks_user: false
+      writes_outside: false
+  eval:
+    pass_criteria:
+      - Skill completes without error
+      - Output matches expected format
+    timeout: 60
 ---
+
 # Design-system triage
 
 Only new parts reach triage, each with a label (`name`, `job`, `why`, optional `base`).

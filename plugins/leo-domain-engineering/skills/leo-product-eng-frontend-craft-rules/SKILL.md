@@ -2,7 +2,37 @@
 name: leo-product-eng-frontend-craft-rules
 description: Use when building or reviewing frontend UI code for speed (long lists, fonts, layout shift), forms and inputs, touch and keyboard access, mobile-web quirks, cleaning up AI-written code, or the standards a UI diff review applies.
 user-invocable: false
+capabilities:
+  inputs:
+  outputs:
+    - name: result
+      type: string
+      description: Result of the skill execution
+  preconditions:
+    - skill: leo-product-eng-react-component-rules
+      reason: References leo-product-eng-react-component-rules in skill body
+    - skill: leo-agentic-manager-product-design-ui-motion-rules
+      reason: References leo-agentic-manager-product-design-ui-motion-rules in skill body
+    - skill: leo-product-eng-reviewer-frontend-load-speed
+      reason: References leo-product-eng-reviewer-frontend-load-speed in skill body
+    - skill: leo-agentic-manager-product-design-reviewer-critique-review
+      reason: References leo-agentic-manager-product-design-reviewer-critique-review in skill body
+    - skill: visual-color
+      reason: Requires visual-color dependency port
+    - skill: visual-typography
+      reason: Requires visual-typography dependency port
+    - skill: visual-foundations
+      reason: Requires visual-foundations dependency port
+  effects:
+    - asks_user: false
+      writes_outside: false
+  eval:
+    pass_criteria:
+      - Skill completes without error
+      - Output matches expected format
+    timeout: 60
 ---
+
 
 # Frontend craft rules
 

@@ -27,7 +27,7 @@ Wiki viewer: default theme is light (no longer follows OS preference); every lan
 
 ## Unreleased: product flow, entry flow with bugfixes to QA, librarian builder/reviewer, architecture as charts
 
-The manager-product now owns a ten-step product flow through the new `leo-product-flow-coordination` skill: specs → specs-review → visual-design completeness → design-canvas → design-canvas-review → design-prototype → design-prototype-review → coder → coder-review → ship gate. Every step is brief in, report + artifact out; the manager writes briefs, collects reports, and never does the step's work.
+The manager-product now owns a ten-step product flow through the new `leo-use-case-product-flow-coordination` skill: specs → specs-review → visual-design completeness → design-canvas → design-canvas-review → design-prototype → design-prototype-review → coder → coder-review → ship gate. Every step is brief in, report + artifact out; the manager writes briefs, collects reports, and never does the step's work.
 
 The entry flow is use-case driven: a new feature is routed to the manager-product (leo-ux-researcher + flow-coordination skill), then QA, security and documentation. A bugfix instead goes directly to QA (`quality-gate` alias → `leo-agentic-qa`), skipping the manager-product entirely.
 

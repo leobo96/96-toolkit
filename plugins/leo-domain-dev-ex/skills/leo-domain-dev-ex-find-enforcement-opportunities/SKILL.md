@@ -4,7 +4,31 @@ description: Use when looking for skill rules that a Grit lint rule or a post-ed
 argument-hint: '[skill name | "all"]'
 disallowed-tools: Edit Write NotebookEdit
 user-invocable: false
+capabilities:
+  inputs:
+    - name: skill
+      type: string
+      required: false
+      description: skill name | "all
+  outputs:
+    - name: report
+      type: string
+      description: Structured report with outcome, findings, and recommendations
+  preconditions:
+  effects:
+    - writes_file: true
+      paths:
+        - <skill-specific>
+      reason: Skill description indicates writing or creating content
+    - asks_user: false
+      writes_outside: false
+  eval:
+    pass_criteria:
+      - Skill completes without error
+      - Output matches expected format
+    timeout: 60
 ---
+
 
 # Explore enforcement opportunities
 

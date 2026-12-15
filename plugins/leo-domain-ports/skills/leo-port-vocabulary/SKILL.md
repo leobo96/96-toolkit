@@ -3,7 +3,29 @@ name: leo-port-vocabulary
 description: Use when a skill or agent names a repo-specific concept such as the base branch, tracker, error-monitoring tool or typecheck command; stops and asks once if the key is undefined.
 allowed-tools: ''
 user-invocable: false
+capabilities:
+  inputs:
+    - name: base_branch
+      type: string
+      required: true
+      description: The base branch name
+  outputs:
+    - name: result
+      type: string
+      description: Result of the skill execution
+  preconditions:
+    - skill: leo-infra-adapters-vocabulary
+      reason: References leo-infra-adapters-vocabulary in skill body
+  effects:
+    - asks_user: true
+      writes_outside: false
+  eval:
+    pass_criteria:
+      - Skill completes without error
+      - Output matches expected format
+    timeout: 60
 ---
+
 
 # Vocabulary
 

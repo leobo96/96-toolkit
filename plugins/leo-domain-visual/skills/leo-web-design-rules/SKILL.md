@@ -2,7 +2,33 @@
 name: leo-web-design-rules
 description: Use when designing, redesigning or auditing a web surface a visitor reads or acts on - landing, pricing, docs, blog, portfolio, personal site. Not for app UI, dashboards or forms, which are product design.
 user-invocable: false
+capabilities:
+  inputs:
+  outputs:
+    - name: result
+      type: string
+      description: Result of the skill execution
+  preconditions:
+    - skill: visual-review
+      reason: Requires visual-review dependency port
+    - skill: designer
+      reason: Requires designer dependency port
+    - skill: design-critique
+      reason: Requires design-critique dependency port
+    - skill: visual-color
+      reason: Requires visual-color dependency port
+    - skill: visual-foundations
+      reason: Requires visual-foundations dependency port
+  effects:
+    - asks_user: false
+      writes_outside: false
+  eval:
+    pass_criteria:
+      - Skill completes without error
+      - Output matches expected format
+    timeout: 60
 ---
+
 
 # Web design
 

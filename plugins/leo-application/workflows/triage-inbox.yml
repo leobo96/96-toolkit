@@ -1,0 +1,59 @@
+name: leo-use-case-triage-inbox
+kind: workflow
+description: "Triage CI, error monitoring, support inbox and Linear inbox together. Opens tracker umbrella issue with 3-line TL;DR plus one table per inbox, root-causes every item, specs rest as related issues, then stops. Never implements."
+depends_on:
+  - skill: leo-port-tracker
+    reason: "Reads Linear inbox and creates umbrella issue"
+  - skill: leo-port-error-monitor
+    reason: "Reads error monitoring inbox"
+  - skill: leo-port-support-inbox
+    reason: "Reads support inbox conversations"
+steps:
+  - id: pull-ci
+    skill: leo-use-case-triage-inbox
+    inputs:
+      since: "{{ inputs.since }}"
+    outputs:
+      - failing_ci
+    depends_on: []
+  - id: pull-error-monitor
+    skill: leo-use-case-triage-inbox
+    inputs:
+      time_window: "{{ inputs.since }}"
+    outputs:
+      - error_issues
+    depends_on: []
+  - id: pull-support
+    skill: leo-use-case-triage-inbox
+    inputs:
+      since: "{{ inputs.since }}"
+    outputs:
+      - conversations
+      - feature_requests
+    depends_on: []
+  - id: pull-linear
+    skill: leo-use-case-triage-inbox
+    inputs:
+      since: "{{ inputs.since }}"
+    outputs:
+      - linear_items
+    depends_on: []
+  - id: umbrella-issue
+    skill: leo-use-case-triage-inbox
+    inputs:
+      ci_failures: "{{ steps.pull-ci.outputs.failing_ci }}"
+      error_issues: "{{ steps.pull-error-monitor.outputs.error_issues }}"
+      support_items: "{{ steps.pull-support.outputs.conversations }}"
+      linear_items: "{{ steps.pull-linear.outputs.linear_items }}"
+    outputs:
+      - umbrella_issue_url
+      - sub_issues
+    depends_on:
+      - pull-ci
+      - pull-error-monitor
+      - pull-support
+      - pull-linear
+timeout: 1800
+retries: 2
+on_failure: escalate_to_user
+idempotency_key: "{{ workflow_id }}:triage-inbox"

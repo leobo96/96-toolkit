@@ -4,12 +4,30 @@ description: Use when initializing or updating a project's PRODUCT.md context la
 argument-hint: <project path>
 disable-model-invocation: true
 allowed-tools: ''
+capabilities:
+  inputs:
+    - name: <project
+      type: string
+      required: false
+      description: <project path>
+  outputs:
+    - name: result
+      type: string
+      description: Result of the skill execution
+  preconditions:
+    - skill: leo-init-product-context
+      reason: References leo-init-product-context in skill body
+    - skill: leo-domain-product-research
+      reason: References leo-domain-product-research in skill body
+  effects:
+    - asks_user: false
+      writes_outside: false
+  eval:
+    pass_criteria:
+      - Skill completes without error
+      - Output matches expected format
+    timeout: 60
+
 ---
-# Init PRODUCT.md
 
-This command is an alias for the `leo-init-product-context` skill in `leo-domain-product-research`. All rules, guard rails, steps and output are defined there:
-
-- `plugins/leo-domain-product-research/skills/leo-init-product-context/SKILL.md` — policy, guard rails, steps, output
-- `plugins/leo-domain-product-research/skills/leo-init-product-context/references/` — init protocol and template
-
-Invoke the `leo-init-product-context` skill directly rather than this alias when possible.
+Alias for `leo-init-product-context`.

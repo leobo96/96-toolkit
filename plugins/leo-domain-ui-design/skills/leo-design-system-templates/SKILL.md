@@ -2,7 +2,23 @@
 name: leo-design-system-templates
 description: Use when defining whole-screen templates — list, detail, form — each built from components and carrying its own contract.
 user-invocable: false
+capabilities:
+  inputs:
+  outputs:
+    - name: result
+      type: string
+      description: Result of the skill execution
+  preconditions:
+  effects:
+    - asks_user: false
+      writes_outside: false
+  eval:
+    pass_criteria:
+      - Skill completes without error
+      - Output matches expected format
+    timeout: 60
 ---
+
 # Design-system templates
 
 Templates are whole screens built from components: a list page, a detail page and a form page. Each template has a contract.

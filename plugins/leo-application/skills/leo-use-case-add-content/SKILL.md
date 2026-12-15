@@ -3,7 +3,27 @@ name: leo-use-case-add-content
 description: Use when the person asks to add a new page, post, or note to the personal site; request type = add content.
 allowed-tools: ''
 user-invocable: false
+capabilities:
+  inputs:
+  outputs:
+    - name: result
+      type: string
+      description: Result of the skill execution
+  preconditions:
+    - skill: leo-agentic-librarian
+      reason: References leo-agentic-librarian in skill body
+    - skill: leo-agentic-manager-product
+      reason: References leo-agentic-manager-product in skill body
+  effects:
+    - asks_user: false
+      writes_outside: false
+  eval:
+    pass_criteria:
+      - Skill completes without error
+      - Output matches expected format
+    timeout: 60
 ---
+
 
 # Request type: add content
 

@@ -4,7 +4,40 @@ description: Use when triaging unresolved PROD error-monitoring issues (ranked b
 argument-hint: "[error-monitoring issue ids, or empty = list the unresolved prod issues]"
 allowed-tools: ''
 user-invocable: false
+capabilities:
+  inputs:
+    - name: error-monitoring
+      type: string
+      required: false
+      description: error-monitoring issue ids
+    - name: empty
+      type: string
+      required: false
+      description: empty = list the unresolved prod issues
+  outputs:
+    - name: report
+      type: string
+      description: Structured report with outcome, findings, and recommendations
+    - name: issue
+      type: string
+      description: Created or updated issue reference
+  preconditions:
+    - skill: leo-use-case-nonprod-error-triage
+      reason: References leo-use-case-nonprod-error-triage in skill body
+    - skill: leo-use-case-prod-error-resolution
+      reason: References leo-use-case-prod-error-resolution in skill body
+    - skill: error-monitor
+      reason: Requires error-monitor dependency port
+  effects:
+    - asks_user: true
+      writes_outside: false
+  eval:
+    pass_criteria:
+      - Skill completes without error
+      - Output matches expected format
+    timeout: 60
 ---
+
 
 # Triage prod error-monitoring issues (investigation)
 

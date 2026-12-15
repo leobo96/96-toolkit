@@ -38,7 +38,7 @@ The only place an alias is bound to a plugin. A plugin's text says "the `<alias>
 | `pr-readiness` | capability | `leo-infra-souls` | `leo-platform` | optional |
 | `pre-work-checks` | capability | `leo-infra-souls` | `leo-platform` | optional |
 | `product-manager` | capability | `leo-infra-souls` | `leo-ux-researcher` | optional |
-| `product-flow` | capability | `leo-application` | `leo-product-flow-coordination` | optional |
+| `product-flow` | capability | `leo-application` | `leo-use-case-product-flow-coordination` | optional |
 | `product-context` | knowledge | `leo-domain-product-research` | `leo-init-product-context` | optional |
 | `maintainer` | capability | `leo-infra-souls` | `leo-manager-entry` | optional |
 | `promotion` | capability | `leo-infra-souls` | `leo-platform` | optional |

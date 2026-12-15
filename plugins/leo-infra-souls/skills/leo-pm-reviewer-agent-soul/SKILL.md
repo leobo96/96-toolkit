@@ -3,7 +3,25 @@ name: leo-pm-reviewer-agent-soul
 description: Use when auditing PM output — PRD pages, tracker completeness, acceptance criteria
 allowed-tools: ''
 user-invocable: false
+capabilities:
+  inputs:
+  outputs:
+    - name: result
+      type: string
+      description: Result of the skill execution
+  preconditions:
+    - skill: leo-reviewing
+      reason: References leo-reviewing in skill body
+  effects:
+    - asks_user: false
+      writes_outside: false
+  eval:
+    pass_criteria:
+      - Skill completes without error
+      - Output matches expected format
+    timeout: 60
 ---
+
 # PM-review hand (leo-pm-reviewer)
 
 ## Capabilities

@@ -3,7 +3,33 @@ name: leo-prototype-builder-agent-soul
 description: Use when building interactive prototype artifacts from canvas specs
 allowed-tools: ''
 user-invocable: false
+capabilities:
+  inputs:
+  outputs:
+    - name: result
+      type: string
+      description: Result of the skill execution
+  preconditions:
+    - skill: leo-agentic-manager-product-design-ux-rules
+      reason: References leo-agentic-manager-product-design-ux-rules in skill body
+    - skill: leo-agentic-manager-product-design-ui-motion-rules
+      reason: References leo-agentic-manager-product-design-ui-motion-rules in skill body
+    - skill: leo-agentic-manager-product-design-user-journey-flow-design
+      reason: References leo-agentic-manager-product-design-user-journey-flow-design in skill body
+    - skill: leo-agentic-manager-product-design-ui-prototype-design
+      reason: References leo-agentic-manager-product-design-ui-prototype-design in skill body
+    - skill: leo-agentic-manager-product-design-canvas-spec
+      reason: References leo-agentic-manager-product-design-canvas-spec in skill body
+  effects:
+    - asks_user: false
+      writes_outside: false
+  eval:
+    pass_criteria:
+      - Skill completes without error
+      - Output matches expected format
+    timeout: 60
 ---
+
 # Prototype-builder hand (leo-prototype-builder)
 
 ## Capabilities

@@ -1,19 +1,16 @@
 # Skills by intent
 
-Find a skill by what you want to do, not by which plugin owns it. For the skill → plugin → role
-mapping see [skills.md](skills.md) (organised by owner). Names below are the current names; the
-plugin is the part after `leo-` (`leo-sign-off` lives in `leo-qa`).
+Find a skill by what you want to do, not by which plugin owns it. For the skill → plugin → layer mapping see [skills.md](skills.md) (organised by owner). Names below are the current names; the plugin is the part after `leo-` (`leo-sign-off` lives in `leo-qa`).
 
-Status: draft index, written 2026-12-10 from skill names, descriptions and a read of the suspects
-listed under "Naming issues resolved". Regenerate it when skills are added, renamed or moved.
+Status: draft index, written 2026-12-10 from skill names, descriptions and a read of the suspects listed under "Naming issues resolved". Regenerate it when skills are added, renamed or moved.
 
 ## Plan and specify (PM)
 
 | I want to... | Skill |
 |---|---|
-| Turn a product or marketing idea into a PRD | `leo-idea-to-prd` |
+| Turn a product or marketing idea into a PRD | `leo-use-case-idea-to-prd` |
 | Initialise a project's PRODUCT.md context layer | `leo-init-product-context` |
-| Turn a PRD into tracker work | `leo-prd-to-tracker-work` |
+| Turn a PRD into tracker work | `leo-use-case-prd-to-tracker-work` |
 | Write one tracker issue (engineer view, then agent context) | `leo-create-tracker-issue` |
 | Plan product-led growth for a feature | `leo-plg` |
 | Decide email strategy before building templates | `leo-email-practices` |
@@ -80,7 +77,7 @@ Rough order: preflight, then PR hygiene, then ship, with merge-gate and promote 
 | Wire a new satellite app to the main app | `leo-satellite-app-linking` |
 | Send a fix straight to production | `leo-hotfix` |
 
-## Operate and support
+## Operate and support (use-case skills in `leo-application`)
 
 | I want to... | Skill |
 |---|---|
@@ -113,7 +110,7 @@ Rough order: preflight, then PR hygiene, then ship, with merge-gate and promote 
 | I want to... | Skill |
 |---|---|
 | Add a rule to a skill | `leo-domain-dev-ex-add-skills-to-organization` |
-| Place a new skill in a plugin and role | `leo-domain-dev-ex-add-skills-to-organization` |
+| Place a new skill in a plugin and layer | `leo-domain-dev-ex-add-skills-to-organization` |
 | Fold a corpus of rules into skills | `leo-domain-dev-ex-add-skills-to-organization` |
 | Extract knowledge from an external package | `leo-domain-dev-ex-add-skills-to-organization` |
 | Cut text without losing facts | `leo-cut-text` |
@@ -126,18 +123,15 @@ Rough order: preflight, then PR hygiene, then ship, with merge-gate and promote 
 
 ## Orchestration and plumbing (rarely invoked by a human)
 
-- Routing and ownership: `leo-assign-issue`, `leo-manager-entry-manager-onboard`, `leo-routing`,
-  `leo-impersonate-role`, `leo-shared-superpowers-stand-ins`, `leo-agent-behavior-rules`,
-  `leo-preferences`.
-- Registry: `leo-manager-entry`, `leo-port-vocabulary` (in leo-domain-ports).
+- Routing and ownership: `leo-assign-issue`, `leo-manager-entry-manager-onboard`, `leo-routing`, `leo-impersonate-role`, `leo-shared-superpowers-stand-ins`, `leo-agent-behavior-rules`, `leo-preferences`.
+- Registry: `leo-manager-entry`, `leo-port-vocabulary` (in `leo-domain-ports`).
 - Adapters (tracker, error monitor, support inbox, library docs, and their Linear / Sentry / Intercom / LaunchDarkly / Slack / Airtable implementations): `leo-port-tracker`, `-port-support-inbox`, `-port-error-monitor`, `-port-library-docs` in `leo-domain-ports`; `leo-infra-adapters-linear`, `-intercom`, `-sentry`, `-launchdarkly`, `-slack`, `-airtable` in `leo-infra-adapters`.
 - One `-dependencies` skill per plugin (11): resolves "the `<alias>` dependency".
 
 ## Naming issues resolved (#179, 2026-12-10)
 
-- The UX pre-launch sweep is `leo-pre-launch-sweep` (QA's launch-readiness lane); the security
-  one is `leo-security-pre-launch-sweep`, so the plugin prefix says which lens each covers.
-- The satellite-app skill is `leo-satellite-app-linking`, so it no longer collides with
-  `leo-handoff` (a note for a human teammate). Its capability alias `satellite-app-handoff` is unchanged.
+- The UX pre-launch sweep is `leo-pre-launch-sweep` (QA's launch-readiness lane); the security one is `leo-security-pre-launch-sweep`, so the plugin prefix says which lens each covers.
+- The satellite-app skill is `leo-satellite-app-linking`, so it no longer collides with `leo-handoff` (a note for a human teammate). Its capability alias `satellite-app-handoff` is unchanged.
 - `leo-hotfix` lives in `leo-platform` (it was `leo-application-hotfix`); the `urgent-fix` alias moved with it. <!-- renames-skip -->
 - The PRD checks are folded into `leo-product-ux-research-reviewing` (the former `-prd-review` skill is gone).
+- Prod-ops skills moved to `leo-application` as `leo-use-case-*` (e.g. `leo-use-case-prod-error-triage`, `leo-use-case-triage-inbox`). The old `leo-application-prod-ops` plugin was deleted; all its skills are now in `leo-application`.

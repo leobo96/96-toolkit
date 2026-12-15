@@ -4,7 +4,31 @@ description: Use when running the pre-PR hygiene gate before opening or updating
 argument-hint: "[PR number | path to body file, to lint the body only]"
 disallowed-tools: Edit Write NotebookEdit
 user-invocable: false
+capabilities:
+  inputs:
+    - name: PR
+      type: string
+      required: false
+      description: PR number | path to body file
+    - name: to
+      type: string
+      required: false
+      description: to lint the body only
+  outputs:
+    - name: report
+      type: string
+      description: Structured report with outcome, findings, and recommendations
+  preconditions:
+  effects:
+    - asks_user: false
+      writes_outside: false
+  eval:
+    pass_criteria:
+      - Skill completes without error
+      - Output matches expected format
+    timeout: 60
 ---
+
 
 # Pre-PR gate
 

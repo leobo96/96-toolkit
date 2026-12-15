@@ -2,7 +2,23 @@
 name: leo-cut-text
 description: Use when text must get shorter without losing a fact - a skill, agent prompt, CLAUDE.md block, README, doc or bloated reply that is too long, or a length check rejected it.
 user-invocable: false
+capabilities:
+  inputs:
+  outputs:
+    - name: result
+      type: string
+      description: Result of the skill execution
+  preconditions:
+  effects:
+    - asks_user: false
+      writes_outside: false
+  eval:
+    pass_criteria:
+      - Skill produces expected output format
+      - All preconditions are met before execution
+    timeout: 120
 ---
+
 # Cut text
 
 Shorten to the fewest words that keep every load-bearing fact. Cut the existing text; never rewrite from scratch, because a rewrite loses facts.

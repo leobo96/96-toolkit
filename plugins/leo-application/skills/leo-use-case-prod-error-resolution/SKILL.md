@@ -4,7 +4,33 @@ description: Use when findings from a prod error triage, audit or review need fi
 argument-hint: "[error-monitoring issue ids, or empty = the findings in this conversation]"
 allowed-tools: ''
 user-invocable: false
+capabilities:
+  inputs:
+    - name: error-monitoring
+      type: string
+      required: false
+      description: error-monitoring issue ids
+    - name: empty
+      type: string
+      required: false
+      description: empty = the findings in this conversation
+  outputs:
+    - name: issue
+      type: string
+      description: Created or updated issue reference
+  preconditions:
+    - skill: leo-use-case-prod-error-triage
+      reason: References leo-use-case-prod-error-triage in skill body
+  effects:
+    - asks_user: true
+      writes_outside: false
+  eval:
+    pass_criteria:
+      - Skill completes without error
+      - Output matches expected format
+    timeout: 60
 ---
+
 
 # Resolve prod error-monitoring findings (plan, umbrella PR, resolve)
 

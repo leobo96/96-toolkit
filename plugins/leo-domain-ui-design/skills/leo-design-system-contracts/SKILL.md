@@ -2,7 +2,23 @@
 name: leo-design-system-contracts
 description: Use when writing per-component contracts — what it is, markup, variants, use for, never, where it lives, checked-by.
 user-invocable: false
+capabilities:
+  inputs:
+  outputs:
+    - name: result
+      type: string
+      description: Result of the skill execution
+  preconditions:
+  effects:
+    - asks_user: false
+      writes_outside: false
+  eval:
+    pass_criteria:
+      - Skill completes without error
+      - Output matches expected format
+    timeout: 60
 ---
+
 # Design-system contracts
 
 A component's code says how it looks. Its contract says when to use it and what never to do with it.

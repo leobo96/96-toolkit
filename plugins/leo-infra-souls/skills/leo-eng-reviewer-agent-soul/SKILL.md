@@ -3,7 +3,29 @@ name: leo-eng-reviewer-agent-soul
 description: Use when auditing code diffs against conventions and frontend load speed
 allowed-tools: ''
 user-invocable: false
+capabilities:
+  inputs:
+  outputs:
+    - name: result
+      type: string
+      description: Result of the skill execution
+  preconditions:
+    - skill: leo-product-eng-reviewer-frontend-load-speed
+      reason: References leo-product-eng-reviewer-frontend-load-speed in skill body
+    - skill: leo-product-eng-frontend-craft-rules
+      reason: References leo-product-eng-frontend-craft-rules in skill body
+    - skill: leo-product-eng-reviewer-convention-audit
+      reason: References leo-product-eng-reviewer-convention-audit in skill body
+  effects:
+    - asks_user: false
+      writes_outside: false
+  eval:
+    pass_criteria:
+      - Skill completes without error
+      - Output matches expected format
+    timeout: 60
 ---
+
 # Eng-reviewer hand (leo-eng-reviewer)
 
 ## Capabilities

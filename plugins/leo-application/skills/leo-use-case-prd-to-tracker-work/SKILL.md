@@ -1,12 +1,34 @@
 ---
-name: leo-prd-to-tracker-work
+name: leo-use-case-prd-to-tracker-work
 description: Use when a feature with a PRD page has to become or stay tracker work (milestones, macro issues, sub-issues, triage, due dates), or when the PRD page version changed and the tracker must follow.
 user-invocable: false
+capabilities:
+  inputs:
+  outputs:
+    - name: issue
+      type: string
+      description: Created or updated issue reference
+  preconditions:
+    - skill: leo-create-tracker-issue
+      reason: References leo-create-tracker-issue in skill body
+    - skill: leo-use-case-idea-to-prd
+      reason: References leo-use-case-idea-to-prd in skill body
+    - skill: tracker
+      reason: Requires tracker dependency port
+  effects:
+    - asks_user: true
+      writes_outside: false
+  eval:
+    pass_criteria:
+      - Skill completes without error
+      - Output matches expected format
+    timeout: 60
 ---
 
-# leo-prd-to-tracker-work: from decided specs to tracker work
 
-The **PRD page** built by `leo-idea-to-prd` is the source of truth; the tracker mirrors it. This skill owns everything in the tracker and nothing on the page: it **reads** the page and its decisions, never edits them. A product question found here goes back to `leo-idea-to-prd`, not into an issue.
+# leo-use-case-prd-to-tracker-work: from decided specs to tracker work
+
+The **PRD page** built by `leo-use-case-idea-to-prd` is the source of truth; the tracker mirrors it. This skill owns everything in the tracker and nothing on the page: it **reads** the page and its decisions, never edits them. A product question found here goes back to `leo-use-case-idea-to-prd`, not into an issue.
 
 Product work, done by the main session (not coders). Issue text in the repo's `Issue language` (else English); this skill in English. The tool is the repo's `Tracker` key; tracker-specific calls and traps (read them before editing issues) are in the `tracker` dependency's adapter. Whatever the `Tracker` is, load `leo-create-tracker-issue` before creating or editing any issue (two parts, in `Issue language`, file → change → risk table).
 

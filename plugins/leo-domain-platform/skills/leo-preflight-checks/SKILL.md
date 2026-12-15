@@ -3,7 +3,32 @@ name: leo-preflight-checks
 description: Use when starting or shipping a ticket, opening a branch for a tracker issue, or before a hotfix, checking overlapping work on the base branch, stale local base, active cloud account, branch and worktree ownership and issue status. Report-only.
 disallowed-tools: Edit Write NotebookEdit
 user-invocable: false
+capabilities:
+  inputs:
+    - name: base_branch
+      type: string
+      required: true
+      description: The base branch name
+  outputs:
+    - name: report
+      type: string
+      description: Structured report with outcome, findings, and recommendations
+    - name: issue
+      type: string
+      description: Created or updated issue reference
+  preconditions:
+    - skill: repo-vocabulary
+      reason: Requires repo-vocabulary dependency port
+  effects:
+    - asks_user: false
+      writes_outside: false
+  eval:
+    pass_criteria:
+      - Skill completes without error
+      - Output matches expected format
+    timeout: 60
 ---
+
 
 # Preflight
 

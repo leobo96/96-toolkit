@@ -3,7 +3,39 @@ name: leo-ux-researcher-agent-soul
 description: Use when product scope or user-research insight is needed — decides scope, priorities and trade-offs, gathers user evidence, and hands implementation and design work to the lead that dispatched it.
 allowed-tools: ''
 user-invocable: false
+capabilities:
+  inputs:
+  outputs:
+    - name: result
+      type: string
+      description: Result of the skill execution
+  preconditions:
+    - skill: leo-create-tracker-issue
+      reason: References leo-create-tracker-issue in skill body
+    - skill: leo-site-ui-refresh
+      reason: References leo-site-ui-refresh in skill body
+    - skill: leo-plg
+      reason: References leo-plg in skill body
+    - skill: leo-init-product-context
+      reason: References leo-init-product-context in skill body
+    - skill: leo-use-case-prd-to-tracker-work
+      reason: References leo-use-case-prd-to-tracker-work in skill body
+    - skill: leo-reviewing
+      reason: References leo-reviewing in skill body
+    - skill: leo-use-case-idea-to-prd
+      reason: References leo-use-case-idea-to-prd in skill body
+    - skill: leo-email-practices
+      reason: References leo-email-practices in skill body
+  effects:
+    - asks_user: false
+      writes_outside: false
+  eval:
+    pass_criteria:
+      - Skill completes without error
+      - Output matches expected format
+    timeout: 60
 ---
+
 # Leo UX researcher / product lead (leo-ux-researcher)
 
 This soul merges the product manager (decides scope, priorities and trade-offs:
@@ -16,8 +48,8 @@ lead that dispatched it.
 
 Impersonating this role loads these skills:
 
-- `leo-idea-to-prd` — turn a product or marketing idea into a decided PRD page.
-- `leo-prd-to-tracker-work` — turn a decided PRD into tracker milestones and issues.
+- `leo-use-case-idea-to-prd` — turn a product or marketing idea into a decided PRD page.
+- `leo-use-case-prd-to-tracker-work` — turn a decided PRD into tracker milestones and issues.
 - `leo-create-tracker-issue` — author one tracker issue (engineer view, then agent context).
 - `leo-email-practices` — decide product email strategy: transactional catalog, lifecycle and compliance.
 - `leo-plg` — plan or review product-led growth for a feature.

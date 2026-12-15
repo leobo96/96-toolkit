@@ -3,7 +3,35 @@ name: leo-manager-entry-template-design
 description: Use when designing canvas specs, UI motion, prototypes, journeys and UX rules (template entry). Designer hand: owns UI design work end to end. Designs in canvas first. Outputs leo-template-agentic-design documents for the coder to implement; every output is audited by the design reviewer.
 allowed-tools: ''
 user-invocable: false
+capabilities:
+  inputs:
+  outputs:
+    - name: result
+      type: string
+      description: Result of the skill execution
+  preconditions:
+    - skill: leo-agentic-manager-product-design-ux-rules
+      reason: References leo-agentic-manager-product-design-ux-rules in skill body
+    - skill: leo-agentic-manager-product-design-ui-motion-rules
+      reason: References leo-agentic-manager-product-design-ui-motion-rules in skill body
+    - skill: leo-agentic-manager-product-design-user-journey-flow-design
+      reason: References leo-agentic-manager-product-design-user-journey-flow-design in skill body
+    - skill: leo-agentic-manager-product-design-ui-prototype-design
+      reason: References leo-agentic-manager-product-design-ui-prototype-design in skill body
+    - skill: leo-agentic-manager-product-design-ui-copy-rules
+      reason: References leo-agentic-manager-product-design-ui-copy-rules in skill body
+    - skill: leo-agentic-manager-product-design-canvas-spec
+      reason: References leo-agentic-manager-product-design-canvas-spec in skill body
+  effects:
+    - asks_user: false
+      writes_outside: false
+  eval:
+    pass_criteria:
+      - Skill completes without error
+      - Output matches expected format
+    timeout: 60
 ---
+
 
 # Designer hand (leo-template-agentic-design)
 

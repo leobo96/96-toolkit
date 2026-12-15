@@ -3,7 +3,27 @@ name: leo-librarian-reviewer-agent-soul
 description: Use when auditing docs and wiki pages against docs governance
 allowed-tools: ''
 user-invocable: false
+capabilities:
+  inputs:
+  outputs:
+    - name: result
+      type: string
+      description: Result of the skill execution
+  preconditions:
+    - skill: leo-curate-wiki
+      reason: References leo-curate-wiki in skill body
+    - skill: leo-docs-governance
+      reason: References leo-docs-governance in skill body
+  effects:
+    - asks_user: false
+      writes_outside: false
+  eval:
+    pass_criteria:
+      - Skill completes without error
+      - Output matches expected format
+    timeout: 60
 ---
+
 # Librarian reviewer hand (leo-librarian-reviewer)
 
 ## Capabilities

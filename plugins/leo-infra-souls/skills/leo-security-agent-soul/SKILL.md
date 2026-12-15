@@ -3,7 +3,27 @@ name: leo-security-agent-soul
 description: Use when a security-relevant change needs a pre-launch sweep or sign-off
 allowed-tools: ''
 user-invocable: false
+capabilities:
+  inputs:
+  outputs:
+    - name: result
+      type: string
+      description: Result of the skill execution
+  preconditions:
+    - skill: leo-security-pre-launch-sweep
+      reason: References leo-security-pre-launch-sweep in skill body
+    - skill: leo-security-sign-off
+      reason: References leo-security-sign-off in skill body
+  effects:
+    - asks_user: false
+      writes_outside: false
+  eval:
+    pass_criteria:
+      - Skill completes without error
+      - Output matches expected format
+    timeout: 60
 ---
+
 # Security hand (leo-security)
 
 ## Capabilities

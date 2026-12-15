@@ -4,7 +4,31 @@ description: Use when writing a handoff note for a human teammate taking over th
 argument-hint: "Who is taking over, and what will they do next?"
 allowed-tools: ''
 user-invocable: false
+capabilities:
+  inputs:
+    - name: Who
+      type: string
+      required: false
+      description: Who is taking over
+    - name: and
+      type: string
+      required: false
+      description: and what will they do next?
+  outputs:
+    - name: handoff
+      type: string
+      description: Handoff note for the next step
+  preconditions:
+  effects:
+    - asks_user: false
+      writes_outside: false
+  eval:
+    pass_criteria:
+      - Skill completes without error
+      - Output matches expected format
+    timeout: 60
 ---
+
 
 # Handoff note
 

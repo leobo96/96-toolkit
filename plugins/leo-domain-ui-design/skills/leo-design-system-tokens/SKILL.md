@@ -2,7 +2,23 @@
 name: leo-design-system-tokens
 description: Use when defining semantic design tokens — the only place raw values live. Each name says what the value is for, not how it looks.
 user-invocable: false
+capabilities:
+  inputs:
+  outputs:
+    - name: result
+      type: string
+      description: Result of the skill execution
+  preconditions:
+  effects:
+    - asks_user: false
+      writes_outside: false
+  eval:
+    pass_criteria:
+      - Skill completes without error
+      - Output matches expected format
+    timeout: 60
 ---
+
 # Design-system tokens
 
 Tokens hold every raw value in one place. A screen asks for a job (`--critical`, `--type-title`), never a look (`red`, `24px`).

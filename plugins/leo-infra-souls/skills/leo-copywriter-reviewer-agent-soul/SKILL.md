@@ -3,7 +3,25 @@ name: leo-copywriter-reviewer-agent-soul
 description: Use when reviewing copy — diagnosis, seven sweeps, reader test, score
 allowed-tools: ''
 user-invocable: false
+capabilities:
+  inputs:
+  outputs:
+    - name: result
+      type: string
+      description: Result of the skill execution
+  preconditions:
+    - skill: leo-copy-reviewing
+      reason: References leo-copy-reviewing in skill body
+  effects:
+    - asks_user: false
+      writes_outside: false
+  eval:
+    pass_criteria:
+      - Skill completes without error
+      - Output matches expected format
+    timeout: 60
 ---
+
 # Copy reviewer (leo-copywriter-reviewer)
 
 ## Capabilities

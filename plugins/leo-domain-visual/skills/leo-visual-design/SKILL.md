@@ -2,7 +2,29 @@
 name: leo-visual-design
 description: Use when asked to do visual design before implementation, or DESIGN.md init from real code. Outputs DESIGN.md, never source code.
 user-invocable: false
+capabilities:
+  inputs:
+  outputs:
+    - name: result
+      type: string
+      description: Result of the skill execution
+  preconditions:
+    - skill: visual-color
+      reason: Requires visual-color dependency port
+    - skill: visual-typography
+      reason: Requires visual-typography dependency port
+    - skill: visual-foundations
+      reason: Requires visual-foundations dependency port
+  effects:
+    - asks_user: false
+      writes_outside: false
+  eval:
+    pass_criteria:
+      - Skill completes without error
+      - Output matches expected format
+    timeout: 60
 ---
+
 
 # Visual design
 

@@ -2,7 +2,23 @@
 name: leo-design-system-components
 description: Use when defining React/TypeScript components — each built only from tokens, typed props limited to contract variants, no className or style prop.
 user-invocable: false
+capabilities:
+  inputs:
+  outputs:
+    - name: result
+      type: string
+      description: Result of the skill execution
+  preconditions:
+  effects:
+    - asks_user: false
+      writes_outside: false
+  eval:
+    pass_criteria:
+      - Skill completes without error
+      - Output matches expected format
+    timeout: 60
 ---
+
 # Design-system components
 
 Each component answers one question and nothing is written twice. Built only from tokens; no `className` or `style` prop; props limited to contract variants.

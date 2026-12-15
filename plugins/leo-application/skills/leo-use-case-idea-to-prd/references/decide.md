@@ -7,9 +7,9 @@
 | Already covered by a decided card or requirement | nothing; cite it |
 | Contradicts a decided card (whoever brings it: PM, meeting, owner) | **reopen** it: add the new option first, update `ctx` with the source and date, `update` its doc with `reopened: true` and a `note` (the previous choice stays as context); never overwrite silently. The card's owner decides again |
 | Adds an option or wording to an open card | add it as the first option or in `ctx`, credit the source; record nothing |
-| Changes a date (deadline, launch, delivery) | update the cards and requirements that depend on it, the **Milestones** table and the **Communications** rows; `leo-prd-to-tracker-work` moves the due dates |
+| Changes a date (deadline, launch, delivery) | update the cards and requirements that depend on it, the **Milestones** table and the **Communications** rows; `leo-use-case-prd-to-tracker-work` moves the due dates |
 | New requirement or open question | new card |
-| Task for a person (review, share, measure) | a message or a line for `leo-prd-to-tracker-work`, not a card |
+| Task for a person (review, share, measure) | a message or a line for `leo-use-case-prd-to-tracker-work`, not a card |
 
 - Before asking, check each input against the **other** decided cards and the dates; put any clash in the same round.
 - Ask the person running only about **their own** cards: ask-user, at most 4 questions per round, recommended option first with a one-line why, blocking cards first (anything due before launch).

@@ -3,7 +3,33 @@ name: leo-ui-design-reviewer-soul
 description: Use when reviewing UI designs — adversarial critique, scoring, design-system completeness.
 allowed-tools: ''
 user-invocable: false
+capabilities:
+  inputs:
+  outputs:
+    - name: result
+      type: string
+      description: Result of the skill execution
+  preconditions:
+    - skill: leo-design-system-harness
+      reason: References leo-design-system-harness in skill body
+    - skill: leo-design-system-triage
+      reason: References leo-design-system-triage in skill body
+    - skill: leo-domain-ui-design
+      reason: References leo-domain-ui-design in skill body
+    - skill: leo-design-system-cmp-checks
+      reason: References leo-design-system-cmp-checks in skill body
+    - skill: leo-ui-critique-review
+      reason: References leo-ui-critique-review in skill body
+  effects:
+    - asks_user: false
+      writes_outside: false
+  eval:
+    pass_criteria:
+      - Skill completes without error
+      - Output matches expected format
+    timeout: 60
 ---
+
 # UI design reviewer soul (leo-ui-design-reviewer)
 
 ## Capabilities

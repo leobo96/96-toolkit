@@ -2,7 +2,23 @@
 name: leo-ui-prototype-design
 description: Use when prototyping a page or feature from meeting notes or requirements as a decision aid.
 user-invocable: false
+capabilities:
+  inputs:
+  outputs:
+    - name: result
+      type: string
+      description: Result of the skill execution
+  preconditions:
+  effects:
+    - asks_user: false
+      writes_outside: false
+  eval:
+    pass_criteria:
+      - Skill completes without error
+      - Output matches expected format
+    timeout: 60
 ---
+
 # UI prototype design
 
 Prototypes a page or feature from meeting notes or requirements as a decision aid.

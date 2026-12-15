@@ -383,7 +383,7 @@ flowchart LR
     classDef mgr fill:#7b1fa2,stroke:#4a148c,stroke-width:3px
 ```
 
-The manager coordinates the product flow through the `leo-product-flow-coordination` skill. Each step is a separate role with its own agent file, skill preload, brief contract, and report+artifact output. The manager resolves intent → role through the registry, writes the brief for each step, routes to the role, collects the report and artifact, and passes the artifact forward as input to the next step.
+The manager coordinates the product flow through the `leo-use-case-product-flow-coordination` skill. Each step is a separate role with its own agent file, skill preload, brief contract, and report+artifact output. The manager resolves intent → role through the registry, writes the brief for each step, routes to the role, collects the report and artifact, and passes the artifact forward as input to the next step.
 
 | Step | Role | Input (brief) | Output (report + artifact) |
 |------|------|---------------|---------------------------|

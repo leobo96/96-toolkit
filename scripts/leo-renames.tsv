@@ -332,3 +332,6 @@ skill	leo-agentic-qa-test-suite-audit	leo-test-suite-audit	word
 skill	leo-agentic-security-pre-launch-sweep	leo-security-pre-launch-sweep	word
 skill	leo-agentic-security-sign-off	leo-security-sign-off	word
 skill	leo-agentic-visual-designer-visual-design	leo-visual-design	word
+skill	leo-idea-to-prd	leo-use-case-idea-to-prd	word
+skill	leo-prd-to-tracker-work	leo-use-case-prd-to-tracker-work	word
+skill	leo-product-flow-coordination	leo-use-case-product-flow-coordination	word

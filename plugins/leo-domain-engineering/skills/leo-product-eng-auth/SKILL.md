@@ -2,7 +2,31 @@
 name: leo-product-eng-auth
 description: Use when implementing authentication with Better Auth in a TypeScript app - sign-in, email and password, two-factor, organizations and roles, session and CSRF security, or creating an auth layer.
 user-invocable: false
+capabilities:
+  inputs:
+  outputs:
+    - name: result
+      type: string
+      description: Result of the skill execution
+  preconditions:
+    - skill: leo-product-eng-security-rules
+      reason: References leo-product-eng-security-rules in skill body
+    - skill: leo-product-eng-ddd-cqrs-backend
+      reason: References leo-product-eng-ddd-cqrs-backend in skill body
+    - skill: leo-product-eng-serverless-backend
+      reason: References leo-product-eng-serverless-backend in skill body
+    - skill: library-docs
+      reason: Requires library-docs dependency port
+  effects:
+    - asks_user: false
+      writes_outside: false
+  eval:
+    pass_criteria:
+      - Skill completes without error
+      - Output matches expected format
+    timeout: 60
 ---
+
 
 # Better Auth
 

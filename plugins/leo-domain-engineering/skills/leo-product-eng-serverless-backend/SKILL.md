@@ -2,7 +2,29 @@
 name: leo-product-eng-serverless-backend
 description: Use when writing or reviewing AWS Lambda entry points, SST stacks/env wiring, Hono routes, DynamoDB repositories (keys, query vs scan, filters, read-boundary normalization), or tests that touch DI/router/listener wiring. The user's backend glue rules.
 user-invocable: false
+capabilities:
+  inputs:
+  outputs:
+    - name: result
+      type: string
+      description: Result of the skill execution
+  preconditions:
+    - skill: leo-product-eng-ddd-cqrs-backend
+      reason: References leo-product-eng-ddd-cqrs-backend in skill body
+    - skill: leo-product-eng-security-rules
+      reason: References leo-product-eng-security-rules in skill body
+    - skill: leo-product-eng-coder-spec-driven
+      reason: References leo-product-eng-coder-spec-driven in skill body
+  effects:
+    - asks_user: false
+      writes_outside: false
+  eval:
+    pass_criteria:
+      - Skill completes without error
+      - Output matches expected format
+    timeout: 60
 ---
+
 
 # AWS Lambda / Hono / SST / DynamoDB conventions
 
