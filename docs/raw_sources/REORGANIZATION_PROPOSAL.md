@@ -118,7 +118,7 @@ Role: reviewer. Lives at `plugins/leo-reviewer-skills/skills/`
 |--------------|-------------|--------------|
 | `leo-product-eng-reviewer-convention-audit` | `leo-product-eng-reviewer-convention-audit` | Audit git diff against committed conventions; report violations as file:line with suggested fix. |
 | `leo-repo-declutter-cleanup` | `leo-repo-declutter-cleanup` | Repo hygiene: branches/worktrees, dead code/deps, stale comments, Claude setup + memory. |
-| `leo-ci-failure-fixer` | `leo-ci-failure-fixer` | Diagnose and fix red CI in parallel; root-cause every failure, fix only new failures, verify on CI only. |
+| `leo-ci-failure-fixing` | `leo-ci-failure-fixing` | Diagnose and fix red CI in parallel; root-cause every failure, fix only new failures, verify on CI only. |
 | `leo-product-eng-reviewer-frontend-load-speed` | `leo-product-eng-reviewer-frontend-load-speed` | Frontend perceived speed: loading states, prefetching, optimistic updates, server data flow. |
 | `leo-monorepo-health-check` | `leo-monorepo-health-check` | Monorepo health: typechecking, dependency resolution, lockfile conflicts, workspace exports, Biome/Grit cost. |
 | `leo-test-suite-audit` | `leo-test-suite-audit` | Audit test suite: strategy, CI speed, flaky tests, import-time slowness, UI/e2e corpus scoring. |

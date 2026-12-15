@@ -10,7 +10,7 @@ skills:
   - leo-test-suite-audit
   - leo-journey-walk
   - leo-pre-launch-sweep
-  - leo-ci-failure-fixer
+  - leo-ci-failure-fixing
 ---
 
 ## Scope

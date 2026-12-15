@@ -1,15 +1,15 @@
 ---
-name: leo-copy-builder
+name: leo-copy-building
 description: Use when drafting new personal-site copy or a work note from a brief, when turning facts and a claim ledger into a first draft, or when applying accepted review findings to a draft. Not for judging existing copy; that is the copy reviewer.
 allowed-tools: ''
-dependencies: [leo-copy-reviewer]
+dependencies: [leo-copy-reviewing]
 user-invocable: false
 ---
 
 # Copy building
 
 The builder half of the builder/reviewer split. The builder drafts from a
-brief; `leo-copy-reviewer` judges the draft in a fresh context.
+brief; `leo-copy-reviewing` judges the draft in a fresh context.
 The builder never scores, grades or reviews its own draft, and never presents
 a draft as reviewed.
 
@@ -21,7 +21,7 @@ out of scope; say so and stop rather than stretching the skill over it.
 | Personal site (homepage, about, contact, now, projects, meta/OG) | `references/personal-site.md` |
 | Work note (decision, learned-while-doing, light postmortem, before/after) | `references/work-notes.md` |
 
-> **Source of truth for type references:** the `references/personal-site.md` and `references/work-notes.md` files in `leo-copy-reviewer` are the canonical copies. The copies in this skill are for drafting reference only; if they diverge, the reviewer's versions win.
+> **Source of truth for type references:** the `references/personal-site.md` and `references/work-notes.md` files in `leo-copy-reviewing` are the canonical copies. The copies in this skill are for drafting reference only; if they diverge, the reviewer's versions win.
 
 ## 1. The brief comes first
 
@@ -76,7 +76,7 @@ No manufactured urgency, guarantees or emotional pressure: this is not sales
 copy, and pressure in a draft is a defect, not a style.
 
 Final pass before handoff: the anti-slop checks in
-`plugins/leo-agentic-copywriter/skills/leo-copy-reviewer/references/anti-slop.md`
+`plugins/leo-agentic-copywriter/skills/leo-copy-reviewing/references/anti-slop.md`
 (significance inflation, staging, model vocabulary, trailing softening
 clauses, compulsive rule of three, false agency). Cutting tells is the
 builder's job; the reviewer should find none left to grade.
@@ -107,7 +107,7 @@ in a file the author names.
 
 ## 6. The loop
 
-Builder drafts → reviewer (`leo-copy-reviewer`) judges in a fresh
+Builder drafts → reviewer (`leo-copy-reviewing`) judges in a fresh
 context that has seen none of the drafting → builder applies the accepted
 findings, each change traceable to a finding ID → reviewer re-verifies.
 Maximum two rounds; what survives two rounds is either a positioning

@@ -1,11 +1,11 @@
 #!/usr/bin/env bash
-# Eval for leo-copy-reviewer — SKILL.md frontmatter, references resolution, script syntax.
+# Eval for leo-copy-reviewing — SKILL.md frontmatter, references resolution, script syntax.
 # Run standalone: bash this file from any cwd.
 set -u
 
 HERE="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 SKILL_DIR="$(cd "$HERE/.." && pwd)"
-SKILL="leo-copy-reviewer"
+SKILL="leo-copy-reviewing"
 SKILL_MD="$SKILL_DIR/SKILL.md"
 
 PASS=0

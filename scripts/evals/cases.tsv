@@ -60,8 +60,8 @@ leo-product	leo-product-ux-research-email-practices	decide our product email str
 leo-product	leo-product-ux-research-idea-to-prd	turn this pricing idea into a spec and a PRD page with a decisions tab	what is the opposite of fast?
 leo-product	leo-product-ux-research-plg	design a product-led growth strategy for our new invite feature	what is a triangle with equal sides called?
 leo-product	leo-product-ux-research-prd-to-tracker-work	turn this PRD page into milestones, macro issues and sub-issues in the tracker	what is the past tense of run?
-leo-product	leo-product-ux-research-reviewer	review this PRD for quality and acceptance criteria clarity	what is 9 plus 10?
-leo-qa	leo-ci-failure-fixer	CI is failing on my PR, diagnose each failing shard and fix the new failures	what is the capital of Kenya?
+leo-product	leo-product-ux-research-reviewing	review this PRD for quality and acceptance criteria clarity	what is 9 plus 10?
+leo-qa	leo-ci-failure-fixing	CI is failing on my PR, diagnose each failing shard and fix the new failures	what is the capital of Kenya?
 leo-qa	leo-debug-bug-fix-verification	fix this bug: the total shows NaN when the cart is empty, and prove it is fixed	what color is the sky?
 leo-qa	leo-journey-walk	walk every persona through the purchase and redeem flow on the deployed stage	what is 3 cubed?
 leo-qa	leo-pre-launch-sweep	we launch next week, do a pre-launch sweep: accessibility, performance, mobile, forms	name a mammal that flies

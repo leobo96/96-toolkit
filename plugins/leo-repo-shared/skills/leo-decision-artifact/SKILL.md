@@ -33,3 +33,4 @@ The sheet link, the table of answers, the conflicts, then one ask-user for the n
 
 ## Deeper references
 - `references/artifact-mechanics.md`: database shape, page code, rules and the tools that read it.
+- `references/decision-sheet-layout.md`: the page structure, tokens, card anatomy and data rules to mimic from the PRD artifact.

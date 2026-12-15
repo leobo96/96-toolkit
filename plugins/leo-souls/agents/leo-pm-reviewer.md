@@ -5,7 +5,7 @@ model: inherit
 tools: Read, Grep, Glob, Write, Artifact, ArtifactData, ArtifactComments, ToolSearch
 disallowedTools: mcp__*
 skills:
-  - leo-product-ux-research-reviewer
+  - leo-product-ux-research-reviewing
 ---
 
 ## Scope

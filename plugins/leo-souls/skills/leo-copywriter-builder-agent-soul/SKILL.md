@@ -14,7 +14,7 @@ Drafts personal-site copy and work notes from a brief and claim ledger, hands th
 
 Impersonating this role loads these skills:
 
-- `leo-copy-builder` → Drafts personal-site copy and work notes from a brief and claim ledger.
+- `leo-copy-building` → Drafts personal-site copy and work notes from a brief and claim ledger.
 
 ## Rules
 

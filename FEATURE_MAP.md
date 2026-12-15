@@ -126,9 +126,9 @@ Each entry is verified at its own commit. An entry whose paths changed since the
 ## Personal copy
 
 - **What:** copy for Leo's personal surfaces as a builder/reviewer split: the builder drafts from a brief and claim ledger (only ledger claims may appear; missing proof is a marked placeholder), the reviewer judges in a fresh context with one hard review engine (diagnosis, seven sweeps, reader test, claim ledger, findings P0–P3, score); each has one reference per content type. Scope today is personal-site copy and work notes that do not pretend to be citable articles. The plugin is housed in this repo for now and is intended to move to its own repository later.
-- **Backend:** `plugins/leo-agentic-copywriter/skills/leo-copy-builder` (SKILL.md plus brief/ledger and per-type drafting references) and `plugins/leo-agentic-copywriter/skills/leo-copy-reviewer` (SKILL.md plus references for personal site, work notes, sweeps, claim ledger, scoring and anti-slop).
-- **Specs:** `plugins/leo-agentic-copywriter/evals`, `plugins/leo-agentic-copywriter/skills/leo-copy-builder/eval`, `plugins/leo-agentic-copywriter/skills/leo-copy-reviewer/eval`.
-- **Entry points:** `plugins/leo-agentic-copywriter/skills/leo-copy-builder/SKILL.md`, `plugins/leo-agentic-copywriter/skills/leo-copy-reviewer/SKILL.md`, `plugins/leo-agentic-copywriter/README.md`.
+- **Backend:** `plugins/leo-agentic-copywriter/skills/leo-copy-building` (SKILL.md plus brief/ledger and per-type drafting references) and `plugins/leo-agentic-copywriter/skills/leo-copy-reviewing` (SKILL.md plus references for personal site, work notes, sweeps, claim ledger, scoring and anti-slop).
+- **Specs:** `plugins/leo-agentic-copywriter/evals`, `plugins/leo-agentic-copywriter/skills/leo-copy-building/eval`, `plugins/leo-agentic-copywriter/skills/leo-copy-reviewing/eval`.
+- **Entry points:** `plugins/leo-agentic-copywriter/skills/leo-copy-building/SKILL.md`, `plugins/leo-agentic-copywriter/skills/leo-copy-reviewing/SKILL.md`, `plugins/leo-agentic-copywriter/README.md`.
 - **Verified:** 2026-12-11 · confidence medium
 
 ## Visual design (foundations, web, slides and review)

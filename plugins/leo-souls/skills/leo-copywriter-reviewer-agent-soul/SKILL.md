@@ -14,7 +14,7 @@ Judges personal-site copy and work notes with one review engine — diagnosis, s
 
 Impersonating this role loads these skills:
 
-- `leo-copy-reviewer` → Hard copy-review engine (diagnosis, seven sweeps, reader test, claim ledger, findings P0-P3, score).
+- `leo-copy-reviewing` → Hard copy-review engine (diagnosis, seven sweeps, reader test, claim ledger, findings P0-P3, score).
 
 ## Rules
 

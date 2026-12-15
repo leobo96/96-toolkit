@@ -3,7 +3,7 @@
 The builder drafts from a brief, never from a blank page. This reference is
 the input contract; the ledger format and severity rules are shared with the
 reviewer and live in
-`plugins/leo-agentic-copywriter/skills/leo-copy-reviewer/references/claim-ledger.md`.
+`plugins/leo-agentic-copywriter/skills/leo-copy-reviewing/references/claim-ledger.md`.
 
 ## The brief
 

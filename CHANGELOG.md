@@ -41,7 +41,7 @@ Every skill directory across all 15 plugins renamed to follow the `[plugin-name]
 
 ## Unreleased: copywriter → leo-agentic-copywriter, builder + reviewer agents, product-maintain removed
 
-`leo-repo-copywriter` renamed to `leo-agentic-copywriter`. New agents `leo-copywriter-builder` and `leo-copywriter-reviewer` created in `plugins/leo-agentic-copywriter/agents/`, each preloading its matching skill (`leo-copy-builder`, `leo-copy-reviewer`). Agent `leo-product-maintain` deleted from `leo-repo-prod-ops`; its `maintainer` capability alias now resolves to `leo-manager-entry` in the registry.
+`leo-repo-copywriter` renamed to `leo-agentic-copywriter`. New agents `leo-copywriter-builder` and `leo-copywriter-reviewer` created in `plugins/leo-agentic-copywriter/agents/`, each preloading its matching skill (`leo-copy-building`, `leo-copy-reviewing`). Agent `leo-product-maintain` deleted from `leo-repo-prod-ops`; its `maintainer` capability alias now resolves to `leo-manager-entry` in the registry.
 
 ## Unreleased: repo-vocabulary → leo-port-vocabulary, adapters-vocabulary
 

@@ -25,8 +25,8 @@ Depends on: none
 
 Copywriting skill catalogue: builder/reviewer split for personal-site copy and work notes. Domain skills consumed by copywriter agents in leo-agentic-souls.
 
-- skill `leo-copy-builder`
-- skill `leo-copy-reviewer`
+- skill `leo-copy-building`
+- skill `leo-copy-reviewing`
 
 Depends on: none
 
@@ -128,7 +128,7 @@ Product team skills: leo-ux-researcher (idea to PRD to tracker), leo-ui-designer
 - skill `leo-product-ux-research-init-product-context`
 - skill `leo-product-ux-research-plg`
 - skill `leo-product-ux-research-prd-to-tracker-work`
-- skill `leo-product-ux-research-reviewer`
+- skill `leo-product-ux-research-reviewing`
 - skill `leo-product-flow-coordination`
 
 Depends on: none
@@ -176,7 +176,7 @@ Depends on: none
 
 Quality assurance skills: independent verification before completion, test architecture and layers, test suite auditing, QA sign-off gate before shipping.
 
-- skill `leo-ci-failure-fixer`
+- skill `leo-ci-failure-fixing`
 - skill `leo-debug-bug-fix-verification`
 - skill `leo-journey-walk`
 - skill `leo-pre-launch-sweep`

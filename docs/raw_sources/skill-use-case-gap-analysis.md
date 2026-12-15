@@ -65,7 +65,7 @@ Mapping each flowchart use-case step to the skill that covers it, and identifyin
 
 | Step | Flowchart node | Skill | Status | Notes |
 |---|---|---|---|---|
-| DORA cycle time | Delivery speed | `leo-ci-failure-fixer` | PARTIAL | Diagnoses and fixes CI failures. Covers part of delivery speed but not full DORA metrics tracking. |
+| DORA cycle time | Delivery speed | `leo-ci-failure-fixing` | PARTIAL | Diagnoses and fixes CI failures. Covers part of delivery speed but not full DORA metrics tracking. |
 | Spend | Infrastructure cost | — | GAP | No skill for tracking infrastructure spend/cost. |
 | LLM-judged scores | Agent run quality | — | GAP | No skill for LLM-judged scoring of agent runs. |
 
@@ -136,7 +136,7 @@ Mapping each flowchart use-case step to the skill that covers it, and identifyin
 ### All Partials (4 steps with partial coverage)
 
 1. **Set context** (Factory · Improve Factory) — `leo-agent-behavior-rules` partially covers
-2. **DORA cycle time** (Factory · Watch Productivity) — `leo-ci-failure-fixer` partially covers
+2. **DORA cycle time** (Factory · Watch Productivity) — `leo-ci-failure-fixing` partially covers
 3. **Agent PRs** (Factory · Self-Improvement) — `leo-repo-dev-ex-add-skills-to-organization` partially covers
 4. **AI infrastructure mgmt** (Factory · AI Infrastructure) — `leo-sst-stage-ops` partially covers
 
@@ -157,7 +157,7 @@ Mapping each flowchart use-case step to the skill that covers it, and identifyin
 | Extend | For partial | How |
 |---|---|---|
 | `leo-agent-behavior-rules` | Set context | Add context-shaping section for factory agents |
-| `leo-ci-failure-fixer` | DORA cycle time | Add DORA metric tracking, not just failure fixing |
+| `leo-ci-failure-fixing` | DORA cycle time | Add DORA metric tracking, not just failure fixing |
 | `leo-repo-dev-ex-add-skills-to-organization` | Agent PRs | Frame as factory self-improvement PR generation |
 | `leo-sst-stage-ops` | AI infrastructure mgmt | Broaden from stage ops to full AI infra management |
 

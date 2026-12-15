@@ -20,7 +20,7 @@ Impersonating this role loads these skills:
 - `leo-test-suite-audit` — Test suite audit and speed.
 - `leo-journey-walk` — Journey walks on a deployed stage.
 - `leo-pre-launch-sweep` — Whole-app launch-readiness pass (accessibility, performance, mobile, forms, states, motion, theming, content) before a launch.
-- `leo-ci-failure-fixer` — Failing CI on a PR or branch.
+- `leo-ci-failure-fixing` — Failing CI on a PR or branch.
 
 ## Rules
 

@@ -64,9 +64,9 @@ A rule is a statement about what must be true. A mechanism is the thing that doe
 - Changing the CI policy edits prose. It cannot break the CI tooling, because the tooling is not in the file.
 - Changing the CI tooling edits code. It cannot silently change what the agent is allowed to do, because the rule is not in the file.
 
-It also shrinks what the model reads. `leo-ci-failure-fixer/SKILL.md` went from 9.6 KB to 5.5 KB when its commands moved to `references/`. The always-loaded part of a skill should carry the rules, not the shell.
+It also shrinks what the model reads. `leo-ci-failure-fixing/SKILL.md` went from 9.6 KB to 5.5 KB when its commands moved to `references/`. The always-loaded part of a skill should carry the rules, not the shell.
 
-And it makes mechanics testable. A rule cannot be unit-tested; a script can. Moving the failing-job lookup out of the prompt and into `skills/leo-ci-failure-fixer/scripts/leo-ci-failures.py` turned an untestable instruction into something with an exit code, three input modes (`--sha`, `--run`, `--pr`) and verifiable output. The script exits 1 on error, so a failed query is never read as "green".
+And it makes mechanics testable. A rule cannot be unit-tested; a script can. Moving the failing-job lookup out of the prompt and into `skills/leo-ci-failure-fixing/scripts/leo-ci-failures.py` turned an untestable instruction into something with an exit code, three input modes (`--sha`, `--run`, `--pr`) and verifiable output. The script exits 1 on error, so a failed query is never read as "green".
 
 **The rule of thumb.** If you can write it as a rule, it belongs in `SKILL.md`. If it is a command, a flag, a query or an id, it belongs in `references/` or `scripts/`.
 
@@ -186,7 +186,7 @@ A rule has exactly one home (`tests/cases/21`). When two places seem to need the
 ## What a skill looks like now
 
 ```
-skills/leo-ci-failure-fixer/
+skills/leo-ci-failure-fixing/
   SKILL.md                              policy: rules, output contract, guardrails
   references/ci-diagnosis-execution.md  mechanism: the commands, in order
   references/triage-sweep.md            mechanism: the sweep variant

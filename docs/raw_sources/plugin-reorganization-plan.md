@@ -59,7 +59,7 @@ Deleted or emptied: `leo-orchestrator-review`, `leo-orchestrator-plan` (replaced
 | leo-scaffold-backend-module | leo-product-eng-scaffold-backend-module |
 | leo-extract-components | leo-product-eng-extract-components |
 | leo-satellite-app-handoff | leo-satellite-app-linking |
-| leo-ci-failure-fixer | leo-ci-failure-fixer |
+| leo-ci-failure-fixing | leo-ci-failure-fixing |
 | leo-preflight-checks | leo-preflight-checks |
 | leo-pr-hygiene-gate | leo-pr-hygiene-gate |
 | leo-convention-audit | leo-product-eng-reviewer-convention-audit |

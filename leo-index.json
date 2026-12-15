@@ -192,9 +192,9 @@
       "type": "capability",
       "plugin": "leo-repo-copywriting",
       "module_kind": "library",
-      "target": "leo-copy-builder",
+      "target": "leo-copy-building",
       "target_kind": "skill",
-      "target_path": "plugins/leo-repo-copywriting/skills/leo-copy-builder/SKILL.md",
+      "target_path": "plugins/leo-repo-copywriting/skills/leo-copy-building/SKILL.md",
       "need": "optional"
     },
     {
@@ -202,9 +202,9 @@
       "type": "capability",
       "plugin": "leo-repo-copywriting",
       "module_kind": "library",
-      "target": "leo-copy-reviewer",
+      "target": "leo-copy-reviewing",
       "target_kind": "skill",
-      "target_path": "plugins/leo-repo-copywriting/skills/leo-copy-reviewer/SKILL.md",
+      "target_path": "plugins/leo-repo-copywriting/skills/leo-copy-reviewing/SKILL.md",
       "need": "optional"
     },
     {
@@ -1163,18 +1163,18 @@
       "path": "plugins/leo-repo-admin/commands/main/SKILL.md"
     },
     {
-      "name": "leo-copy-builder",
+      "name": "leo-copy-building",
       "description": "Use when drafting new personal-site copy or a work note from a brief, when turning facts and a claim ledger into a first draft, or when applying accepted review findings to a draft. Not for judging existing copy; that is the copy reviewer.",
       "plugin": "leo-repo-copywriting",
       "kind": "skill",
-      "path": "plugins/leo-repo-copywriting/skills/leo-copy-builder/SKILL.md"
+      "path": "plugins/leo-repo-copywriting/skills/leo-copy-building/SKILL.md"
     },
     {
-      "name": "leo-copy-reviewer",
+      "name": "leo-copy-reviewing",
       "description": "Use when reviewing, auditing or rewriting personal-site copy or a work note, when asked whether a line or section should stay, be cut or change, or when copy sounds generic, inflated or machine-written.",
       "plugin": "leo-repo-copywriting",
       "kind": "skill",
-      "path": "plugins/leo-repo-copywriting/skills/leo-copy-reviewer/SKILL.md"
+      "path": "plugins/leo-repo-copywriting/skills/leo-copy-reviewing/SKILL.md"
     },
     {
       "name": "leo-analytics-tracking-audit",
@@ -1625,11 +1625,11 @@
       "path": "plugins/leo-repo-product/skills/leo-product-ux-research-prd-to-tracker-work/SKILL.md"
     },
     {
-      "name": "leo-product-ux-research-reviewer",
+      "name": "leo-product-ux-research-reviewing",
       "description": "Use when reviewing PM output — auditing a PRD page written by leo-ux-researcher (problem statement, success metrics, acceptance criteria, tracker linkage, edge cases) and scoring each finding P0 to P3. Sidecar review of leo-ux-researcher work; reports to the dispatching lead when complete.",
       "plugin": "leo-repo-product",
       "kind": "skill",
-      "path": "plugins/leo-repo-product/skills/leo-product-ux-research-reviewer/SKILL.md"
+      "path": "plugins/leo-repo-product/skills/leo-product-ux-research-reviewing/SKILL.md"
     },
     {
       "name": "leo-product-ux-research-site-ui-refresh",
@@ -1646,11 +1646,11 @@
       "path": "plugins/leo-repo-product/skills/leo-ux-researcher/SKILL.md"
     },
     {
-      "name": "leo-ci-failure-fixer",
+      "name": "leo-ci-failure-fixing",
       "description": "Use when CI is failing on a PR or branch, or when reading the advisory CI results of a pushed commit, diagnosing each failing shard in parallel, fixing only new failures and verifying on CI only. Argument `watch` only watches the running CI.",
       "plugin": "leo-repo-qa",
       "kind": "skill",
-      "path": "plugins/leo-repo-qa/skills/leo-ci-failure-fixer/SKILL.md"
+      "path": "plugins/leo-repo-qa/skills/leo-ci-failure-fixing/SKILL.md"
     },
     {
       "name": "leo-debug-bug-fix-verification",

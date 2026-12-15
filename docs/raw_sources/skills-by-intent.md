@@ -17,7 +17,7 @@ listed under "Naming issues resolved". Regenerate it when skills are added, rena
 | Write one tracker issue (engineer view, then agent context) | `leo-product-ux-research-create-tracker-issue` |
 | Plan product-led growth for a feature | `leo-product-ux-research-plg` |
 | Decide email strategy before building templates | `leo-product-ux-research-email-practices` |
-| Review a PRD (checks, P0 to P3) | `leo-product-ux-research-reviewer` |
+| Review a PRD (checks, P0 to P3) | `leo-product-ux-research-reviewing` |
 
 ## Design
 
@@ -53,7 +53,7 @@ listed under "Naming issues resolved". Regenerate it when skills are added, rena
 | Audit a diff against the repo conventions | `leo-product-eng-reviewer-convention-audit` |
 | Review frontend perceived speed | `leo-product-eng-reviewer-frontend-load-speed` |
 | Fix or investigate a bug or failing test | `leo-debug-bug-fix-verification` |
-| Fix failing CI | `leo-ci-failure-fixer` |
+| Fix failing CI | `leo-ci-failure-fixing` |
 | Write or restructure tests | `leo-test-architecture-rules` |
 | Audit or speed up a test suite | `leo-test-suite-audit` |
 | Walk a purchase, sign-up or invite journey | `leo-journey-walk` |
@@ -139,4 +139,4 @@ Rough order: preflight, then PR hygiene, then ship, with merge-gate and promote 
 - The satellite-app skill is `leo-satellite-app-linking`, so it no longer collides with
   `leo-handoff` (a note for a human teammate). Its capability alias `satellite-app-handoff` is unchanged.
 - `leo-agentic-platform-hotfix` lives in `leo-platform` (it was `leo-repo-prod-ops-hotfix`); the `urgent-fix` alias moved with it. <!-- renames-skip -->
-- The PRD checks are folded into `leo-product-ux-research-reviewer` (the former `-prd-review` skill is gone).
+- The PRD checks are folded into `leo-product-ux-research-reviewing` (the former `-prd-review` skill is gone).

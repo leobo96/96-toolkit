@@ -1,11 +1,11 @@
 #!/usr/bin/env bash
-# Eval for leo-copy-builder — SKILL.md frontmatter, references resolution, script syntax.
+# Eval for leo-copy-building — SKILL.md frontmatter, references resolution, script syntax.
 # Run standalone: bash this file from any cwd.
 set -u
 
 HERE="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 SKILL_DIR="$(cd "$HERE/.." && pwd)"
-SKILL="leo-copy-builder"
+SKILL="leo-copy-building"
 SKILL_MD="$SKILL_DIR/SKILL.md"
 
 PASS=0
