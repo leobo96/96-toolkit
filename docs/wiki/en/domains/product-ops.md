@@ -1,170 +1,18 @@
-> **Superseded (historical):** written before the 13-plugin layout (`leo-registry`, `leo-shared`, `leo-ctpo` and others). Plugin names below may be old; see ARCHITECTURE.md and `plugins/leo-registry/skills/leo-registry/references/modules.md` for the current state.
+# Product ops
 
-# Skill Reorganization Proposal (SKILL.md-focused)
+Il maintainer tiene il prodotto live in salute: classifica gli errori in produzione, dà un verdetto alle PR di Dependabot, gestisce hotfix e scrive articoli del centro assistenza.
 
-Based on reading all 74 SKILL.md files line by line. Delegation to references is substantially complete; this proposal reorganizes skills by what their SKILL.md says they do (human-descriptive names), grouped into ≤20 clusters biased towards minimum.
+```mermaid
+flowchart TD
+    TRIAGE[("Errore di produzione<br/>classificato per impatto")] --> ROOT["Analisi causa principale"]
+    ROOT --> UMBRELLA["PR ombrello con una sub-PR per fix"]
+    UMBRELLA --> QA["QA firma"]
+    QA --> SHIP["Spedisce"]
+    SHIP --> HOTFIX["Se non può aspettare: hotfix su ramo base<br/>poi back-port"]
+```
 
-## Delegation status (policy/exec pattern)
-
-| Status | Count | Details |
-|--------|-------|---------|
-| Delegates to `references/` | ~60 skills | SKILL.md = policy; `references/*.md` = mechanics |
-| Self-contained (no refs needed) | ~10 skills | Small skills where inline content IS the policy |
-| Vendored third-party | 3 commands | `tech-resume-optimizer`, `resume-ats-optimizer`, `cover-letter-generator` — self-contained reference guides, `disable-model-invocation: true` |
-
-No further delegation work is needed. All skills follow the policy/exec pattern: SKILL.md carries what must be true; `references/*.md` and `scripts/*.py` carry how to execute.
-
----
-
-## Cluster 1 — `leo-core-plugin` (infrastructure + shared cross-role skills)
-
-Role: infrastructure. Lives at `plugins/leo-core-plugin/skills/`
-
-| SKILL.md name | Folder name | What it does (from SKILL.md description) |
-|--------------|-------------|------------------------------------------|
-| `leo-soft-skills-repo-concepts` | `leo-soft-skills-repo-concepts` | Repo-specific concept vocabulary (Base branch, Tracker, Typecheck command, policy keys). Never products. |
-| `leo-product-eng-typescript-rules` | `leo-product-eng-typescript-rules` | TypeScript naming/typing: comments, naming data, constants, money, nullish, collections. |
-| `leo-agent-behavior-rules` | `leo-agent-behavior-rules` | Agent working style: token discipline, request conduct, output format, subagents, scheduled work. |
-| `leo-skill-discovery-installer` | `leo-skill-discovery-installer` | Find and install skills from open agent skills ecosystem (`npx skills`). |
-
-Plus infrastructure folders (not skills): `hooks/`, `rules/`, `agents/`, `bin/`, `settings/`, `scripts/setup/prereqs/`, `biome-plugins/`, `evals/`.
-
----
-
-## Cluster 2 — `leo-admin-commands` (user-only commands, `disable-model-invocation: true`)
-
-Role: commands. Lives at `plugins/leo-admin-commands/commands/`
-
-| SKILL.md name | Folder name | What it does |
-|--------------|-------------|--------------|
-| `leo-domain-dev-ex-add-skills-to-organization` | `leo-domain-dev-ex-add-skills-to-organization` | Add a coding rule as one bullet to a skill; dry-run, edit plugin + repo copy, never commits. |
-| `leo-backport` | `leo-backport` | Back-port base branch into integration branch (real merge commit, temp worktree). |
-| `leo-curate-wiki` | `leo-curate-wiki` | Curate LLM wiki from raw sources; propose changes for human approval, never auto-write. |
-| `leo-domain-dev-ex-find-enforcement-opportunities` | `leo-domain-dev-ex-find-enforcement-opportunities` | Find skill rules a Grit lint rule or hook could enforce; report-only, writes nothing. |
-| `leo-handoff` | `leo-handoff` | Write handoff note for human teammate taking over work; TL;DR, done, risks, open items, verify, gotchas. |
-| `leo-hotfix` | `leo-hotfix` | Hotfix straight to base branch; branch from base, open draft PR, back-port. |
-| `leo-product-eng-scaffold-backend-module` | `leo-product-eng-scaffold-backend-module` | Scaffold new backend module (gen:module) or event-sourced subdomain (gen:es-module). |
-| `leo-pr-hygiene-gate` | `leo-pr-hygiene-gate` | Pre-PR hygiene gate: typecheck, lint, dead-code, git state, reviewer pass, PR body checks; report-only. |
-| `leo-branch-promotion-pr` | `leo-branch-promotion-pr` | Open promotion draft PR between long-lived branches; changelog by tracker issue; verify release deploy. |
-| `leo-ship-feature-pr-feature-pr` | `leo-ship-feature-pr-feature-pr` | Ship feature PR end to end: open PR, local gates, squash-merge, cleanup, back-port, promotion PR, tracker docs. |
-| `leo-sst-stage-ops` | `leo-sst-stage-ops` | SST ops: remove CloudFormation export, fix missing/unbound secret, wipe SST stage. |
-|| `leo-whats-next` | `leo-whats-next` | Report what's next: open PRs, runs, worktrees, rank at most 5 next actions, or print progress bar. |
-
----
-
-## Cluster 3 — `leo-coder-skills` (all coding — backend, frontend, shared)
-
-Role: coder. Lives at `plugins/leo-coder-skills/skills/`
-
-### Backend coding
-
-| SKILL.md name | Folder name | What it does |
-|--------------|-------------|--------------|
-| `leo-product-eng-serverless-backend` | `leo-product-eng-serverless-backend` | AWS Lambda entry points, SST stacks/env, Hono routes, DynamoDB repos. Backend glue rules. |
-| `leo-product-eng-ddd-cqrs-backend` | `leo-product-eng-ddd-cqrs-backend` | DDD/CQRS/FCIS backend: module boundaries, aggregates, repos, DI, command/query handlers, engines. |
-| `leo-debug-bug-fix-verification` | `leo-debug-bug-fix-verification` | Find root cause of bugs/failing tests, prove fix before claiming done. Falls back to systematic debugging. |
-| `leo-persisted-schema-migration` | `leo-persisted-schema-migration` | Change persisted row shape, multi-PR safe deploy with heal/classify/close-out steps. |
-
-### Frontend coding
-
-| SKILL.md name | Folder name | What it does |
-|--------------|-------------|--------------|
-| `leo-product-eng-frontend-api-layer` | `leo-product-eng-frontend-api-layer` | TanStack Query hooks, cache keys, optimistic mutations, react-hook-form naming, frontend error reporting. |
-| `leo-satellite-app-linking` | `leo-satellite-app-linking` | Link satellite app to main app: stage addresses, env, sign-in redirect, backend origin, hand-off link. |
-| `leo-product-eng-react-component-rules` | `leo-product-eng-react-component-rules` | React 19 + TypeScript + Tailwind: components, pages, containers/presentational, forms, contexts, tokens. |
-| `leo-product-eng-app-routing-rules` | `leo-product-eng-app-routing-rules` | Routing: TanStack Router route trees, layout guards, typed navigation, link wrapper, Next.js Pages Router. |
-| `leo-agentic-manager-product-design-ui-copy-rules` | `leo-agentic-manager-product-design-ui-copy-rules` | Copy/i18n glossary, shadcn primitive wrappers, Italian copy. |
-| `leo-product-eng-storybook-rules` | `leo-product-eng-storybook-rules` | Storybook stories, test providers, test copy assertions. |
-
-### Shared coding
-
-| SKILL.md name | Folder name | What it does |
-|--------------|-------------|--------------|
-| `leo-install-prerequisites` | `leo-install-prerequisites` | Install missing repo prerequisites from templates; list first, never overwrite. |
-| `leo-product-eng-extract-components` | `leo-product-eng-extract-components` | Extract reusable components/leo-ui-designer tokens from app; setup new library or audit existing. |
-| `leo-product-ux-research-create-tracker-issue` | `leo-product-ux-research-create-tracker-issue` | Author tracker issue in two parts (engineer + agent context); Linear MCP support. |
-| `leo-start-dev-servers` | `leo-start-dev-servers` | Start dev servers and Storybook for a worktree; env files, preflight, port management. |
-| `leo-product-eng-coding-principles` | `leo-product-eng-coding-principles` | OOP, architecture, simplicity, surgical-change rules. Design classes/layers, abstraction decisions. |
-| `leo-git-flow-release` | `leo-git-flow-release` | Git branching, rebasing, force-push, PRs, releases, worktrees, consent for shared branches. |
-| `leo-preflight-checks-checks` | `leo-preflight-checks-checks` | Report-only checks before tickets/hotfixes: overlap, base freshness, cloud account, ownership, tracker. |
-| `leo-retarget-branch` | `leo-retarget-branch` | Rebase PR with other PRs stacked on it; retarget branch to another base; safe order, recovery. |
-|| `leo-shared-superpowers-stand-ins` | `leo-shared-superpowers-stand-ins` | Stand-ins when superpowers skills absent: brainstorm, plans, implement, review, receive review, finish, write skills. |
-| `leo-use-case-write-support-articles` | `leo-use-case-write-support-articles` | Write support-center articles for AI inbox deflection; evidence-based, one use case per article. |
-| `leo-write-team-messages` | `leo-write-team-messages` | Draft team channel messages and email copy; no intro line, thread title format, no closing pleasantry. |
-| `leo-product-eng-zod-schema-rules` | `leo-product-eng-zod-schema-rules` | Zod schema conventions: Base/Read pair, optional vs nullable, Required/Clearable/Stated split, command derivation. |
-
----
-
-## Cluster 4 — `leo-designer-skills` (all leo-ui-designer)
-
-Role: designer. Lives at `plugins/leo-designer-skills/skills/`
-
-| SKILL.md name | Folder name | What it does |
-|--------------|-------------|--------------|
-| `leo-agentic-manager-product-design-canvas-spec` | `leo-agentic-manager-product-design-canvas-spec` | Design canvas component spec: slots, props, responsive behavior, variants, edge cases, accessibility. Outputs leo-ui-designer doc, never code. |
-| `leo-agentic-manager-product-design-ui-motion-rules` | `leo-agentic-manager-product-design-ui-motion-rules` | UI animation and interaction feel: should-it-animate, easing/duration, component details, performance, reduced motion. |
-| `leo-agentic-manager-product-design-reviewer-critique-review` | `leo-agentic-manager-product-design-reviewer-critique-review` | Design review/critique/UI QA: three lenses (rendered, usability, code), scoring, P0/P1/P2/P3 severity, fix loop. |
-| `leo-agentic-manager-product-design-user-journey-flow-design` | `leo-agentic-manager-product-design-user-journey-flow-design` | Design interaction flow spec: trigger, states, transitions, edge cases, completion, accessibility. Outputs flow spec, never code. |
-| `leo-agentic-manager-product-design-ui-prototype-design` | `leo-agentic-manager-product-design-ui-prototype-design` | Prototype feature as canvas artifact for team alignment; extract requirements, resolve contradictions, grill, anchor on leo-ui-designer system. |
-| `leo-agentic-manager-product-design-ux-rules` | `leo-agentic-manager-product-design-ux-rules` | UX interaction standards: entity lists, empty states, destructive actions, forms/validation, gated actions, scroll-spy, leo-ui-designer taste. |
-
----
-
-## Cluster 5 — `leo-reviewer-skills` (all reviewer/audit)
-
-Role: reviewer. Lives at `plugins/leo-reviewer-skills/skills/`
-
-| SKILL.md name | Folder name | What it does |
-|--------------|-------------|--------------|
-| `leo-product-eng-reviewer-convention-audit` | `leo-product-eng-reviewer-convention-audit` | Audit git diff against committed conventions; report violations as file:line with suggested fix. |
-| `leo-domain-dev-ex-declutter-cleanup` | `leo-domain-dev-ex-declutter-cleanup` | Repo hygiene: branches/worktrees, dead code/deps, stale comments, Claude setup + memory. |
-| `leo-ci-failure-fixing` | `leo-ci-failure-fixing` | Diagnose and fix red CI in parallel; root-cause every failure, fix only new failures, verify on CI only. |
-| `leo-product-eng-reviewer-frontend-load-speed` | `leo-product-eng-reviewer-frontend-load-speed` | Frontend perceived speed: loading states, prefetching, optimistic updates, server data flow. |
-| `leo-monorepo-health-check` | `leo-monorepo-health-check` | Monorepo health: typechecking, dependency resolution, lockfile conflicts, workspace exports, Biome/Grit cost. |
-| `leo-test-suite-audit` | `leo-test-suite-audit` | Audit test suite: strategy, CI speed, flaky tests, import-time slowness, UI/e2e corpus scoring. |
-| `leo-test-architecture-rules` | `leo-test-architecture-rules` | Write/review tests: layer rules (static→unit→UI), e2e run policy, result-over-interaction, mocks/seams. |
-| `leo-analytics-tracking-audit` | `leo-analytics-tracking-audit` | Product analytics tracking: plan (questions→events), implement (fire through hook), audit (scorecard 0-10). |
-
----
-
-## Cluster 6 — `leo-orchestrator-skills` (all orchestration/planning)
-
-Role: orchestrator. Lives at `plugins/leo-orchestrator-skills/skills/`
-
-| SKILL.md name | Folder name | What it does |
-|--------------|-------------|--------------|
-| `leo-product-ux-research-prd-to-tracker-work` | `leo-product-ux-research-prd-to-tracker-work` | Turn PRD page into tracker milestones/issues; triage project issues against page version; build handoff. |
-| `leo-product-ux-research-idea-to-prd` | `leo-product-ux-research-idea-to-prd` | Turn product/marketing idea into PRD page with decisions tab; spec, code grounding, research, decide, communicate. |
-| `leo-orchestrator-playbook-steps-steps` | `leo-orchestrator-playbook-steps-steps` | Long steps the orchestrator agent points to: tier L, e2e, CI, git, agent budget, review, tiers, plan-route-brief. |
-| `leo-orchestrator-sync-personal-personal` | `leo-orchestrator-sync-personal-personal` | Layer personal orchestrator on a repo's orchestrator; find conflicts, ask resolution, save answers. |
-| `leo-dev-ex-skill-policy-exec-refactor` | `leo-dev-ex-skill-policy-exec-refactor` | Refactor skills into policy/exec pattern: SKILL.md = policy, references/scripts = mechanics. Corpus audit, script extraction plan, refactor execution. |
-| `leo-product-eng-coder-spec-driven` | `leo-product-eng-coder-spec-driven` | Spec-driven development process for coder agents: brief, research, scope, red-first, verification, git, report. |
-
----
-
-## Cluster 7 — `leo-maintainer-skills` (maintainer/triage)
-
-Role: maintainer. Lives at `plugins/leo-maintainer-skills/skills/`
-
-| SKILL.md name | Folder name | What it does |
-|--------------|-------------|--------------|
-| `leo-use-case-prod-error-triage` | `leo-use-case-prod-error-triage` | Triaging prod error-monitoring issues; root-cause findings, umbrella PR with sub-PRs per fix. |
-| `leo-use-case-nonprod-error-triage` | `leo-use-case-nonprod-error-triage` | Triaging non-prod error-monitoring issues (staging, dev, personal); grouped by stage then category. |
-
----
-
-## Migration plan (11 steps)
-
-1. Rename `plugins/leo-core-plugin/` → `plugins/leo-core-plugin/`; patch its `plugin.json` name field.
-2. Rename `plugins/leo-admin-commands/` → `plugins/leo-admin-commands/`; patch its `plugin.json` name field.
-3. Merge `plugins/leo-coder-skills/`, `plugins/leo-coder-skills/`, `plugins/leo-coder-skills/` → `plugins/leo-coder-skills/`.
-4. Merge `plugins/leo-designer-skills/`, `plugins/leo-designer-skills/` → `plugins/leo-designer-skills/`.
-5. Rename all skill folders per the proposed-name tables above (`git mv`).
-6. Patch each `SKILL.md` frontmatter `name:` field to match its new folder name.
-7. Patch all cross-references between skills to use new names.
-8. Update `.claude-plugin/marketplace.json` with all 8 plugin entries.
-9. Update `tests/lib.sh` (`ROOT`, `SKILL_PLUGINS`, `sk()` helper).
-10. Run `bash tests/run.sh` — all green.
-11. Commit and push.
-
-**7 clusters total.** Under the 20 cap, biased towards minimum. Skill names are human-descriptive (tell a human what the skill does). **IMPLEMENTATION COMPLETE** — all 11 migration steps executed, all skill-related tests pass, committed.
+- classifica gli errori di produzione per impatto su utenti e ricavi
+- dà un verdetto a ogni PR di aggiornamento dipendenze: pronto, richiede lavoro o bloccato
+- scrive articoli di supporto dalle conversazioni risolte, così l'agente AI dell'inbox di supporto può rispondere ai ticket ricorrenti
+- monitor, inbox di supporto e strumento di analisi vengono dal vocabolario: le competenze non nominano nessun fornitore
+- agisce sui rapporti di salute della codebase di DevEx
