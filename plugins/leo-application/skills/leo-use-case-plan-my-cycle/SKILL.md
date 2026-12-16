@@ -1,6 +1,6 @@
 ---
 name: leo-use-case-plan-my-cycle
-description: Use when asked to list the issues assigned to me in the current cycle (Todo and In Progress, every team) and propose a plan to complete them. Produces a ranked plan and stops for approval. Never implements.
+description: Use when asked to list the issues assigned to me in the current cycle (Todo and In Progress, every team) and propose a plan to complete them. Plans test and CI work first. Produces a ranked plan and stops for approval. Never implements.
 argument-hint: "[--team KEY] [--cycle active|next]"
 allowed-tools: ''
 user-invocable: false
@@ -49,13 +49,15 @@ Read each issue (`linear issue view <KEY>`, plus comments when the description p
 
 ## 3. Group and size
 
-Group issues sharing one root cause or one file area (for example the flaky-test group, or two issues on the same Sentry group), so one change closes several. Size each group S, M or L and mark: needs a decision (named owner), waits on a date, blocked, large enough for the next cycle.
+Classify every issue first: **test and CI** (red or flaky specs, quarantines, missing coverage, test-suite quality, CI checks, lint and enforcement rules) or **other** (bugs, Sentry follow-ups, product, UI). Test and CI work is planned first, ahead of everything else, whatever its priority label.
+
+Inside each class, group issues sharing one root cause or one file area (for example the flaky-test group, or two issues on the same Sentry group), so one change closes several. Size each group S, M or L and mark: needs a decision (named owner), waits on a date, blocked, large enough for the next cycle.
 
 ## 4. Propose the plan
 
 Fit the work to the days left in the cycle (`linear cycle list --team <KEY>` gives the end date). The plan names, in order:
 
-1. what to do now, with the order and why (urgent and revenue or user impact first, then the cheapest closures, then the rest);
+1. what to do now, with the order and why. **Order: test and CI work first** (suites red now, then flaky specs to reproduce and fix, then suite quality and CI enforcement), then bugs and Sentry follow-ups, then product and UI. Within a class: urgent and revenue or user impact first, then the cheapest closures. Bugs and product get only a small slot, the cheap parts, until the test and CI work is planned;
 2. what moves to the next cycle, with the reason;
 3. what is blocked or needs a decision, and who decides;
 4. for each item: the next concrete step, its test layer, and the PR shape (test-only draft, fix, data step);
@@ -69,4 +71,4 @@ Plan only describes worktrees, branches and PRs. It opens none.
 
 ## Chat output
 
-Result first: 📋 how many issues across how many teams (Todo vs In Progress), 🔥 what to do now, ➡️ what moves to the next cycle, ⛔ blocked or needing a decision, ⚠️ unverified, then one approval question.
+Result first: 📋 how many issues across how many teams (Todo vs In Progress, and how many are test and CI), 🔥 what to do now (test and CI first), ➡️ what moves to the next cycle, ⛔ blocked or needing a decision, ⚠️ unverified, then one approval question.
