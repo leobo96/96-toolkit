@@ -151,3 +151,49 @@ table { border-collapse: collapse; font-size: 13.5px; }
 th, td { border-bottom: 1px dotted var(--rule); padding: 7px 14px 7px 0; text-align: left; vertical-align: top; }
 th { font-family: var(--mono); font-weight: 400; font-size: 11.5px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
 blockquote { border-left: 2px solid var(--rule); margin: 16px 0; padding: 2px 14px; color: var(--muted); }
+
+/* Responsive: no page-level horizontal scroll at any width.
+   Root cause of the old overflow: grid/flex items default to
+   min-width:auto, so the 1fr content column took the min-content width
+   of nowrap index rows (799px) and pushed the page wide below ~1060px.
+   Fixes below shrink tracks, wrap long mono strings, and under the
+   mobile breakpoint turn table-like rows into stacked list entries. */
+img, svg { max-width: 100%; height: auto; }
+.page { grid-template-columns: 190px minmax(0, 1fr); }
+.page > * { min-width: 0; }
+.index .desc { min-width: 0; }
+.index .name, .index .id, .index .tag { overflow-wrap: anywhere; }
+.install code, .install .cmd { overflow-wrap: anywhere; }
+.prose code { overflow-wrap: anywhere; }
+pre { max-width: 100%; }
+.search-results { width: min(520px, calc(100vw - 32px)); }
+
+@media (max-width: 760px) {
+  .wrap { padding: 0 18px 56px; }
+  .page { grid-template-columns: minmax(0, 1fr); }
+  h1 { font-size: 36px; }
+  h1.mono { font-size: 27px; }
+  .brand { font-size: 26px; }
+  nav.primary { gap: 8px 16px; }
+  .head-right { margin-left: 0; }
+  .head-search input { width: min(190px, calc(100vw - 120px)); }
+  /* Install command wraps inside its block instead of scrolling. */
+  .install { flex-wrap: wrap; white-space: normal; overflow-x: visible; }
+  .install code, .install .cmd { flex: 1 1 200px; min-width: 0; }
+  /* Table-like index rows become stacked list entries:
+     name first, mono metadata and description underneath. */
+  .index li { flex-direction: column; align-items: flex-start; gap: 2px; padding: 11px 2px; }
+  .index .n { width: auto; }
+  .index .name { white-space: normal; overflow-wrap: anywhere; }
+  .index .desc, .index .desc.keep { display: block; min-width: 0; }
+  /* Markdown tables become stacked lists too. */
+  .tablewrap { overflow-x: visible; }
+  table, thead, tbody, tr, th, td { display: block; width: 100%; }
+  thead { display: none; }
+  tr { padding: 10px 0; border-bottom: 1px dotted var(--rule); }
+  th, td { border-bottom: none; padding: 2px 0; overflow-wrap: anywhere; }
+  td:first-child { font-weight: 600; }
+}
+/* Safety belt only, after the causes above are fixed: clip any stray
+   absolutely-positioned decoration instead of scrolling the page. */
+html, body { overflow-x: clip; }
