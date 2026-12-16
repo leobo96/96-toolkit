@@ -43,8 +43,8 @@ def build_index(lang: str):
             "contents": "Contents",
             "navLabel": "Wiki contents",
             "pagerLabel": "Previous and next page",
-            "loading": "Loading…",
-            "loadingDiagram": "Loading diagram…",
+            "loading": "Loading\u2026",
+            "loadingDiagram": "Loading diagram\u2026",
             "copy": "Copy",
             "copied": "Copied",
             "selectToCopy": "Select to copy",
@@ -64,8 +64,8 @@ def build_index(lang: str):
             "contents": "Indice",
             "navLabel": "Indice del wiki",
             "pagerLabel": "Pagina precedente e successiva",
-            "loading": "Caricamento…",
-            "loadingDiagram": "Caricamento del diagramma…",
+            "loading": "Caricamento\u2026",
+            "loadingDiagram": "Caricamento del diagramma\u2026",
             "copy": "Copia",
             "copied": "Copiato",
             "selectToCopy": "Seleziona per copiare",
@@ -88,22 +88,29 @@ def build_index(lang: str):
         "labels": labels,
     }
 
-    # Replace the embedded JSON block
-    pages_json = json.dumps(pages, ensure_ascii=False, separators=(",", ":"))
-    lang_config_json = json.dumps(lang_config, ensure_ascii=False, separators=(",", ":"))
+    # json.dumps properly escapes all control characters (\n -> \\n, etc.)
+    pages_json = json.dumps(pages, ensure_ascii=False)
+    lang_config_json = json.dumps(lang_config, ensure_ascii=False)
 
-    # Replace the JSON block between <script type="application/json" id="wiki-pages"> and </script>
+    # Use a function as replacement to avoid re.sub() interpreting backslash
+    # escapes in the replacement string (e.g. \n would become a newline)
+    def replace_json(match):
+        return f'<script type="application/json" id="wiki-pages">{pages_json}</script>'
+
     json_pattern = re.compile(
         r'<script type="application/json" id="wiki-pages">.*?</script>',
         re.DOTALL,
     )
-    new_json_block = f'<script type="application/json" id="wiki-pages">{pages_json}</script>'
-    template = json_pattern.sub(new_json_block, template)
+    template, count = json_pattern.subn(replace_json, template)
+    if count != 1:
+        raise RuntimeError(f"Expected 1 JSON block replacement, got {count}")
 
     # Replace the LANG_CONFIG line
     lc_pattern = re.compile(r'const LANG_CONFIG = \{.*?\};', re.DOTALL)
     new_lc = f'const LANG_CONFIG = {lang_config_json};'
-    template = lc_pattern.sub(new_lc, template)
+    template, count2 = lc_pattern.subn(new_lc, template)
+    if count2 != 1:
+        raise RuntimeError(f"Expected 1 LANG_CONFIG replacement, got {count2}")
 
     output_path = WIKI / lang / "index.html"
     output_path.write_text(template, encoding="utf-8")
