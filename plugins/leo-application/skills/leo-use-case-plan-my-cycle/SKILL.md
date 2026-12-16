@@ -1,6 +1,6 @@
 ---
 name: leo-use-case-plan-my-cycle
-description: Use when asked to list my Todo and In Progress issues in the current cycle and plan them. Tests and CI first, every issue its own row, decisions that unblock them listed. Returns an HTML page (Plan and Decisions tabs) in the repo's design style; stops for approval. Never implements.
+description: Use when asked to list my Todo and In Progress issues in the current cycle and plan them. Tests and CI first, every issue its own row, decisions that unblock them listed. Returns an HTML page (Plan and Decisions tabs) in the repo's design style; stops for approval. Never implements; implementing an approved plan uses one umbrella PR per day.
 argument-hint: "[--team KEY] [--cycle active|next] [--publish]"
 allowed-tools: ''
 user-invocable: false
@@ -98,6 +98,15 @@ The deliverable is one self-contained HTML page with two tabs, **Plan** (every i
 ## 6. Stop for approval
 
 **Read-only on the repo and the tracker.** The one file written is the plan page. No repo file edit, no branch, no worktree, no PR, no tracker write (no status or cycle change), no comment. Present the plan (path, and the artifact link when published), then ask the user (ask-user, recommended option first) to approve it, change the scope or reorder it. Implementation starts only from the user's approval of the plan, one item at a time under the repo's own rules.
+
+## 7. Implementing an approved plan: one umbrella PR per day
+
+When the user asks to implement a plan (or a day of it), each plan day gets its own **umbrella PR**, a draft against the repo's base branch from a branch named for the cycle and day (for example `cycle-135/day-1`). Open it before the first item of the day, with the day's issues as a checklist in the body.
+
+- Starting day N: create (or reuse) that day's umbrella branch and draft PR; never put a day's work on another day's umbrella.
+- Every item of the day is a sub-PR into the day's umbrella branch, following the repo's umbrella and sub-PR rules (sub-PRs merge into the umbrella; the umbrella PR keeps the ready and merge gate).
+- Items already in an open PR (a quarantine draft, for instance) are retargeted to the day's umbrella or listed in its body, not duplicated.
+- The umbrella body is kept current: issue, sub-PR, status. Close the day by reporting it against the plan's row for that day.
 
 ## Chat output
 
