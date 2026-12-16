@@ -1,14 +1,14 @@
 # sourced by tests/run.sh; uses its helpers and variables
 echo "== git and workflow guards"
 guard() { jq -nc --arg c "$2" '{tool_input:{command:$c}}' | bash "$(hp "$1")" >/dev/null 2>&1; echo $?; }
-check "blocks foreground rm -rf on a worktree" "$(guard leo-guard-worktree-rm.sh 'rm -rf /r/.claude/worktrees/x')" "2"
-check "allows background rm -rf on a worktree" "$(guard leo-guard-worktree-rm.sh 'rm -rf /r/.claude/worktrees/x >/dev/null 2>&1 &')" "0"
-check "allows rm -rf elsewhere" "$(guard leo-guard-worktree-rm.sh 'rm -rf /tmp/x')" "0"
+check "blocks foreground rm -rf on a worktree" "$(guard guard-worktree-rm.sh 'rm -rf /r/.claude/worktrees/x')" "2"
+check "allows background rm -rf on a worktree" "$(guard guard-worktree-rm.sh 'rm -rf /r/.claude/worktrees/x >/dev/null 2>&1 &')" "0"
+check "allows rm -rf elsewhere" "$(guard guard-worktree-rm.sh 'rm -rf /tmp/x')" "0"
 jq -e '.hooks.PreToolUse and .hooks.Stop' "$HOOKS/hooks.settings.json" >/dev/null && ok || bad "hooks.settings.json should register the guards"
-for hook in leo-guard-force-push leo-guard-aws-stripe-destructive leo-guard-prod-curl-pkill leo-guard-test-invocation leo-merge-ci-gate; do
+for hook in guard-force-push guard-aws-stripe-destructive guard-prod-curl-pkill guard-test-invocation merge-ci-gate; do
   grep -q "$hook\." "$HOOKS/hooks.settings.json" && ok || bad "hooks.settings.json should register $hook"
 done
-for hook in leo-guard-force-push leo-guard-aws-stripe-destructive leo-guard-prod-curl-pkill leo-guard-test-invocation; do
+for hook in guard-force-push guard-aws-stripe-destructive guard-prod-curl-pkill guard-test-invocation; do
   [[ -f "$(hp "$hook.sh")" ]] && ok || bad "$hook.sh should ship in the plugin"
   grep -q "$hook" "$HOOKS/hooks.settings.json" && ok || bad "hooks.settings.json should register $hook"
 done
@@ -19,14 +19,14 @@ while read -r hookcmd; do
 done < <(jq -r '.. | .command? // empty' "$HOOKS/hooks.settings.json")
 
 echo "== ported guards"
-fg() { jq -nc --arg c "$1" '{tool_input:{command:$c}}' | bash "$(hp leo-guard-git-footguns.sh)" >/dev/null 2>&1; echo $?; }
+fg() { jq -nc --arg c "$1" '{tool_input:{command:$c}}' | bash "$(hp guard-git-footguns.sh)" >/dev/null 2>&1; echo $?; }
 check "footguns blocks a blanket add of everything" "$(fg 'git add -A')" "2"
 check "footguns blocks a blanket add of the cwd" "$(fg 'git -C /r add .')" "2"
 check "footguns blocks git stash" "$(fg 'git stash')" "2"
 check "footguns allows explicit staging" "$(fg 'git add src/a.ts src/b.ts')" "0"
 check "footguns allows stash list" "$(fg 'git stash list')" "0"
-lf() { jq -nc --arg f "$1" '{tool_input:{file_path:$f}}' | bash "$(hp leo-guard-lockfiles.sh)" 2>/dev/null | jq -r '.hookSpecificOutput.permissionDecision // empty'; }
+lf() { jq -nc --arg f "$1" '{tool_input:{file_path:$f}}' | bash "$(hp guard-lockfiles.sh)" 2>/dev/null | jq -r '.hookSpecificOutput.permissionDecision // empty'; }
 check "lockfiles asks on pnpm-lock.yaml" "$(lf /r/pnpm-lock.yaml)" "ask"
 check "lockfiles stays quiet elsewhere" "$(lf /r/src/a.ts)" ""
-ps="$(jq -nc --arg c 'git push origin b' --arg cwd "$WORK" --arg o ' ab12cd3..ef45678  b -> b' '{tool_input:{command:$c},cwd:$cwd,tool_response:{stdout:$o}}' | bash "$(hp leo-report-push-sha.sh)" 2>/dev/null | jq -r '.hookSpecificOutput.additionalContext // ""')"
+ps="$(jq -nc --arg c 'git push origin b' --arg cwd "$WORK" --arg o ' ab12cd3..ef45678  b -> b' '{tool_input:{command:$c},cwd:$cwd,tool_response:{stdout:$o}}' | bash "$(hp report-push-sha.sh)" 2>/dev/null | jq -r '.hookSpecificOutput.additionalContext // ""')"
 check "push-sha names the branch and the CI lookup" "$(grep -c 'Pushed b = .* gh run list --commit' <<<"$ps")" "1"

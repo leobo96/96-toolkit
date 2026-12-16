@@ -5,7 +5,7 @@ import os, re, sys
 root = sys.argv[1]
 products = ["Linear", "Sentry", "CloudWatch", "Slack", "Mixpanel", "Intercom", "Vercel", "Airtable", "Belfort", "Helix", "Bruno", "PostHog", "Better Auth", "Plannix", "Deciso", "fe-common", "px-ui-decision", "Mobbin", "Refero", "saltedge", "Gestisci", "BACKENDV2", "Schermate", "Testo da scrivere", "px2"]
 pattern = re.compile(r"\b(" + "|".join(products) + r")\b")
-exempt = ("leo-create-tracker-issue", "leo-registry-repo-concepts", "leo-product-eng-extract-components", "leo-sst-stage-ops", "leo-skill-discovery-installer")
+exempt = ("create-tracker-issue", "registry-repo-concepts", "product-eng-extract-components", "sst-stage-ops", "skill-discovery-installer")
 hits = []
 for base in ("skills", "agents", "rules"):
     for dirpath, _, files in os.walk(os.path.join(root, base)):

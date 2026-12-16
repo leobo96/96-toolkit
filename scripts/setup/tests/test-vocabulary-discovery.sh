@@ -2,7 +2,7 @@
 # Run directly: bash scripts/setup/tests/test-vocabulary-discovery.sh
 [[ -n "${SRC:-}" ]] || source "$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)/tests/lib.sh"
 echo "== setup vocabulary discovery"
-out="$(python3 - "$SRC/scripts/setup/leo-setup.py" <<'PY'
+out="$(python3 - "$SRC/scripts/setup/setup.py" <<'PY'
 import importlib.util, sys
 spec = importlib.util.spec_from_file_location("leo_setup", sys.argv[1])
 mod = importlib.util.module_from_spec(spec); sys.modules["leo_setup"] = mod; spec.loader.exec_module(mod)

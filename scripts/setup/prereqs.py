@@ -1,0 +1,309 @@
+#!/usr/bin/env python3
+"""Prerequisite scanner for the core-plugin plugin.
+
+  prereqs.py session   SessionStart hook: report missing prerequisites.
+  prereqs.py list      Print missing prerequisites as JSON (used by the bootstrap skill).
+  prereqs.py gate      PostToolUse hook: when the edited file relies on a missing
+                       prerequisite, tell Claude to create it first (once per session).
+
+Detection is content-based (grep), so a util found anywhere counts as present.
+Per-repo overrides live in .claude/prereqs.json: {"<id>": {"path": "...", "ignore": true}}.
+"""
+import fnmatch
+import json
+import os
+import re
+import glob
+import hashlib
+import subprocess
+import sys
+import tempfile
+import time
+
+SETUP_DIR = os.path.dirname(os.path.abspath(__file__))
+ROOT = os.environ.get("CLAUDE_PROJECT_DIR") or os.getcwd()
+REPO_ROOT = os.path.dirname(os.path.dirname(SETUP_DIR))
+PREREQS_DIR = os.path.join(SETUP_DIR, "prereqs")
+
+
+def _vendored_duplicate():
+    if "/.agent-catalog/plugins/core-plugin/" not in os.path.abspath(__file__):
+        return False
+    try:
+        cfg = os.path.join(os.environ.get("CLAUDE_CONFIG_DIR") or os.path.expanduser("~/.claude"), "settings.json")
+        plugins = json.load(open(cfg)).get("enabledPlugins") or {}
+        return any(k.startswith("core-plugin@") and v for k, v in plugins.items())
+    except (OSError, ValueError, AttributeError):
+        return False
+
+
+SKIP_DIRS = ("node_modules", ".git", "dist", ".next", "build", ".turbo")
+RUN_TIMEOUT_SECONDS = 20
+SESSION_RUN_TIMEOUT_SECONDS = 4
+SESSION_CACHE_TTL_SECONDS = 1800
+
+
+def load_json(path, default):
+    try:
+        with open(path) as handle:
+            return json.load(handle)
+    except (OSError, ValueError):
+        return default
+
+
+def is_git_repo():
+    return os.path.exists(os.path.join(ROOT, ".git"))
+
+
+def run(cmd):
+    return subprocess.run(cmd, cwd=ROOT, capture_output=True, text=True, timeout=RUN_TIMEOUT_SECONDS)
+
+
+def list_files(patterns):
+    if is_git_repo():
+        anywhere = [p for pat in patterns for p in ((pat, f"*/{pat}") if "/" not in pat and not pat.startswith("*") else (pat,))]
+        out = run(["git", "ls-files", "--cached", "--others", "--exclude-standard", "--", *anywhere]).stdout
+        return [line for line in out.splitlines() if line]
+    found = []
+    for base, dirs, names in os.walk(ROOT):
+        dirs[:] = [d for d in dirs if d not in SKIP_DIRS]
+        for name in names:
+            rel = os.path.relpath(os.path.join(base, name), ROOT)
+            if any(fnmatch.fnmatch(name, pattern) or fnmatch.fnmatch(rel, pattern) for pattern in patterns):
+                found.append(rel)
+    return found
+
+
+def grep_any(regex, files, exclude=()):
+    if is_git_repo():
+        cmd = ["git", "grep", "-lE", "-e", regex, "--", *files, *[f":(exclude){glob}" for glob in exclude]]
+        return run(cmd).returncode == 0
+    cmd = ["grep", "-rlE", *[f"--exclude-dir={d}" for d in SKIP_DIRS], *[f"--include={g}" for g in files], *[f"--exclude={g}" for g in exclude], "-e", regex, "."]
+    return bool(run(cmd).stdout.strip())
+
+
+def file_mentions(files, regex):
+    expanded = []
+    for entry in files:
+        expanded += [entry] if os.path.exists(os.path.join(ROOT, entry)) else list_files([entry])
+    for rel in expanded:
+        try:
+            with open(os.path.join(ROOT, rel)) as handle:
+                if re.search(regex, handle.read()):
+                    return True
+        except OSError:
+            continue
+    return False
+
+
+def project_deps():
+    deps = set()
+    for rel in list_files(["package.json"]):
+        data = load_json(os.path.join(ROOT, rel), {})
+        for key in ("dependencies", "devDependencies", "peerDependencies"):
+            deps.update(data.get(key, {}))
+    return deps
+
+
+def applies(entry, deps):
+    rule = entry.get("applies")
+    if not rule:
+        return True
+    if "anyDep" in rule and not deps.intersection(rule["anyDep"]):
+        return False
+    if "anyFile" in rule and not list_files(rule["anyFile"]):
+        return False
+    return True
+
+
+def orchestrator_values():
+    """Keys of the ## Orchestrator section of AGENTS.md, CLAUDE.md, .claude/CLAUDE.md (earlier file wins per key, as in
+    lib.sh), then of .claude/repo-values.json (the instructions files win)."""
+    values = {}
+    for name in ("AGENTS.md", "CLAUDE.md", os.path.join(".claude", "CLAUDE.md")):
+        try:
+            with open(os.path.join(ROOT, name)) as handle:
+                in_section = False
+                for line in handle:
+                    if line.startswith("## "):
+                        in_section = line.strip() == "## Orchestrator"
+                        continue
+                    match = re.match(r"^[-*]\s+\*\*(.+?):?\*\*:?\s*(.*)$", line)
+                    if in_section and match:
+                        values.setdefault(match.group(1).strip(), match.group(2).strip())
+        except OSError:
+            continue
+    cold = load_json(os.path.join(ROOT, ".claude", "repo-values.json"), {})
+    if isinstance(cold, dict):
+        for name, value in cold.items():
+            values.setdefault(str(name), str(value).strip())
+    return values
+
+
+def repo_defines_key(key):
+    return bool(orchestrator_values().get(key))
+
+
+def vocabulary_keys():
+    """Keys of the concept table, in table order; empty when the table is not found."""
+    tail = os.path.join("skills", "port-vocabulary", "references", "concepts.md")
+    tables = (
+        glob.glob(os.path.join(REPO_ROOT, "plugins", "*", tail))
+    )
+    # Prefer non-template plugin layouts over entry-template copies
+    tables.sort(key=lambda p: "template" in str(p))
+    if not tables:
+        return []
+    keys = []
+    with open(tables[0]) as handle:
+        for line in handle:
+            if line.startswith("## Optional"):
+                break
+            cells = [cell.strip() for cell in line.strip().strip("|").split("|")]
+            if len(cells) >= 3 and line.lstrip().startswith("|") and cells[0] != "Concept" and not set(cells[0]) <= {"-"}:
+                keys += [name for name in re.findall(r"`([^`]+)`", cells[1]) if name not in keys]
+    return keys
+
+
+def undefined_vocabulary():
+    keys = vocabulary_keys()
+    values = orchestrator_values()
+    return [key for key in keys if not values.get(key)]
+
+
+def present(detect):
+    if "allOf" in detect:
+        return all(present(part) for part in detect["allOf"])
+    if "anyOf" in detect:
+        return any(present(part) for part in detect["anyOf"])
+    if "orchestratorKey" in detect:
+        return repo_defines_key(detect["orchestratorKey"])
+    if "grep" in detect:
+        spec = detect["grep"]
+        return grep_any(spec["re"], spec["files"], spec.get("exclude", ()))
+    if "configMentions" in detect:
+        spec = detect["configMentions"]
+        return file_mentions(spec["files"], spec["re"])
+    if "fileExists" in detect:
+        return bool(list_files(detect["fileExists"]))
+    return True
+
+
+def missing_prereqs(only=None):
+    manifest = load_json(os.path.join(PREREQS_DIR, "manifest.json"), {"prereqs": []})
+    overrides = load_json(os.path.join(ROOT, ".claude", "prereqs.json"), {})
+    deps = project_deps()
+    result = []
+    for entry in manifest["prereqs"]:
+        if only is not None and entry["id"] not in only:
+            continue
+        if overrides.get(entry["id"], {}).get("ignore"):
+            continue
+        if not applies(entry, deps) or present(entry["detect"]):
+            continue
+        path = overrides.get(entry["id"], {}).get("path", entry["path"])
+        result.append({**entry, "path": path})
+    return result
+
+
+def is_ts_project():
+    return bool(list_files(["tsconfig.json"]))
+
+
+def session_cache_path():
+    stamp = "|".join(str(os.path.getmtime(path)) if os.path.exists(path) else "-" for path in (
+        os.path.join(PREREQS_DIR, "manifest.json"),
+        os.path.join(ROOT, ".claude", "prereqs.json"),
+    ))
+    key = hashlib.sha1(f"{ROOT}|{stamp}".encode()).hexdigest()[:16]
+    return os.path.join(tempfile.gettempdir(), f"prereqs-session-{key}.json")
+
+
+def cached_missing():
+    path = session_cache_path()
+    try:
+        if time.time() - os.path.getmtime(path) < SESSION_CACHE_TTL_SECONDS:
+            return load_json(path, None)
+    except OSError:
+        pass
+    return None
+
+
+def session():
+    global RUN_TIMEOUT_SECONDS
+    RUN_TIMEOUT_SECONDS = SESSION_RUN_TIMEOUT_SECONDS
+    missing = cached_missing()
+    if missing is None:
+        try:
+            missing = missing_prereqs() if is_ts_project() else []
+        except subprocess.TimeoutExpired:
+            return
+        with open(session_cache_path(), "w") as handle:
+            json.dump(missing, handle)
+    lines = []
+    undefined = undefined_vocabulary()
+    if undefined:
+        shown = ", ".join(undefined[:8]) + (f" and {len(undefined) - 8} more" if len(undefined) > 8 else "")
+        lines.append(f"[96] {len(undefined)} vocabulary key(s) have no value in this repo's instructions file (AGENTS.md or CLAUDE.md) ## Orchestrator section: {shown}. "
+                     "Skills that read them stop at an undefined key. Complete them with scripts/setup/setup.py (scan, then apply); every key needs a value, or `n/a - <reason>`.")
+    if not missing:
+        if lines:
+            emit("SessionStart", "\n".join(lines))
+        return
+    auto = ", ".join(item["id"] for item in missing if item["mode"] == "AUTO")
+    ask = ", ".join(item["id"] for item in missing if item["mode"] == "ASK")
+    lines.append(f"[96] {len(missing)} prerequisite(s) the rules assume are missing from this repo.")
+    if auto:
+        lines.append(f"AUTO (install from template, no questions): {auto}")
+    if ask:
+        lines.append(f"ASK (need a repo decision first): {ask}")
+    lines.append("Install with scripts/setup/setup.py (apply --install <id>, one per missing id). Opt out per id in .claude/prereqs.json. "
+                 "When code you write relies on a missing one, create it first.")
+    emit("SessionStart", "\n".join(lines))
+
+
+def emit(event, text):
+    print(json.dumps({"hookSpecificOutput": {"hookEventName": event, "additionalContext": text}}))
+
+
+def gate():
+    payload = json.load(sys.stdin)
+    file_path = payload.get("tool_input", {}).get("file_path") or payload.get("tool_response", {}).get("filePath")
+    if not file_path or not os.path.isfile(file_path) or not file_path.endswith((".ts", ".tsx")):
+        return
+    try:
+        with open(file_path) as handle:
+            content = handle.read()
+    except OSError:
+        return
+    rel = os.path.relpath(file_path, ROOT)
+    manifest = load_json(os.path.join(PREREQS_DIR, "manifest.json"), {"prereqs": []})
+    candidates = []
+    for entry in manifest["prereqs"]:
+        trigger = entry.get("triggers")
+        if not trigger:
+            continue
+        if not any(fnmatch.fnmatch(rel, glob) or fnmatch.fnmatch(os.path.basename(rel), glob) or fnmatch.fnmatch("/" + rel, "*" + glob.lstrip("*")) for glob in trigger["path"]):
+            continue
+        if re.search(trigger["re"], content):
+            candidates.append(entry["id"])
+    if not candidates:
+        return
+    marker_dir = os.path.join(tempfile.gettempdir(), f"prereqs-{payload.get('session_id', 'x')}")
+    os.makedirs(marker_dir, exist_ok=True)
+    fresh = [cid for cid in candidates if not os.path.exists(os.path.join(marker_dir, cid))]
+    for cid in fresh:
+        open(os.path.join(marker_dir, cid), "w").close()
+    notes = [f"- `{item['id']}` ({item['mode']}): {item['rule']}. Default path: {item['path']}." for item in missing_prereqs(only=set(fresh))]
+    if notes:
+        emit("PostToolUse", f"{rel} relies on a prerequisite this repo lacks. Create it first with scripts/setup/setup.py (apply --install <id>):\n" + "\n".join(notes))
+
+
+def list_missing():
+    print(json.dumps([{key: item[key] for key in ("id", "kind", "mode", "path", "template", "rule", "skills")} for item in missing_prereqs()], indent=2))
+
+
+if __name__ == "__main__":
+    if sys.argv[1:2] in (["session"], ["gate"]) and _vendored_duplicate():
+        sys.exit(0)
+    {"session": session, "gate": gate, "list": list_missing}.get(sys.argv[1] if len(sys.argv) > 1 else "", lambda: sys.exit("usage: prereqs.py session|gate"))()

@@ -3,7 +3,7 @@
 [[ -n "${SRC:-}" ]] || source "$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)/tests/lib.sh"
 echo "== setup prerequisite detection (globs and vocabulary)"
 missing() { # repo -> comma list of missing prerequisite ids
-  python3 - "$SRC/scripts/setup/leo-setup.py" "$1" <<'PY'
+  python3 - "$SRC/scripts/setup/setup.py" "$1" <<'PY'
 import importlib.util, sys
 from pathlib import Path
 spec = importlib.util.spec_from_file_location("leo_setup", sys.argv[1])
