@@ -7,12 +7,12 @@
   "quality": "showcase",
   "startedAt": "2026-12-08T16:36:26.144Z",
   "specification": {
-    "path": "/Users/leobo/Desktop/Repos/leo-agent-plugins/docs/raw_sources/dependency-map/dependency-map.architecture.json",
+    "path": "/Users/leobo/Desktop/Repos/96-toolkit/docs/raw_sources/dependency-map/dependency-map.architecture.json",
     "sha256": "17942e41113f8af5adb9ba283674f9ccacfcb6c3471930e5222e68c32358a4ea",
     "bytes": 7634
   },
   "artifact": {
-    "path": "/Users/leobo/Desktop/Repos/leo-agent-plugins/docs/raw_sources/dependency-map/dependency-map.html",
+    "path": "/Users/leobo/Desktop/Repos/96-toolkit/docs/raw_sources/dependency-map/dependency-map.html",
     "sha256": "c910f004274c6d90f839a08469cfb4292a96ad8580385f988cd2cdba613f0ad3",
     "bytes": 965663
   },
@@ -27,8 +27,8 @@
         "/private/tmp/archify/archify/bin/archify.mjs",
         "deliver",
         "architecture",
-        "/Users/leobo/Desktop/Repos/leo-agent-plugins/docs/raw_sources/dependency-map/dependency-map.architecture.json",
-        "/Users/leobo/Desktop/Repos/leo-agent-plugins/docs/raw_sources/dependency-map/dependency-map.html",
+        "/Users/leobo/Desktop/Repos/96-toolkit/docs/raw_sources/dependency-map/dependency-map.architecture.json",
+        "/Users/leobo/Desktop/Repos/96-toolkit/docs/raw_sources/dependency-map/dependency-map.html",
         "--quality",
         "showcase",
         "--json"
@@ -60,8 +60,8 @@
         "/private/tmp/archify/archify/bin/archify.mjs",
         "deliver",
         "architecture",
-        "/Users/leobo/Desktop/Repos/leo-agent-plugins/docs/raw_sources/dependency-map/dependency-map.architecture.json",
-        "/Users/leobo/Desktop/Repos/leo-agent-plugins/docs/raw_sources/dependency-map/dependency-map.html",
+        "/Users/leobo/Desktop/Repos/96-toolkit/docs/raw_sources/dependency-map/dependency-map.architecture.json",
+        "/Users/leobo/Desktop/Repos/96-toolkit/docs/raw_sources/dependency-map/dependency-map.html",
         "--quality",
         "showcase",
         "--json"
@@ -72,8 +72,8 @@
         "ok": true,
         "command": "deliver",
         "type": "architecture",
-        "input": "/Users/leobo/Desktop/Repos/leo-agent-plugins/docs/raw_sources/dependency-map/dependency-map.architecture.json",
-        "output": "/Users/leobo/Desktop/Repos/leo-agent-plugins/docs/raw_sources/dependency-map/dependency-map.html",
+        "input": "/Users/leobo/Desktop/Repos/96-toolkit/docs/raw_sources/dependency-map/dependency-map.architecture.json",
+        "output": "/Users/leobo/Desktop/Repos/96-toolkit/docs/raw_sources/dependency-map/dependency-map.html",
         "specification": {
           "sha256": "17942e41113f8af5adb9ba283674f9ccacfcb6c3471930e5222e68c32358a4ea",
           "bytes": 7634
@@ -111,12 +111,12 @@
         "/opt/homebrew/Cellar/node/25.9.0_2/bin/node",
         "/private/tmp/archify/archify/bin/archify.mjs",
         "check",
-        "/Users/leobo/Desktop/Repos/leo-agent-plugins/docs/raw_sources/dependency-map/dependency-map.html",
+        "/Users/leobo/Desktop/Repos/96-toolkit/docs/raw_sources/dependency-map/dependency-map.html",
         "--require-provenance"
       ],
       "receipt": {
         "ok": true,
-        "file": "/Users/leobo/Desktop/Repos/leo-agent-plugins/docs/raw_sources/dependency-map/dependency-map.html",
+        "file": "/Users/leobo/Desktop/Repos/96-toolkit/docs/raw_sources/dependency-map/dependency-map.html",
         "artifact": {
           "sha256": "c910f004274c6d90f839a08469cfb4292a96ad8580385f988cd2cdba613f0ad3",
           "bytes": 965663
@@ -212,16 +212,16 @@
               {
                 "left": {
                   "id": "e0-ctpo-product",
-                  "from": "leo-ctpo",
-                  "to": "leo-product",
+                  "from": "ctpo",
+                  "to": "product",
                   "label": "directs",
                   "collectionIndex": 0,
                   "artifactIndex": 1
                 },
                 "right": {
                   "id": "e1-ctpo-qa",
-                  "from": "leo-ctpo",
-                  "to": "leo-qa",
+                  "from": "ctpo",
+                  "to": "qa",
                   "label": "directs",
                   "collectionIndex": 1,
                   "artifactIndex": 2
@@ -230,21 +230,21 @@
                   274,
                   228
                 ],
-                "sharedNode": "leo-ctpo"
+                "sharedNode": "ctpo"
               },
               {
                 "left": {
                   "id": "e1-ctpo-qa",
-                  "from": "leo-ctpo",
-                  "to": "leo-qa",
+                  "from": "ctpo",
+                  "to": "qa",
                   "label": "directs",
                   "collectionIndex": 1,
                   "artifactIndex": 2
                 },
                 "right": {
                   "id": "e18-security-product",
-                  "from": "leo-security",
-                  "to": "leo-product",
+                  "from": "security",
+                  "to": "product",
                   "label": "reads rules from",
                   "collectionIndex": 18,
                   "artifactIndex": 19
@@ -257,16 +257,16 @@
               {
                 "left": {
                   "id": "e3-ctpo-platform",
-                  "from": "leo-ctpo",
-                  "to": "leo-platform",
+                  "from": "ctpo",
+                  "to": "platform",
                   "label": "directs",
                   "collectionIndex": 3,
                   "artifactIndex": 4
                 },
                 "right": {
                   "id": "e5-ctpo-dev-ex",
-                  "from": "leo-ctpo",
-                  "to": "leo-dev-ex",
+                  "from": "ctpo",
+                  "to": "dev-ex",
                   "label": "directs",
                   "collectionIndex": 5,
                   "artifactIndex": 6
@@ -275,21 +275,21 @@
                   490,
                   266
                 ],
-                "sharedNode": "leo-ctpo"
+                "sharedNode": "ctpo"
               },
               {
                 "left": {
                   "id": "e3-ctpo-platform",
-                  "from": "leo-ctpo",
-                  "to": "leo-platform",
+                  "from": "ctpo",
+                  "to": "platform",
                   "label": "directs",
                   "collectionIndex": 3,
                   "artifactIndex": 4
                 },
                 "right": {
                   "id": "e15-admin-commands-constitution",
-                  "from": "leo-admin-commands",
-                  "to": "leo-constitution",
+                  "from": "admin-commands",
+                  "to": "constitution",
                   "label": "depends on",
                   "collectionIndex": 15,
                   "artifactIndex": 16
@@ -302,16 +302,16 @@
               {
                 "left": {
                   "id": "e4-ctpo-prod-ops",
-                  "from": "leo-ctpo",
-                  "to": "leo-prod-ops",
+                  "from": "ctpo",
+                  "to": "prod-ops",
                   "label": "directs",
                   "collectionIndex": 4,
                   "artifactIndex": 5
                 },
                 "right": {
                   "id": "e5-ctpo-dev-ex",
-                  "from": "leo-ctpo",
-                  "to": "leo-dev-ex",
+                  "from": "ctpo",
+                  "to": "dev-ex",
                   "label": "directs",
                   "collectionIndex": 5,
                   "artifactIndex": 6
@@ -320,21 +320,21 @@
                   796,
                   276
                 ],
-                "sharedNode": "leo-ctpo"
+                "sharedNode": "ctpo"
               },
               {
                 "left": {
                   "id": "e4-ctpo-prod-ops",
-                  "from": "leo-ctpo",
-                  "to": "leo-prod-ops",
+                  "from": "ctpo",
+                  "to": "prod-ops",
                   "label": "directs",
                   "collectionIndex": 4,
                   "artifactIndex": 5
                 },
                 "right": {
                   "id": "e13-ctpo-constitution",
-                  "from": "leo-ctpo",
-                  "to": "leo-constitution",
+                  "from": "ctpo",
+                  "to": "constitution",
                   "label": "depends on",
                   "collectionIndex": 13,
                   "artifactIndex": 14
@@ -343,21 +343,21 @@
                   685,
                   228
                 ],
-                "sharedNode": "leo-ctpo"
+                "sharedNode": "ctpo"
               },
               {
                 "left": {
                   "id": "e4-ctpo-prod-ops",
-                  "from": "leo-ctpo",
-                  "to": "leo-prod-ops",
+                  "from": "ctpo",
+                  "to": "prod-ops",
                   "label": "directs",
                   "collectionIndex": 4,
                   "artifactIndex": 5
                 },
                 "right": {
                   "id": "e15-admin-commands-constitution",
-                  "from": "leo-admin-commands",
-                  "to": "leo-constitution",
+                  "from": "admin-commands",
+                  "to": "constitution",
                   "label": "depends on",
                   "collectionIndex": 15,
                   "artifactIndex": 16
@@ -370,16 +370,16 @@
               {
                 "left": {
                   "id": "e5-ctpo-dev-ex",
-                  "from": "leo-ctpo",
-                  "to": "leo-dev-ex",
+                  "from": "ctpo",
+                  "to": "dev-ex",
                   "label": "directs",
                   "collectionIndex": 5,
                   "artifactIndex": 6
                 },
                 "right": {
                   "id": "e13-ctpo-constitution",
-                  "from": "leo-ctpo",
-                  "to": "leo-constitution",
+                  "from": "ctpo",
+                  "to": "constitution",
                   "label": "depends on",
                   "collectionIndex": 13,
                   "artifactIndex": 14
@@ -388,21 +388,21 @@
                   685,
                   276
                 ],
-                "sharedNode": "leo-ctpo"
+                "sharedNode": "ctpo"
               },
               {
                 "left": {
                   "id": "e5-ctpo-dev-ex",
-                  "from": "leo-ctpo",
-                  "to": "leo-dev-ex",
+                  "from": "ctpo",
+                  "to": "dev-ex",
                   "label": "directs",
                   "collectionIndex": 5,
                   "artifactIndex": 6
                 },
                 "right": {
                   "id": "e15-admin-commands-constitution",
-                  "from": "leo-admin-commands",
-                  "to": "leo-constitution",
+                  "from": "admin-commands",
+                  "to": "constitution",
                   "label": "depends on",
                   "collectionIndex": 15,
                   "artifactIndex": 16
@@ -415,16 +415,16 @@
               {
                 "left": {
                   "id": "e9-security-constitution",
-                  "from": "leo-security",
-                  "to": "leo-constitution",
+                  "from": "security",
+                  "to": "constitution",
                   "label": "depends on",
                   "collectionIndex": 9,
                   "artifactIndex": 10
                 },
                 "right": {
                   "id": "e10-platform-constitution",
-                  "from": "leo-platform",
-                  "to": "leo-constitution",
+                  "from": "platform",
+                  "to": "constitution",
                   "label": "depends on",
                   "collectionIndex": 10,
                   "artifactIndex": 11
@@ -433,21 +433,21 @@
                   511,
                   472
                 ],
-                "sharedNode": "leo-constitution"
+                "sharedNode": "constitution"
               },
               {
                 "left": {
                   "id": "e9-security-constitution",
-                  "from": "leo-security",
-                  "to": "leo-constitution",
+                  "from": "security",
+                  "to": "constitution",
                   "label": "depends on",
                   "collectionIndex": 9,
                   "artifactIndex": 10
                 },
                 "right": {
                   "id": "e11-prod-ops-constitution",
-                  "from": "leo-prod-ops",
-                  "to": "leo-constitution",
+                  "from": "prod-ops",
+                  "to": "constitution",
                   "label": "depends on",
                   "collectionIndex": 11,
                   "artifactIndex": 12
@@ -456,21 +456,21 @@
                   511,
                   540
                 ],
-                "sharedNode": "leo-constitution"
+                "sharedNode": "constitution"
               },
               {
                 "left": {
                   "id": "e9-security-constitution",
-                  "from": "leo-security",
-                  "to": "leo-constitution",
+                  "from": "security",
+                  "to": "constitution",
                   "label": "depends on",
                   "collectionIndex": 9,
                   "artifactIndex": 10
                 },
                 "right": {
                   "id": "e12-dev-ex-constitution",
-                  "from": "leo-dev-ex",
-                  "to": "leo-constitution",
+                  "from": "dev-ex",
+                  "to": "constitution",
                   "label": "depends on",
                   "collectionIndex": 12,
                   "artifactIndex": 13
@@ -479,21 +479,21 @@
                   492,
                   455
                 ],
-                "sharedNode": "leo-constitution"
+                "sharedNode": "constitution"
               },
               {
                 "left": {
                   "id": "e9-security-constitution",
-                  "from": "leo-security",
-                  "to": "leo-constitution",
+                  "from": "security",
+                  "to": "constitution",
                   "label": "depends on",
                   "collectionIndex": 9,
                   "artifactIndex": 10
                 },
                 "right": {
                   "id": "e13-ctpo-constitution",
-                  "from": "leo-ctpo",
-                  "to": "leo-constitution",
+                  "from": "ctpo",
+                  "to": "constitution",
                   "label": "depends on",
                   "collectionIndex": 13,
                   "artifactIndex": 14
@@ -502,21 +502,21 @@
                   511,
                   512
                 ],
-                "sharedNode": "leo-constitution"
+                "sharedNode": "constitution"
               },
               {
                 "left": {
                   "id": "e9-security-constitution",
-                  "from": "leo-security",
-                  "to": "leo-constitution",
+                  "from": "security",
+                  "to": "constitution",
                   "label": "depends on",
                   "collectionIndex": 9,
                   "artifactIndex": 10
                 },
                 "right": {
                   "id": "e15-admin-commands-constitution",
-                  "from": "leo-admin-commands",
-                  "to": "leo-constitution",
+                  "from": "admin-commands",
+                  "to": "constitution",
                   "label": "depends on",
                   "collectionIndex": 15,
                   "artifactIndex": 16
@@ -525,21 +525,21 @@
                   448.000334900829,
                   447.10318720563885
                 ],
-                "sharedNode": "leo-constitution"
+                "sharedNode": "constitution"
               },
               {
                 "left": {
                   "id": "e9-security-constitution",
-                  "from": "leo-security",
-                  "to": "leo-constitution",
+                  "from": "security",
+                  "to": "constitution",
                   "label": "depends on",
                   "collectionIndex": 9,
                   "artifactIndex": 10
                 },
                 "right": {
                   "id": "e16-constitution-soft-skills",
-                  "from": "leo-constitution",
-                  "to": "leo-soft-skills",
+                  "from": "constitution",
+                  "to": "soft-skills",
                   "label": "depends on",
                   "collectionIndex": 16,
                   "artifactIndex": 17
@@ -548,21 +548,21 @@
                   511,
                   526
                 ],
-                "sharedNode": "leo-constitution"
+                "sharedNode": "constitution"
               },
               {
                 "left": {
                   "id": "e10-platform-constitution",
-                  "from": "leo-platform",
-                  "to": "leo-constitution",
+                  "from": "platform",
+                  "to": "constitution",
                   "label": "depends on",
                   "collectionIndex": 10,
                   "artifactIndex": 11
                 },
                 "right": {
                   "id": "e12-dev-ex-constitution",
-                  "from": "leo-dev-ex",
-                  "to": "leo-constitution",
+                  "from": "dev-ex",
+                  "to": "constitution",
                   "label": "depends on",
                   "collectionIndex": 12,
                   "artifactIndex": 13
@@ -571,21 +571,21 @@
                   622,
                   380
                 ],
-                "sharedNode": "leo-constitution"
+                "sharedNode": "constitution"
               },
               {
                 "left": {
                   "id": "e11-prod-ops-constitution",
-                  "from": "leo-prod-ops",
-                  "to": "leo-constitution",
+                  "from": "prod-ops",
+                  "to": "constitution",
                   "label": "depends on",
                   "collectionIndex": 11,
                   "artifactIndex": 12
                 },
                 "right": {
                   "id": "e12-dev-ex-constitution",
-                  "from": "leo-dev-ex",
-                  "to": "leo-constitution",
+                  "from": "dev-ex",
+                  "to": "constitution",
                   "label": "depends on",
                   "collectionIndex": 12,
                   "artifactIndex": 13
@@ -594,21 +594,21 @@
                   796,
                   380
                 ],
-                "sharedNode": "leo-constitution"
+                "sharedNode": "constitution"
               },
               {
                 "left": {
                   "id": "e11-prod-ops-constitution",
-                  "from": "leo-prod-ops",
-                  "to": "leo-constitution",
+                  "from": "prod-ops",
+                  "to": "constitution",
                   "label": "depends on",
                   "collectionIndex": 11,
                   "artifactIndex": 12
                 },
                 "right": {
                   "id": "e13-ctpo-constitution",
-                  "from": "leo-ctpo",
-                  "to": "leo-constitution",
+                  "from": "ctpo",
+                  "to": "constitution",
                   "label": "depends on",
                   "collectionIndex": 13,
                   "artifactIndex": 14
@@ -617,21 +617,21 @@
                   685,
                   480
                 ],
-                "sharedNode": "leo-constitution"
+                "sharedNode": "constitution"
               },
               {
                 "left": {
                   "id": "e11-prod-ops-constitution",
-                  "from": "leo-prod-ops",
-                  "to": "leo-constitution",
+                  "from": "prod-ops",
+                  "to": "constitution",
                   "label": "depends on",
                   "collectionIndex": 11,
                   "artifactIndex": 12
                 },
                 "right": {
                   "id": "e16-constitution-soft-skills",
-                  "from": "leo-constitution",
-                  "to": "leo-soft-skills",
+                  "from": "constitution",
+                  "to": "soft-skills",
                   "label": "depends on",
                   "collectionIndex": 16,
                   "artifactIndex": 17
@@ -640,21 +640,21 @@
                   532,
                   526
                 ],
-                "sharedNode": "leo-constitution"
+                "sharedNode": "constitution"
               },
               {
                 "left": {
                   "id": "e12-dev-ex-constitution",
-                  "from": "leo-dev-ex",
-                  "to": "leo-constitution",
+                  "from": "dev-ex",
+                  "to": "constitution",
                   "label": "depends on",
                   "collectionIndex": 12,
                   "artifactIndex": 13
                 },
                 "right": {
                   "id": "e13-ctpo-constitution",
-                  "from": "leo-ctpo",
-                  "to": "leo-constitution",
+                  "from": "ctpo",
+                  "to": "constitution",
                   "label": "depends on",
                   "collectionIndex": 13,
                   "artifactIndex": 14
@@ -663,21 +663,21 @@
                   685,
                   380
                 ],
-                "sharedNode": "leo-constitution"
+                "sharedNode": "constitution"
               },
               {
                 "left": {
                   "id": "e12-dev-ex-constitution",
-                  "from": "leo-dev-ex",
-                  "to": "leo-constitution",
+                  "from": "dev-ex",
+                  "to": "constitution",
                   "label": "depends on",
                   "collectionIndex": 12,
                   "artifactIndex": 13
                 },
                 "right": {
                   "id": "e15-admin-commands-constitution",
-                  "from": "leo-admin-commands",
-                  "to": "leo-constitution",
+                  "from": "admin-commands",
+                  "to": "constitution",
                   "label": "depends on",
                   "collectionIndex": 15,
                   "artifactIndex": 16
@@ -686,21 +686,21 @@
                   532,
                   380
                 ],
-                "sharedNode": "leo-constitution"
+                "sharedNode": "constitution"
               },
               {
                 "left": {
                   "id": "e13-ctpo-constitution",
-                  "from": "leo-ctpo",
-                  "to": "leo-constitution",
+                  "from": "ctpo",
+                  "to": "constitution",
                   "label": "depends on",
                   "collectionIndex": 13,
                   "artifactIndex": 14
                 },
                 "right": {
                   "id": "e15-admin-commands-constitution",
-                  "from": "leo-admin-commands",
-                  "to": "leo-constitution",
+                  "from": "admin-commands",
+                  "to": "constitution",
                   "label": "depends on",
                   "collectionIndex": 15,
                   "artifactIndex": 16
@@ -709,21 +709,21 @@
                   532,
                   214
                 ],
-                "sharedNode": "leo-constitution"
+                "sharedNode": "constitution"
               },
               {
                 "left": {
                   "id": "e14-librarian-constitution",
-                  "from": "leo-librarian",
-                  "to": "leo-constitution",
+                  "from": "librarian",
+                  "to": "constitution",
                   "label": "depends on",
                   "collectionIndex": 14,
                   "artifactIndex": 15
                 },
                 "right": {
                   "id": "e17-guardians-constitution",
-                  "from": "leo-infra-guard",
-                  "to": "leo-constitution",
+                  "from": "guard",
+                  "to": "constitution",
                   "label": "depends on",
                   "collectionIndex": 17,
                   "artifactIndex": 18
@@ -732,15 +732,15 @@
                   274,
                   519
                 ],
-                "sharedNode": "leo-constitution"
+                "sharedNode": "constitution"
               }
             ],
             "detours": [
               {
                 "relationship": {
                   "id": "e5-ctpo-dev-ex",
-                  "from": "leo-ctpo",
-                  "to": "leo-dev-ex",
+                  "from": "ctpo",
+                  "to": "dev-ex",
                   "label": "directs",
                   "collectionIndex": 5,
                   "artifactIndex": 6
@@ -751,8 +751,8 @@
               {
                 "relationship": {
                   "id": "e9-security-constitution",
-                  "from": "leo-security",
-                  "to": "leo-constitution",
+                  "from": "security",
+                  "to": "constitution",
                   "label": "depends on",
                   "collectionIndex": 9,
                   "artifactIndex": 10
@@ -763,8 +763,8 @@
               {
                 "relationship": {
                   "id": "e11-prod-ops-constitution",
-                  "from": "leo-prod-ops",
-                  "to": "leo-constitution",
+                  "from": "prod-ops",
+                  "to": "constitution",
                   "label": "depends on",
                   "collectionIndex": 11,
                   "artifactIndex": 12
@@ -775,8 +775,8 @@
               {
                 "relationship": {
                   "id": "e13-ctpo-constitution",
-                  "from": "leo-ctpo",
-                  "to": "leo-constitution",
+                  "from": "ctpo",
+                  "to": "constitution",
                   "label": "depends on",
                   "collectionIndex": 13,
                   "artifactIndex": 14
@@ -785,8 +785,8 @@
                 "stretch": 2.188,
                 "directCorridorBlockers": [
                   {
-                    "id": "leo-security",
-                    "label": "leo-security",
+                    "id": "security",
+                    "label": "security",
                     "box": [
                       388,
                       288,
@@ -799,8 +799,8 @@
               {
                 "relationship": {
                   "id": "e15-admin-commands-constitution",
-                  "from": "leo-admin-commands",
-                  "to": "leo-constitution",
+                  "from": "admin-commands",
+                  "to": "constitution",
                   "label": "depends on",
                   "collectionIndex": 15,
                   "artifactIndex": 16
@@ -809,8 +809,8 @@
                 "stretch": 1.106,
                 "directCorridorBlockers": [
                   {
-                    "id": "leo-ctpo",
-                    "label": "leo-ctpo",
+                    "id": "ctpo",
+                    "label": "ctpo",
                     "box": [
                       388,
                       184,
@@ -819,8 +819,8 @@
                     ]
                   },
                   {
-                    "id": "leo-security",
-                    "label": "leo-security",
+                    "id": "security",
+                    "label": "security",
                     "box": [
                       388,
                       288,
@@ -833,8 +833,8 @@
               {
                 "relationship": {
                   "id": "e18-security-product",
-                  "from": "leo-security",
-                  "to": "leo-product",
+                  "from": "security",
+                  "to": "product",
                   "label": "reads rules from",
                   "collectionIndex": 18,
                   "artifactIndex": 19
@@ -843,8 +843,8 @@
                 "stretch": 1.675,
                 "directCorridorBlockers": [
                   {
-                    "id": "leo-qa",
-                    "label": "leo-qa",
+                    "id": "qa",
+                    "label": "qa",
                     "box": [
                       214,
                       288,
@@ -894,16 +894,16 @@
               "label": "directs",
               "labelRelationship": {
                 "id": "e3-ctpo-platform",
-                "from": "leo-ctpo",
-                "to": "leo-platform",
+                "from": "ctpo",
+                "to": "platform",
                 "label": "directs",
                 "collectionIndex": 3,
                 "artifactIndex": 4
               },
               "otherRelationship": {
                 "id": "e4-ctpo-prod-ops",
-                "from": "leo-ctpo",
-                "to": "leo-prod-ops",
+                "from": "ctpo",
+                "to": "prod-ops",
                 "label": "directs",
                 "collectionIndex": 4,
                 "artifactIndex": 5
@@ -916,7 +916,7 @@
                 "width": 43.6,
                 "height": 14
               },
-              "detail": "Label \"directs\" is closer to relationship id \"e4-ctpo-prod-ops\" (\"leo-ctpo\" -> \"leo-prod-ops\") than to its own route."
+              "detail": "Label \"directs\" is closer to relationship id \"e4-ctpo-prod-ops\" (\"ctpo\" -> \"prod-ops\") than to its own route."
             }
           ]
         },
@@ -932,7 +932,7 @@
         "/opt/homebrew/Cellar/node/25.9.0_2/bin/node",
         "/private/tmp/archify/archify/bin/archify.mjs",
         "browser-check",
-        "/Users/leobo/Desktop/Repos/leo-agent-plugins/docs/raw_sources/dependency-map/dependency-map.html",
+        "/Users/leobo/Desktop/Repos/96-toolkit/docs/raw_sources/dependency-map/dependency-map.html",
         "--json",
         "--require-provenance"
       ],
@@ -947,7 +947,7 @@
         "provenance": "current",
         "deliveryReceiptId": "d721384e-3168-447b-992d-5fd98b096df3",
         "artifact": {
-          "path": "/Users/leobo/Desktop/Repos/leo-agent-plugins/docs/raw_sources/dependency-map/dependency-map.html",
+          "path": "/Users/leobo/Desktop/Repos/96-toolkit/docs/raw_sources/dependency-map/dependency-map.html",
           "sha256": "c910f004274c6d90f839a08469cfb4292a96ad8580385f988cd2cdba613f0ad3",
           "bytes": 965663
         },
@@ -1690,9 +1690,9 @@
   },
   "diagnostics": [],
   "evidence": {
-    "receipt": "/Users/leobo/Desktop/Repos/leo-agent-plugins/docs/raw_sources/dependency-map/dependency-map.finalize.json",
-    "summaryReceipt": "/Users/leobo/Desktop/Repos/leo-agent-plugins/docs/raw_sources/dependency-map/dependency-map.finalize-summary.json",
-    "browserCheckReceipt": "/Users/leobo/Desktop/Repos/leo-agent-plugins/docs/raw_sources/dependency-map/dependency-map.browser-check.json"
+    "receipt": "/Users/leobo/Desktop/Repos/96-toolkit/docs/raw_sources/dependency-map/dependency-map.finalize.json",
+    "summaryReceipt": "/Users/leobo/Desktop/Repos/96-toolkit/docs/raw_sources/dependency-map/dependency-map.finalize-summary.json",
+    "browserCheckReceipt": "/Users/leobo/Desktop/Repos/96-toolkit/docs/raw_sources/dependency-map/dependency-map.browser-check.json"
   },
   "visualReview": "not-requested",
   "finishedAt": "2026-12-08T16:36:30.119Z",

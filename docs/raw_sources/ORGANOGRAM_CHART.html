@@ -176,7 +176,7 @@
 <body>
 
 <h1>Organigram — Tiered Org with Team-Lead Routing</h1>
-<p class="subtitle">Target end state. Layer 3 roles communicate only through leo-head-of-product. Tech-lead directs Tier 3 pillars.</p>
+<p class="subtitle">Target end state. Layer 3 roles communicate only through head-of-product. Tech-lead directs Tier 3 pillars.</p>
 
 <div class="chart">
 
@@ -185,14 +185,14 @@
     <div class="nodes-row">
       <div class="node">
         <div class="node-box c-backend">
-          <div class="node-name">leo-ctpo</div>
+          <div class="node-name">ctpo</div>
           <div class="node-sublabel">routes org-wide roles · impersonates each</div>
         </div>
       </div>
     </div>
   </div>
 
-  <!-- Edges: leo-ctpo directs Tier 3 -->
+  <!-- Edges: ctpo directs Tier 3 -->
   <div class="edge-row">
     <div class="edge directs"><span class="arrow">▼</span><span class="label">directs</span></div>
     <div class="edge directs"><span class="arrow">▼</span><span class="label">directs</span></div>
@@ -202,11 +202,11 @@
   </div>
 
   <!-- Tier 3 siblings -->
-  <div class="tier-band" data-tier="Tier 3 — siblings under leo-ctpo">
+  <div class="tier-band" data-tier="Tier 3 — siblings under ctpo">
     <div class="nodes-row">
       <div class="node">
         <div class="node-box c-backend">
-          <div class="node-name">leo-head-of-product</div>
+          <div class="node-name">head-of-product</div>
           <div class="node-sublabel">sub-tier 1 · orchestrates product team</div>
         </div>
       </div>
@@ -218,7 +218,7 @@
       </div>
       <div class="node">
         <div class="node-box c-security">
-          <div class="node-name">leo-security</div>
+          <div class="node-name">security</div>
           <div class="node-sublabel">security verification · sign-off · outside product</div>
         </div>
       </div>
@@ -238,13 +238,13 @@
   </div>
 
   <!-- Product team sub-hierarchy -->
-  <div class="tier-band" data-tier="Tier 3 — Product team (sub-hierarchy under leo-head-of-product)">
+  <div class="tier-band" data-tier="Tier 3 — Product team (sub-hierarchy under head-of-product)">
     <div class="sub-tier-region">
-      <div class="sub-tier-label">Sub-tier 1 — leo-head-of-product</div>
+      <div class="sub-tier-label">Sub-tier 1 — head-of-product</div>
       <div class="nodes-row" style="justify-content: center;">
         <div class="node">
           <div class="node-box c-backend">
-            <div class="node-name">leo-head-of-product</div>
+            <div class="node-name">head-of-product</div>
             <div class="node-sublabel">sole communication hub · directs all sub-tier 2</div>
           </div>
         </div>
@@ -263,13 +263,13 @@
         <div class="nodes-row" style="gap: 16px;">
           <div class="node">
             <div class="node-box c-frontend">
-              <div class="node-name">product-leo-pm</div>
+              <div class="node-name">product-pm</div>
               <div class="node-sublabel">PRD → tracker work</div>
             </div>
           </div>
           <div class="node">
             <div class="node-box c-security">
-              <div class="node-name">product-leo-pm-reviewer</div>
+              <div class="node-name">product-pm-reviewer</div>
               <div class="node-sublabel">sidecar PRD review · no shared skills</div>
             </div>
           </div>
@@ -281,14 +281,14 @@
         <div class="nodes-row" style="gap: 16px;">
           <div class="node">
             <div class="node-box c-frontend">
-              <div class="node-name">product-leo-ui-designer</div>
+              <div class="node-name">product-ui-designer</div>
               <div class="node-sublabel">canvas · motion · UX</div>
             </div>
           </div>
           <div class="node">
             <div class="node-box c-security">
-              <div class="node-name">product-leo-ui-designer-reviewer</div>
-              <div class="node-sublabel">leo-ui-designer critique · shares leo-ui-designer skills</div>
+              <div class="node-name">product-ui-designer-reviewer</div>
+              <div class="node-sublabel">ui-designer critique · shares ui-designer skills</div>
             </div>
           </div>
         </div>
@@ -299,21 +299,21 @@
         <div class="nodes-row" style="gap: 16px;">
           <div class="node">
             <div class="node-box c-backend">
-              <div class="node-name">product-leo-eng</div>
+              <div class="node-name">product-eng</div>
               <div class="node-sublabel">writes code · fixes own CI</div>
             </div>
           </div>
           <div class="node">
             <div class="node-box c-security">
-              <div class="node-name">product-leo-eng-reviewer</div>
-              <div class="node-sublabel">convention audit · shares leo-eng skills</div>
+              <div class="node-name">product-eng-reviewer</div>
+              <div class="node-sublabel">convention audit · shares eng skills</div>
             </div>
           </div>
         </div>
       </div>
     </div>
 
-    <!-- Reporting edges from sub-tier 2 to leo-head-of-product -->
+    <!-- Reporting edges from sub-tier 2 to head-of-product -->
     <div class="edge-row" style="margin-top: 10px;">
       <div class="edge reports"><span class="arrow">▲</span><span class="label">reports when done</span></div>
       <div class="edge reports"><span class="arrow">▲</span><span class="label">reports when done</span></div>
@@ -335,13 +335,13 @@
       </div>
       <div class="node">
         <div class="node-box c-frontend">
-          <div class="node-name">leo-librarian</div>
+          <div class="node-name">librarian</div>
           <div class="node-sublabel">docs governance · wiki curation · fed by core-plugin only</div>
         </div>
       </div>
       <div class="node">
         <div class="node-box c-cloud">
-          <div class="node-name">leo-repo-guardians</div>
+          <div class="node-name">repo-guardians</div>
           <div class="node-sublabel">hooks · guards · Biome lint · fed by core-plugin only</div>
         </div>
       </div>

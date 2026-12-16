@@ -1,8 +1,8 @@
-# Reverse coverage audit: Plannix backend rules -> leo-coding-preferences plugin
+# Reverse coverage audit: Plannix backend rules -> coding-preferences plugin
 
 Sources: `plannix/.claude/rules/` `backend-guidelines.md` (BG), `prototype-backend-guidelines.md` (PB), `sandbox-server-guidelines.md` (SB), `schema-guidelines.md` (SC).
 
-Plugin location shorthand (all under `/Users/leobo/Desktop/Repos/leo-coding-preferences/`):
+Plugin location shorthand (all under `/Users/leobo/Desktop/Repos/coding-preferences/`):
 `mod`=skills/ddd-fcis/references/module-layout.md, `agg`=.../aggregates-entities-serializers.md, `repo`=.../repositories.md, `cqrs`=.../cqrs-and-fcis.md, `di`=.../di-and-module-interfaces.md, `ddd`=skills/ddd-fcis/SKILL.md, `lam`=skills/aws-lambda-hono-sst/references/lambda-handlers.md, `ddb`=.../dynamodb.md, `hono`=.../hono-routes.md, `sst`=.../sst-stacks-and-env.md, `wir`=.../testing-wiring.md, `aws`=skills/aws-lambda-hono-sst/SKILL.md, `zod`=skills/zod-schemas/SKILL.md, `tsc`=skills/typescript-core/SKILL.md, `test`=skills/testing/SKILL.md, `core`=rules/core.md, `hook`=scripts/check-ts-core.sh (PostToolUse, automatic), `grit:<name>`=biome-plugins/<name>.grit (shipped; active only once installed in the target repo's biome.json), `prq:<id>`=scripts/setup/prereqs/templates/<id> (installed by prereqs.py when missing).
 
 Enforcement caveat: ENFORCED here means a hook, Grit rule or guard-test template exists in the plugin. Grit rules and guard tests only bite after the prereqs flow installs them into the target repo; the hook runs automatically on every Write/Edit of a .ts file.
@@ -234,7 +234,7 @@ Enforcement caveat: ENFORCED here means a hook, Grit rule or guard-test template
 | BE-223 | SB:9-11 | Sandbox server is a REAL backend (Postgres, Vercel preview), not the in-memory fake | DROPPED-PLANNIX | - | Sandbox-specific architecture |
 | BE-224 | SB:13-15 | backend-guidelines governs the sandbox server; read it manually there | DROPPED-PLANNIX | - | Plannix path-scoping artefact |
 | BE-225 | SB:19 | Postgres not DynamoDB; no @aws-sdk in server/ | DROPPED-PLANNIX | - | Sandbox persistence choice |
-| BE-226 | SB:21-25 | IDocumentRepository key-addressed only; richer query = leo-ui-designer conversation, not interface addition | DROPPED-PLANNIX | - | Sandbox kernel-specific interface |
+| BE-226 | SB:21-25 | IDocumentRepository key-addressed only; richer query = ui-designer conversation, not interface addition | DROPPED-PLANNIX | - | Sandbox kernel-specific interface |
 | BE-227 | SB:26-28 | Fixed sandbox subject (one pk), no real auth | DROPPED-PLANNIX | - | Sandbox-specific |
 | BE-228 | SB:32 | Node runtime never Edge (pg TCP sockets) | DROPPED-PLANNIX | - | Next/pg sandbox specific |
 | BE-229 | SB:34 | Client code must not import server/ (Biome noRestrictedImports) | DROPPED-PLANNIX | - | Sandbox bundle boundary |

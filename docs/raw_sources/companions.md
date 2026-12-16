@@ -3,14 +3,14 @@
 ## Superpowers: recommended companion, with fallback
 The leo plugins work with the `superpowers` plugin but does not require it. Install it for the full workflow: `claude plugin install superpowers@claude-plugins-official`.
 
-- **Why not a manifest dependency:** `plugin.json` `dependencies` are always hard. A hard dependency would disable the leo plugins whenever `superpowers` is off, and the fallback would never run.
+- **Why not a manifest dependency:** `plugin.json` `dependencies` are always hard. A hard dependency would disable the 96 Toolkit plugins whenever `superpowers` is off, and the fallback would never run.
 - **With superpowers:** its skills (brainstorming, writing-plans, TDD, debugging, review, ...) are used, under the user's rules (5-bullet plan and "go" gate, no per-task typecheck, coders never create worktrees, consent only for shared branches).
-- **Without it:** `leo-shared-superpowers-stand-ins` maps each superpowers skill to a stand-in: `leo-product-eng-coder-spec-driven`, `leo-debug-bug-fix-verification`, `leo-agent-behavior-rules`, `leo-git-flow-release`, or a compact section in the fallback skill itself (brainstorm, plan, subagent and inline execution, request and receive review, finish a branch, write a skill).
-- **Adding a leo skill that overlaps a superpowers one:** add a row to the coverage map in `plugins/leo-common/skills/leo-shared-superpowers-stand-ins/SKILL.md`.
+- **Without it:** `shared-superpowers-stand-ins` maps each superpowers skill to a stand-in: `product-eng-coder-spec-driven`, `debug-bug-fix-verification`, `agent-behavior-rules`, `git-flow-release`, or a compact section in the fallback skill itself (brainstorm, plan, subagent and inline execution, request and receive review, finish a branch, write a skill).
+- **Adding a 96 Toolkit skill that overlaps a superpowers one:** add a row to the coverage map in `plugins/common/skills/shared-superpowers-stand-ins/SKILL.md`.
 
 
 ## Prerequisites
-`scripts/setup/prereqs/manifest.json` lists each util with a content-grep detector. At SessionStart the plugin reports what the repo lacks; when an edit relies on a missing one a PostToolUse gate tells Claude to create it first (once per session per id). The `scripts/setup/leo-setup.py` tool installs from `scripts/setup/prereqs/templates/<id>/` after one confirmation. `scripts/setup/prereqs/INVENTORY.md` documents where to place each, how to implement it, a usage example, and how to verify it.
+`scripts/setup/prereqs/manifest.json` lists each util with a content-grep detector. At SessionStart the plugin reports what the repo lacks; when an edit relies on a missing one a PostToolUse gate tells Claude to create it first (once per session per id). The `scripts/setup/setup.py` tool installs from `scripts/setup/prereqs/templates/<id>/` after one confirmation. `scripts/setup/prereqs/INVENTORY.md` documents where to place each, how to implement it, a usage example, and how to verify it.
 
 Per-repo overrides: `.claude/prereqs.json` → `{ "<id>": { "path": "...", "ignore": true } }`.
 
@@ -18,14 +18,14 @@ Per-repo overrides: `.claude/prereqs.json` → `{ "<id>": { "path": "...", "igno
 
 ## Plugin navigation
 
-## Plugin: `leo-domain-product-research`
+## Plugin: `product-research`
 
 **6 skill(s):**
 
-- [`leo-create-tracker-issue`](skills/leo-create-tracker-issue/)
-- [`leo-email-practices`](skills/leo-email-practices/)
-- [`leo-init-product-context`](skills/leo-init-product-context/)
-- [`leo-plg`](skills/leo-plg/)
-- [`leo-reviewing`](skills/leo-reviewing/)
-- [`leo-site-ui-refresh`](skills/leo-site-ui-refresh/)
+- [`create-tracker-issue`](skills/create-tracker-issue/)
+- [`email-practices`](skills/email-practices/)
+- [`init-product-context`](skills/init-product-context/)
+- [`plg`](skills/plg/)
+- [`reviewing`](skills/reviewing/)
+- [`site-ui-refresh`](skills/site-ui-refresh/)
 

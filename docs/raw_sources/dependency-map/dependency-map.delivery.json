@@ -4,8 +4,8 @@
   "status": "current",
   "command": "deliver",
   "type": "architecture",
-  "input": "/Users/leobo/Desktop/Repos/leo-agent-plugins/docs/raw_sources/dependency-map/dependency-map.architecture.json",
-  "output": "/Users/leobo/Desktop/Repos/leo-agent-plugins/docs/raw_sources/dependency-map/dependency-map.html",
+  "input": "/Users/leobo/Desktop/Repos/96-toolkit/docs/raw_sources/dependency-map/dependency-map.architecture.json",
+  "output": "/Users/leobo/Desktop/Repos/96-toolkit/docs/raw_sources/dependency-map/dependency-map.html",
   "specification": {
     "sha256": "17942e41113f8af5adb9ba283674f9ccacfcb6c3471930e5222e68c32358a4ea",
     "bytes": 7634

@@ -3,7 +3,7 @@
  "diagram_type": "architecture",
  "meta": {
   "title": "Plugin Dependency Map",
-  "subtitle": "Bottom-up: leo-soft-skills (root) → leo-constitution → tier 1 (leo-librarian, leo-infra-guard: constitution only) → role plugins (product, qa, security, platform, prod-ops, dev-ex) → leo-ctpo. Every plugin reaches leo-soft-skills through leo-constitution; role plugins also ship commands through leo-admin-commands.",
+  "subtitle": "Bottom-up: soft-skills (root) → constitution → tier 1 (librarian, guard: constitution only) → role plugins (product, qa, security, platform, prod-ops, dev-ex) → ctpo. Every plugin reaches soft-skills through constitution; role plugins also ship commands through admin-commands.",
   "animation": "none",
   "visual_preset": "blueprint",
   "quality_profile": "showcase",
@@ -20,97 +20,97 @@
  },
  "components": [
   {
-   "id": "leo-admin-commands",
+   "id": "admin-commands",
    "type": "messagebus",
-   "label": "leo-admin-commands",
+   "label": "admin-commands",
    "sublabel": "command aliases",
    "row": 0,
    "col": 2
   },
   {
-   "id": "leo-ctpo",
+   "id": "ctpo",
    "type": "backend",
-   "label": "leo-ctpo",
+   "label": "ctpo",
    "sublabel": "org-wide orchestrator",
    "row": 1,
    "col": 2
   },
   {
-   "id": "leo-product",
+   "id": "product",
    "type": "backend",
-   "label": "leo-product",
+   "label": "product",
    "sublabel": "product team",
    "row": 2,
    "col": 0
   },
   {
-   "id": "leo-qa",
+   "id": "qa",
    "type": "backend",
-   "label": "leo-qa",
+   "label": "qa",
    "sublabel": "independent QA",
    "row": 2,
    "col": 1
   },
   {
-   "id": "leo-security",
+   "id": "security",
    "type": "security",
-   "label": "leo-security",
+   "label": "security",
    "sublabel": "security gate",
    "row": 2,
    "col": 2
   },
   {
-   "id": "leo-platform",
+   "id": "platform",
    "type": "cloud",
-   "label": "leo-platform",
+   "label": "platform",
    "sublabel": "platform / DevOps",
    "row": 2,
    "col": 3
   },
   {
-   "id": "leo-prod-ops",
+   "id": "prod-ops",
    "type": "cloud",
-   "label": "leo-prod-ops",
+   "label": "prod-ops",
    "sublabel": "product ops / SRE",
    "row": 2,
    "col": 4
   },
   {
-   "id": "leo-dev-ex",
+   "id": "dev-ex",
    "type": "backend",
-   "label": "leo-dev-ex",
+   "label": "dev-ex",
    "sublabel": "DevEx",
    "row": 2,
    "col": 5
   },
   {
-   "id": "leo-librarian",
+   "id": "librarian",
    "type": "frontend",
-   "label": "leo-librarian",
+   "label": "librarian",
    "sublabel": "docs and wiki",
    "row": 3,
    "col": 0
   },
   {
-   "id": "leo-constitution",
+   "id": "constitution",
    "type": "backend",
-   "label": "leo-constitution",
+   "label": "constitution",
    "sublabel": "foundation hub",
    "row": 4,
    "col": 2
   },
   {
-   "id": "leo-soft-skills",
+   "id": "soft-skills",
    "type": "backend",
-   "label": "leo-soft-skills",
+   "label": "soft-skills",
    "sublabel": "root hub",
    "row": 4,
    "col": 4
   },
   {
-   "id": "leo-infra-guard",
+   "id": "guard",
    "type": "messagebus",
-   "label": "leo-infra-guard",
+   "label": "guard",
    "sublabel": "hooks, guards, lint",
    "row": 3,
    "col": 1
@@ -121,177 +121,177 @@
    "kind": "region",
    "label": "Layer 5 — User-Invoked Commands",
    "wraps": [
-    "leo-admin-commands"
+    "admin-commands"
    ]
   },
   {
    "kind": "region",
    "label": "Layer 3 — Tech Lead / EM (ctpo)",
    "wraps": [
-    "leo-ctpo"
+    "ctpo"
    ]
   },
   {
    "kind": "region",
    "label": "Layer 2 — Role Plugins",
    "wraps": [
-    "leo-product",
-    "leo-qa",
-    "leo-security",
-    "leo-platform",
-    "leo-prod-ops",
-    "leo-dev-ex"
+    "product",
+    "qa",
+    "security",
+    "platform",
+    "prod-ops",
+    "dev-ex"
    ]
   },
   {
    "kind": "region",
    "label": "Layer 1 — Librarian, Guardians",
    "wraps": [
-    "leo-librarian",
-    "leo-infra-guard"
+    "librarian",
+    "guard"
    ]
   },
   {
    "kind": "region",
    "label": "Layer 0 — Root Hubs",
    "wraps": [
-    "leo-constitution",
-    "leo-soft-skills"
+    "constitution",
+    "soft-skills"
    ]
   }
  ],
  "connections": [
   {
    "id": "e0-ctpo-product",
-   "from": "leo-ctpo",
-   "to": "leo-product",
+   "from": "ctpo",
+   "to": "product",
    "label": "directs",
    "variant": "default"
   },
   {
    "id": "e1-ctpo-qa",
-   "from": "leo-ctpo",
-   "to": "leo-qa",
+   "from": "ctpo",
+   "to": "qa",
    "label": "directs",
    "variant": "default"
   },
   {
    "id": "e2-ctpo-security",
-   "from": "leo-ctpo",
-   "to": "leo-security",
+   "from": "ctpo",
+   "to": "security",
    "label": "directs",
    "variant": "default"
   },
   {
    "id": "e3-ctpo-platform",
-   "from": "leo-ctpo",
-   "to": "leo-platform",
+   "from": "ctpo",
+   "to": "platform",
    "label": "directs",
    "variant": "default"
   },
   {
    "id": "e4-ctpo-prod-ops",
-   "from": "leo-ctpo",
-   "to": "leo-prod-ops",
+   "from": "ctpo",
+   "to": "prod-ops",
    "label": "directs",
    "variant": "default"
   },
   {
    "id": "e5-ctpo-dev-ex",
-   "from": "leo-ctpo",
-   "to": "leo-dev-ex",
+   "from": "ctpo",
+   "to": "dev-ex",
    "label": "directs",
    "variant": "default"
   },
   {
    "id": "e6-ctpo-admin-commands",
-   "from": "leo-ctpo",
-   "to": "leo-admin-commands",
+   "from": "ctpo",
+   "to": "admin-commands",
    "label": "directs",
    "variant": "default"
   },
   {
    "id": "e7-product-constitution",
-   "from": "leo-product",
-   "to": "leo-constitution",
+   "from": "product",
+   "to": "constitution",
    "label": "depends on",
    "variant": "default"
   },
   {
    "id": "e8-qa-constitution",
-   "from": "leo-qa",
-   "to": "leo-constitution",
+   "from": "qa",
+   "to": "constitution",
    "label": "depends on",
    "variant": "default"
   },
   {
    "id": "e9-security-constitution",
-   "from": "leo-security",
-   "to": "leo-constitution",
+   "from": "security",
+   "to": "constitution",
    "label": "depends on",
    "variant": "default"
   },
   {
    "id": "e10-platform-constitution",
-   "from": "leo-platform",
-   "to": "leo-constitution",
+   "from": "platform",
+   "to": "constitution",
    "label": "depends on",
    "variant": "default"
   },
   {
    "id": "e11-prod-ops-constitution",
-   "from": "leo-prod-ops",
-   "to": "leo-constitution",
+   "from": "prod-ops",
+   "to": "constitution",
    "label": "depends on",
    "variant": "default"
   },
   {
    "id": "e12-dev-ex-constitution",
-   "from": "leo-dev-ex",
-   "to": "leo-constitution",
+   "from": "dev-ex",
+   "to": "constitution",
    "label": "depends on",
    "variant": "default"
   },
   {
    "id": "e13-ctpo-constitution",
-   "from": "leo-ctpo",
-   "to": "leo-constitution",
+   "from": "ctpo",
+   "to": "constitution",
    "label": "depends on",
    "variant": "default"
   },
   {
    "id": "e14-librarian-constitution",
-   "from": "leo-librarian",
-   "to": "leo-constitution",
+   "from": "librarian",
+   "to": "constitution",
    "label": "depends on",
    "variant": "default"
   },
   {
    "id": "e15-admin-commands-constitution",
-   "from": "leo-admin-commands",
-   "to": "leo-constitution",
+   "from": "admin-commands",
+   "to": "constitution",
    "label": "depends on",
    "variant": "default",
    "fromSide": "right"
   },
   {
    "id": "e16-constitution-soft-skills",
-   "from": "leo-constitution",
-   "to": "leo-soft-skills",
+   "from": "constitution",
+   "to": "soft-skills",
    "label": "depends on",
    "variant": "default"
   },
   {
    "id": "e17-guardians-constitution",
-   "from": "leo-infra-guard",
-   "to": "leo-constitution",
+   "from": "guard",
+   "to": "constitution",
    "label": "depends on",
    "variant": "default"
   },
   {
    "id": "e18-security-product",
-   "from": "leo-security",
-   "to": "leo-product",
+   "from": "security",
+   "to": "product",
    "label": "reads rules from",
    "variant": "default"
   }
@@ -312,7 +312,7 @@
    "items": [
     "Debug, test architecture, suite audit, sign-off gate",
     "Writes no code, never merges",
-    "QA sign-off is the gate before leo-ship merges"
+    "QA sign-off is the gate before ship merges"
    ]
   },
   {
@@ -320,7 +320,7 @@
    "title": "Security — Independent verification",
    "items": [
     "Security rules, pre-launch sweep, sign-off gate",
-    "Peer of QA, outside leo-product; checks what QA does not",
+    "Peer of QA, outside product; checks what QA does not",
     "Ownership, personal data, headers, dependencies"
    ]
   },
@@ -348,7 +348,7 @@
    "items": [
     "Librarian: docs governance and wiki curation",
     "Guardians: session and tool hooks, workflow guards, Biome lint plugins; loads the constitution core",
-    "Each depends only on leo-constitution; no role plugin depends on either"
+    "Each depends only on constitution; no role plugin depends on either"
    ]
   }
  ]

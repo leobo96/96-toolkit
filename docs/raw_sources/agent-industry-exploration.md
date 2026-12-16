@@ -8,8 +8,8 @@ The repo's agent system was reviewed against public industry patterns (function/
 
 | Pattern | Repo status |
 |---|---|
-| Agent manifest (name, role, tools, model) | YAML frontmatter in `plugins/leo-infra-souls/agents/*.md` |
-| System prompt / instructions | Prose body in soul skill `skills/leo-*-agent-soul/SKILL.md` |
+| Agent manifest (name, role, tools, model) | YAML frontmatter in `plugins/souls/agents/*.md` |
+| System prompt / instructions | Prose body in soul skill `skills/*-agent-soul/SKILL.md` |
 | Preloaded capabilities | `skills:` array + soul skill references specific domain skills |
 | Output / report contract | `## Report` section (outcome-first: outcome, changed, checks, unverified, open risks) |
 | Separation of concerns | Entry shell calls outside systems; roles get data in brief, hand up requests |
@@ -37,15 +37,15 @@ The repo's agent system was reviewed against public industry patterns (function/
 
 4. **Make the report contract machine-readable** — JSON schema for report output so downstream agents can parse it without reading prose.
 
-5. **Agent registry** — machine-readable index in `plugins/leo-infra-souls/agents/registry.md` mapping agent names to capabilities, preloaded skills, and the soul skill that owns their rules.
+5. **Agent registry** — machine-readable index in `plugins/souls/agents/registry.md` mapping agent names to capabilities, preloaded skills, and the soul skill that owns their rules.
 
 ## Files created
 
 - `docs/raw_sources/agent-industry-exploration.md` — this document
-- `plugins/leo-infra-souls/agents/registry.md` — machine-readable agent index
+- `plugins/souls/agents/registry.md` — machine-readable agent index
 - `schemas/agent.schema.json` — JSON schema for agent manifest files
 - `schemas/handoff.schema.json` — JSON schema for brief/report handoffs
-- `plugins/leo-infra-souls/agents/state-template.md` — agent state persistence template
+- `plugins/souls/agents/state-template.md` — agent state persistence template
 
 ## What was NOT changed
 
