@@ -34,7 +34,7 @@ Plan JSON:
       "options": [{"label": "...", "detail": "...", "recommended": true}]}],
   "unverified": ["..."], "approval": "Do you approve this plan?"
 }
-`lang` (or --lang) picks the page language: en (default) or it. Plan text (title, rows, decisions)
+`labels` overrides single page labels (e.g. {"plan": "Spec"} renames the first tab). `lang` (or --lang) picks the page language: en (default) or it. Plan text (title, rows, decisions)
 is written by the caller in that language; the page's own labels come from STRINGS.
 `basis` is C (confirmed by the user), D (derived from a rule or from confirmed work); a row
 with a `decision` is shown as A (open). Every field except `title` and `sections` is optional.
@@ -441,7 +441,8 @@ def build_js():
 
 def render(plan, theme, known):
     global L
-    L = STRINGS.get(plan.get("lang") or "en", STRINGS["en"])
+    L = dict(STRINGS.get(plan.get("lang") or "en", STRINGS["en"]))
+    L.update(plan.get("labels") or {})
     title = esc(plan.get("title", "Plan"))
     decisions = plan.get("decisions", [])
     sections = plan.get("sections", [])
