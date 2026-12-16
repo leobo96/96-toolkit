@@ -2,8 +2,10 @@
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "leo-infra-souls",
   "version": "0.1.0",
-  "description": "Agent souls and personas — thin composition layers that load skill catalogues.",
-  "author": { "name": "Leo" },
+  "description": "Agent souls and personas \u2014 thin composition layers that load skill catalogues.",
+  "author": {
+    "name": "Leo"
+  },
   "license": "MIT",
   "extensions": {
     "com.nousresearch.hermes": {
@@ -12,7 +14,24 @@
     }
   },
   "agents": [
-    "./agents/"
+    "./agents/leo-copywriter-builder.md",
+    "./agents/leo-copywriter-reviewer.md",
+    "./agents/leo-eng-reviewer.md",
+    "./agents/leo-eng.md",
+    "./agents/leo-librarian-builder.md",
+    "./agents/leo-librarian-reviewer.md",
+    "./agents/leo-manager-entry.md",
+    "./agents/leo-platform.md",
+    "./agents/leo-pm-reviewer.md",
+    "./agents/leo-prototype-builder.md",
+    "./agents/leo-prototype-reviewer.md",
+    "./agents/leo-qa.md",
+    "./agents/leo-security.md",
+    "./agents/leo-ui-design-builder.md",
+    "./agents/leo-ui-design-reviewer.md",
+    "./agents/leo-ux-researcher.md",
+    "./agents/leo-visual-designer-visual-design-builder.md",
+    "./agents/leo-visual-designer-visual-design-reviewer.md"
   ],
   "skills": [
     "./skills/"
