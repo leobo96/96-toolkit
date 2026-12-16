@@ -21,8 +21,8 @@ Mapping each flowchart use-case step to the skill that covers it, and identifyin
 | Step | Flowchart node | Skill | Status | Notes |
 |---|---|---|---|---|
 | Entry points | Ideate · fix · maintain | — | — | External trigger, not a skill |
-| PRD creation | `leo-product-ux-research-idea-to-prd` | `leo-product-ux-research-idea-to-prd` | COVERED | From marketing idea to decided PRD page |
-| Tracker work | `leo-product-ux-research-prd-to-tracker-work` | `leo-product-ux-research-prd-to-tracker-work` | COVERED | PRD page → milestones, sub-issues |
+| PRD creation | `product-ux-research-idea-to-prd` | `product-ux-research-idea-to-prd` | COVERED | From marketing idea to decided PRD page |
+| Tracker work | `product-ux-research-prd-to-tracker-work` | `product-ux-research-prd-to-tracker-work` | COVERED | PRD page → milestones, sub-issues |
 
 **Gap:** None in Ideate & Plan.
 
@@ -32,11 +32,11 @@ Mapping each flowchart use-case step to the skill that covers it, and identifyin
 
 | Step | Flowchart node | Skill | Status | Notes |
 |---|---|---|---|---|
-| Build | Build → Test conventions | `leo-product-eng-coder-spec-driven` | COVERED | Research, scope, test-first, verify and report rules shared by every coder agent |
-| Test conventions | Build → Test conventions | `leo-test-architecture-rules` | COVERED | Layer rules, result assertions (static → unit → UI) |
-| Hygiene gate | Hygiene gate → Ship | `leo-pr-hygiene-gate` | COVERED | Pre-PR hygiene gate and PR body lint (report-only) |
-| Ship PR | Ship PR | `leo-ship` | COVERED | Ship a PR end to end (open → merge → tracker) |
-| Promote | Promote | `leo-branch-promotion-pr` | COVERED | Open draft PR between branches, verify deploy |
+| Build | Build → Test conventions | `product-eng-coder-spec-driven` | COVERED | Research, scope, test-first, verify and report rules shared by every coder agent |
+| Test conventions | Build → Test conventions | `test-architecture-rules` | COVERED | Layer rules, result assertions (static → unit → UI) |
+| Hygiene gate | Hygiene gate → Ship | `pr-hygiene-gate` | COVERED | Pre-PR hygiene gate and PR body lint (report-only) |
+| Ship PR | Ship PR | `ship` | COVERED | Ship a PR end to end (open → merge → tracker) |
+| Promote | Promote | `branch-promotion-pr` | COVERED | Open draft PR between branches, verify deploy |
 
 **Gap:** None in Build & Ship.
 
@@ -46,8 +46,8 @@ Mapping each flowchart use-case step to the skill that covers it, and identifyin
 
 | Step | Flowchart node | Skill | Status | Notes |
 |---|---|---|---|---|
-| Analytics | `leo-analytics-tracking-audit` | `leo-analytics-tracking-audit` | COVERED | Analytics plan, implement, audit; scorecard 0-10, gaps |
-| Support | `leo-use-case-write-support-articles` | `leo-use-case-write-support-articles` | COVERED | Support-center articles for the inbox AI agent |
+| Analytics | `analytics-tracking-audit` | `analytics-tracking-audit` | COVERED | Analytics plan, implement, audit; scorecard 0-10, gaps |
+| Support | `use-case-write-support-articles` | `use-case-write-support-articles` | COVERED | Support-center articles for the inbox AI agent |
 
 **Gap:** None in Operate & Support.
 
@@ -57,8 +57,8 @@ Mapping each flowchart use-case step to the skill that covers it, and identifyin
 
 | Step | Flowchart node | Skill | Status | Notes |
 |---|---|---|---|---|
-| Improve skills | Upgrade agent capabilities | — | GAP | No skill dedicated to upgrading/improving agent capabilities. `leo-domain-dev-ex-add-skills-to-organization` touches this partially (add a rule bullet to a skill) but is not about improving agent capabilities broadly. |
-| Set context | Shape what agents know | `leo-agent-behavior-rules` | PARTIAL | Defines agent working style and token discipline. Covers "what agents know" partially but not broadly about setting context for the platform. |
+| Improve skills | Upgrade agent capabilities | — | GAP | No skill dedicated to upgrading/improving agent capabilities. `domain-dev-ex-add-skills-to-organization` touches this partially (add a rule bullet to a skill) but is not about improving agent capabilities broadly. |
+| Set context | Shape what agents know | `agent-behavior-rules` | PARTIAL | Defines agent working style and token discipline. Covers "what agents know" partially but not broadly about setting context for the platform. |
 | Change model mix | Adjust model selection | — | GAP | No skill for adjusting the model mix used by agents in the platform. |
 
 **Gaps:** 2 (Improve skills, Change model mix)
@@ -69,7 +69,7 @@ Mapping each flowchart use-case step to the skill that covers it, and identifyin
 
 | Step | Flowchart node | Skill | Status | Notes |
 |---|---|---|---|---|
-| DORA cycle time | Delivery speed | `leo-ci-failure-fixing` | PARTIAL | Diagnoses and fixes CI failures. Covers part of delivery speed but not full DORA metrics tracking. |
+| DORA cycle time | Delivery speed | `ci-failure-fixing` | PARTIAL | Diagnoses and fixes CI failures. Covers part of delivery speed but not full DORA metrics tracking. |
 | Spend | Infrastructure cost | — | GAP | No skill for tracking infrastructure spend/cost. |
 | LLM-judged scores | Agent run quality | — | GAP | No skill for LLM-judged scoring of agent runs. |
 
@@ -81,7 +81,7 @@ Mapping each flowchart use-case step to the skill that covers it, and identifyin
 
 | Step | Flowchart node | Skill | Status | Notes |
 |---|---|---|---|---|
-| Agent PRs | Propose changes | `leo-domain-dev-ex-add-skills-to-organization` | PARTIAL | Adds a coding rule as a bullet to a skill. Related to agent-proposed changes but not framed as platform self-improvement PRs specifically. |
+| Agent PRs | Propose changes | `domain-dev-ex-add-skills-to-organization` | PARTIAL | Adds a coding rule as a bullet to a skill. Related to agent-proposed changes but not framed as platform self-improvement PRs specifically. |
 | Platform definition | Stored in code | — | GAP | No skill for managing the platform definition stored in code (self-improvement loop target). |
 
 **Gaps:** 1 (Factory definition); 1 partial (Agent PRs)
@@ -92,7 +92,7 @@ Mapping each flowchart use-case step to the skill that covers it, and identifyin
 
 | Step | Flowchart node | Skill | Status | Notes |
 |---|---|---|---|---|
-| AI infrastructure mgmt | Unrelated to product | `leo-sst-stage-ops` | PARTIAL | CloudFormation export removal, secret fixes, full stage wipe. Covers ops but not full AI infrastructure management. |
+| AI infrastructure mgmt | Unrelated to product | `sst-stage-ops` | PARTIAL | CloudFormation export removal, secret fixes, full stage wipe. Covers ops but not full AI infrastructure management. |
 
 **Gaps:** 1 partial (AI infrastructure mgmt); no full-coverage skill
 
@@ -102,12 +102,12 @@ Mapping each flowchart use-case step to the skill that covers it, and identifyin
 
 | Step | Flowchart node | Skill | Status | Notes |
 |---|---|---|---|---|
-| Preflight checks | Report-only | `leo-preflight-checks` | COVERED | Report-only checks before a ticket |
-| Spec-driven build | Brief → research → red | `leo-product-eng-coder-spec-driven` | COVERED | Research, scope, test-first, verify and report rules |
-| Write tests | Layer rules, asserts | `leo-test-architecture-rules` | COVERED | Static → unit → UI layer placement |
-| Pre-PR gate | Typecheck, lint, review | `leo-pr-hygiene-gate` | COVERED | Report-only pre-PR gate |
-| Ship PR | Squash, cleanup, tracker | `leo-ship` | COVERED | Ship a PR end to end |
-| Promote | Draft PR, verify deploy | `leo-branch-promotion-pr` | COVERED | Open draft PR between branches |
+| Preflight checks | Report-only | `preflight-checks` | COVERED | Report-only checks before a ticket |
+| Spec-driven build | Brief → research → red | `product-eng-coder-spec-driven` | COVERED | Research, scope, test-first, verify and report rules |
+| Write tests | Layer rules, asserts | `test-architecture-rules` | COVERED | Static → unit → UI layer placement |
+| Pre-PR gate | Typecheck, lint, review | `pr-hygiene-gate` | COVERED | Report-only pre-PR gate |
+| Ship PR | Squash, cleanup, tracker | `ship` | COVERED | Ship a PR end to end |
+| Promote | Draft PR, verify deploy | `branch-promotion-pr` | COVERED | Open draft PR between branches |
 
 **Gap:** None in Shared.
 
@@ -139,10 +139,10 @@ Mapping each flowchart use-case step to the skill that covers it, and identifyin
 
 ### All Partials (4 steps with partial coverage)
 
-1. **Set context** (Factory · Improve Factory) — `leo-agent-behavior-rules` partially covers
-2. **DORA cycle time** (Factory · Watch Productivity) — `leo-ci-failure-fixing` partially covers
-3. **Agent PRs** (Factory · Self-Improvement) — `leo-domain-dev-ex-add-skills-to-organization` partially covers
-4. **AI infrastructure mgmt** (Factory · AI Infrastructure) — `leo-sst-stage-ops` partially covers
+1. **Set context** (Factory · Improve Factory) — `agent-behavior-rules` partially covers
+2. **DORA cycle time** (Factory · Watch Productivity) — `ci-failure-fixing` partially covers
+3. **Agent PRs** (Factory · Self-Improvement) — `domain-dev-ex-add-skills-to-organization` partially covers
+4. **AI infrastructure mgmt** (Factory · AI Infrastructure) — `sst-stage-ops` partially covers
 
 ---
 
@@ -150,20 +150,20 @@ Mapping each flowchart use-case step to the skill that covers it, and identifyin
 
 | New skill | For gap | Why |
 |---|---|---|
-| `leo-agent-capabilities-improve` | Improve skills | Upgrade agent capabilities, improve agent prompts/behavior |
-| `leo-model-mix-adjust` | Change model mix | Adjust which models agents use for different tasks |
-| `leo-infrastructure-spend` | Spend | Track infrastructure cost per stage/per agent run |
-| `leo-agent-run-scoring` | LLM-judged scores | Score agent runs using LLM judges, track quality over time |
-| `leo-platform-definition` | Platform definition | Manage the platform definition stored in code (self-improvement loop target) |
+| `agent-capabilities-improve` | Improve skills | Upgrade agent capabilities, improve agent prompts/behavior |
+| `model-mix-adjust` | Change model mix | Adjust which models agents use for different tasks |
+| `infrastructure-spend` | Spend | Track infrastructure cost per stage/per agent run |
+| `agent-run-scoring` | LLM-judged scores | Score agent runs using LLM judges, track quality over time |
+| `platform-definition` | Platform definition | Manage the platform definition stored in code (self-improvement loop target) |
 
 ### For Partials (consider extending or new skills)
 
 | Extend | For partial | How |
 |---|---|---|
-| `leo-agent-behavior-rules` | Set context | Add context-shaping section for factory agents |
-| `leo-ci-failure-fixing` | DORA cycle time | Add DORA metric tracking, not just failure fixing |
-| `leo-domain-dev-ex-add-skills-to-organization` | Agent PRs | Frame as factory self-improvement PR generation |
-| `leo-sst-stage-ops` | AI infrastructure mgmt | Broaden from stage ops to full AI infra management |
+| `agent-behavior-rules` | Set context | Add context-shaping section for factory agents |
+| `ci-failure-fixing` | DORA cycle time | Add DORA metric tracking, not just failure fixing |
+| `domain-dev-ex-add-skills-to-organization` | Agent PRs | Frame as factory self-improvement PR generation |
+| `sst-stage-ops` | AI infrastructure mgmt | Broaden from stage ops to full AI infra management |
 
 ---
 
@@ -172,15 +172,15 @@ Mapping each flowchart use-case step to the skill that covers it, and identifyin
 
 ---
 
-## Plugin: `leo-domain-dev-ex`
+## Plugin: `dev-ex`
 
 **8 skill(s):**
 
-- [`leo-analytics-tracking-audit`](skills/leo-analytics-tracking-audit.md)
-- [`leo-command-to-skill-alias`](skills/leo-command-to-skill-alias.md)
-- [`leo-cut-text`](skills/leo-cut-text.md)
-- [`leo-domain-dev-ex-add-skills-to-organization`](skills/leo-domain-dev-ex-add-skills-to-organization.md)
-- [`leo-domain-dev-ex-declutter-cleanup`](skills/leo-domain-dev-ex-declutter-cleanup.md)
-- [`leo-domain-dev-ex-find-enforcement-opportunities`](skills/leo-domain-dev-ex-find-enforcement-opportunities.md)
-- [`leo-domain-dev-ex-session-prompt-audit`](skills/leo-domain-dev-ex-session-prompt-audit.md)
-- [`leo-monorepo-health-check`](skills/leo-monorepo-health-check.md)
+- [`analytics-tracking-audit`](skills/analytics-tracking-audit.md)
+- [`command-to-skill-alias`](skills/command-to-skill-alias.md)
+- [`cut-text`](skills/cut-text.md)
+- [`domain-dev-ex-add-skills-to-organization`](skills/domain-dev-ex-add-skills-to-organization.md)
+- [`domain-dev-ex-declutter-cleanup`](skills/domain-dev-ex-declutter-cleanup.md)
+- [`domain-dev-ex-find-enforcement-opportunities`](skills/domain-dev-ex-find-enforcement-opportunities.md)
+- [`domain-dev-ex-session-prompt-audit`](skills/domain-dev-ex-session-prompt-audit.md)
+- [`monorepo-health-check`](skills/monorepo-health-check.md)
