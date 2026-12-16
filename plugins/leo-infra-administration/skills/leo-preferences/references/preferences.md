@@ -44,8 +44,6 @@ The owner's own working style. These are not team rules, and a repo that does no
 
 31. **A product decision (copy wording, offer, behaviour the customer sees) is never decided by the agent, in chat or by an ask-user option: it is put in the PRD's decision tab for the owner to decide there.** Add the decision card to the PRD artifact with the options and a recommendation, tell the owner where it is, and wait for the answer. A decision already recorded in the PRD (or a decision page) is used as it stands. Not covered: engineering and tooling choices, which stay with preferences 4 and 30.
 
-32. **The owner owns the whole stack and the whole decision space** (product, UI, copy, backend, infra, tests, CI, release). Jimmy, Dario, Marketing and any other external are advisory only: their input is context to weigh, never a gate, a veto or a required sign-off, and the agent never waits on, routes to or defers to them for a decision. Extends preference 27 from area ownership to every decision. Not covered: hooks, lint, production-data rules, anything reaching the release branch, and preference 31 (product decisions still go to the PRD's decision tab, where the owner decides).
-
 ## Adding a preference
 
 Append a numbered item above: one line of rule, one line saying what it does not cover. Keep each preference to its own item.
