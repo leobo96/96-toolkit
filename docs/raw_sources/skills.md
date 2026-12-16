@@ -64,6 +64,7 @@ Agents (preloaded skills per agent are in each plugin's `agents/` folder): `leo-
 | `leo-use-case-prod-error-resolution` | leo-application | application | Product Ops |
 | `leo-use-case-triage-dependabot` | leo-application | application | Product Ops |
 | `leo-use-case-triage-inbox` | leo-application | application | Product Ops |
+| `leo-use-case-plan-my-cycle` | leo-application | application | Product Ops |
 | `leo-use-case-triage-pr-comments` | leo-application | application | Product Ops |
 | `leo-use-case-write-support-articles` | leo-application | application | Product Ops |
 | `leo-ship` | leo-domain-platform | domain | platform |
@@ -144,6 +145,7 @@ All use-case skills are named `leo-use-case-*` and live in `plugins/leo-applicat
 | `leo-use-case-nonprod-error-triage` | Triage unresolved NON-PROD errors | `workflows/nonprod-error-triage.yml` |
 | `leo-use-case-prod-error-resolution` | Fix triaged errors (umbrella PR) | — |
 | `leo-use-case-triage-inbox` | Triage CI, errors, support, Linear inboxes | `workflows/triage-inbox.yml` |
+| `leo-use-case-plan-my-cycle` | List my Todo and In Progress issues of the current cycle across teams, propose a plan, stop for approval | — |
 | `leo-use-case-triage-pr-comments` | Triage comments on PRs and tracker issues | `workflows/triage-pr-comments.yml` |
 | `leo-use-case-triage-dependabot` | Triage open Dependabot PRs | `workflows/triage-dependabot.yml` |
 | `leo-use-case-write-support-articles` | Write support-center articles from inbox themes | `workflows/write-support-articles.yml` |
@@ -160,7 +162,7 @@ All use-case skills are named `leo-use-case-*` and live in `plugins/leo-applicat
 | `leo-use-case-prd-to-tracker-work` | leo-application | application | leo-ux-researcher |
 | `leo-use-case-product-flow-coordination` | leo-application | application | Product flow coordination |
 
-Every command in `plugins/leo-infra-administration/commands/` is a thin alias of a skill, except `auq`, a standalone command that calls `ask-user` on the pending decision ("auq" means ask-user). `leo-triage-sentry-nonprod` and `leo-triage-sentry-prod` alias `leo-use-case-nonprod-error-triage` and `leo-use-case-prod-error-triage`, `leo-add-skills-to-organization` and `leo-add-rule` alias `leo-domain-dev-ex-add-skills-to-organization` (the latter its add-one-rule mode). `leo-init-product` and `leo-init-design` alias `leo-init-product-context` and `leo-domain-visual-init-design-context`. `leo-triage-inbox` and `leo-triage-pr-comments` alias `leo-use-case-triage-inbox` and `leo-use-case-triage-pr-comments`. `leo-whats-next` aliases `leo-whats-next` ("what is next"); `pb` aliases `leo-whats-next` (the progress bar). Commands that share their skill's name: `leo-curate-wiki`, `leo-hotfix`, `leo-ship`, `leo-promote`, `leo-backport`, `leo-retarget-branch`, `leo-create-tracker-issue`, `leo-extract-components`, `leo-session-prompt-audit`, `leo-triage-dependabot`, `leo-find-enforcement-opportunities`.
+Every command in `plugins/leo-infra-administration/commands/` is a thin alias of a skill, except `auq`, a standalone command that calls `ask-user` on the pending decision ("auq" means ask-user). `leo-triage-sentry-nonprod` and `leo-triage-sentry-prod` alias `leo-use-case-nonprod-error-triage` and `leo-use-case-prod-error-triage`, `leo-add-skills-to-organization` and `leo-add-rule` alias `leo-domain-dev-ex-add-skills-to-organization` (the latter its add-one-rule mode). `leo-init-product` and `leo-init-design` alias `leo-init-product-context` and `leo-domain-visual-init-design-context`. `leo-triage-inbox` and `leo-triage-pr-comments` alias `leo-use-case-triage-inbox` and `leo-use-case-triage-pr-comments`. `leo-plan-my-cycle` aliases `leo-use-case-plan-my-cycle`. `leo-whats-next` aliases `leo-whats-next` ("what is next"); `pb` aliases `leo-whats-next` (the progress bar). Commands that share their skill's name: `leo-curate-wiki`, `leo-hotfix`, `leo-ship`, `leo-promote`, `leo-backport`, `leo-retarget-branch`, `leo-create-tracker-issue`, `leo-extract-components`, `leo-session-prompt-audit`, `leo-triage-dependabot`, `leo-find-enforcement-opportunities`.
 
 ## Skill notes
 

@@ -873,6 +873,13 @@
       "path": "plugins/leo-application/skills/leo-use-case-nonprod-error-triage/SKILL.md"
     },
     {
+      "name": "leo-use-case-plan-my-cycle",
+      "description": "Use when asked to list the issues assigned to me in the current cycle (Todo and In Progress, every team) and propose a plan to complete them. Produces a ranked plan and stops for approval. Never implements.",
+      "plugin": "leo-application",
+      "kind": "skill",
+      "path": "plugins/leo-application/skills/leo-use-case-plan-my-cycle/SKILL.md"
+    },
+    {
       "name": "leo-use-case-prd-to-tracker-work",
       "description": "Use when a feature with a PRD page has to become or stay tracker work (milestones, macro issues, sub-issues, triage, due dates), or when the PRD page version changed and the tracker must follow.",
       "plugin": "leo-application",
@@ -1858,6 +1865,13 @@
       "plugin": "leo-infra-administration",
       "kind": "command",
       "path": "plugins/leo-infra-administration/commands/leo-init-product/SKILL.md"
+    },
+    {
+      "name": "leo-plan-my-cycle",
+      "description": "Use when running the `leo-use-case-plan-my-cycle` skill by command. Alias for that skill — see it for full rules, steps and output.",
+      "plugin": "leo-infra-administration",
+      "kind": "command",
+      "path": "plugins/leo-infra-administration/commands/leo-plan-my-cycle/SKILL.md"
     },
     {
       "name": "leo-promote",
