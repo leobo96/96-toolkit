@@ -1,13 +1,3 @@
-```mermaid
-flowchart TB
-    A["Platform And Release"]:::main
-    B["Raw source: plan-plugin-subfolder.md"]:::support
-    A --> B
-
-    classDef main fill:#e3f2fd,stroke:#1565c0,stroke-width:2px
-    classDef support fill:#fff3e0,stroke:#ef6c00,stroke-width:2px
-```
-
 # Plan (refreshed against origin/main 5593f75): remaining restructure
 
 Supersedes the earlier plugin/ subfolder plan.

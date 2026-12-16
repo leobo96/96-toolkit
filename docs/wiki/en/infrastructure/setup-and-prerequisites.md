@@ -1,13 +1,3 @@
-```mermaid
-flowchart TB
-    A["Setup And Prerequisites"]:::main
-    B["Raw source: harness-mapping.md"]:::support
-    A --> B
-
-    classDef main fill:#e3f2fd,stroke:#1565c0,stroke-width:2px
-    classDef support fill:#fff3e0,stroke:#ef6c00,stroke-width:2px
-```
-
 # Harness mapping
 
 Skill, agent and rule text names capabilities, not one vendor's tools. Each harness maps the words once, here. Only the Claude Code column is filled in; the others are `unmapped` until a harness is chosen. Nothing here has been tested outside Claude Code.

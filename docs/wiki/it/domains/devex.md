@@ -1,13 +1,3 @@
-```mermaid
-flowchart TB
-    A["Devex"]:::main
-    B["Raw source: skill-use-case-gap-analysis.md"]:::support
-    A --> B
-
-    classDef main fill:#e3f2fd,stroke:#1565c0,stroke-width:2px
-    classDef support fill:#fff3e0,stroke:#ef6c00,stroke-width:2px
-```
-
 # Skill-to-Use-Case Gap Analysis
 
 Mapping each flowchart use-case step to the skill that covers it, and identifying gaps where no skill exists.

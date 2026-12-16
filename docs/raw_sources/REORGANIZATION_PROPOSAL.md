@@ -22,7 +22,7 @@ Role: infrastructure. Lives at `plugins/leo-core-plugin/skills/`
 
 | SKILL.md name | Folder name | What it does (from SKILL.md description) |
 |--------------|-------------|------------------------------------------|
-| `leo-shared-repo-concepts` | `leo-shared-repo-concepts` | Repo-specific concept vocabulary (Base branch, Tracker, Typecheck command, policy keys). Never products. |
+| `leo-soft-skills-repo-concepts` | `leo-soft-skills-repo-concepts` | Repo-specific concept vocabulary (Base branch, Tracker, Typecheck command, policy keys). Never products. |
 | `leo-product-eng-typescript-rules` | `leo-product-eng-typescript-rules` | TypeScript naming/typing: comments, naming data, constants, money, nullish, collections. |
 | `leo-agent-behavior-rules` | `leo-agent-behavior-rules` | Agent working style: token discipline, request conduct, output format, subagents, scheduled work. |
 | `leo-skill-discovery-installer` | `leo-skill-discovery-installer` | Find and install skills from open agent skills ecosystem (`npx skills`). |

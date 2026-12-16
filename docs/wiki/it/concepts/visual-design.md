@@ -1,13 +1,3 @@
-```mermaid
-flowchart TB
-    A["Visual Design"]:::main
-    B["Raw source: visual-design.md"]:::support
-    A --> B
-
-    classDef main fill:#e3f2fd,stroke:#1565c0,stroke-width:2px
-    classDef support fill:#fff3e0,stroke:#ef6c00,stroke-width:2px
-```
-
 # Visual design
 
 Visual design decides how a surface looks before anything is built: surfaces, color, typography, layout and hierarchy. It is the designer's contribution to the product hand, and its only output is a consumable document — `design.md` — never source code.

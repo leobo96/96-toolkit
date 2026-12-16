@@ -1,13 +1,3 @@
-```mermaid
-flowchart TB
-    A["Product Ops"]:::main
-    B["Raw source: plugin-reorganization-plan.md"]:::support
-    A --> B
-
-    classDef main fill:#e3f2fd,stroke:#1565c0,stroke-width:2px
-    classDef support fill:#fff3e0,stroke:#ef6c00,stroke-width:2px
-```
-
 > **Superseded (historical):** written before the 13-plugin layout (`leo-registry`, `leo-shared`, `leo-ctpo` and others). Plugin names below may be old; see ARCHITECTURE.md and `plugins/leo-registry/skills/leo-registry/references/modules.md` for the current state.
 
 # Plugin Reorganization Plan — Role-Based Structure

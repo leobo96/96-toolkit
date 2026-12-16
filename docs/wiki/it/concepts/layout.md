@@ -1,13 +1,3 @@
-```mermaid
-flowchart TB
-    A["Layout"]:::main
-    B["Raw source: layout.md"]:::support
-    A --> B
-
-    classDef main fill:#e3f2fd,stroke:#1565c0,stroke-width:2px
-    classDef support fill:#fff3e0,stroke:#ef6c00,stroke-width:2px
-```
-
 # Layout and layers
 
 **Layout:** `.claude-plugin/marketplace.json` (the `leo-agent-plugins` marketplace), `plugins/<name>/` (plugins in three layers), `plugins/leo-application/workflows/` (use-case workflow definitions), `scripts/setup/` (settings installer and prerequisite tooling), `tests/`, `docs/`. Every path in the tables below is relative to the repo root unless it starts with `plugins/`, `scripts/`, `tests/` or `docs/`.

@@ -1,13 +1,3 @@
-```mermaid
-flowchart TB
-    A["Skills"]:::main
-    B["Raw source: skills.md"]:::support
-    A --> B
-
-    classDef main fill:#e3f2fd,stroke:#1565c0,stroke-width:2px
-    classDef support fill:#fff3e0,stroke:#ef6c00,stroke-width:2px
-```
-
 # Skills and agents
 
 Agents (preloaded skills per agent are in each plugin's `agents/` folder): `leo-manager-entry` (org-wide Tech Lead / EM orchestrator); `leo-ux-researcher`, `leo-pm-reviewer`, `leo-ui-designer`, `leo-ui-designer-reviewer`, `leo-eng`, `leo-eng-reviewer`; `leo-platform` (release manager / DevOps); `leo-dev-ex` and `leo-dev-ex-reviewer`.

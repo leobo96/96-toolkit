@@ -1,13 +1,3 @@
-```mermaid
-flowchart TB
-    A["Skills By Intent"]:::main
-    B["Raw source: skills-by-intent.md"]:::support
-    A --> B
-
-    classDef main fill:#e3f2fd,stroke:#1565c0,stroke-width:2px
-    classDef support fill:#fff3e0,stroke:#ef6c00,stroke-width:2px
-```
-
 # Skills by intent
 
 Find a skill by what you want to do, not by which plugin owns it. For the skill → plugin → layer mapping see [skills.md](skills.md) (organised by owner). Names below are the current names; the plugin is the part after `leo-` (`leo-sign-off` lives in `leo-qa`).

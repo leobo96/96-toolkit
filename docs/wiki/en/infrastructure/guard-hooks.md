@@ -1,13 +1,3 @@
-```mermaid
-flowchart TB
-    A["Guard Hooks"]:::main
-    B["Raw source: adapters.md"]:::support
-    A --> B
-
-    classDef main fill:#e3f2fd,stroke:#1565c0,stroke-width:2px
-    classDef support fill:#fff3e0,stroke:#ef6c00,stroke-width:2px
-```
-
 # Ports and adapters (`leo-manager-entry` + `leo-infra-adapters`)
 
 How a skill reaches an outside tool (issue tracker, support inbox, error monitor) without naming the vendor or its CLI. The adapter is a library, not an agent: it translates a port operation to a command and holds no judgement, brief or report; the orchestrator is its only caller when roles are dispatched.
