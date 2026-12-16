@@ -8,6 +8,7 @@ The only place an alias is bound to a plugin. A plugin's text says "the `<alias>
 | Alias | Type | Plugin | Name | Need |
 |---|---|---|---|---|
 | `agent-conduct` | knowledge | `leo-domain-management` | `leo-agent-behavior-rules` | optional |
+| `artifact-publishing` | capability | `leo-infra-adapters` | `leo-adapters-claude-artifact` | optional |
 | `authentication` | knowledge | `leo-domain-engineering` | `leo-product-eng-auth` | optional |
 | `branch-retargeting` | capability | `leo-infra-souls` | `leo-platform` | optional |
 | `branch-workflow` | capability | `leo-infra-souls` | `leo-platform` | optional |

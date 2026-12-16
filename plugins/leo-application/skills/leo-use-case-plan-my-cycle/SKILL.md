@@ -1,7 +1,7 @@
 ---
 name: leo-use-case-plan-my-cycle
 description: Use when asked to list the issues assigned to me in the current cycle (Todo and In Progress, every team) and propose a plan to complete them. Plans test and CI work first. Produces a ranked plan and stops for approval. Never implements.
-argument-hint: "[--team KEY] [--cycle active|next]"
+argument-hint: "[--team KEY] [--cycle active|next] [--publish]"
 allowed-tools: ''
 user-invocable: false
 capabilities:
@@ -14,20 +14,31 @@ capabilities:
       type: string
       required: false
       description: active (default) or next
+    - name: --publish
+      type: string
+      required: false
+      description: Also publish the HTML plan as a Claude artifact; default keeps it local
   outputs:
     - name: plan
       type: string
-      description: Ranked plan for the cycle, presented for approval
+      description: HTML plan file (local path, plus the artifact link with --publish), presented for approval
   preconditions:
     - skill: tracker
       reason: Requires tracker dependency port (the `linear` CLI)
+    - skill: artifact-publishing
+      reason: Only with --publish; the plan page is otherwise kept local
   effects:
+    - writes_file: true
+      paths:
+        - <Plans folder>/plan-my-cycle-<date>.html
+      reason: Keeps the HTML plan locally; the only file the use case writes
     - asks_user: true
       writes_outside: false
   eval:
     pass_criteria:
       - Lists every Todo and In Progress issue of the cycle across all teams
-      - Ends on a plan awaiting approval, with no file edited and no tracker write
+      - Returns an HTML plan, local by default and published only with --publish
+      - Ends on a plan awaiting approval, with no repo file edited and no tracker write
     timeout: 120
 ---
 
@@ -65,10 +76,19 @@ Fit the work to the days left in the cycle (`linear cycle list --team <KEY>` giv
 
 Plan only describes worktrees, branches and PRs. It opens none.
 
-## 5. Stop for approval
+## 5. Return the plan as an HTML artifact
 
-**Read-only.** No file edit, no branch, no worktree, no PR, no tracker write (no status or cycle change), no comment. Present the plan, then ask the user (ask-user, recommended option first) to approve it, change the scope or reorder it. Implementation starts only from the user's approval of the plan, one item at a time under the repo's own rules.
+The deliverable is one self-contained HTML page, not chat text.
+
+1. Write the plan as JSON (shape in the docstring of `scripts/render_plan_html.py`): summary lines, one section per step of the plan with a row per issue (id, link, title, state, priority, size, next step), the unverified list and the approval question.
+2. Render it: `scripts/render_plan_html.py plan.json <Plans folder>/plan-my-cycle-<date>.html`. The `Plans folder` repo-vocabulary key names the folder (gitignored, never committed); with no key, use the session scratchpad. The file stays local either way.
+3. **Local (default):** report the file path. Publishing is not done unless asked.
+4. **With `--publish`, or when the user asks:** hand the file to the `artifact-publishing` dependency (`leo-adapters-claude-artifact`): find an earlier plan for the same cycle by title and update it, else publish new. It is private to the owner; sharing is the person's decision. Report the artifact link and keep the local file.
+
+## 6. Stop for approval
+
+**Read-only on the repo and the tracker.** The one file written is the plan page. No repo file edit, no branch, no worktree, no PR, no tracker write (no status or cycle change), no comment. Present the plan (path, and the artifact link when published), then ask the user (ask-user, recommended option first) to approve it, change the scope or reorder it. Implementation starts only from the user's approval of the plan, one item at a time under the repo's own rules.
 
 ## Chat output
 
-Result first: 📋 how many issues across how many teams (Todo vs In Progress, and how many are test and CI), 🔥 what to do now (test and CI first), ➡️ what moves to the next cycle, ⛔ blocked or needing a decision, ⚠️ unverified, then one approval question.
+Result first: 🌐 the plan page (local path, and the artifact link when published), 📋 how many issues across how many teams (Todo vs In Progress, and how many are test and CI), 🔥 what to do now (test and CI first), ➡️ what moves to the next cycle, ⛔ blocked or needing a decision, ⚠️ unverified, then one approval question.

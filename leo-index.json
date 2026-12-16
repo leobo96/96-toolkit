@@ -102,6 +102,16 @@
       "need": "optional"
     },
     {
+      "alias": "artifact-publishing",
+      "type": "capability",
+      "plugin": "leo-infra-adapters",
+      "module_kind": "library",
+      "target": "leo-adapters-claude-artifact",
+      "target_kind": "skill",
+      "target_path": "plugins/leo-infra-adapters/skills/leo-adapters-claude-artifact/SKILL.md",
+      "need": "optional"
+    },
+    {
       "alias": "authentication",
       "type": "knowledge",
       "plugin": "leo-domain-engineering",
@@ -1613,6 +1623,13 @@
       "plugin": "leo-infra-adapters",
       "kind": "skill",
       "path": "plugins/leo-infra-adapters/skills/leo-adapters-airtable/SKILL.md"
+    },
+    {
+      "name": "leo-adapters-claude-artifact",
+      "description": "Use when a skill has a finished HTML page (a plan, a report) and must publish it as a Claude artifact, update one it published before, or read one back, without naming the tool: the operations, their order and the limits.",
+      "plugin": "leo-infra-adapters",
+      "kind": "skill",
+      "path": "plugins/leo-infra-adapters/skills/leo-adapters-claude-artifact/SKILL.md"
     },
     {
       "name": "leo-adapters-intercom",

@@ -1,7 +1,7 @@
 ---
 name: leo-plan-my-cycle
 description: Use when running the `leo-use-case-plan-my-cycle` skill by command. Alias for that skill — see it for full rules, steps and output.
-argument-hint: "[--team KEY] [--cycle active|next]"
+argument-hint: "[--team KEY] [--cycle active|next] [--publish]"
 disable-model-invocation: true
 capabilities:
   inputs:
