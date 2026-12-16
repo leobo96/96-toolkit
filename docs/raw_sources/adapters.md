@@ -52,3 +52,22 @@ If no adapter is bound (key unset, vendor not listed, plugin not installed), the
 - Agent permissions: roles hold no outside tool. Agents without the browser carry `disallowedTools: mcp__*`; agents that list the browser (`mcp__claude-in-chrome__*`) list no other MCP server, since the deny would block the browser. `leo-manager-entry`'s `tools:` line likewise carries only the browser MCP — adapters are reached through Bash plus the adapter skill's read-only `allowed-tools`, and writes prompt. Test case 36 enforces this shape, including that any future MCP-bound adapter's server appears in `leo-ctpo`'s tools line.
 
 - All current adapters are CLI-first (`linear`, `sentry-cli`, `fin`, `ctx7`, REST scripts in the adapter's `scripts/`); vendor MCP servers can be denied access (Sentry 403), the CLIs use the developer's own login.
+
+---
+
+## Plugin navigation
+
+## Plugin: `leo-infra-adapters`
+
+**9 skill(s):**
+
+- [`leo-adapters-airtable`](skills/leo-adapters-airtable/)
+- [`leo-adapters-claude-artifact`](skills/leo-adapters-claude-artifact/)
+- [`leo-adapters-intercom`](skills/leo-adapters-intercom/)
+- [`leo-adapters-launchdarkly`](skills/leo-adapters-launchdarkly/)
+- [`leo-adapters-linear`](skills/leo-adapters-linear/)
+- [`leo-adapters-posthog`](skills/leo-adapters-posthog/)
+- [`leo-adapters-sentry`](skills/leo-adapters-sentry/)
+- [`leo-adapters-slack`](skills/leo-adapters-slack/)
+- [`leo-adapters-vocabulary`](skills/leo-adapters-vocabulary/)
+

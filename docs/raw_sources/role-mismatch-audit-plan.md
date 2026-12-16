@@ -48,3 +48,27 @@ Produce a mismatch report with proposed fixes (move, rename, split, or leave-as-
 
 ## Verification
 Run `bash tests/run.sh` — only pre-existing failures allowed. No new failures.
+
+---
+
+## Plugin navigation
+
+## Plugin: `leo-domain-qa`
+
+**7 skill(s):**
+
+- [`leo-ci-failure-fixing`](skills/leo-ci-failure-fixing/)
+- [`leo-debug-bug-fix-verification`](skills/leo-debug-bug-fix-verification/)
+- [`leo-journey-walk`](skills/leo-journey-walk/)
+- [`leo-pre-launch-sweep`](skills/leo-pre-launch-sweep/)
+- [`leo-sign-off`](skills/leo-sign-off/)
+- [`leo-test-architecture-rules`](skills/leo-test-architecture-rules/)
+- [`leo-test-suite-audit`](skills/leo-test-suite-audit/)
+
+## Plugin: `leo-domain-security`
+
+**2 skill(s):**
+
+- [`leo-security-pre-launch-sweep`](skills/leo-security-pre-launch-sweep/)
+- [`leo-security-sign-off`](skills/leo-security-sign-off/)
+

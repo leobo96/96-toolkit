@@ -111,3 +111,18 @@ Every worker's own `<plugin>-dependencies` skill states what happens when someth
 3. In `leo-manager-entry`, add the worker to its dependencies table and add each new role word to `registry.md`.
 4. Add the worker to `leo-manager-entry`.
 5. Run `bash tests/run.sh`. The layering test fails if the worker names another worker.
+
+---
+
+## Plugin navigation
+
+## Plugin: `leo-domain-management`
+
+**5 skill(s):**
+
+- [`leo-agent-behavior-rules`](skills/leo-agent-behavior-rules/)
+- [`leo-assign-issue`](skills/leo-assign-issue/)
+- [`leo-composition-root`](skills/leo-composition-root/)
+- [`leo-impersonate-role`](skills/leo-impersonate-role/)
+- [`leo-routing`](skills/leo-routing/)
+

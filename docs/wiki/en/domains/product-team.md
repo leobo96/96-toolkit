@@ -1,26 +1,31 @@
-# Product team
+# Companions and prerequisites
 
-Il team prodotto decide le funzionalità e le costruisce. L'ux-researcher raccoglie i requisiti tramite intervista e li trasforma in una decisione scritta e lavoro sul tracker.
+## Superpowers: recommended companion, with fallback
+The leo plugins work with the `superpowers` plugin but does not require it. Install it for the full workflow: `claude plugin install superpowers@claude-plugins-official`.
 
-```mermaid
-flowchart LR
-    subgraph Flow ["Flusso prodotto — solo requisiti (nessun agente di esecuzione ancora)"]
-        R1[("leo-ux-researcher<br/>intervista<br/>requisiti")]:::step
-    end
+- **Why not a manifest dependency:** `plugin.json` `dependencies` are always hard. A hard dependency would disable the leo plugins whenever `superpowers` is off, and the fallback would never run.
+- **With superpowers:** its skills (brainstorming, writing-plans, TDD, debugging, review, ...) are used, under the user's rules (5-bullet plan and "go" gate, no per-task typecheck, coders never create worktrees, consent only for shared branches).
+- **Without it:** `leo-shared-superpowers-stand-ins` maps each superpowers skill to a stand-in: `leo-product-eng-coder-spec-driven`, `leo-debug-bug-fix-verification`, `leo-agent-behavior-rules`, `leo-git-flow-release`, or a compact section in the fallback skill itself (brainstorm, plan, subagent and inline execution, request and receive review, finish a branch, write a skill).
+- **Adding a leo skill that overlaps a superpowers one:** add a row to the coverage map in `plugins/leo-common/skills/leo-shared-superpowers-stand-ins/SKILL.md`.
 
-    QA[("Gate QA")]:::gate
-    SEC[("Gate sicurezza")]:::gate
-    PLAT[("Gate platform<br/>spedizione")]:::gate]
 
-    R1 -->|PRD + lavoro tracker| QA
-    QA -->|verdetto| SEC
-    SEC -->|verdetto| PLAT
+## Prerequisites
+`scripts/setup/prereqs/manifest.json` lists each util with a content-grep detector. At SessionStart the plugin reports what the repo lacks; when an edit relies on a missing one a PostToolUse gate tells Claude to create it first (once per session per id). The `scripts/setup/leo-setup.py` tool installs from `scripts/setup/prereqs/templates/<id>/` after one confirmation. `scripts/setup/prereqs/INVENTORY.md` documents where to place each, how to implement it, a usage example, and how to verify it.
 
-    classDef step fill:#e3f2fd,stroke:#1565c0,stroke-width:2px
-    classDef gate fill:#ffe0b2,stroke:#ef6c00,stroke-width:2px]
-```
+Per-repo overrides: `.claude/prereqs.json` → `{ "<id>": { "path": "...", "ignore": true } }`.
 
-- l'ux-researcher decide requisiti, PRD e lavoro sul tracker; la revisione ux-researcher valuta i PRD con punteggi P0-P3
-- designer, ingegnere e i loro revisori esistono come ruoli, ma nessun agente esegue il flusso completo
-- i ruoli non si conoscono: citano solo alias di intento e riferiscono solo al tech lead
-- l'entry shell instrada i requisiti a leo-ux-researcher, poi passa l'artefatto a QA, sicurezza e platform
+---
+
+## Plugin navigation
+
+## Plugin: `leo-domain-product-research`
+
+**6 skill(s):**
+
+- [`leo-create-tracker-issue`](skills/leo-create-tracker-issue/)
+- [`leo-email-practices`](skills/leo-email-practices/)
+- [`leo-init-product-context`](skills/leo-init-product-context/)
+- [`leo-plg`](skills/leo-plg/)
+- [`leo-reviewing`](skills/leo-reviewing/)
+- [`leo-site-ui-refresh`](skills/leo-site-ui-refresh/)
+

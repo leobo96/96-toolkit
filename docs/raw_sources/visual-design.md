@@ -31,3 +31,20 @@ The skill writes `design.md` with six sections, in order: surfaces, color, typog
 - `plugins/leo-agentic-visual-designer/skills/leo-visual-design/SKILL.md`
 - `plugins/leo-agentic-visual-designer/agents/leo-visual-designer-visual-design-builder.md`
 - `plugins/leo-agentic-visual-designer/agents/leo-visual-designer-visual-design-reviewer.md`
+
+---
+
+## Plugin navigation
+
+## Plugin: `leo-domain-visual`
+
+**7 skill(s):**
+
+- [`leo-color-rules`](skills/leo-color-rules/)
+- [`leo-foundations-rules`](skills/leo-foundations-rules/)
+- [`leo-slide-design-rules`](skills/leo-slide-design-rules/)
+- [`leo-typography-rules`](skills/leo-typography-rules/)
+- [`leo-visual-critique-review`](skills/leo-visual-critique-review/)
+- [`leo-visual-design`](skills/leo-visual-design/)
+- [`leo-web-design-rules`](skills/leo-web-design-rules/)
+

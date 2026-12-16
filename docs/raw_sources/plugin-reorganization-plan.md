@@ -123,3 +123,19 @@ Run `bash tests/run.sh` — only pre-existing failures allowed (`leo-coder-build
 - [x] No duplication — each skill in exactly one plugin
 - [x] Reviewer checks conventions are respected (leo-eng-reviewer: convention audit + frontend load speed; leo-ui-designer-reviewer: leo-ui-designer critique)
 - [x] PM and leo-head-of-product impersonate all product roles
+
+---
+
+## Plugin navigation
+
+## Plugin: `leo-domain-product-research`
+
+**6 skill(s):**
+
+- [`leo-create-tracker-issue`](skills/leo-create-tracker-issue/)
+- [`leo-email-practices`](skills/leo-email-practices/)
+- [`leo-init-product-context`](skills/leo-init-product-context/)
+- [`leo-plg`](skills/leo-plg/)
+- [`leo-reviewing`](skills/leo-reviewing/)
+- [`leo-site-ui-refresh`](skills/leo-site-ui-refresh/)
+

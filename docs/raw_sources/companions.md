@@ -13,3 +13,19 @@ The leo plugins work with the `superpowers` plugin but does not require it. Inst
 `scripts/setup/prereqs/manifest.json` lists each util with a content-grep detector. At SessionStart the plugin reports what the repo lacks; when an edit relies on a missing one a PostToolUse gate tells Claude to create it first (once per session per id). The `scripts/setup/leo-setup.py` tool installs from `scripts/setup/prereqs/templates/<id>/` after one confirmation. `scripts/setup/prereqs/INVENTORY.md` documents where to place each, how to implement it, a usage example, and how to verify it.
 
 Per-repo overrides: `.claude/prereqs.json` → `{ "<id>": { "path": "...", "ignore": true } }`.
+
+---
+
+## Plugin navigation
+
+## Plugin: `leo-domain-product-research`
+
+**6 skill(s):**
+
+- [`leo-create-tracker-issue`](skills/leo-create-tracker-issue/)
+- [`leo-email-practices`](skills/leo-email-practices/)
+- [`leo-init-product-context`](skills/leo-init-product-context/)
+- [`leo-plg`](skills/leo-plg/)
+- [`leo-reviewing`](skills/leo-reviewing/)
+- [`leo-site-ui-refresh`](skills/leo-site-ui-refresh/)
+

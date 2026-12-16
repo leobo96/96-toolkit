@@ -164,3 +164,21 @@ Mapping each flowchart use-case step to the skill that covers it, and identifyin
 ---
 
 *Generated from `docs/raw_sources/use-case-flowchart.workflow.json` (archify-validated) against skills in `plugins/*/skills/*/SKILL.md`. All 51 first-party skills reviewed.*
+
+---
+
+## Plugin navigation
+
+## Plugin: `leo-domain-dev-ex`
+
+**8 skill(s):**
+
+- [`leo-analytics-tracking-audit`](skills/leo-analytics-tracking-audit/)
+- [`leo-command-to-skill-alias`](skills/leo-command-to-skill-alias/)
+- [`leo-cut-text`](skills/leo-cut-text/)
+- [`leo-domain-dev-ex-add-skills-to-organization`](skills/leo-domain-dev-ex-add-skills-to-organization/)
+- [`leo-domain-dev-ex-declutter-cleanup`](skills/leo-domain-dev-ex-declutter-cleanup/)
+- [`leo-domain-dev-ex-find-enforcement-opportunities`](skills/leo-domain-dev-ex-find-enforcement-opportunities/)
+- [`leo-domain-dev-ex-session-prompt-audit`](skills/leo-domain-dev-ex-session-prompt-audit/)
+- [`leo-monorepo-health-check`](skills/leo-monorepo-health-check/)
+

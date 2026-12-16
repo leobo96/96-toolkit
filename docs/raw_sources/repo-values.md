@@ -20,3 +20,9 @@ What a repo that used to carry its own overlay now states in its CLAUDE.md:
 - **Analytics:** PostHog (keys in .env; the dev server returns 500 without them)
 - **Worktrees folder:** .claude/worktrees (copy .env and .env.local into a new worktree, then install)
 ```
+
+---
+
+## Plugin navigation
+
+

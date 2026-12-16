@@ -23,3 +23,20 @@ Design trio, pre-PR quartet, git trio, plan-fixes/umbrella-fixes, test skills: d
 
 ## Estimate
 About 1 hour per sub-PR; items 1 to 3 are tier S/M, item 4 depends on what the generator already covers.
+
+---
+
+## Plugin navigation
+
+## Plugin: `leo-domain-platform`
+
+**7 skill(s):**
+
+- [`leo-git-flow-release`](skills/leo-git-flow-release/)
+- [`leo-merge-gate`](skills/leo-merge-gate/)
+- [`leo-persisted-schema-migration`](skills/leo-persisted-schema-migration/)
+- [`leo-pr-hygiene-gate`](skills/leo-pr-hygiene-gate/)
+- [`leo-preflight-checks`](skills/leo-preflight-checks/)
+- [`leo-satellite-app-linking`](skills/leo-satellite-app-linking/)
+- [`leo-sst-stage-ops`](skills/leo-sst-stage-ops/)
+

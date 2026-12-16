@@ -1,18 +1,42 @@
-# Platform and release
+# Plan (refreshed against origin/main 5593f75): remaining restructure
 
-Il release manager gestisce tutto ciò che sta tra "il codice è revisionato" e "esegue in produzione": gate della PR, verdetti di merge, spedizione, promozione tra rami longevi, back-port, rebase e operazioni di stage.
+Supersedes the earlier plugin/ subfolder plan.
 
-```mermaid
-flowchart TD
-    PR["PR pronta"] --> HYGIENE["Gate igiene"]
-    HYGIENE --> GATE{"Merge gate"}
-    GATE -->|auto-merge| SHIP["Spedisci: squash-merge, pulizia"]
-    GATE -->|revisione umana o stop| HUMAN["Chiedi alla persona indicata"]
-    SHIP --> BACKPORT["Back-port su integrazione"]
-    SHIP --> PROMOTE["Bozza PR di promozione"]
-```
+## Already done on main
+- #29 split Plannix skills into the `leo-plannix` plugin (`./plannix`, depends on `leo`).
+- #30 removed remaining Plannix examples from generic skills.
 
-- dodici competenze chiamate `leo-platform-` più il lavoro: preflight, gate igiene, merge gate, hotfix, ship, promote, backport, retarget branch, release git flow, migrazione schema persistente, operazioni stage SST, collegamento app satellitare
-- legge il modello di ramo del repo dal vocabolario (ramo base, integrazione, release), così le stesse competenze servono un repo con flusso di staging e uno con solo `master`
-- QA e sicurezza firmano prima della spedizione per i cambiamenti di livello M e L
-- il merge gate dà il verdetto: auto-merge, revisione umana o stop
+## Dropped: moving evals out of the payload
+`claude plugin eval` looks for evals in a directory below the plugin (`--eval-dir`, default `evals/`) and writes results to `<plugin>/<dir>/results/`. First-party tooling assumes evals live inside the plugin. Evals are never loaded into context, so the cost is install size only (about 5MB of disk). Not worth fighting the tool. Revisit only if install size becomes a real problem.
+
+## Remaining (all small, independent sub-PRs)
+1. Merge `leo-product-eng-scaffold-backend-module` and `leo-new-es-module` into one generator skill with an argument (shared template, different generators). Update their evals.
+2. Fold `leo-ci-wait` into `leo-ci-failure-fixing` (1KB, same CI-watching domain). Update its evals and cross-references.
+3. `leo-agentic-manager-product-design-reviewer-critique-review`: consolidate `reference/` (6 files) and `references/` (9 files) into one folder; fix links.
+4. Generate `ENFORCEMENT.md` and keep `INVENTORY.md` from the scripts instead of by hand (the enforcement map script already exists).
+
+## Not doing (verified by reading bodies)
+Design trio, pre-PR quartet, git trio, plan-fixes/umbrella-fixes, test skills: distinct triggers or shared building blocks.
+
+## Tests
+`tests/run.sh` green after each sub-PR (it checks frontmatter, agent preloads and README listings); grep every renamed skill name across the repo; run the affected evals.
+
+## Estimate
+About 1 hour per sub-PR; items 1 to 3 are tier S/M, item 4 depends on what the generator already covers.
+
+---
+
+## Plugin navigation
+
+## Plugin: `leo-domain-platform`
+
+**7 skill(s):**
+
+- [`leo-git-flow-release`](skills/leo-git-flow-release/)
+- [`leo-merge-gate`](skills/leo-merge-gate/)
+- [`leo-persisted-schema-migration`](skills/leo-persisted-schema-migration/)
+- [`leo-pr-hygiene-gate`](skills/leo-pr-hygiene-gate/)
+- [`leo-preflight-checks`](skills/leo-preflight-checks/)
+- [`leo-satellite-app-linking`](skills/leo-satellite-app-linking/)
+- [`leo-sst-stage-ops`](skills/leo-sst-stage-ops/)
+
