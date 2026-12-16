@@ -4,8 +4,8 @@
   "status": "current",
   "command": "deliver",
   "type": "workflow",
-  "input": "/Users/leobo/Desktop/Repos/leo-agent-plugins/docs/raw_sources/use-case-flowchart/use-case-flowchart.workflow.json",
-  "output": "/Users/leobo/Desktop/Repos/leo-agent-plugins/docs/raw_sources/use-case-flowchart/use-case-flowchart.html",
+  "input": "/Users/leobo/Desktop/Repos/96-toolkit/docs/raw_sources/use-case-flowchart/use-case-flowchart.workflow.json",
+  "output": "/Users/leobo/Desktop/Repos/96-toolkit/docs/raw_sources/use-case-flowchart/use-case-flowchart.html",
   "specification": {
     "sha256": "2d5d57333040581833113fc6fe03efcc34ae457bd90ec5393fc61c65453a8d51",
     "bytes": 7306

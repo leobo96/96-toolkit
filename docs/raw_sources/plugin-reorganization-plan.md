@@ -1,107 +1,107 @@
-> **Superseded (historical):** written before the 13-plugin layout (`leo-registry`, `leo-shared`, `leo-ctpo` and others). Plugin names below may be old; see ARCHITECTURE.md and `plugins/leo-registry/skills/leo-registry/references/modules.md` for the current state.
+> **Superseded (historical):** written before the 13-plugin layout (`registry`, `shared`, `ctpo` and others). Plugin names below may be old; see ARCHITECTURE.md and `plugins/registry/skills/registry/references/modules.md` for the current state.
 
 # Plugin Reorganization Plan — Role-Based Structure
 
 ## Goal
 
-Reorganize `leo-agent-plugins` into plugins that mirror real company roles. Every skill carries the name of its plugin (`leo-[plugin]-[skill]`; product skills prefixed `leo-product-[role]-`), lives in exactly one plugin, and there are no symlinks or duplicates. Reviewer roles (leo-eng-reviewer, leo-ui-designer-reviewer) check that conventions are respected; PM and leo-head-of-product impersonate all roles.
+Reorganize `96-toolkit` into plugins that mirror real company roles. Every skill carries the name of its plugin (`[plugin]-[skill]`; product skills prefixed `product-[role]-`), lives in exactly one plugin, and there are no symlinks or duplicates. Reviewer roles (eng-reviewer, ui-designer-reviewer) check that conventions are respected; PM and head-of-product impersonate all roles.
 
 ## Plugin directory structure
 
 | Plugin | Real-world role | Folder |
 |---|---|---|
-| leo-product | Product team (separate agents; PM impersonates all) | `plugins/leo-agentic-manager-product/` |
-| leo-qa | Independent QA | `plugins/leo-agentic-qa/` |
-| leo-platform | Platform / DevOps (release manager: promotion to prod, ship PRs, CI/CD) | `plugins/leo-agentic-platform/` |
-| leo-dev-ex | DevEx | `plugins/leo-domain-dev-ex/` |
-| leo-prod-ops | Product Ops / SRE | `plugins/leo-application/` |
-| leo-ctpo | Tech Lead / EM (org-wide orchestrator) | `plugins/leo-ctpo/` |
-| leo-soft-skills | Soft skills (outside role hierarchy, every agent relies on them) | `plugins/leo-soft-skills/` |
-|| leo-constitution | Cross-cutting infrastructure | `plugins/leo-constitution/` |
-||| leo-librarian | Librarian (docs governance: raw_sources as source of truth, wiki curation reads from raw_sources) | `plugins/leo-agentic-librarian/` |
-||| leo-admin-commands | User-only commands (`disable-model-invocation: true`) | `plugins/leo-admin-commands/` |
+| product | Product team (separate agents; PM impersonates all) | `plugins/agentic-manager-product/` |
+| qa | Independent QA | `plugins/agentic-qa/` |
+| platform | Platform / DevOps (release manager: promotion to prod, ship PRs, CI/CD) | `plugins/agentic-platform/` |
+| dev-ex | DevEx | `plugins/dev-ex/` |
+| prod-ops | Product Ops / SRE | `plugins/application/` |
+| ctpo | Tech Lead / EM (org-wide orchestrator) | `plugins/ctpo/` |
+| soft-skills | Soft skills (outside role hierarchy, every agent relies on them) | `plugins/soft-skills/` |
+|| constitution | Cross-cutting infrastructure | `plugins/constitution/` |
+||| librarian | Librarian (docs governance: raw_sources as source of truth, wiki curation reads from raw_sources) | `plugins/agentic-librarian/` |
+||| admin-commands | User-only commands (`disable-model-invocation: true`) | `plugins/admin-commands/` |
 
-Deleted or emptied: `leo-orchestrator-review`, `leo-orchestrator-plan` (replaced by `leo-ctpo`), `leo-product-code`, `leo-product-ideate`, `leo-product-design-ui`.
+Deleted or emptied: `orchestrator-review`, `orchestrator-plan` (replaced by `ctpo`), `product-code`, `product-ideate`, `product-design-ui`.
 
-## Roles inside leo-product
+## Roles inside product
 
 | Role | Agent file |
 |---|---|
-| leo-ux-researcher | `plugins/leo-agentic-manager-product/agents/leo-ux-researcher.md` |
-| leo-ui-designer | `plugins/leo-agentic-manager-product/agents/leo-ui-designer.md` |
-| leo-ui-designer-reviewer | `plugins/leo-agentic-manager-product/agents/leo-ui-designer-reviewer.md` |
-| leo-eng | `plugins/leo-agentic-manager-product/agents/leo-eng.md` |
-| leo-eng-reviewer | `plugins/leo-agentic-manager-product/agents/leo-eng-reviewer.md` |
-| leo-head-of-product | `plugins/leo-agentic-manager-product/agents/leo-head-of-product.md` (impersonates leo-ux-researcher, leo-ui-designer, leo-ui-designer-reviewer, leo-eng, leo-eng-reviewer) |
+| ux-researcher | `plugins/agentic-manager-product/agents/ux-researcher.md` |
+| ui-designer | `plugins/agentic-manager-product/agents/ui-designer.md` |
+| ui-designer-reviewer | `plugins/agentic-manager-product/agents/ui-designer-reviewer.md` |
+| eng | `plugins/agentic-manager-product/agents/eng.md` |
+| eng-reviewer | `plugins/agentic-manager-product/agents/eng-reviewer.md` |
+| head-of-product | `plugins/agentic-manager-product/agents/head-of-product.md` (impersonates ux-researcher, ui-designer, ui-designer-reviewer, eng, eng-reviewer) |
 
 ## Skill rename mapping
 
 | From | To |
 |---|---|
-| leo-product-idea-to-prd | leo-product-ux-research-idea-to-prd |
-| leo-use-case-prd-to-tracker-work | leo-product-ux-research-prd-to-tracker-work |
-| leo-create-tracker-issue | leo-product-ux-research-create-tracker-issue |
-| leo-leo-design-canvas-spec | leo-agentic-manager-product-design-canvas-spec |
-| leo-ui-motion-rules | leo-agentic-manager-product-design-ui-motion-rules |
-| leo-ui-prototype-leo-design | leo-agentic-manager-product-design-ui-prototype-design |
-| leo-user-journey-flow-leo-design | leo-agentic-manager-product-design-user-journey-flow-design |
-| leo-ux-rules | leo-agentic-manager-product-design-ux-rules |
-| leo-leo-design-critique-review | leo-agentic-manager-product-design-reviewer-critique-review |
-| leo-coder-spec-driven | leo-product-eng-coder-spec-driven |
-| leo-ddd-cqrs-backend | leo-product-eng-ddd-cqrs-backend |
-| leo-serverless-backend | leo-product-eng-serverless-backend |
-| leo-frontend-api-layer | leo-product-eng-frontend-api-layer |
-| leo-react-component-rules | leo-product-eng-react-component-rules |
-| leo-app-routing-rules | leo-product-eng-app-routing-rules |
-| leo-typescript-rules | leo-product-eng-typescript-rules |
-| leo-zod-schema-rules | leo-product-eng-zod-schema-rules |
-| leo-coding-principles | leo-product-eng-coding-principles |
-| leo-scaffold-backend-module | leo-product-eng-scaffold-backend-module |
-| leo-extract-components | leo-product-eng-extract-components |
-| leo-satellite-app-handoff | leo-satellite-app-linking |
-| leo-ci-failure-fixing | leo-ci-failure-fixing |
-| leo-preflight-checks | leo-preflight-checks |
-| leo-pr-hygiene-gate | leo-pr-hygiene-gate |
-| leo-convention-audit | leo-product-eng-reviewer-convention-audit |
-| leo-frontend-load-speed | leo-product-eng-reviewer-frontend-load-speed |
-| leo-debug-bug-fix-verification | leo-debug-bug-fix-verification |
-| leo-test-architecture-rules | leo-test-architecture-rules |
-| leo-test-suite-audit | leo-test-suite-audit |
-| leo-ship | leo-ship |
-| leo-promote | leo-promote |
-| leo-git-flow-release | leo-git-flow-release |
-| leo-backport | leo-backport |
-| leo-retarget-branch | leo-retarget-branch |
-| leo-persisted-schema-migration | leo-persisted-schema-migration |
-| leo-sst-stage-ops | leo-sst-stage-ops |
-| leo-add-rule | leo-domain-dev-ex-add-skills-to-organization |
-| leo-find-enforcement-opportunities | leo-domain-dev-ex-find-enforcement-opportunities |
-| leo-add-skills-to-organization | leo-domain-dev-ex-add-skills-to-organization |
-| leo-session-prompt-audit | leo-domain-dev-ex-session-prompt-audit |
-| leo-monorepo-health-check | leo-monorepo-health-check |
-| leo-domain-dev-ex-declutter-cleanup | leo-domain-dev-ex-declutter-cleanup |
-| leo-analytics-tracking-audit | leo-analytics-tracking-audit |
-| leo-hotfix | leo-hotfix |
-| leo-use-case-prod-error-triage | leo-use-case-prod-error-triage |
-| leo-use-case-nonprod-error-triage | leo-use-case-nonprod-error-triage |
-| leo-triage-dependabot | leo-use-case-triage-dependabot |
-| leo-use-case-write-support-articles | leo-use-case-write-support-articles |
-| leo-orchestrator-playbook-steps | leo-ctpo-manager-playbook |
-| leo-orchestrator-sync-personal | leo-ctpo-manager-onboard |
-| leo-skill-policy-exec-refactor | leo-dev-ex-skill-policy-exec-refactor |
-| leo-soft-skills-repo-concepts | leo-constitution |
-| leo-agent-behavior-rules | leo-constitution-agent-behavior-rules |
-| leo-engineer-roles | leo-constitution-engineer-roles |
-| leo-superpowers-stand-ins | leo-constitution-superpowers-stand-ins |
+| product-idea-to-prd | product-ux-research-idea-to-prd |
+| use-case-prd-to-tracker-work | product-ux-research-prd-to-tracker-work |
+| create-tracker-issue | product-ux-research-create-tracker-issue |
+| design-canvas-spec | agentic-manager-product-design-canvas-spec |
+| ui-motion-rules | agentic-manager-product-design-ui-motion-rules |
+| ui-prototype-design | agentic-manager-product-design-ui-prototype-design |
+| user-journey-flow-design | agentic-manager-product-design-user-journey-flow-design |
+| ux-rules | agentic-manager-product-design-ux-rules |
+| design-critique-review | agentic-manager-product-design-reviewer-critique-review |
+| coder-spec-driven | product-eng-coder-spec-driven |
+| ddd-cqrs-backend | product-eng-ddd-cqrs-backend |
+| serverless-backend | product-eng-serverless-backend |
+| frontend-api-layer | product-eng-frontend-api-layer |
+| react-component-rules | product-eng-react-component-rules |
+| app-routing-rules | product-eng-app-routing-rules |
+| typescript-rules | product-eng-typescript-rules |
+| zod-schema-rules | product-eng-zod-schema-rules |
+| coding-principles | product-eng-coding-principles |
+| scaffold-backend-module | product-eng-scaffold-backend-module |
+| extract-components | product-eng-extract-components |
+| satellite-app-handoff | satellite-app-linking |
+| ci-failure-fixing | ci-failure-fixing |
+| preflight-checks | preflight-checks |
+| pr-hygiene-gate | pr-hygiene-gate |
+| convention-audit | product-eng-reviewer-convention-audit |
+| frontend-load-speed | product-eng-reviewer-frontend-load-speed |
+| debug-bug-fix-verification | debug-bug-fix-verification |
+| test-architecture-rules | test-architecture-rules |
+| test-suite-audit | test-suite-audit |
+| ship | ship |
+| promote | promote |
+| git-flow-release | git-flow-release |
+| backport | backport |
+| retarget-branch | retarget-branch |
+| persisted-schema-migration | persisted-schema-migration |
+| sst-stage-ops | sst-stage-ops |
+| add-rule | domain-dev-ex-add-skills-to-organization |
+| find-enforcement-opportunities | domain-dev-ex-find-enforcement-opportunities |
+| add-skills-to-organization | domain-dev-ex-add-skills-to-organization |
+| session-prompt-audit | domain-dev-ex-session-prompt-audit |
+| monorepo-health-check | monorepo-health-check |
+| domain-dev-ex-declutter-cleanup | domain-dev-ex-declutter-cleanup |
+| analytics-tracking-audit | analytics-tracking-audit |
+| hotfix | hotfix |
+| use-case-prod-error-triage | use-case-prod-error-triage |
+| use-case-nonprod-error-triage | use-case-nonprod-error-triage |
+| triage-dependabot | use-case-triage-dependabot |
+| use-case-write-support-articles | use-case-write-support-articles |
+| orchestrator-playbook-steps | ctpo-manager-playbook |
+| orchestrator-sync-personal | ctpo-manager-onboard |
+| skill-policy-exec-refactor | dev-ex-skill-policy-exec-refactor |
+| soft-skills-repo-concepts | constitution |
+| agent-behavior-rules | constitution-agent-behavior-rules |
+| engineer-roles | constitution-engineer-roles |
+| superpowers-stand-ins | constitution-superpowers-stand-ins |
 
-`leo-command-to-skill-alias` stays in `leo-dev-ex` (not renamed).
+`command-to-skill-alias` stays in `dev-ex` (not renamed).
 
 ## What to touch per skill rename
 
 1. `git mv` the skill directory to its new name.
 2. Patch `SKILL.md` frontmatter `name:` field to the new name.
 3. Patch `description:` line to reflect the new plugin/role.
-4. Update all internal references to the old skill name (`references/`, alias files under `plugins/leo-admin-commands/commands/`, agent files that reference the skill).
+4. Update all internal references to the old skill name (`references/`, alias files under `plugins/admin-commands/commands/`, agent files that reference the skill).
 
 ## Global files updated
 
@@ -110,32 +110,32 @@ Deleted or emptied: `leo-orchestrator-review`, `leo-orchestrator-plan` (replaced
 - `tests/lib.sh` — `SKILL_PLUGINS` array
 - `docs/raw_sources/plugin-reorganization-plan.md` — this file (skill → plugin mapping table)
 - `docs/raw_sources/skills.md` — skill phase groups and role annotations; every skill name listed
-- Agent files — `plugins/leo-ctpo/agents/leo-ctpo.md` (was `leo-orchestrator-plan.md`), new `plugins/leo-agentic-manager-product/agents/{leo-ux-researcher,leo-ui-designer,leo-ui-designer-reviewer,leo-eng,leo-eng-reviewer,leo-head-of-product}.md`
-- Shared-command alias files under `plugins/leo-admin-commands/commands/`
+- Agent files — `plugins/ctpo/agents/ctpo.md` (was `orchestrator-plan.md`), new `plugins/agentic-manager-product/agents/{ux-researcher,ui-designer,ui-designer-reviewer,eng,eng-reviewer,head-of-product}.md`
+- Shared-command alias files under `plugins/admin-commands/commands/`
 
 ## Verification
 
-Run `bash tests/run.sh` — only pre-existing failures allowed (`leo-coder-build` name mismatch, `BIOME` unbound). No new failures.
+Run `bash tests/run.sh` — only pre-existing failures allowed (`coder-build` name mismatch, `BIOME` unbound). No new failures.
 
 ## Constraint verification
 
 - [x] No symlinks
 - [x] No duplication — each skill in exactly one plugin
-- [x] Reviewer checks conventions are respected (leo-eng-reviewer: convention audit + frontend load speed; leo-ui-designer-reviewer: leo-ui-designer critique)
-- [x] PM and leo-head-of-product impersonate all product roles
+- [x] Reviewer checks conventions are respected (eng-reviewer: convention audit + frontend load speed; ui-designer-reviewer: ui-designer critique)
+- [x] PM and head-of-product impersonate all product roles
 
 ---
 
 ## Plugin navigation
 
-## Plugin: `leo-domain-product-research`
+## Plugin: `product-research`
 
 **6 skill(s):**
 
-- [`leo-create-tracker-issue`](skills/leo-create-tracker-issue/)
-- [`leo-email-practices`](skills/leo-email-practices/)
-- [`leo-init-product-context`](skills/leo-init-product-context/)
-- [`leo-plg`](skills/leo-plg/)
-- [`leo-reviewing`](skills/leo-reviewing/)
-- [`leo-site-ui-refresh`](skills/leo-site-ui-refresh/)
+- [`create-tracker-issue`](skills/create-tracker-issue/)
+- [`email-practices`](skills/email-practices/)
+- [`init-product-context`](skills/init-product-context/)
+- [`plg`](skills/plg/)
+- [`reviewing`](skills/reviewing/)
+- [`site-ui-refresh`](skills/site-ui-refresh/)
 
