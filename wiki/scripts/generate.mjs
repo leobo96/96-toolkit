@@ -1,0 +1,459 @@
+// Generation step: every wiki datum is DERIVED at build time from the repo
+// registry, never hand-copied. Sources:
+//   ../.claude-plugin/marketplace.json  plugins, displayName, version, paid?
+//   ../index.json                       skills, agents, aliases, module kinds
+//   ../plugins/**/SKILL.md, agents/*.md frontmatter + body (brief/report)
+//   ../docs/wiki/en/concepts/skills-by-intent.md   intent phrases for search
+//   ../scripts/renames.tsv              old leo-* names -> redirect shim map
+//   content/                            curated judgement ONLY (concepts,
+//                                       start, one-line plugin notes)
+// Outputs (gitignored except vercel.json):
+//   src/generated/data.json     core data imported by routes
+//   src/generated/bodies/*.json skill/agent bodies, lazy-loaded per page
+//   src/generated/pages.json    explicit prerender page list (no base prefix)
+//   public/search-index.json    client-side search index (lazy fetch)
+//   public/redirects.json       hash-redirect shim map (lazy fetch)
+//   vercel.json                 documented Vercel option, redirects generated
+//
+// Public-skill rule (fixed here, on the data): a skill is public iff its
+// owning plugin is neither `souls` (composition layers, shown on the agent
+// page) nor `admin` (owner-only). Alias/symlink entries are not skills and
+// never enter index.json as separate rows except admin command aliases,
+// which the admin exclusion already removes. Arithmetic at generation time
+// is printed and asserted in scripts/verify.mjs:
+//   173 index rows - 20 souls - 24 admin = 129 public, all names unique
+//   (the 5 duplicated names in index.json all involve an admin row).
+import { existsSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs'
+import { dirname, join } from 'node:path'
+import { fileURLToPath } from 'node:url'
+
+const here = dirname(fileURLToPath(import.meta.url))
+const wiki = join(here, '..')
+const repo = join(wiki, '..')
+const read = (p) => readFileSync(p, 'utf8')
+const readJson = (p) => JSON.parse(read(p))
+
+const marketplace = readJson(join(repo, '.claude-plugin/marketplace.json'))
+const index = readJson(join(repo, 'index.json'))
+const moduleKind = Object.fromEntries(index.modules.map((m) => [m.name, m.kind]))
+
+// ---------- tiny frontmatter + markdown (no dependencies) ----------
+function frontmatter(text) {
+  const m = text.match(/^---\n([\s\S]*?)\n---\n?/)
+  if (!m) return { fm: {}, body: text }
+  const fm = {}
+  let listKey = null
+  for (const line of m[1].split('\n')) {
+    const kv = line.match(/^([a-zA-Z-]+):\s*(.*)$/)
+    if (kv) {
+      listKey = kv[2] === '' ? kv[1] : null
+      fm[kv[1]] = kv[2].replace(/^['"]|['"]$/g, '')
+      if (listKey) fm[listKey] = []
+      continue
+    }
+    const item = line.match(/^\s+-\s+(.*)$/)
+    if (item && listKey && Array.isArray(fm[listKey])) {
+      const named = item[1].match(/^name:\s*(.*)$/)
+      fm[listKey].push(named ? named[1] : item[1])
+    }
+  }
+  // capabilities inputs/outputs are nested lists of `- name: x`
+  const cap = (key) => {
+    const seg = m[1].match(new RegExp(`^  ${key}:\\n((?:    .*\\n?)*)`, 'm'))
+    if (!seg) return []
+    return [...seg[1].matchAll(/- name:\s*(\S+)/g)].map((x) => x[1])
+  }
+  fm._inputs = cap('inputs')
+  fm._outputs = cap('outputs')
+  return { fm, body: text.slice(m[0].length) }
+}
+
+const esc = (s) =>
+  s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;')
+function inline(s) {
+  return esc(s)
+    .replace(/`([^`]+)`/g, '<code>$1</code>')
+    .replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>')
+    .replace(/(^|[^*])\*([^*\n]+)\*/g, '$1<em>$2</em>')
+    .replace(/\[([^\]]+)\]\((https?:[^)\s]+)\)/g, '<a href="$2" target="_blank" rel="noreferrer">$1</a>')
+    .replace(/\[([^\]]+)\]\([^)\s]+\)/g, '$1')
+}
+function mdToHtml(md) {
+  const lines = md.replace(/\r/g, '').split('\n')
+  const out = []
+  let i = 0
+  let firstHeadingSkipped = false
+  while (i < lines.length) {
+    const line = lines[i]
+    if (/^```/.test(line)) {
+      const buf = []
+      i++
+      while (i < lines.length && !/^```/.test(lines[i])) buf.push(lines[i++])
+      i++
+      out.push(`<pre><code>${esc(buf.join('\n'))}</code></pre>`)
+      continue
+    }
+    const h = line.match(/^(#{1,4})\s+(.*)$/)
+    if (h) {
+      // The page title is rendered by the route; drop the body's first H1.
+      if (h[1] === '#' && !firstHeadingSkipped) { firstHeadingSkipped = true; i++; continue }
+      const level = Math.min(h[1].length + 1, 4)
+      out.push(`<h${level}>${inline(h[2])}</h${level}>`)
+      i++
+      continue
+    }
+    if (/^\|/.test(line) && /^\|[\s:|-]+\|?$/.test(lines[i + 1] || '')) {
+      const cells = (r) => r.replace(/^\||\|$/g, '').split('|').map((c) => c.trim())
+      const head = cells(line)
+      i += 2
+      const rows = []
+      while (i < lines.length && /^\|/.test(lines[i])) rows.push(cells(lines[i++]))
+      out.push(
+        '<div class="tablewrap"><table><thead><tr>' +
+          head.map((c) => `<th>${inline(c)}</th>`).join('') +
+          '</tr></thead><tbody>' +
+          rows.map((r) => '<tr>' + r.map((c) => `<td>${inline(c)}</td>`).join('') + '</tr>').join('') +
+          '</tbody></table></div>',
+      )
+      continue
+    }
+    if (/^\s*[-*]\s+/.test(line)) {
+      const items = []
+      while (i < lines.length && /^\s*[-*]\s+/.test(lines[i]))
+        items.push(lines[i++].replace(/^\s*[-*]\s+/, ''))
+      out.push('<ul>' + items.map((x) => `<li>${inline(x)}</li>`).join('') + '</ul>')
+      continue
+    }
+    if (/^\s*\d+\.\s+/.test(line)) {
+      const items = []
+      while (i < lines.length && /^\s*\d+\.\s+/.test(lines[i]))
+        items.push(lines[i++].replace(/^\s*\d+\.\s+/, ''))
+      out.push('<ol class="check">' + items.map((x) => `<li>${inline(x)}</li>`).join('') + '</ol>')
+      continue
+    }
+    if (/^>\s?/.test(line)) {
+      const buf = []
+      while (i < lines.length && /^>\s?/.test(lines[i])) buf.push(lines[i++].replace(/^>\s?/, ''))
+      out.push(`<blockquote>${inline(buf.join(' '))}</blockquote>`)
+      continue
+    }
+    if (/^---+$/.test(line.trim()) || line.trim() === '') { i++; continue }
+    const buf = [line]
+    i++
+    while (
+      i < lines.length &&
+      lines[i].trim() !== '' &&
+      !/^(#{1,4}\s|```|\||\s*[-*]\s|\s*\d+\.\s|>\s?)/.test(lines[i])
+    ) buf.push(lines[i++])
+    out.push(`<p>${inline(buf.join(' '))}</p>`)
+  }
+  return out.join('\n')
+}
+
+// ---------- skills: public rule ----------
+const allSkills = index.skills
+const soulSkills = allSkills.filter((s) => s.plugin === 'souls')
+const adminSkills = allSkills.filter((s) => s.plugin === 'admin')
+const publicSkills = allSkills.filter((s) => s.plugin !== 'souls' && s.plugin !== 'admin')
+const publicNames = new Set(publicSkills.map((s) => s.name))
+if (publicNames.size !== publicSkills.length)
+  throw new Error('public skill names are not unique; flat alias would be ambiguous')
+
+// intent phrases from skills-by-intent (index, not prose: IA §4)
+const intents = new Map()
+const intentFile = join(repo, 'docs/wiki/en/concepts/skills-by-intent.md')
+if (existsSync(intentFile)) {
+  for (const line of read(intentFile).split('\n')) {
+    const row = line.match(/^\|\s*([^|]+?)\s*\|\s*([^|]+?)\s*\|/)
+    if (!row || /^-+$/.test(row[1].trim()) || row[1].includes('I want')) continue
+    for (const name of row[2].matchAll(/`([a-z0-9-]+)`/g)) {
+      if (!publicNames.has(name[1])) continue
+      if (!intents.has(name[1])) intents.set(name[1], [])
+      intents.get(name[1]).push(row[1].trim())
+    }
+  }
+}
+// registry aliases are intent names too
+for (const a of index.aliases) {
+  if (!publicNames.has(a.target)) continue
+  if (!intents.has(a.target)) intents.set(a.target, [])
+  intents.get(a.target).push(a.alias)
+}
+
+const bodiesDir = join(wiki, 'src/generated/bodies')
+rmSync(join(wiki, 'src/generated'), { recursive: true, force: true })
+mkdirSync(bodiesDir, { recursive: true })
+
+function skillRecord(s) {
+  const { fm, body } = frontmatter(read(join(repo, s.path)))
+  return {
+    name: s.name,
+    plugin: s.plugin,
+    description: s.description,
+    invocable: fm['user-invocable'] === 'true' ? 'user' : 'agent',
+    argumentHint: fm['argument-hint'] || null,
+    inputs: fm._inputs,
+    outputs: fm._outputs,
+    source: s.path.replace(/\/SKILL\.md$/, ''),
+    intents: intents.get(s.name) || [],
+    _bodyHtml: mdToHtml(body),
+  }
+}
+const skills = publicSkills.map(skillRecord).sort((a, b) => a.name.localeCompare(b.name))
+for (const s of skills)
+  writeFileSync(join(bodiesDir, `skill--${s.plugin}--${s.name}.json`), JSON.stringify({ html: s._bodyHtml }))
+const skillByName = Object.fromEntries(skills.map((s) => [s.name, s]))
+
+// ---------- agents + souls ----------
+const soulByName = Object.fromEntries(soulSkills.map((s) => [s.name, s]))
+function soulsForAgent(agentName) {
+  const names = [`${agentName}-agent-soul`, `${agentName}-soul`].filter((n) => soulByName[n])
+  // The two remaining souls-plugin skills are manager-entry template layers.
+  if (agentName === 'manager-entry')
+    names.push('manager-entry-template-design', 'manager-entry-template-design-reviewer')
+  return names.filter((n) => soulByName[n])
+}
+const agents = index.agents
+  .map((a) => {
+    const { fm } = frontmatter(read(join(repo, a.path)))
+    const preloaded = Array.isArray(fm.skills) ? fm.skills : []
+    const souls = soulsForAgent(a.name).map((n) => {
+      const rec = skillRecord(soulByName[n])
+      return { name: n, description: rec.description, source: rec.source, _bodyHtml: rec._bodyHtml }
+    })
+    return {
+      name: a.name,
+      description: a.description,
+      reportsTo: fm.reports_to || null,
+      canSpawn: fm.can_spawn === 'true',
+      preloaded: preloaded.map((n) => ({
+        name: n,
+        plugin: skillByName[n]?.plugin || null,
+      })),
+      souls: souls.map(({ _bodyHtml, ...rest }) => rest),
+      source: a.path,
+      _soulHtml: souls.map((s) => ({ name: s.name, html: s._bodyHtml })),
+    }
+  })
+  .sort((a, b) => a.name.localeCompare(b.name))
+for (const a of agents)
+  writeFileSync(join(bodiesDir, `agent--${a.name}.json`), JSON.stringify({ souls: a._soulHtml }))
+const agentNames = new Set(agents.map((a) => a.name))
+for (const a of agents) {
+  const candidates = [
+    a.name.replace(/-builder$/, '-reviewer'),
+    a.name.replace(/-reviewer$/, '-builder'),
+    `${a.name}-reviewer`,
+  ]
+  a.pair = candidates.find((c) => c !== a.name && agentNames.has(c)) || null
+  delete a._soulHtml
+}
+const claimedSouls = new Set(agents.flatMap((a) => a.souls.map((s) => s.name)))
+if (claimedSouls.size !== soulSkills.length)
+  throw new Error(`soul mapping incomplete: ${claimedSouls.size}/${soulSkills.length}`)
+
+// ---------- plugins ----------
+const notes = readJson(join(wiki, 'content/en/plugin-notes.json'))
+const guardHooksDir = join(repo, 'plugins/guard/hooks')
+const guardHooks = existsSync(guardHooksDir)
+  ? readdirSync(guardHooksDir, { recursive: true })
+      .filter((f) => String(f).endsWith('.sh'))
+      .map((f) => String(f).split('/').pop().replace(/\.sh$/, ''))
+      .sort()
+  : []
+const gritDir = join(repo, 'plugins/guard/biome-plugins')
+const gritCount = existsSync(gritDir)
+  ? readdirSync(gritDir).filter((f) => f.endsWith('.grit')).length
+  : 0
+
+const plugins = marketplace.plugins
+  .map((p) => {
+    const own = skills.filter((s) => s.plugin === p.name)
+    return {
+      name: p.name,
+      displayName: p.displayName,
+      description: p.description,
+      version: p.version,
+      kind: moduleKind[p.name] || 'library',
+      // Paid is a marketplace datum (IA §6). No plugin declares it yet, so
+      // no listing carries the asterisk; the footnote stays as grammar.
+      paid: p.paid === true,
+      ownerOnly: p.name === 'admin',
+      skillCount: own.length,
+      skills: own.map((s) => s.name),
+      note: notes[p.name]?.why || null,
+      merged: notes[p.name]?.merged || null,
+      source: `plugins/${p.name}`,
+      ...(p.name === 'guard' ? { hooks: guardHooks, gritCount } : {}),
+      ...(p.name === 'admin' ? { ownerPieceCount: adminSkills.length } : {}),
+      ...(p.name === 'souls' ? { agentCount: agents.length, soulCount: soulSkills.length } : {}),
+    }
+  })
+  .sort((a, b) => a.name.localeCompare(b.name))
+plugins.forEach((p, i) => (p.n = String(i + 1).padStart(2, '0')))
+
+// ---------- curated concepts + start ----------
+const conceptDefs = [
+  { slug: 'policy-and-mechanism', title: 'Policy and mechanism', file: 'policy-and-mechanism.md' },
+  { slug: 'repo-vocabulary', title: 'Repo vocabulary', file: 'repo-vocabulary.md' },
+  { slug: 'how-skills-work', title: 'How skills work', file: 'how-skills-work.md' },
+  { slug: 'visual-design', title: 'Visual design', file: 'visual-design.md' },
+]
+const concepts = conceptDefs.map((c, i) => {
+  const md = read(join(wiki, 'content/en/concepts', c.file))
+  const lede = md.split('\n').find((l) => l.trim() && !l.startsWith('#')) || ''
+  return { ...c, n: String(i + 1).padStart(2, '0'), lede: lede.trim(), html: mdToHtml(md) }
+})
+const startEn = mdToHtml(read(join(wiki, 'content/en/start.md')))
+const startIt = mdToHtml(read(join(wiki, 'content/it/start.md')))
+
+const data = {
+  marketplace: marketplace.name,
+  owner: marketplace.owner?.name || 'Leonardo Bonaventura',
+  counts: {
+    plugins: plugins.length,
+    publicSkills: skills.length,
+    agents: agents.length,
+    concepts: concepts.length,
+    indexSkills: allSkills.length,
+    soulSkills: soulSkills.length,
+    adminSkills: adminSkills.length,
+  },
+  plugins,
+  skills: skills.map(({ _bodyHtml, ...rest }) => rest),
+  agents,
+  concepts,
+  oldPluginRenames: marketplace.renames || {},
+  start: { en: startEn, it: startIt },
+}
+writeFileSync(join(wiki, 'src/generated/data.json'), JSON.stringify(data))
+
+// ---------- search index ----------
+const searchIndex = [
+  ...plugins.map((p) => ({
+    type: 'plugin', name: p.name, title: p.displayName, plugin: p.name,
+    text: `${p.displayName} ${p.description} ${p.note || ''}`,
+    path: `plugins/${p.name}/`,
+  })),
+  ...skills.map((s) => ({
+    type: 'skill', name: s.name, title: s.name, plugin: s.plugin,
+    text: `${s.description} ${s.intents.join(' ')}`,
+    path: `plugins/${s.plugin}/skills/${s.name}/`,
+  })),
+  ...agents.map((a) => ({
+    type: 'agent', name: a.name, title: a.name, plugin: 'souls',
+    text: a.description, path: `agents/${a.name}/`,
+  })),
+  ...concepts.map((c) => ({
+    type: 'concept', name: c.slug, title: c.title, plugin: null,
+    text: c.lede, path: `concepts/${c.slug}/`,
+  })),
+]
+mkdirSync(join(wiki, 'public'), { recursive: true })
+writeFileSync(join(wiki, 'public/search-index.json'), JSON.stringify(searchIndex))
+
+// ---------- redirect shim map (old hash URLs) ----------
+// Old public URLs are hash-based (/en/#/skills/leo-....md): no host sees the
+// fragment, so /en/ and /it/ run a client shim over this generated map.
+const renames = read(join(repo, 'scripts/renames.tsv'))
+  .split('\n')
+  .filter((l) => l && !l.startsWith('#'))
+  .map((l) => l.split('\t'))
+  .filter((r) => r.length >= 3)
+const skillTarget = (name) => {
+  if (skillByName[name]) return `plugins/${skillByName[name].plugin}/skills/${name}/`
+  const soulOwner = agents.find((a) => a.souls.some((s) => s.name === name))
+  if (soulOwner) return `agents/${soulOwner.name}/`
+  if (adminSkills.some((s) => s.name === name)) return 'plugins/admin/'
+  return 'skills/'
+}
+const shim = { skills: {}, agents: {}, plugins: {}, pages: {} }
+for (const [kind, oldName, newName] of renames) {
+  if (kind === 'skill' || kind === 'command') shim.skills[oldName] = skillTarget(newName)
+  else if (kind === 'agent') shim.agents[oldName] = agentNames.has(newName) ? `agents/${newName}/` : 'agents/'
+  else if (kind === 'plugin' && plugins.some((p) => p.name === newName))
+    shim.plugins[oldName] = `plugins/${newName}/`
+}
+// Current names also resolve through the shim (old wiki linked them too).
+for (const s of skills) shim.skills[s.name] = `plugins/${s.plugin}/skills/${s.name}/`
+for (const s of soulSkills) shim.skills[s.name] = skillTarget(s.name)
+for (const a of agents) shim.agents[a.name] = `agents/${a.name}/`
+for (const p of plugins) shim.plugins[p.name] = `plugins/${p.name}/`
+// IA §4 merges: domains/ and infrastructure/ are gone as sections.
+Object.assign(shim.pages, {
+  'domains/quality-and-security': 'plugins/qa/',
+  'domains/product-team': 'plugins/product/',
+  'domains/tech-lead-and-routing': 'plugins/management/',
+  'domains/platform-and-release': 'plugins/platform/',
+  'domains/devex': 'plugins/dev-ex/',
+  'domains/docs-and-shared-skills': 'plugins/documentation/',
+  'domains/product-ops': '',
+  'infrastructure/setup-and-prerequisites': 'start/',
+  'infrastructure/guard-hooks': 'plugins/guard/',
+  'infrastructure/lint-and-enforcement': 'concepts/policy-and-mechanism/',
+  'infrastructure/tests-evals-and-releasing': 'start/',
+  'concepts/skills-by-intent': 'skills/',
+  'concepts/skills': 'concepts/how-skills-work/',
+  'concepts/org-model': 'concepts/',
+  'concepts/how-the-repo-evolved': '',
+  'concepts/policy-and-mechanism': 'concepts/policy-and-mechanism/',
+  'concepts/repo-vocabulary': 'concepts/repo-vocabulary/',
+  'concepts/visual-design': 'concepts/visual-design/',
+  README: '',
+})
+writeFileSync(join(wiki, 'public/redirects.json'), JSON.stringify(shim))
+
+// ---------- explicit prerender pages (lang-relative, no base prefix) ----------
+const oldPluginNames = Object.keys(marketplace.renames || {})
+const pages = ['/']
+for (const lang of ['en', 'it']) {
+  pages.push(`/${lang}`, `/${lang}/plugins`, `/${lang}/skills`, `/${lang}/agents`, `/${lang}/concepts`, `/${lang}/start`)
+  for (const p of plugins) pages.push(`/${lang}/plugins/${p.name}`)
+  for (const old of oldPluginNames) pages.push(`/${lang}/plugins/${old}`)
+  for (const s of skills) {
+    pages.push(`/${lang}/plugins/${s.plugin}/skills/${s.name}`)
+    pages.push(`/${lang}/skills/${s.name}`)
+  }
+  for (const a of agents) pages.push(`/${lang}/agents/${a.name}`)
+  for (const c of concepts) pages.push(`/${lang}/concepts/${c.slug}`)
+}
+writeFileSync(join(wiki, 'src/generated/pages.json'), JSON.stringify(pages))
+
+// ---------- vercel.json (documented option; not deployed) ----------
+const vercel = {
+  $schema: 'https://openapi.vercel.sh/vercel.json',
+  framework: null,
+  buildCommand: 'npm run build',
+  outputDirectory: 'dist/client',
+  cleanUrls: true,
+  trailingSlash: true,
+  redirects: [
+    { source: '/', destination: '/en/', permanent: false },
+    ...skills.map((s) => ({
+      source: `/skills/${s.name}`,
+      destination: `/en/plugins/${s.plugin}/skills/${s.name}/`,
+      permanent: true,
+    })),
+    ...Object.entries(marketplace.renames || {}).flatMap(([oldName, newName]) =>
+      ['en', 'it'].map((lang) => ({
+        source: `/${lang}/plugins/${oldName}`,
+        destination: `/${lang}/plugins/${newName}/`,
+        permanent: true,
+      })),
+    ),
+  ],
+  headers: [
+    {
+      source: '/assets/(.*)',
+      headers: [{ key: 'Cache-Control', value: 'public, max-age=31536000, immutable' }],
+    },
+  ],
+}
+writeFileSync(join(wiki, 'vercel.json'), JSON.stringify(vercel, null, 2) + '\n')
+
+console.log(
+  `generated: ${plugins.length} plugins, ${skills.length} public skills ` +
+    `(${allSkills.length} index - ${soulSkills.length} souls - ${adminSkills.length} admin), ` +
+    `${agents.length} agents, ${concepts.length} concepts, ${pages.length} prerender pages, ` +
+    `${searchIndex.length} search entries, ${vercel.redirects.length} vercel redirects`,
+)

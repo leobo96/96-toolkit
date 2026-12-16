@@ -41,7 +41,8 @@ check "capability aliases into role modules target the agent" "$(printf '%s' "$P
 check "every alias target plugin declares its module kind" "$(printf '%s' "$PROBLEMS" | grep -E '^module kind undeclared' | tr '\n' ';')" ""
 # the vocabulary lives in the ports plugin
 check "vocabulary skill lives in the ports plugin" "$(test -d "$SRC/plugins/ports/skills/port-vocabulary" || echo missing)" ""
-check "the old vocabulary skill name is gone" "$(grep -rl 'shared-repo-concepts' "$SRC" --include=* 2>/dev/null | grep -vE '/(CHANGELOG\.md|\.git/|docs/raw_sources/(superpowers|dependency-map|audit-|REORG|plugin-reorg|role-mismatch|skills\.md))' | grep -v 'tests/cases/34-registry.sh' | grep -vE 'scripts/(renames\.tsv|move_skills\.sh)' | tr '\n' ';')" ""
+# wiki/ is excluded: it is a derived app (node_modules, dist, generated data), not registry prose
+check "the old vocabulary skill name is gone" "$(grep -rl 'shared-repo-concepts' "$SRC" --include=* --exclude-dir=wiki 2>/dev/null | grep -vE '/(CHANGELOG\.md|\.git/|docs/raw_sources/(superpowers|dependency-map|audit-|REORG|plugin-reorg|role-mismatch|skills\.md))' | grep -v 'tests/cases/34-registry.sh' | grep -vE 'scripts/(renames\.tsv|move_skills\.sh)' | tr '\n' ';')" ""
 # the independent plugins use no alias and name no other plugin
 for pdir in "$SRC"/plugins/*; do
   pl="$(basename "$pdir")"

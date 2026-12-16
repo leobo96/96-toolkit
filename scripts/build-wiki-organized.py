@@ -15,7 +15,8 @@ WIKI = Path("docs/wiki")
 
 PLUGINS_DIR = Path("plugins")
 
-# Build plugin → skills mapping
+# Build plugin → skills mapping. Symlinked entries under skills/ are
+# command aliases (admin), not skills, so they are excluded.
 def get_plugin_skills():
     mapping = {}
     for plugin_dir in sorted(PLUGINS_DIR.iterdir()):
@@ -23,13 +24,57 @@ def get_plugin_skills():
             continue
         skills_dir = plugin_dir / "skills"
         if skills_dir.is_dir():
-            skills = sorted([d.name for d in skills_dir.iterdir() if d.is_dir()])
+            skills = sorted(
+                d.name for d in skills_dir.iterdir()
+                if d.is_dir() and not d.is_symlink()
+            )
         else:
             skills = []
         mapping[plugin_dir.name] = skills
     return mapping
 
 PLUGIN_SKILLS = get_plugin_skills()
+SKILL_PLUGIN = {
+    skill: plugin for plugin, skills in PLUGIN_SKILLS.items() for skill in skills
+}
+COMMANDS = set()
+commands_dir = PLUGINS_DIR / "admin" / "commands"
+if commands_dir.is_dir():
+    COMMANDS = {d.name for d in commands_dir.iterdir() if d.is_dir()}
+AGENTS = sorted(f.stem for f in (RAW / "agents").glob("*.md"))
+
+# The viewer resolves links root-relative within docs/wiki/<lang>/, so
+# wiki-internal links are written that way (skills/<name>.md) on every
+# page, and repo paths step out of the language folder (../../../).
+def rewrite_links(content):
+    """Point raw-source links at wiki pages or at real repo paths."""
+    def skill_or_command(match):
+        label, kind, name = match.group(1), match.group(2), match.group(3)
+        if kind == "skills" and name in SKILL_PLUGIN:
+            return f"[{label}](skills/{name}.md)"
+        if name in COMMANDS:
+            return f"[{label}](../../../plugins/admin/commands/{name}/)"
+        # Target does not exist in the repo (e.g. the stale init-design
+        # alias): keep the label, drop the dead link.
+        return label
+
+    content = re.sub(
+        r"\[([^\]]+)\]\((skills|commands)/([a-z0-9-]+)/\)",
+        skill_or_command, content,
+    )
+    content = re.sub(
+        r"\]\((plugins/[^)]+)\)", r"](../../../\1)", content,
+    )
+    def bare_page(match):
+        label, name = match.group(1), match.group(2)
+        if name in AGENTS:
+            return f"[{label}](agents/{name}.md)"
+        if name == "skills":
+            return f"[{label}](concepts/skills.md)"
+        return match.group(0)
+
+    content = re.sub(r"\[([^\]]+)\]\(([a-z0-9-]+)\.md\)", bare_page, content)
+    return content
 
 def skill_links(skills, base="skills/"):
     """Generate markdown links for skills."""
@@ -56,7 +101,10 @@ def plugin_section(plugin_name):
 def read_raw(filename):
     path = RAW / filename
     if path.exists():
-        return path.read_text(encoding="utf-8")
+        return rewrite_links(path.read_text(encoding="utf-8"))
+    stub = SKILL_STUBS.get(Path(filename).stem)
+    if stub is not None:
+        return rewrite_links(stub)
     return f"# {filename}\n\nSource not found.\n"
 
 def strip_existing_navigation(content):
@@ -114,6 +162,8 @@ PAGE_MAP = [
     # Infrastructure
     ("adapters.md", "infrastructure/guard-hooks.md", "Guard hooks", ["adapters"]),
     ("settings.md", "infrastructure/tests-evals-and-releasing.md", "Tests, evals & releasing", ["admin"]),
+    ("enforcement.md", "infrastructure/lint-and-enforcement.md", "Lint & enforcement", ["guard"]),
+    ("harness-mapping.md", "infrastructure/setup-and-prerequisites.md", "Setup & prerequisites", ["admin"]),
     ("settings.md", "domains/docs-and-shared-skills.md", "Docs & shared skills", ["documentation"]),
     
     # Plugins - each plugin gets its own page with skill navigation
@@ -138,19 +188,34 @@ PAGE_MAP = [
     ("plugins/common.md", "plugins/common.md", "common", ["common"]),
 ]
 
-# Add skill pages
-skills_raw_dir = RAW / 'skills'
-if skills_raw_dir.exists():
-    for skill_file in sorted(skills_raw_dir.glob('*.md')):
-        skill_name = skill_file.stem
-        # Find which plugin this skill belongs to
-        skill_plugin = None
-        for plugin_name, skills in PLUGIN_SKILLS.items():
-            if skill_name in skills:
-                skill_plugin = plugin_name
-                break
+# Add skill pages: one per real skill. Skills without a raw source page
+# get the same stub shape built from their SKILL.md frontmatter.
+def skill_stub(plugin_name, skill_name):
+    skill_md = PLUGINS_DIR / plugin_name / "skills" / skill_name / "SKILL.md"
+    description = ""
+    if skill_md.exists():
+        text = skill_md.read_text(encoding="utf-8")
+        match = re.search(r"^description:\s*(.+)$", text, flags=re.MULTILINE)
+        if match:
+            description = match.group(1).strip().strip("\"'")
+    return (
+        f"# {skill_name}\n\n{description}\n\n"
+        f"Plugin: `{plugin_name}`\n\n"
+        f"## Source\nLocation: `plugins/{plugin_name}/skills/{skill_name}`\n\n"
+        f"## Capabilities\n\nSee `SKILL.md` frontmatter `capabilities` block "
+        f"for inputs, outputs, preconditions, effects, and eval.\n\n"
+        f"## References\n"
+        f"- [SKILL.md](plugins/{plugin_name}/skills/{skill_name}/SKILL.md)\n"
+    )
+
+SKILL_STUBS = {}
+for plugin_name, skills in PLUGIN_SKILLS.items():
+    for skill_name in skills:
+        if not (RAW / "skills" / f"{skill_name}.md").exists():
+            SKILL_STUBS[skill_name] = skill_stub(plugin_name, skill_name)
         PAGE_MAP.append(
-            (f"skills/{skill_name}.md", f"skills/{skill_name}.md", skill_name, [skill_plugin] if skill_plugin else [])
+            (f"skills/{skill_name}.md", f"skills/{skill_name}.md",
+             skill_name, [plugin_name])
         )
 
 # Add agent pages
@@ -171,7 +236,17 @@ def main():
         pages[wiki_path]["sections"].append((raw_file, title))
         pages[wiki_path]["plugins"].update(plugins)
     
+    expected = set(pages) | {"README.md"}
     for lang in ["en", "it"]:
+        # Remove stale generated pages (e.g. pre-rename leo-*.md);
+        # index.html and JS assets are structure and stay.
+        removed = 0
+        for md_file in sorted((WIKI / lang).rglob("*.md")):
+            if md_file.relative_to(WIKI / lang).as_posix() not in expected:
+                md_file.unlink()
+                removed += 1
+        if removed:
+            print(f"  {lang}: removed {removed} stale page(s)")
         # Write each mapped page
         for wiki_path, page_info in pages.items():
             sections = []
@@ -183,7 +258,7 @@ def main():
             write_wiki_page(lang, wiki_path, page_info["title"], sections, sorted(page_info["plugins"]))
         
         # Write README index
-        readme = """# 96-toolkit
+        readme = """# 96 Toolkit
 
 This wiki explains the **plugins** that make a coding agent work like a small software house.
 
@@ -198,21 +273,21 @@ The wiki is curated from `docs/raw_sources/` and from the skills and agents of t
 """
         for plugin_name in sorted(PLUGIN_SKILLS.keys()):
             skills = PLUGIN_SKILLS[plugin_name]
-            if not skills:
-                continue
             readme += f"### `{plugin_name}` ({len(skills)} skill{'s' if len(skills) != 1 else ''})\n"
-            readme += ""
-            readme += skill_links(skills)
+            if skills:
+                readme += skill_links(skills) + "\n"
+            else:
+                readme += "*(no skills)*\n"
             readme += "\n"
         
         readme += """
 ## Layers
 
-| Layer | Prefix | Purpose |
+| Layer | Plugins | Purpose |
 |---|---|---|
-| Domain | `domain-*` | Core orchestratable skills — atomic capabilities that use cases compose |
+| Domain | `copywriting`, `dev-ex`, `documentation`, `engineering`, `management`, `platform`, `ports`, `product-research`, `product`, `qa`, `security`, `common`, `ui-design`, `visual` | Core orchestratable skills — atomic capabilities that use cases compose |
 | Application | `application` | Use-case workflows that orchestrate domain skills |
-| Infra | `infra-*` | Cross-repo adaptation plumbing — adapters, administration, guard, souls |
+| Infra | `adapters`, `admin`, `guard`, `souls` | Cross-repo adaptation plumbing — adapters, administration, guard, souls |
 
 ## Concepts
 
@@ -234,7 +309,11 @@ The wiki is curated from `docs/raw_sources/` and from the skills and agents of t
 - [Quality & security](domains/quality-and-security.md)
 - [Tech lead & routing](domains/tech-lead-and-routing.md)
 
-- [Tests, evals & releasing](infrastructure/tests-evals-and-releasing.md)
+## Infrastructure
+
+- [Guard hooks](infrastructure/guard-hooks.md)
+- [Lint & enforcement](infrastructure/lint-and-enforcement.md)
+- [Setup & prerequisites](infrastructure/setup-and-prerequisites.md)
 - [Tests, evals & releasing](infrastructure/tests-evals-and-releasing.md)
 
 ## Plugins
@@ -242,19 +321,18 @@ The wiki is curated from `docs/raw_sources/` and from the skills and agents of t
 """
         for plugin_name in sorted(PLUGIN_SKILLS.keys()):
             skills = PLUGIN_SKILLS[plugin_name]
-            if not skills:
-                continue
-            readme += f"- [`{plugin_name}`](plugins/{plugin_name}.md) ({len(skills)} skills)\\n"
+            readme += f"- [`{plugin_name}`](plugins/{plugin_name}.md) ({len(skills)} skills)\n"
 
         readme += """
 ## Skills
 
-- [All skills](skills/)
+Every skill is listed under Plugin navigation above, grouped by plugin.
 
 ## Agents
 
-- [All agents](agents/)
 """
+        for agent_name in AGENTS:
+            readme += f"- [`{agent_name}`](agents/{agent_name}.md)\n"
         
         readme_path = WIKI / lang / "README.md"
         readme_path.write_text(readme, encoding="utf-8")
