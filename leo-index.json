@@ -884,7 +884,7 @@
     },
     {
       "name": "leo-use-case-plan-my-cycle",
-      "description": "Use when asked to list the issues assigned to me in the current cycle (Todo and In Progress, every team) and propose a plan to complete them. Plans test and CI work first. Produces a ranked plan and stops for approval. Never implements.",
+      "description": "Use when asked to list my Todo and In Progress issues in the current cycle and plan them. Tests and CI first, every issue its own row, decisions that unblock them listed. Returns an HTML page (Plan and Decisions tabs) in the repo's design style; stops for approval. Never implements.",
       "plugin": "leo-application",
       "kind": "skill",
       "path": "plugins/leo-application/skills/leo-use-case-plan-my-cycle/SKILL.md"

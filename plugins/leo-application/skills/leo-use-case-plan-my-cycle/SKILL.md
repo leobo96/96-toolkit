@@ -1,6 +1,6 @@
 ---
 name: leo-use-case-plan-my-cycle
-description: Use when asked to list the issues assigned to me in the current cycle (Todo and In Progress, every team) and propose a plan to complete them. Plans test and CI work first. Produces a ranked plan and stops for approval. Never implements.
+description: Use when asked to list my Todo and In Progress issues in the current cycle and plan them. Tests and CI first, every issue its own row, decisions that unblock them listed. Returns an HTML page (Plan and Decisions tabs) in the repo's design style; stops for approval. Never implements.
 argument-hint: "[--team KEY] [--cycle active|next] [--publish]"
 allowed-tools: ''
 user-invocable: false
@@ -37,7 +37,8 @@ capabilities:
   eval:
     pass_criteria:
       - Lists every Todo and In Progress issue of the cycle across all teams
-      - Returns an HTML plan, local by default and published only with --publish
+      - Every fetched issue has its own row, none grouped or left out
+      - Returns an HTML page with a Plan tab and a Decisions tab in the repo's design style, local by default and published only with --publish
       - Ends on a plan awaiting approval, with no repo file edited and no tracker write
     timeout: 120
 ---
@@ -74,16 +75,23 @@ Fit the work to the days left in the cycle (`linear cycle list --team <KEY>` giv
 4. for each item: the next concrete step, its test layer, and the PR shape (test-only draft, fix, data step);
 5. risks and anything unverified.
 
+**Every fetched issue is planned individually.** One row per issue key, each in exactly one section with its own next step. Never a lumped line ("about 20 issues … and others", "the rest go to the next cycle"): an issue moved to the next cycle, blocked or waiting on a decision still gets its row, with the reason. The renderer refuses a plan that leaves an issue out, repeats one or names one that was not fetched.
+
+**Decisions.** Collect every choice the user must make to unblock an issue (an approval, a scope call, who does what, a product or UI question) and write each as a decision card: the question, why it blocks, the issues it unblocks (keys), two to four options, the recommended one marked. One decision may unblock several issues; mark the unblocked rows with the decision id. A product decision (copy, offer, behaviour the customer sees) is never decided by the agent: it is a card with options and a recommendation for the owner to answer. Decisions about engineering and tooling get a recommendation too, and the user still answers.
+
 Plan only describes worktrees, branches and PRs. It opens none.
 
 ## 5. Return the plan as an HTML artifact
 
-The deliverable is one self-contained HTML page, not chat text.
+The deliverable is one self-contained HTML page with two tabs, **Plan** (every issue, in sections) and **Decisions** (the cards), not chat text.
 
-1. Write the plan as JSON (shape in the docstring of `scripts/render_plan_html.py`): summary lines, one section per step of the plan with a row per issue (id, link, title, state, priority, size, next step), the unverified list and the approval question.
-2. Render it: `scripts/render_plan_html.py plan.json <Plans folder>/plan-my-cycle-<date>.html`. The `Plans folder` repo-vocabulary key names the folder (gitignored, never committed); with no key, use the session scratchpad. The file stays local either way.
-3. **Local (default):** report the file path. Publishing is not done unless asked.
-4. **With `--publish`, or when the user asks:** hand the file to the `artifact-publishing` dependency (`leo-adapters-claude-artifact`): find an earlier plan for the same cycle by title and update it, else publish new. It is private to the owner; sharing is the person's decision. Report the artifact link and keep the local file.
+1. Save the fetched issues: `scripts/cycle_issues.py --json > issues.json`. It is the source of truth for the coverage check.
+2. **Follow the host repo's design document.** Look up the `Design system doc` vocabulary key (default `DESIGN.md` at the repo root). Run `scripts/design_theme.py <doc> > theme.json`: it reads the token front matter and, when present, the dark-theme table, and names any role it could not read. Then read the document's rules for internal pages published as artifacts (in Plannix: the "Documents" section) and follow what a script cannot express: layout, type roles, tags, tables, callouts, print. Never invent colours, radii or sizes the document does not define. With no design document, the renderer's neutral default is used and the report says so.
+3. Write the plan as JSON (shape in the docstring of `scripts/render_plan_html.py`): summary, sections of rows (`id`, `size`, `next`, optional `decision`; title, link, state and priority are filled from `issues.json`), `decisions`, the unverified list and the approval question.
+4. Render: `scripts/render_plan_html.py plan.json <Plans folder>/plan-my-cycle-<date>.html --theme theme.json --issues issues.json`. A refusal lists the missing, duplicate, unknown or step-less rows: fix the plan, never bypass the check. The `Plans folder` repo-vocabulary key names the folder (gitignored, never committed); with no key, use the session scratchpad.
+5. **Local (default):** report the file path. Publishing is not done unless asked.
+6. **With `--publish`, or when the user asks:** hand the file to the `artifact-publishing` dependency (`leo-adapters-claude-artifact`): find an earlier plan for the same cycle by title and update it (a new version, same link), else publish new. It is private to the owner; sharing is the person's decision. Report the artifact link and keep the local file.
+7. Look at the page once in a browser when one is available (both tabs, light layout) before reporting it; a layout fault found there is fixed in the renderer, not worked around in one plan.
 
 ## 6. Stop for approval
 
