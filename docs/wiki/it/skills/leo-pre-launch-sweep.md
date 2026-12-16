@@ -40,10 +40,10 @@ See `SKILL.md` frontmatter `capabilities` block for inputs, outputs, preconditio
 
 **7 skill(s):**
 
-- [`leo-ci-failure-fixing`](skills/leo-ci-failure-fixing/)
-- [`leo-debug-bug-fix-verification`](skills/leo-debug-bug-fix-verification/)
-- [`leo-journey-walk`](skills/leo-journey-walk/)
-- [`leo-pre-launch-sweep`](skills/leo-pre-launch-sweep/)
-- [`leo-sign-off`](skills/leo-sign-off/)
-- [`leo-test-architecture-rules`](skills/leo-test-architecture-rules/)
-- [`leo-test-suite-audit`](skills/leo-test-suite-audit/)
+- [`leo-ci-failure-fixing`](skills/leo-ci-failure-fixing.md)
+- [`leo-debug-bug-fix-verification`](skills/leo-debug-bug-fix-verification.md)
+- [`leo-journey-walk`](skills/leo-journey-walk.md)
+- [`leo-pre-launch-sweep`](skills/leo-pre-launch-sweep.md)
+- [`leo-sign-off`](skills/leo-sign-off.md)
+- [`leo-test-architecture-rules`](skills/leo-test-architecture-rules.md)
+- [`leo-test-suite-audit`](skills/leo-test-suite-audit.md)

@@ -35,7 +35,7 @@ def skill_links(skills, base="skills/"):
     """Generate markdown links for skills."""
     lines = []
     for s in skills:
-        lines.append(f"- [`{s}`]({base}{s}/)")
+        lines.append(f"- [`{s}`]({base}{s}.md)")
     return "\n".join(lines)
 
 def plugin_section(plugin_name):

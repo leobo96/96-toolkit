@@ -15,6 +15,6 @@ plugins cannot ship permissions, model or theme. `python3 scripts/setup/leo-inst
 
 **3 skill(s):**
 
-- [`leo-docs-governance`](skills/leo-docs-governance/)
-- [`leo-rebuild-wiki`](skills/leo-rebuild-wiki/)
-- [`leo-wiki-guidelines`](skills/leo-wiki-guidelines/)
+- [`leo-docs-governance`](skills/leo-docs-governance.md)
+- [`leo-rebuild-wiki`](skills/leo-rebuild-wiki.md)
+- [`leo-wiki-guidelines`](skills/leo-wiki-guidelines.md)

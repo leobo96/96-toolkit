@@ -28,13 +28,13 @@ See `SKILL.md` frontmatter `capabilities` block for inputs, outputs, preconditio
 
 **10 skill(s):**
 
-- [`leo-auq`](skills/leo-auq/)
-- [`leo-create-slides-artifact`](skills/leo-create-slides-artifact/)
-- [`leo-decision-artifact`](skills/leo-decision-artifact/)
-- [`leo-dev-servers`](skills/leo-dev-servers/)
-- [`leo-domain-shared-pb`](skills/leo-domain-shared-pb/)
-- [`leo-feature-map`](skills/leo-feature-map/)
-- [`leo-handoff`](skills/leo-handoff/)
-- [`leo-main`](skills/leo-main/)
-- [`leo-whats-next`](skills/leo-whats-next/)
-- [`leo-write-team-messages`](skills/leo-write-team-messages/)
+- [`leo-auq`](skills/leo-auq.md)
+- [`leo-create-slides-artifact`](skills/leo-create-slides-artifact.md)
+- [`leo-decision-artifact`](skills/leo-decision-artifact.md)
+- [`leo-dev-servers`](skills/leo-dev-servers.md)
+- [`leo-domain-shared-pb`](skills/leo-domain-shared-pb.md)
+- [`leo-feature-map`](skills/leo-feature-map.md)
+- [`leo-handoff`](skills/leo-handoff.md)
+- [`leo-main`](skills/leo-main.md)
+- [`leo-whats-next`](skills/leo-whats-next.md)
+- [`leo-write-team-messages`](skills/leo-write-team-messages.md)

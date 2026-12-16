@@ -26,5 +26,5 @@ See `SKILL.md` frontmatter `capabilities` block for inputs, outputs, preconditio
 
 **2 skill(s):**
 
-- [`leo-security-pre-launch-sweep`](skills/leo-security-pre-launch-sweep/)
-- [`leo-security-sign-off`](skills/leo-security-sign-off/)
+- [`leo-security-pre-launch-sweep`](skills/leo-security-pre-launch-sweep.md)
+- [`leo-security-sign-off`](skills/leo-security-sign-off.md)

@@ -26,9 +26,9 @@ See `SKILL.md` frontmatter `capabilities` block for inputs, outputs, preconditio
 
 **6 skill(s):**
 
-- [`leo-port-analytics`](skills/leo-port-analytics/)
-- [`leo-port-error-monitor`](skills/leo-port-error-monitor/)
-- [`leo-port-library-docs`](skills/leo-port-library-docs/)
-- [`leo-port-support-inbox`](skills/leo-port-support-inbox/)
-- [`leo-port-tracker`](skills/leo-port-tracker/)
-- [`leo-port-vocabulary`](skills/leo-port-vocabulary/)
+- [`leo-port-analytics`](skills/leo-port-analytics.md)
+- [`leo-port-error-monitor`](skills/leo-port-error-monitor.md)
+- [`leo-port-library-docs`](skills/leo-port-library-docs.md)
+- [`leo-port-support-inbox`](skills/leo-port-support-inbox.md)
+- [`leo-port-tracker`](skills/leo-port-tracker.md)
+- [`leo-port-vocabulary`](skills/leo-port-vocabulary.md)

@@ -15,5 +15,5 @@ plugins cannot ship permissions, model or theme. `python3 scripts/setup/leo-inst
 
 **2 skill(s):**
 
-- [`leo-curate-wiki`](skills/leo-curate-wiki/)
-- [`leo-preferences`](skills/leo-preferences/)
+- [`leo-curate-wiki`](skills/leo-curate-wiki.md)
+- [`leo-preferences`](skills/leo-preferences.md)

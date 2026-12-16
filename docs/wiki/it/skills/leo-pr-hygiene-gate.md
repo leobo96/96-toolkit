@@ -31,10 +31,10 @@ See `SKILL.md` frontmatter `capabilities` block for inputs, outputs, preconditio
 
 **7 skill(s):**
 
-- [`leo-git-flow-release`](skills/leo-git-flow-release/)
-- [`leo-merge-gate`](skills/leo-merge-gate/)
-- [`leo-persisted-schema-migration`](skills/leo-persisted-schema-migration/)
-- [`leo-pr-hygiene-gate`](skills/leo-pr-hygiene-gate/)
-- [`leo-preflight-checks`](skills/leo-preflight-checks/)
-- [`leo-satellite-app-linking`](skills/leo-satellite-app-linking/)
-- [`leo-sst-stage-ops`](skills/leo-sst-stage-ops/)
+- [`leo-git-flow-release`](skills/leo-git-flow-release.md)
+- [`leo-merge-gate`](skills/leo-merge-gate.md)
+- [`leo-persisted-schema-migration`](skills/leo-persisted-schema-migration.md)
+- [`leo-pr-hygiene-gate`](skills/leo-pr-hygiene-gate.md)
+- [`leo-preflight-checks`](skills/leo-preflight-checks.md)
+- [`leo-satellite-app-linking`](skills/leo-satellite-app-linking.md)
+- [`leo-sst-stage-ops`](skills/leo-sst-stage-ops.md)

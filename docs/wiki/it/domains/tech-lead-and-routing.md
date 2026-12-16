@@ -123,8 +123,8 @@ Every worker's own `<plugin>-dependencies` skill states what happens when someth
 
 **5 skill(s):**
 
-- [`leo-agent-behavior-rules`](skills/leo-agent-behavior-rules/)
-- [`leo-assign-issue`](skills/leo-assign-issue/)
-- [`leo-composition-root`](skills/leo-composition-root/)
-- [`leo-impersonate-role`](skills/leo-impersonate-role/)
-- [`leo-routing`](skills/leo-routing/)
+- [`leo-agent-behavior-rules`](skills/leo-agent-behavior-rules.md)
+- [`leo-assign-issue`](skills/leo-assign-issue.md)
+- [`leo-composition-root`](skills/leo-composition-root.md)
+- [`leo-impersonate-role`](skills/leo-impersonate-role.md)
+- [`leo-routing`](skills/leo-routing.md)

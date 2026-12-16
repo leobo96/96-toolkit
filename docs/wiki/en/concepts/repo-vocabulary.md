@@ -43,5 +43,5 @@ Files that legitimately name the Claude names are listed in `tests/allowlist-cla
 
 **2 skill(s):**
 
-- [`leo-curate-wiki`](skills/leo-curate-wiki/)
-- [`leo-preferences`](skills/leo-preferences/)
+- [`leo-curate-wiki`](skills/leo-curate-wiki.md)
+- [`leo-preferences`](skills/leo-preferences.md)

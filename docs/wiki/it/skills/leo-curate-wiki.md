@@ -26,5 +26,5 @@ See `SKILL.md` frontmatter `capabilities` block for inputs, outputs, preconditio
 
 **2 skill(s):**
 
-- [`leo-curate-wiki`](skills/leo-curate-wiki/)
-- [`leo-preferences`](skills/leo-preferences/)
+- [`leo-curate-wiki`](skills/leo-curate-wiki.md)
+- [`leo-preferences`](skills/leo-preferences.md)

@@ -29,5 +29,5 @@ See `SKILL.md` frontmatter `capabilities` block for inputs, outputs, preconditio
 
 **2 skill(s):**
 
-- [`leo-copy-building`](skills/leo-copy-building/)
-- [`leo-copy-reviewing`](skills/leo-copy-reviewing/)
+- [`leo-copy-building`](skills/leo-copy-building.md)
+- [`leo-copy-reviewing`](skills/leo-copy-reviewing.md)

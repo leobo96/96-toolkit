@@ -176,11 +176,11 @@ Mapping each flowchart use-case step to the skill that covers it, and identifyin
 
 **8 skill(s):**
 
-- [`leo-analytics-tracking-audit`](skills/leo-analytics-tracking-audit/)
-- [`leo-command-to-skill-alias`](skills/leo-command-to-skill-alias/)
-- [`leo-cut-text`](skills/leo-cut-text/)
-- [`leo-domain-dev-ex-add-skills-to-organization`](skills/leo-domain-dev-ex-add-skills-to-organization/)
-- [`leo-domain-dev-ex-declutter-cleanup`](skills/leo-domain-dev-ex-declutter-cleanup/)
-- [`leo-domain-dev-ex-find-enforcement-opportunities`](skills/leo-domain-dev-ex-find-enforcement-opportunities/)
-- [`leo-domain-dev-ex-session-prompt-audit`](skills/leo-domain-dev-ex-session-prompt-audit/)
-- [`leo-monorepo-health-check`](skills/leo-monorepo-health-check/)
+- [`leo-analytics-tracking-audit`](skills/leo-analytics-tracking-audit.md)
+- [`leo-command-to-skill-alias`](skills/leo-command-to-skill-alias.md)
+- [`leo-cut-text`](skills/leo-cut-text.md)
+- [`leo-domain-dev-ex-add-skills-to-organization`](skills/leo-domain-dev-ex-add-skills-to-organization.md)
+- [`leo-domain-dev-ex-declutter-cleanup`](skills/leo-domain-dev-ex-declutter-cleanup.md)
+- [`leo-domain-dev-ex-find-enforcement-opportunities`](skills/leo-domain-dev-ex-find-enforcement-opportunities.md)
+- [`leo-domain-dev-ex-session-prompt-audit`](skills/leo-domain-dev-ex-session-prompt-audit.md)
+- [`leo-monorepo-health-check`](skills/leo-monorepo-health-check.md)

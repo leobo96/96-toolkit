@@ -308,9 +308,9 @@ Role: maintainer. Lives at `plugins/leo-maintainer-skills/skills/`
 
 **6 skill(s):**
 
-- [`leo-create-tracker-issue`](skills/leo-create-tracker-issue/)
-- [`leo-email-practices`](skills/leo-email-practices/)
-- [`leo-init-product-context`](skills/leo-init-product-context/)
-- [`leo-plg`](skills/leo-plg/)
-- [`leo-reviewing`](skills/leo-reviewing/)
-- [`leo-site-ui-refresh`](skills/leo-site-ui-refresh/)
+- [`leo-create-tracker-issue`](skills/leo-create-tracker-issue.md)
+- [`leo-email-practices`](skills/leo-email-practices.md)
+- [`leo-init-product-context`](skills/leo-init-product-context.md)
+- [`leo-plg`](skills/leo-plg.md)
+- [`leo-reviewing`](skills/leo-reviewing.md)
+- [`leo-site-ui-refresh`](skills/leo-site-ui-refresh.md)

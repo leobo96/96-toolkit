@@ -28,12 +28,12 @@ See `SKILL.md` frontmatter `capabilities` block for inputs, outputs, preconditio
 
 **9 skill(s):**
 
-- [`leo-adapters-airtable`](skills/leo-adapters-airtable/)
-- [`leo-adapters-claude-artifact`](skills/leo-adapters-claude-artifact/)
-- [`leo-adapters-intercom`](skills/leo-adapters-intercom/)
-- [`leo-adapters-launchdarkly`](skills/leo-adapters-launchdarkly/)
-- [`leo-adapters-linear`](skills/leo-adapters-linear/)
-- [`leo-adapters-posthog`](skills/leo-adapters-posthog/)
-- [`leo-adapters-sentry`](skills/leo-adapters-sentry/)
-- [`leo-adapters-slack`](skills/leo-adapters-slack/)
-- [`leo-adapters-vocabulary`](skills/leo-adapters-vocabulary/)
+- [`leo-adapters-airtable`](skills/leo-adapters-airtable.md)
+- [`leo-adapters-claude-artifact`](skills/leo-adapters-claude-artifact.md)
+- [`leo-adapters-intercom`](skills/leo-adapters-intercom.md)
+- [`leo-adapters-launchdarkly`](skills/leo-adapters-launchdarkly.md)
+- [`leo-adapters-linear`](skills/leo-adapters-linear.md)
+- [`leo-adapters-posthog`](skills/leo-adapters-posthog.md)
+- [`leo-adapters-sentry`](skills/leo-adapters-sentry.md)
+- [`leo-adapters-slack`](skills/leo-adapters-slack.md)
+- [`leo-adapters-vocabulary`](skills/leo-adapters-vocabulary.md)
