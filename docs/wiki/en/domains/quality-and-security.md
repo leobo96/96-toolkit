@@ -1,3 +1,7 @@
+# Quality & security
+
+## Quality & security
+
 > **Superseded (historical):** written before the 13-plugin layout (`leo-registry`, `leo-shared`, `leo-ctpo` and others). Plugin names below may be old; see ARCHITECTURE.md and `plugins/leo-registry/skills/leo-registry/references/modules.md` for the current state.
 
 # Global Role-Mismatch Audit Plan
@@ -49,9 +53,8 @@ Produce a mismatch report with proposed fixes (move, rename, split, or leave-as-
 ## Verification
 Run `bash tests/run.sh` — only pre-existing failures allowed. No new failures.
 
----
 
-## Plugin navigation
+---
 
 ## Plugin: `leo-domain-qa`
 
@@ -71,4 +74,3 @@ Run `bash tests/run.sh` — only pre-existing failures allowed. No new failures.
 
 - [`leo-security-pre-launch-sweep`](skills/leo-security-pre-launch-sweep/)
 - [`leo-security-sign-off`](skills/leo-security-sign-off/)
-

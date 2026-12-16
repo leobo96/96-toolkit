@@ -1,5 +1,9 @@
 # Visual design
 
+## Visual design
+
+# Visual design
+
 Visual design decides how a surface looks before anything is built: surfaces, color, typography, layout and hierarchy. It is the designer's contribution to the product hand, and its only output is a consumable document — `design.md` — never source code.
 
 ## The builder
@@ -32,9 +36,8 @@ The skill writes `design.md` with six sections, in order: surfaces, color, typog
 - `plugins/leo-agentic-visual-designer/agents/leo-visual-designer-visual-design-builder.md`
 - `plugins/leo-agentic-visual-designer/agents/leo-visual-designer-visual-design-reviewer.md`
 
----
 
-## Plugin navigation
+---
 
 ## Plugin: `leo-domain-visual`
 
@@ -47,4 +50,3 @@ The skill writes `design.md` with six sections, in order: surfaces, color, typog
 - [`leo-visual-critique-review`](skills/leo-visual-critique-review/)
 - [`leo-visual-design`](skills/leo-visual-design/)
 - [`leo-web-design-rules`](skills/leo-web-design-rules/)
-

@@ -1,17 +1,20 @@
-# Documentazione, wiki e skill condivise
+# Docs & shared skills
 
-tre plugin sostengono tutti i ruoli: la costituzione, le soft skill e il bibliotecario che cura il wiki
+## Docs & shared skills
 
-```mermaid
-flowchart TD
-    prodotto[("Qualsiasi documento")] --> grezzo[("docs/raw_sources")]
-    grezzo --> curato[("docs/wiki pagine curate")]
-    curato --> viewer[("docs/wiki/index.html")]
-    prodotto -.->|bozze| work[(".docs")]
-```
+# Settings installer
 
-- i documenti nascono in `docs/raw_sources` o come bozze in `.docs`
-- curate wiki confronta le fonti grezze con le pagine e propone modifiche
-- il visualizzatore `index.html` viene ricostruito per aprire il wiki dal disco
-- il librarian ha builder e reviewer, nessuno dei due valuta il proprio lavoro
-- nessuna conoscenza dipende dal bibliotecario: lui si limita a leggere
+plugins cannot ship permissions, model or theme. `python3 scripts/setup/leo-install-settings.py [--target PATH] [--dry-run]` sets only the leaf keys in `scripts/setup/settings/leo-settings.template.json` (default `~/.claude/settings.json`), backs the file up before a change, writes atomically, writes nothing on a no-op or dry run, and refuses unparsable JSON, and follows a symlinked target so the link stays a link.
+  `agent: leo-manager-entry:leo-manager-entry` makes the tech lead the default agent of every session (the `leo-manager-entry` plugin must be installed at user scope). `permissions.defaultMode: auto` is a permission posture and `model`/`theme`/`editorMode` overwrite per-machine choices, so run the installer with `--dry-run` first.
+  Installer backups (`settings.json.bak-<ts>`) are full copies and can contain env secrets from the original file, so delete old ones.
+
+
+---
+
+## Plugin: `leo-domain-documentation`
+
+**3 skill(s):**
+
+- [`leo-docs-governance`](skills/leo-docs-governance/)
+- [`leo-rebuild-wiki`](skills/leo-rebuild-wiki/)
+- [`leo-wiki-guidelines`](skills/leo-wiki-guidelines/)

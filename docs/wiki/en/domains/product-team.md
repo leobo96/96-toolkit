@@ -1,3 +1,7 @@
+# Product team
+
+## Product team
+
 # Companions and prerequisites
 
 ## Superpowers: recommended companion, with fallback
@@ -14,9 +18,8 @@ The leo plugins work with the `superpowers` plugin but does not require it. Inst
 
 Per-repo overrides: `.claude/prereqs.json` → `{ "<id>": { "path": "...", "ignore": true } }`.
 
----
 
-## Plugin navigation
+---
 
 ## Plugin: `leo-domain-product-research`
 
@@ -28,4 +31,3 @@ Per-repo overrides: `.claude/prereqs.json` → `{ "<id>": { "path": "...", "igno
 - [`leo-plg`](skills/leo-plg/)
 - [`leo-reviewing`](skills/leo-reviewing/)
 - [`leo-site-ui-refresh`](skills/leo-site-ui-refresh/)
-

@@ -1,3 +1,7 @@
+# Setup & prerequisites
+
+## Setup & prerequisites
+
 # Harness mapping
 
 Skill, agent and rule text names capabilities, not one vendor's tools. Each harness maps the words once, here. Only the Claude Code column is filled in; the others are `unmapped` until a harness is chosen. Nothing here has been tested outside Claude Code.
@@ -32,13 +36,12 @@ The names are also optional vocabulary keys (`Ask-user tool`, `Cheap model`, `St
 
 Files that legitimately name the Claude names are listed in `tests/allowlist-claude-terms.txt`: the mapping rule file, the always-loaded core, the Claude-only ask-user guard, the Claude transcript auditor and the Claude settings template. Agent and skill frontmatter (`tools:`, `model:`, `allowed-tools:`) is Claude-specific by design.
 
----
 
-## Plugin navigation
+---
 
 ## Plugin: `leo-infra-administration`
 
-**20 skill(s):**
+**19 skill(s):**
 
 - [`leo-add-rule`](skills/leo-add-rule/)
 - [`leo-add-skills-to-organization`](skills/leo-add-skills-to-organization/)
@@ -48,7 +51,6 @@ Files that legitimately name the Claude names are listed in `tests/allowlist-cla
 - [`leo-extract-components`](skills/leo-extract-components/)
 - [`leo-find-enforcement-opportunities`](skills/leo-find-enforcement-opportunities/)
 - [`leo-hotfix`](skills/leo-hotfix/)
-- [`leo-init-design`](skills/leo-init-design/)
 - [`leo-init-product`](skills/leo-init-product/)
 - [`leo-preferences`](skills/leo-preferences/)
 - [`leo-promote`](skills/leo-promote/)
@@ -60,4 +62,3 @@ Files that legitimately name the Claude names are listed in `tests/allowlist-cla
 - [`leo-triage-pr-comments`](skills/leo-triage-pr-comments/)
 - [`leo-triage-sentry-nonprod`](skills/leo-triage-sentry-nonprod/)
 - [`leo-triage-sentry-prod`](skills/leo-triage-sentry-prod/)
-

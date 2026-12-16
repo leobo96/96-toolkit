@@ -1,3 +1,7 @@
+# Platform & release
+
+## Platform & release
+
 # Plan (refreshed against origin/main 5593f75): remaining restructure
 
 Supersedes the earlier plugin/ subfolder plan.
@@ -24,9 +28,8 @@ Design trio, pre-PR quartet, git trio, plan-fixes/umbrella-fixes, test skills: d
 ## Estimate
 About 1 hour per sub-PR; items 1 to 3 are tier S/M, item 4 depends on what the generator already covers.
 
----
 
-## Plugin navigation
+---
 
 ## Plugin: `leo-domain-platform`
 
@@ -39,4 +42,3 @@ About 1 hour per sub-PR; items 1 to 3 are tier S/M, item 4 depends on what the g
 - [`leo-preflight-checks`](skills/leo-preflight-checks/)
 - [`leo-satellite-app-linking`](skills/leo-satellite-app-linking/)
 - [`leo-sst-stage-ops`](skills/leo-sst-stage-ops/)
-

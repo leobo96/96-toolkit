@@ -1,3 +1,7 @@
+# DevEx
+
+## DevEx
+
 # Skill-to-Use-Case Gap Analysis
 
 Mapping each flowchart use-case step to the skill that covers it, and identifying gaps where no skill exists.
@@ -165,9 +169,8 @@ Mapping each flowchart use-case step to the skill that covers it, and identifyin
 
 *Generated from `docs/raw_sources/use-case-flowchart.workflow.json` (archify-validated) against skills in `plugins/*/skills/*/SKILL.md`. All 51 first-party skills reviewed.*
 
----
 
-## Plugin navigation
+---
 
 ## Plugin: `leo-domain-dev-ex`
 
@@ -181,4 +184,3 @@ Mapping each flowchart use-case step to the skill that covers it, and identifyin
 - [`leo-domain-dev-ex-find-enforcement-opportunities`](skills/leo-domain-dev-ex-find-enforcement-opportunities/)
 - [`leo-domain-dev-ex-session-prompt-audit`](skills/leo-domain-dev-ex-session-prompt-audit/)
 - [`leo-monorepo-health-check`](skills/leo-monorepo-health-check/)
-

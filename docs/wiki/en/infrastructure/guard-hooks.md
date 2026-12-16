@@ -1,3 +1,7 @@
+# Guard hooks
+
+## Guard hooks
+
 # Ports and adapters (`leo-manager-entry` + `leo-infra-adapters`)
 
 How a skill reaches an outside tool (issue tracker, support inbox, error monitor) without naming the vendor or its CLI. The adapter is a library, not an agent: it translates a port operation to a command and holds no judgement, brief or report; the orchestrator is its only caller when roles are dispatched.
@@ -53,9 +57,8 @@ If no adapter is bound (key unset, vendor not listed, plugin not installed), the
 
 - All current adapters are CLI-first (`linear`, `sentry-cli`, `fin`, `ctx7`, REST scripts in the adapter's `scripts/`); vendor MCP servers can be denied access (Sentry 403), the CLIs use the developer's own login.
 
----
 
-## Plugin navigation
+---
 
 ## Plugin: `leo-infra-adapters`
 
@@ -70,4 +73,3 @@ If no adapter is bound (key unset, vendor not listed, plugin not installed), the
 - [`leo-adapters-sentry`](skills/leo-adapters-sentry/)
 - [`leo-adapters-slack`](skills/leo-adapters-slack/)
 - [`leo-adapters-vocabulary`](skills/leo-adapters-vocabulary/)
-

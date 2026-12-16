@@ -1,3 +1,7 @@
+# Tech lead & routing
+
+## Tech lead & routing
+
 # How the plugins communicate
 
 The plugins form a star. Workers know nothing about each other. A manager (`leo-manager-entry`, or a repo's own orchestrator) knows all of them, hands each one its work in a brief, and collects the reports. This page explains the rules and walks through examples.
@@ -112,9 +116,8 @@ Every worker's own `<plugin>-dependencies` skill states what happens when someth
 4. Add the worker to `leo-manager-entry`.
 5. Run `bash tests/run.sh`. The layering test fails if the worker names another worker.
 
----
 
-## Plugin navigation
+---
 
 ## Plugin: `leo-domain-management`
 
@@ -125,4 +128,3 @@ Every worker's own `<plugin>-dependencies` skill states what happens when someth
 - [`leo-composition-root`](skills/leo-composition-root/)
 - [`leo-impersonate-role`](skills/leo-impersonate-role/)
 - [`leo-routing`](skills/leo-routing/)
-

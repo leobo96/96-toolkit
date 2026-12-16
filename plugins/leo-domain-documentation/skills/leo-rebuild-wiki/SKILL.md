@@ -1,6 +1,6 @@
 ---
 name: leo-rebuild-wiki
-description: Use when rebuilding the entire wiki from scratch: rewrite every page from raw sources and agent files, then rebuild the viewer index.html so the wiki opens from disk.
+description: Use when rebuilding wiki pages from raw sources: reorganize raw source content into organized wiki pages with plugin navigation sections, keeping wiki structure (folders, index.html, JS assets).
 user-invocable: false
 capabilities:
   inputs:
@@ -50,34 +50,35 @@ flowchart TB
 
 ## Cosa fa
 
-Riscrive tutte le pagine del wiki da zero (concetti, domini, infrastruttura, entrambe le lingue, `README.md` e `index.html`). Nessuna pagina è saltata. È una ricostruzione completa, non una curatela di una singola pagina.
-
-Ogni pagina riscritta apre con un diagramma Mermaid che spiega il concetto principale; il testo seguente spiega il diagramma: cosa mostra, perché importa, cosa il lettore deve trattenere.
+Raw sources in `docs/raw_sources/` are the source of content. Wiki pages organize that content — they do not mirror it exactly. Each wiki page takes raw source content and structures it with plugin navigation sections that list every skill in the relevant plugin(s), linked to their skill folders.
 
 ## Come è fatto
 
-1. **Inventory.** Lista ogni `.md` e `index.html` sotto la wiki. Legge la pagina corrente, le fonti grezze che ne derivano (`docs/raw_sources/`), e il file skill o agent che la possiede.
-2. **Rewrite.** Per ogni pagina, scrive un nuovo articolo con un diagramma Mermaid in cima alla sezione che spiega il concetto principale (max ~10 nodi, `flowchart TD` a meno che non sia una catena corta, mai `timeline`). Standfirst di una o due frasi sotto il titolo, senza etichetta. Sentence case. Codice font solo per letterali.
-3. **Links.** Ogni link relativo `.md` diventa una rotta `#/<path>` risolta dalla cartella della pagina. I puntatori dell'index file restano su una riga ciascuno.
-4. **Translations.** Riscrive la copia inglese in `en/` specchiando le pagine di default, stessa struttura di cartelle e stesso index file.
-5. **Rebuild viewer.** Esegue `scripts/leo-build-wiki-viewer.py` sulla directory wiki con la lingua del wiki, incorporando ogni `.md` come JSON così `index.html` si apre da disco. Mai modificare a mano `index.html`.
-6. **Report.** Prima e dopo per pagina: quali sezioni sono cambiate, quali pagine aggiunte o rimosse.
+1. **Read raw sources.** Each wiki page maps to one or more files in `docs/raw_sources/`. Those files are the source of content.
+2. **Organize.** Write each wiki page with:
+   - A standfirst (one or two sentences under the title)
+   - Content sections from raw sources (H2 headers per raw file)
+   - A `## Plugin navigation` section at the end listing all skills from the page's plugin(s), linked to `skills/<name>/`
+3. **Keep wiki structure.** Preserve the existing folder layout (`concepts/`, `domains/`, `infrastructure/`), language folders (`en/`, `it/`), root `index.html`, and JS assets. Do not delete or restructure them.
+4. **Run the build script.** `python3 scripts/leo-build-wiki-organized.py` regenerates both language wikis from the mapping in `PAGE_MAP`.
+5. **Report.** Before/after per page: which sections changed, which pages added or removed.
 
 ## Never
 
-- Non saltare una pagina perché sembra invariata; rivedi tutte sistematicamente.
-- Non modificare a mano `index.html`; cambia il template o riesegui lo script di build.
-- Non inventare fatti; ogni affermazione traccia a una fonte grezza o esterna.
-- Non lasciare una pagina in una sola lingua; ogni pagina ha la sua traduzione.
+- Mirror raw sources exactly — organize them instead
+- Delete wiki structure (folders, index.html, JS assets)
+- Add pages not in the original wiki structure unless requested
+- Invent facts; every statement traces to a raw source
+- Leave a page in one language; every page has its `en/` and `it/` copy
 
 ## Report
 
-**Reports to:** il lead che ha dispatchato. Obbligatorio, sempre: esito prima.
+**Reports to:** the lead that dispatched. Mandatory, always: outcome first.
 
-- **Esito:** fatto, parziale o bloccato.
-- **Pagine:** ogni pagina riscritta, per percorso.
-- **Cambiato:** file prodotti o richiesti.
-- **Controlli:** viewer ricostruito, ogni pagina apre, i link risolvono.
-- **Non verificato:** affermazioni non riconducibili a fonti grezze o esterne, o `none`.
-- **Richieste esterne:** `none`.
-- **Bisogni aperti:** prossima pagina da rivedere, o `none`.
+- **Outcome:** done, partial or blocked.
+- **Pages:** every page written, per path.
+- **Changed:** files produced or requested.
+- **Checks:** wiki opens, plugin navigation sections present, links resolve.
+- **Unverified:** assertions not traceable to raw sources, or `none`.
+- **Outside requests:** `none`.
+- **Open issues:** next page to review, or `none`.

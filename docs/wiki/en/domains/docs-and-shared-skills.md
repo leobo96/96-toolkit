@@ -1,29 +1,20 @@
-# Docs, wiki and shared skills
+# Docs & shared skills
 
-Tre plugin a cui ogni ruolo fa affidamento: la costituzione contiene le regole di comportamento sempre attive e il vocabolario del repo, le soft skill contengono gli aiutanti di tutti i giorni, e la bibliotecaria tiene i documenti e questo wiki.
+## Docs & shared skills
 
-```mermaid
-flowchart TD
-    PRODUCED[("Qualsiasi documento")]:::produced
-    RAW[("docs/raw_sources<br/>committato, solo aggiunte")]:::raw
-    WORK[(".docs<br/>bozze ignorate da git")]:::work
-    WIKI[("docs/wiki<br/>pagine curate")]:::wiki
-    VIEWER[("docs/wiki/index.html")]:::viewer
+# Settings installer
 
-    PRODUCED --> RAW
-    PRODUCED -.->|in corso| WORK
-    RAW -->|curato, con approvazione| WIKI
-    WIKI --> VIEWER
+plugins cannot ship permissions, model or theme. `python3 scripts/setup/leo-install-settings.py [--target PATH] [--dry-run]` sets only the leaf keys in `scripts/setup/settings/leo-settings.template.json` (default `~/.claude/settings.json`), backs the file up before a change, writes atomically, writes nothing on a no-op or dry run, and refuses unparsable JSON, and follows a symlinked target so the link stays a link.
+  `agent: leo-manager-entry:leo-manager-entry` makes the tech lead the default agent of every session (the `leo-manager-entry` plugin must be installed at user scope). `permissions.defaultMode: auto` is a permission posture and `model`/`theme`/`editorMode` overwrite per-machine choices, so run the installer with `--dry-run` first.
+  Installer backups (`settings.json.bak-<ts>`) are full copies and can contain env secrets from the original file, so delete old ones.
 
-    classDef produced fill:#fff3e0,stroke:#ef6c00,stroke-width:2px
-    classDef raw fill:#e3f2fd,stroke:#1565c0,stroke-width:2px
-    classDef work fill:#ffebee,stroke:#c62828,stroke-width:2px
-    classDef wiki fill:#e8f5e9,stroke:#2e7d32,stroke-width:2px
-    classDef viewer fill:#f3e5f5,stroke:#7b1fa2,stroke-width:2px
-```
 
-- nessun sapere dipende dalla bibliotecaria: lei legge solo
-- i documenti finiscono in `docs/raw_sources/` (committato) o `.docs/` (work in progress, ignorato da git)
-- la curatela del wiki legge le fonti grezze, propone modifiche alle pagine, scrive dopo approvazione e riporta cosa è cambiato
-- il viewer viene ricostruito così il wiki si apre da disco
-- la bibliotecaria ha due agenti: builder (stende i documenti) e reviewer (controlla contro le regole di governance); nessuno giudica il proprio lavoro
+---
+
+## Plugin: `leo-domain-documentation`
+
+**3 skill(s):**
+
+- [`leo-docs-governance`](skills/leo-docs-governance/)
+- [`leo-rebuild-wiki`](skills/leo-rebuild-wiki/)
+- [`leo-wiki-guidelines`](skills/leo-wiki-guidelines/)
