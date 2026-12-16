@@ -1,6 +1,6 @@
 ---
 name: leo-use-case-plan-my-cycle
-description: Use when listing assigned cycle issues (Todo/In Progress, all teams) and proposing a ranked plan. Ends with a Plan/Decisions HTML page for approval. Never implements.
+description: Use when listing assigned cycle issues (Todo/In Progress, all teams) and proposing a ranked plan. Ends with a Plan/Decisions HTML page for approval. Never implements; an approved plan is implemented with one umbrella PR per day.
 argument-hint: "[--team KEY] [--cycle active|next] [--lang it|en] [--publish]"
 allowed-tools: ''
 user-invocable: false
@@ -48,5 +48,5 @@ capabilities:
     timeout: 120
 ---
 
-The full mechanics live in `references/mechanics.md`.
+The full mechanics live in `references/mechanics.md`; when the user approves the plan and asks to implement it, section 7 there applies (one umbrella PR per plan day).
 The lessons of the cycle-135 session (workflow, owner preferences, decisions, traps) live in `references/lessons-cycle-135.md`: read them before the first plan.
