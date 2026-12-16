@@ -129,7 +129,7 @@ Product operate & support skills: support articles, error tracker triage, Depend
 - skill `leo-use-case-idea-to-prd`
 - skill `leo-use-case-product-flow-coordination`
 
-Depends on: leo-domain-ports (ports for tracker, support-inbox, error-monitor, library-docs), leo-domain-product-research (product research)
+Depends on: leo-infra-ports (ports for tracker, support-inbox, error-monitor, library-docs), leo-domain-product-research (product research)
 
 Used by: leo-domain-management (composition root routes request types through use cases)
 
@@ -250,7 +250,7 @@ Management skills: issue assignment, role impersonation, routing, agent behavior
 
 Depends on: none
 
-## `leo-domain-ports` (library)
+## `leo-infra-ports` (library)
 
 Port contracts for outside systems: tracker, support-inbox, error-monitor, library-docs, vocabulary and analytics. Defines vendor-neutral operations; the entry shell resolves each port through an adapter skill.
 

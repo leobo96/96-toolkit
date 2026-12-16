@@ -11,8 +11,8 @@
       "version": "0.4.3"
     },
     {
-      "name": "leo-domain-ports",
-      "source": "./plugins/leo-domain-ports",
+      "name": "leo-infra-ports",
+      "source": "./plugins/leo-infra-ports",
       "description": "Port contracts for outside systems: tracker, support-inbox, error-monitor, library-docs, vocabulary, analytics. Defines vendor-neutral operations; the entry shell resolves each port through an adapter skill.",
       "version": "0.1.0"
     },

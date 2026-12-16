@@ -90,6 +90,8 @@ skill	leo-plan-fixes	leo-use-case-prod-error-triage	word
 plugin	leo-coding-harness	leo-core-plugin	word
 plugin	leo-domain-shared	leo-common	word
 
+plugin	leo-domain-ports	leo-infra-ports	word
+
 
 command	leo-capture-session-learnings	leo-check-learnings	word
 command	leo-curate-knowledge-wiki	leo-curate-wiki	word

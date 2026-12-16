@@ -21,7 +21,7 @@ SKILL_PLUGINS=(
   "$SRC/plugins/leo-domain-platform"
   "$SRC/plugins/leo-manager-entry"
     "$SRC/plugins/leo-domain-visual"
-    "$SRC/plugins/leo-domain-ports"
+    "$SRC/plugins/leo-infra-ports"
     "$SRC/plugins/leo-application"
 )
 PASS=0; FAIL=0

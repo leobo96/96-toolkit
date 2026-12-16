@@ -21,7 +21,7 @@ Only the entry shell reads or changes outside systems (tracker, support inbox, e
 
 ## Composition root
 
-The alias table and modules map live in `plugins/leo-domain-management/modules.md` and `plugins/leo-domain-management/registry.md`. Port contracts live in `leo-domain-ports`; use cases live in `leo-application`; real adapters live in `leo-infra-adapters`.
+The alias table and modules map live in `plugins/leo-domain-management/modules.md` and `plugins/leo-domain-management/registry.md`. Port contracts live in `leo-infra-ports`; use cases live in `leo-application`; real adapters live in `leo-infra-adapters`.
 
 ## Harness mapping (Claude Code)
 

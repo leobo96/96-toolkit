@@ -77,10 +77,10 @@ Agents (preloaded skills per agent are in each plugin's `agents/` folder): `leo-
 | `leo-create-slides-artifact` | leo-common | domain | Communication |
 | `leo-decision-artifact` | leo-common | domain | Communication |
 | `leo-dev-ex-dependencies` | leo-domain-dev-ex | domain | Dependencies |
-| `leo-port-tracker` | leo-domain-ports | domain | Adapters |
-| `leo-port-support-inbox` | leo-domain-ports | domain | Adapters |
-| `leo-port-error-monitor` | leo-domain-ports | domain | Adapters |
-| `leo-port-library-docs` | leo-domain-ports | domain | Adapters |
+| `leo-port-tracker` | leo-infra-ports | domain | Adapters |
+| `leo-port-support-inbox` | leo-infra-ports | domain | Adapters |
+| `leo-port-error-monitor` | leo-infra-ports | domain | Adapters |
+| `leo-port-library-docs` | leo-infra-ports | domain | Adapters |
 | `leo-infra-adapters-airtable` | leo-infra-adapters | infra | Adapters |
 | `leo-infra-adapters-intercom` | leo-infra-adapters | infra | Adapters |
 | `leo-infra-adapters-launchdarkly` | leo-infra-adapters | infra | Adapters |
@@ -98,8 +98,8 @@ Agents (preloaded skills per agent are in each plugin's `agents/` folder): `leo-
 || `leo-rebuild-wiki` | leo-domain-documentation | domain | Librarian (wiki rebuild) ||
 || `leo-wiki-guidelines` | leo-domain-documentation | domain | Librarian (wiki guidelines) ||
 || `leo-merge-gate` | leo-domain-platform | domain | platform ||
-|| `leo-port-analytics` | leo-domain-ports | domain | Registry ||
-| `leo-port-vocabulary` | leo-domain-ports | domain | Registry |
+|| `leo-port-analytics` | leo-infra-ports | domain | Registry ||
+| `leo-port-vocabulary` | leo-infra-ports | domain | Registry |
 | `leo-use-case-refresh-ui` | leo-application | application | Tech Lead / EM |
 | `leo-use-case-bugfix` | leo-application | application | Tech Lead / EM |
 | `leo-use-case-create-feature` | leo-application | application | Tech Lead / EM |

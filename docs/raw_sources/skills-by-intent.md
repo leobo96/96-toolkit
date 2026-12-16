@@ -124,8 +124,8 @@ Rough order: preflight, then PR hygiene, then ship, with merge-gate and promote 
 ## Orchestration and plumbing (rarely invoked by a human)
 
 - Routing and ownership: `leo-assign-issue`, `leo-manager-entry-manager-onboard`, `leo-routing`, `leo-impersonate-role`, `leo-shared-superpowers-stand-ins`, `leo-agent-behavior-rules`, `leo-preferences`.
-- Registry: `leo-manager-entry`, `leo-port-vocabulary` (in `leo-domain-ports`).
-- Adapters (tracker, error monitor, support inbox, library docs, and their Linear / Sentry / Intercom / LaunchDarkly / Slack / Airtable implementations): `leo-port-tracker`, `-port-support-inbox`, `-port-error-monitor`, `-port-library-docs` in `leo-domain-ports`; `leo-infra-adapters-linear`, `-intercom`, `-sentry`, `-launchdarkly`, `-slack`, `-airtable` in `leo-infra-adapters`.
+- Registry: `leo-manager-entry`, `leo-port-vocabulary` (in `leo-infra-ports`).
+- Adapters (tracker, error monitor, support inbox, library docs, and their Linear / Sentry / Intercom / LaunchDarkly / Slack / Airtable implementations): `leo-port-tracker`, `-port-support-inbox`, `-port-error-monitor`, `-port-library-docs` in `leo-infra-ports`; `leo-infra-adapters-linear`, `-intercom`, `-sentry`, `-launchdarkly`, `-slack`, `-airtable` in `leo-infra-adapters`.
 - One `-dependencies` skill per plugin (11): resolves "the `<alias>` dependency".
 
 ## Naming issues resolved (#179, 2026-12-10)
