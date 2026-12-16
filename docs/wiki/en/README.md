@@ -127,8 +127,9 @@ The wiki is curated from `docs/raw_sources/` and from the skills and agents of t
 - [`leo-ui-prototype-design`](skills/leo-ui-prototype-design/)
 - [`leo-user-journey-flow-design`](skills/leo-user-journey-flow-design/)
 - [`leo-ux-rules`](skills/leo-ux-rules/)
-### `leo-domain-visual` (7 skills)
+### `leo-domain-visual` (8 skills)
 - [`leo-color-rules`](skills/leo-color-rules/)
+- [`leo-design-md-model`](skills/leo-design-md-model/)
 - [`leo-foundations-rules`](skills/leo-foundations-rules/)
 - [`leo-slide-design-rules`](skills/leo-slide-design-rules/)
 - [`leo-typography-rules`](skills/leo-typography-rules/)
@@ -145,26 +146,9 @@ The wiki is curated from `docs/raw_sources/` and from the skills and agents of t
 - [`leo-adapters-sentry`](skills/leo-adapters-sentry/)
 - [`leo-adapters-slack`](skills/leo-adapters-slack/)
 - [`leo-adapters-vocabulary`](skills/leo-adapters-vocabulary/)
-### `leo-infra-administration` (19 skills)
-- [`leo-add-rule`](skills/leo-add-rule/)
-- [`leo-add-skills-to-organization`](skills/leo-add-skills-to-organization/)
-- [`leo-backport`](skills/leo-backport/)
-- [`leo-create-tracker-issue`](skills/leo-create-tracker-issue/)
+### `leo-infra-administration` (2 skills)
 - [`leo-curate-wiki`](skills/leo-curate-wiki/)
-- [`leo-extract-components`](skills/leo-extract-components/)
-- [`leo-find-enforcement-opportunities`](skills/leo-find-enforcement-opportunities/)
-- [`leo-hotfix`](skills/leo-hotfix/)
-- [`leo-init-product`](skills/leo-init-product/)
 - [`leo-preferences`](skills/leo-preferences/)
-- [`leo-promote`](skills/leo-promote/)
-- [`leo-retarget-branch`](skills/leo-retarget-branch/)
-- [`leo-session-prompt-audit`](skills/leo-session-prompt-audit/)
-- [`leo-ship`](skills/leo-ship/)
-- [`leo-triage-dependabot`](skills/leo-triage-dependabot/)
-- [`leo-triage-inbox`](skills/leo-triage-inbox/)
-- [`leo-triage-pr-comments`](skills/leo-triage-pr-comments/)
-- [`leo-triage-sentry-nonprod`](skills/leo-triage-sentry-nonprod/)
-- [`leo-triage-sentry-prod`](skills/leo-triage-sentry-prod/)
 ### `leo-infra-ports` (6 skills)
 - [`leo-port-analytics`](skills/leo-port-analytics/)
 - [`leo-port-error-monitor`](skills/leo-port-error-monitor/)
@@ -222,9 +206,16 @@ The wiki is curated from `docs/raw_sources/` and from the skills and agents of t
 - [Quality & security](domains/quality-and-security.md)
 - [Tech lead & routing](domains/tech-lead-and-routing.md)
 
-## Infrastructure
-
-- [Guard hooks](infrastructure/guard-hooks.md)
-- [Lint & enforcement](infrastructure/lint-and-enforcement.md)
-- [Setup & prerequisites](infrastructure/setup-and-prerequisites.md)
 - [Tests, evals & releasing](infrastructure/tests-evals-and-releasing.md)
+- [Tests, evals & releasing](infrastructure/tests-evals-and-releasing.md)
+
+## Plugins
+
+- [`leo-application`](plugins/leo-application.md) (20 skills)\n- [`leo-common`](plugins/leo-common.md) (10 skills)\n- [`leo-domain-copywriting`](plugins/leo-domain-copywriting.md) (2 skills)\n- [`leo-domain-dev-ex`](plugins/leo-domain-dev-ex.md) (8 skills)\n- [`leo-domain-documentation`](plugins/leo-domain-documentation.md) (3 skills)\n- [`leo-domain-engineering`](plugins/leo-domain-engineering.md) (17 skills)\n- [`leo-domain-management`](plugins/leo-domain-management.md) (5 skills)\n- [`leo-domain-platform`](plugins/leo-domain-platform.md) (7 skills)\n- [`leo-domain-product-research`](plugins/leo-domain-product-research.md) (6 skills)\n- [`leo-domain-qa`](plugins/leo-domain-qa.md) (7 skills)\n- [`leo-domain-security`](plugins/leo-domain-security.md) (2 skills)\n- [`leo-domain-ui-design`](plugins/leo-domain-ui-design.md) (18 skills)\n- [`leo-domain-visual`](plugins/leo-domain-visual.md) (8 skills)\n- [`leo-infra-adapters`](plugins/leo-infra-adapters.md) (9 skills)\n- [`leo-infra-administration`](plugins/leo-infra-administration.md) (2 skills)\n- [`leo-infra-ports`](plugins/leo-infra-ports.md) (6 skills)\n- [`leo-infra-souls`](plugins/leo-infra-souls.md) (20 skills)\n
+## Skills
+
+- [All skills](skills/)
+
+## Agents
+
+- [All agents](agents/)

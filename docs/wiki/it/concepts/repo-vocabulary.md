@@ -41,24 +41,7 @@ Files that legitimately name the Claude names are listed in `tests/allowlist-cla
 
 ## Plugin: `leo-infra-administration`
 
-**19 skill(s):**
+**2 skill(s):**
 
-- [`leo-add-rule`](skills/leo-add-rule/)
-- [`leo-add-skills-to-organization`](skills/leo-add-skills-to-organization/)
-- [`leo-backport`](skills/leo-backport/)
-- [`leo-create-tracker-issue`](skills/leo-create-tracker-issue/)
 - [`leo-curate-wiki`](skills/leo-curate-wiki/)
-- [`leo-extract-components`](skills/leo-extract-components/)
-- [`leo-find-enforcement-opportunities`](skills/leo-find-enforcement-opportunities/)
-- [`leo-hotfix`](skills/leo-hotfix/)
-- [`leo-init-product`](skills/leo-init-product/)
 - [`leo-preferences`](skills/leo-preferences/)
-- [`leo-promote`](skills/leo-promote/)
-- [`leo-retarget-branch`](skills/leo-retarget-branch/)
-- [`leo-session-prompt-audit`](skills/leo-session-prompt-audit/)
-- [`leo-ship`](skills/leo-ship/)
-- [`leo-triage-dependabot`](skills/leo-triage-dependabot/)
-- [`leo-triage-inbox`](skills/leo-triage-inbox/)
-- [`leo-triage-pr-comments`](skills/leo-triage-pr-comments/)
-- [`leo-triage-sentry-nonprod`](skills/leo-triage-sentry-nonprod/)
-- [`leo-triage-sentry-prod`](skills/leo-triage-sentry-prod/)

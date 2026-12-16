@@ -1,0 +1,23 @@
+# leo-web-design-rules
+
+Use when designing, redesigning or auditing a web surface a visitor reads or acts on - landing, pricing, docs, blog, portfolio, personal site. Not for app UI, dashboards or forms, which are product design.
+
+Plugin: `leo-domain-visual`
+User-invocable: false
+Allowed tools: 
+
+## Source
+Location: `plugins/leo-domain-visual/skills/leo-web-design-rules`
+
+## Capabilities
+
+See `SKILL.md` frontmatter `capabilities` block for inputs, outputs, preconditions, effects, and eval.
+
+## References
+- [SKILL.md](plugins/leo-domain-visual/skills/leo-web-design-rules/SKILL.md)
+- [anti-defaults.md](plugins/leo-domain-visual/skills/leo-web-design-rules/references/anti-defaults.md)
+- [kind-and-copy.md](plugins/leo-domain-visual/skills/leo-web-design-rules/references/kind-and-copy.md)
+- [macrostructure-and-gates.md](plugins/leo-domain-visual/skills/leo-web-design-rules/references/macrostructure-and-gates.md)
+- [marketing-pages.md](plugins/leo-domain-visual/skills/leo-web-design-rules/references/marketing-pages.md)
+- [responsive-seo-share.md](plugins/leo-domain-visual/skills/leo-web-design-rules/references/responsive-seo-share.md)
+- [surface-modes.md](plugins/leo-domain-visual/skills/leo-web-design-rules/references/surface-modes.md)

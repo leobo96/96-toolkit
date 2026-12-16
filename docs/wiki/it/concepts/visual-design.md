@@ -41,9 +41,10 @@ The skill writes `design.md` with six sections, in order: surfaces, color, typog
 
 ## Plugin: `leo-domain-visual`
 
-**7 skill(s):**
+**8 skill(s):**
 
 - [`leo-color-rules`](skills/leo-color-rules/)
+- [`leo-design-md-model`](skills/leo-design-md-model/)
 - [`leo-foundations-rules`](skills/leo-foundations-rules/)
 - [`leo-slide-design-rules`](skills/leo-slide-design-rules/)
 - [`leo-typography-rules`](skills/leo-typography-rules/)

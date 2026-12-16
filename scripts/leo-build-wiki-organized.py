@@ -115,7 +115,52 @@ PAGE_MAP = [
     ("adapters.md", "infrastructure/guard-hooks.md", "Guard hooks", ["leo-infra-adapters"]),
     ("settings.md", "infrastructure/tests-evals-and-releasing.md", "Tests, evals & releasing", ["leo-infra-administration"]),
     ("settings.md", "domains/docs-and-shared-skills.md", "Docs & shared skills", ["leo-domain-documentation"]),
+    
+    # Plugins - each plugin gets its own page with skill navigation
+    ("plugins/leo-application.md", "plugins/leo-application.md", "leo-application", ["leo-application"]),
+    ("plugins/leo-domain-copywriting.md", "plugins/leo-domain-copywriting.md", "leo-domain-copywriting", ["leo-domain-copywriting"]),
+    ("plugins/leo-domain-dev-ex.md", "plugins/leo-domain-dev-ex.md", "leo-domain-dev-ex", ["leo-domain-dev-ex"]),
+    ("plugins/leo-domain-documentation.md", "plugins/leo-domain-documentation.md", "leo-domain-documentation", ["leo-domain-documentation"]),
+    ("plugins/leo-domain-engineering.md", "plugins/leo-domain-engineering.md", "leo-domain-engineering", ["leo-domain-engineering"]),
+    ("plugins/leo-domain-management.md", "plugins/leo-domain-management.md", "leo-domain-management", ["leo-domain-management"]),
+    ("plugins/leo-domain-platform.md", "plugins/leo-domain-platform.md", "leo-domain-platform", ["leo-domain-platform"]),
+    ("plugins/leo-domain-product.md", "plugins/leo-domain-product.md", "leo-domain-product", ["leo-domain-product"]),
+    ("plugins/leo-domain-product-research.md", "plugins/leo-domain-product-research.md", "leo-domain-product-research", ["leo-domain-product-research"]),
+    ("plugins/leo-domain-qa.md", "plugins/leo-domain-qa.md", "leo-domain-qa", ["leo-domain-qa"]),
+    ("plugins/leo-domain-security.md", "plugins/leo-domain-security.md", "leo-domain-security", ["leo-domain-security"]),
+    ("plugins/leo-domain-ui-design.md", "plugins/leo-domain-ui-design.md", "leo-domain-ui-design", ["leo-domain-ui-design"]),
+    ("plugins/leo-domain-visual.md", "plugins/leo-domain-visual.md", "leo-domain-visual", ["leo-domain-visual"]),
+    ("plugins/leo-infra-adapters.md", "plugins/leo-infra-adapters.md", "leo-infra-adapters", ["leo-infra-adapters"]),
+    ("plugins/leo-infra-administration.md", "plugins/leo-infra-administration.md", "leo-infra-administration", ["leo-infra-administration"]),
+    ("plugins/leo-infra-guard.md", "plugins/leo-infra-guard.md", "leo-infra-guard", ["leo-infra-guard"]),
+    ("plugins/leo-infra-ports.md", "plugins/leo-infra-ports.md", "leo-infra-ports", ["leo-infra-ports"]),
+    ("plugins/leo-infra-souls.md", "plugins/leo-infra-souls.md", "leo-infra-souls", ["leo-infra-souls"]),
+    ("plugins/leo-common.md", "plugins/leo-common.md", "leo-common", ["leo-common"]),
 ]
+
+# Add skill pages
+skills_raw_dir = RAW / 'skills'
+if skills_raw_dir.exists():
+    for skill_file in sorted(skills_raw_dir.glob('*.md')):
+        skill_name = skill_file.stem
+        # Find which plugin this skill belongs to
+        skill_plugin = None
+        for plugin_name, skills in PLUGIN_SKILLS.items():
+            if skill_name in skills:
+                skill_plugin = plugin_name
+                break
+        PAGE_MAP.append(
+            (f"skills/{skill_name}.md", f"skills/{skill_name}.md", skill_name, [skill_plugin] if skill_plugin else [])
+        )
+
+# Add agent pages
+agents_raw_dir = RAW / 'agents'
+if agents_raw_dir.exists():
+    for agent_file in sorted(agents_raw_dir.glob('*.md')):
+        agent_name = agent_file.stem
+        PAGE_MAP.append(
+            (f"agents/{agent_file.name}", f"agents/{agent_file.name}", agent_name, [])
+        )
 
 def main():
     # Group raw sources by wiki page (for pages with multiple sources)
@@ -189,12 +234,26 @@ The wiki is curated from `docs/raw_sources/` and from the skills and agents of t
 - [Quality & security](domains/quality-and-security.md)
 - [Tech lead & routing](domains/tech-lead-and-routing.md)
 
-## Infrastructure
-
-- [Guard hooks](infrastructure/guard-hooks.md)
-- [Lint & enforcement](infrastructure/lint-and-enforcement.md)
-- [Setup & prerequisites](infrastructure/setup-and-prerequisites.md)
 - [Tests, evals & releasing](infrastructure/tests-evals-and-releasing.md)
+- [Tests, evals & releasing](infrastructure/tests-evals-and-releasing.md)
+
+## Plugins
+
+"""
+        for plugin_name in sorted(PLUGIN_SKILLS.keys()):
+            skills = PLUGIN_SKILLS[plugin_name]
+            if not skills:
+                continue
+            readme += f"- [`{plugin_name}`](plugins/{plugin_name}.md) ({len(skills)} skills)\\n"
+
+        readme += """
+## Skills
+
+- [All skills](skills/)
+
+## Agents
+
+- [All agents](agents/)
 """
         
         readme_path = WIKI / lang / "README.md"
