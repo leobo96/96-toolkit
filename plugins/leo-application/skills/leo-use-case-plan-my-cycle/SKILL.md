@@ -45,3 +45,4 @@ capabilities:
 ---
 
 The full mechanics live in `references/mechanics.md`.
+The lessons of the cycle-135 session (workflow, owner preferences, decisions, traps) live in `references/lessons-cycle-135.md`: read them before the first plan.
