@@ -1,37 +1,50 @@
 #!/usr/bin/env python3
-"""Render a cycle plan (JSON) as one self-contained HTML page with two tabs: Plan and Decisions.
+"""Render a cycle plan (JSON) as one self-contained HTML document with two tabs: Plan and Decisions.
+
+The spirit is a product-requirements document: a masthead, a sticky tab bar with an
+open-decisions badge, a numbered index beside the text, a meta list with the version,
+confirmed/derived/open status tags with a legend, and decision cards with an owner,
+a status pill, context, an answer form and a save state.
 
 The look comes from the host repo's design document: run `design_theme.py DESIGN.md`
-and pass its output with --theme. Without a theme, a neutral default is used.
-The layout follows the common "internal document" pattern: one 768 px column, an
-index rail from 1280 px, sticky tabs, one card per table, compact rows, status tags,
-light and dark, print rules. Inline CSS only (plus the font stylesheet, which falls
+and pass its output with --theme. Without a theme a neutral default is used. Layout,
+type roles, tags, cards and tables follow the design document's rules for internal
+pages; this file only draws them. Inline CSS only (plus the font stylesheet, which falls
 back to system fonts offline), so the file is kept local or handed to the artifact adapter.
 
 Usage:
     render_plan_html.py plan.json out.html [--theme theme.json] [--issues issues.json]
 
 With --issues (the output of `cycle_issues.py --json`) the page is refused unless
-EVERY fetched issue appears in exactly one row, no row names an unknown issue, and
-every decision's `unblocks` names known issues. Rows are filled from the issue data
-(title, link, state, priority), so a row can be just {"id", "size", "next"}.
+EVERY fetched issue appears in exactly one row, no row names an unknown issue, every row
+has a next step, and every decision's `unblocks` names known issues. Rows are filled from
+the issue data (title, link, state, priority), so a row can be just {"id", "size", "next"}.
 
 Plan JSON:
 {
   "title": "Plan for cycle 135", "eyebrow": "Cycle plan", "subtitle": "...",
-  "version": {"number": "1", "date": "2026-12-16", "reason": "first plan"},
+  "info": [{"label": "Status", "value": "Awaiting approval"}, {"label": "Cycle", "value": "..."}],
+  "version": {"number": "2", "date": "2026-12-16", "reason": "..."},
+  "versions": [{"number": "2", "date": "2026-12-16", "changes": "..."}],
   "summary": ["line", "line"],
-  "sections": [{"heading": "Day 1", "note": "optional", "rows": [
+  "days": [{"label": "Wed 16", "items": ["Day 1: suites red now"]}],
+  "sections": [{"heading": "Day 1", "basis": "C", "note": "optional", "rows": [
       {"id": "DEV-4596", "size": "S", "next": "...", "decision": "D2"}]}],
-  "decisions": [{"id": "D1", "title": "...", "body": "...", "unblocks": ["PLA-577"],
+  "decisions": [{"id": "D1", "title": "...", "owner": "Leo", "body": "...", "unblocks": ["PLA-577"],
       "options": [{"label": "...", "detail": "...", "recommended": true}]}],
   "unverified": ["..."], "approval": "Do you approve this plan?"
 }
+`basis` is C (confirmed by the user), D (derived from a rule or from confirmed work); a row
+with a `decision` is shown as A (open). Every field except `title` and `sections` is optional.
 """
 import html
 import json
+import os
 import re
+import shutil
+import subprocess
 import sys
+import tempfile
 
 DEFAULT_THEME = {
     "light": {
@@ -62,45 +75,51 @@ DEFAULT_THEME = {
 
 # Required by the artifact server right after <title>: what the page is, how it looks, other names. No names or personal data.
 SEARCH = (
-    "A sprint or cycle plan with two tabs. The Plan tab lists every open tracker issue of one cycle in ranked sections, "
-    "one table per section with the issue key, title, status tags and next step. "
-    "The Decisions tab lists the choices the reader must make to unblock issues, each with options and a recommendation. "
-    "Also known as an iteration plan, a sprint plan or a decision log."
+    "A cycle plan written like a product requirements document, with two tabs. The Plan tab has an index, a meta list, numbered sections and one table per section "
+    "listing every open tracker issue with its status tags and next step. The Decisions tab holds decision cards with options and a recommendation that the reader answers and saves. "
+    "Light and dark, with a sticky tab bar. Also known as a sprint plan, an iteration plan or a decision log."
 )
 
 CSS = """
 :root{@light@}
 @media (prefers-color-scheme:dark){:root{@dark@}}
 *{box-sizing:border-box}
-html{scroll-behavior:smooth}
+html{scroll-behavior:smooth;scroll-padding-top:64px}
 body{margin:0;background:var(--ground);color:var(--ink);font-family:Inter,InterVariable,system-ui,sans-serif;@t-body@}
 a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}
 .mono{font-family:"Geist Mono",ui-monospace,Menlo,monospace;@t-mono@}
-.tabs{position:sticky;top:0;z-index:5;background:var(--ground);border-bottom:1px solid var(--line)}
-.tabs nav{max-width:1080px;margin:0 auto;padding:0 24px;display:flex;gap:24px}
-.tabs a{display:block;padding:12px 0 10px;border-bottom:2px solid transparent;color:var(--ink-tertiary);@t-label@}
-.tabs a[aria-selected=true]{color:var(--accent);border-bottom-color:var(--accent)}
-.tabs a:hover{text-decoration:none;color:var(--ink)}
-.count{margin-left:6px;color:var(--ink-tertiary)}
-.view{padding:32px 24px 96px;display:grid;grid-template-columns:minmax(0,768px);justify-content:center;gap:0 48px}
-.view[hidden]{display:none}
-.rail{grid-row:1;margin-bottom:24px;display:flex;flex-wrap:wrap;gap:4px 16px;@t-caption@}
-.rail a{color:var(--ink-tertiary)}
-@media (min-width:1280px){.view{grid-template-columns:minmax(0,768px) 200px}.rail{grid-column:2;display:block;position:sticky;top:64px;align-self:start}.rail a{display:block;padding:4px 0}.col{grid-column:1;grid-row:1}}
-.col>*+*{margin-top:16px}.col>section{margin-top:@section@}
+.in{max-width:1080px;margin:0 auto;padding:0 24px}
+.masthead{padding:32px 0 20px}
 .overline{color:var(--ink-tertiary);text-transform:uppercase;@t-overline@}
-h1{margin:4px 0 0;@t-title-1@;font-feature-settings:"cv01","cv02","cv03","cv04","cv09","ss03"}
+h1{margin:4px 0 8px;@t-title-1@;font-feature-settings:"cv01","cv02","cv03","cv04","cv09","ss03"}
 h2{margin:0;@t-title-page@;font-feature-settings:"cv01","cv02","cv03","cv04","cv09","ss03"}
+h2 .n{color:var(--ink-tertiary);font-weight:500;margin-right:12px}
 h3{margin:0;@t-title-2@}
 .lead,.note{color:var(--ink-secondary);@t-body-lg@;margin:0}
-.meta{color:var(--ink-tertiary);@t-caption@}.meta div{display:flex;gap:12px;padding:2px 0}.meta dt{width:84px;margin:0}.meta dd{margin:0;color:var(--ink-secondary)}
+.tabs{position:sticky;top:0;z-index:5;background:var(--ground);border-bottom:1px solid var(--line)}
+.tabs nav{max-width:1080px;margin:0 auto;padding:0 24px;display:flex;gap:24px}
+.tabs a{display:inline-flex;gap:8px;align-items:center;padding:12px 0 10px;border-bottom:2px solid transparent;color:var(--ink-tertiary);@t-label@}
+.tabs a[aria-selected=true]{color:var(--accent);border-bottom-color:var(--accent)}
+.tabs a:hover{text-decoration:none;color:var(--ink)}
+.badge{background:var(--warning-tint);color:var(--warning);border-radius:999px;padding:0 8px;@t-tag@}
+.view{padding:32px 24px 96px;display:grid;grid-template-columns:minmax(0,768px);justify-content:center;gap:24px 48px}
+.view[hidden]{display:none}
+.rail{@t-caption@}
+.rail .label{color:var(--ink-tertiary);margin-bottom:8px}
+.rail ol{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:4px 8px}
+.rail a{display:block;padding:2px 8px;border:1px solid var(--line);border-radius:@r-badge@;color:var(--ink-tertiary)}
+.rail a:hover{color:var(--ink);text-decoration:none}
+@media (min-width:1280px){.view{grid-template-columns:200px minmax(0,768px)}.rail{position:sticky;top:64px;align-self:start}.rail ol{display:grid;gap:0}.rail a{border:0;padding:4px 0}}
+.col{min-width:0}.col>*+*{margin-top:16px}.col>section{margin-top:@section@}.col>section:first-child{margin-top:0}
+.meta{margin:0;color:var(--ink-tertiary);@t-caption@}.meta div{display:flex;gap:12px;padding:2px 0}.meta dt{width:96px;margin:0;color:var(--ink-secondary);font-weight:500}.meta dd{margin:0;color:var(--ink-secondary)}
+.legend{display:flex;flex-wrap:wrap;gap:8px 16px;color:var(--ink-tertiary);@t-caption@}
 .card{background:var(--paper);border:1px solid var(--line);border-radius:@r-card@;overflow:hidden}
 .card.pad{padding:24px}
-.summary p{margin:0}.summary p+p{margin-top:8px;}
+.summary p{margin:0;color:var(--ink-secondary);@t-body-lg@}.summary p+p{margin-top:8px}
 .scroll{overflow-x:auto}
 table{width:100%;border-collapse:collapse;@t-body@}
 th{text-align:left;color:var(--ink-tertiary);@t-label-sm@;padding:10px 16px;border-bottom:1px solid var(--line-strong);white-space:nowrap}
-td{padding:8px 16px;border-bottom:1px solid var(--line);vertical-align:top;min-height:40px}
+td{padding:8px 16px;border-bottom:1px solid var(--line);vertical-align:top}
 tr:last-child td{border-bottom:0}
 td.id{white-space:nowrap}
 .tag{display:inline-block;border:1px solid var(--line-strong);border-radius:@r-badge@;padding:0 6px;margin:0 4px 2px 0;background:var(--paper);color:var(--ink-secondary);@t-tag@;white-space:nowrap}
@@ -110,25 +129,47 @@ td.id{white-space:nowrap}
 .callout{background:var(--info-surface);border-radius:@r-card@;padding:16px;color:var(--ink-secondary)}
 .callout strong{color:var(--ink);display:block;margin-bottom:4px}
 ul.plain{margin:0;padding-left:20px;color:var(--ink-secondary)}
-.decision{padding:24px}.decision>*+*{margin-top:12px}
-.unblocks{display:flex;flex-wrap:wrap;gap:4px;align-items:center;color:var(--ink-tertiary);@t-caption@}
+.days{display:grid;grid-template-columns:repeat(5,minmax(0,1fr))}
+.days>div{padding:12px 16px;border-left:1px solid var(--line)}.days>div:first-child{border-left:0}
+.days b{display:block;color:var(--ink);@t-label-sm@}
+.days ul{margin:4px 0 0;padding-left:16px;color:var(--ink-secondary);@t-caption@}
+@media (max-width:640px){.days{grid-template-columns:1fr}.days>div{border-left:0;border-top:1px solid var(--line)}.days>div:first-child{border-top:0}}
+.subtabs{display:flex;gap:16px;border-bottom:1px solid var(--line)}
+.subtabs button{background:none;border:0;border-bottom:2px solid transparent;border-radius:0;height:auto;padding:8px 0;color:var(--ink-tertiary);margin-bottom:-1px}
+.subtabs button[aria-selected=true]{color:var(--accent);border-bottom-color:var(--accent)}
+.dec{overflow:visible}
+.dec>header{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:4px 12px;align-items:start;padding:16px 24px 0}
+.dec .did{grid-row:span 2}
+.dec .owner{grid-column:2;color:var(--ink-tertiary);@t-caption@}
+.dec .pill{grid-row:1;grid-column:3}
+.dec .ctx{padding:8px 24px 0;color:var(--ink-secondary)}
+.dec .ctx p{margin:0}
+.unblocks{display:flex;flex-wrap:wrap;gap:4px;align-items:center;padding:12px 24px 0;color:var(--ink-tertiary);@t-caption@}
+.dec form{padding:12px 24px 24px;display:grid;gap:12px}
 .opt{display:flex;gap:12px;align-items:flex-start;padding:12px;border:1px solid var(--line-strong);border-radius:@r-control@;cursor:pointer}
 .opt:has(input:checked){border-color:var(--accent);background:var(--info-surface)}
 .opt input{margin-top:3px;accent-color:var(--accent)}
 .opt b{font-weight:500;color:var(--ink)}.opt span.d{display:block;color:var(--ink-secondary)}
-.actions{display:flex;gap:8px;flex-wrap:wrap}
+textarea{font:inherit;@t-body@;width:100%;min-height:64px;resize:vertical;padding:8px 12px;border:1px solid var(--line-strong);border-radius:@r-control@;background:var(--paper);color:var(--ink)}
+textarea:focus-visible,button:focus-visible,.opt:focus-within{outline:2px solid var(--accent);outline-offset:2px}
+.actions{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.saved{color:var(--ink-tertiary);@t-caption@}.err{color:var(--error);@t-caption@}
 button{font:inherit;@t-label@;border-radius:@r-control@;height:36px;padding:0 14px;cursor:pointer}
 button.primary{background:var(--accent);color:#fff;border:1px solid var(--accent)}
 button.outline{background:var(--paper);color:var(--ink);border:1px solid var(--line-strong)}
-pre#answers{margin:0;white-space:pre-wrap;background:var(--inset);border-radius:@r-control@;padding:12px;color:var(--ink-secondary)}
+pre#answers{margin:12px 0 0;white-space:pre-wrap;background:var(--inset);border-radius:@r-control@;padding:12px;color:var(--ink-secondary);@t-body@}
 pre#answers[hidden]{display:none}
+.empty{color:var(--ink-tertiary);padding:24px 0}
 .foot{color:var(--ink-tertiary);@t-caption@}
-@media print{body{background:#fff;color:#000}.tabs,.rail,.actions,#answers{display:none!important}.view[hidden]{display:grid!important}.view+.view{break-before:page}.card,tr{break-inside:avoid}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+@media print{body{background:#fff;color:#000}.tabs,.rail,.actions,#answers,.subtabs,form{display:none!important}.view[hidden]{display:grid!important}.view+.view{break-before:page}.card,tr{break-inside:avoid}}
 """
 
 JS = """
 (function(){
-  var views=['plan','decisions'],key='plan-decisions:'+document.title;
+  var views=['plan','decisions'],key='plan-decisions:'+document.title,state={},filter='open';
+  try{state=JSON.parse(localStorage.getItem(key)||'{}');}catch(e){}
+  function persist(){try{localStorage.setItem(key,JSON.stringify(state));}catch(e){}}
   function show(){
     var h=(location.hash||'#plan').slice(1);if(views.indexOf(h)<0)h='plan';
     views.forEach(function(v){
@@ -137,26 +178,70 @@ JS = """
     });
   }
   window.addEventListener('hashchange',show);show();
-  var saved={};try{saved=JSON.parse(localStorage.getItem(key)||'{}');}catch(e){}
-  document.querySelectorAll('.opt input').forEach(function(i){
-    if(saved[i.name]===i.value)i.checked=true;
-    i.addEventListener('change',function(){saved[i.name]=i.value;try{localStorage.setItem(key,JSON.stringify(saved));}catch(e){}});
+  var cards=Array.prototype.slice.call(document.querySelectorAll('.dec'));
+  function paint(){
+    var open=0,done=0;
+    cards.forEach(function(c){
+      var s=state[c.dataset.id]||{},saved=!!s.saved;
+      if(saved)done++;else open++;
+      var pill=c.querySelector('.pill');pill.textContent=saved?'Decided':'Open';pill.className='pill tag '+(saved?'ok':'warn');
+      c.hidden=(filter==='open')===saved;
+      var note=c.querySelector('textarea');
+      var sv=c.querySelector('.saved');sv.textContent=saved?'Saved in this browser':'';
+    });
+    var b=document.getElementById('badge-open');b.textContent=open;b.hidden=open===0;
+    document.getElementById('n-open').textContent=open;document.getElementById('n-done').textContent=done;
+    var e=document.getElementById('empty');e.hidden=!(cards.length&&cards.every(function(c){return c.hidden;}));
+  }
+  cards.forEach(function(c){
+    var id=c.dataset.id,s=state[id]||{};
+    c.querySelectorAll('input[type=radio]').forEach(function(i){
+      if(s.choice===i.value)i.checked=true;
+      i.addEventListener('change',function(){state[id]=state[id]||{};state[id].choice=i.value;state[id].label=i.dataset.label;persist();});
+    });
+    var ta=c.querySelector('textarea');if(s.note)ta.value=s.note;
+    ta.addEventListener('input',function(){state[id]=state[id]||{};state[id].note=ta.value;persist();});
+    c.querySelector('.save').addEventListener('click',function(){
+      var err=c.querySelector('.err');
+      if(!(state[id]&&state[id].choice!==undefined)){err.textContent='Choose an option first.';return;}
+      err.textContent='';state[id].saved=true;persist();paint();
+    });
+    c.querySelector('.reopen').addEventListener('click',function(){state[id]=state[id]||{};state[id].saved=false;persist();paint();});
+  });
+  document.querySelectorAll('.subtabs button').forEach(function(b){
+    b.addEventListener('click',function(){
+      filter=b.dataset.filter;
+      document.querySelectorAll('.subtabs button').forEach(function(x){x.setAttribute('aria-selected',x===b?'true':'false');});
+      paint();
+    });
+  });
+  document.querySelectorAll('[data-go]').forEach(function(a){
+    a.addEventListener('click',function(){
+      var id=a.dataset.go;setTimeout(function(){
+        var c=document.getElementById(id);
+        if(c){if(c.hidden){filter='open';var s=state[id]||{};if(s.saved)filter='done';
+          document.querySelectorAll('.subtabs button').forEach(function(x){x.setAttribute('aria-selected',x.dataset.filter===filter?'true':'false');});paint();}
+          c.scrollIntoView();}
+      },0);
+    });
   });
   function answers(){
-    return Array.prototype.map.call(document.querySelectorAll('.decision'),function(d){
-      var c=d.querySelector('input:checked');
-      return d.getAttribute('data-id')+' '+d.getAttribute('data-title')+': '+(c?c.getAttribute('data-label'):'undecided');
+    return cards.map(function(c){
+      var s=state[c.dataset.id]||{};
+      return c.dataset.id+' '+c.dataset.title+': '+(s.label||'undecided')+(s.saved?'':' (not saved)')+(s.note?' - '+s.note:'');
     }).join('\\n');
   }
   var copy=document.getElementById('copy'),clear=document.getElementById('clear'),out=document.getElementById('answers');
   if(copy)copy.addEventListener('click',function(){
     var text=answers();out.textContent=text;out.hidden=false;
-    try{navigator.clipboard.writeText(text).then(function(){copy.textContent='Copied';},function(){copy.textContent='Copy answers';});}catch(e){}
+    try{navigator.clipboard.writeText(text).then(function(){copy.textContent='Copied';},function(){});}catch(e){}
   });
   if(clear)clear.addEventListener('click',function(){
-    document.querySelectorAll('.opt input').forEach(function(i){i.checked=false;});
-    saved={};try{localStorage.removeItem(key);}catch(e){}out.hidden=true;
+    state={};persist();
+    cards.forEach(function(c){c.querySelectorAll('input').forEach(function(i){i.checked=false;});c.querySelector('textarea').value='';});
+    out.hidden=true;paint();
   });
+  paint();
 })();
 """
 
@@ -194,6 +279,15 @@ def build_css(theme):
     return css
 
 
+def basis_tag(row, section):
+    """C confirmed by the user, D derived from a rule or confirmed work, A open (waits on a decision)."""
+    if row.get("decision"):
+        return f'<a class="tag warn" href="#decisions" data-go="{esc(row["decision"])}">A · {esc(row["decision"])}</a>'
+    if section.get("basis", "D") == "C":
+        return '<span class="tag ok">C</span>'
+    return '<span class="tag info">D</span>'
+
+
 def tags(row):
     out = []
     state = row.get("state")
@@ -204,31 +298,33 @@ def tags(row):
         out.append(f'<span class="tag {"warn" if priority in ("Urgent", "High") else ""}">{esc(priority)}</span>')
     if row.get("size"):
         out.append(f'<span class="tag">{esc(row["size"])}</span>')
-    if row.get("decision"):
-        out.append(f'<a class="tag warn" href="#decisions">Decision {esc(row["decision"])}</a>')
     return "".join(out)
 
 
-def row_html(row):
+def row_html(row, section):
     ident = esc(row["id"])
     cell = f'<a class="mono" href="{esc(row["url"])}">{ident}</a>' if row.get("url") else f'<span class="mono">{ident}</span>'
-    return (f'<tr><td class="id">{cell}</td><td>{esc(row.get("title"))}</td>'
-            f'<td>{tags(row)}</td><td>{esc(row.get("next", ""))}</td></tr>')
+    return (f'<tr><td class="id">{cell}</td><td>{esc(row.get("title"))}</td><td>{tags(row)}</td>'
+            f'<td>{basis_tag(row, section)}</td><td>{esc(row.get("next", ""))}</td></tr>')
 
 
 def slug(text):
     return re.sub(r"[^a-z0-9]+", "-", text.lower()).strip("-") or "section"
 
 
+def section_id(index, section):
+    return f's{index + 1}-{slug(section.get("heading", ""))}'
+
+
 def section_html(section, index):
-    out = [f'<section id="s{index}-{slug(section.get("heading", ""))}"><h2>{esc(section.get("heading"))}</h2>']
+    out = [f'<section id="{section_id(index, section)}"><h2><span class="n">{index + 1}</span>{esc(section.get("heading"))}</h2>']
     if section.get("note"):
         out.append(f'<p class="note" style="margin-top:8px">{esc(section["note"])}</p>')
     rows = section.get("rows", [])
     if rows:
         out.append('<div class="card scroll" style="margin-top:16px"><table><thead><tr>'
-                   "<th>Issue</th><th>Title</th><th>Status</th><th>Next step</th></tr></thead><tbody>"
-                   + "".join(row_html(r) for r in rows) + "</tbody></table></div>")
+                   "<th>Issue</th><th>Title</th><th>Status</th><th>Basis</th><th>Next step</th></tr></thead><tbody>"
+                   + "".join(row_html(r, section) for r in rows) + "</tbody></table></div>")
     out.append("</section>")
     return "".join(out)
 
@@ -246,10 +342,17 @@ def decision_html(decision, known):
             f'<label class="opt"><input type="radio" name="{did}" value="{n}" data-label="{esc(opt["label"])}">'
             f'<span><b>{esc(opt["label"])}</b>{rec}<span class="d">{esc(opt.get("detail", ""))}</span></span></label>'
         )
-    return (f'<section id="{did}" class="card decision" data-id="{did}" data-title="{esc(decision.get("title"))}">'
-            f'<div><span class="tag mono">{did}</span></div><h3>{esc(decision.get("title"))}</h3>'
-            f'<p class="note">{esc(decision.get("body", ""))}</p>'
-            f'<div class="unblocks">Unblocks {unblocks}</div>{"".join(options)}</section>')
+    return (f'<article id="{did}" class="card dec" data-id="{did}" data-title="{esc(decision.get("title"))}">'
+            f'<header><span class="tag mono did">{did}</span><h3>{esc(decision.get("title"))}</h3>'
+            f'<span class="pill tag warn">Open</span>'
+            f'<span class="owner">Decides: {esc(decision.get("owner", "you"))}</span></header>'
+            f'<div class="ctx"><p>{esc(decision.get("body", ""))}</p></div>'
+            f'<div class="unblocks">Unblocks {unblocks}</div>'
+            f'<form onsubmit="return false">{"".join(options)}'
+            f'<textarea aria-label="Note for {did}" placeholder="Optional note"></textarea>'
+            f'<div class="actions"><button class="primary save" type="button">Save</button>'
+            f'<button class="outline reopen" type="button">Reopen</button>'
+            f'<span class="saved"></span><span class="err"></span></div></form></article>')
 
 
 def check_coverage(plan, issues):
@@ -283,48 +386,94 @@ def check_coverage(plan, issues):
 def render(plan, theme, known):
     title = esc(plan.get("title", "Plan"))
     decisions = plan.get("decisions", [])
-    version = plan.get("version") or {}
-    meta = ""
-    if version:
-        meta = ('<dl class="meta"><div><dt>Version</dt><dd><span class="mono">' + esc(version.get("number", "1"))
-                + f'</span> · {esc(version.get("date", ""))} · {esc(version.get("reason", ""))}</dd></div></dl>')
-    head = [f'<div class="overline">{esc(plan.get("eyebrow", "Cycle plan"))}</div><h1>{title}</h1>']
-    if plan.get("subtitle"):
-        head.append(f'<p class="lead">{esc(plan["subtitle"])}</p>')
-    head.append(meta)
-    if plan.get("summary"):
-        head.append('<div class="card pad summary">' + "".join(f"<p>{esc(s)}</p>" for s in plan["summary"]) + "</div>")
     sections = plan.get("sections", [])
-    rail_plan = "".join(f'<a href="#s{i}-{slug(s.get("heading", ""))}">{esc(s.get("heading"))}</a>' for i, s in enumerate(sections))
-    plan_col = head + [section_html(s, i) for i, s in enumerate(sections)]
-    if plan.get("unverified"):
-        plan_col.append("<section><h2>Unverified</h2><ul class=\"plain\" style=\"margin-top:12px\">"
-                        + "".join(f"<li>{esc(u)}</li>" for u in plan["unverified"]) + "</ul></section>")
-    if plan.get("approval"):
-        plan_col.append(f'<div class="callout"><strong>{esc(plan["approval"])}</strong>'
-                        "Nothing has been implemented or changed in the tracker. Work starts only after you approve.</div>")
-    dec_col = ['<div class="overline">Decisions</div><h1>What you need to decide</h1>',
-               '<p class="lead">Each choice unblocks the issues listed under it. A recommendation is marked; the decision is yours.</p>',
-               '<div class="card pad"><div class="actions"><button id="copy" class="primary" type="button">Copy answers</button>'
-               '<button id="clear" class="outline" type="button">Clear</button></div>'
-               '<pre id="answers" hidden style="margin-top:12px"></pre></div>']
-    dec_col += [decision_html(d, known) for d in decisions]
-    if not decisions:
-        dec_col.append('<div class="callout"><strong>No decision is blocking an issue.</strong>Every open issue can start as planned.</div>')
-    rail_dec = "".join(f'<a href="#{esc(d["id"])}">{esc(d["id"])} {esc(d.get("title"))}</a>' for d in decisions)
+    version = plan.get("version") or {}
+
+    info = []
+    if version:
+        info.append(("Version", f'<span class="mono">{esc(version.get("number", "1"))}</span> · {esc(version.get("date", ""))} · {esc(version.get("reason", ""))}'))
+    info += [(esc(i.get("label")), esc(i.get("value"))) for i in plan.get("info", [])]
+    meta = '<dl class="meta">' + "".join(f"<div><dt>{k}</dt><dd>{v}</dd></div>" for k, v in info) + "</dl>" if info else ""
+    legend = ('<div class="legend" aria-label="Legend">'
+              '<span><span class="tag ok">C</span> Confirmed: you approved it</span>'
+              '<span><span class="tag info">D</span> Derived: follows from a rule or from confirmed work</span>'
+              '<span><span class="tag warn">A</span> Open: waits for a decision in the Decisions tab</span></div>')
+
+    masthead = (f'<div class="masthead"><div class="in"><div class="overline">{esc(plan.get("eyebrow", "Cycle plan"))}</div>'
+                f'<h1>{title}</h1>' + (f'<p class="lead">{esc(plan["subtitle"])}</p>' if plan.get("subtitle") else "") + "</div></div>")
     tabs = ('<header class="tabs"><nav>'
             '<a href="#plan" data-tab="plan">Plan</a>'
-            f'<a href="#decisions" data-tab="decisions">Decisions<span class="count">{len(decisions)}</span></a></nav></header>')
-    body = (f'{tabs}<main id="view-plan" class="view"><nav class="rail" aria-label="Sections">{rail_plan}</nav>'
-            f'<div class="col">{"".join(plan_col)}<p class="foot">Generated by leo-use-case-plan-my-cycle. Read-only plan.</p></div></main>'
-            f'<main id="view-decisions" class="view" hidden><nav class="rail" aria-label="Decisions">{rail_dec}</nav>'
-            f'<div class="col">{"".join(dec_col)}</div></main>')
+            f'<a href="#decisions" data-tab="decisions">Decisions<span class="badge" id="badge-open">{len(decisions)}</span></a></nav></header>')
+
+    rail_items = [('info', "Overview")] + [(section_id(i, s), f"{i + 1} · {s.get('heading')}") for i, s in enumerate(sections)]
+    if plan.get("unverified"):
+        rail_items.append(("unverified", "Unverified"))
+    if plan.get("versions"):
+        rail_items.append(("versions", "Versions"))
+    rail_plan = ('<nav class="rail" aria-label="Index"><div class="label">Index</div><ol>'
+                 + "".join(f'<li><a href="#{esc(h)}" data-local>{esc(t)}</a></li>' for h, t in rail_items) + "</ol></nav>")
+
+    col = ['<section id="info">' + meta + legend + "</section>"]
+    if plan.get("summary"):
+        col.append('<div class="card pad summary">' + "".join(f"<p>{esc(x)}</p>" for x in plan["summary"]) + "</div>")
+    if plan.get("days"):
+        col.append('<div class="card"><div class="days">' + "".join(
+            f'<div><b>{esc(d.get("label"))}</b><ul>' + "".join(f"<li>{esc(i)}</li>" for i in d.get("items", [])) + "</ul></div>"
+            for d in plan["days"]) + "</div></div>")
+    col += [section_html(sec, i) for i, sec in enumerate(sections)]
+    if plan.get("unverified"):
+        col.append('<section id="unverified"><h2>Unverified</h2><ul class="plain" style="margin-top:12px">'
+                   + "".join(f"<li>{esc(u)}</li>" for u in plan["unverified"]) + "</ul></section>")
+    if plan.get("approval"):
+        col.append(f'<div class="callout"><strong>{esc(plan["approval"])}</strong>'
+                   "Nothing has been implemented or changed in the tracker. Work starts only after you approve.</div>")
+    if plan.get("versions"):
+        col.append('<section id="versions"><h2>Versions</h2><div class="card scroll" style="margin-top:16px"><table><thead><tr>'
+                   "<th>Version</th><th>Date</th><th>Changes</th></tr></thead><tbody>"
+                   + "".join(f'<tr><td><span class="mono">{esc(v.get("number"))}</span></td><td>{esc(v.get("date"))}</td><td>{esc(v.get("changes"))}</td></tr>'
+                             for v in plan["versions"]) + "</tbody></table></div></section>")
+    col.append('<p class="foot">Generated by leo-use-case-plan-my-cycle. Read-only plan.</p>')
+
+    rail_dec = ('<nav class="rail" aria-label="Decisions"><div class="label">Decisions</div><ol>'
+                + "".join(f'<li><a href="#decisions" data-go="{esc(d["id"])}">{esc(d["id"])} · {esc(d.get("title"))}</a></li>' for d in decisions)
+                + "</ol></nav>")
+    dec_col = ['<section><h2>What you need to decide</h2><p class="note" style="margin-top:8px">'
+               "Each choice unblocks the issues listed under it. A recommendation is marked; the decision is yours. "
+               "Saving keeps your answer in this browser only: use Copy answers to send them back.</p></section>",
+               '<div class="card pad"><div class="actions"><button id="copy" class="primary" type="button">Copy answers</button>'
+               '<button id="clear" class="outline" type="button">Clear all</button></div><pre id="answers" hidden></pre></div>',
+               '<div class="subtabs" role="tablist"><button type="button" role="tab" data-filter="open" aria-selected="true">Open '
+               '<span id="n-open">0</span></button><button type="button" role="tab" data-filter="done" aria-selected="false">Decided '
+               '<span id="n-done">0</span></button></div>']
+    dec_col += [decision_html(d, known) for d in decisions]
+    dec_col.append('<p id="empty" class="empty" hidden>Nothing in this list.</p>')
+    if not decisions:
+        dec_col.append('<div class="callout"><strong>No decision is blocking an issue.</strong>Every open issue can start as planned.</div>')
+
+    body = (f'{masthead}{tabs}'
+            f'<main id="view-plan" class="view">{rail_plan}<div class="col">{"".join(col)}</div></main>'
+            f'<main id="view-decisions" class="view" hidden>{rail_dec}<div class="col">{"".join(dec_col)}</div></main>')
     fonts = ('<link rel="stylesheet" href="https://fonts.googleapis.com/css2?'
              'family=Inter:wght@400;500;600&family=Geist+Mono&display=swap">')
     return ('<!DOCTYPE html>\n<html lang="en"><head><meta charset="utf-8">'
             '<meta name="viewport" content="width=device-width,initial-scale=1">'
             f'<title>{title}</title><meta name="claude:search" content="{esc(plan.get("search", SEARCH))}">'
             f"{fonts}<style>{build_css(theme)}</style></head><body>{body}<script>{JS}</script></body></html>\n")
+
+
+def script_error(page):
+    """Syntax-check the page's inline script with Node when it is installed; return the error text or ''."""
+    node = shutil.which("node")
+    match = re.search(r"<script>(.*)</script>", page, re.S)
+    if not node or not match:
+        return ""
+    with tempfile.NamedTemporaryFile("w", suffix=".js", delete=False, encoding="utf-8") as handle:
+        handle.write(match.group(1))
+    try:
+        result = subprocess.run([node, "--check", handle.name], capture_output=True, text=True)
+    finally:
+        os.unlink(handle.name)
+    return result.stderr.strip() if result.returncode else ""
 
 
 def main(argv):
@@ -353,8 +502,13 @@ def main(argv):
             for p in problems:
                 print(" -", p, file=sys.stderr)
             return 1
+    page = render(plan, theme, known)
+    error = script_error(page)
+    if error:
+        print("Page refused: its script does not parse:\n" + error, file=sys.stderr)
+        return 1
     with open(target, "w", encoding="utf-8") as out:
-        out.write(render(plan, theme, known))
+        out.write(page)
     print(target)
     return 0
 
