@@ -155,7 +155,6 @@ function Root() {
               <span className="brand-name">
                 96 Toolkit<Ast />
               </span>
-              <small>· WIKI</small>
             </Link>
             <nav className="primary">
               {nav.map(([n, label, key]) => (
