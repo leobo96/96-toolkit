@@ -1,33 +1,23 @@
-# Harness mapping
+# Setup, settings and prerequisites
 
-Skill, agent and rule text names capabilities, not one vendor's tools. Each harness maps the words once, here. Only the Claude Code column is filled in; the others are `unmapped` until a harness is chosen. Nothing here has been tested outside Claude Code.
+Uno strumento di setup prepara una repo per i plugin. Compila il vocabolario, installa le utilità condivise che le regole danno per scontate, installa e abilita i plugin, riporta sulla mappa delle funzionalità e controlla il cablaggio degli hook.
 
-| Capability word | Meaning | Claude Code | Other harness |
-|---|---|---|---|
-| `ask-user` | Put a question to the person with 2-4 options, recommended first, and wait | `AskUserQuestion` tool | unmapped |
-| delegate to a subagent | Hand a bounded task to a separate agent with its own context | `Agent` tool | unmapped |
-| `cheap` model | Mechanical edits of 1-2 files, bulk reads | `haiku` | unmapped |
-| `standard` model | Integration work, per-task review | `sonnet` | unmapped |
-| `strong` model | Architecture, whole-branch review | `opus` | unmapped |
+```mermaid
+flowchart TD
+    VOCAB[("Vocabolario: chiavi calde<br/>nel file di istruzioni,<br/>il resto in .claude/repo-values.json")]
+    PREREQ[("Prerequisiti: utilità,<br/>guard test, test double,<br/>config da template, .claude/prereqs.json")]
+    PLUGINS[("Plugin: installazione<br/>utente di ogni plugin,<br/>abilitati in settings.local.json")]
+    FEATURE[("Mappa funzionalità: reporta<br/>se esiste, un agente la costruisce")]
+    HOOK[("Controllo hook: conferma<br/>che ogni guard è registrato<br/>e nessuno è cablato due volte")]
 
-The Claude Code column is carried in the `leo-ctpo` agent prompt (always loaded when it is the default agent) and in `plugins/leo-registry/skills/leo-registry-repo-concepts/references/harness-mapping.md`, so Claude still sees the explicit tool and model names.
+    SETUP[("Setup: python3 scripts/setup/leo-setup.py")] --> VOCAB
+    SETUP --> PREREQ
+    SETUP --> PLUGINS
+    SETUP --> FEATURE
+    SETUP --> HOOK
+```
 
-## Overriding the names per repo
-
-The names are also optional vocabulary keys (`Ask-user tool`, `Cheap model`, `Standard model`, `Strong model`, listed under "Optional keys" in the concept table). Define one in the repo's `AGENTS.md` `## Orchestrator` and the `leo-ctpo` agent uses it in place of the default name. Unset, the Claude Code names above apply. Setup and the session warning never require them.
-
-## Adding a harness
-
-1. Add a column to the table above and fill in each row; leave `unmapped` where the harness has no equivalent.
-2. Provide the mapping to the agent the way that harness loads standing instructions (its instructions file or session hook).
-3. Hooks are a separate seam: see `plugins/leo-infra-guard/hooks/leo-guard-contract.md`.
-
-## Install paths
-
-- **Claude Code:** `.claude-plugin/marketplace.json` and `claude plugin install <name>@leo-agent-plugins`; hooks come from each plugin's `hooks/hooks.settings.json`.
-- **Anything else:** discover capabilities through `leo-index.json` / `scripts/leo.py` (see README), then read the plain `SKILL.md` files it points at and the repo's `AGENTS.md` directly. Repo values resolve from `AGENTS.md`, then `CLAUDE.md`, then `.claude/repo-values.json` (`leo-lib.sh`, `scripts/setup`). The guards are not wired; `plugins/leo-infra-guard/hooks/leo-guard-contract.md` says what each needs.
-- **Hermes:** each plugin carries an Agent Plugins v1 `plugin.json` at its root (`ARCHITECTURE.md`, Decision 3); `tests/cases/07` keeps its name and version in step with the Claude manifest. No Hermes install has been tested.
-
-## Permanent exceptions
-
-Files that legitimately name the Claude names are listed in `tests/allowlist-claude-terms.txt`: the mapping rule file, the always-loaded core, the Claude-only ask-user guard, the Claude transcript auditor and the Claude settings template. Agent and skill frontmatter (`tools:`, `model:`, `allowed-tools:`) is Claude-specific by design.
+- rifiuta di scrivere finché una chiave del vocabolario è vuota; è sicuro eseguirlo più volte
+- le persone usano la schermata interattiva; gli agenti usano i sottocomandi `scan` e `apply` con flag; `scan` non scrive nulla
+- un installatore di impostazioni separato unisce un template nel `~/.claude/settings.json` dell'utente, facendo del tech lead l'agente predefinito; fa un backup prima e scrive in modo atomico
+- con `--hooks` registra anche gli hook guard
