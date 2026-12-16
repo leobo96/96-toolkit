@@ -34,7 +34,7 @@ Plan JSON:
       "options": [{"label": "...", "detail": "...", "recommended": true}]}],
   "unverified": ["..."], "approval": "Do you approve this plan?"
 }
-`labels` overrides single page labels (e.g. {"plan": "Spec"} renames the first tab). `lang` (or --lang) picks the page language: en (default) or it. Plan text (title, rows, decisions)
+`db`: true makes Save write each answer to the page database (`claude.use("db")`, collection `decisions`) so Claude can read it; the page declares that capability when published. `labels` overrides single page labels (e.g. {"plan": "Spec"} renames the first tab). `lang` (or --lang) picks the page language: en (default) or it. Plan text (title, rows, decisions)
 is written by the caller in that language; the page's own labels come from STRINGS.
 `basis` is C (confirmed by the user), D (derived from a rule or from confirmed work); a row
 with a `decision` is shown as A (open). Every field except `title` and `sections` is optional.
@@ -110,8 +110,8 @@ h3{margin:0;@t-title-2@}
 .rail{order:-1}
 .rail summary{cursor:pointer;color:var(--ink-tertiary);list-style:none;display:flex;align-items:center;gap:6px;padding:4px 0}
 .rail summary::-webkit-details-marker{display:none}
-.rail summary::before{content:"\25B8";font-size:10px}
-.rail[open] summary::before{content:"\25BE"}
+.rail summary::before{content:"\\25B8";font-size:10px}
+.rail[open] summary::before{content:"\\25BE"}
 .rail summary:hover{color:var(--ink)}
 .rail ol{margin-top:8px!important}
 .rail ol{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:4px 8px}
@@ -177,7 +177,16 @@ JS = """
 (function(){
   var views=['plan','decisions'],key='plan-decisions:'+document.title,state={},filter='open';
   try{state=JSON.parse(localStorage.getItem(key)||'{}');}catch(e){}
-  function persist(){try{localStorage.setItem(key,JSON.stringify(state));}catch(e){}}
+  var dbh=null,written={};
+  function persist(){
+    try{localStorage.setItem(key,JSON.stringify(state));}catch(e){}
+    if(!dbh)return;
+    Object.keys(state).forEach(function(id){
+      var s=state[id];if(!s||s.saved===undefined)return;
+      var j=JSON.stringify(s);if(written[id]===j)return;written[id]=j;
+      try{dbh.doc('decisions/'+id).set(JSON.parse(j)).catch(function(){delete written[id];});}catch(e){delete written[id];}
+    });
+  }
   function show(){
     var h=(location.hash||'#plan').slice(1);if(views.indexOf(h)<0)h='plan';
     views.forEach(function(v){
@@ -195,7 +204,7 @@ JS = """
       var pill=c.querySelector('.pill');pill.textContent=saved?@js:decided1@:@js:open1@;pill.className='pill tag '+(saved?'ok':'warn');
       c.hidden=(filter==='open')===saved;
       var note=c.querySelector('textarea');
-      var sv=c.querySelector('.saved');sv.textContent=saved?@js:saved@:'';
+      var sv=c.querySelector('.saved');sv.textContent=saved?(dbh?@js:saved_db@:@js:saved@):'';
     });
     var b=document.getElementById('badge-open');b.textContent=open;b.hidden=open===0;
     document.getElementById('n-open').textContent=open;document.getElementById('n-done').textContent=done;
@@ -245,11 +254,28 @@ JS = """
     try{navigator.clipboard.writeText(text).then(function(){copy.textContent=@js:copied@;},function(){});}catch(e){}
   });
   if(clear)clear.addEventListener('click',function(){
-    state={};persist();
+    if(dbh)Object.keys(state).forEach(function(id){try{dbh.doc('decisions/'+id).delete();}catch(e){}});written={};state={};persist();
     cards.forEach(function(c){c.querySelectorAll('input').forEach(function(i){i.checked=false;});c.querySelector('textarea').value='';});
     out.hidden=true;paint();
   });
   paint();
+  if(window.claude&&claude.use)claude.use('db').then(function(d){
+    if(!d)return;
+    dbh=d;
+    d.collection('decisions').onSnapshot(function(snap){
+      snap.docs.forEach(function(doc){
+        var id=doc.id,v=doc.data(),c=document.getElementById(id);
+        if(!c||!v)return;
+        var j=JSON.stringify(v);if(written[id]===j)return;
+        written[id]=j;state[id]=JSON.parse(j);
+        c.querySelectorAll('input[type=radio]').forEach(function(i){i.checked=(String(v.choice)===i.value);});
+        var ta=c.querySelector('textarea');if(ta&&document.activeElement!==ta)ta.value=v.note||'';
+      });
+      try{localStorage.setItem(key,JSON.stringify(state));}catch(e){}
+      paint();
+      persist();
+    });
+  }).catch(function(){});
 })();
 """
 
@@ -262,12 +288,12 @@ STRINGS = {
         "legend": "Legend", "legend_c": "Confirmed: you approved it", "legend_d": "Derived: follows from a rule or from confirmed work",
         "legend_a": "Open: waits for a decision in the Decisions tab", "recommended": "Recommended", "decides": "Decides",
         "you": "you", "unblocks": "Unblocks", "note_for": "Note for", "note_ph": "Optional note", "save": "Save", "reopen": "Reopen",
-        "open": "Open", "decided": "Decided", "open1": "Open", "decided1": "Decided", "saved": "Saved in this browser", "choose": "Choose an option first.",
+        "open": "Open", "decided": "Decided", "open1": "Open", "decided1": "Decided", "saved": "Saved in this browser", "saved_db": "Saved in the page database", "choose": "Choose an option first.",
         "undecided": "undecided", "not_saved": "(not saved)", "copy": "Copy answers", "copied": "Copied", "clear": "Clear all",
         "decide_h": "What you need to decide",
         "decide_p": "Each choice unblocks the issues listed under it. A recommendation is marked; the decision is yours. "
                     "Saving keeps your answer in this browser only: use Copy answers to send them back.",
-        "empty": "Nothing in this list.", "no_dec": "No decision is blocking an issue.", "no_dec_p": "Every open issue can start as planned.",
+        "decide_p_db": "Each choice unblocks the issues listed under it. A recommendation is marked; the decision is yours. Saving writes your answer to the page database, where Claude reads it; it also stays in this browser.", "empty": "Nothing in this list.", "no_dec": "No decision is blocking an issue.", "no_dec_p": "Every open issue can start as planned.",
         "approval_p": "Nothing has been implemented or changed in the tracker. Work starts only after you approve.",
         "artifact": "Decision page", "foot": "Generated by leo-use-case-plan-my-cycle. Read-only plan.",
         "states": {}, "priorities": {},
@@ -279,12 +305,12 @@ STRINGS = {
         "legend": "Legenda", "legend_c": "Confermato: lo hai approvato", "legend_d": "Derivato: segue da una regola o da lavoro confermato",
         "legend_a": "Aperto: attende una decisione nella scheda Decisioni", "recommended": "Consigliata", "decides": "Decide",
         "you": "tu", "unblocks": "Sblocca", "note_for": "Nota per", "note_ph": "Nota facoltativa", "save": "Salva", "reopen": "Riapri",
-        "open": "Aperte", "decided": "Decise", "open1": "Aperta", "decided1": "Decisa", "saved": "Salvato in questo browser", "choose": "Scegli prima un'opzione.",
+        "open": "Aperte", "decided": "Decise", "open1": "Aperta", "decided1": "Decisa", "saved": "Salvato in questo browser", "saved_db": "Salvato nel database", "choose": "Scegli prima un'opzione.",
         "undecided": "non decisa", "not_saved": "(non salvata)", "copy": "Copia risposte", "copied": "Copiato", "clear": "Cancella tutto",
         "decide_h": "Cosa devi decidere",
         "decide_p": "Ogni scelta sblocca le issue elencate sotto. La raccomandazione è segnata; la decisione è tua. "
                     "Il salvataggio tiene la risposta solo in questo browser: usa Copia risposte per inviarle.",
-        "empty": "Nessun elemento in questa lista.", "no_dec": "Nessuna decisione blocca una issue.", "no_dec_p": "Ogni issue aperta può partire come pianificato.",
+        "decide_p_db": "Ogni scelta sblocca le issue elencate sotto. La raccomandazione è segnata; la decisione è tua. Il salvataggio scrive la risposta nel database della pagina, dove Claude la legge; resta anche in questo browser.", "empty": "Nessun elemento in questa lista.", "no_dec": "Nessuna decisione blocca una issue.", "no_dec_p": "Ogni issue aperta può partire come pianificato.",
         "approval_p": "Nulla è stato implementato né modificato nel tracker. Il lavoro parte solo dopo la tua approvazione.",
         "artifact": "Pagina decisione", "foot": "Generato da leo-use-case-plan-my-cycle. Piano in sola lettura.",
         "states": {"Todo": "Da fare", "In Progress": "In corso", "Backlog": "Backlog", "In Review": "In revisione", "Triage": "Triage"},
@@ -502,7 +528,7 @@ def render(plan, theme, known):
     rail_dec = (f'<details class="rail" aria-label="{L["decisions"]}"><summary>{L["decisions"]}</summary><ol>'
                 + "".join(f'<li><a href="#decisions" data-go="{esc(d["id"])}">{esc(d["id"])} · {esc(d.get("title"))}</a></li>' for d in decisions)
                 + "</ol></details>")
-    dec_col = [f'<section><h2>{L["decide_h"]}</h2><p class="note" style="margin-top:8px">{L["decide_p"]}</p></section>',
+    dec_col = [f'<section><h2>{L["decide_h"]}</h2><p class="note" style="margin-top:8px">{L["decide_p_db" if plan.get("db") else "decide_p"]}</p></section>',
                f'<div class="card pad"><div class="actions"><button id="copy" class="primary" type="button">{L["copy"]}</button>'
                f'<button id="clear" class="outline" type="button">{L["clear"]}</button></div><pre id="answers" hidden></pre></div>',
                f'<div class="subtabs" role="tablist"><button type="button" role="tab" data-filter="open" aria-selected="true">{L["open"]} '
