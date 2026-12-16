@@ -42,6 +42,7 @@ Binds "publish this HTML page" to the artifacts server of the harness. No CLI co
 ## Mechanics
 - Call the server's `guide` (topic `pages`) once per session before the first publish; follow its page rules.
 - The page must be one self-contained `index.html`: inline CSS, no external fonts, scripts or images.
+- A new page needs `<meta name="claude:search" content="...">` right after `<title>` (two to four plain sentences, under 600 characters, no names or saved data); `render_plan_html.py` writes it. Add it to any other page before publishing.
 - A new artifact starts **private to the owner**. This adapter cannot share, publish to the web or unshare: say so and give the link; the person decides on sharing.
 - Update, never duplicate: search `list_artifacts` by title (for example the cycle number) first, then republish with the live `base_version`. When the artifact is already shared, echo its `read` value as `shared_live`; a mismatch is rejected, so re-read it.
 - `icon` is one short generic word (for example `plan`, `calendar`).

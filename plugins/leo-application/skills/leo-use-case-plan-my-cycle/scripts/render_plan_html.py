@@ -50,6 +50,15 @@ ul{padding-left:20px}
 """
 
 
+# Required by the artifact server right after <title>: what the page is, how it looks, other names. No names or personal data.
+SEARCH = (
+    "A sprint or cycle plan: a ranked list of the open tracker issues of one cycle, grouped by day and by theme. "
+    "Each section is a table with the issue key, title, status chips and the next step. "
+    "It is a read-only planning page that ends with a question awaiting approval. "
+    "Also known as an iteration plan or a sprint backlog plan."
+)
+
+
 def esc(value):
     return html.escape(str(value if value is not None else ""))
 
@@ -98,7 +107,9 @@ def render(plan):
     return (
         '<!DOCTYPE html>\n<html lang="en"><head><meta charset="utf-8">'
         '<meta name="viewport" content="width=device-width,initial-scale=1">'
-        f"<title>{title}</title><style>{CSS}</style></head><body><main>\n"
+        f"<title>{title}</title>"
+        f'<meta name="claude:search" content="{esc(SEARCH)}">'
+        f"<style>{CSS}</style></head><body><main>\n"
         + "\n".join(body)
         + "\n</main></body></html>\n"
     )
