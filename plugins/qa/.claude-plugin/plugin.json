@@ -1,0 +1,14 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "qa",
+  "displayName": "96 QA",
+  "version": "1.0.0",
+  "description": "Quality assurance skills catalogue.",
+  "author": {
+    "name": "Leonardo Bonaventura"
+  },
+  "license": "MIT",
+  "skills": [
+    "./skills/"
+  ]
+}

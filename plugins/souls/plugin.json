@@ -1,0 +1,20 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "souls",
+  "displayName": "96 Souls",
+  "version": "1.0.0",
+  "description": "Agent souls and personas \u2014 thin composition layers that load skill catalogues from domain plugins.",
+  "author": {
+    "name": "Leonardo Bonaventura"
+  },
+  "license": "MIT",
+  "extensions": {
+    "com.nousresearch.hermes": {
+      "agents": "agents",
+      "skills": "skills"
+    }
+  },
+  "skills": [
+    "./skills/"
+  ]
+}

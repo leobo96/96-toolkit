@@ -2,7 +2,7 @@
 # Run directly: bash scripts/setup/tests/test-agents-md.sh
 [[ -n "${SRC:-}" ]] || source "$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)/tests/lib.sh"
 echo "== setup reads AGENTS.md"
-SETUP="$SRC/scripts/setup/leo-setup.py"
+SETUP="$SRC/scripts/setup/setup.py"
 R="$WORK/agents-md-repo"; rm -rf "$R"; mkdir -p "$R"; git -C "$R" init -q -b main
 printf '# Repo\n\n## Orchestrator\n\n- **Package manager:** pnpm\n' > "$R/AGENTS.md"
 scan="$(python3 "$SETUP" scan --root "$R")"
@@ -27,7 +27,7 @@ python3 "$SETUP" apply --root "$B" "${fillb[@]}" --set "Package manager=npm" >/d
 check "apply updates the key in the file the hooks read" "$(grep -c '^- \*\*Package manager:\*\* npm' "$B/CLAUDE.md")" "1"
 check "that key is not duplicated into repo-values.json" "$(jq -r 'has("Package manager")' "$B/.claude/repo-values.json" 2>/dev/null || echo false)" "false"
 
-session_text() { CLAUDE_PROJECT_DIR="$1" CLAUDE_PLUGIN_ROOT="$ROOT" python3 "$SRC/scripts/setup/leo-prereqs.py" session | jq -r '.hookSpecificOutput.additionalContext'; }
+session_text() { CLAUDE_PROJECT_DIR="$1" CLAUDE_PLUGIN_ROOT="$ROOT" python3 "$SRC/scripts/setup/prereqs.py" session | jq -r '.hookSpecificOutput.additionalContext'; }
 P="$WORK/agents-md-session"; rm -rf "$P"; mkdir -p "$P"; git init -q -b main "$P"
 printf '# Repo\n\n## Orchestrator\n\n- **Base branch:** main\n' > "$P/AGENTS.md"
 check "the session warning does not list a key defined in AGENTS.md" "$(session_text "$P" | grep -c 'Base branch')" "0"

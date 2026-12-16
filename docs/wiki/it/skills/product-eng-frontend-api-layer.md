@@ -1,0 +1,47 @@
+# product-eng-frontend-api-layer
+
+## product-eng-frontend-api-layer
+
+# product-eng-frontend-api-layer
+
+Use when writing or reviewing TanStack Query hooks, query/command files, cache keys, mock fixtures for fetched shapes, optimistic mutations, mutation toasts, react-hook-form field naming, or frontend error reporting. The user's API-layer conventions.
+
+Plugin: `engineering`
+User-invocable: false
+Allowed tools: 
+
+## Source
+Location: `plugins/engineering/skills/product-eng-frontend-api-layer`
+
+## Capabilities
+
+See `SKILL.md` frontmatter `capabilities` block for inputs, outputs, preconditions, effects, and eval.
+
+## References
+- [SKILL.md](../../../plugins/engineering/skills/product-eng-frontend-api-layer/SKILL.md)
+- [fe-logger-context.md](../../../plugins/engineering/skills/product-eng-frontend-api-layer/references/fe-logger-context.md)
+- [notifier.md](../../../plugins/engineering/skills/product-eng-frontend-api-layer/references/notifier.md)
+
+---
+
+## Plugin: `engineering`
+
+**17 skill(s):**
+
+- [`product-eng-app-routing-rules`](skills/product-eng-app-routing-rules.md)
+- [`product-eng-auth`](skills/product-eng-auth.md)
+- [`product-eng-coder-spec-driven`](skills/product-eng-coder-spec-driven.md)
+- [`product-eng-coding-principles`](skills/product-eng-coding-principles.md)
+- [`product-eng-ddd-cqrs-backend`](skills/product-eng-ddd-cqrs-backend.md)
+- [`product-eng-email`](skills/product-eng-email.md)
+- [`product-eng-extract-components`](skills/product-eng-extract-components.md)
+- [`product-eng-frontend-api-layer`](skills/product-eng-frontend-api-layer.md)
+- [`product-eng-frontend-craft-rules`](skills/product-eng-frontend-craft-rules.md)
+- [`product-eng-react-component-rules`](skills/product-eng-react-component-rules.md)
+- [`product-eng-reviewer-convention-audit`](skills/product-eng-reviewer-convention-audit.md)
+- [`product-eng-reviewer-frontend-load-speed`](skills/product-eng-reviewer-frontend-load-speed.md)
+- [`product-eng-security-rules`](skills/product-eng-security-rules.md)
+- [`product-eng-serverless-backend`](skills/product-eng-serverless-backend.md)
+- [`product-eng-storybook-rules`](skills/product-eng-storybook-rules.md)
+- [`product-eng-typescript-rules`](skills/product-eng-typescript-rules.md)
+- [`product-eng-zod-schema-rules`](skills/product-eng-zod-schema-rules.md)

@@ -8,7 +8,7 @@
     "properties": {
       "agent": {
         "type": "string",
-        "pattern": "^leo-[a-z0-9-]+$",
+        "pattern": "^[a-z0-9-]+$",
         "description": "Name of the agent being dispatched"
       },
       "task": {
@@ -27,7 +27,7 @@
           "session_id": { "type": "string" },
           "workflow_id": { "type": "string" },
           "step_id": { "type": "string" },
-          "parent_agent": { "type": "string", "pattern": "^leo-[a-z0-9-]+$" },
+          "parent_agent": { "type": "string", "pattern": "^[a-z0-9-]+$" },
           "previous_reports": {
             "type": "array",
             "items": { "$ref": "#/definitions/report" }

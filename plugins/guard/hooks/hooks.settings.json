@@ -1,0 +1,121 @@
+{
+  "hooks": {
+    "SessionStart": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 \"${LEO_SETUP_DIR}/prereqs.py\" session",
+            "timeout": 15
+          }
+        ]
+      },
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash \"${LEO_HOOKS_DIR}/guards/session-preferences.sh\"",
+            "timeout": 5
+          }
+        ]
+      }
+    ],
+    "PreToolUse": [
+      {
+        "matcher": "Bash",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash \"${LEO_HOOKS_DIR}/guards/guard-worktree-rm.sh\"",
+            "timeout": 5
+          }
+        ]
+      },
+      {
+        "matcher": "Bash",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash \"${LEO_HOOKS_DIR}/guards/guard-git-footguns.sh\"",
+            "timeout": 5
+          },
+          {
+            "type": "command",
+            "command": "bash \"${LEO_HOOKS_DIR}/guards/guard-prod-curl-pkill.sh\"",
+            "timeout": 5
+          },
+          {
+            "type": "command",
+            "command": "bash \"${LEO_HOOKS_DIR}/guards/guard-test-invocation.sh\"",
+            "timeout": 5
+          },
+          {
+            "type": "command",
+            "command": "bash \"${LEO_HOOKS_DIR}/guards/guard-force-push.sh\"",
+            "timeout": 5
+          },
+          {
+            "type": "command",
+            "command": "bash \"${LEO_HOOKS_DIR}/guards/guard-aws-stripe-destructive.sh\"",
+            "timeout": 5
+          },
+          {
+            "type": "command",
+            "command": "bash \"${LEO_HOOKS_DIR}/guards/merge-ci-gate.sh\"",
+            "timeout": 20,
+            "statusMessage": "Checking PR CI status before merge..."
+          }
+        ]
+      },
+      {
+        "matcher": "Edit|Write",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash \"${LEO_HOOKS_DIR}/guards/guard-lockfiles.sh\"",
+            "timeout": 5
+          }
+        ]
+      }
+    ],
+    "PostToolUse": [
+      {
+        "matcher": "Write|Edit",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 \"${LEO_SETUP_DIR}/prereqs.py\" gate",
+            "timeout": 15
+          },
+          {
+            "type": "command",
+            "command": "bash \"${LEO_HOOKS_DIR}/guards/guard-new-suppression.sh\"",
+            "timeout": 5
+          }
+        ]
+      },
+      {
+        "matcher": "Bash",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash \"${LEO_HOOKS_DIR}/guards/report-push-sha.sh\"",
+            "timeout": 5
+          }
+        ]
+      }
+    ],
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash \"${LEO_HOOKS_DIR}/guards/require-ask-user-question.sh\"",
+            "timeout": 10
+          }
+        ]
+      }
+    ],
+    "UserPromptSubmit": []
+  }
+}

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Install every plugin of the leo-agent-plugins Hermes marketplace into ~/.hermes/plugins/.
+"""Install every plugin of the 96-toolkit Hermes marketplace into ~/.hermes/plugins/.
 
 Usage:
     python3 scripts/hermes-install-marketplace.py          # symlink + enable all plugins (live tree)
@@ -53,7 +53,7 @@ def main() -> int:
     import argparse
 
     parser = argparse.ArgumentParser(
-        description="Install every leo-agent-plugins Hermes marketplace plugin into ~/.hermes/plugins/"
+        description="Install every 96-toolkit Hermes marketplace plugin into ~/.hermes/plugins/"
     )
     parser.add_argument(
         "--publish",

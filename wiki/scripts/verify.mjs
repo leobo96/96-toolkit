@@ -1,0 +1,152 @@
+// Post-build verification over the static output. Run in CI after build:
+//   node scripts/verify.mjs dist/client
+// Checks page counts vs the registry, internal links, leo- exceptions,
+// search samples and the paid/owner grammar. Exits non-zero on any failure.
+import { existsSync, readFileSync, readdirSync, statSync } from 'node:fs'
+import { dirname, join } from 'node:path'
+import { fileURLToPath } from 'node:url'
+import { searchEntries } from '../src/lib/search.js'
+
+const here = dirname(fileURLToPath(import.meta.url))
+const wiki = join(here, '..')
+const dist = join(wiki, process.argv[2] || 'dist/client')
+const base = (process.env.BASE_PATH || '/').replace(/\/$/, '')
+let failures = 0
+const check = (label, ok, detail = '') => {
+  console.log(`${ok ? 'ok  ' : 'FAIL'} ${label}${detail ? ` — ${detail}` : ''}`)
+  if (!ok) failures++
+}
+
+// --- counts vs registry ---
+const index = JSON.parse(readFileSync(join(wiki, '../index.json'), 'utf8'))
+const marketplace = JSON.parse(
+  readFileSync(join(wiki, '../.claude-plugin/marketplace.json'), 'utf8'),
+)
+const souls = index.skills.filter((s) => s.plugin === 'souls').length
+const admin = index.skills.filter((s) => s.plugin === 'admin').length
+const publicSkills = index.skills.length - souls - admin
+console.log(
+  `registry: ${marketplace.plugins.length} plugins, ${index.skills.length} index skills ` +
+    `- ${souls} souls - ${admin} admin = ${publicSkills} public, ${index.agents.length} agents`,
+)
+
+const pages = JSON.parse(readFileSync(join(wiki, 'src/generated/pages.json'), 'utf8'))
+const fileFor = (p) =>
+  p === '/' ? join(dist, 'index.html') : join(dist, p.replace(/^\//, ''), 'index.html')
+const missing = pages.filter((p) => !existsSync(fileFor(p)))
+check('all explicit prerender pages exist', missing.length === 0,
+  `${pages.length - missing.length}/${pages.length}${missing.length ? ' missing: ' + missing.slice(0, 5).join(', ') : ''}`)
+
+const byType = {}
+for (const p of pages) {
+  const seg = p.split('/').filter(Boolean)
+  let type = 'root'
+  if (seg.length === 1) type = 'home'
+  else if (seg[1] === 'plugins' && seg.length === 2) type = 'plugins-index'
+  else if (seg[1] === 'plugins' && seg.length === 3)
+    type = seg[2].startsWith('leo-') ? 'old-plugin-redirect' : 'plugin'
+  else if (seg[1] === 'plugins' && seg.length === 5) type = 'skill'
+  else if (seg[1] === 'skills' && seg.length === 2) type = 'skills-index'
+  else if (seg[1] === 'skills') type = 'skill-alias'
+  else if (seg[1] === 'agents' && seg.length === 2) type = 'agents-index'
+  else if (seg[1] === 'agents') type = 'agent'
+  else if (seg[1] === 'concepts' && seg.length === 2) type = 'concepts-index'
+  else if (seg[1] === 'concepts') type = 'concept'
+  else if (seg[1] === 'start') type = 'start'
+  byType[type] = (byType[type] || 0) + 1
+}
+console.log('pages by type:', JSON.stringify(byType))
+check('plugin pages = registry x2 langs', byType.plugin === marketplace.plugins.length * 2)
+check('skill pages = public skills x2 langs', byType.skill === publicSkills * 2)
+check('agent pages = registry x2 langs', byType.agent === index.agents.length * 2)
+check('concept pages = 4 x2 langs', byType.concept === 8)
+
+// --- walk output ---
+const files = []
+const walk = (dir) => {
+  for (const e of readdirSync(dir, { withFileTypes: true })) {
+    const p = join(dir, e.name)
+    if (e.isDirectory()) walk(p)
+    else files.push(p)
+  }
+}
+walk(dist)
+const totalBytes = files.reduce((n, f) => n + statSync(f).size, 0)
+console.log(`output: ${files.length} files, ${(totalBytes / 1024 / 1024).toFixed(2)} MiB total`)
+const htmlFiles = files.filter((f) => f.endsWith('.html'))
+check('html files = explicit pages (no duplicates)', htmlFiles.length === pages.length,
+  `${htmlFiles.length} html vs ${pages.length} pages`)
+
+// --- internal links ---
+const broken = []
+for (const f of htmlFiles) {
+  const html = readFileSync(f, 'utf8')
+  for (const m of html.matchAll(/(?:href|src)="([^"]+)"/g)) {
+    let url = m[1]
+    if (/^(https?:|mailto:|#|data:)/.test(url)) continue
+    url = url.split('#')[0].split('?')[0]
+    if (!url) continue
+    if (base && url.startsWith(base + '/')) url = url.slice(base.length)
+    if (!url.startsWith('/')) continue
+    const rel = url.replace(/^\//, '')
+    const candidates = [
+      join(dist, rel),
+      join(dist, rel, 'index.html'),
+      join(dist, rel.replace(/\/$/, '') + '.html'),
+    ]
+    if (!candidates.some((c) => existsSync(c) && statSync(c).isFile()))
+      broken.push(`${f.replace(dist, '')} -> ${m[1]}`)
+  }
+}
+check('internal links resolve', broken.length === 0,
+  broken.length ? `${broken.length} broken, first: ${broken.slice(0, 5).join(' | ')}` : '0 broken')
+
+// --- leo- exceptions: redirect shim/map, old-id pages, migration prose ---
+const leoFiles = files.filter((f) => readFileSync(f, 'utf8').includes('leo-'))
+const allowed = (rel) =>
+  rel === 'redirects.json' ||
+  /^(en|it)\/plugins\/leo-[a-z-]+\/index\.html$/.test(rel) ||
+  /^(en|it)\/(index\.html|start\/index\.html)$/.test(rel) ||
+  /^assets\/.*\.js$/.test(rel) // bundle carries oldPluginRenames + shim + migration copy
+const leoBad = leoFiles.map((f) => f.replace(dist + '/', '')).filter((r) => !allowed(r))
+check('leo- only in motivated exceptions', leoBad.length === 0,
+  `${leoFiles.length} files with leo- (shim map, old-id redirect pages, migration notes, bundle); unexpected: ${leoBad.join(', ') || 'none'}`)
+
+// --- paid / owner grammar ---
+const home = readFileSync(join(dist, 'en/index.html'), 'utf8')
+check('footnote paid on home', home.includes('some pieces are paid'))
+check('signature on home', home.includes('by Leonardo Bonaventura'))
+const paidDeclared = marketplace.plugins.filter((p) => p.paid === true)
+check('no piece marked paid (none declared)', paidDeclared.length === 0,
+  `${paidDeclared.length} paid in marketplace`)
+const adminPage = readFileSync(join(dist, 'en/plugins/admin/index.html'), 'utf8')
+check('admin owner-only, no install command',
+  adminPage.includes('owner-only') && !adminPage.includes('claude plugin install admin'))
+const qaPage = readFileSync(join(dist, 'en/plugins/qa/index.html'), 'utf8')
+check('qa page has install + sign-off skill',
+  qaPage.includes('claude plugin install qa@96-toolkit') && qaPage.includes('sign-off'))
+const itConcept = readFileSync(join(dist, 'it/concepts/policy-and-mechanism/index.html'), 'utf8')
+check('it fallback declared', itConcept.includes('not yet translated — showing English'))
+
+// --- search samples on the generated index ---
+const searchIndex = JSON.parse(readFileSync(join(dist, 'search-index.json'), 'utf8'))
+console.log(`search index: ${searchIndex.length} entries`)
+const samples = [
+  ['sign-off', 'sign-off'],
+  ['CI failing', 'ci-failure-fixing'],
+  ['qa', 'qa'],
+  ['release', null],
+  ['design', null],
+  ['tracker issue', 'create-tracker-issue'],
+]
+for (const [q, expected] of samples) {
+  const hits = searchEntries(searchIndex, q, 5)
+  console.log(`search "${q}" -> ${hits.map((h) => `${h.type}:${h.name}`).join(', ') || '(none)'}`)
+  if (expected)
+    check(`search "${q}" finds ${expected} in top 5`,
+      hits.some((h) => h.name === expected))
+  else check(`search "${q}" returns results`, hits.length > 0)
+}
+
+console.log(failures ? `\n${failures} FAILURE(S)` : '\nall checks passed')
+process.exit(failures ? 1 : 0)

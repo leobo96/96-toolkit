@@ -1,4 +1,4 @@
-> **Superseded (historical):** written before the 13-plugin layout (`leo-registry`, `leo-shared`, `leo-ctpo` and others). Plugin names below may be old; see ARCHITECTURE.md and `plugins/leo-registry/skills/leo-registry/references/modules.md` for the current state.
+> **Superseded (historical):** written before the 13-plugin layout (`registry`, `shared`, `ctpo` and others). Plugin names below may be old; see ARCHITECTURE.md and `plugins/registry/skills/registry/references/modules.md` for the current state.
 
 # Harness Portability Implementation Plan
 
@@ -8,13 +8,13 @@
 
 **Architecture:** Neutral data first (instructions-file lookup), then neutral wording (capability phrases plus one mapping doc that Claude's SessionStart still injects), then a documented hook seam (parsing isolated in one helper, a contract doc per guard), then drop the hard `superpowers:` dependency. Each layer is guarded by a ratchet test so Claude-specific terms cannot creep back.
 
-**Tech Stack:** bash (`leo-lib.sh`, guards, `tests/run.sh`), Python 3 (`scripts/setup/leo-setup.py`), `jq`, markdown skills.
+**Tech Stack:** bash (`lib.sh`, guards, `tests/run.sh`), Python 3 (`scripts/setup/setup.py`), `jq`, markdown skills.
 
 **Spec:** `docs/raw_sources/superpowers/specs/2026-12-08-harness-portability-design.md`
 
 ## Global Constraints
 
-- `leo-lib.sh` public functions (`leo_repo_value`, `leo_repo_token`, `leo_repo_command`, `leo_repo_list`, `leo_claude_md`, `leo_base_branch`) keep their names and output contract.
+- `lib.sh` public functions (`leo_repo_value`, `leo_repo_token`, `leo_repo_command`, `leo_repo_list`, `leo_claude_md`, `leo_base_branch`) keep their names and output contract.
 - `.claude/repo-values.json` and `CLAUDE.md` stay valid sources; a repo with only `CLAUDE.md` behaves exactly as before.
 - Lookup order: `AGENTS.md` `## Orchestrator`, then `CLAUDE.md`, then `.claude/CLAUDE.md`, then `.claude/repo-values.json`. A value starting with `n/a` still means unset.
 - `scripts/setup` keeps writing new keys to `.claude/repo-values.json` and creates `CLAUDE.md` when no instructions file exists; it only learns to read `AGENTS.md`.
@@ -32,10 +32,10 @@
 
 ---
 
-### Task 1: Instructions-file lookup in `leo-lib.sh`
+### Task 1: Instructions-file lookup in `lib.sh`
 
 **Files:**
-- Modify: `plugins/leo-infra-guard/hooks/leo-lib.sh` (the `leo_claude_md` line near the top; the `leo_base_branch` fallback loop uses it)
+- Modify: `plugins/guard/hooks/lib.sh` (the `leo_claude_md` line near the top; the `leo_base_branch` fallback loop uses it)
 - Create: `tests/cases/28-agents-md-lookup.sh`
 
 **Interfaces:**
@@ -51,16 +51,16 @@
 
 - [ ] **Step 2: Run `bash tests/run.sh 2>&1 | grep -A12 "agents-md\|AGENTS"`**; expected: the AGENTS.md cases FAIL, the CLAUDE.md-only case passes.
 
-- [ ] **Step 3: Implement `leo_instruction_files()` in `leo-lib.sh`** replacing the body of `leo_claude_md`; `leo_claude_md() { leo_instruction_files "$@"; }`. Dedupe by resolved path (`cd`+`pwd -P` of the dirname plus basename of the target via `readlink`, or compare with `-ef`; `[ a -ef b ]` is the simplest). Update the header comment to name `AGENTS.md`.
+- [ ] **Step 3: Implement `leo_instruction_files()` in `lib.sh`** replacing the body of `leo_claude_md`; `leo_claude_md() { leo_instruction_files "$@"; }`. Dedupe by resolved path (`cd`+`pwd -P` of the dirname plus basename of the target via `readlink`, or compare with `-ef`; `[ a -ef b ]` is the simplest). Update the header comment to name `AGENTS.md`.
 
 - [ ] **Step 4: Run `bash tests/run.sh`**; expected: `failed: 0`.
 
-- [ ] **Step 5: Commit** `git add plugins/leo-infra-guard/hooks/leo-lib.sh tests/cases/28-agents-md-lookup.sh && git commit -m "Read AGENTS.md before CLAUDE.md for repo values"`
+- [ ] **Step 5: Commit** `git add plugins/guard/hooks/lib.sh tests/cases/28-agents-md-lookup.sh && git commit -m "Read AGENTS.md before CLAUDE.md for repo values"`
 
 ### Task 2: `scripts/setup` reads `AGENTS.md`
 
 **Files:**
-- Modify: `scripts/setup/leo-setup.py` (`find_claude_md` near line 165; the `home` field near line 789; the scan/apply JSON near lines 782 and 836; creation fallback near line 703 unchanged)
+- Modify: `scripts/setup/setup.py` (`find_claude_md` near line 165; the `home` field near line 789; the scan/apply JSON near lines 782 and 836; creation fallback near line 703 unchanged)
 - Test: a new case in `scripts/setup/tests/` following the existing case naming there
 
 **Interfaces:**
@@ -75,12 +75,12 @@
 
 - [ ] **Step 4: Run `bash tests/run.sh`**; expected `failed: 0`.
 
-- [ ] **Step 5: Commit** with `git add scripts/setup/leo-setup.py <new test path>` and message `Setup reads and updates AGENTS.md`.
+- [ ] **Step 5: Commit** with `git add scripts/setup/setup.py <new test path>` and message `Setup reads and updates AGENTS.md`.
 
 ### Task 3: Docs and skills name the instructions file, not only `CLAUDE.md`
 
 **Files:**
-- Modify: `docs/raw_sources/repo-values.md`, `plugins/leo-constitution/skills/leo-constitution-repo-concepts/SKILL.md` (line 11 and line 17), `plugins/leo-constitution/skills/leo-constitution-repo-concepts/references/concepts.md`, `plugins/leo-infra-guard/hooks/leo-lib.md`, `scripts/setup/SKILL.md`, `scripts/setup/README.md`, `plugins/leo-soft-skills/skills/leo-ctpo-manager-onboard/` files that cite `CLAUDE.md` `## Orchestrator`, and the remaining files `grep -rl 'CLAUDE.md `## Orchestrator`' plugins docs scripts` lists.
+- Modify: `docs/raw_sources/repo-values.md`, `plugins/constitution/skills/constitution-repo-concepts/SKILL.md` (line 11 and line 17), `plugins/constitution/skills/constitution-repo-concepts/references/concepts.md`, `plugins/guard/hooks/lib.md`, `scripts/setup/SKILL.md`, `scripts/setup/README.md`, `plugins/soft-skills/skills/ctpo-manager-onboard/` files that cite `CLAUDE.md` `## Orchestrator`, and the remaining files `grep -rl 'CLAUDE.md `## Orchestrator`' plugins docs scripts` lists.
 - Test: `tests/cases/28-agents-md-lookup.sh` (add one case)
 
 **Interfaces:**
@@ -97,29 +97,29 @@
 
 **Files:**
 - Create: `docs/raw_sources/harness-mapping.md`, `tests/cases/29-capability-wording.sh`, `tests/allowlist-claude-terms.txt`
-- Modify: the files `grep -rEl 'AskUserQuestion|\bhaiku\b|\bsonnet\b|\bopus\b|mcp__' plugins scripts` lists (about 54 for `AskUserQuestion`), in four sub-PRs: (a) `leo-soft-skills`, `leo-constitution`; (b) `leo-product`; (c) `leo-platform`, `leo-prod-ops`, `leo-dev-ex`; (d) `leo-qa`, `leo-ctpo`, `leo-security`, `leo-librarian`, `leo-admin-commands`, `scripts/`
-- Modify: `plugins/leo-infra-guard/hooks/guards/leo-load-core.sh` so SessionStart output includes the Claude mapping lines
+- Modify: the files `grep -rEl 'AskUserQuestion|\bhaiku\b|\bsonnet\b|\bopus\b|mcp__' plugins scripts` lists (about 54 for `AskUserQuestion`), in four sub-PRs: (a) `soft-skills`, `constitution`; (b) `product`; (c) `platform`, `prod-ops`, `dev-ex`; (d) `qa`, `ctpo`, `security`, `librarian`, `admin-commands`, `scripts/`
+- Modify: `plugins/guard/hooks/guards/load-core.sh` so SessionStart output includes the Claude mapping lines
 
 **Interfaces:**
 - Produces: capability phrases, used verbatim in skill text: "ask the user" (tool: `AskUserQuestion`), "delegate to a subagent" (tool: `Agent`), "cheap model" / "standard model" / "strong model" (haiku / sonnet / opus). `harness-mapping.md` has one table per phrase with a Claude Code column filled in and other columns left as `unmapped`.
-- `tests/allowlist-claude-terms.txt` lists the files still allowed to contain Claude-specific terms (the mapping doc, `leo-require-ask-user-question.*`, `plugins/*/agents/*.md` frontmatter lines `model:` and `tools:`, `plugins/*/evals/**`, `scripts/leo-enforcement-map.py`). Test: the set of files matching the term regex equals the allowlist's set minus entries that no longer match.
+- `tests/allowlist-claude-terms.txt` lists the files still allowed to contain Claude-specific terms (the mapping doc, `require-ask-user-question.*`, `plugins/*/agents/*.md` frontmatter lines `model:` and `tools:`, `plugins/*/evals/**`, `scripts/enforcement-map.py`). Test: the set of files matching the term regex equals the allowlist's set minus entries that no longer match.
 
-- [ ] **Step 1: Write `tests/cases/29-capability-wording.sh`**: fails while any non-allowlisted file contains `AskUserQuestion|\bhaiku\b|\bsonnet\b|\bopus\b|mcp__`. Add a second assertion: `bash plugins/leo-infra-guard/hooks/guards/leo-load-core.sh < /dev/null` output contains `AskUserQuestion` and `Agent`.
+- [ ] **Step 1: Write `tests/cases/29-capability-wording.sh`**: fails while any non-allowlisted file contains `AskUserQuestion|\bhaiku\b|\bsonnet\b|\bopus\b|mcp__`. Add a second assertion: `bash plugins/guard/hooks/guards/load-core.sh < /dev/null` output contains `AskUserQuestion` and `Agent`.
 - [ ] **Step 2: Run it**; expected FAIL listing the offending files; seed `tests/allowlist-claude-terms.txt` with the permanent entries plus every currently offending file so the suite is green, then shrink it in each sub-PR.
 - [ ] **Step 3: Write `docs/raw_sources/harness-mapping.md`** with the three tables above and a short "adding a harness" section (copy a column, fill in the tool or model names).
-- [ ] **Step 4: Extend `leo-load-core.sh`** to append the Claude column as two or three lines (phrase to tool). Keep the injected core under the existing size budget.
+- [ ] **Step 4: Extend `load-core.sh`** to append the Claude column as two or three lines (phrase to tool). Keep the injected core under the existing size budget.
 - [ ] **Step 5: Per sub-PR (a to d): replace each term with its capability phrase, remove the files from the allowlist, run `bash tests/run.sh`**; expected `failed: 0` each time. Agent files keep `model:` and `tools:` frontmatter untouched.
 - [ ] **Step 6: Commit per sub-PR** by explicit paths, message `Use capability wording in <plugins>`.
 
 ### Task 5: Hook seam
 
 **Files:**
-- Modify: `plugins/leo-infra-guard/hooks/leo-lib.sh`, the 12 guard scripts in `plugins/leo-infra-guard/hooks/guards/` that call `jq` on hook input (`grep -l 'tool_input\|jq ' plugins/leo-infra-guard/hooks/guards/*.sh`)
-- Create: `plugins/leo-infra-guard/hooks/leo-guard-contract.md`, `tests/cases/30-hook-contract.sh`
+- Modify: `plugins/guard/hooks/lib.sh`, the 12 guard scripts in `plugins/guard/hooks/guards/` that call `jq` on hook input (`grep -l 'tool_input\|jq ' plugins/guard/hooks/guards/*.sh`)
+- Create: `plugins/guard/hooks/guard-contract.md`, `tests/cases/30-hook-contract.sh`
 
 **Interfaces:**
-- Produces in `leo-lib.sh`: `leo_hook_field <input> <jq-path>` prints the field or nothing (never fails on empty or malformed input); `leo_hook_command <input>` = `leo_hook_field "$1" '.tool_input.command'`.
-- `leo-guard-contract.md`: one table row per guard with columns `guard`, `event`, `matcher`, `input fields read`, `decision` (allow, block with exit code and message, or warn), derived from `hooks.json` and each guard's own `.md`.
+- Produces in `lib.sh`: `leo_hook_field <input> <jq-path>` prints the field or nothing (never fails on empty or malformed input); `leo_hook_command <input>` = `leo_hook_field "$1" '.tool_input.command'`.
+- `guard-contract.md`: one table row per guard with columns `guard`, `event`, `matcher`, `input fields read`, `decision` (allow, block with exit code and message, or warn), derived from `hooks.json` and each guard's own `.md`.
 
 - [ ] **Step 1: Write `tests/cases/30-hook-contract.sh`**: (a) every guard script named in `hooks.json` appears in the contract doc and vice versa; (b) for each of the 12 guards, feeding `''` and `'not json'` on stdin exits 0 with empty stdout; (c) `leo_hook_command '{"tool_input":{"command":"ls"}}'` prints `ls`.
 - [ ] **Step 2: Run it**; expected FAIL on (a) and (c).
@@ -131,15 +131,15 @@
 ### Task 6: Optional `superpowers:` dependency
 
 **Files:**
-- Modify: `plugins/leo-agentic-manager-product/skills/leo-product-eng-coder-spec-driven/references/coder-execution.md`, `plugins/leo-soft-skills/skills/leo-ctpo-manager-playbook/references/tiers.md`, `.../agent-budget.md`, `.../tier-l.md`, `plugins/leo-agentic-qa/skills/leo-debug-bug-fix-verification/SKILL.md`, `plugins/leo-ctpo/agents/leo-ctpo.md`
-- Keep as is: `plugins/leo-constitution/skills/leo-constitution-superpowers-stand-ins/SKILL.md`
+- Modify: `plugins/agentic-manager-product/skills/product-eng-coder-spec-driven/references/coder-execution.md`, `plugins/soft-skills/skills/ctpo-manager-playbook/references/tiers.md`, `.../agent-budget.md`, `.../tier-l.md`, `plugins/agentic-qa/skills/debug-bug-fix-verification/SKILL.md`, `plugins/ctpo/agents/ctpo.md`
+- Keep as is: `plugins/constitution/skills/constitution-superpowers-stand-ins/SKILL.md`
 - Create: `tests/cases/31-superpowers-optional.sh`
 
 **Interfaces:**
 - Consumes: the stand-ins skill, which already maps each `superpowers:*` skill to an in-plugin fallback.
-- Produces: the phrasing "the planning skill (`superpowers:writing-plans`, or its stand-in in `leo-constitution-superpowers-stand-ins`)" wherever a hard requirement stood.
+- Produces: the phrasing "the planning skill (`superpowers:writing-plans`, or its stand-in in `constitution-superpowers-stand-ins`)" wherever a hard requirement stood.
 
-- [ ] **Step 1: Write `tests/cases/31-superpowers-optional.sh`**: any file under `plugins/` containing `superpowers:` must also contain `leo-constitution-superpowers-stand-ins` (except the stand-ins skill itself).
+- [ ] **Step 1: Write `tests/cases/31-superpowers-optional.sh`**: any file under `plugins/` containing `superpowers:` must also contain `constitution-superpowers-stand-ins` (except the stand-ins skill itself).
 - [ ] **Step 2: Run it**; expected FAIL listing files.
 - [ ] **Step 3: Edit each listed file** to add the stand-in reference on the line that names the superpowers skill.
 - [ ] **Step 4: `bash tests/run.sh`**; expected `failed: 0`.
@@ -152,7 +152,7 @@
 
 - [ ] **Step 1: Add "Install paths"** to the mapping doc: Claude Code installs through `.claude-plugin/marketplace.json`; other harnesses can read the `SKILL.md` files and `AGENTS.md` directly, with hooks unmapped. Say plainly that no other harness has been tested.
 - [ ] **Step 2: Add a `CHANGELOG.md` entry** listing the lookup order, the capability wording, the hook contract doc and the optional superpowers dependency.
-- [ ] **Step 3: Run `bash tests/run.sh`** and `python3 scripts/setup/leo-setup.py scan --root .`; expected `failed: 0` and `complete: true`.
+- [ ] **Step 3: Run `bash tests/run.sh`** and `python3 scripts/setup/setup.py scan --root .`; expected `failed: 0` and `complete: true`.
 - [ ] **Step 4: Commit** by explicit paths, message `Document harness portability and changelog`.
 - [ ] **Step 5: Open the umbrella draft PR** (`gh pr create --draft`, base `main`) with one sub-PR per task, after the user consents to the push.
 

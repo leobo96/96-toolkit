@@ -1,0 +1,52 @@
+name: use-case-bugfix
+kind: workflow
+description: "Fix or investigate a bug. Reproduces, finds root cause, fixes at root cause layer, verifies."
+depends_on:
+  - skill: port-tracker
+    reason: "Reads/writes tracker issues for bug records"
+  - skill: product-eng-coder-spec-driven
+    reason: "Implements the fix following spec-driven rules"
+steps:
+  - id: reproduce-bug
+    skill: use-case-bugfix
+    inputs:
+      symptom: "{{ inputs.symptom }}"
+      steps_to_reproduce: "{{ inputs.steps_to_reproduce }}"
+    outputs:
+      - reproduced
+      - failing_input
+    depends_on: []
+  - id: find-root-cause
+    skill: use-case-bugfix
+    inputs:
+      failing_input: "{{ steps.reproduce-bug.outputs.failing_input }}"
+    outputs:
+      - root_cause
+      - failing_layer
+      - files_to_change
+    depends_on:
+      - reproduce-bug
+  - id: implement-fix
+    skill: product-eng-coder-spec-driven
+    inputs:
+      root_cause: "{{ steps.find-root-cause.outputs.root_cause }}"
+      files_to_change: "{{ steps.find-root-cause.outputs.files_to_change }}"
+    outputs:
+      - files_changed
+      - test_results
+    depends_on:
+      - find-root-cause
+  - id: verify-fix
+    skill: use-case-bugfix
+    inputs:
+      fix: "{{ steps.implement-fix.outputs.files_changed }}"
+      original_symptom: "{{ inputs.symptom }}"
+    outputs:
+      - verified
+      - remaining_issues
+    depends_on:
+      - implement-fix
+timeout: 1200
+retries: 2
+on_failure: escalate_to_user
+idempotency_key: "{{ workflow_id }}:bugfix"

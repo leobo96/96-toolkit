@@ -1,29 +1,32 @@
-# leo-agent-plugins
+# 96 Toolkit
 
-Leo's agent plugins: role agents (tech lead, product, platform, QA, security, prod-ops, DevEx), the skills they load, guard hooks and Biome GritQL lint rules.
+A dev toolkit of AI plugins by Leonardo Bonaventura. Install what you need; some pieces are paid.
 
-Sixteen plugins in one marketplace (`leo-agent-plugins`), each in `plugins/<name>/`: `leo-registry`, `leo-ctpo`, `leo-shared`, `leo-comms`, `leo-infra-guard`, `leo-librarian`, `leo-product`, `leo-qa`, `leo-security`, `leo-platform`, `leo-prod-ops`, `leo-dev-ex`, `leo-admin`, `leo-infra-adapters` (real adapter skills for outside systems: one adapter per product). What each one holds: [FEATURE_MAP.md](FEATURE_MAP.md). Settings and installers live in `scripts/setup/`. Repo values live in each repo (Plannix: `.claude/skills/leo-working-with-plannix/`), defined against the concepts in `leo-registry-repo-concepts`.
+Nineteen plugins in one marketplace (`96-toolkit`), each in `plugins/<name>/`: `guard`, `ports`, `application`, `common`, `admin`, `adapters`, `dev-ex`, `engineering`, `copywriting`, `documentation`, `platform`, `product`, `qa`, `security`, `visual`, `management`, `souls`, `ui-design`, `product-research`. What each one holds: [FEATURE_MAP.md](FEATURE_MAP.md). Settings and installers live in `scripts/setup/`. Repo values live in each repo (Plannix: `.claude/skills/working-with-plannix/`), defined against the concepts in `registry-repo-concepts`.
+
+> Renamed from `leo-agent-plugins` (renames-skip): the marketplace id is now `96-toolkit` and plugin ids dropped their `leo-`/`domain-`/`infra-` prefixes (for example `leo-domain-qa` is now `qa@96-toolkit`). Existing installs do not migrate across the marketplace rename: remove the old marketplace, add this repo again, and reinstall the plugins you use.
+> Skill, agent, hook and script names dropped the same prefix in a second step (for example `leo-qa` is now the `qa` agent and `leo-use-case-triage-inbox` is now `use-case-triage-inbox`); `scripts/renames.tsv` records every old name, and `scripts/apply-renames.py` rewrites a repo that vendored the old names. (renames-skip)
 
 The `superpowers` plugin is required: the routing, debugging and verification steps invoke its skills directly (no fallback copies ship here).
 
 ## Install from the local checkout
 ```
 claude plugin marketplace add <path-to-this-repo>
-claude plugin install leo-infra-guard@leo-agent-plugins --scope user   # repeat per plugin
+claude plugin install guard@96-toolkit --scope user   # repeat per plugin
 ```
-Or install and enable all of them for a repo: `python3 scripts/setup/leo-setup.py apply --root <repo> --install-plugin all`.
+Or install and enable all of them for a repo: `python3 scripts/setup/setup.py apply --root <repo> --install-plugin all`.
 A local-path marketplace serves the working tree, so uncommitted edits go live; do not combine it with `--plugin-dir` for the same plugin.
 
 ## Try it
 `claude --plugin-dir plugins/<name>`
 
 ## For an agent outside Claude Code and Hermes
-`leo-index.json` at the repo root is the generated, machine-readable projection of the registry: every alias (capability or knowledge), module kind, skill, command and agent, with paths. It is never edited by hand; `scripts/leo-build-index.py` regenerates it and `--check` fails when it is stale. Read it through the thin CLI:
+`index.json` at the repo root is the generated, machine-readable projection of the registry: every alias (capability or knowledge), module kind, skill, command and agent, with paths. It is never edited by hand; `scripts/build-index.py` regenerates it and `--check` fails when it is stale. Read it through the thin CLI:
 
 ```
-python3 scripts/leo.py list [--type capability|knowledge] [--json]
-python3 scripts/leo.py resolve <alias> [--json]
-python3 scripts/leo.py show <alias-or-skill-or-agent> [--content]
+python3 scripts/toolkit.py list [--type capability|knowledge] [--json]
+python3 scripts/toolkit.py resolve <alias> [--json]
+python3 scripts/toolkit.py show <alias-or-skill-or-agent> [--content]
 ```
 
 ## Docs

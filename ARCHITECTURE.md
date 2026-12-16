@@ -64,9 +64,9 @@ A rule is a statement about what must be true. A mechanism is the thing that doe
 - Changing the CI policy edits prose. It cannot break the CI tooling, because the tooling is not in the file.
 - Changing the CI tooling edits code. It cannot silently change what the agent is allowed to do, because the rule is not in the file.
 
-It also shrinks what the model reads. `leo-ci-failure-fixing/SKILL.md` went from 9.6 KB to 5.5 KB when its commands moved to `references/`. The always-loaded part of a skill should carry the rules, not the shell.
+It also shrinks what the model reads. `ci-failure-fixing/SKILL.md` went from 9.6 KB to 5.5 KB when its commands moved to `references/`. The always-loaded part of a skill should carry the rules, not the shell.
 
-And it makes mechanics testable. A rule cannot be unit-tested; a script can. Moving the failing-job lookup out of the prompt and into `skills/leo-ci-failure-fixing/scripts/leo-ci-failures.py` turned an untestable instruction into something with an exit code, three input modes (`--sha`, `--run`, `--pr`) and verifiable output. The script exits 1 on error, so a failed query is never read as "green".
+And it makes mechanics testable. A rule cannot be unit-tested; a script can. Moving the failing-job lookup out of the prompt and into `skills/ci-failure-fixing/scripts/ci-failures.py` turned an untestable instruction into something with an exit code, three input modes (`--sha`, `--run`, `--pr`) and verifiable output. The script exits 1 on error, so a failed query is never read as "green".
 
 **The rule of thumb.** If you can write it as a rule, it belongs in `SKILL.md`. If it is a command, a flag, a query or an id, it belongs in `references/` or `scripts/`.
 
@@ -96,7 +96,7 @@ flowchart LR
     classDef p fill:#e8f5e9,stroke:#2e7d32,stroke-width:2px
 ```
 
-A skill that needs code puts it in `skills/<name>/scripts/`, not in the plugin's `bin/`. The script then travels with the skill, so its path is relative to the skill folder — `scripts/<name>.py` — and resolves the same way in every harness. Repo-wide setup scripts live in `scripts/setup/` (`leo-setup.py`, `leo-install-settings.py`, `leo-link-team-skills.sh`); plugins have no `bin/`.
+A skill that needs code puts it in `skills/<name>/scripts/`, not in the plugin's `bin/`. The script then travels with the skill, so its path is relative to the skill folder — `scripts/<name>.py` — and resolves the same way in every harness. Repo-wide setup scripts live in `scripts/setup/` (`setup.py`, `install-settings.py`, `link-team-skills.sh`); plugins have no `bin/`.
 
 This is what keeps the payload portable across harnesses. A path built from a harness-specific variable would have to be written twice.
 
@@ -127,7 +127,7 @@ The same plugin directory serves Claude Code and Hermes. Two manifests, one payl
 |------|-------------|--------|
 | `.claude-plugin/plugin.json` | the manifest | ignored |
 | `plugin.json` (plugin root) | ignored | Agent Plugins v1 manifest |
-| `skills/<name>/SKILL.md` | the skill | the same skill, namespaced `leo-qa:<name>` |
+| `skills/<name>/SKILL.md` | the skill | the same skill, namespaced `qa:<name>` |
 | `hooks/hooks.settings.json` | the hooks | the same hooks; Claude's event names are translated |
 
 Both manifests carry the same `name` and `version`; `tests/cases/07-marketplace-manifest.sh` fails when a plugin lacks the root manifest or the two disagree.
@@ -146,7 +146,7 @@ Both manifests carry the same `name` and `version`; `tests/cases/07-marketplace-
 flowchart TB
     subgraph Always ["Always loaded<br/>every session"]
         A1["CLAUDE.md / AGENTS.md"]:::layer
-        A2["leo-prereqs.py session hook"]:::layer
+        A2["prereqs.py session hook"]:::layer
         A3["skills (longer rules)"]:::layer
     end
 
@@ -164,8 +164,8 @@ flowchart TB
     end
 
     subgraph Enforced ["Enforced<br/>tool call, lint, test"]
-        EN1["plugins/leo-infra-guard/hooks/guards/"]:::layer
-        EN2["plugins/leo-infra-guard/biome-plugins/"]:::layer
+        EN1["plugins/guard/hooks/guards/"]:::layer
+        EN2["plugins/guard/biome-plugins/"]:::layer
     end
 
     classDef layer fill:#e3f2fd,stroke:#1565c0,stroke-width:2px
@@ -175,37 +175,37 @@ Each plugin is layered by *when* a thing is loaded, and each layer has one home.
 
 | Layer | When | Where |
 |-------|------|-------|
-| Always loaded | every session | the repo's `CLAUDE.md`/`AGENTS.md`, plus the `leo-prereqs.py session` SessionStart hook; longer rules live in skills |
+| Always loaded | every session | the repo's `CLAUDE.md`/`AGENTS.md`, plus the `prereqs.py session` SessionStart hook; longer rules live in skills |
 | On demand | a skill is invoked | `skills/<name>/SKILL.md` |
 | Mechanic | the skill needs it | `skills/<name>/references/`, `skills/<name>/scripts/` |
 | Event-driven | SessionStart, PreToolUse, PostToolUse, Stop, UserPromptSubmit | `hooks/` |
-| Enforced | on a tool call, lint or test | `plugins/leo-infra-guard/hooks/guards/`, `plugins/leo-infra-guard/biome-plugins/` |
+| Enforced | on a tool call, lint or test | `plugins/guard/hooks/guards/`, `plugins/guard/biome-plugins/` |
 
 A rule has exactly one home (`tests/cases/21`). When two places seem to need the same rule, one of them is wrong: it is a reference, not a second copy.
 
 ## What a skill looks like now
 
 ```
-skills/leo-ci-failure-fixing/
+skills/ci-failure-fixing/
   SKILL.md                              policy: rules, output contract, guardrails
   references/ci-diagnosis-execution.md  mechanism: the commands, in order
   references/triage-sweep.md            mechanism: the sweep variant
   references/watch.md                   mechanism: the watch-only variant
-  scripts/leo-ci-failures.py            mechanism: the failing-job lookup
+  scripts/ci-failures.py            mechanism: the failing-job lookup
 ```
 
 ## Consequences to keep in mind
 
 - **A skill's `SKILL.md` must not grow commands.** If it needs one, it needs a `references/` file, and the reference owns the command.
 - **A script must not carry a rule.** If it needs one, the rule stays in `SKILL.md` and the script enforces a decision the policy already made.
-- **Renaming the plugin is not a manifest edit.** It also touches the marketplace entry, `tests/lib.sh` (the suite points at the plugin folder), the vendored-copy detection in `scripts/setup/leo-prereqs.py` and `plugins/leo-infra-guard/hooks/leo-lib.sh`, and any plugin that depends on it. The row in `scripts/leo-renames.tsv` makes the vendored copies in other repos update with one script run.
+- **Renaming the plugin is not a manifest edit.** It also touches the marketplace entry, `tests/lib.sh` (the suite points at the plugin folder), the vendored-copy detection in `scripts/setup/prereqs.py` and `plugins/guard/hooks/lib.sh`, and any plugin that depends on it. The row in `scripts/renames.tsv` makes the vendored copies in other repos update with one script run.
 - **The frontmatter constraint is a real constraint.** A colon in a description is not a cosmetic problem: it breaks the YAML parse in one harness or fails the repo's own test in the other. Reword it.
 
 ## Composition root
 
 ```mermaid
 flowchart TD
-    ENTRY["leo-manager-entry<br/>composition root<br/>alias table + modules map + repo vocabulary"]:::root
+    ENTRY["manager-entry<br/>composition root<br/>alias table + modules map + repo vocabulary"]:::root
     REG["registry.md<br/>alias → plugin + interface + need"]:::table
     MODULES["modules.md<br/>module kind + contents + deps"]:::map
 
@@ -219,32 +219,32 @@ flowchart TD
     classDef map fill:#e8f5e9,stroke:#2e7d32,stroke-width:2px
 ```
 
-Plugins are independent units, and a **module is a plugin**. A module refers only to itself. When one of its skills or agents needs something from another module, it says "the `<alias>` dependency", and the alias is defined in exactly one place: the registry table in `leo-manager-entry`. A **capability** alias names an intent another module serves; a **knowledge** alias names rules the caller loads into its own context. The table maps each alias to the other module and the interface that serves it, and says whether it is required or optional.
+Plugins are independent units, and a **module is a plugin**. A module refers only to itself. When one of its skills or agents needs something from another module, it says "the `<alias>` dependency", and the alias is defined in exactly one place: the registry table in `manager-entry`. A **capability** alias names an intent another module serves; a **knowledge** alias names rules the caller loads into its own context. The table maps each alias to the other module and the interface that serves it, and says whether it is required or optional.
 
-How the modules compose lives in one place, the `leo-manager-entry` plugin: for every plugin, its kind, what it provides and which modules it depends on. It is installed with the others so skills and agents can read it at runtime, and this file does not repeat it (a rule has one home). A test (`tests/cases/33`) checks that every plugin is described and every alias a plugin uses is defined in the registry table; `tests/cases/34` checks that every alias resolves to a skill or agent that exists, that a capability alias into a role module resolves to that role's agent, and that no plugin outside the registry names another plugin.
+How the modules compose lives in one place, the `manager-entry` plugin: for every plugin, its kind, what it provides and which modules it depends on. It is installed with the others so skills and agents can read it at runtime, and this file does not repeat it (a rule has one home). A test (`tests/cases/33`) checks that every plugin is described and every alias a plugin uses is defined in the registry table; `tests/cases/34` checks that every alias resolves to a skill or agent that exists, that a capability alias into a role module resolves to that role's agent, and that no plugin outside the registry names another plugin.
 
 ## Module kinds and transports
 
 ```mermaid
 flowchart LR
     subgraph Role ["Role module<br/>agent is the interface"]
-        R1["leo-manager-entry"]:::role
-        R2["leo-agentic-manager-product"]:::role
-        R3["leo-agentic-qa"]:::role
-        R4["leo-agentic-security"]:::role
-        R5["leo-agentic-platform"]:::role
+        R1["manager-entry"]:::role
+        R2["agentic-manager-product"]:::role
+        R3["agentic-qa"]:::role
+        R4["agentic-security"]:::role
+        R5["agentic-platform"]:::role
     end
 
     subgraph Library ["Library module<br/>no agent facade"]
-        L1["leo-common"]:::lib
-        L2["leo-agentic-librarian"]:::lib
-        L3["leo-infra-adapters"]:::lib
-        L4["leo-agentic-copywriter"]:::lib
-        L5["leo-domain-visual"]:::lib
+        L1["common"]:::lib
+        L2["agentic-librarian"]:::lib
+        L3["adapters"]:::lib
+        L4["agentic-copywriter"]:::lib
+        L5["visual"]:::lib
     end
 
     subgraph Enforced2 ["Enforced module<br/>nothing to call"]
-        G1["leo-infra-guard"]:::enf
+        G1["guard"]:::enf
     end
 
     classDef role fill:#e3f2fd,stroke:#1565c0,stroke-width:2px
@@ -254,13 +254,13 @@ flowchart LR
 
 Every module is one of three kinds, declared in its `modules.md` heading — that heading is the one home of the classification:
 
-- **Role** (`leo-manager-entry`, `leo-agentic-manager-product`, `leo-agentic-qa`, `leo-agentic-security`, `leo-agentic-platform`, `leo-application`, `leo-domain-dev-ex`): **the agent is the interface**. A capability alias into a role module names the intent and resolves to the role's agent, never to one of its skills; the skills are the role's private implementation, reached through the lanes the agent file declares (intent → skill, so the role picks its own lane). The agent file is the contract — scope, lanes, prohibitions, report, handoff. `leo-agentic-manager-product` is the multi-agent case: it has no single facade, the interface is the sub-role's agent (`leo-ux-researcher`, `leo-ui-designer`, `leo-eng`, and their reviewers).
-- **Library** (`leo-common`, `leo-agentic-librarian`, `leo-infra-adapters`, `leo-agentic-copywriter`, `leo-domain-visual`, `leo-infra-administration`): no agent facade, fake or otherwise. The interface is the skill or port an alias names — a procedure to load, a port to call, a command to invoke — and a capability alias into a library module resolves to that skill.
-- **Enforced** (`leo-infra-guard`): hooks and lint rules that act on their own. It exposes nothing to call, no alias resolves into it, and it names no other plugin.
+- **Role** (`manager-entry`, `agentic-manager-product`, `agentic-qa`, `agentic-security`, `agentic-platform`, `application`, `dev-ex`): **the agent is the interface**. A capability alias into a role module names the intent and resolves to the role's agent, never to one of its skills; the skills are the role's private implementation, reached through the lanes the agent file declares (intent → skill, so the role picks its own lane). The agent file is the contract — scope, lanes, prohibitions, report, handoff. `agentic-manager-product` is the multi-agent case: it has no single facade, the interface is the sub-role's agent (`ux-researcher`, `ui-designer`, `eng`, and their reviewers).
+- **Library** (`common`, `agentic-librarian`, `adapters`, `agentic-copywriter`, `visual`, `admin`): no agent facade, fake or otherwise. The interface is the skill or port an alias names — a procedure to load, a port to call, a command to invoke — and a capability alias into a library module resolves to that skill.
+- **Enforced** (`guard`): hooks and lint rules that act on their own. It exposes nothing to call, no alias resolves into it, and it names no other plugin.
 
 The same role interface has **two transports**, chosen for cost and isolation, not for semantics. **Impersonation** is the default and the in-process call: the lead resolves the intent through the registry, lane-loads only the lane's skill plus the role's always-on skills (the `skills:` preload is for a spawned session), adopts the contract, and closes with the role's report. **Spawning** is the remote call and the motivated exception, only for independence (a reviewer or gate is never the session that produced the work), real parallelism, context protection, or a `tools:` restriction the harness must enforce — impersonation does not inherit it. The protocol, including role-switch hygiene inside one session, lives in the `role-playing` dependency; test 39 checks every agent that can spawn points at it or declares it never dispatches.
 
-The communication contract is the same on both transports: each agent is a function, brief (input) → computation → report (output), and its agent file declares the signature — Brief fields owned by the callee, Report as a field list, a `blocked` return when a required brief field is missing and underivable. Impersonating writes the brief block before opening the role and the report block at close, in-session; spawning serialises the same blocks. The global index (`leo-index.json`) is the directory that finds the role; the agent file is the per-module door that says how to talk to it. Adapters stay a library below this flow: no brief, no judgement — the orchestrator is their only caller, feeding roles `Outside data` and applying their `Outside requests`.
+The communication contract is the same on both transports: each agent is a function, brief (input) → computation → report (output), and its agent file declares the signature — Brief fields owned by the callee, Report as a field list, a `blocked` return when a required brief field is missing and underivable. Impersonating writes the brief block before opening the role and the report block at close, in-session; spawning serialises the same blocks. The global index (`index.json`) is the directory that finds the role; the agent file is the per-module door that says how to talk to it. Adapters stay a library below this flow: no brief, no judgement — the orchestrator is their only caller, feeding roles `Outside data` and applying their `Outside requests`.
 
 One consequence for callers: a capability caller declares intent and preconditions, never a section inside the target — the lane is the role's private choice. Sections stay citable only through knowledge aliases, where the loaded skill's sections are its interface.
 
@@ -269,26 +269,26 @@ One consequence for callers: a capability caller declares intent and preconditio
 ```mermaid
 flowchart TB
     subgraph T0 ["Tier 0 — Tech Lead / Entry Shell"]
-        E[("leo-manager-entry<br/>sizes & routes<br/>only outside-system caller")]:::t0
+        E[("manager-entry<br/>sizes & routes<br/>only outside-system caller")]:::t0
     end
 
     subgraph T1 ["Tier 1 — Libraries & Enforced"]
-        S[("leo-common<br/>handoff, team messages, slides")]:::t1
-        LIB[("leo-agentic-librarian<br/>docs governance, wiki curation")]:::t1
-        G[("leo-infra-guard<br/>hooks, guards, Biome lint")]:::t1
+        S[("common<br/>handoff, team messages, slides")]:::t1
+        LIB[("agentic-librarian<br/>docs governance, wiki curation")]:::t1
+        G[("guard<br/>hooks, guards, Biome lint")]:::t1
     end
 
     subgraph T3P ["Tier 3 — Product Team (via lead)"]
-        PM[("leo-ux-researcher<br/>idea → PRD → tracker")]:::t3
-        D[("leo-ui-designer<br/>canvas, motion, prototype")]:::t3
-        C[("leo-eng<br/>backend & frontend code")]:::t3
+        PM[("ux-researcher<br/>idea → PRD → tracker")]:::t3
+        D[("ui-designer<br/>canvas, motion, prototype")]:::t3
+        C[("eng<br/>backend & frontend code")]:::t3
     end
 
     subgraph T3I ["Tier 3 — Independent pillars"]
-        QA[("leo-agentic-qa<br/>QA sign-off gate")]:::t3
-        SEC[("leo-agentic-security<br/>security sign-off gate")]:::t3
-        PLAT[("leo-agentic-platform<br/>CI/CD, ship, promote")]:::t3
-        OPS[("leo-application<br/>triage, support ops")]:::t3
+        QA[("agentic-qa<br/>QA sign-off gate")]:::t3
+        SEC[("agentic-security<br/>security sign-off gate")]:::t3
+        PLAT[("agentic-platform<br/>CI/CD, ship, promote")]:::t3
+        OPS[("application<br/>triage, support ops")]:::t3
     end
 
     E -->|directs| S
@@ -315,47 +315,47 @@ flowchart TB
     classDef t3 fill:#e3f2fd,stroke:#1565c0,stroke-width:2px
 ```
 
-The repo's roles follow a tiered organigram. Every role is separate. `leo-manager-entry` is Tier 0 and directs all Tier 3 pillars and the product roles.
+The repo's roles follow a tiered organigram. Every role is separate. `manager-entry` is Tier 0 and directs all Tier 3 pillars and the product roles.
 
 | Tier | Role | Responsibility |
 |------|------|----------------|
-| Tier 0 | `leo-manager-entry` | Entry shell and tech lead of every session: holds the session's tools and permissions, sizes and routes the request, is the only outside-system caller, judges the domain, coordinates review and QA. |
-| Tier 1 | `leo-common` (library) | Handoff notes, team messages and slide decks. Depends only on `leo-manager-entry`; reached through the optional `handoff` and `team-messaging` knowledge aliases. |
-| Tier 1 | `leo-agentic-librarian` (library) | Docs governance and wiki curation. Builder/reviewer split: builder drafts docs from raw sources, reviewer audits them against governance rules. Depends only on `leo-manager-entry`; its capability aliases resolve to its skills, not to an agent. |
-| Tier 1 | `leo-infra-guard` (enforced) | Session and tool hooks, workflow guards, Biome lint plugins. Independent: no alias resolves into it, no other plugin named. |
-| Tier 3 | `leo-agentic-qa` | Independent verification, pre-launch sweep, sign-off gate. |
-| Tier 3 | `leo-agentic-security` | Independent security verification, sign-off gate after QA. Outside `leo-agentic-manager-product`, like QA. |
-| Tier 3 | `leo-agentic-platform` | CI/CD, git flow, SST ops, release & infra. |
-| Tier 3 | `leo-application` | Triage, Dependabot, Sentry, live product ops. |
+| Tier 0 | `manager-entry` | Entry shell and tech lead of every session: holds the session's tools and permissions, sizes and routes the request, is the only outside-system caller, judges the domain, coordinates review and QA. |
+| Tier 1 | `common` (library) | Handoff notes, team messages and slide decks. Depends only on `manager-entry`; reached through the optional `handoff` and `team-messaging` knowledge aliases. |
+| Tier 1 | `agentic-librarian` (library) | Docs governance and wiki curation. Builder/reviewer split: builder drafts docs from raw sources, reviewer audits them against governance rules. Depends only on `manager-entry`; its capability aliases resolve to its skills, not to an agent. |
+| Tier 1 | `guard` (enforced) | Session and tool hooks, workflow guards, Biome lint plugins. Independent: no alias resolves into it, no other plugin named. |
+| Tier 3 | `agentic-qa` | Independent verification, pre-launch sweep, sign-off gate. |
+| Tier 3 | `agentic-security` | Independent security verification, sign-off gate after QA. Outside `agentic-manager-product`, like QA. |
+| Tier 3 | `agentic-platform` | CI/CD, git flow, SST ops, release & infra. |
+| Tier 3 | `application` | Triage, Dependabot, Sentry, live product ops. |
 
 ### Product team
 
 | Sub-team | Roles |
 |----------|-------|
-| PM | `leo-ux-researcher`, `leo-pm-reviewer` |
-| Design | `leo-ui-designer`, `leo-ui-designer-reviewer`, `leo-prototype-builder`, `leo-prototype-reviewer` |
-| Eng | `leo-eng`, `leo-eng-reviewer` |
+| PM | `ux-researcher`, `pm-reviewer` |
+| Design | `ui-designer`, `ui-designer-reviewer`, `prototype-builder`, `prototype-reviewer` |
+| Eng | `eng`, `eng-reviewer` |
 
-`leo-manager-entry` reaches each product role directly, one at a time — impersonating it by default, spawning it when a motivation applies — and each reports back to it. **Zero direct peer-to-peer edges** exist among product roles: leo-ux-researcher never dispatches leo-ui-designer, leo-eng never dispatches leo-ui-designer-reviewer, etc.
+`manager-entry` reaches each product role directly, one at a time — impersonating it by default, spawning it when a motivation applies — and each reports back to it. **Zero direct peer-to-peer edges** exist among product roles: ux-researcher never dispatches ui-designer, eng never dispatches ui-designer-reviewer, etc.
 
 ## Product flow
 
 ```mermaid
 flowchart LR
     subgraph Flow ["Product flow — brief in, report + artifact out"]
-        S1["1. Specs<br/>leo-ux-researcher<br/>idea / bugfix → PRD"]:::step
-        S2["2. Specs review<br/>leo-pm-reviewer<br/>PRD → audit report"]:::step
-        S3["3. Visual-design completeness<br/>leo-ui-designer-reviewer<br/>PRD → completeness verdict"]:::step
-        S4["4. Design canvas<br/>leo-ui-designer<br/>PRD → canvas spec"]:::step
-        S5["5. Design canvas review<br/>leo-ui-designer-reviewer<br/>canvas → audit report"]:::step
-        S6["6. Design prototype<br/>leo-prototype-builder<br/>canvas → artifact + ledger"]:::step
-        S7["7. Design prototype review<br/>leo-prototype-reviewer<br/>artifact → usability scores"]:::step
-        S8["8. Code<br/>leo-eng<br/>canvas → implemented code"]:::step
-        S9["9. Code review<br/>leo-eng-reviewer<br/>diff → convention + speed findings"]:::step
+        S1["1. Specs<br/>ux-researcher<br/>idea / bugfix → PRD"]:::step
+        S2["2. Specs review<br/>pm-reviewer<br/>PRD → audit report"]:::step
+        S3["3. Visual-design completeness<br/>ui-designer-reviewer<br/>PRD → completeness verdict"]:::step
+        S4["4. Design canvas<br/>ui-designer<br/>PRD → canvas spec"]:::step
+        S5["5. Design canvas review<br/>ui-designer-reviewer<br/>canvas → audit report"]:::step
+        S6["6. Design prototype<br/>prototype-builder<br/>canvas → artifact + ledger"]:::step
+        S7["7. Design prototype review<br/>prototype-reviewer<br/>artifact → usability scores"]:::step
+        S8["8. Code<br/>eng<br/>canvas → implemented code"]:::step
+        S9["9. Code review<br/>eng-reviewer<br/>diff → convention + speed findings"]:::step
         S10["10. Ship gate<br/>QA → platform<br/>verdict → release"]:::step
     end
 
-    M[("Manager<br/>leo-ux-researcher +<br/>flow-coordination<br/>skill")]:::mgr
+    M[("Manager<br/>ux-researcher +<br/>flow-coordination<br/>skill")]:::mgr
 
     M -->|writes brief| S1
     S1 -->|report + artifact| S2
@@ -383,19 +383,19 @@ flowchart LR
     classDef mgr fill:#7b1fa2,stroke:#4a148c,stroke-width:3px
 ```
 
-The manager coordinates the product flow through the `leo-use-case-product-flow-coordination` skill. Each step is a separate role with its own agent file, skill preload, brief contract, and report+artifact output. The manager resolves intent → role through the registry, writes the brief for each step, routes to the role, collects the report and artifact, and passes the artifact forward as input to the next step.
+The manager coordinates the product flow through the `use-case-product-flow-coordination` skill. Each step is a separate role with its own agent file, skill preload, brief contract, and report+artifact output. The manager resolves intent → role through the registry, writes the brief for each step, routes to the role, collects the report and artifact, and passes the artifact forward as input to the next step.
 
 | Step | Role | Input (brief) | Output (report + artifact) |
 |------|------|---------------|---------------------------|
-| 1. Specs | leo-ux-researcher | idea / bugfix request | decided PRD page |
-| 2. Specs review | leo-pm-reviewer | PRD page | scored PRD audit report |
-| 3. Visual-design completeness check | leo-ui-designer-reviewer | PRD + spec completeness bar | completeness verdict |
-| 4. Design canvas | leo-ui-designer | PRD + completeness verdict | canvas spec |
-| 5. Design canvas review | leo-ui-designer-reviewer | canvas spec | canvas audit report |
-| 6. Design prototype | leo-prototype-builder | canvas spec | interactive artifact + mechanics ledger |
-| 7. Design prototype review | leo-prototype-reviewer | artifact + ledger | usability scores + findings |
-| 8. Code | leo-eng | canvas spec + review verdicts | implemented code |
-| 9. Code review | leo-eng-reviewer | diff | convention audit + load-speed findings |
+| 1. Specs | ux-researcher | idea / bugfix request | decided PRD page |
+| 2. Specs review | pm-reviewer | PRD page | scored PRD audit report |
+| 3. Visual-design completeness check | ui-designer-reviewer | PRD + spec completeness bar | completeness verdict |
+| 4. Design canvas | ui-designer | PRD + completeness verdict | canvas spec |
+| 5. Design canvas review | ui-designer-reviewer | canvas spec | canvas audit report |
+| 6. Design prototype | prototype-builder | canvas spec | interactive artifact + mechanics ledger |
+| 7. Design prototype review | prototype-reviewer | artifact + ledger | usability scores + findings |
+| 8. Code | eng | canvas spec + review verdicts | implemented code |
+| 9. Code review | eng-reviewer | diff | convention audit + load-speed findings |
 | 10. Ship gate | QA → platform | code review verdict | release decision |
 
 **Every step is a function: brief in, report + artifact out.** The manager owns the flow, routes each step to its role, and never does the step's work itself. Bugfixes do not enter the product flow: they go directly to QA from the entry shell, then security and documentation.
@@ -413,13 +413,13 @@ The manager coordinates the product flow through the `leo-use-case-product-flow-
 ```mermaid
 flowchart TD
     REQ[("Request<br/>new feature<br/>or bugfix")]:::req
-    E[("Entry shell<br/>leo-manager-entry<br/>Tier 0 — sizes & routes")]:::entry
+    E[("Entry shell<br/>manager-entry<br/>Tier 0 — sizes & routes")]:::entry
 
     subgraph RouteTo ["Routes to"]
-        MP[("manager-product<br/>leo-ux-researcher + flow-coordination")]:::route
-        QA[("QA<br/>leo-agentic-qa<br/>sign-off gate")]:::route
-        SEC[("Security<br/>leo-agentic-security<br/>sign-off gate")]:::route
-        DOC[("Documentation<br/>leo-agentic-librarian<br/>builder/reviewer")]:::route
+        MP[("manager-product<br/>ux-researcher + flow-coordination")]:::route
+        QA[("QA<br/>agentic-qa<br/>sign-off gate")]:::route
+        SEC[("Security<br/>agentic-security<br/>sign-off gate")]:::route
+        DOC[("Documentation<br/>agentic-librarian<br/>builder/reviewer")]:::route
     end
 
     REQ -->|sized S/M/L| E
@@ -435,18 +435,18 @@ flowchart TD
     classDef route fill:#e8f5e9,stroke:#2e7d32,stroke-width:2px
 ```
 
-The entry flow is use-case driven: a new feature gets routed to the manager-product (leo-ux-researcher + flow-coordination skill), which runs the product flow above. A bugfix instead goes directly to QA, skipping the manager-product. Then comes QA (for features after specs-review), then Security, then Documentation — each a Tier 3 independent pillar reporting to the entry shell. The entry shell sizes the request (tier S, M or L), writes the brief for each step, and is the only outside-system caller.
+The entry flow is use-case driven: a new feature gets routed to the manager-product (ux-researcher + flow-coordination skill), which runs the product flow above. A bugfix instead goes directly to QA, skipping the manager-product. Then comes QA (for features after specs-review), then Security, then Documentation — each a Tier 3 independent pillar reporting to the entry shell. The entry shell sizes the request (tier S, M or L), writes the brief for each step, and is the only outside-system caller.
 
 ## Sidecar reviewers
 
 ```mermaid
 flowchart LR
-    D[("leo-ui-designer<br/>produces")]:::doer
-    DR[("leo-ui-designer-reviewer<br/>sidecar oversight")]:::reviewer
-    C[("leo-eng<br/>produces")]:::doer
-    CR[("leo-eng-reviewer<br/>sidecar oversight")]:::reviewer
-    P[("leo-ux-researcher<br/>produces")]:::doer
-    PR[("leo-pm-reviewer<br/>sidecar oversight")]:::reviewer
+    D[("ui-designer<br/>produces")]:::doer
+    DR[("ui-designer-reviewer<br/>sidecar oversight")]:::reviewer
+    C[("eng<br/>produces")]:::doer
+    CR[("eng-reviewer<br/>sidecar oversight")]:::reviewer
+    P[("ux-researcher<br/>produces")]:::doer
+    PR[("pm-reviewer<br/>sidecar oversight")]:::reviewer
 
     D -.->|spawned/fresh| DR
     C -.->|spawned/fresh| CR
@@ -469,4 +469,4 @@ Reviewers are the independence case of the two transports: spawned or run in a f
 
 ## Dependency layers
 
-The module graph is a star: every plugin depends on `leo-manager-entry` and on nothing else, except `leo-infra-guard`, which depend on nothing, and the registry depends on nothing (tested). Who directs whom is unchanged: `leo-manager-entry` delegates to the role modules `leo-domain-dev-ex`, `leo-agentic-platform`, `leo-agentic-qa`, `leo-agentic-security`, `leo-agentic-manager-product` and `leo-application` — impersonating their agents by default — and reaches the `leo-agentic-librarian` library through its skill aliases, while `leo-infra-administration` holds the commands and preferences the person uses. The constitution and soft-skills content now lives in `leo-common`, reached through registry aliases.
+The module graph is a star: every plugin depends on `manager-entry` and on nothing else, except `guard`, which depend on nothing, and the registry depends on nothing (tested). Who directs whom is unchanged: `manager-entry` delegates to the role modules `dev-ex`, `agentic-platform`, `agentic-qa`, `agentic-security`, `agentic-manager-product` and `application` — impersonating their agents by default — and reaches the `agentic-librarian` library through its skill aliases, while `admin` holds the commands and preferences the person uses. The constitution and soft-skills content now lives in `common`, reached through registry aliases.

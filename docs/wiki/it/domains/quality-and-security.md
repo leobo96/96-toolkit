@@ -2,30 +2,30 @@
 
 ## Quality & security
 
-> **Superseded (historical):** written before the 13-plugin layout (`leo-registry`, `leo-shared`, `leo-ctpo` and others). Plugin names below may be old; see ARCHITECTURE.md and `plugins/leo-registry/skills/leo-registry/references/modules.md` for the current state.
+> **Superseded (historical):** written before the 13-plugin layout (`registry`, `shared`, `ctpo` and others). Plugin names below may be old; see ARCHITECTURE.md and `plugins/registry/skills/registry/references/modules.md` for the current state.
 
 # Global Role-Mismatch Audit Plan
 
 ## Goal
-Audit every skill, command, and agent for role mismatches — where a skill's name prefix, content, or references place it in the wrong role plugin. Fix each mismatch by moving/renaming or splitting (as we did with `leo-ui-copy-storybook` → designer + coder skills).
+Audit every skill, command, and agent for role mismatches — where a skill's name prefix, content, or references place it in the wrong role plugin. Fix each mismatch by moving/renaming or splitting (as we did with `ui-copy-storybook` → designer + coder skills).
 
 ## Role definitions (from plugin-reorganization-plan.md)
 
 | Plugin | Real-world role |
 |---|---|
-| leo-product | Product team (pm, design, eng, reviewers) |
-| leo-qa | Independent QA |
-| leo-platform | Platform / DevOps (release manager) |
-| leo-dev-ex | DevEx (agent capabilities, codebase health) |
-| leo-prod-ops | Product Ops / SRE |
-| leo-ctpo | Tech Lead / EM (org-wide orchestrator) |
-| leo-soft-skills | Soft skills (outside role hierarchy) |
-| leo-constitution | Cross-cutting infrastructure |
+| product | Product team (pm, design, eng, reviewers) |
+| qa | Independent QA |
+| platform | Platform / DevOps (release manager) |
+| dev-ex | DevEx (agent capabilities, codebase health) |
+| prod-ops | Product Ops / SRE |
+| ctpo | Tech Lead / EM (org-wide orchestrator) |
+| soft-skills | Soft skills (outside role hierarchy) |
+| constitution | Cross-cutting infrastructure |
 
 ## Audit categories
 
 ### 1. Name-prefix vs plugin mismatch
-Every skill named `leo-[role]-*` should live in the plugin matching `[role]`. Exceptions: soft skills (`leo-manager-*`) and `leo-soft-skills-*` live in `leo-soft-skills`.
+Every skill named `[role]-*` should live in the plugin matching `[role]`. Exceptions: soft skills (`manager-*`) and `soft-skills-*` live in `soft-skills`.
 
 ### 2. Content-based role mismatch
 A skill's description and body should concern its plugin's role. E.g., an i18n/glossary skill belongs with design (copy voice/tone), not eng; Storybook mechanics belong with eng, not design. Shell safety rules are cross-cutting (soft skills), not dev-ex.
@@ -34,21 +34,21 @@ A skill's description and body should concern its plugin's role. E.g., an i18n/g
 An agent should primarily reference skills from its own role (plus soft skills). A PM agent referencing platform git-flow skills, or a QA agent referencing eng routing rules, suggests a misplaced skill.
 
 ### 4. Command → skill alias mismatch
-Alias commands under `plugins/leo-admin-commands/commands/` are thin wrappers for skills. Check each wraps the right skill (e.g., `leo-backport` command wraps `leo-backport` skill).
+Alias commands under `plugins/admin-commands/commands/` are thin wrappers for skills. Check each wraps the right skill (e.g., `backport` command wraps `backport` skill).
 
 ## Execution steps
 
 ### Step A: Automated name-prefix scan
-Script: for each skill folder, extract `leo-[role]-*` prefix from folder name and frontmatter `name:`; compare to containing plugin. Report mismatches.
+Script: for each skill folder, extract `[role]-*` prefix from folder name and frontmatter `name:`; compare to containing plugin. Report mismatches.
 
 ### Step B: Content review (manual)
 Read each skill's SKILL.md description and body. Flag skills whose content concerns a different role than their plugin.
 
 ### Step C: Cross-reference scan
-For each skill, list all `leo-*` skill names it references. Flag references to skills outside its own role (excluding `leo-soft-skills-*` which are universally allowed).
+For each skill, list all `*` skill names it references. Flag references to skills outside its own role (excluding `soft-skills-*` which are universally allowed).
 
 ### Step D: Report and fix
-Produce a mismatch report with proposed fixes (move, rename, split, or leave-as-is with justification). Apply fixes through the rename dictionary (`scripts/leo-renames.tsv`) + `leo-apply-renames.py`.
+Produce a mismatch report with proposed fixes (move, rename, split, or leave-as-is with justification). Apply fixes through the rename dictionary (`scripts/renames.tsv`) + `apply-renames.py`.
 
 ## Verification
 Run `bash tests/run.sh` — only pre-existing failures allowed. No new failures.
@@ -56,21 +56,22 @@ Run `bash tests/run.sh` — only pre-existing failures allowed. No new failures.
 
 ---
 
-## Plugin: `leo-domain-qa`
+## Plugin: `qa`
 
-**7 skill(s):**
+**8 skill(s):**
 
-- [`leo-ci-failure-fixing`](skills/leo-ci-failure-fixing.md)
-- [`leo-debug-bug-fix-verification`](skills/leo-debug-bug-fix-verification.md)
-- [`leo-journey-walk`](skills/leo-journey-walk.md)
-- [`leo-pre-launch-sweep`](skills/leo-pre-launch-sweep.md)
-- [`leo-sign-off`](skills/leo-sign-off.md)
-- [`leo-test-architecture-rules`](skills/leo-test-architecture-rules.md)
-- [`leo-test-suite-audit`](skills/leo-test-suite-audit.md)
+- [`ci-failure-fixing`](skills/ci-failure-fixing.md)
+- [`debug-bug-fix-verification`](skills/debug-bug-fix-verification.md)
+- [`e2e-score-to-max`](skills/e2e-score-to-max.md)
+- [`journey-walk`](skills/journey-walk.md)
+- [`pre-launch-sweep`](skills/pre-launch-sweep.md)
+- [`sign-off`](skills/sign-off.md)
+- [`test-architecture-rules`](skills/test-architecture-rules.md)
+- [`test-suite-audit`](skills/test-suite-audit.md)
 
-## Plugin: `leo-domain-security`
+## Plugin: `security`
 
 **2 skill(s):**
 
-- [`leo-security-pre-launch-sweep`](skills/leo-security-pre-launch-sweep.md)
-- [`leo-security-sign-off`](skills/leo-security-sign-off.md)
+- [`security-pre-launch-sweep`](skills/security-pre-launch-sweep.md)
+- [`security-sign-off`](skills/security-sign-off.md)

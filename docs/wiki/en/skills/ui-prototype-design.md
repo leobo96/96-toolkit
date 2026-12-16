@@ -1,0 +1,46 @@
+# ui-prototype-design
+
+## ui-prototype-design
+
+# ui-prototype-design
+
+Use when prototyping a page or feature from meeting notes or requirements as a decision aid.
+
+Plugin: `ui-design`
+User-invocable: false
+Allowed tools: 
+
+## Source
+Location: `plugins/ui-design/skills/ui-prototype-design`
+
+## Capabilities
+
+See `SKILL.md` frontmatter `capabilities` block for inputs, outputs, preconditions, effects, and eval.
+
+## References
+- [SKILL.md](../../../plugins/ui-design/skills/ui-prototype-design/SKILL.md)
+
+---
+
+## Plugin: `ui-design`
+
+**18 skill(s):**
+
+- [`canvas-spec`](skills/canvas-spec.md)
+- [`design-system-agents-md`](skills/design-system-agents-md.md)
+- [`design-system-cmp-checks`](skills/design-system-cmp-checks.md)
+- [`design-system-components`](skills/design-system-components.md)
+- [`design-system-contracts`](skills/design-system-contracts.md)
+- [`design-system-decision-map`](skills/design-system-decision-map.md)
+- [`design-system-harness`](skills/design-system-harness.md)
+- [`design-system-rules`](skills/design-system-rules.md)
+- [`design-system-templates`](skills/design-system-templates.md)
+- [`design-system-tokens`](skills/design-system-tokens.md)
+- [`design-system-triage`](skills/design-system-triage.md)
+- [`ui-copy-rules`](skills/ui-copy-rules.md)
+- [`ui-critique-review`](skills/ui-critique-review.md)
+- [`ui-design`](skills/ui-design.md)
+- [`ui-motion-rules`](skills/ui-motion-rules.md)
+- [`ui-prototype-design`](skills/ui-prototype-design.md)
+- [`user-journey-flow-design`](skills/user-journey-flow-design.md)
+- [`ux-rules`](skills/ux-rules.md)

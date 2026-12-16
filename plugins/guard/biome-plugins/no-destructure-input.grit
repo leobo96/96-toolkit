@@ -1,0 +1,6 @@
+language js
+
+`const $pattern = input` as $decl where {
+  $pattern <: JsObjectBindingPattern(),
+  register_diagnostic(span = $decl, message = "[96] Don't destructure the input parameter; read input.field so each field names the object it comes from.", severity = "error")
+}

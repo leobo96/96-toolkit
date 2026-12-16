@@ -1,0 +1,6 @@
+language js
+
+JsSwitchStatement() as $switch where {
+  $switch <: not contains JsDefaultClause(),
+  register_diagnostic(span = $switch, message = "[96] Switch needs `default: { const _exhaustive: never = value; ... }` so new cases fail to compile. When switching on a property of a union (`x.type`), assign the whole object `x`.", severity = "error")
+}

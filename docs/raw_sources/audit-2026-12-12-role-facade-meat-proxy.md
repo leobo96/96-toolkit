@@ -8,14 +8,14 @@ Design and reasoning: [superpowers/specs/2026-12-12-user-agent-interface-design.
 For role modules the agent is the interface and skills are private implementation
 reached through lanes. Impersonation is the default transport; spawning is the
 motivated exception. The outside-data protocol copies context across the
-boundary: `leo-ctpo` puts what a role needs into the brief as `Outside data`,
-the role returns `Outside requests`, `leo-ctpo` applies them and logs
+boundary: `ctpo` puts what a role needs into the brief as `Outside data`,
+the role returns `Outside requests`, `ctpo` applies them and logs
 `Outside writes`. This audit measures what that copying costs in practice, so
 the architecture question is settled by evidence instead of taste.
 
 Out of scope, whatever the numbers say: reviewers and the QA/security sign-off
 gates keep the agent interface unconditionally (independence is the point), the
-parallel-reviewer invariant is untouched, only `leo-ctpo` calls adapters, and
+parallel-reviewer invariant is untouched, only `ctpo` calls adapters, and
 the organigram and reporting lines do not change. Record gate/reviewer
 dispatches if they happen, marked as such; they do not count toward the decision.
 

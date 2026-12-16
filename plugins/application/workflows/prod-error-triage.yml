@@ -1,0 +1,41 @@
+name: use-case-prod-error-triage
+kind: workflow
+description: "Triage unresolved PROD error-monitoring issues. Ranked by user and revenue impact, root-caused, grouped, spec'd as related issues. Investigation only, report-only."
+depends_on:
+  - skill: port-error-monitor
+    reason: "Reads prod error monitoring issues"
+  - skill: port-tracker
+    reason: "Creates spec issues for root-caused groups"
+steps:
+  - id: pull-errors
+    skill: use-case-prod-error-triage
+    inputs:
+      time_window: "{{ inputs.time_window or '24h' }}"
+    outputs:
+      - error_issues
+      - total_count
+    depends_on: []
+  - id: root-cause
+    skill: use-case-prod-error-triage
+    inputs:
+      error_issues: "{{ steps.pull-errors.outputs.error_issues }}"
+    outputs:
+      - root_causes
+      - groups
+      - impact_ranking
+    depends_on:
+      - pull-errors
+  - id: spec-fixes
+    skill: use-case-prod-error-triage
+    inputs:
+      groups: "{{ steps.root-cause.outputs.groups }}"
+      root_causes: "{{ steps.root-cause.outputs.root_causes }}"
+    outputs:
+      - spec_issues
+      - fix_specs
+    depends_on:
+      - root-cause
+timeout: 1800
+retries: 2
+on_failure: escalate_to_user
+idempotency_key: "{{ workflow_id }}:prod-error-triage"

@@ -8,7 +8,7 @@
     "name": {
       "type": "string",
       "description": "Agent name, matches the folder and soul skill name",
-      "pattern": "^leo-[a-z0-9-]+$"
+      "pattern": "^[a-z0-9-]+$"
     },
     "description": {
       "type": "string",
@@ -33,13 +33,13 @@
       "description": "List of skill names preloaded when this agent is impersonated",
       "items": {
         "type": "string",
-        "pattern": "^leo-[a-z0-9-]+$"
+        "pattern": "^[a-z0-9-]+$"
       },
       "minItems": 1
     },
     "soul_skill": {
       "type": "string",
-      "pattern": "^leo-[a-z0-9-]+-agent-soul$",
+      "pattern": "^[a-z0-9-]+-agent-soul$",
       "description": "Name of the soul skill that holds the full rules for this agent"
     },
     "disallowed_tools": {
@@ -51,8 +51,8 @@
     },
     "reports_to": {
       "type": "string",
-      "pattern": "^leo-[a-z0-9-]+$",
-      "description": "Agent that receives this agent's reports (defaults to leo-manager-entry)"
+      "pattern": "^[a-z0-9-]+$",
+      "description": "Agent that receives this agent's reports (defaults to manager-entry)"
     },
     "can_spawn": {
       "type": "boolean",

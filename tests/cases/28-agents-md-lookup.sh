@@ -1,6 +1,6 @@
 # sourced by tests/run.sh; uses its helpers and variables
 echo "== instructions-file lookup (AGENTS.md, then CLAUDE.md)"
-LK() { (. "$ROOT/hooks/leo-lib.sh" && "$@"); }
+LK() { (. "$ROOT/hooks/lib.sh" && "$@"); }
 mkrepo() { local d="$WORK/lk-$1"; mkdir -p "$d/.claude"; git -C "$d" init -q -b main; printf '%s' "$d"; }
 orch() { printf '# Repo\n\n## Orchestrator\n%s\n' "$1"; }
 

@@ -6,7 +6,7 @@ How to work in this repo. For *why* it is shaped the way it is, see
 
 ## The repo
 
-One marketplace (`leo-agent-plugins`) of sixteen Claude Code plugins under `plugins/<name>/`,
+One marketplace (`96-toolkit`) of nineteen Claude Code plugins under `plugins/<name>/`,
 each also packaged for Hermes (a second `plugin.json` at the plugin root). What each plugin
 holds is in [FEATURE_MAP.md](FEATURE_MAP.md); repo-wide tooling is in `scripts/` and `tests/`.
 
@@ -58,7 +58,7 @@ optional:
 
 - A **hook** is a shell script under `hooks/` wired in `hooks/hooks.json`. The scripts
   read a JSON payload on stdin and print a JSON decision; see
-  `plugins/leo-infra-guard/hooks/leo-lib.sh` for the shared helpers.
+  `plugins/guard/hooks/lib.sh` for the shared helpers.
 - A **script** a skill calls lives in that skill's `scripts/` folder, so its path is
   relative to the skill folder and resolves the same way in every harness. Repo-wide tooling
   lives in `scripts/`; plugins have no `bin/`.
@@ -66,10 +66,10 @@ optional:
 
 ## Renaming things
 
-Every rename gets a row in `scripts/leo-renames.tsv` (`kind`, `old`, `new`, `mode`), then:
+Every rename gets a row in `scripts/renames.tsv` (`kind`, `old`, `new`, `mode`), then:
 
 ```bash
-python3 scripts/leo-apply-renames.py <path>... [--dry-run]
+python3 scripts/apply-renames.py <path>... [--dry-run]
 ```
 
 Run it on this repo and on every repo that vendors the plugin. `tests/cases/03` fails if
@@ -80,7 +80,7 @@ Renaming the **plugin** touches more than the manifest:
 - `.claude-plugin/marketplace.json` (the name and the `source` path)
 - `plugins/<plugin>/.claude-plugin/plugin.json` (the name)
 - `tests/lib.sh` (`ROOT` points at the plugin folder; the whole suite breaks without it)
-- the vendored-copy detection in `scripts/setup/leo-prereqs.py` and `plugins/leo-infra-guard/hooks/leo-lib.sh` (they match
+- the vendored-copy detection in `scripts/setup/prereqs.py` and `plugins/guard/hooks/lib.sh` (they match
   on the plugin's name and on `.agent-catalog/plugins/<plugin>/`)
 - any other plugin that declares a dependency on it
 
@@ -99,7 +99,7 @@ the Grit checks.
 Every skill is checked by `tests/skill-structure-check.sh <skill-dir>`: SKILL.md frontmatter,
 every `references/` link resolves, and every file in `scripts/` passes a syntax check
 (`py_compile` for Python, `bash -n` for shell, `node --check` for mjs). Skills with executable
-mechanics add a behavioral smoke test as `eval/<skill>-eval.sh`, for example `leo-domain-dev-ex-add-skills-to-organization`
+mechanics add a behavioral smoke test as `eval/<skill>-eval.sh`, for example `domain-dev-ex-add-skills-to-organization`
 asserts dry-run writes nothing, the real run applies, and a re-run is idempotent.
 
 Case `tests/cases/27-skill-evals.sh` runs the structural check on every skill and every

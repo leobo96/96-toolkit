@@ -1,32 +1,87 @@
 # path|name pairs the registry-name scan accepts. Each group has one reason.
-# leo-dev-ex places and aliases admin commands, so its alias and placement skills name the command folder.
-plugins/leo-domain-dev-ex/skills/leo-command-to-skill-alias/SKILL.md|leo-admin
-plugins/leo-domain-dev-ex/skills/leo-command-to-skill-alias/SKILL.md|leo-triage-sentry-prod
-plugins/leo-domain-dev-ex/skills/leo-command-to-skill-alias/SKILL.md|leo-triage-sentry-nonprod
-plugins/leo-domain-dev-ex/skills/leo-domain-dev-ex-add-skills-to-organization/references/organization-map.md|leo-admin
-plugins/leo-domain-dev-ex/skills/leo-domain-dev-ex-add-skills-to-organization/references/apply-placement.md|leo-admin
+# dev-ex places and aliases admin commands, so its alias and placement skills name the command folder.
+plugins/dev-ex/skills/command-to-skill-alias/SKILL.md|admin
+plugins/dev-ex/skills/command-to-skill-alias/SKILL.md|triage-sentry-prod
+plugins/dev-ex/skills/command-to-skill-alias/SKILL.md|triage-sentry-nonprod
+plugins/dev-ex/skills/domain-dev-ex-add-skills-to-organization/references/organization-map.md|admin
+plugins/dev-ex/skills/domain-dev-ex-add-skills-to-organization/references/apply-placement.md|admin
 # enforcement targets: where a hook or lint rule lives on disk.
-plugins/leo-domain-dev-ex/skills/leo-domain-dev-ex-add-skills-to-organization/references/fold-corpus.md|leo-infra-guard
-plugins/leo-domain-dev-ex/skills/leo-domain-dev-ex-add-skills-to-organization/references/fold-corpus-execution.md|leo-infra-guard
+plugins/dev-ex/skills/domain-dev-ex-add-skills-to-organization/references/fold-corpus.md|guard
+plugins/dev-ex/skills/domain-dev-ex-add-skills-to-organization/references/fold-corpus-execution.md|guard
 # installed-catalog layout: a path the harness fixes.
-plugins/leo-domain-dev-ex/skills/leo-domain-dev-ex-add-skills-to-organization/references/add-rule-execution.md|leo-shared
+plugins/dev-ex/skills/domain-dev-ex-add-skills-to-organization/references/add-rule-execution.md|shared
 # own command/script name mentioned by the knowledge-entry skill.
-plugins/leo-domain-dev-ex/skills/leo-domain-dev-ex-add-skills-to-organization/SKILL.md|leo-add-rule
-plugins/leo-domain-dev-ex/skills/leo-domain-dev-ex-add-skills-to-organization/references/add-rule.md|leo-add-rule
-plugins/leo-domain-dev-ex/skills/leo-domain-dev-ex-add-skills-to-organization/references/add-rule-execution.md|leo-add-rule
-plugins/leo-domain-dev-ex/skills/leo-domain-dev-ex-add-skills-to-organization/references/apply-pr-comments.md|leo-add-rule
-plugins/leo-domain-dev-ex/skills/leo-domain-dev-ex-add-skills-to-organization/scripts/leo-add-rule.py|leo-add-rule
-# leo-comms hosts the entry skills; they reference leo-manager-entry
-plugins/leo-common/skills/leo-manager-entry-manager-onboard/SKILL.md|leo-manager-entry
-plugins/leo-common/skills/leo-manager-entry-manager-onboard/SKILL.md|leo-manager-entry
-plugins/leo-common/skills/leo-manager-entry-manager-onboard/references/orchestrator-sync-execution.md|leo-manager-entry
-plugins/leo-common/skills/leo-manager-entry-manager-onboard/references/orchestrator-sync-execution.md|leo-manager-entry
-plugins/leo-common/skills/leo-manager-entry-manager-onboard/scripts/build-entry.py|leo-manager-entry
-plugins/leo-common/skills/leo-manager-entry-manager-onboard/scripts/build-agent.py|leo-manager-entry
-plugins/leo-common/skills/leo-manager-entry-manager-onboard/scripts/test-build-agent.sh|leo-manager-entry
-plugins/leo-common/skills/leo-manager-entry-manager-onboard/scripts/resolve-repo-orchestrator.py|leo-manager-entry
-plugins/leo-common/skills/leo-manager-entry-manager-onboard/scripts/test-resolve.sh|leo-manager-entry
-plugins/leo-common/skills/leo-assign-issue/SKILL.md|leo-manager-entry
-plugins/leo-common/skills/leo-assign-issue/references/role-assignment.md|leo-manager-entry
-# composition root now lives in leo-template-agentic-manager-entry; the entry shell skill references it
-plugins/leo-manager-entry/skills/leo-manager-entry/SKILL.md|leo-template-agentic-manager-entry
+plugins/dev-ex/skills/domain-dev-ex-add-skills-to-organization/SKILL.md|add-rule
+plugins/dev-ex/skills/domain-dev-ex-add-skills-to-organization/references/add-rule.md|add-rule
+plugins/dev-ex/skills/domain-dev-ex-add-skills-to-organization/references/add-rule-execution.md|add-rule
+plugins/dev-ex/skills/domain-dev-ex-add-skills-to-organization/references/apply-pr-comments.md|add-rule
+plugins/dev-ex/skills/domain-dev-ex-add-skills-to-organization/scripts/add-rule.py|add-rule
+# comms hosts the entry skills; they reference manager-entry
+# composition root now lives in template-agentic-manager-entry; the entry shell skill references it
+# Pre-existing cross-references surfaced 2026-12-16 when the scan was repaired
+# (it crashed on an undefined variable, so the check passed vacuously).
+# Each pair is a candidate for an alias dependency through the registry;
+# new cross-references must not be added here without a reason above.
+plugins/adapters/skills/adapters-intercom/references/mechanics.md|admin
+plugins/application/skills/use-case-create-feature/SKILL.md|eng
+plugins/application/skills/use-case-create-feature/SKILL.md|eng-reviewer
+plugins/application/skills/use-case-create-feature/SKILL.md|pm-reviewer
+plugins/application/skills/use-case-create-feature/SKILL.md|ux-researcher
+plugins/application/skills/use-case-docs-consistency-audit/SKILL.md|docs-governance
+plugins/application/skills/use-case-plan-my-cycle/references/mechanics.md|adapters-claude-artifact
+plugins/application/skills/use-case-prd-to-tracker-work/SKILL.md|create-tracker-issue
+plugins/application/skills/use-case-refactor/SKILL.md|eng
+plugins/application/skills/use-case-refactor/SKILL.md|eng-reviewer
+plugins/application/skills/use-case-refresh-ui/SKILL.md|design-md-model
+plugins/application/skills/use-case-refresh-ui/SKILL.md|eng
+plugins/application/skills/use-case-refresh-ui/SKILL.md|eng-reviewer
+plugins/application/skills/use-case-refresh-ui/SKILL.md|prototype-reviewer
+plugins/application/skills/use-case-triage-inbox/references/triage-inbox-execution.md|main
+plugins/application/skills/use-case-write-docs/SKILL.md|docs-governance
+plugins/common/skills/auq/SKILL.md|preferences
+plugins/dev-ex/skills/domain-dev-ex-add-skills-to-organization/references/organization-map.md|agent-behavior-rules
+plugins/dev-ex/skills/domain-dev-ex-add-skills-to-organization/references/organization-map.md|routing
+plugins/documentation/skills/docs-governance/SKILL.md|handoff
+plugins/engineering/skills/product-eng-email/SKILL.md|email-practices
+plugins/engineering/skills/product-eng-frontend-craft-rules/references/ui-code-review.md|eng-reviewer
+plugins/engineering/skills/product-eng-reviewer-convention-audit/references/reviewer-areas.md|eng-reviewer
+plugins/engineering/skills/product-eng-serverless-backend/SKILL.md|main
+plugins/engineering/skills/product-eng-serverless-backend/references/testing-wiring.md|main
+plugins/guard/hooks/guard-contract.md|preferences
+plugins/platform/skills/git-flow-release/SKILL.md|backport
+plugins/platform/skills/git-flow-release/SKILL.md|main
+plugins/platform/skills/git-flow-release/SKILL.md|promote
+plugins/platform/skills/git-flow-release/SKILL.md|ship
+plugins/platform/skills/git-flow-release/references/branches-and-merges.md|backport
+plugins/platform/skills/git-flow-release/references/rebase-and-force-push.md|retarget-branch
+plugins/platform/skills/merge-gate/references/merge-steps.md|backport
+plugins/platform/skills/merge-gate/references/merge-steps.md|promote
+plugins/platform/skills/pr-hygiene-gate/references/stale-pr-triage.md|ship
+plugins/platform/skills/sst-stage-ops/references/fix-secret-issue.md|ship
+plugins/product-research/skills/email-practices/SKILL.md|product-eng-email
+plugins/product-research/skills/reviewing/references/scope-challenge.md|product-eng-coding-principles
+plugins/product-research/skills/site-ui-refresh/SKILL.md|design-md-model
+plugins/qa/skills/e2e-score-to-max/SKILL.md|decision-artifact
+plugins/qa/skills/test-architecture-rules/SKILL.md|main
+plugins/qa/skills/test-architecture-rules/references/layers-and-e2e.md|main
+plugins/qa/skills/test-suite-audit/references/import-time-mode.md|main
+plugins/ui-design/skills/canvas-spec/SKILL.md|design-md-model
+plugins/ui-design/skills/design-system-cmp-checks/SKILL.md|design-md-model
+plugins/ui-design/skills/design-system-components/SKILL.md|design-md-model
+plugins/ui-design/skills/design-system-contracts/SKILL.md|design-md-model
+plugins/ui-design/skills/design-system-harness/SKILL.md|design-md-model
+plugins/ui-design/skills/design-system-rules/SKILL.md|design-md-model
+plugins/ui-design/skills/design-system-tokens/SKILL.md|design-md-model
+plugins/ui-design/skills/ui-critique-review/SKILL.md|design-md-model
+plugins/ui-design/skills/ui-design/SKILL.md|design-md-model
+plugins/ui-design/skills/ui-design/SKILL.md|visual
+plugins/ui-design/skills/ui-motion-rules/SKILL.md|design-md-model
+plugins/ui-design/skills/ui-prototype-design/SKILL.md|design-md-model
+plugins/visual/skills/design-md-model/references/parts-map.md|canvas-spec
+plugins/visual/skills/design-md-model/references/parts-map.md|design-system-components
+plugins/visual/skills/design-md-model/references/parts-map.md|design-system-harness
+plugins/visual/skills/design-md-model/references/parts-map.md|design-system-rules
+plugins/visual/skills/design-md-model/references/parts-map.md|design-system-tokens
+plugins/visual/skills/design-md-model/references/parts-map.md|ui-critique-review
+plugins/visual/skills/design-md-model/references/parts-map.md|ui-motion-rules
+plugins/visual/skills/design-md-model/references/parts-map.md|ui-prototype-design

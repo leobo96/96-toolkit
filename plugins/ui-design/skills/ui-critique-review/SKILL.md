@@ -1,0 +1,43 @@
+---
+name: ui-critique-review
+description: Use when running adversarial design reviews and critiques — scores screens, flows and prototypes with an adversarial stance.
+user-invocable: false
+capabilities:
+  inputs:
+  outputs:
+    - name: result
+      type: string
+      description: Result of the skill execution
+  preconditions:
+  effects:
+    - asks_user: false
+      writes_outside: false
+  eval:
+    pass_criteria:
+      - Skill completes without error
+      - Output matches expected format
+    timeout: 60
+---
+
+# Design reviewer critique review
+
+Runs adversarial design reviews and critiques, scoring screens, flows and prototypes.
+
+## Output shape
+
+Deliver a critique review report with:
+
+1. **Verdict** — Blocked, Approve with changes, or Ship it
+2. **Visual score** — 0–100 across six dimensions (surfaces, color, typography, layout, hierarchy, edge cases, icons)
+3. **Findings** — P0 first, each with where, evidence, rule broken and fix
+4. **Checks** — contrast, hierarchy, spacing, surface, token checks
+
+## Rules
+
+- Never write production code
+- Never produce the design you review
+- Assumes the design is wrong until proven right
+
+## DESIGN.md gate
+
+Before work, run the `design-md-model` gate: P0 means stop, never design on a guess. Your part: the whole file and the screen. Run the gate as a cold pass, then score the screen against `rules`. A deviation from a token or rule is a finding or a recorded decision, never a quiet change.
