@@ -1,0 +1,78 @@
+# Wiki deploy: TanStack Start app in wiki/, prerendered static, served by
+# GitHub Pages. Deploys automatically on push to main (including merges)
+# when wiki-relevant paths change; manual dispatch also available. The two
+# old Pages workflows (deploy-wiki.yml, pages.yml, serving docs/wiki/) are
+# being removed so this is the only Pages deploy.
+name: Deploy wiki (TanStack) to GitHub Pages
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'wiki/**'
+      - 'plugins/**'
+      - 'index.json'
+      - '.claude-plugin/**'
+      - 'scripts/renames.tsv'
+      - '.github/workflows/wiki-pages.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: "pages"
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Pages
+        id: pages
+        uses: actions/configure-pages@v5
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: wiki/package-lock.json
+
+      - name: Install
+        working-directory: wiki
+        run: npm ci
+
+      # BASE_PATH is the Pages base (/<repo>/ for a project site, empty
+      # with a custom domain). The prerender fails the build on any broken
+      # page (failOnError in wiki/vite.config.ts).
+      - name: Build (generate + prerender)
+        working-directory: wiki
+        env:
+          BASE_PATH: ${{ steps.pages.outputs.base_path }}/
+        run: npm run build
+
+      # Post-build gate: page counts vs registry, internal links, leo-
+      # exceptions, search samples, paid/owner grammar.
+      - name: Verify static output
+        working-directory: wiki
+        env:
+          BASE_PATH: ${{ steps.pages.outputs.base_path }}/
+        run: node scripts/verify.mjs dist/client
+
+      - name: Upload artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: 'wiki/dist/client'
+
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
