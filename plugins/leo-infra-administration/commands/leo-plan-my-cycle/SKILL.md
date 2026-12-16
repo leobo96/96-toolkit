@@ -1,6 +1,6 @@
 ---
 name: leo-plan-my-cycle
-description: Use when running the `leo-use-case-plan-my-cycle` skill by command (plan the current cycle, page in the user's language). Alias for that skill; read its references/lessons-cycle-135.md first. See the skill for full rules, steps and output.
+description: Use when running the `leo-use-case-plan-my-cycle` skill by command (plan the current cycle, page in the user's language). Alias for that skill. See the skill for full rules, steps and output.
 argument-hint: "[--team KEY] [--cycle active|next] [--lang it|en] [--publish]"
 disable-model-invocation: true
 capabilities:
@@ -31,4 +31,4 @@ capabilities:
 
 ---
 
-Alias for `leo-use-case-plan-my-cycle`. Pass `--lang it|en` through to the page language. Read `references/lessons-cycle-135.md` of that skill before the first plan.
+Alias for `leo-use-case-plan-my-cycle`. Pass `--lang it|en` through to the page language. The skill reads its own cycle lessons first.
