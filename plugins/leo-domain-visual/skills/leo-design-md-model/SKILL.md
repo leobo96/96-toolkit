@@ -56,6 +56,10 @@ It prints findings P0-P3 and exits non-zero on any P0 or P1. Check list and seve
 - A new rule or token is added to `DESIGN.md` first (frontmatter, then sync), never only to the code.
 - A change that breaks a rule (`R-...`) needs an explicit decision recorded in `DESIGN-CHANGELOG.md`; do not quietly drift.
 
+## Migrating a stylesheet
+
+When a task moves component CSS into Tailwind v4 utilities over `DESIGN.md` tokens, follow `references/tailwind-migration.md`: layer the old file below the utilities, migrate in verified stages, delete as you go.
+
 ## Guard rails
 
 - This skill reads and checks. Writing `DESIGN.md` belongs to `leo-visual-design`; writing code to the coder.
@@ -66,3 +70,4 @@ It prints findings P0-P3 and exits non-zero on any P0 or P1. Check list and seve
 - `references/model.md`: skeleton, field names, marker syntax.
 - `references/checks.md`: the numbered checks and severities.
 - `references/parts-map.md`: which skill checks which slice.
+- `references/tailwind-migration.md`: moving a hand-written stylesheet to Tailwind v4 tokens (method, verification harness, traps, type roles).

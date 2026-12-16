@@ -67,6 +67,8 @@ preceding step completes.
 
 ## Guard rails
 
+- Styling is Tailwind v4 utilities over the `marginalia.css` tokens (spacing scale, `--text-<role>` roles). Call `Typography` with a role only. Migration method and traps: `leo-design-md-model` `references/tailwind-migration.md`.
+
 - Light is the base; dark is a full token remap, never the default, never
   derived from prefers-color-scheme.
 - One signature per screen: LB mark + magenta rule + "notes, late" — never
