@@ -102,7 +102,15 @@ check('internal links resolve', broken.length === 0,
   broken.length ? `${broken.length} broken, first: ${broken.slice(0, 5).join(' | ')}` : '0 broken')
 
 // --- leo- exceptions: redirect shim/map, old-id pages, migration prose ---
-const leoFiles = files.filter((f) => readFileSync(f, 'utf8').includes('leo-'))
+// The Pages base path itself may contain "leo-" (the repo is still named
+// leo-agent-plugins, so base_path is /leo-agent-plugins and it appears in
+// every href/src/font URL). That is the host path, not a content residue:
+// strip base-path occurrences before scanning, keep the gate strict on
+// everything else.
+const leoFiles = files.filter((f) => {
+  const content = readFileSync(f, 'utf8')
+  return (base ? content.split(base).join('') : content).includes('leo-')
+})
 const allowed = (rel) =>
   rel === 'redirects.json' ||
   /^(en|it)\/plugins\/leo-[a-z-]+\/index\.html$/.test(rel) ||
