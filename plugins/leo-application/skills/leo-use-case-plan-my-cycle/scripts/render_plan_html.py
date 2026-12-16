@@ -13,7 +13,7 @@ pages; this file only draws them. Inline CSS only (plus the font stylesheet, whi
 back to system fonts offline), so the file is kept local or handed to the artifact adapter.
 
 Usage:
-    render_plan_html.py plan.json out.html [--theme theme.json] [--issues issues.json]
+    render_plan_html.py plan.json out.html [--theme theme.json] [--issues issues.json] [--lang it|en]
 
 With --issues (the output of `cycle_issues.py --json`) the page is refused unless
 EVERY fetched issue appears in exactly one row, no row names an unknown issue, every row
@@ -34,6 +34,8 @@ Plan JSON:
       "options": [{"label": "...", "detail": "...", "recommended": true}]}],
   "unverified": ["..."], "approval": "Do you approve this plan?"
 }
+`lang` (or --lang) picks the page language: en (default) or it. Plan text (title, rows, decisions)
+is written by the caller in that language; the page's own labels come from STRINGS.
 `basis` is C (confirmed by the user), D (derived from a rule or from confirmed work); a row
 with a `decision` is shown as A (open). Every field except `title` and `sections` is optional.
 """
@@ -190,10 +192,10 @@ JS = """
     cards.forEach(function(c){
       var s=state[c.dataset.id]||{},saved=!!s.saved;
       if(saved)done++;else open++;
-      var pill=c.querySelector('.pill');pill.textContent=saved?'Decided':'Open';pill.className='pill tag '+(saved?'ok':'warn');
+      var pill=c.querySelector('.pill');pill.textContent=saved?@js:decided1@:@js:open1@;pill.className='pill tag '+(saved?'ok':'warn');
       c.hidden=(filter==='open')===saved;
       var note=c.querySelector('textarea');
-      var sv=c.querySelector('.saved');sv.textContent=saved?'Saved in this browser':'';
+      var sv=c.querySelector('.saved');sv.textContent=saved?@js:saved@:'';
     });
     var b=document.getElementById('badge-open');b.textContent=open;b.hidden=open===0;
     document.getElementById('n-open').textContent=open;document.getElementById('n-done').textContent=done;
@@ -209,7 +211,7 @@ JS = """
     ta.addEventListener('input',function(){state[id]=state[id]||{};state[id].note=ta.value;persist();});
     c.querySelector('.save').addEventListener('click',function(){
       var err=c.querySelector('.err');
-      if(!(state[id]&&state[id].choice!==undefined)){err.textContent='Choose an option first.';return;}
+      if(!(state[id]&&state[id].choice!==undefined)){err.textContent=@js:choose@;return;}
       err.textContent='';state[id].saved=true;persist();paint();
     });
     c.querySelector('.reopen').addEventListener('click',function(){state[id]=state[id]||{};state[id].saved=false;persist();paint();});
@@ -234,13 +236,13 @@ JS = """
   function answers(){
     return cards.map(function(c){
       var s=state[c.dataset.id]||{};
-      return c.dataset.id+' '+c.dataset.title+': '+(s.label||'undecided')+(s.saved?'':' (not saved)')+(s.note?' - '+s.note:'');
+      return c.dataset.id+' '+c.dataset.title+': '+(s.label||@js:undecided@)+(s.saved?'':' '+@js:not_saved@)+(s.note?' - '+s.note:'');
     }).join('\\n');
   }
   var copy=document.getElementById('copy'),clear=document.getElementById('clear'),out=document.getElementById('answers');
   if(copy)copy.addEventListener('click',function(){
     var text=answers();out.textContent=text;out.hidden=false;
-    try{navigator.clipboard.writeText(text).then(function(){copy.textContent='Copied';},function(){});}catch(e){}
+    try{navigator.clipboard.writeText(text).then(function(){copy.textContent=@js:copied@;},function(){});}catch(e){}
   });
   if(clear)clear.addEventListener('click',function(){
     state={};persist();
@@ -250,6 +252,46 @@ JS = """
   paint();
 })();
 """
+
+
+STRINGS = {
+    "en": {
+        "lang": "en", "eyebrow": "Cycle plan", "plan": "Plan", "decisions": "Decisions", "index": "Index", "overview": "Overview",
+        "unverified": "Unverified", "versions": "Versions", "version": "Version", "date": "Date", "changes": "Changes",
+        "issue": "Issue", "title": "Title", "status": "Status", "basis": "Basis", "next": "Next step",
+        "legend": "Legend", "legend_c": "Confirmed: you approved it", "legend_d": "Derived: follows from a rule or from confirmed work",
+        "legend_a": "Open: waits for a decision in the Decisions tab", "recommended": "Recommended", "decides": "Decides",
+        "you": "you", "unblocks": "Unblocks", "note_for": "Note for", "note_ph": "Optional note", "save": "Save", "reopen": "Reopen",
+        "open": "Open", "decided": "Decided", "open1": "Open", "decided1": "Decided", "saved": "Saved in this browser", "choose": "Choose an option first.",
+        "undecided": "undecided", "not_saved": "(not saved)", "copy": "Copy answers", "copied": "Copied", "clear": "Clear all",
+        "decide_h": "What you need to decide",
+        "decide_p": "Each choice unblocks the issues listed under it. A recommendation is marked; the decision is yours. "
+                    "Saving keeps your answer in this browser only: use Copy answers to send them back.",
+        "empty": "Nothing in this list.", "no_dec": "No decision is blocking an issue.", "no_dec_p": "Every open issue can start as planned.",
+        "approval_p": "Nothing has been implemented or changed in the tracker. Work starts only after you approve.",
+        "foot": "Generated by leo-use-case-plan-my-cycle. Read-only plan.",
+        "states": {}, "priorities": {},
+    },
+    "it": {
+        "lang": "it", "eyebrow": "Piano del ciclo", "plan": "Piano", "decisions": "Decisioni", "index": "Indice", "overview": "Panoramica",
+        "unverified": "Non verificato", "versions": "Versioni", "version": "Versione", "date": "Data", "changes": "Modifiche",
+        "issue": "Issue", "title": "Titolo", "status": "Stato", "basis": "Base", "next": "Prossimo passo",
+        "legend": "Legenda", "legend_c": "Confermato: lo hai approvato", "legend_d": "Derivato: segue da una regola o da lavoro confermato",
+        "legend_a": "Aperto: attende una decisione nella scheda Decisioni", "recommended": "Consigliata", "decides": "Decide",
+        "you": "tu", "unblocks": "Sblocca", "note_for": "Nota per", "note_ph": "Nota facoltativa", "save": "Salva", "reopen": "Riapri",
+        "open": "Aperte", "decided": "Decise", "open1": "Aperta", "decided1": "Decisa", "saved": "Salvato in questo browser", "choose": "Scegli prima un'opzione.",
+        "undecided": "non decisa", "not_saved": "(non salvata)", "copy": "Copia risposte", "copied": "Copiato", "clear": "Cancella tutto",
+        "decide_h": "Cosa devi decidere",
+        "decide_p": "Ogni scelta sblocca le issue elencate sotto. La raccomandazione è segnata; la decisione è tua. "
+                    "Il salvataggio tiene la risposta solo in questo browser: usa Copia risposte per inviarle.",
+        "empty": "Nessun elemento in questa lista.", "no_dec": "Nessuna decisione blocca una issue.", "no_dec_p": "Ogni issue aperta può partire come pianificato.",
+        "approval_p": "Nulla è stato implementato né modificato nel tracker. Il lavoro parte solo dopo la tua approvazione.",
+        "foot": "Generato da leo-use-case-plan-my-cycle. Piano in sola lettura.",
+        "states": {"Todo": "Da fare", "In Progress": "In corso", "Backlog": "Backlog", "In Review": "In revisione", "Triage": "Triage"},
+        "priorities": {"Urgent": "Urgente", "High": "Alta", "Medium": "Media", "Low": "Bassa"},
+    },
+}
+L = STRINGS["en"]
 
 
 def esc(value):
@@ -298,10 +340,10 @@ def tags(row):
     out = []
     state = row.get("state")
     if state:
-        out.append(f'<span class="tag {"info" if state == "In Progress" else ""}">{esc(state)}</span>')
+        out.append(f'<span class="tag {"info" if state == "In Progress" else ""}">{esc(L["states"].get(state, state))}</span>')
     priority = row.get("priority")
     if priority and priority != "No priority":
-        out.append(f'<span class="tag {"warn" if priority in ("Urgent", "High") else ""}">{esc(priority)}</span>')
+        out.append(f'<span class="tag {"warn" if priority in ("Urgent", "High") else ""}">{esc(L["priorities"].get(priority, priority))}</span>')
     if row.get("size"):
         out.append(f'<span class="tag">{esc(row["size"])}</span>')
     return "".join(out)
@@ -329,7 +371,7 @@ def section_html(section, index):
     rows = section.get("rows", [])
     if rows:
         out.append('<div class="card scroll" style="margin-top:16px"><table><thead><tr>'
-                   "<th>Issue</th><th>Title</th><th>Status</th><th>Basis</th><th>Next step</th></tr></thead><tbody>"
+                   f'<th>{L["issue"]}</th><th>{L["title"]}</th><th>{L["status"]}</th><th>{L["basis"]}</th><th>{L["next"]}</th></tr></thead><tbody>'
                    + "".join(row_html(r, section) for r in rows) + "</tbody></table></div>")
     out.append("</section>")
     return "".join(out)
@@ -343,21 +385,21 @@ def decision_html(decision, known):
     )
     options = []
     for n, opt in enumerate(decision.get("options", [])):
-        rec = ' <span class="tag ok">Recommended</span>' if opt.get("recommended") else ""
+        rec = f' <span class="tag ok">{L["recommended"]}</span>' if opt.get("recommended") else ""
         options.append(
             f'<label class="opt"><input type="radio" name="{did}" value="{n}" data-label="{esc(opt["label"])}">'
             f'<span><b>{esc(opt["label"])}</b>{rec}<span class="d">{esc(opt.get("detail", ""))}</span></span></label>'
         )
     return (f'<article id="{did}" class="card dec" data-id="{did}" data-title="{esc(decision.get("title"))}">'
             f'<header><span class="tag mono did">{did}</span><h3>{esc(decision.get("title"))}</h3>'
-            f'<span class="pill tag warn">Open</span>'
-            f'<span class="owner">Decides: {esc(decision.get("owner", "you"))}</span></header>'
+            f'<span class="pill tag warn">{L["open1"]}</span>'
+            f'<span class="owner">{L["decides"]}: {esc(decision.get("owner", L["you"]))}</span></header>'
             f'<div class="ctx"><p>{esc(decision.get("body", ""))}</p></div>'
-            f'<div class="unblocks">Unblocks {unblocks}</div>'
+            f'<div class="unblocks">{L["unblocks"]} {unblocks}</div>'
             f'<form onsubmit="return false">{"".join(options)}'
-            f'<textarea aria-label="Note for {did}" placeholder="Optional note"></textarea>'
-            f'<div class="actions"><button class="primary save" type="button">Save</button>'
-            f'<button class="outline reopen" type="button">Reopen</button>'
+            f'<textarea aria-label="{L["note_for"]} {did}" placeholder="{L["note_ph"]}"></textarea>'
+            f'<div class="actions"><button class="primary save" type="button">{L["save"]}</button>'
+            f'<button class="outline reopen" type="button">{L["reopen"]}</button>'
             f'<span class="saved"></span><span class="err"></span></div></form></article>')
 
 
@@ -389,7 +431,17 @@ def check_coverage(plan, issues):
     return known, problems
 
 
+def build_js():
+    out = JS
+    for key, value in L.items():
+        if isinstance(value, str):
+            out = out.replace(f"@js:{key}@", json.dumps(value))
+    return out
+
+
 def render(plan, theme, known):
+    global L
+    L = STRINGS.get(plan.get("lang") or "en", STRINGS["en"])
     title = esc(plan.get("title", "Plan"))
     decisions = plan.get("decisions", [])
     sections = plan.get("sections", [])
@@ -397,26 +449,26 @@ def render(plan, theme, known):
 
     info = []
     if version:
-        info.append(("Version", f'<span class="mono">{esc(version.get("number", "1"))}</span> · {esc(version.get("date", ""))} · {esc(version.get("reason", ""))}'))
+        info.append((L["version"], f'<span class="mono">{esc(version.get("number", "1"))}</span> · {esc(version.get("date", ""))} · {esc(version.get("reason", ""))}'))
     info += [(esc(i.get("label")), esc(i.get("value"))) for i in plan.get("info", [])]
     meta = '<dl class="meta">' + "".join(f"<div><dt>{k}</dt><dd>{v}</dd></div>" for k, v in info) + "</dl>" if info else ""
-    legend = ('<div class="legend" aria-label="Legend">'
-              '<span><span class="tag ok">C</span> Confirmed: you approved it</span>'
-              '<span><span class="tag info">D</span> Derived: follows from a rule or from confirmed work</span>'
-              '<span><span class="tag warn">A</span> Open: waits for a decision in the Decisions tab</span></div>')
+    legend = ('<div class="legend" aria-label="'+L["legend"]+'">'
+              f'<span><span class="tag ok">C</span> {L["legend_c"]}</span>'
+              f'<span><span class="tag info">D</span> {L["legend_d"]}</span>'
+              f'<span><span class="tag warn">A</span> {L["legend_a"]}</span></div>')
 
-    masthead = (f'<div class="masthead"><div class="in"><div class="overline">{esc(plan.get("eyebrow", "Cycle plan"))}</div>'
+    masthead = (f'<div class="masthead"><div class="in"><div class="overline">{esc(plan.get("eyebrow", L["eyebrow"]))}</div>'
                 f'<h1>{title}</h1>' + (f'<p class="lead">{esc(plan["subtitle"])}</p>' if plan.get("subtitle") else "") + "</div></div>")
     tabs = ('<header class="tabs"><nav>'
-            '<a href="#plan" data-tab="plan">Plan</a>'
-            f'<a href="#decisions" data-tab="decisions">Decisions<span class="badge" id="badge-open">{len(decisions)}</span></a></nav></header>')
+            f'<a href="#plan" data-tab="plan">{L["plan"]}</a>'
+            f'<a href="#decisions" data-tab="decisions">{L["decisions"]}<span class="badge" id="badge-open">{len(decisions)}</span></a></nav></header>')
 
-    rail_items = [('info', "Overview")] + [(section_id(i, s), f"{i + 1} · {s.get('heading')}") for i, s in enumerate(sections)]
+    rail_items = [('info', L["overview"])] + [(section_id(i, s), f"{i + 1} · {s.get('heading')}") for i, s in enumerate(sections)]
     if plan.get("unverified"):
-        rail_items.append(("unverified", "Unverified"))
+        rail_items.append(("unverified", L["unverified"]))
     if plan.get("versions"):
-        rail_items.append(("versions", "Versions"))
-    rail_plan = ('<details class="rail" aria-label="Index"><summary>Index</summary><ol>'
+        rail_items.append(("versions", L["versions"]))
+    rail_plan = (f'<details class="rail" aria-label="{L["index"]}"><summary>{L["index"]}</summary><ol>'
                  + "".join(f'<li><a href="#{esc(h)}" data-local>{esc(t)}</a></li>' for h, t in rail_items) + "</ol></details>")
 
     col = ['<section id="info">' + meta + legend + "</section>"]
@@ -428,43 +480,41 @@ def render(plan, theme, known):
             for d in plan["days"]) + "</div></div>")
     col += [section_html(sec, i) for i, sec in enumerate(sections)]
     if plan.get("unverified"):
-        col.append('<section id="unverified"><h2>Unverified</h2><ul class="plain" style="margin-top:12px">'
+        col.append(f'<section id="unverified"><h2>{L["unverified"]}</h2><ul class="plain" style="margin-top:12px">'
                    + "".join(f"<li>{esc(u)}</li>" for u in plan["unverified"]) + "</ul></section>")
     if plan.get("approval"):
         col.append(f'<div class="callout"><strong>{esc(plan["approval"])}</strong>'
-                   "Nothing has been implemented or changed in the tracker. Work starts only after you approve.</div>")
+                   + L["approval_p"] + "</div>")
     if plan.get("versions"):
-        col.append('<section id="versions"><h2>Versions</h2><div class="card scroll" style="margin-top:16px"><table><thead><tr>'
-                   "<th>Version</th><th>Date</th><th>Changes</th></tr></thead><tbody>"
+        col.append(f'<section id="versions"><h2>{L["versions"]}</h2><div class="card scroll" style="margin-top:16px"><table><thead><tr>'
+                   f'<th>{L["version"]}</th><th>{L["date"]}</th><th>{L["changes"]}</th></tr></thead><tbody>'
                    + "".join(f'<tr><td><span class="mono">{esc(v.get("number"))}</span></td><td>{esc(v.get("date"))}</td><td>{esc(v.get("changes"))}</td></tr>'
                              for v in plan["versions"]) + "</tbody></table></div></section>")
-    col.append('<p class="foot">Generated by leo-use-case-plan-my-cycle. Read-only plan.</p>')
+    col.append(f'<p class="foot">{L["foot"]}</p>')
 
-    rail_dec = ('<details class="rail" aria-label="Decisions"><summary>Decisions</summary><ol>'
+    rail_dec = (f'<details class="rail" aria-label="{L["decisions"]}"><summary>{L["decisions"]}</summary><ol>'
                 + "".join(f'<li><a href="#decisions" data-go="{esc(d["id"])}">{esc(d["id"])} · {esc(d.get("title"))}</a></li>' for d in decisions)
                 + "</ol></details>")
-    dec_col = ['<section><h2>What you need to decide</h2><p class="note" style="margin-top:8px">'
-               "Each choice unblocks the issues listed under it. A recommendation is marked; the decision is yours. "
-               "Saving keeps your answer in this browser only: use Copy answers to send them back.</p></section>",
-               '<div class="card pad"><div class="actions"><button id="copy" class="primary" type="button">Copy answers</button>'
-               '<button id="clear" class="outline" type="button">Clear all</button></div><pre id="answers" hidden></pre></div>',
-               '<div class="subtabs" role="tablist"><button type="button" role="tab" data-filter="open" aria-selected="true">Open '
-               '<span id="n-open">0</span></button><button type="button" role="tab" data-filter="done" aria-selected="false">Decided '
+    dec_col = [f'<section><h2>{L["decide_h"]}</h2><p class="note" style="margin-top:8px">{L["decide_p"]}</p></section>',
+               f'<div class="card pad"><div class="actions"><button id="copy" class="primary" type="button">{L["copy"]}</button>'
+               f'<button id="clear" class="outline" type="button">{L["clear"]}</button></div><pre id="answers" hidden></pre></div>',
+               f'<div class="subtabs" role="tablist"><button type="button" role="tab" data-filter="open" aria-selected="true">{L["open"]} '
+               f'<span id="n-open">0</span></button><button type="button" role="tab" data-filter="done" aria-selected="false">{L["decided"]} '
                '<span id="n-done">0</span></button></div>']
     dec_col += [decision_html(d, known) for d in decisions]
-    dec_col.append('<p id="empty" class="empty" hidden>Nothing in this list.</p>')
+    dec_col.append('<p id="empty" class="empty" hidden>' + L["empty"] + '</p>')
     if not decisions:
-        dec_col.append('<div class="callout"><strong>No decision is blocking an issue.</strong>Every open issue can start as planned.</div>')
+        dec_col.append(f'<div class="callout"><strong>{L["no_dec"]}</strong>{L["no_dec_p"]}</div>')
 
     body = (f'{masthead}{tabs}'
             f'<main id="view-plan" class="view"><div class="col">{"".join(col)}</div>{rail_plan}</main>'
             f'<main id="view-decisions" class="view" hidden><div class="col">{"".join(dec_col)}</div>{rail_dec}</main>')
     fonts = ('<link rel="stylesheet" href="https://fonts.googleapis.com/css2?'
              'family=Inter:wght@400;500;600&family=Geist+Mono&display=swap">')
-    return ('<!DOCTYPE html>\n<html lang="en"><head><meta charset="utf-8">'
+    return ('<!DOCTYPE html>\n<html lang="'+L["lang"]+'"><head><meta charset="utf-8">'
             '<meta name="viewport" content="width=device-width,initial-scale=1">'
             f'<title>{title}</title><meta name="claude:search" content="{esc(plan.get("search", SEARCH))}">'
-            f"{fonts}<style>{build_css(theme)}</style></head><body>{body}<script>{JS}</script></body></html>\n")
+            f"{fonts}<style>{build_css(theme)}</style></head><body>{body}<script>{build_js()}</script></body></html>\n")
 
 
 def script_error(page):
@@ -486,7 +536,7 @@ def main(argv):
     args, options = [], {}
     it = iter(argv)
     for a in it:
-        if a in ("--theme", "--issues"):
+        if a in ("--theme", "--issues", "--lang"):
             options[a] = next(it, None)
         else:
             args.append(a)
@@ -498,6 +548,8 @@ def main(argv):
     if "title" not in plan or "sections" not in plan:
         print("plan JSON needs `title` and `sections`", file=sys.stderr)
         return 2
+    if "--lang" in options:
+        plan["lang"] = options["--lang"]
     theme = merged_theme(json.load(open(options["--theme"], encoding="utf-8")) if "--theme" in options else {})
     known = {}
     if "--issues" in options:

@@ -38,6 +38,7 @@ capabilities:
     pass_criteria:
       - Lists every Todo and In Progress issue of the cycle across all teams
       - Every fetched issue has its own row, none grouped or left out
+      - Writes the page in the user's language (plan lang set, no mixed languages), starting from assets/plan.template.json
       - Returns an HTML page with a Plan tab and a Decisions tab in the repo's design style, local by default and published only with --publish
       - Ends on a plan awaiting approval, with no repo file edited and no tracker write
     timeout: 120
@@ -87,11 +88,12 @@ The deliverable is one self-contained HTML page with two tabs, **Plan** (every i
 
 1. Save the fetched issues: `scripts/cycle_issues.py --json > issues.json`. It is the source of truth for the coverage check.
 2. **Follow the host repo's design document.** Look up the `Design system doc` vocabulary key (default `DESIGN.md` at the repo root). Run `scripts/design_theme.py <doc> > theme.json`: it reads the token front matter and, when present, the dark-theme table, and names any role it could not read. Then read the document's rules for internal pages published as artifacts (in Plannix: the "Documents" section) and follow what a script cannot express: layout, type roles, tags, tables, callouts, print. Never invent colours, radii or sizes the document does not define. With no design document, the renderer's neutral default is used and the report says so.
-3. Write the plan as JSON (shape in the docstring of `scripts/render_plan_html.py`): summary, sections of rows (`id`, `size`, `next`, optional `decision`; title, link, state and priority are filled from `issues.json`), `decisions`, the unverified list and the approval question.
-4. Render: `scripts/render_plan_html.py plan.json <Plans folder>/plan-my-cycle-<date>.html --theme theme.json --issues issues.json`. A refusal lists the missing, duplicate, unknown or step-less rows: fix the plan, never bypass the check. The `Plans folder` repo-vocabulary key names the folder (gitignored, never committed); with no key, use the session scratchpad.
-5. **Local (default):** report the file path. Publishing is not done unless asked.
-6. **With `--publish`, or when the user asks:** hand the file to the `artifact-publishing` dependency (`leo-adapters-claude-artifact`): find an earlier plan for the same cycle by title and update it (a new version, same link), else publish new. It is private to the owner; sharing is the person's decision. Report the artifact link and keep the local file.
-7. Look at the page once in a browser when one is available (both tabs, light layout) before reporting it; a layout fault found there is fixed in the renderer, not worked around in one plan.
+3. **Language.** The page and the plan text are written in the user's language: the `Copy language` or `Issue language` repo-vocabulary key when set, else the language the user writes in (Italian for Plannix). Set `"lang"` in the plan JSON (or pass `--lang it|en`): the page's own labels (tabs, table headers, buttons, legend, states, priorities) come from the renderer's `STRINGS`, and everything else is written by you in that language. Add a language to `STRINGS` in the renderer when it is missing, never mix two languages on one page.
+4. **Start from the template** `assets/plan.template.json` (Italian placeholders; every field the renderer reads, in the order the page shows them). Copy it, replace every `<…>` placeholder, delete what does not apply. Write the plan as JSON (shape in the docstring of `scripts/render_plan_html.py`): summary, sections of rows (`id`, `size`, `next`, optional `decision`; title, link, state and priority are filled from `issues.json`), `decisions`, the unverified list and the approval question.
+5. Render: `scripts/render_plan_html.py plan.json <Plans folder>/plan-my-cycle-<date>.html --theme theme.json --issues issues.json [--lang it]`. A refusal lists the missing, duplicate, unknown or step-less rows: fix the plan, never bypass the check. The `Plans folder` repo-vocabulary key names the folder (gitignored, never committed); with no key, use the session scratchpad.
+6. **Local (default):** report the file path. Publishing is not done unless asked.
+7. **With `--publish`, or when the user asks:** hand the file to the `artifact-publishing` dependency (`leo-adapters-claude-artifact`): find an earlier plan for the same cycle by title and update it (a new version, same link), else publish new. It is private to the owner; sharing is the person's decision. Report the artifact link and keep the local file.
+8. Look at the page once in a browser when one is available (both tabs, light layout) before reporting it; a layout fault found there is fixed in the renderer, not worked around in one plan.
 
 ## 6. Stop for approval
 
