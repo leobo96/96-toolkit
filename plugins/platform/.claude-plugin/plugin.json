@@ -1,0 +1,14 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "platform",
+  "displayName": "96 Platform",
+  "version": "1.0.0",
+  "description": "Platform and release skills catalogue.",
+  "author": {
+    "name": "Leonardo Bonaventura"
+  },
+  "license": "MIT",
+  "skills": [
+    "./skills/"
+  ]
+}
