@@ -14,22 +14,22 @@ Skill, agent and rule text names capabilities, not one vendor's tools. Each harn
 | `standard` model | Integration work, per-task review | `sonnet` | unmapped |
 | `strong` model | Architecture, whole-branch review | `opus` | unmapped |
 
-The Claude Code column is carried in the `leo-ctpo` agent prompt (always loaded when it is the default agent) and in `plugins/leo-registry/skills/leo-registry-repo-concepts/references/harness-mapping.md`, so Claude still sees the explicit tool and model names.
+The Claude Code column is carried in the `ctpo` agent prompt (always loaded when it is the default agent) and in `plugins/registry/skills/registry-repo-concepts/references/harness-mapping.md`, so Claude still sees the explicit tool and model names.
 
 ## Overriding the names per repo
 
-The names are also optional vocabulary keys (`Ask-user tool`, `Cheap model`, `Standard model`, `Strong model`, listed under "Optional keys" in the concept table). Define one in the repo's `AGENTS.md` `## Orchestrator` and the `leo-ctpo` agent uses it in place of the default name. Unset, the Claude Code names above apply. Setup and the session warning never require them.
+The names are also optional vocabulary keys (`Ask-user tool`, `Cheap model`, `Standard model`, `Strong model`, listed under "Optional keys" in the concept table). Define one in the repo's `AGENTS.md` `## Orchestrator` and the `ctpo` agent uses it in place of the default name. Unset, the Claude Code names above apply. Setup and the session warning never require them.
 
 ## Adding a harness
 
 1. Add a column to the table above and fill in each row; leave `unmapped` where the harness has no equivalent.
 2. Provide the mapping to the agent the way that harness loads standing instructions (its instructions file or session hook).
-3. Hooks are a separate seam: see `plugins/leo-infra-guard/hooks/leo-guard-contract.md`.
+3. Hooks are a separate seam: see `plugins/guard/hooks/guard-contract.md`.
 
 ## Install paths
 
-- **Claude Code:** `.claude-plugin/marketplace.json` and `claude plugin install <name>@leo-agent-plugins`; hooks come from each plugin's `hooks/hooks.settings.json`.
-- **Anything else:** discover capabilities through `leo-index.json` / `scripts/leo.py` (see README), then read the plain `SKILL.md` files it points at and the repo's `AGENTS.md` directly. Repo values resolve from `AGENTS.md`, then `CLAUDE.md`, then `.claude/repo-values.json` (`leo-lib.sh`, `scripts/setup`). The guards are not wired; `plugins/leo-infra-guard/hooks/leo-guard-contract.md` says what each needs.
+- **Claude Code:** `.claude-plugin/marketplace.json` and `claude plugin install <name>@96-toolkit`; hooks come from each plugin's `hooks/hooks.settings.json`.
+- **Anything else:** discover capabilities through `index.json` / `scripts/toolkit.py` (see README), then read the plain `SKILL.md` files it points at and the repo's `AGENTS.md` directly. Repo values resolve from `AGENTS.md`, then `CLAUDE.md`, then `.claude/repo-values.json` (`lib.sh`, `scripts/setup`). The guards are not wired; `plugins/guard/hooks/guard-contract.md` says what each needs.
 - **Hermes:** each plugin carries an Agent Plugins v1 `plugin.json` at its root (`ARCHITECTURE.md`, Decision 3); `tests/cases/07` keeps its name and version in step with the Claude manifest. No Hermes install has been tested.
 
 ## Permanent exceptions
@@ -39,26 +39,9 @@ Files that legitimately name the Claude names are listed in `tests/allowlist-cla
 
 ---
 
-## Plugin: `leo-infra-administration`
+## Plugin: `admin`
 
-**19 skill(s):**
+**2 skill(s):**
 
-- [`leo-add-rule`](skills/leo-add-rule/)
-- [`leo-add-skills-to-organization`](skills/leo-add-skills-to-organization/)
-- [`leo-backport`](skills/leo-backport/)
-- [`leo-create-tracker-issue`](skills/leo-create-tracker-issue/)
-- [`leo-curate-wiki`](skills/leo-curate-wiki/)
-- [`leo-extract-components`](skills/leo-extract-components/)
-- [`leo-find-enforcement-opportunities`](skills/leo-find-enforcement-opportunities/)
-- [`leo-hotfix`](skills/leo-hotfix/)
-- [`leo-init-product`](skills/leo-init-product/)
-- [`leo-preferences`](skills/leo-preferences/)
-- [`leo-promote`](skills/leo-promote/)
-- [`leo-retarget-branch`](skills/leo-retarget-branch/)
-- [`leo-session-prompt-audit`](skills/leo-session-prompt-audit/)
-- [`leo-ship`](skills/leo-ship/)
-- [`leo-triage-dependabot`](skills/leo-triage-dependabot/)
-- [`leo-triage-inbox`](skills/leo-triage-inbox/)
-- [`leo-triage-pr-comments`](skills/leo-triage-pr-comments/)
-- [`leo-triage-sentry-nonprod`](skills/leo-triage-sentry-nonprod/)
-- [`leo-triage-sentry-prod`](skills/leo-triage-sentry-prod/)
+- [`curate-wiki`](skills/curate-wiki.md)
+- [`preferences`](skills/preferences.md)

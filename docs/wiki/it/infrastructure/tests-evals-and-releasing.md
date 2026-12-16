@@ -4,16 +4,16 @@
 
 # Settings installer
 
-plugins cannot ship permissions, model or theme. `python3 scripts/setup/leo-install-settings.py [--target PATH] [--dry-run]` sets only the leaf keys in `scripts/setup/settings/leo-settings.template.json` (default `~/.claude/settings.json`), backs the file up before a change, writes atomically, writes nothing on a no-op or dry run, and refuses unparsable JSON, and follows a symlinked target so the link stays a link.
-  `agent: leo-manager-entry:leo-manager-entry` makes the tech lead the default agent of every session (the `leo-manager-entry` plugin must be installed at user scope). `permissions.defaultMode: auto` is a permission posture and `model`/`theme`/`editorMode` overwrite per-machine choices, so run the installer with `--dry-run` first.
+plugins cannot ship permissions, model or theme. `python3 scripts/setup/install-settings.py [--target PATH] [--dry-run]` sets only the leaf keys in `scripts/setup/settings/settings.template.json` (default `~/.claude/settings.json`), backs the file up before a change, writes atomically, writes nothing on a no-op or dry run, and refuses unparsable JSON, and follows a symlinked target so the link stays a link.
+  `agent: manager-entry:manager-entry` makes the tech lead the default agent of every session (the `manager-entry` plugin must be installed at user scope). `permissions.defaultMode: auto` is a permission posture and `model`/`theme`/`editorMode` overwrite per-machine choices, so run the installer with `--dry-run` first.
   Installer backups (`settings.json.bak-<ts>`) are full copies and can contain env secrets from the original file, so delete old ones.
 
 
 ---
 
-## Plugin: `leo-infra-administration`
+## Plugin: `admin`
 
 **2 skill(s):**
 
-- [`leo-curate-wiki`](skills/leo-curate-wiki.md)
-- [`leo-preferences`](skills/leo-preferences.md)
+- [`curate-wiki`](skills/curate-wiki.md)
+- [`preferences`](skills/preferences.md)
