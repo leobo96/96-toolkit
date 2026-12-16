@@ -1,7 +1,7 @@
 ---
 name: leo-use-case-plan-my-cycle
 description: Use when listing assigned cycle issues (Todo/In Progress, all teams) and proposing a ranked plan. Ends with a Plan/Decisions HTML page for approval. Never implements.
-argument-hint: "[--team KEY] [--cycle active|next] [--publish]"
+argument-hint: "[--team KEY] [--cycle active|next] [--lang it|en] [--publish]"
 allowed-tools: ''
 user-invocable: false
 capabilities:
@@ -14,6 +14,10 @@ capabilities:
       type: string
       required: false
       description: active (default) or next
+    - name: --lang
+      type: string
+      required: false
+      description: Language of the plan page, it or en; default the user's language
     - name: --publish
       type: string
       required: false
