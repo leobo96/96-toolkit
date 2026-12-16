@@ -89,7 +89,7 @@ Deleted or emptied: `leo-orchestrator-review`, `leo-orchestrator-plan` (replaced
 | leo-orchestrator-playbook-steps | leo-ctpo-manager-playbook |
 | leo-orchestrator-sync-personal | leo-ctpo-manager-onboard |
 | leo-skill-policy-exec-refactor | leo-dev-ex-skill-policy-exec-refactor |
-| leo-repo-concepts | leo-constitution-repo-concepts |
+| leo-soft-skills-repo-concepts | leo-constitution |
 | leo-agent-behavior-rules | leo-constitution-agent-behavior-rules |
 | leo-engineer-roles | leo-constitution-engineer-roles |
 | leo-superpowers-stand-ins | leo-constitution-superpowers-stand-ins |

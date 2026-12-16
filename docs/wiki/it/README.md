@@ -1,22 +1,40 @@
-# leo-agent-plugins
+# Wiki index
 
-questo wiki descrive i sedici plugin di leo-agent-plugins, il modello organizzativo a ruoli e i domini che li gestiscono
+The wiki explains the repository: its plugins, skills, agents, and how they fit together. Start with the concept pages, then browse domains and infrastructure.
 
-```mermaid
-flowchart LR
-    wiki[("Wiki IT")] --> concetti[("Concetti")]
-    wiki --> domini[("Domini")]
-    wiki --> infrastruttura[("Infrastruttura")]
-    concetti --> org["Modello organizzativo"]
-    concetti --> voc["Vocabolario del repo"]
-    domini --> tl["Tech lead e smistamento"]
-    domini --> pt["Team di prodotto"]
-    infrastruttura --> gh["Hook di guardia"]
-    infrastruttura --> setup["Setup e prerequisiti"]
-```
+## First three pages
 
-- i sedici plugin fanno lavorare un agente di programmazione come una piccola software house
-- il tech lead dimensiona e smista ogni modifica, poi il team di prodotto la costruisce
-- i verificatori indipendenti approvano il rilascio prima che il codice vada in produzione
-- ogni skill parla per concetti e ogni repo fornisce i propri valori
-- gli hook bloccano gli errori troppo costosi per affidarli alla memoria
+- **Layout** — `concepts/layout.md`
+- **How The Repo Evolved** — `concepts/how-the-repo-evolved.md`
+- **Skills By Intent** — `concepts/skills-by-intent.md`
+
+## Complete reading order
+
+
+### Concepts
+
+- [Layout](concepts/layout.md)
+- [How The Repo Evolved](concepts/how-the-repo-evolved.md)
+- [Skills By Intent](concepts/skills-by-intent.md)
+- [Skills](concepts/skills.md)
+- [Visual Design](concepts/visual-design.md)
+
+### Domains
+
+- [Tech Lead And Routing](domains/tech-lead-and-routing.md)
+- [Product Team](domains/product-team.md)
+- [Platform And Release](domains/platform-and-release.md)
+- [Product Ops](domains/product-ops.md)
+- [Quality And Security](domains/quality-and-security.md)
+- [Devex](domains/devex.md)
+
+### Infrastructure
+
+- [Guard Hooks](infrastructure/guard-hooks.md)
+- [Lint And Enforcement](infrastructure/lint-and-enforcement.md)
+- [Setup And Prerequisites](infrastructure/setup-and-prerequisites.md)
+- [Tests Evals And Releasing](infrastructure/tests-evals-and-releasing.md)
+
+--
+
+Wiki language: it

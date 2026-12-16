@@ -1,20 +1,15 @@
-# Tests, evals and releasing
-
-Un solo comando è l'unico gate: controlla frontmatter, manifest, hook, vocabolario, documenti, regole di lint e ogni eval di competenza. Una release aggiorna la versione in tre punti e aggiunge una voce al changelog.
-
 ```mermaid
-flowchart TD
-    SUITE["bash tests/run.sh"] --> CASES["Un file per sezione da tests/cases/"]
-    CASES --> FRONT["Frontmatter e manifest"]
-    CASES --> RINOM["Ridenominazioni applicate"]
-    CASES --> MERCATO["Mercato e manifest sincroni"]
-    CASES --> SKILL["Ogni competenza nell'indice"]
-    CASES --> HOME["Una casa per regola core"]
-    CASES --> EVALS["Ogni eval di competenza passa"]
-    EVALS --> PASS["Suite passa: si può fare push"]
+flowchart TB
+    A["Tests Evals And Releasing"]:::main
+    B["Raw source: settings.md"]:::support
+    A --> B
+
+    classDef main fill:#e3f2fd,stroke:#1565c0,stroke-width:2px
+    classDef support fill:#fff3e0,stroke:#ef6c00,stroke-width:2px
 ```
 
-- i plugin sono testo, quindi la maggior parte dei bug sono bug di testo: una descrizione che non scatta mai, un riferimento che punta al nulla, due file che discordano, un manifest fuori passo
-- evals controllano l'altra metà: che una competenza si carichi quando deve, e resti silenziosa quando non deve
-- ogni competenza ha il suo script eval nella cartella `eval/`; controlla frontmatter, riferimenti e sintassi degli script, più un test di comportamento quando la competenza ha script
-- una release: aggiorna la versione in `.claude-plugin/plugin.json`, nel `plugin.json` di root e in `.claude-plugin/marketplace.json`; aggiunge una voce a `CHANGELOG.md`; esegue la suite, committa e pusha
+# Settings installer
+
+plugins cannot ship permissions, model or theme. `python3 scripts/setup/leo-install-settings.py [--target PATH] [--dry-run]` sets only the leaf keys in `scripts/setup/settings/leo-settings.template.json` (default `~/.claude/settings.json`), backs the file up before a change, writes atomically, writes nothing on a no-op or dry run, and refuses unparsable JSON, and follows a symlinked target so the link stays a link.
+  `agent: leo-manager-entry:leo-manager-entry` makes the tech lead the default agent of every session (the `leo-manager-entry` plugin must be installed at user scope). `permissions.defaultMode: auto` is a permission posture and `model`/`theme`/`editorMode` overwrite per-machine choices, so run the installer with `--dry-run` first.
+  Installer backups (`settings.json.bak-<ts>`) are full copies and can contain env secrets from the original file, so delete old ones.
