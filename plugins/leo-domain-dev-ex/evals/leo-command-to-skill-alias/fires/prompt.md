@@ -4,4 +4,4 @@ allowed_tools: [Read, Glob, Grep, Skill]
 tags: [trigger]
 ---
 
-convert the /leo-ship user command into a skill with an alias command
+convert the /ship user command into a skill with an alias command

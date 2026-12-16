@@ -4,7 +4,7 @@ leo-registry	leo-registry-repo-concepts	what does the Base branch key mean in th
 leo-manager-entry	leo-assign-issue	there are 5 issues from the tracker, size them and decide which role owns each	what does HTTP 418 mean?
 leo-dev-ex	leo-domain-dev-ex-add-skills-to-organization	i wrote a new skill, which plugin and role agent should own it?	write a haiku about the sea
 leo-dev-ex	leo-analytics-tracking-audit	audit whether the tracking events for our signup flow actually work and reconcile	what is the boiling point of water at altitude?
-leo-dev-ex	leo-command-to-skill-alias	convert the /leo-ship user command into a skill with an alias command	explain what a closure is in JavaScript
+leo-dev-ex	leo-command-to-skill-alias	convert the /ship user command into a skill with an alias command	explain what a closure is in JavaScript
 leo-dev-ex	leo-domain-dev-ex-find-enforcement-opportunities	which of our skill rules could be enforced by a Grit lint rule or a post-edit hook?	translate good morning into Italian
 leo-dev-ex	leo-monorepo-health-check	run a monorepo health check: typecheck, lockfile conflicts, workspace exports	give me a recipe for pancakes
 leo-dev-ex	leo-domain-dev-ex-declutter-cleanup	audit this repo for clutter and hygiene problems and propose cleanup batches	what year did the Berlin Wall fall?

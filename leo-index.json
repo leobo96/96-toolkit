@@ -817,8 +817,8 @@
       "plugin": "leo-infra-administration",
       "module_kind": "library",
       "target": "leo-curate-wiki",
-      "target_kind": "command",
-      "target_path": "plugins/leo-infra-administration/commands/leo-curate-wiki/SKILL.md",
+      "target_kind": "skill",
+      "target_path": "plugins/leo-infra-administration/skills/leo-curate-wiki/SKILL.md",
       "need": "optional"
     },
     {
@@ -1122,7 +1122,7 @@
     },
     {
       "name": "leo-rebuild-wiki",
-      "description": "Use when rebuilding the entire wiki from scratch: rewrite every page from raw sources and agent files, then rebuild the viewer index.html so the wiki opens from disk.",
+      "description": "Use when rebuilding wiki pages from raw sources: reorganize raw source content into organized wiki pages with plugin navigation sections, keeping wiki structure (folders, index.html, JS assets).",
       "plugin": "leo-domain-documentation",
       "kind": "skill",
       "path": "plugins/leo-domain-documentation/skills/leo-rebuild-wiki/SKILL.md"
@@ -1681,67 +1681,11 @@
       "path": "plugins/leo-infra-adapters/skills/leo-adapters-vocabulary/SKILL.md"
     },
     {
-      "name": "leo-add-rule",
-      "description": "Use when adding one rule bullet to a skill, or turning PR review comments into rules — alias for the add-one-rule mode of the `leo-domain-dev-ex-add-skills-to-organization` skill; see that skill for full rules, steps and output.",
-      "plugin": "leo-infra-administration",
-      "kind": "skill",
-      "path": "plugins/leo-infra-administration/skills/leo-add-rule/SKILL.md"
-    },
-    {
-      "name": "leo-add-skills-to-organization",
-      "description": "Use when new knowledge enters the organization — placing skills in their owning plugin and agents, folding a rule corpus, or extracting from an external package — alias for the `leo-domain-dev-ex-add-skills-to-organization` skill; see that skill for full rules, steps and output.",
-      "plugin": "leo-infra-administration",
-      "kind": "skill",
-      "path": "plugins/leo-infra-administration/skills/leo-add-skills-to-organization/SKILL.md"
-    },
-    {
-      "name": "leo-backport",
-      "description": "Use when the base branch must be merged back into the integration branch — alias for the `leo-backport` skill; see that skill for full rules, steps and output.",
-      "plugin": "leo-infra-administration",
-      "kind": "skill",
-      "path": "plugins/leo-infra-administration/skills/leo-backport/SKILL.md"
-    },
-    {
-      "name": "leo-create-tracker-issue",
-      "description": "Use when authoring a tracker issue in two parts (engineer view, then agent context) — the `leo-create-tracker-issue` skill in `leo-domain-product-research`; see that skill for full rules, steps and output.",
-      "plugin": "leo-infra-administration",
-      "kind": "skill",
-      "path": "plugins/leo-infra-administration/skills/leo-create-tracker-issue/SKILL.md"
-    },
-    {
       "name": "leo-curate-wiki",
-      "description": "Use when asked to curate or refresh a repo's LLM wiki from its raw sources — alias for the `leo-curate-wiki` skill; see that skill for full rules, steps and output.",
+      "description": "Use when asked to curate or refresh a repo's LLM wiki from its raw sources.",
       "plugin": "leo-infra-administration",
       "kind": "skill",
       "path": "plugins/leo-infra-administration/skills/leo-curate-wiki/SKILL.md"
-    },
-    {
-      "name": "leo-extract-components",
-      "description": "Use when extracting reusable components or leo-ui-designer tokens from an app codebase — alias for the `leo-product-eng-extract-components` skill; see that skill for full rules, steps and output.",
-      "plugin": "leo-infra-administration",
-      "kind": "skill",
-      "path": "plugins/leo-infra-administration/skills/leo-extract-components/SKILL.md"
-    },
-    {
-      "name": "leo-find-enforcement-opportunities",
-      "description": "Use when looking for skill rules that a Grit lint rule or a post-edit hook could enforce — alias for the `leo-domain-dev-ex-find-enforcement-opportunities` skill; see that skill for full rules, steps and output.",
-      "plugin": "leo-infra-administration",
-      "kind": "skill",
-      "path": "plugins/leo-infra-administration/skills/leo-find-enforcement-opportunities/SKILL.md"
-    },
-    {
-      "name": "leo-hotfix",
-      "description": "Use when a fix must reach production without waiting for the next integration-to-base promotion — alias for the `leo-hotfix` skill; see that skill for full rules, steps and output.",
-      "plugin": "leo-infra-administration",
-      "kind": "skill",
-      "path": "plugins/leo-infra-administration/skills/leo-hotfix/SKILL.md"
-    },
-    {
-      "name": "leo-init-product",
-      "description": "Use when initializing or updating a project's PRODUCT.md context layer — the `leo-init-product-context` skill in `leo-domain-product-research`; see that skill for full rules, steps and output.",
-      "plugin": "leo-infra-administration",
-      "kind": "skill",
-      "path": "plugins/leo-infra-administration/skills/leo-init-product/SKILL.md"
     },
     {
       "name": "leo-preferences",
@@ -1751,67 +1695,18 @@
       "path": "plugins/leo-infra-administration/skills/leo-preferences/SKILL.md"
     },
     {
-      "name": "leo-promote",
-      "description": "Use when opening or updating a promotion draft PR between long-lived branches — alias for the `leo-promote` skill; see that skill for full rules, steps and output.",
+      "name": "add-rule",
+      "description": "Use when adding one rule bullet to a skill, or turning PR review comments into rules — alias for the add-one-rule mode of the `leo-domain-dev-ex-add-skills-to-organization` skill; see that skill for full rules, steps and output.",
       "plugin": "leo-infra-administration",
-      "kind": "skill",
-      "path": "plugins/leo-infra-administration/skills/leo-promote/SKILL.md"
+      "kind": "command",
+      "path": "plugins/leo-infra-administration/commands/add-rule/SKILL.md"
     },
     {
-      "name": "leo-retarget-branch",
-      "description": "Use when a PR is CONFLICTING and must be rebased, or when a feature branch and its PR must move to another base — alias for the `leo-retarget-branch` skill; see that skill for full rules, steps and output.",
+      "name": "add-skills-to-organization",
+      "description": "Use when new knowledge enters the organization — placing skills in their owning plugin and agents, folding a rule corpus, or extracting from an external package — alias for the `leo-domain-dev-ex-add-skills-to-organization` skill; see that skill for full rules, steps and output.",
       "plugin": "leo-infra-administration",
-      "kind": "skill",
-      "path": "plugins/leo-infra-administration/skills/leo-retarget-branch/SKILL.md"
-    },
-    {
-      "name": "leo-session-prompt-audit",
-      "description": "Use when auditing session prompts — alias for the `leo-domain-dev-ex-session-prompt-audit` skill; see that skill for full rules, steps and output.",
-      "plugin": "leo-infra-administration",
-      "kind": "skill",
-      "path": "plugins/leo-infra-administration/skills/leo-session-prompt-audit/SKILL.md"
-    },
-    {
-      "name": "leo-ship",
-      "description": "Use when asked to ship or merge and clean up a PR — alias for the `leo-ship` skill; see that skill for full rules, steps and output.",
-      "plugin": "leo-infra-administration",
-      "kind": "skill",
-      "path": "plugins/leo-infra-administration/skills/leo-ship/SKILL.md"
-    },
-    {
-      "name": "leo-triage-dependabot",
-      "description": "Use when asked to triage open Dependabot PRs, giving one verdict per PR — alias for the `leo-use-case-triage-dependabot` skill; see that skill for full rules, steps and output.",
-      "plugin": "leo-infra-administration",
-      "kind": "skill",
-      "path": "plugins/leo-infra-administration/skills/leo-triage-dependabot/SKILL.md"
-    },
-    {
-      "name": "leo-triage-inbox",
-      "description": "Use when running the `leo-use-case-triage-inbox` skill by command. Alias for that skill — see it for full rules, steps and output.",
-      "plugin": "leo-infra-administration",
-      "kind": "skill",
-      "path": "plugins/leo-infra-administration/skills/leo-triage-inbox/SKILL.md"
-    },
-    {
-      "name": "leo-triage-pr-comments",
-      "description": "Use when running the `leo-use-case-triage-pr-comments` skill by command. Alias for that skill — see it for full rules, steps and output.",
-      "plugin": "leo-infra-administration",
-      "kind": "skill",
-      "path": "plugins/leo-infra-administration/skills/leo-triage-pr-comments/SKILL.md"
-    },
-    {
-      "name": "leo-triage-sentry-nonprod",
-      "description": "Use when listing and triaging unresolved NON-PROD error-monitoring issues. Alias for the `leo-use-case-nonprod-error-triage` skill — see that skill for full rules, steps and output.",
-      "plugin": "leo-infra-administration",
-      "kind": "skill",
-      "path": "plugins/leo-infra-administration/skills/leo-triage-sentry-nonprod/SKILL.md"
-    },
-    {
-      "name": "leo-triage-sentry-prod",
-      "description": "Use when triaging unresolved PROD error-monitoring issues. Alias for the `leo-use-case-prod-error-triage` skill — see that skill for full rules, steps and output.",
-      "plugin": "leo-infra-administration",
-      "kind": "skill",
-      "path": "plugins/leo-infra-administration/skills/leo-triage-sentry-prod/SKILL.md"
+      "kind": "command",
+      "path": "plugins/leo-infra-administration/commands/add-skills-to-organization/SKILL.md"
     },
     {
       "name": "auq",
@@ -1821,144 +1716,53 @@
       "path": "plugins/leo-infra-administration/commands/auq/SKILL.md"
     },
     {
-      "name": "leo-add-rule",
-      "description": "Use when adding one rule bullet to a skill, or turning PR review comments into rules — alias for the add-one-rule mode of the `leo-domain-dev-ex-add-skills-to-organization` skill; see that skill for full rules, steps and output.",
-      "plugin": "leo-infra-administration",
-      "kind": "command",
-      "path": "plugins/leo-infra-administration/commands/leo-add-rule/SKILL.md"
-    },
-    {
-      "name": "leo-add-skills-to-organization",
-      "description": "Use when new knowledge enters the organization — placing skills in their owning plugin and agents, folding a rule corpus, or extracting from an external package — alias for the `leo-domain-dev-ex-add-skills-to-organization` skill; see that skill for full rules, steps and output.",
-      "plugin": "leo-infra-administration",
-      "kind": "command",
-      "path": "plugins/leo-infra-administration/commands/leo-add-skills-to-organization/SKILL.md"
-    },
-    {
-      "name": "leo-backport",
+      "name": "backport",
       "description": "Use when the base branch must be merged back into the integration branch — alias for the `leo-backport` skill; see that skill for full rules, steps and output.",
       "plugin": "leo-infra-administration",
       "kind": "command",
-      "path": "plugins/leo-infra-administration/commands/leo-backport/SKILL.md"
+      "path": "plugins/leo-infra-administration/commands/backport/SKILL.md"
     },
     {
-      "name": "leo-create-tracker-issue",
+      "name": "create-tracker-issue",
       "description": "Use when authoring a tracker issue in two parts (engineer view, then agent context) — the `leo-create-tracker-issue` skill in `leo-domain-product-research`; see that skill for full rules, steps and output.",
       "plugin": "leo-infra-administration",
       "kind": "command",
-      "path": "plugins/leo-infra-administration/commands/leo-create-tracker-issue/SKILL.md"
+      "path": "plugins/leo-infra-administration/commands/create-tracker-issue/SKILL.md"
     },
     {
-      "name": "leo-curate-wiki",
+      "name": "curate-wiki",
       "description": "Use when asked to curate or refresh a repo's LLM wiki from its raw sources — alias for the `leo-curate-wiki` skill; see that skill for full rules, steps and output.",
       "plugin": "leo-infra-administration",
       "kind": "command",
-      "path": "plugins/leo-infra-administration/commands/leo-curate-wiki/SKILL.md"
+      "path": "plugins/leo-infra-administration/commands/curate-wiki/SKILL.md"
     },
     {
-      "name": "leo-extract-components",
+      "name": "extract-components",
       "description": "Use when extracting reusable components or leo-ui-designer tokens from an app codebase — alias for the `leo-product-eng-extract-components` skill; see that skill for full rules, steps and output.",
       "plugin": "leo-infra-administration",
       "kind": "command",
-      "path": "plugins/leo-infra-administration/commands/leo-extract-components/SKILL.md"
+      "path": "plugins/leo-infra-administration/commands/extract-components/SKILL.md"
     },
     {
-      "name": "leo-find-enforcement-opportunities",
+      "name": "find-enforcement-opportunities",
       "description": "Use when looking for skill rules that a Grit lint rule or a post-edit hook could enforce — alias for the `leo-domain-dev-ex-find-enforcement-opportunities` skill; see that skill for full rules, steps and output.",
       "plugin": "leo-infra-administration",
       "kind": "command",
-      "path": "plugins/leo-infra-administration/commands/leo-find-enforcement-opportunities/SKILL.md"
+      "path": "plugins/leo-infra-administration/commands/find-enforcement-opportunities/SKILL.md"
     },
     {
-      "name": "leo-hotfix",
+      "name": "hotfix",
       "description": "Use when a fix must reach production without waiting for the next integration-to-base promotion — alias for the `leo-hotfix` skill; see that skill for full rules, steps and output.",
       "plugin": "leo-infra-administration",
       "kind": "command",
-      "path": "plugins/leo-infra-administration/commands/leo-hotfix/SKILL.md"
+      "path": "plugins/leo-infra-administration/commands/hotfix/SKILL.md"
     },
     {
-      "name": "leo-init-product",
+      "name": "init-product",
       "description": "Use when initializing or updating a project's PRODUCT.md context layer — the `leo-init-product-context` skill in `leo-domain-product-research`; see that skill for full rules, steps and output.",
       "plugin": "leo-infra-administration",
       "kind": "command",
-      "path": "plugins/leo-infra-administration/commands/leo-init-product/SKILL.md"
-    },
-    {
-      "name": "leo-plan-my-cycle",
-      "description": "Use when running the `leo-use-case-plan-my-cycle` skill by command. Alias for that skill — see it for full rules, steps and output.",
-      "plugin": "leo-infra-administration",
-      "kind": "command",
-      "path": "plugins/leo-infra-administration/commands/leo-plan-my-cycle/SKILL.md"
-    },
-    {
-      "name": "leo-promote",
-      "description": "Use when opening or updating a promotion draft PR between long-lived branches — alias for the `leo-promote` skill; see that skill for full rules, steps and output.",
-      "plugin": "leo-infra-administration",
-      "kind": "command",
-      "path": "plugins/leo-infra-administration/commands/leo-promote/SKILL.md"
-    },
-    {
-      "name": "leo-retarget-branch",
-      "description": "Use when a PR is CONFLICTING and must be rebased, or when a feature branch and its PR must move to another base — alias for the `leo-retarget-branch` skill; see that skill for full rules, steps and output.",
-      "plugin": "leo-infra-administration",
-      "kind": "command",
-      "path": "plugins/leo-infra-administration/commands/leo-retarget-branch/SKILL.md"
-    },
-    {
-      "name": "leo-session-prompt-audit",
-      "description": "Use when auditing session prompts — alias for the `leo-domain-dev-ex-session-prompt-audit` skill; see that skill for full rules, steps and output.",
-      "plugin": "leo-infra-administration",
-      "kind": "command",
-      "path": "plugins/leo-infra-administration/commands/leo-session-prompt-audit/SKILL.md"
-    },
-    {
-      "name": "leo-ship",
-      "description": "Use when asked to ship or merge and clean up a PR — alias for the `leo-ship` skill; see that skill for full rules, steps and output.",
-      "plugin": "leo-infra-administration",
-      "kind": "command",
-      "path": "plugins/leo-infra-administration/commands/leo-ship/SKILL.md"
-    },
-    {
-      "name": "leo-triage-dependabot",
-      "description": "Use when asked to triage open Dependabot PRs, giving one verdict per PR — alias for the `leo-use-case-triage-dependabot` skill; see that skill for full rules, steps and output.",
-      "plugin": "leo-infra-administration",
-      "kind": "command",
-      "path": "plugins/leo-infra-administration/commands/leo-triage-dependabot/SKILL.md"
-    },
-    {
-      "name": "leo-triage-inbox",
-      "description": "Use when running the `leo-use-case-triage-inbox` skill by command. Alias for that skill — see it for full rules, steps and output.",
-      "plugin": "leo-infra-administration",
-      "kind": "command",
-      "path": "plugins/leo-infra-administration/commands/leo-triage-inbox/SKILL.md"
-    },
-    {
-      "name": "leo-triage-pr-comments",
-      "description": "Use when running the `leo-use-case-triage-pr-comments` skill by command. Alias for that skill — see it for full rules, steps and output.",
-      "plugin": "leo-infra-administration",
-      "kind": "command",
-      "path": "plugins/leo-infra-administration/commands/leo-triage-pr-comments/SKILL.md"
-    },
-    {
-      "name": "leo-triage-sentry-nonprod",
-      "description": "Use when listing and triaging unresolved NON-PROD error-monitoring issues. Alias for the `leo-use-case-nonprod-error-triage` skill — see that skill for full rules, steps and output.",
-      "plugin": "leo-infra-administration",
-      "kind": "command",
-      "path": "plugins/leo-infra-administration/commands/leo-triage-sentry-nonprod/SKILL.md"
-    },
-    {
-      "name": "leo-triage-sentry-prod",
-      "description": "Use when triaging unresolved PROD error-monitoring issues. Alias for the `leo-use-case-prod-error-triage` skill — see that skill for full rules, steps and output.",
-      "plugin": "leo-infra-administration",
-      "kind": "command",
-      "path": "plugins/leo-infra-administration/commands/leo-triage-sentry-prod/SKILL.md"
-    },
-    {
-      "name": "leo-whats-next",
-      "description": "Use when asked what is next, where things stand, or for a progress bar (\"pb\") — alias for the `leo-whats-next` skill; see that skill for full rules, steps and output.",
-      "plugin": "leo-infra-administration",
-      "kind": "command",
-      "path": "plugins/leo-infra-administration/commands/leo-whats-next/SKILL.md"
+      "path": "plugins/leo-infra-administration/commands/init-product/SKILL.md"
     },
     {
       "name": "main",
@@ -1966,6 +1770,83 @@
       "plugin": "leo-infra-administration",
       "kind": "command",
       "path": "plugins/leo-infra-administration/commands/main/SKILL.md"
+    },
+    {
+      "name": "plan-my-cycle",
+      "description": "Use when running the `leo-use-case-plan-my-cycle` skill by command (plan the current cycle, page in the user's language). Alias for that skill. See the skill for full rules, steps and output.",
+      "plugin": "leo-infra-administration",
+      "kind": "command",
+      "path": "plugins/leo-infra-administration/commands/plan-my-cycle/SKILL.md"
+    },
+    {
+      "name": "promote",
+      "description": "Use when opening or updating a promotion draft PR between long-lived branches — alias for the `leo-promote` skill; see that skill for full rules, steps and output.",
+      "plugin": "leo-infra-administration",
+      "kind": "command",
+      "path": "plugins/leo-infra-administration/commands/promote/SKILL.md"
+    },
+    {
+      "name": "retarget-branch",
+      "description": "Use when a PR is CONFLICTING and must be rebased, or when a feature branch and its PR must move to another base — alias for the `leo-retarget-branch` skill; see that skill for full rules, steps and output.",
+      "plugin": "leo-infra-administration",
+      "kind": "command",
+      "path": "plugins/leo-infra-administration/commands/retarget-branch/SKILL.md"
+    },
+    {
+      "name": "session-prompt-audit",
+      "description": "Use when auditing session prompts — alias for the `leo-domain-dev-ex-session-prompt-audit` skill; see that skill for full rules, steps and output.",
+      "plugin": "leo-infra-administration",
+      "kind": "command",
+      "path": "plugins/leo-infra-administration/commands/session-prompt-audit/SKILL.md"
+    },
+    {
+      "name": "ship",
+      "description": "Use when asked to ship or merge and clean up a PR — alias for the `leo-ship` skill; see that skill for full rules, steps and output.",
+      "plugin": "leo-infra-administration",
+      "kind": "command",
+      "path": "plugins/leo-infra-administration/commands/ship/SKILL.md"
+    },
+    {
+      "name": "triage-dependabot",
+      "description": "Use when asked to triage open Dependabot PRs, giving one verdict per PR — alias for the `leo-use-case-triage-dependabot` skill; see that skill for full rules, steps and output.",
+      "plugin": "leo-infra-administration",
+      "kind": "command",
+      "path": "plugins/leo-infra-administration/commands/triage-dependabot/SKILL.md"
+    },
+    {
+      "name": "triage-inbox",
+      "description": "Use when running the `leo-use-case-triage-inbox` skill by command. Alias for that skill — see it for full rules, steps and output.",
+      "plugin": "leo-infra-administration",
+      "kind": "command",
+      "path": "plugins/leo-infra-administration/commands/triage-inbox/SKILL.md"
+    },
+    {
+      "name": "triage-pr-comments",
+      "description": "Use when running the `leo-use-case-triage-pr-comments` skill by command. Alias for that skill — see it for full rules, steps and output.",
+      "plugin": "leo-infra-administration",
+      "kind": "command",
+      "path": "plugins/leo-infra-administration/commands/triage-pr-comments/SKILL.md"
+    },
+    {
+      "name": "triage-sentry-nonprod",
+      "description": "Use when listing and triaging unresolved NON-PROD error-monitoring issues. Alias for the `leo-use-case-nonprod-error-triage` skill — see that skill for full rules, steps and output.",
+      "plugin": "leo-infra-administration",
+      "kind": "command",
+      "path": "plugins/leo-infra-administration/commands/triage-sentry-nonprod/SKILL.md"
+    },
+    {
+      "name": "triage-sentry-prod",
+      "description": "Use when triaging unresolved PROD error-monitoring issues. Alias for the `leo-use-case-prod-error-triage` skill — see that skill for full rules, steps and output.",
+      "plugin": "leo-infra-administration",
+      "kind": "command",
+      "path": "plugins/leo-infra-administration/commands/triage-sentry-prod/SKILL.md"
+    },
+    {
+      "name": "whats-next",
+      "description": "Use when asked what is next, where things stand, or for a progress bar (\"pb\") — alias for the `leo-whats-next` skill; see that skill for full rules, steps and output.",
+      "plugin": "leo-infra-administration",
+      "kind": "command",
+      "path": "plugins/leo-infra-administration/commands/whats-next/SKILL.md"
     },
     {
       "name": "leo-port-analytics",

@@ -105,7 +105,6 @@ command	leo-write-handoff-note	leo-handoff	word
 
 command	leo-backport-to-staging	leo-backport	word
 
-skill	retarget-branch	leo-retarget-branch	word
 
 plugin	leo-core	leo-shared-core	word
 plugin	leo-commands	leo-admin-commands	word
