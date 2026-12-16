@@ -33,3 +33,7 @@ Deliver `tokens.css` with sections: Colour, Spacing, Type, Other (elevation, bor
 - Token names describe purpose, not appearance (`--critical` not `--red`)
 - Design decisions about which tokens exist and why are recorded in `DESIGN.md`; `tokens.css` holds values only
 - One word in code, contract and Figma for every name a screen uses
+
+## DESIGN.md gate
+
+Before work, run the `leo-design-md-model` gate: P0 means stop, never design on a guess. Your part: the frontmatter token groups. Tokens are fields, never comments, referenced as `{group.key}`; the sync and check commands exist. A deviation from a token or rule is a finding or a recorded decision, never a quiet change.

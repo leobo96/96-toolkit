@@ -33,3 +33,7 @@ Four rules decide which components a screen may use.
 ## Output shape
 
 Component-specific checks (e.g. MENU-01) and NewPart labelling checks.
+
+## DESIGN.md gate
+
+Before work, run the `leo-design-md-model` gate: P0 means stop, never design on a guess. Your part: `components`. Flag any component or value not in the file. A deviation from a token or rule is a finding or a recorded decision, never a quiet change.

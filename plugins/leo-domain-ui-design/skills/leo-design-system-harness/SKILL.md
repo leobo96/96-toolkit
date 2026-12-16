@@ -32,3 +32,7 @@ Runs on every pull request. Opens each screen headless at desktop and phone widt
 - Score = share of applicable checks that pass; non-applicable checks are skipped
 - A failed check names the rule, what broke, and where the rule lives
 - The screen ships only when every applicable check passes
+
+## DESIGN.md gate
+
+Before work, run the `leo-design-md-model` gate: P0 means stop, never design on a guess. Your part: the gate itself. Run `check_design_md.py` first; a P0 or P1 fails the harness before any browser check. A deviation from a token or rule is a finding or a recorded decision, never a quiet change.

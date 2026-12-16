@@ -97,6 +97,7 @@ set; say so instead of printing a delta across modes.
 
 ## 3. Cold passes before detailed judgement
 
+- **DESIGN.md pass.** Run the `leo-design-md-model` gate; P0 stops the review, P1/P2 join the report.
 - **Hero / cover / first task screen first, cold.** Judge the first
   screen (or cover plus first content slide) alone, at phone and desktop
   width for web: does it name the subject, the audience and the job, and

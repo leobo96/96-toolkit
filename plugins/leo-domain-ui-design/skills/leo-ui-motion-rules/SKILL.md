@@ -39,3 +39,7 @@ Deliver motion rules covering:
 - Never write CSS animation code or production code
 - Motion tokens reference design-system tokens where applicable
 - Respect `prefers-reduced-motion`
+
+## DESIGN.md gate
+
+Before work, run the `leo-design-md-model` gate: P0 means stop, never design on a guess. Your part: `motion` and the reduced-motion rule. Durations and easing are tokens. A deviation from a token or rule is a finding or a recorded decision, never a quiet change.

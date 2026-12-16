@@ -40,7 +40,7 @@ Out of scope: CSS, Tailwind classes, React components, production code, implemen
 
 ## Output shape
 
-Deliver a visual-design document with these sections, in order:
+Deliver `DESIGN.md` in the `leo-design-md-model` model (frontmatter tokens and rules, table-first body). Cover these dimensions; each maps to a model section (Surfaces to depth and components, Color to `colors`, Typography to `typography`, Layout to `spacing` and `responsive`, Hierarchy to `rules`, Edge cases and Icons to `components`):
 
 1. **Surfaces** — the named surface types and their elevation, background and border treatment.
 2. **Color** — palette, roles (primary, surface, inverse, feedback), contrast ratios and dark-mode mapping.
@@ -54,14 +54,12 @@ Deliver a visual-design document with these sections, in order:
 
 This skill writes visual-design documents only. It never edits application code. Never do both design and implementation in the same turn unless the user asks.
 
-## Design system initialization gate
+## DESIGN.md gate
 
-Before designing:
+Follow the `leo-design-md-model` model: write `DESIGN.md` in it and nowhere else.
 
-- **Check existence**: Verify `DESIGN.md` exists and is not a placeholder (`[DA COMPILARE]`).
-- **Check completeness**: Ensure token schema, component contracts, and harness checks are present.
-- **Close gaps**: If the system is missing or incomplete, close the gaps before any design work begins.
-- **Fail fast**: If the design system cannot be initialized, block the designer work.
+- **Before designing:** run its gate. A missing or placeholder file (P0) is built in the model first; an off-model file (P1/P2) is fixed or recorded before new work.
+- **After designing:** run it again. Zero P0/P1 findings is a precondition for handing `DESIGN.md` to review.
 
 ## Scoring system
 

@@ -37,3 +37,7 @@ Deliver a critique review report with:
 - Never write production code
 - Never produce the design you review
 - Assumes the design is wrong until proven right
+
+## DESIGN.md gate
+
+Before work, run the `leo-design-md-model` gate: P0 means stop, never design on a guess. Your part: the whole file and the screen. Run the gate as a cold pass, then score the screen against `rules`. A deviation from a token or rule is a finding or a recorded decision, never a quiet change.

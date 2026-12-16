@@ -129,3 +129,7 @@ reopen settled choices.
 - **Report** the mode per section, the material inventory (real / stand-in /
   absent), gate waivers with reasons, and what was not verified on a real
   render.
+
+## DESIGN.md gate
+
+Before work, run the `leo-design-md-model` gate: P0 means stop, never design on a guess. Your part: the `rules`, the sections table and the imagery rules. Page structure and imagery follow them; a page the file does not describe is a gap to record. A deviation from a token or rule is a finding or a recorded decision, never a quiet change.

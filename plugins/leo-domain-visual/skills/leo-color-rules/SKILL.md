@@ -94,3 +94,7 @@ When a task ends with modified colors, walk through them grouped by file: quote 
 - [references/contrast.md](references/contrast.md) — APCA and WCAG 2 in practice, repairing pairs via L, quick heuristics
 - [references/gamut-p3-tailwind.md](references/gamut-p3-tailwind.md) — sRGB/P3 boundaries, clamping, progressive enhancement, Tailwind v4 theming
 - [references/color-roles-and-strategy.md](references/color-roles-and-strategy.md) — adding or auditing color on an existing UI: roles, strategy, contrast checks
+
+## DESIGN.md gate
+
+Before work, run the `leo-design-md-model` gate: P0 means stop, never design on a guess. Your part: `colors` and the contrast table. Every colour comes from a token; a raw colour with no token is added to `DESIGN.md` first. A deviation from a token or rule is a finding or a recorded decision, never a quiet change.

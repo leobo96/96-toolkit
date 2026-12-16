@@ -216,6 +216,7 @@ Visual design shared by every surface, as a library: visual foundations (hierarc
 
 - skill `leo-foundations-rules`
 - skill `leo-color-rules`
+- skill `leo-design-md-model`
 - skill `leo-typography-rules`
 - skill `leo-web-design-rules`
 - skill `leo-slide-design-rules`

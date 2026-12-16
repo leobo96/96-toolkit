@@ -31,3 +31,7 @@ Contracts cannot say how components sit together, so the screen rules do. Every 
 
 - Every rule answer is a number, token, or named component — never a vague descriptor
 - Rules cover whole screens, not individual components
+
+## DESIGN.md gate
+
+Before work, run the `leo-design-md-model` gate: P0 means stop, never design on a guess. Your part: `rules` and `responsive`. Each rule is one `R-` id and one checkable sentence. A deviation from a token or rule is a finding or a recorded decision, never a quiet change.

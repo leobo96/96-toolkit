@@ -49,3 +49,7 @@ Prescriptive rules for text on the web. This skill is a router: load the full gu
 | Improving hierarchy inside an established world (assess, set roles, apply, verify) | `references/type-system-method.md` |
 
 The project's own type tokens come first; these references fill the gaps they leave.
+
+## DESIGN.md gate
+
+Before work, run the `leo-design-md-model` gate: P0 means stop, never design on a guess. Your part: `typography` and the type rules (voice, size floors). Sizes, families and weights come from the scale. A deviation from a token or rule is a finding or a recorded decision, never a quiet change.

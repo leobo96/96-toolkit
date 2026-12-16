@@ -45,9 +45,9 @@ A refresh ui request changes how a surface looks or behaves for the person witho
 
 ## Pre-check: DESIGN.md exists
 
-Before any visual work, confirm `DESIGN.md` exists for the surface being changed:
+Before any visual work, run the `leo-design-md-model` gate on the surface's repo (exists, not a placeholder, follows the model):
 
-- **`DESIGN.md` exists** → proceed to sizing below. Use its tokens (color, typography, spacing, radius, motion) as the source of truth.
+- **`DESIGN.md` exists and the gate has no P0** → proceed to sizing below; report P1/P2 findings in the plan. Use its tokens (color, typography, spacing, radius, motion) as the source of truth.
 - **`DESIGN.md` does not exist** → route to **product** (`leo-agentic-manager-product`) to build one first: `leo-ui-designer` (design canvas → DESIGN.md tokens) → `leo-ui-designer-reviewer` (design canvas audit). Only after DESIGN.md exists does the refresh-ui flow continue.
 
 ## Sizing and routing

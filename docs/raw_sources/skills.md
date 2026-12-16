@@ -115,6 +115,7 @@ Agents (preloaded skills per agent are in each plugin's `agents/` folder): `leo-
 | `leo-copy-building` | leo-domain-copywriting | domain | Personal copy |
 | `leo-copy-reviewing` | leo-domain-copywriting | domain | Personal copy |
 | `leo-visual-design` | leo-domain-visual | domain | leo-visual-designer-builder / leo-visual-designer-reviewer |
+| `leo-design-md-model` | leo-domain-visual | domain | library (DESIGN.md model and compliance gate) |
 | `leo-eng-agent-soul` | leo-infra-souls | infra | leo-eng |
 | `leo-eng-reviewer-agent-soul` | leo-infra-souls | infra | leo-eng-reviewer |
 | `leo-pm-reviewer-agent-soul` | leo-infra-souls | infra | leo-pm-reviewer |

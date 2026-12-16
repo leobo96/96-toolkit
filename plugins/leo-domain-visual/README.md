@@ -23,6 +23,10 @@ design system) stays with the product team.
   legibility, pacing, speaker notes, facts-only lint. Absorbed the slide
   design references formerly vendored in the comms slides skill.
 
+- `leo-design-md-model` — the DESIGN.md model (frontmatter tokens and rules,
+  table-first body, generated tables) and the existence and compliance gate
+  every visual and UI skill runs for its own part.
+
 - `leo-visual-critique-review` — the shared visual critique base
   for every surface: modes (Persuade, Read, Experience, Operate) declared
   before scoring, cold passes, concept veto, detector taxonomy with
@@ -37,5 +41,5 @@ design system) stays with the product team.
 
 Consumers reach these through the registry knowledge aliases
 `visual-foundations`, `visual-color`, `visual-typography`, `web-design`,
-`slide-design`, `visual-review` and `design-context`. No agent is created without its
+`slide-design`, `visual-review`, `design-context` and `design-model`. No agent is created without its
 reviewer counterpart, and web or slide output is never self-scored.

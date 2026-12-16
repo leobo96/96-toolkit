@@ -55,3 +55,7 @@ Judgment for how a surface looks, as paired right and wrong decisions. This skil
 
 Use the project's own tokens and design system first; these references fill the gaps it does not decide. A choice the design system already made is not reopened here.
 - Fixing a screen's structure (reading order, grouping, rhythm, density, adaptation): `references/layout-method.md`.
+
+## DESIGN.md gate
+
+Before work, run the `leo-design-md-model` gate: P0 means stop, never design on a guess. Your part: `spacing`, `rounded`, `borders` and the depth rules. Spacing, radii, borders and elevation come from tokens; the flat and ledger rules hold. A deviation from a token or rule is a finding or a recorded decision, never a quiet change.

@@ -37,3 +37,7 @@ Deliver a prototype document with:
 - Never write production code
 - The prototype is a decision aid, not implementation
 - Reference design-system tokens for surfaces and components
+
+## DESIGN.md gate
+
+Before work, run the `leo-design-md-model` gate: P0 means stop, never design on a guess. Your part: tokens and components. Use token names, not raw values, in the prototype. A deviation from a token or rule is a finding or a recorded decision, never a quiet change.

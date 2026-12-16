@@ -252,6 +252,16 @@
       "need": "optional"
     },
     {
+      "alias": "design-model",
+      "type": "knowledge",
+      "plugin": "leo-domain-visual",
+      "module_kind": "library",
+      "target": "leo-design-md-model",
+      "target_kind": "skill",
+      "target_path": "plugins/leo-domain-visual/skills/leo-design-md-model/SKILL.md",
+      "need": "optional"
+    },
+    {
       "alias": "design-critique",
       "type": "knowledge",
       "plugin": "leo-domain-ui-design",
@@ -884,7 +894,7 @@
     },
     {
       "name": "leo-use-case-plan-my-cycle",
-      "description": "Use when listing assigned cycle issues (Todo/In Progress, all teams) and proposing a ranked plan. Ends with a Plan/Decisions HTML page for approval. Never implements.",
+      "description": "Use when listing assigned cycle issues (Todo/In Progress, all teams) and proposing a ranked plan. Ends with a Plan/Decisions HTML page for approval. Never implements; an approved plan is implemented with one umbrella PR per day.",
       "plugin": "leo-application",
       "kind": "skill",
       "path": "plugins/leo-application/skills/leo-use-case-plan-my-cycle/SKILL.md"
@@ -1574,6 +1584,13 @@
       "plugin": "leo-domain-visual",
       "kind": "skill",
       "path": "plugins/leo-domain-visual/skills/leo-color-rules/SKILL.md"
+    },
+    {
+      "name": "leo-design-md-model",
+      "description": "Use when a design or UI task needs the DESIGN.md model - to check that DESIGN.md exists and follows the model, to write or restructure one, or to verify a surface or stylesheet against its tokens and rules.",
+      "plugin": "leo-domain-visual",
+      "kind": "skill",
+      "path": "plugins/leo-domain-visual/skills/leo-design-md-model/SKILL.md"
     },
     {
       "name": "leo-foundations-rules",

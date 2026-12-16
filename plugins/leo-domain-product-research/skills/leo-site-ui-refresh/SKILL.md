@@ -83,7 +83,7 @@ preceding step completes.
 
 ## Procedure
 
-1. Read DESIGN.md and PRODUCT.md to confirm the creative direction is unchanged.
+1. Run the `leo-design-md-model` gate, then read DESIGN.md and PRODUCT.md to confirm the creative direction is unchanged.
 2. Inspect src/styles/tokens.css and src/styles/components.css to map tokens to
    implemented values.
 3. Inspect src/components/ for the surface being changed (Hero, About,

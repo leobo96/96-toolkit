@@ -80,9 +80,10 @@ This skill is the shared knowledge base for both the builder and reviewer agents
 - `leo-design-system-harness` — Headless browser checks at desktop and phone widths, scoring, failure output.
 - `leo-design-system-cmp-checks` — CMP-01 to CMP-04 enforcement.
 - `leo-design-system-triage` — Labelled new-part routing to triage.
+- `leo-design-md-model` (in `leo-domain-visual`) — the DESIGN.md model and its compliance gate, shared by every skill here.
 
 ## Rules
 
-- Before any design or review: confirm `DESIGN.md` exists and is not a placeholder (`[DA COMPILARE]`). If missing, close gaps first.
+- Before any design or review: run the `leo-design-md-model` gate (exists, not a placeholder, follows the model). P0 means close the gaps first.
 - Never write production code directly; emit design documents consumed through the tool adapter.
 - Design decisions about which tokens exist and why are recorded in `DESIGN.md`; `tokens.css` holds the values only.

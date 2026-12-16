@@ -23,6 +23,7 @@ The only place an alias is bound to a plugin. A plugin's text says "the `<alias>
 | `data-migration` | capability | `leo-infra-souls` | `leo-platform` | optional |
 | `designer` | capability | `leo-infra-souls` | `leo-ui-design-builder` | optional |
 | `design-context` | knowledge | `leo-domain-visual` | `leo-visual-design` | optional |
+| `design-model` | knowledge | `leo-domain-visual` | `leo-design-md-model` | optional |
 | `design-critique` | knowledge | `leo-domain-ui-design` | `leo-ui-critique-review` | optional |
 | `design-reviewer` | capability | `leo-infra-souls` | `leo-ui-design-reviewer` | optional |
 | `docs-policy` | capability | `leo-domain-documentation` | `leo-docs-governance` | optional |

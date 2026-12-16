@@ -33,3 +33,7 @@ One React component per contract in `src/components/`.
 - No `className` prop and no `style` prop on any component
 - Props list only the variants its contract has
 - One component per contract; each contract names its component and the checks that enforce it
+
+## DESIGN.md gate
+
+Before work, run the `leo-design-md-model` gate: P0 means stop, never design on a guess. Your part: `components`. Build only from its fields; one home per component. A deviation from a token or rule is a finding or a recorded decision, never a quiet change.
