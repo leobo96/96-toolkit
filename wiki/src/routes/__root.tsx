@@ -7,6 +7,7 @@ import {
   useLocation,
 } from '@tanstack/react-router'
 import { useEffect, useRef, useState } from 'react'
+import { Logo } from '../components/logo'
 import { Ast } from '../components/ui'
 import { basePath, counts } from '../lib/data'
 import { isLang, t, type Lang } from '../lib/i18n'
@@ -34,6 +35,15 @@ export const Route = createRootRoute({
         content:
           'A dev toolkit of AI plugins by Leonardo Bonaventura. Install what you need; some pieces are paid.',
       },
+      { property: 'og:title', content: '96 Toolkit* — wiki' },
+      {
+        property: 'og:description',
+        content:
+          'A dev toolkit of AI plugins by Leonardo Bonaventura. Install what you need; some pieces are paid.',
+      },
+      { property: 'og:type', content: 'website' },
+      { property: 'og:image', content: `${basePath()}/logo.svg` },
+      { name: 'twitter:card', content: 'summary' },
     ],
     links: [{ rel: 'icon', href: `${basePath()}/favicon.svg`, type: 'image/svg+xml' }],
   }),
@@ -142,8 +152,8 @@ function Root() {
       <body>
         <div className="wrap">
           <header className="site">
-            <Link className="brand" to="/$lang" params={{ lang }}>
-              96<Ast />
+            <Link className="brand" to="/$lang" params={{ lang }} aria-label="96 Toolkit — wiki home">
+              <Logo />
               <small>TOOLKIT · WIKI</small>
             </Link>
             <nav className="primary">
