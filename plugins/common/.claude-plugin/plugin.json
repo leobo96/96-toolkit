@@ -1,0 +1,14 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "common",
+  "displayName": "96 Common",
+  "version": "1.0.0",
+  "description": "Shared rules and conventions that apply to every plugin: agent behavior rules, engineer roles, impersonating a role, dev servers, feature map, what's next.",
+  "author": {
+    "name": "Leonardo Bonaventura"
+  },
+  "license": "MIT",
+  "skills": [
+    "./skills/"
+  ]
+}

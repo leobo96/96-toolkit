@@ -1,0 +1,31 @@
+name: use-case-prd-to-tracker-work
+kind: workflow
+description: "Turn a decided PRD into tracker milestones and issues."
+depends_on:
+  - skill: port-tracker
+    reason: "Creates tracker milestones and issues"
+steps:
+  - id: read-prd
+    skill: use-case-prd-to-tracker-work
+    inputs:
+      prd_page: "{{ inputs.prd_page }}"
+    outputs:
+      - features
+      - acceptance_criteria
+      - milestones
+    depends_on: []
+  - id: create-tracker-issues
+    skill: use-case-prd-to-tracker-work
+    inputs:
+      features: "{{ steps.read-prd.outputs.features }}"
+      acceptance_criteria: "{{ steps.read-prd.outputs.acceptance_criteria }}"
+      milestones: "{{ steps.read-prd.outputs.milestones }}"
+    outputs:
+      - tracker_issues
+      - tracker_links
+    depends_on:
+      - read-prd
+timeout: 1800
+retries: 2
+on_failure: escalate_to_user
+idempotency_key: "{{ workflow_id }}:prd-to-tracker-work"

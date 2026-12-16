@@ -1,0 +1,26 @@
+name: use-case-triage-dependabot
+kind: workflow
+description: "Triage open Dependabot PRs. One verdict per PR (READY, NEEDS-WORK or BLOCK) from manifest diff, pin leaks, hazard packages and CI by head SHA. Report-only."
+depends_on:
+  - skill: port-tracker
+    reason: "Reads tracker for Dependabot PR records"
+steps:
+  - id: pull-dependabot-prs
+    skill: use-case-triage-dependabot
+    inputs:
+      pr_numbers: "{{ inputs.pr_numbers }}"
+    outputs:
+      - dependabot_prs
+    depends_on: []
+  - id: assess-prs
+    skill: use-case-triage-dependabot
+    inputs:
+      dependabot_prs: "{{ steps.pull-dependabot-prs.outputs.dependabot_prs }}"
+    outputs:
+      - verdicts
+    depends_on:
+      - pull-dependabot-prs
+timeout: 1200
+retries: 2
+on_failure: escalate_to_user
+idempotency_key: "{{ workflow_id }}:triage-dependabot"

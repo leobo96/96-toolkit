@@ -1,0 +1,10 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "engineering",
+  "displayName": "96 Engineering",
+  "version": "1.0.0",
+  "description": "Engineering skills catalogue.",
+  "skills": [
+    "./skills/"
+  ]
+}

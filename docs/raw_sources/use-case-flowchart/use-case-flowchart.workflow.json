@@ -62,7 +62,7 @@
       "lane": "product-ideate",
       "col": 1,
       "type": "backend",
-      "label": "leo-product-ux-research-idea-to-prd",
+      "label": "product-ux-research-idea-to-prd",
       "sublabel": "PRD + decisions",
       "width": 151
     },
@@ -71,7 +71,7 @@
       "lane": "product-ideate",
       "col": 2,
       "type": "backend",
-      "label": "leo-product-ux-research-prd-to-tracker-work",
+      "label": "product-ux-research-prd-to-tracker-work",
       "sublabel": "Milestones, sub-issues",
       "width": 151
     },
@@ -116,7 +116,7 @@
       "lane": "product-operate",
       "col": 0,
       "type": "backend",
-      "label": "leo-analytics-tracking-audit",
+      "label": "analytics-tracking-audit",
       "sublabel": "Scorecard 0-10, gaps",
       "width": 185
     },
@@ -125,7 +125,7 @@
       "lane": "product-operate",
       "col": 1,
       "type": "backend",
-      "label": "leo-use-case-write-support-articles",
+      "label": "use-case-write-support-articles",
       "sublabel": "AI inbox deflection",
       "width": 171
     },

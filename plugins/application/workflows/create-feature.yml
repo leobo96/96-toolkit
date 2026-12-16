@@ -1,0 +1,52 @@
+name: use-case-create-feature
+kind: workflow
+description: "Create a new feature end-to-end: spec, design, implement, review, ship."
+depends_on:
+  - skill: port-tracker
+    reason: "Creates tracker issues for feature work"
+  - skill: product-eng-coder-spec-driven
+    reason: "Implements feature code"
+  - skill: use-case-designer-quality-review
+    reason: "Reviews design quality before implementation"
+steps:
+  - id: spec-feature
+    skill: use-case-create-feature
+    inputs:
+      feature_description: "{{ inputs.feature_description }}"
+      acceptance_criteria: "{{ inputs.acceptance_criteria }}"
+    outputs:
+      - spec_path
+      - feature_scope
+    depends_on: []
+  - id: design-feature
+    skill: use-case-designer-quality-review
+    inputs:
+      spec_path: "{{ steps.spec-feature.outputs.spec_path }}"
+    outputs:
+      - design_approved
+      - design_changes
+    depends_on:
+      - spec-feature
+  - id: implement-feature
+    skill: product-eng-coder-spec-driven
+    inputs:
+      spec_path: "{{ steps.spec-feature.outputs.spec_path }}"
+      design_approved: "{{ steps.design-feature.outputs.design_approved }}"
+    outputs:
+      - files_changed
+      - pr_url
+    depends_on:
+      - design-feature
+  - id: ship-feature
+    skill: use-case-create-feature
+    inputs:
+      pr_url: "{{ steps.implement-feature.outputs.pr_url }}"
+    outputs:
+      - shipped
+      - backport_needed
+    depends_on:
+      - implement-feature
+timeout: 3600
+retries: 2
+on_failure: escalate_to_user
+idempotency_key: "{{ workflow_id }}:create-feature"

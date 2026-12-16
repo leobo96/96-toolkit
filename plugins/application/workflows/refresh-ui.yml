@@ -1,0 +1,42 @@
+name: use-case-refresh-ui
+kind: workflow
+description: "UI refresh, redesign pass or visual polish of a surface."
+depends_on:
+  - skill: ui-critique-review
+    reason: "Scores current surface before refresh"
+  - skill: product-eng-react-component-rules
+    reason: "Implements React component changes"
+steps:
+  - id: assess-ui
+    skill: use-case-refresh-ui
+    inputs:
+      surface_path: "{{ inputs.surface_path }}"
+      refresh_goal: "{{ inputs.refresh_goal }}"
+    outputs:
+      - current_state
+      - improvement_areas
+    depends_on: []
+  - id: refresh-design
+    skill: ui-critique-review
+    inputs:
+      surface_path: "{{ inputs.surface_path }}"
+      current_state: "{{ steps.assess-ui.outputs.current_state }}"
+    outputs:
+      - design_recommendations
+      - critique_score
+    depends_on:
+      - assess-ui
+  - id: implement-refresh
+    skill: product-eng-react-component-rules
+    inputs:
+      recommendations: "{{ steps.refresh-design.outputs.design_recommendations }}"
+      surface_path: "{{ inputs.surface_path }}"
+    outputs:
+      - files_changed
+      - preview_url
+    depends_on:
+      - refresh-design
+timeout: 1800
+retries: 2
+on_failure: escalate_to_user
+idempotency_key: "{{ workflow_id }}:refresh-ui"
