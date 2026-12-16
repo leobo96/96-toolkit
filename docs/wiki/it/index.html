@@ -135,7 +135,7 @@ const INDEX_FILE = "README.md";
 const LANG_CONFIG = {"default": "it", "alternates": ["en"], "names": {"en": "English", "it": "Italiano"}, "labels": {"contents": "Indice", "navLabel": "Indice del wiki", "pagerLabel": "Pagina precedente e successiva", "loading": "Caricamento…", "loadingDiagram": "Caricamento del diagramma…", "copy": "Copia", "copied": "Copiato", "selectToCopy": "Seleziona per copiare", "darkTheme": "Tema scuro", "lightTheme": "Tema chiaro", "language": "Lingua", "previous": "Precedente", "next": "Successiva", "couldNotLoad": "Impossibile caricare", "rebuildHint": "Ricostruisci il visualizzatore con scripts/leo-build-wiki-viewer.py."}};
 const MERMAID_SRC = "js/mermaid.min.js";
 const ALL_LANGS = [LANG_CONFIG.default, ...LANG_CONFIG.alternates];
-let LABELS = LANG_CONFIG.labels[LANG_CONFIG.default];
+let LABELS = LANG_CONFIG.labels;
 let navLang = null;
 const EMBEDDED = JSON.parse(document.getElementById("wiki-pages").textContent);
 const nav = document.getElementById("nav");
@@ -223,7 +223,7 @@ function pathInLang(path, lang) {
 
 function applyLang(lang) {
   navLang = lang;
-  LABELS = LANG_CONFIG.labels[lang] || LANG_CONFIG.labels[LANG_CONFIG.default];
+  LABELS = LANG_CONFIG.labels;
   document.documentElement.lang = lang;
   menu.textContent = LABELS.contents;
   nav.setAttribute("aria-label", LABELS.navLabel);
