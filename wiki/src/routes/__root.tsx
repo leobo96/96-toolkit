@@ -7,7 +7,6 @@ import {
   useLocation,
 } from '@tanstack/react-router'
 import { useEffect, useRef, useState } from 'react'
-import { Logo } from '../components/logo'
 import { Ast } from '../components/ui'
 import { basePath, counts } from '../lib/data'
 import { isLang, t, type Lang } from '../lib/i18n'
@@ -153,8 +152,10 @@ function Root() {
         <div className="wrap">
           <header className="site">
             <Link className="brand" to="/$lang" params={{ lang }} aria-label="96 Toolkit — wiki home">
-              <Logo />
-              <small>TOOLKIT · WIKI</small>
+              <span className="brand-name">
+                96 Toolkit<Ast />
+              </span>
+              <small>· WIKI</small>
             </Link>
             <nav className="primary">
               {nav.map(([n, label, key]) => (
@@ -201,7 +202,9 @@ function Root() {
             <span>
               <Ast /> {s.footnote}
             </span>
-            <span>96 Toolkit — {s.by}</span>
+            <span>
+              <span className="brand-name">96 Toolkit</span> — {s.by}
+            </span>
             <span>
               {counts.plugins} {s.plugins.toLowerCase()} · {counts.publicSkills}{' '}
               {s.publicSkills} · {counts.agents} {s.agents.toLowerCase()}
