@@ -1404,6 +1404,13 @@
       "path": "plugins/leo-domain-qa/skills/leo-debug-bug-fix-verification/SKILL.md"
     },
     {
+      "name": "leo-e2e-score-to-max",
+      "description": "Use when asked to raise a large Playwright e2e corpus (hundreds of specs, thousands of tests) to the maximum score on the five-criteria rubric, or to rescore it and publish the audit. The fastest process from the Plannix wave-2 work (check every edit against the source and the trap list before spending a test run), what worked and what did not, Leo's preferences (raise the max first, decisions by question, reuse the design system), and when spawning agents is worth it.",
+      "plugin": "leo-domain-qa",
+      "kind": "skill",
+      "path": "plugins/leo-domain-qa/skills/leo-e2e-score-to-max/SKILL.md"
+    },
+    {
       "name": "leo-journey-walk",
       "description": "Use when a feature with a purchase, redeem, sign-up, invite or transactional email is planned, finished or about to be promoted; walks every persona from each entry point to its end state on a deployed stage. Report-only.",
       "plugin": "leo-domain-qa",
