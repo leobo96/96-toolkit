@@ -49,7 +49,7 @@ Every read/write goes through a CLI when one covers it; MCP tool is fallback onl
 
 ## Autonomous run (no interruption)
 
-Unattended, trigger to report: no ask-user, no wait, never ends on a question. Every "ask" becomes a decision box in the "Decisions for you" artifact; a source that fails is "not collected: <why>" while the run goes on. Rules: `references/triage-inbox-execution.md`, "Autonomous run" and "Run to completion: detailed rules".
+Unattended, trigger to report: no ask-user, no wait, never ends on a question. Every "ask" becomes a decision box in the "Decisions for you" artifact; a source that fails is "not collected: <why>" while the run goes on. Before building a new decisions artifact the run fetches and reads the day before's one ("Fetch the day before first"). Rules: `references/triage-inbox-execution.md`, "Autonomous run" and "Run to completion: detailed rules".
 
 ## 1. Collect (read-only, no ask)
 
