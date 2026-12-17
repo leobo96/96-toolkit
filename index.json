@@ -1136,6 +1136,13 @@
       "path": "plugins/documentation/commands/curate-wiki/SKILL.md"
     },
     {
+      "name": "add-catalog-cache",
+      "description": "Use when adding or changing a cache for backend reads (a catalog, rates, a directory, a slow shared lookup), or when asked to speed up a route \"with a cache\". Redis through the repo's cache wrapper, never a hand-written in-memory cache, and a request in the API collection that invalidates it.",
+      "plugin": "engineering",
+      "kind": "skill",
+      "path": "plugins/engineering/skills/add-catalog-cache/SKILL.md"
+    },
+    {
       "name": "app-routing-rules",
       "description": "Use when writing or reviewing routing code - TanStack Router code-based route trees, layout guards, typed navigation and the link wrapper, or Next.js Pages Router pages, query params, auth and navigation callbacks. Pages layer vs framework-agnostic modules.",
       "plugin": "engineering",
