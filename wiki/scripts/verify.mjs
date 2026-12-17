@@ -209,5 +209,45 @@ for (const [q, expected] of samples) {
     `${htmlFiles.length - bad.length}/${htmlFiles.length}${bad.length ? ' bad: ' + bad.slice(0, 3).join('; ') : ''}`)
 }
 
+// --- plugin docs pages: sections, skill page anatomy, install rules ---
+{
+  const CORE = ['Overview', 'Get started', 'Guides', 'Concepts', 'Reference', 'Agents']
+  const read = (rel) => {
+    const f = join(dist, rel, 'index.html')
+    return existsSync(f) ? readFileSync(f, 'utf8') : ''
+  }
+  const sidebarLabels = (html) => {
+    const at = html.indexOf('aria-label="Sections"')
+    const nav = at < 0 ? '' : html.slice(at).split('</nav>')[0]
+    return [...nav.matchAll(/<summary[^>]*>([^<]*)<\/summary>/g)].map((m) => m[1].trim()).filter((x) => CORE.includes(x))
+  }
+  const badOrder = []
+  for (const p of data.plugins) {
+    const labels = sidebarLabels(read(`${base ? base.slice(1) + '/' : ''}en/plugins/${p.name}`))
+    const idx = labels.map((l) => CORE.indexOf(l))
+    if (!labels.length || idx.some((v, i) => i && v <= idx[i - 1])) badOrder.push(`${p.name}: ${labels.join(' > ') || 'no sidebar'}`)
+  }
+  check('plugin pages: sidebar sections follow Overview, Get started, Guides, Concepts, Reference, Agents', badOrder.length === 0, badOrder.slice(0, 3).join('; '))
+
+  const badSkill = []
+  const refInstall = []
+  for (const sk of data.skills) {
+    const html = read(`${base ? base.slice(1) + '/' : ''}en/plugins/${sk.plugin}/skills/${sk.name}`)
+    const how = html.includes('id="how-to-invoke"')
+    const ident = html.includes('id="identifier"')
+    if (!html.includes('class="chip') || how === ident || how !== (sk.type === 'how-to')) badSkill.push(sk.name)
+    if (sk.type === 'reference' && html.includes('claude plugin install')) refInstall.push(sk.name)
+  }
+  check('skill pages: a type chip and exactly one of how-to-invoke / identifier', badSkill.length === 0, badSkill.slice(0, 5).join(', '))
+  check('no Reference skill page carries an install command', refInstall.length === 0, refInstall.slice(0, 5).join(', '))
+
+  const guard = sidebarLabels(read(`${base ? base.slice(1) + '/' : ''}en/plugins/guard`))
+  check('en/plugins/guard shows only Overview', guard.join() === 'Overview', guard.join(' > '))
+  check('en/plugins/release has no install command', !read(`${base ? base.slice(1) + '/' : ''}en/plugins/release`).includes('claude plugin install'))
+  check('agent prototype-reviewer page shows its manager', read(`${base ? base.slice(1) + '/' : ''}en/agents/prototype-reviewer`).includes('manager-entry'))
+  const skillDirs = data.skills.filter((sk) => existsSync(join(dist, base ? base.slice(1) : '', 'en/plugins', sk.plugin, 'skills', sk.name, 'index.html'))).length
+  check('skill page count equals public skills', skillDirs === data.skills.length, `${skillDirs}/${data.skills.length} (en)`)
+}
+
 console.log(failures ? `\n${failures} FAILURE(S)` : '\nall checks passed')
 process.exit(failures ? 1 : 0)

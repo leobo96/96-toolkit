@@ -1,7 +1,10 @@
-import { Link, createFileRoute, notFound } from '@tanstack/react-router'
-import { FallbackNote, Margin } from '../../../components/ui'
-import { agentByName, loadBody } from '../../../lib/data'
+import { createFileRoute, notFound } from '@tanstack/react-router'
+import { DocsPage, H2 } from '../../../components/docs/DocsPage'
+import { hrefFor } from '../../../components/docs/Sidebar'
+import { FallbackNote } from '../../../components/ui'
+import { agentByName, loadBody, pluginByName } from '../../../lib/data'
 import { isLang, t, type Lang } from '../../../lib/i18n'
+import { pluginSidebar } from '../../../lib/model'
 
 export const Route = createFileRoute('/$lang/agents/$agent')({
   loader: async ({ params }) => {
@@ -23,84 +26,80 @@ export const Route = createFileRoute('/$lang/agents/$agent')({
 function AgentPage() {
   const { lang, agent, soulHtml }: any = Route.useLoaderData()
   const s = t(lang)
+  const plugin = pluginByName[agent.plugin]
   const htmlBySoul = Object.fromEntries(soulHtml.map((x: any) => [x.name, x.html]))
+  // The orchestrator reports to the person, not to another agent.
+  const reports = agent.reportsTo === agent.name ? `${agent.reportsTo} ${s.orchestrator}` : agent.reportsTo || s.notDeclared
+  const headings = [
+    { id: 'role', title: s.agentRole },
+    { id: 'contract', title: s.reportsTo },
+    { id: 'preloaded', title: s.preloaded },
+    ...(agent.souls.length ? [{ id: 'souls', title: s.soul }] : []),
+  ]
   return (
-    <div className="page">
-      <Margin>
-        <div>
-          plugin{' '}
-          <span className="k">
-            <Link to="/$lang/plugins/$plugin" params={{ lang, plugin: agent.plugin }}>
-              {agent.plugin}@96-toolkit
-            </Link>
-          </span>
-        </div>
-        {agent.reportsTo ? (
-          <div>
-            {s.reportsTo} <span className="k">{agent.reportsTo}</span>
-          </div>
-        ) : null}
-        <div>
-          {s.canSpawn} <span className="k">{agent.canSpawn ? s.yes : s.no}</span>
-        </div>
-        <div>
-          {s.pair}{' '}
-          <span className="k">
-            {agent.pair ? (
-              <Link to="/$lang/agents/$agent" params={{ lang, agent: agent.pair }}>
-                {agent.pair}
-              </Link>
-            ) : (
-              '—'
-            )}
-          </span>
-        </div>
-        <br />
-        <div>{s.source}</div>
-        <div>
-          <span className="k">{agent.source}</span>
-        </div>
-      </Margin>
-      <section>
-        <p className="crumb">03 {s.agents} / {agent.name}</p>
-        <h1 className="mono">{agent.name}</h1>
-        <FallbackNote lang={lang} />
-        <p className="lede">{agent.description}</p>
-        <h2>{s.preloaded}</h2>
-        <ol className="index">
-          {agent.preloaded.map((x: any, i: number) => (
+    <DocsPage
+      lang={lang}
+      sidebar={pluginSidebar(plugin)}
+      href={`agents/${agent.name}/`}
+      crumbs={[
+        { title: s.navPlugins, href: 'plugins/' },
+        { title: plugin.displayName, href: `plugins/${agent.plugin}/` },
+        { title: s.groupAgents },
+        { title: agent.name },
+      ]}
+      type={s.typeReference}
+      where={[[s.whereLabelPlugin, agent.plugin], [s.whereLabelSection, s.groupAgents], [s.whereLabelType, s.typeReference]]}
+      title={agent.name}
+      mono
+      updated={agent.updated}
+      edit={agent.edit}
+      headings={headings}
+    >
+      <FallbackNote lang={lang} />
+      <section className="flex flex-col gap-12">
+        <H2 id="role">{s.agentRole}</H2>
+        <p className="text-intro">{agent.description}</p>
+      </section>
+      <section className="flex flex-col gap-12">
+        <H2 id="contract">{s.reportsTo}</H2>
+        <dl className="grid grid-cols-halves gap-x-16 gap-y-8 font-mono text-14">
+          <dt className="text-text-secondary">{s.reportsTo}</dt>
+          <dd>{reports}</dd>
+          <dt className="text-text-secondary">{s.canSpawn}</dt>
+          <dd>{agent.canSpawn ? s.yes : s.no}</dd>
+          <dt className="text-text-secondary">{s.pair}</dt>
+          <dd>{agent.pair ? <a href={hrefFor(lang, `agents/${agent.pair}/`)}>{agent.pair}</a> : s.noPair}</dd>
+        </dl>
+      </section>
+      <section className="flex flex-col gap-12">
+        <H2 id="preloaded">{s.preloaded}</H2>
+        <ul className="flex flex-col">
+          {agent.preloaded.map((x: any) => (
             <li key={x.name}>
-              <span className="n">{String(i + 1).padStart(2, '0')}</span>
               {x.plugin ? (
-                <Link
-                  className="name mono"
-                  to="/$lang/plugins/$plugin/skills/$skill"
-                  params={{ lang, plugin: x.plugin, skill: x.name }}
-                >
-                  {x.name}
-                </Link>
+                <a className="flex min-h-44 items-center justify-between gap-16 border-b border-border-subtle no-underline" href={hrefFor(lang, `plugins/${x.plugin}/skills/${x.name}/`)}>
+                  <span className="font-mono text-14">{x.name}</span>
+                  <span className="font-mono text-13 text-text-secondary">{x.plugin}</span>
+                </a>
               ) : (
-                <span className="name mono">{x.name}</span>
+                <span className="flex min-h-44 items-center font-mono text-14">{x.name}</span>
               )}
-              <span className="tag">{x.plugin || agent.plugin}</span>
             </li>
           ))}
-        </ol>
-        {agent.souls.map((soul: any) => (
-          <div key={soul.name}>
-            <h2>
-              {s.soul} — {soul.name}
-            </h2>
-            <p className="note">
-              {soul.description} · {s.source} <code>{soul.source}</code>
-            </p>
-            <div
-              className="prose"
-              dangerouslySetInnerHTML={{ __html: htmlBySoul[soul.name] || '' }}
-            />
-          </div>
-        ))}
+        </ul>
       </section>
-    </div>
+      {agent.souls.length ? (
+        <section className="flex flex-col gap-24">
+          <H2 id="souls">{s.soul}</H2>
+          {agent.souls.map((soul: any) => (
+            <div key={soul.name} className="flex flex-col gap-12">
+              <h3 className="font-mono text-16">{soul.name}</h3>
+              <p className="font-mono text-13 text-text-secondary">{soul.description} · {s.source} <code>{soul.source}</code></p>
+              <div className="prose-doc" dangerouslySetInnerHTML={{ __html: htmlBySoul[soul.name] || '' }} />
+            </div>
+          ))}
+        </section>
+      ) : null}
+    </DocsPage>
   )
 }

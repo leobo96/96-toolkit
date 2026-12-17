@@ -23,6 +23,7 @@ import { Route as LangResourcesTroubleshootingRouteImport } from './routes/$lang
 import { Route as LangSkillsIndexRouteImport } from './routes/$lang/skills/index'
 import { Route as LangSkillsSkillRouteImport } from './routes/$lang/skills/$skill'
 import { Route as LangPluginsPluginIndexRouteImport } from './routes/$lang/plugins/$plugin/index'
+import { Route as LangPluginsPluginGetStartedRouteImport } from './routes/$lang/plugins/$plugin/get-started'
 import { Route as LangPluginsPluginSkillsSkillRouteImport } from './routes/$lang/plugins/$plugin/skills/$skill'
 
 const IndexRoute = IndexRouteImport.update({
@@ -96,6 +97,12 @@ const LangPluginsPluginIndexRoute = LangPluginsPluginIndexRouteImport.update({
   path: '/$lang/plugins/$plugin/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const LangPluginsPluginGetStartedRoute =
+  LangPluginsPluginGetStartedRouteImport.update({
+    id: '/$lang/plugins/$plugin/get-started',
+    path: '/$lang/plugins/$plugin/get-started',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 const LangPluginsPluginSkillsSkillRoute =
   LangPluginsPluginSkillsSkillRouteImport.update({
     id: '/$lang/plugins/$plugin/skills/$skill',
@@ -117,6 +124,7 @@ export interface FileRoutesByFullPath {
   '/$lang/concepts/': typeof LangConceptsIndexRoute
   '/$lang/plugins/': typeof LangPluginsIndexRoute
   '/$lang/skills/': typeof LangSkillsIndexRoute
+  '/$lang/plugins/$plugin/get-started': typeof LangPluginsPluginGetStartedRoute
   '/$lang/plugins/$plugin/': typeof LangPluginsPluginIndexRoute
   '/$lang/plugins/$plugin/skills/$skill': typeof LangPluginsPluginSkillsSkillRoute
 }
@@ -134,6 +142,7 @@ export interface FileRoutesByTo {
   '/$lang/concepts': typeof LangConceptsIndexRoute
   '/$lang/plugins': typeof LangPluginsIndexRoute
   '/$lang/skills': typeof LangSkillsIndexRoute
+  '/$lang/plugins/$plugin/get-started': typeof LangPluginsPluginGetStartedRoute
   '/$lang/plugins/$plugin': typeof LangPluginsPluginIndexRoute
   '/$lang/plugins/$plugin/skills/$skill': typeof LangPluginsPluginSkillsSkillRoute
 }
@@ -152,6 +161,7 @@ export interface FileRoutesById {
   '/$lang/concepts/': typeof LangConceptsIndexRoute
   '/$lang/plugins/': typeof LangPluginsIndexRoute
   '/$lang/skills/': typeof LangSkillsIndexRoute
+  '/$lang/plugins/$plugin/get-started': typeof LangPluginsPluginGetStartedRoute
   '/$lang/plugins/$plugin/': typeof LangPluginsPluginIndexRoute
   '/$lang/plugins/$plugin/skills/$skill': typeof LangPluginsPluginSkillsSkillRoute
 }
@@ -171,6 +181,7 @@ export interface FileRouteTypes {
     | '/$lang/concepts/'
     | '/$lang/plugins/'
     | '/$lang/skills/'
+    | '/$lang/plugins/$plugin/get-started'
     | '/$lang/plugins/$plugin/'
     | '/$lang/plugins/$plugin/skills/$skill'
   fileRoutesByTo: FileRoutesByTo
@@ -188,6 +199,7 @@ export interface FileRouteTypes {
     | '/$lang/concepts'
     | '/$lang/plugins'
     | '/$lang/skills'
+    | '/$lang/plugins/$plugin/get-started'
     | '/$lang/plugins/$plugin'
     | '/$lang/plugins/$plugin/skills/$skill'
   id:
@@ -205,6 +217,7 @@ export interface FileRouteTypes {
     | '/$lang/concepts/'
     | '/$lang/plugins/'
     | '/$lang/skills/'
+    | '/$lang/plugins/$plugin/get-started'
     | '/$lang/plugins/$plugin/'
     | '/$lang/plugins/$plugin/skills/$skill'
   fileRoutesById: FileRoutesById
@@ -223,6 +236,7 @@ export interface RootRouteChildren {
   LangConceptsIndexRoute: typeof LangConceptsIndexRoute
   LangPluginsIndexRoute: typeof LangPluginsIndexRoute
   LangSkillsIndexRoute: typeof LangSkillsIndexRoute
+  LangPluginsPluginGetStartedRoute: typeof LangPluginsPluginGetStartedRoute
   LangPluginsPluginIndexRoute: typeof LangPluginsPluginIndexRoute
   LangPluginsPluginSkillsSkillRoute: typeof LangPluginsPluginSkillsSkillRoute
 }
@@ -327,6 +341,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof LangPluginsPluginIndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/$lang/plugins/$plugin/get-started': {
+      id: '/$lang/plugins/$plugin/get-started'
+      path: '/$lang/plugins/$plugin/get-started'
+      fullPath: '/$lang/plugins/$plugin/get-started'
+      preLoaderRoute: typeof LangPluginsPluginGetStartedRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/$lang/plugins/$plugin/skills/$skill': {
       id: '/$lang/plugins/$plugin/skills/$skill'
       path: '/$lang/plugins/$plugin/skills/$skill'
@@ -351,6 +372,7 @@ const rootRouteChildren: RootRouteChildren = {
   LangConceptsIndexRoute: LangConceptsIndexRoute,
   LangPluginsIndexRoute: LangPluginsIndexRoute,
   LangSkillsIndexRoute: LangSkillsIndexRoute,
+  LangPluginsPluginGetStartedRoute: LangPluginsPluginGetStartedRoute,
   LangPluginsPluginIndexRoute: LangPluginsPluginIndexRoute,
   LangPluginsPluginSkillsSkillRoute: LangPluginsPluginSkillsSkillRoute,
 }

@@ -14,12 +14,13 @@ export function Install({ command, lang }: { command: string; lang: Lang }) {
   const [copied, setCopied] = useState(false)
   const s = t(lang)
   return (
-    <div className="install">
-      <span className="prompt">$</span>
-      <code>{command}</code>
+    <div className="flex items-center gap-12 overflow-x-auto border border-border-subtle bg-surface-card px-16 py-12">
+      <span className="font-mono text-text-secondary" aria-hidden="true">$</span>
+      <code className="font-mono text-14 whitespace-nowrap text-text-primary">{command}</code>
       <button
         type="button"
         aria-live="polite"
+        className="ml-auto min-h-44 shrink-0 rounded-2 border border-border-subtle px-12 font-mono text-13 text-text-primary"
         onClick={async () => {
           try {
             await navigator.clipboard.writeText(command)

@@ -443,6 +443,7 @@ const pages = ['/']
 for (const lang of ['en', 'it']) {
   pages.push(`/${lang}`, `/${lang}/plugins`, `/${lang}/skills`, `/${lang}/agents`, `/${lang}/concepts`, `/${lang}/start`, `/${lang}/resources/faq`, `/${lang}/resources/troubleshooting`, `/${lang}/resources/changelog`)
   for (const p of plugins) pages.push(`/${lang}/plugins/${p.name}`)
+  for (const p of plugins) if (p.sections.startHere) pages.push(`/${lang}/plugins/${p.name}/get-started`)
   for (const old of oldPluginNames) pages.push(`/${lang}/plugins/${old}`)
   for (const s of skills) {
     pages.push(`/${lang}/plugins/${s.plugin}/skills/${s.name}`)
