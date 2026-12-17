@@ -41,7 +41,11 @@ export const Route = createRootRoute({
           'A dev toolkit of AI plugins by Leonardo Bonaventura. Install what you need; some pieces are paid.',
       },
       { property: 'og:type', content: 'website' },
-      { property: 'og:image', content: `${basePath()}/logo.svg` },
+      { property: 'og:url', content: 'https://leobo96.github.io/96-toolkit/' },
+      // Absolute URL: scrapers ignore relative og:image.
+      { property: 'og:image', content: 'https://leobo96.github.io/96-toolkit/logo.svg' },
+      { name: 'theme-color', media: '(prefers-color-scheme: light)', content: '#F7F3EE' },
+      { name: 'theme-color', media: '(prefers-color-scheme: dark)', content: '#2D292E' },
       { name: 'twitter:card', content: 'summary' },
     ],
     links: [{ rel: 'icon', href: `${basePath()}/favicon.svg`, type: 'image/svg+xml' }],
@@ -65,7 +69,9 @@ function HeaderSearch({ lang }: { lang: Lang }) {
   const inputRef = useRef<HTMLInputElement>(null)
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
-      if (e.key === '/' && document.activeElement !== inputRef.current) {
+      const el = document.activeElement as HTMLElement | null
+      const typing = el && (el.tagName === 'INPUT' || el.tagName === 'TEXTAREA' || el.tagName === 'SELECT' || el.isContentEditable)
+      if (e.key === '/' && !typing && !e.metaKey && !e.ctrlKey && !e.altKey) {
         e.preventDefault()
         inputRef.current?.focus()
       }
@@ -88,7 +94,7 @@ function HeaderSearch({ lang }: { lang: Lang }) {
         ref={inputRef}
         type="search"
         value={q}
-        placeholder={s.searchPlaceholder}
+        placeholder={s.searchShort}
         aria-label={s.searchPlaceholder}
         onFocus={ensureLoaded}
         onChange={(e) => {
@@ -97,7 +103,7 @@ function HeaderSearch({ lang }: { lang: Lang }) {
         }}
       />
       {q && entries ? (
-        <span className="search-results">
+        <span className="search-results" aria-live="polite">
           <ol className="index">
             {hits.map((h: any) => (
               <li key={`${h.type}-${h.name}`}>
@@ -130,7 +136,13 @@ function Root() {
   const s = t(lang)
   const [theme, setTheme] = useState<string | null>(null)
   useEffect(() => {
-    setTheme(document.documentElement.dataset.theme || null)
+    // Effective theme, not just the stored choice: with a dark OS
+    // preference and no stored choice the page IS dark, so the button
+    // must offer light (it previously said "dark" and switched to light).
+    setTheme(
+      document.documentElement.dataset.theme ||
+        (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'),
+    )
   }, [])
   const otherLang: Lang = lang === 'en' ? 'it' : 'en'
   const otherPath = `/${otherLang}/${seg.slice(1).join('/')}${seg.length > 1 ? '/' : ''}`
@@ -156,13 +168,14 @@ function Root() {
                 96 Toolkit<Ast />
               </span>
             </Link>
-            <nav className="primary">
+            <nav className="primary" aria-label="primary">
               {nav.map(([n, label, key]) => (
                 <Link
                   key={key}
                   to={`/$lang/${key}` as any}
                   params={{ lang } as any}
                   className={section === key ? 'on' : ''}
+                  aria-current={section === key ? 'page' : undefined}
                 >
                   <b>{n}</b> {label}
                 </Link>
@@ -171,20 +184,15 @@ function Root() {
             <span className="head-right">
               <HeaderSearch lang={lang} />
               <span>
-                {lang === 'en' ? 'en' : <a href={`${basePath()}/en/${seg.slice(1).join('/')}`}>en</a>}
+                {lang === 'en' ? 'en' : <a href={`${basePath()}/en/${seg.slice(1).join('/')}${seg.length > 1 ? '/' : ''}`} hrefLang="en">en</a>}
                 {' / '}
-                {lang === 'it' ? 'it' : <a href={`${basePath()}${otherPath}`}>it</a>}
+                {lang === 'it' ? 'it' : <a href={`${basePath()}${otherPath}`} hrefLang="it">it</a>}
               </span>
               <button
                 type="button"
+                aria-pressed={theme === 'dark'}
                 onClick={() => {
-                  const dark =
-                    document.documentElement.dataset.theme !== 'dark' &&
-                    !(
-                      !document.documentElement.dataset.theme &&
-                      window.matchMedia('(prefers-color-scheme: dark)').matches
-                    )
-                  const next = dark ? 'dark' : 'light'
+                  const next = theme === 'dark' ? 'light' : 'dark'
                   document.documentElement.dataset.theme = next
                   try {
                     localStorage.setItem('wiki-theme', next)
@@ -202,7 +210,7 @@ function Root() {
               <Ast /> {s.footnote}
             </span>
             <span>
-              <span className="brand-name">96 Toolkit</span> — {s.by}
+              <span className="brand-name">96 Toolkit<Ast /></span> — {s.by}
             </span>
             <span>
               {counts.plugins} {s.plugins.toLowerCase()} · {counts.publicSkills}{' '}

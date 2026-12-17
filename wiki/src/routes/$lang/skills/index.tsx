@@ -67,6 +67,7 @@ function SkillsIndex() {
           <button
             type="button"
             className={plugin === 'all' ? 'on' : ''}
+            aria-pressed={plugin === 'all'}
             onClick={() => setPlugin('all')}
           >
             {s.all}
@@ -76,6 +77,7 @@ function SkillsIndex() {
               key={p.name}
               type="button"
               className={plugin === p.name ? 'on' : ''}
+              aria-pressed={plugin === p.name}
               onClick={() => setPlugin(p.name)}
             >
               {p.name}

@@ -8,7 +8,7 @@ export const isLang = (v: string): v is Lang => v === 'en' || v === 'it'
 
 const en = {
   plugins: 'Plugins', skills: 'Skills', agents: 'Agents', concepts: 'Concepts', start: 'Start',
-  searchPlaceholder: '/  search plugins, skills, agents',
+  searchPlaceholder: 'search plugins, skills, agents', searchShort: '/  search',
   searchSkills: '/  search by problem — try "CI failing", "sign off", "design"',
   dark: 'dark', light: 'light',
   lede: 'A dev toolkit of AI plugins. Install what you need; some pieces are paid.',
@@ -51,7 +51,7 @@ const en = {
 }
 const it: typeof en = {
   plugins: 'Plugins', skills: 'Skills', agents: 'Agents', concepts: 'Concepts', start: 'Start',
-  searchPlaceholder: '/  cerca plugin, skill, agenti',
+  searchPlaceholder: 'cerca plugin, skill, agenti', searchShort: '/  cerca',
   searchSkills: '/  cerca per problema — prova "CI failing", "sign off", "design"',
   dark: 'dark', light: 'light',
   lede: 'Un toolkit dev di plugin AI. Installa ciò che ti serve; alcuni pezzi sono a pagamento.',

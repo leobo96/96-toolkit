@@ -26,10 +26,13 @@ export function Install({ command, lang }: { command: string; lang: Lang }) {
       <code>{command}</code>
       <button
         type="button"
-        onClick={() => {
-          if (navigator.clipboard) navigator.clipboard.writeText(command)
-          setCopied(true)
-          setTimeout(() => setCopied(false), 1400)
+        aria-live="polite"
+        onClick={async () => {
+          try {
+            await navigator.clipboard.writeText(command)
+            setCopied(true)
+            setTimeout(() => setCopied(false), 1400)
+          } catch {}
         }}
       >
         {copied ? s.copied : s.copy}

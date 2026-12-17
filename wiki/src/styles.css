@@ -197,3 +197,42 @@ pre { max-width: 100%; }
 /* Safety belt only, after the causes above are fixed: clip any stray
    absolutely-positioned decoration instead of scrolling the page. */
 html, body { overflow-x: clip; }
+
+/* Polish pass 2026-12-17: focus, touch targets, clipped search dropdown,
+   install copy button pushed off-screen, mobile margin rail. */
+:root { color-scheme: light; }
+:root[data-theme="dark"] { color-scheme: dark; }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) { color-scheme: dark; }
+}
+::selection { background: var(--vivid); color: var(--bg); }
+a:focus-visible, button:focus-visible, input:focus-visible {
+  outline: 2px solid var(--vivid); outline-offset: 2px;
+}
+nav.primary a { padding: 10px 2px; }
+.head-right a { padding: 10px 4px; }
+button { min-height: 36px; padding: 7px 12px; }
+.head-search input { min-height: 36px; }
+.index .name { padding: 6px 0; }
+aside.margin a { display: inline-block; padding: 4px 0; }
+/* Long install commands wrap; the copy button stays on screen instead of
+   being pushed past the right edge by nowrap + overflow-x:auto. */
+.install { flex-wrap: wrap; white-space: normal; overflow-x: visible; }
+.install code { flex: 1 1 200px; min-width: 0; }
+@media (max-width: 760px) {
+  /* Dropdown anchors to the input's left edge: right-anchoring a 288px
+     panel to a left-side input clipped it 80px off-screen at 320px. */
+  .search-results { left: 0; right: auto; width: min(520px, calc(100vw - 36px)); }
+  .search-results .index li { flex-direction: row; align-items: baseline; }
+  /* Margin rail becomes a compact mono strip instead of a tall block
+     pushing the title below the fold. */
+  aside.margin { display: flex; flex-wrap: wrap; gap: 0 16px; line-height: 1.7; }
+  aside.margin br { display: none; }
+  nav.primary { gap: 0 14px; }
+}
+.install code { overflow-wrap: break-word; }
+.search-results .tag { margin-left: auto; }
+@media (max-width: 760px) {
+  .search-results .index li { gap: 14px; }
+  .head-search input { width: min(160px, calc(100vw - 120px)); }
+}
