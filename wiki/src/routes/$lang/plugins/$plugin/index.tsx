@@ -44,14 +44,14 @@ function PluginPage() {
   if (data.redirectTo) {
     const href = `${basePath()}/${lang}/plugins/${data.redirectTo}/`
     return (
-      <main className="page">
+      <div className="page">
         <Margin />
         <section>
           <p className="note">
             {s.redirecting} <a href={href}>{data.redirectTo}@96-toolkit</a>
           </p>
         </section>
-      </main>
+      </div>
     )
   }
   const p = data.plugin
@@ -60,7 +60,7 @@ function PluginPage() {
     a.preloaded.some((x: any) => x.plugin === p.name),
   )
   return (
-    <main className="page">
+    <div className="page">
       <Margin>
         <div>
           {s.index} <span className="k">{p.n} / {plugins.length}</span>
@@ -164,6 +164,6 @@ function PluginPage() {
           </p>
         ) : null}
       </section>
-    </main>
+    </div>
   )
 }

@@ -16,7 +16,7 @@ function AgentsIndex() {
   const { lang } = Route.useLoaderData()
   const s = t(lang)
   return (
-    <main className="page">
+    <div className="page">
       <Margin>
         <div>
           <span className="k">{counts.agents}</span> {s.agents.toLowerCase()}
@@ -50,6 +50,6 @@ function AgentsIndex() {
           ))}
         </ol>
       </section>
-    </main>
+    </div>
   )
 }

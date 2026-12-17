@@ -16,7 +16,7 @@ function ConceptsIndex() {
   const { lang } = Route.useLoaderData()
   const s = t(lang)
   return (
-    <main className="page">
+    <div className="page">
       <Margin>
         <div>
           <span className="k">{counts.concepts}</span> {s.concepts.toLowerCase()}
@@ -45,6 +45,6 @@ function ConceptsIndex() {
           ))}
         </ol>
       </section>
-    </main>
+    </div>
   )
 }

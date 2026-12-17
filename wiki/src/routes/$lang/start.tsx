@@ -18,7 +18,7 @@ function StartPage() {
   const { lang } = Route.useLoaderData()
   const s = t(lang)
   return (
-    <main className="page">
+    <div className="page">
       <Margin>
         <div>
           marketplace <span className="k">96-toolkit</span>
@@ -37,6 +37,6 @@ function StartPage() {
           dangerouslySetInnerHTML={{ __html: data.start[lang] }}
         />
       </section>
-    </main>
+    </div>
   )
 }

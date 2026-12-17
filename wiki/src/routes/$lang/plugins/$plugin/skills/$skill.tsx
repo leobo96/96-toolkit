@@ -25,7 +25,7 @@ function SkillPage() {
   const s = t(lang)
   const plugin = pluginByName[skill.plugin]
   return (
-    <main className="page">
+    <div className="page">
       <Margin>
         <div>
           plugin{' '}
@@ -73,6 +73,6 @@ function SkillPage() {
         ) : null}
         <div className="prose" dangerouslySetInnerHTML={{ __html: html }} />
       </section>
-    </main>
+    </div>
   )
 }

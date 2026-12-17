@@ -184,5 +184,30 @@ for (const [q, expected] of samples) {
   else check(`search "${q}" returns results`, hits.length > 0)
 }
 
+// --- shell on every built page: skip link first, one main, one h1 ---
+{
+  const htmlFiles = []
+  const walkHtml = (d) => {
+    for (const f of readdirSync(d)) {
+      const full = join(d, f)
+      if (statSync(full).isDirectory()) walkHtml(full)
+      else if (f === 'index.html') htmlFiles.push(full)
+    }
+  }
+  walkHtml(dist)
+  const bad = []
+  for (const f of htmlFiles) {
+    const html = readFileSync(f, 'utf8')
+    if (/http-equiv="refresh"/i.test(html)) continue // redirect pages (old ids, skill aliases)
+    const firstLink = html.match(/<a\b[^>]*href="([^"]*)"/)
+    const mains = (html.match(/<main\b/g) || []).length
+    const h1s = (html.match(/<h1\b/g) || []).length
+    if (!firstLink || firstLink[1] !== '#main' || mains !== 1 || h1s !== 1)
+      bad.push(`${f.replace(dist, '')} (first link ${firstLink?.[1]}, main ${mains}, h1 ${h1s})`)
+  }
+  check('every page: skip link first, exactly one main and one h1', bad.length === 0,
+    `${htmlFiles.length - bad.length}/${htmlFiles.length}${bad.length ? ' bad: ' + bad.slice(0, 3).join('; ') : ''}`)
+}
+
 console.log(failures ? `\n${failures} FAILURE(S)` : '\nall checks passed')
 process.exit(failures ? 1 : 0)

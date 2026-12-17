@@ -36,13 +36,13 @@ function AliasPage() {
   const s = t(lang)
   const href = `${basePath()}/${lang}/plugins/${skill.plugin}/skills/${skill.name}/`
   return (
-    <main className="page">
+    <div className="page">
       <Margin />
       <section>
         <p className="note">
           {s.redirecting} <a href={href}>{skill.plugin}/skills/{skill.name}</a>
         </p>
       </section>
-    </main>
+    </div>
   )
 }

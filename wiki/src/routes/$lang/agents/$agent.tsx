@@ -25,7 +25,7 @@ function AgentPage() {
   const s = t(lang)
   const htmlBySoul = Object.fromEntries(soulHtml.map((x: any) => [x.name, x.html]))
   return (
-    <main className="page">
+    <div className="page">
       <Margin>
         <div>
           plugin{' '}
@@ -101,6 +101,6 @@ function AgentPage() {
           </div>
         ))}
       </section>
-    </main>
+    </div>
   )
 }

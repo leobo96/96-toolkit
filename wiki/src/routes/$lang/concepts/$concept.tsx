@@ -20,7 +20,7 @@ function ConceptPage() {
   const { lang, concept }: any = Route.useLoaderData()
   const s = t(lang)
   return (
-    <main className="page">
+    <div className="page">
       <Margin>
         <div>
           {s.index}{' '}
@@ -46,6 +46,6 @@ function ConceptPage() {
         <FallbackNote lang={lang} />
         <div className="prose" dangerouslySetInnerHTML={{ __html: concept.html }} />
       </section>
-    </main>
+    </div>
   )
 }

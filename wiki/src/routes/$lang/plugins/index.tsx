@@ -26,7 +26,7 @@ function PluginsIndex() {
   const [filter, setFilter] = useState<string>('all')
   const shown = plugins.filter((p) => FILTERS.find(([k]) => k === filter)![1](p))
   return (
-    <main className="page">
+    <div className="page">
       <Margin>
         <div>
           <span className="k">{counts.plugins}</span> {s.plugins.toLowerCase()}
@@ -62,6 +62,6 @@ function PluginsIndex() {
           ))}
         </ol>
       </section>
-    </main>
+    </div>
   )
 }

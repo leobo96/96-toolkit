@@ -35,7 +35,7 @@ function Home() {
   )
   const hits = q ? searchEntries(entries, q, 12) : []
   return (
-    <main className="page">
+    <div className="page">
       <Margin>
         <div>
           <span className="k">{counts.plugins}</span> {s.plugins.toLowerCase()}
@@ -115,6 +115,6 @@ function Home() {
         {lang === 'it' ? <p className="note">{s.dataInEnglish}</p> : null}
         <p className="note">{s.history}</p>
       </section>
-    </main>
+    </div>
   )
 }

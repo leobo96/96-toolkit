@@ -3,7 +3,7 @@ import { useState, type ReactNode } from 'react'
 import { t, type Lang } from '../lib/i18n'
 
 export function Ast() {
-  return <span className="ast">*</span>
+  return <span className="text-vivid-once">*</span>
 }
 
 export function Margin({ children }: { children: ReactNode }) {

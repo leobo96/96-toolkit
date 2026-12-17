@@ -35,7 +35,7 @@ function SkillsIndex() {
   const shown = q ? searchEntries(byPlugin, q, byPlugin.length) : byPlugin
   const withSkills = plugins.filter((p) => p.skillCount > 0)
   return (
-    <main className="page">
+    <div className="page">
       <Margin>
         <div>
           <span className="k">{counts.publicSkills}</span> {s.publicSkills}
@@ -96,6 +96,6 @@ function SkillsIndex() {
           ))}
         </ol>
       </section>
-    </main>
+    </div>
   )
 }

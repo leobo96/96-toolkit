@@ -441,7 +441,7 @@ writeFileSync(join(wiki, 'public/redirects.json'), JSON.stringify(shim))
 const oldPluginNames = Object.keys(marketplace.renames || {})
 const pages = ['/']
 for (const lang of ['en', 'it']) {
-  pages.push(`/${lang}`, `/${lang}/plugins`, `/${lang}/skills`, `/${lang}/agents`, `/${lang}/concepts`, `/${lang}/start`)
+  pages.push(`/${lang}`, `/${lang}/plugins`, `/${lang}/skills`, `/${lang}/agents`, `/${lang}/concepts`, `/${lang}/start`, `/${lang}/resources/faq`, `/${lang}/resources/troubleshooting`, `/${lang}/resources/changelog`)
   for (const p of plugins) pages.push(`/${lang}/plugins/${p.name}`)
   for (const old of oldPluginNames) pages.push(`/${lang}/plugins/${old}`)
   for (const s of skills) {

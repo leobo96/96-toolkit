@@ -11,7 +11,7 @@ export const Route = createFileRoute('/')({
     ],
   }),
   component: () => (
-    <main className="page">
+    <div className="page">
       <aside className="margin" />
       <section>
         <h1>
@@ -21,6 +21,6 @@ export const Route = createFileRoute('/')({
           <a href={`${basePath()}/en/`}>/en/</a> · <a href={`${basePath()}/it/`}>/it/</a>
         </p>
       </section>
-    </main>
+    </div>
   ),
 })
