@@ -1,4 +1,8 @@
 # Changelog
+## Unreleased: PostHog adapter uses the real CLI, `hog`
+
+- `adapters-posthog` named a `posthog` npm package that is unpublished (E404) and commands (`posthog events query`, `feature-flags set`) that no PostHog CLI has. It now binds to PostHog's official `hog` (HogQL through `hog query run`, the rest through `hog api call <tool>`), with the sign-in options and the deprecated `posthog-cli` migration. `capture-event` is marked unsupported by the CLI. Checked on `hog` 1.3.3; no calls were made against a project (not logged in).
+
 ## Unreleased: artifact adapter and port match the real tools
 
 - `adapters-claude-artifact` and `port-artifact` now name the tools as a real session shows them (`mcp__claude-artifacts__publish_files`, `publish_version`, `edit_version`, `get_artifact`, `read_artifact`, `list_artifacts`, `list_files`, comment and db tools), the publish result fields (`slug`, `version`, `url`, `read`), the conflict and `shared_live` rules, and the `CLAUDE_CODE_ARTIFACT` flag behind a missing host. Say "created" or "updated", never "published".

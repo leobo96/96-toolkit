@@ -1,7 +1,7 @@
 ---
 name: adapters-posthog
-description: Use when the repo's `Analytics` is PostHog and an analytics operation is needed: which `posthog` CLI command serves each port operation, helper scripts, and permissions.
-allowed-tools: 'Bash(posthog insights list:*), Bash(posthog events query:*), Bash(posthog feature-flags list:*), Bash(posthog feature-flags view:*), Bash(posthog capture:*), Bash(posthog feature-flags set:*), Bash(posthog auth whoami:*)'
+description: Use when the repo's `Analytics` is PostHog and an analytics operation is needed: which `hog` CLI command serves each port operation, and the permissions.
+allowed-tools: 'Bash(hog query run:*), Bash(hog query check:*), Bash(hog auth status:*), Bash(hog api call insights-list:*), Bash(hog api call insight-get:*), Bash(hog api call feature-flag-get-all:*), Bash(hog api call feature-flag-get-definition-by-key:*), Bash(hog api search:*), Bash(hog api info:*), Bash(hog api schema:*)'
 user-invocable: false
 capabilities:
   inputs:
@@ -27,29 +27,26 @@ capabilities:
 
 # PostHog adapter
 
-Binds the analytics port to PostHog's CLI (`posthog` npm package, run with `npx posthog` or installed globally). Authenticate with `posthog auth login` (personal API key). The CLI is the default; do not use PostHog's MCP tools. `posthog <cmd> --help` lists flags.
+Binds the analytics port to PostHog's official CLI `hog` (npm `hog`, run with `npx -y hog` or installed with `npm install -g hog`). The old `posthog` package is unpublished and `@posthog/cli` (`posthog-cli`) is deprecated; on a machine that has it run `hog auth migrate`. Sign in once with `hog auth login` (browser) or set `HOG_PERSONAL_API_KEY`, `HOG_PROJECT_ID` and `HOG_HOST`; `hog auth status` shows whether it is logged in and what the key can do. Output is JSON when piped. The CLI is the default; do not use PostHog's MCP tools. `hog <cmd> --help` lists flags; `hog api search <word>` finds an API tool and `hog api schema <tool>` prints its input.
 
 ## Operations
 
 | Port operation | Command | Kind |
 |---|---|---|
-| search-events | `posthog events query --project <ID> --filter '{"events":["..."],"date_from":"...","date_to":"..."}' --limit N` | read |
-| list-insights | `posthog insights list --project <ID>` | read |
-| get-insight | `posthog insights view <ID> --project <ID>` | read |
-| list-feature-flags | `posthog feature-flags list --project <ID>` | read |
-| get-feature-flag | `posthog feature-flags view <KEY> --project <ID>` | read |
-| capture-event | `posthog capture --project <ID> --event NAME --properties '{"k":"v"}' --distinct-id ID` | write |
-| set-feature-flag | `posthog feature-flags set <KEY> --project <ID> --enabled true|false --rollout PERCENT` | write |
+| search-events | `hog query run "SELECT event, timestamp, distinct_id FROM events WHERE event IN ('...') AND timestamp > now() - INTERVAL 7 DAY LIMIT N"` (HogQL; `hog query check` first for a new query) | read |
+| list-insights | `hog api call insights-list '{"search":"...","limit":N}'` | read |
+| get-insight | `hog api call insight-get '{"id":<ID>}'` | read |
+| list-feature-flags | `hog api call feature-flag-get-all '{"search":"...","active":true}'` | read |
+| get-feature-flag | `hog api call feature-flag-get-definition-by-key '{"key":"<KEY>"}'` | read |
+| set-feature-flag | `hog api call feature-flag-enable` / `feature-flag-disable` (`{"id":<ID>,"version":<V>}`) and `feature-flag-set-release-condition-rollout` (`{"id","condition_index","rollout_percentage","version"}`); read the flag first for `id` and `version` | write |
+| capture-event | none: `hog` has no capture command; send it from the product's SDK or the public capture endpoint, never from this adapter | n/a |
 
-## Scripts (`scripts/`)
-
-- `event-shortname.sh <EVENT>`: normalize an event name to snake_case before capture.
-- `flag-status.sh <KEY> --project <ID>`: print a flag's current enabled state and rollout percentage.
+The tool names come from `hog api search` and may change with the catalog (`hog api refresh`); confirm with `hog api info <tool>` before a write. The project comes from the login or `HOG_PROJECT_ID`.
 
 ## Permissions
 
-Reads are allowlisted in `allowed-tools`. `capture`, `feature-flags set` and any mutation are not allowlisted and always prompt. Properties JSON must be valid; escape quotes. Distinct ID should be a real user/session identifier, not a placeholder.
+Reads are allowlisted in `allowed-tools`. Every `hog api call` of a write or destructive tool is not allowlisted and always prompts. Check a tool's kind with `hog api search`.
 
 ## Mechanics
 
-Read `references/mechanics.md` before writing events or flags in PostHog.
+Read `references/mechanics.md` before writing flags in PostHog.

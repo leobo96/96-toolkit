@@ -907,7 +907,7 @@
     },
     {
       "name": "adapters-posthog",
-      "description": "Use when the repo's `Analytics` is PostHog and an analytics operation is needed: which `posthog` CLI command serves each port operation, helper scripts, and permissions.",
+      "description": "Use when the repo's `Analytics` is PostHog and an analytics operation is needed: which `hog` CLI command serves each port operation, and the permissions.",
       "plugin": "adapters",
       "kind": "skill",
       "path": "plugins/adapters/skills/adapters-posthog/SKILL.md"
