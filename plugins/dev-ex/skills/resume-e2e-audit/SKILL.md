@@ -53,6 +53,10 @@ Full rescore after the votes are applied: independent read-only scorers (at most
 - **A hand-counted scorer is a guess.** Ask each scorer for its test count and the files and helpers it did not open; list them under "unverified".
 - **A "new" placeholder row is scored 10 by hand.** Give it its real score once a scorer has read it.
 
+## Grouping
+
+Which group a test belongs in follows `references/grouping-rules.md` (core = the goal's happy path, extra = an edge case that needs the whole system, other = the claim does not need e2e). Read it before any regroup or grouping audit.
+
 ## Consent gates
 
 Any Playwright or dev-server run needs explicit consent naming mode, specs and workers. Any agent dispatch needs the budget answer. Both go through ask-user.
