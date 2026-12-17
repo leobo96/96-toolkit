@@ -17,7 +17,7 @@ const FILTERS = [
   ['all', () => true],
   ['roles', (p: any) => p.kind === 'role'],
   ['libraries', (p: any) => p.kind === 'library'],
-  ['infra', (p: any) => p.kind === 'enforced' || ['adapters', 'admin', 'guard', 'souls'].includes(p.name)],
+  ['infra', (p: any) => p.kind === 'enforced' || ['integrations', 'release', 'guard'].includes(p.name)],
 ] as const
 
 function PluginsIndex() {

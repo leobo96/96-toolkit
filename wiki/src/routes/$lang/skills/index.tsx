@@ -46,9 +46,6 @@ function SkillsIndex() {
         <div>
           − <span className="k">{counts.soulSkills}</span> souls
         </div>
-        <div>
-          − <span className="k">{counts.adminSkills}</span> admin
-        </div>
         <br />
         <div>02 / 05</div>
       </Margin>

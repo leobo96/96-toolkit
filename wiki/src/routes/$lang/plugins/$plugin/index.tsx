@@ -123,27 +123,7 @@ function PluginPage() {
             </p>
           </>
         ) : null}
-        {p.name === 'souls' ? (
-          <>
-            <p className="note">{s.soulsNote}</p>
-            <h2>{s.agentsInSouls}</h2>
-            <ol className="index">
-              {agents.map((a, i) => (
-                <li key={a.name}>
-                  <span className="n">{String(i + 1).padStart(2, '0')}</span>
-                  <Link
-                    className="name mono"
-                    to="/$lang/agents/$agent"
-                    params={{ lang, agent: a.name }}
-                  >
-                    {a.name}
-                  </Link>
-                  <span className="desc keep">{a.description}</span>
-                </li>
-              ))}
-            </ol>
-          </>
-        ) : ownSkills.length ? (
+        {ownSkills.length ? (
           <>
             <h2>{s.skillsInPlugin}</h2>
             <ol className="index">
@@ -160,7 +140,7 @@ function PluginPage() {
         ) : p.name !== 'guard' ? (
           <p className="note">{s.noSkills}</p>
         ) : null}
-        {relatedAgents.length && p.name !== 'souls' ? (
+        {relatedAgents.length ? (
           <p className="note">
             {s.agent}:{' '}
             {relatedAgents.map((a, i) => (

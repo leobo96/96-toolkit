@@ -1,18 +1,9 @@
 {
-  "adapters": {
-    "why": "One adapter per outside system, so no other plugin names a vendor. Roles ask for a capability; the adapter is where the product name, the CLI and the token live."
-  },
-  "admin": {
-    "why": "The owner's own commands and working preferences. It sits in the public marketplace and is listed here; this wiki offers no install command for it."
-  },
-  "application": {
-    "why": "Request-type use cases for the entry shell. A request arrives as bugfix, feature, triage, ship or another named type; this plugin routes it to the domain role that owns it, brief in, report out."
-  },
-  "common": {
-    "why": "Rules that belong to no single role live here once — dev servers, the feature map, handoffs, what is next — so domain plugins reference them instead of restating them."
-  },
   "copywriting": {
     "why": "Builder/reviewer split for copy. The builder drafts only from a brief with a claim ledger; unsupported proof becomes a marked placeholder. The reviewer works in fresh context and never reviews its own draft."
+  },
+  "delivery": {
+    "why": "Request-type use cases for the entry shell: bugfix, feature, refactor, docs, ship. A request arrives as a named type; the use case routes it to the role that owns it, brief in, report out."
   },
   "dev-ex": {
     "why": "Monorepo shape, declutter, enforcement discovery, analytics and session-prompt audits: the codebase itself as the patient. A library, no agent — other roles load it when the codebase is the problem."
@@ -26,17 +17,14 @@
   "guard": {
     "why": "Hooks, not skills. Guard has no skills because it is mechanism, not policy."
   },
+  "integrations": {
+    "why": "Every outside system behind a port and an adapter, grouped by capability: tracker, error monitor, support inbox, analytics, artifacts. Roles ask for a capability; the adapter is where the product name, the CLI and the token live."
+  },
   "management": {
     "why": "Issue assignment, role impersonation, routing, agent behaviour rules. This is where who-does-what is decided; the registry that maps aliases to owners lives here too."
   },
   "platform": {
     "why": "Platform and release: stage ops, git flow, merge gate, preflight checks. The merge decision belongs to this lane; QA only signs off."
-  },
-  "ports": {
-    "why": "Vendor-neutral contracts for outside systems: tracker, support inbox, error monitor, library docs, vocabulary, analytics. Skills speak in concepts; every repo provides its own values through a port."
-  },
-  "product": {
-    "why": "The flow lives here as coordination, not skills: product roles do the steps — specs, reviews, canvas, prototype, code, review — and this plugin names their order and the brief and report each step exchanges."
   },
   "product-research": {
     "why": "Idea to PRD, PRD to tracker work, product context, growth and email practices, PRD review. The research role that feeds the product flow."
@@ -44,11 +32,17 @@
   "qa": {
     "why": "QA verifies the coder's work; it never writes product code and never signs off its own changes. The sign-off is advisory — the merge step makes the merge decision."
   },
+  "release": {
+    "why": "The owner's own release commands. It sits in the public marketplace and is listed here; this wiki offers no install command for it."
+  },
   "security": {
     "why": "The security lens on the same gates QA runs: pre-launch sweep and sign-off for security-relevant changes."
   },
-  "souls": {
-    "why": "Agent souls and personas: thin composition layers that load skill catalogues from domain plugins. A soul is read on the agent page and not invoked on its own; installing this plugin is how the agents arrive."
+  "session": {
+    "why": "Session helpers that belong to no single role: ask-user, what is next, dev servers, handoffs, the feature map."
+  },
+  "triage": {
+    "why": "The inbox triage slice: CI, error monitoring, support and the tracker inbox, one umbrella issue, every item investigated, then stop. Never implements."
   },
   "ui-design": {
     "why": "Repo UI design capabilities: design-system work, interaction flows, prototypes and their reviews, inside a product codebase."

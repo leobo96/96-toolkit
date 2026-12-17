@@ -16,13 +16,11 @@
 //   vercel.json                 documented Vercel option, redirects generated
 //
 // Public-skill rule (fixed here, on the data): a skill is public iff its
-// owning plugin is neither `souls` (composition layers, shown on the agent
-// page) nor `admin` (owner-only). Alias/symlink entries are not skills and
-// never enter index.json as separate rows except admin command aliases,
-// which the admin exclusion already removes. Arithmetic at generation time
-// is printed and asserted in scripts/verify.mjs:
-//   173 index rows - 20 souls - 24 admin = 129 public, all names unique
-//   (the 5 duplicated names in index.json all involve an admin row).
+// name is not a soul (`*-agent-soul`, `*-soul`, `*-template`: composition
+// layers, shown on the agent page). The release plugin holds only owner
+// commands, never skills, so it adds no public skill. Arithmetic at
+// generation time is printed and asserted in scripts/verify.mjs:
+//   index rows - souls = public, all names unique.
 import { existsSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs'
 import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
@@ -151,10 +149,11 @@ function mdToHtml(md) {
 }
 
 // ---------- skills: public rule ----------
-const allSkills = index.skills
-const soulSkills = allSkills.filter((s) => s.plugin === 'souls')
-const adminSkills = allSkills.filter((s) => s.plugin === 'admin')
-const publicSkills = allSkills.filter((s) => s.plugin !== 'souls' && s.plugin !== 'admin')
+// Command rows share names with their skills and are not public skills.
+const allSkills = index.skills.filter((s) => s.path.includes('/skills/'))
+const isSoul = (s) => /(-agent-soul|-soul|-template)$/.test(s.name)
+const soulSkills = allSkills.filter(isSoul)
+const publicSkills = allSkills.filter((s) => !isSoul(s))
 const publicNames = new Set(publicSkills.map((s) => s.name))
 if (publicNames.size !== publicSkills.length)
   throw new Error('public skill names are not unique; flat alias would be ambiguous')
@@ -207,11 +206,7 @@ const skillByName = Object.fromEntries(skills.map((s) => [s.name, s]))
 // ---------- agents + souls ----------
 const soulByName = Object.fromEntries(soulSkills.map((s) => [s.name, s]))
 function soulsForAgent(agentName) {
-  const names = [`${agentName}-agent-soul`, `${agentName}-soul`].filter((n) => soulByName[n])
-  // The two remaining souls-plugin skills are manager-entry template layers.
-  if (agentName === 'manager-entry')
-    names.push('ui-design-builder-template', 'ui-design-reviewer-template')
-  return names.filter((n) => soulByName[n])
+  return [`${agentName}-agent-soul`, `${agentName}-soul`, `${agentName}-template`].filter((n) => soulByName[n])
 }
 const agents = index.agents
   .map((a) => {
@@ -223,6 +218,7 @@ const agents = index.agents
     })
     return {
       name: a.name,
+      plugin: a.plugin,
       description: a.description,
       reportsTo: fm.reports_to || null,
       canSpawn: fm.can_spawn === 'true',
@@ -268,6 +264,8 @@ const gritCount = existsSync(gritDir)
   ? readdirSync(gritDir).filter((f) => f.endsWith('.grit')).length
   : 0
 
+const releaseCommandsDir = join(repo, 'plugins/release/commands')
+const ownerPieces = existsSync(releaseCommandsDir) ? readdirSync(releaseCommandsDir).length : 0
 const plugins = marketplace.plugins
   .map((p) => {
     const own = skills.filter((s) => s.plugin === p.name)
@@ -277,14 +275,14 @@ const plugins = marketplace.plugins
       description: p.description,
       version: p.version,
       kind: moduleKind[p.name] || 'library',
-      ownerOnly: p.name === 'admin',
+      ownerOnly: p.name === 'release',
       skillCount: own.length,
       skills: own.map((s) => s.name),
       note: notes[p.name]?.why || null,
       source: `plugins/${p.name}`,
       ...(p.name === 'guard' ? { hooks: guardHooks, gritCount } : {}),
-      ...(p.name === 'admin' ? { ownerPieceCount: adminSkills.length } : {}),
-      ...(p.name === 'souls' ? { agentCount: agents.length, soulCount: soulSkills.length } : {}),
+      ...(p.name === 'release' ? { ownerPieceCount: ownerPieces } : {}),
+      agentCount: agents.filter((a) => a.plugin === p.name).length,
     }
   })
   .sort((a, b) => a.name.localeCompare(b.name))
@@ -319,7 +317,6 @@ const data = {
     concepts: concepts.length,
     indexSkills: allSkills.length,
     soulSkills: soulSkills.length,
-    adminSkills: adminSkills.length,
   },
   plugins,
   skills: skills.map(({ _bodyHtml, ...rest }) => rest),
@@ -343,7 +340,7 @@ const searchIndex = [
     path: `plugins/${s.plugin}/skills/${s.name}/`,
   })),
   ...agents.map((a) => ({
-    type: 'agent', name: a.name, title: a.name, plugin: 'souls',
+    type: 'agent', name: a.name, title: a.name, plugin: a.plugin,
     text: a.description, path: `agents/${a.name}/`,
   })),
   ...concepts.map((c) => ({
@@ -366,7 +363,6 @@ const skillTarget = (name) => {
   if (skillByName[name]) return `plugins/${skillByName[name].plugin}/skills/${name}/`
   const soulOwner = agents.find((a) => a.souls.some((s) => s.name === name))
   if (soulOwner) return `agents/${soulOwner.name}/`
-  if (adminSkills.some((s) => s.name === name)) return 'plugins/admin/'
   return 'skills/'
 }
 const shim = { skills: {}, agents: {}, plugins: {}, pages: {} }
@@ -455,7 +451,7 @@ writeFileSync(join(wiki, 'vercel.json'), JSON.stringify(vercel, null, 2) + '\n')
 
 console.log(
   `generated: ${plugins.length} plugins, ${skills.length} public skills ` +
-    `(${allSkills.length} index - ${soulSkills.length} souls - ${adminSkills.length} admin), ` +
+    `(${allSkills.length} index - ${soulSkills.length} souls), ` +
     `${agents.length} agents, ${concepts.length} concepts, ${pages.length} prerender pages, ` +
     `${searchIndex.length} search entries, ${vercel.redirects.length} vercel redirects`,
 )

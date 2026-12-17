@@ -23,12 +23,12 @@ const index = JSON.parse(readFileSync(join(wiki, '../index.json'), 'utf8'))
 const marketplace = JSON.parse(
   readFileSync(join(wiki, '../.claude-plugin/marketplace.json'), 'utf8'),
 )
-const souls = index.skills.filter((s) => s.plugin === 'souls').length
-const admin = index.skills.filter((s) => s.plugin === 'admin').length
-const publicSkills = index.skills.length - souls - admin
+const skillRows = index.skills.filter((s) => s.path.includes('/skills/'))
+const souls = skillRows.filter((s) => /(-agent-soul|-soul|-template)$/.test(s.name)).length
+const publicSkills = skillRows.length - souls
 console.log(
-  `registry: ${marketplace.plugins.length} plugins, ${index.skills.length} index skills ` +
-    `- ${souls} souls - ${admin} admin = ${publicSkills} public, ${index.agents.length} agents`,
+  `registry: ${marketplace.plugins.length} plugins, ${skillRows.length} index skills ` +
+    `- ${souls} souls = ${publicSkills} public, ${index.agents.length} agents`,
 )
 
 const pages = JSON.parse(readFileSync(join(wiki, 'src/generated/pages.json'), 'utf8'))
@@ -45,7 +45,7 @@ for (const p of pages) {
   if (seg.length === 1) type = 'home'
   else if (seg[1] === 'plugins' && seg.length === 2) type = 'plugins-index'
   else if (seg[1] === 'plugins' && seg.length === 3)
-    type = seg[2].startsWith('leo-') ? 'old-plugin-redirect' : 'plugin'
+    type = marketplace.plugins.some((m) => m.name === seg[2]) ? 'plugin' : 'old-plugin-redirect'
   else if (seg[1] === 'plugins' && seg.length === 5) type = 'skill'
   else if (seg[1] === 'skills' && seg.length === 2) type = 'skills-index'
   else if (seg[1] === 'skills') type = 'skill-alias'
@@ -136,9 +136,9 @@ check('start: superpowers companion + official install, no paid section',
   startEn.includes('recommended companion, not a requirement') &&
     startEn.includes('superpowers@claude-plugins-official') &&
     !startEn.includes('some pieces are paid'))
-const adminPage = readFileSync(join(dist, 'en/plugins/admin/index.html'), 'utf8')
-check('admin owner listed-not-offered, no install command',
-  adminPage.includes('listed, not offered') && !adminPage.includes('claude plugin install admin'))
+const adminPage = readFileSync(join(dist, 'en/plugins/release/index.html'), 'utf8')
+check('release owner listed-not-offered, no install command',
+  adminPage.includes('listed, not offered') && !adminPage.includes('claude plugin install release'))
 const qaPage = readFileSync(join(dist, 'en/plugins/qa/index.html'), 'utf8')
 check('qa page has install + sign-off skill',
   qaPage.includes('claude plugin install qa@96-toolkit') && qaPage.includes('sign-off'))

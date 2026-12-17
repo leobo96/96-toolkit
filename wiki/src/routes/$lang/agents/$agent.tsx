@@ -30,8 +30,8 @@ function AgentPage() {
         <div>
           plugin{' '}
           <span className="k">
-            <Link to="/$lang/plugins/$plugin" params={{ lang, plugin: 'souls' }}>
-              souls@96-toolkit
+            <Link to="/$lang/plugins/$plugin" params={{ lang, plugin: agent.plugin }}>
+              {agent.plugin}@96-toolkit
             </Link>
           </span>
         </div>
@@ -82,7 +82,7 @@ function AgentPage() {
               ) : (
                 <span className="name mono">{x.name}</span>
               )}
-              <span className="tag">{x.plugin || 'souls'}</span>
+              <span className="tag">{x.plugin || agent.plugin}</span>
             </li>
           ))}
         </ol>
