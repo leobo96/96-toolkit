@@ -23,6 +23,8 @@ capabilities:
 
 Runs adversarial design reviews and critiques, scoring screens, flows and prototypes.
 
+Scope: the interaction layer (flows, screens, prototype behavior). The look of a surface (hierarchy, color, type) is the visual critique review skill.
+
 ## Output shape
 
 Deliver a critique review report with:

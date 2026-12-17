@@ -210,7 +210,7 @@ function soulsForAgent(agentName) {
   const names = [`${agentName}-agent-soul`, `${agentName}-soul`].filter((n) => soulByName[n])
   // The two remaining souls-plugin skills are manager-entry template layers.
   if (agentName === 'manager-entry')
-    names.push('manager-entry-template-design', 'manager-entry-template-design-reviewer')
+    names.push('ui-design-builder-template', 'ui-design-reviewer-template')
   return names.filter((n) => soulByName[n])
 }
 const agents = index.agents

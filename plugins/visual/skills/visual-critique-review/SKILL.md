@@ -33,6 +33,8 @@ capabilities:
 
 # Visual review
 
+Scope: the look of a surface (hierarchy, color, type, layout). Flows, screens and prototype behavior belong to the UI critique review skill.
+
 The shared visual critique base for every surface: web pages a visitor
 reads or acts on, decks an audience watches in sequence, and app screens a
 user operates. It judges what the `web-design` and `slide-design`

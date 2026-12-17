@@ -104,7 +104,7 @@ check('internal links resolve', broken.length === 0,
 
 // --- leo- exceptions: redirect shim/map, old-id pages, migration prose ---
 // The Pages base path itself may contain "leo-" (the repo is still named
-// leo-agent-plugins, so base_path is /leo-agent-plugins and it appears in
+// 96-toolkit, so base_path is /96-toolkit and it appears in
 // every href/src/font URL). That is the host path, not a content residue:
 // strip base-path occurrences before scanning, keep the gate strict on
 // everything else.

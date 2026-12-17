@@ -12,48 +12,48 @@
       "permanent": false
     },
     {
-      "source": "/skills/adapters-airtable",
-      "destination": "/en/plugins/adapters/skills/adapters-airtable/",
+      "source": "/skills/tables-airtable",
+      "destination": "/en/plugins/adapters/skills/tables-airtable/",
       "permanent": true
     },
     {
-      "source": "/skills/adapters-claude-artifact",
-      "destination": "/en/plugins/adapters/skills/adapters-claude-artifact/",
+      "source": "/skills/artifact-claude",
+      "destination": "/en/plugins/adapters/skills/artifact-claude/",
       "permanent": true
     },
     {
-      "source": "/skills/adapters-intercom",
-      "destination": "/en/plugins/adapters/skills/adapters-intercom/",
+      "source": "/skills/support-inbox-intercom",
+      "destination": "/en/plugins/adapters/skills/support-inbox-intercom/",
       "permanent": true
     },
     {
-      "source": "/skills/adapters-launchdarkly",
-      "destination": "/en/plugins/adapters/skills/adapters-launchdarkly/",
+      "source": "/skills/feature-flags-launchdarkly",
+      "destination": "/en/plugins/adapters/skills/feature-flags-launchdarkly/",
       "permanent": true
     },
     {
-      "source": "/skills/adapters-linear",
-      "destination": "/en/plugins/adapters/skills/adapters-linear/",
+      "source": "/skills/tracker-linear",
+      "destination": "/en/plugins/adapters/skills/tracker-linear/",
       "permanent": true
     },
     {
-      "source": "/skills/adapters-posthog",
-      "destination": "/en/plugins/adapters/skills/adapters-posthog/",
+      "source": "/skills/analytics-posthog",
+      "destination": "/en/plugins/adapters/skills/analytics-posthog/",
       "permanent": true
     },
     {
-      "source": "/skills/adapters-sentry",
-      "destination": "/en/plugins/adapters/skills/adapters-sentry/",
+      "source": "/skills/error-monitor-sentry",
+      "destination": "/en/plugins/adapters/skills/error-monitor-sentry/",
       "permanent": true
     },
     {
-      "source": "/skills/adapters-slack",
-      "destination": "/en/plugins/adapters/skills/adapters-slack/",
+      "source": "/skills/chat-slack",
+      "destination": "/en/plugins/adapters/skills/chat-slack/",
       "permanent": true
     },
     {
-      "source": "/skills/adapters-vocabulary",
-      "destination": "/en/plugins/adapters/skills/adapters-vocabulary/",
+      "source": "/skills/vocabulary-adapters",
+      "destination": "/en/plugins/adapters/skills/vocabulary-adapters/",
       "permanent": true
     },
     {
@@ -202,28 +202,28 @@
       "permanent": true
     },
     {
-      "source": "/skills/domain-dev-ex-add-skills-to-organization",
-      "destination": "/en/plugins/dev-ex/skills/domain-dev-ex-add-skills-to-organization/",
+      "source": "/skills/add-skills-to-organization",
+      "destination": "/en/plugins/dev-ex/skills/add-skills-to-organization/",
       "permanent": true
     },
     {
-      "source": "/skills/domain-dev-ex-declutter-cleanup",
-      "destination": "/en/plugins/dev-ex/skills/domain-dev-ex-declutter-cleanup/",
+      "source": "/skills/declutter-cleanup",
+      "destination": "/en/plugins/dev-ex/skills/declutter-cleanup/",
       "permanent": true
     },
     {
-      "source": "/skills/domain-dev-ex-find-enforcement-opportunities",
-      "destination": "/en/plugins/dev-ex/skills/domain-dev-ex-find-enforcement-opportunities/",
+      "source": "/skills/find-enforcement-opportunities",
+      "destination": "/en/plugins/dev-ex/skills/find-enforcement-opportunities/",
       "permanent": true
     },
     {
-      "source": "/skills/domain-dev-ex-session-prompt-audit",
-      "destination": "/en/plugins/dev-ex/skills/domain-dev-ex-session-prompt-audit/",
+      "source": "/skills/session-prompt-audit",
+      "destination": "/en/plugins/dev-ex/skills/session-prompt-audit/",
       "permanent": true
     },
     {
-      "source": "/skills/domain-shared-pb",
-      "destination": "/en/plugins/common/skills/domain-shared-pb/",
+      "source": "/skills/progress-bar",
+      "destination": "/en/plugins/common/skills/progress-bar/",
       "permanent": true
     },
     {
@@ -297,33 +297,33 @@
       "permanent": true
     },
     {
-      "source": "/skills/port-analytics",
-      "destination": "/en/plugins/ports/skills/port-analytics/",
+      "source": "/skills/analytics-port",
+      "destination": "/en/plugins/ports/skills/analytics-port/",
       "permanent": true
     },
     {
-      "source": "/skills/port-error-monitor",
-      "destination": "/en/plugins/ports/skills/port-error-monitor/",
+      "source": "/skills/error-monitor-port",
+      "destination": "/en/plugins/ports/skills/error-monitor-port/",
       "permanent": true
     },
     {
-      "source": "/skills/port-library-docs",
-      "destination": "/en/plugins/ports/skills/port-library-docs/",
+      "source": "/skills/library-docs-port",
+      "destination": "/en/plugins/ports/skills/library-docs-port/",
       "permanent": true
     },
     {
-      "source": "/skills/port-support-inbox",
-      "destination": "/en/plugins/ports/skills/port-support-inbox/",
+      "source": "/skills/support-inbox-port",
+      "destination": "/en/plugins/ports/skills/support-inbox-port/",
       "permanent": true
     },
     {
-      "source": "/skills/port-tracker",
-      "destination": "/en/plugins/ports/skills/port-tracker/",
+      "source": "/skills/tracker-port",
+      "destination": "/en/plugins/ports/skills/tracker-port/",
       "permanent": true
     },
     {
-      "source": "/skills/port-vocabulary",
-      "destination": "/en/plugins/ports/skills/port-vocabulary/",
+      "source": "/skills/vocabulary-port",
+      "destination": "/en/plugins/ports/skills/vocabulary-port/",
       "permanent": true
     },
     {
@@ -342,88 +342,88 @@
       "permanent": true
     },
     {
-      "source": "/skills/product-eng-app-routing-rules",
-      "destination": "/en/plugins/engineering/skills/product-eng-app-routing-rules/",
+      "source": "/skills/app-routing-rules",
+      "destination": "/en/plugins/engineering/skills/app-routing-rules/",
       "permanent": true
     },
     {
-      "source": "/skills/product-eng-auth",
-      "destination": "/en/plugins/engineering/skills/product-eng-auth/",
+      "source": "/skills/auth",
+      "destination": "/en/plugins/engineering/skills/auth/",
       "permanent": true
     },
     {
-      "source": "/skills/product-eng-coder-spec-driven",
-      "destination": "/en/plugins/engineering/skills/product-eng-coder-spec-driven/",
+      "source": "/skills/coder-spec-driven",
+      "destination": "/en/plugins/engineering/skills/coder-spec-driven/",
       "permanent": true
     },
     {
-      "source": "/skills/product-eng-coding-principles",
-      "destination": "/en/plugins/engineering/skills/product-eng-coding-principles/",
+      "source": "/skills/coding-principles",
+      "destination": "/en/plugins/engineering/skills/coding-principles/",
       "permanent": true
     },
     {
-      "source": "/skills/product-eng-ddd-cqrs-backend",
-      "destination": "/en/plugins/engineering/skills/product-eng-ddd-cqrs-backend/",
+      "source": "/skills/ddd-cqrs-backend",
+      "destination": "/en/plugins/engineering/skills/ddd-cqrs-backend/",
       "permanent": true
     },
     {
-      "source": "/skills/product-eng-email",
-      "destination": "/en/plugins/engineering/skills/product-eng-email/",
+      "source": "/skills/email",
+      "destination": "/en/plugins/engineering/skills/email/",
       "permanent": true
     },
     {
-      "source": "/skills/product-eng-extract-components",
-      "destination": "/en/plugins/engineering/skills/product-eng-extract-components/",
+      "source": "/skills/extract-components",
+      "destination": "/en/plugins/engineering/skills/extract-components/",
       "permanent": true
     },
     {
-      "source": "/skills/product-eng-frontend-api-layer",
-      "destination": "/en/plugins/engineering/skills/product-eng-frontend-api-layer/",
+      "source": "/skills/frontend-api-layer",
+      "destination": "/en/plugins/engineering/skills/frontend-api-layer/",
       "permanent": true
     },
     {
-      "source": "/skills/product-eng-frontend-craft-rules",
-      "destination": "/en/plugins/engineering/skills/product-eng-frontend-craft-rules/",
+      "source": "/skills/frontend-craft-rules",
+      "destination": "/en/plugins/engineering/skills/frontend-craft-rules/",
       "permanent": true
     },
     {
-      "source": "/skills/product-eng-react-component-rules",
-      "destination": "/en/plugins/engineering/skills/product-eng-react-component-rules/",
+      "source": "/skills/react-component-rules",
+      "destination": "/en/plugins/engineering/skills/react-component-rules/",
       "permanent": true
     },
     {
-      "source": "/skills/product-eng-reviewer-convention-audit",
-      "destination": "/en/plugins/engineering/skills/product-eng-reviewer-convention-audit/",
+      "source": "/skills/reviewer-convention-audit",
+      "destination": "/en/plugins/engineering/skills/reviewer-convention-audit/",
       "permanent": true
     },
     {
-      "source": "/skills/product-eng-reviewer-frontend-load-speed",
-      "destination": "/en/plugins/engineering/skills/product-eng-reviewer-frontend-load-speed/",
+      "source": "/skills/reviewer-frontend-load-speed",
+      "destination": "/en/plugins/engineering/skills/reviewer-frontend-load-speed/",
       "permanent": true
     },
     {
-      "source": "/skills/product-eng-security-rules",
-      "destination": "/en/plugins/engineering/skills/product-eng-security-rules/",
+      "source": "/skills/security-rules",
+      "destination": "/en/plugins/engineering/skills/security-rules/",
       "permanent": true
     },
     {
-      "source": "/skills/product-eng-serverless-backend",
-      "destination": "/en/plugins/engineering/skills/product-eng-serverless-backend/",
+      "source": "/skills/serverless-backend",
+      "destination": "/en/plugins/engineering/skills/serverless-backend/",
       "permanent": true
     },
     {
-      "source": "/skills/product-eng-storybook-rules",
-      "destination": "/en/plugins/engineering/skills/product-eng-storybook-rules/",
+      "source": "/skills/storybook-rules",
+      "destination": "/en/plugins/engineering/skills/storybook-rules/",
       "permanent": true
     },
     {
-      "source": "/skills/product-eng-typescript-rules",
-      "destination": "/en/plugins/engineering/skills/product-eng-typescript-rules/",
+      "source": "/skills/typescript-rules",
+      "destination": "/en/plugins/engineering/skills/typescript-rules/",
       "permanent": true
     },
     {
-      "source": "/skills/product-eng-zod-schema-rules",
-      "destination": "/en/plugins/engineering/skills/product-eng-zod-schema-rules/",
+      "source": "/skills/zod-schema-rules",
+      "destination": "/en/plugins/engineering/skills/zod-schema-rules/",
       "permanent": true
     },
     {
@@ -657,192 +657,192 @@
       "permanent": true
     },
     {
-      "source": "/en/plugins/leo-infra-guard",
+      "source": "/en/plugins/guard",
       "destination": "/en/plugins/guard/",
       "permanent": true
     },
     {
-      "source": "/it/plugins/leo-infra-guard",
+      "source": "/it/plugins/guard",
       "destination": "/it/plugins/guard/",
       "permanent": true
     },
     {
-      "source": "/en/plugins/leo-infra-ports",
+      "source": "/en/plugins/ports",
       "destination": "/en/plugins/ports/",
       "permanent": true
     },
     {
-      "source": "/it/plugins/leo-infra-ports",
+      "source": "/it/plugins/ports",
       "destination": "/it/plugins/ports/",
       "permanent": true
     },
     {
-      "source": "/en/plugins/leo-application",
+      "source": "/en/plugins/application",
       "destination": "/en/plugins/application/",
       "permanent": true
     },
     {
-      "source": "/it/plugins/leo-application",
+      "source": "/it/plugins/application",
       "destination": "/it/plugins/application/",
       "permanent": true
     },
     {
-      "source": "/en/plugins/leo-common",
+      "source": "/en/plugins/common",
       "destination": "/en/plugins/common/",
       "permanent": true
     },
     {
-      "source": "/it/plugins/leo-common",
+      "source": "/it/plugins/common",
       "destination": "/it/plugins/common/",
       "permanent": true
     },
     {
-      "source": "/en/plugins/leo-infra-administration",
+      "source": "/en/plugins/admin",
       "destination": "/en/plugins/admin/",
       "permanent": true
     },
     {
-      "source": "/it/plugins/leo-infra-administration",
+      "source": "/it/plugins/admin",
       "destination": "/it/plugins/admin/",
       "permanent": true
     },
     {
-      "source": "/en/plugins/leo-infra-adapters",
+      "source": "/en/plugins/adapters",
       "destination": "/en/plugins/adapters/",
       "permanent": true
     },
     {
-      "source": "/it/plugins/leo-infra-adapters",
+      "source": "/it/plugins/adapters",
       "destination": "/it/plugins/adapters/",
       "permanent": true
     },
     {
-      "source": "/en/plugins/leo-domain-dev-ex",
+      "source": "/en/plugins/dev-ex",
       "destination": "/en/plugins/dev-ex/",
       "permanent": true
     },
     {
-      "source": "/it/plugins/leo-domain-dev-ex",
+      "source": "/it/plugins/dev-ex",
       "destination": "/it/plugins/dev-ex/",
       "permanent": true
     },
     {
-      "source": "/en/plugins/leo-domain-engineering",
+      "source": "/en/plugins/engineering",
       "destination": "/en/plugins/engineering/",
       "permanent": true
     },
     {
-      "source": "/it/plugins/leo-domain-engineering",
+      "source": "/it/plugins/engineering",
       "destination": "/it/plugins/engineering/",
       "permanent": true
     },
     {
-      "source": "/en/plugins/leo-domain-copywriting",
+      "source": "/en/plugins/copywriting",
       "destination": "/en/plugins/copywriting/",
       "permanent": true
     },
     {
-      "source": "/it/plugins/leo-domain-copywriting",
+      "source": "/it/plugins/copywriting",
       "destination": "/it/plugins/copywriting/",
       "permanent": true
     },
     {
-      "source": "/en/plugins/leo-domain-documentation",
+      "source": "/en/plugins/documentation",
       "destination": "/en/plugins/documentation/",
       "permanent": true
     },
     {
-      "source": "/it/plugins/leo-domain-documentation",
+      "source": "/it/plugins/documentation",
       "destination": "/it/plugins/documentation/",
       "permanent": true
     },
     {
-      "source": "/en/plugins/leo-domain-platform",
+      "source": "/en/plugins/platform",
       "destination": "/en/plugins/platform/",
       "permanent": true
     },
     {
-      "source": "/it/plugins/leo-domain-platform",
+      "source": "/it/plugins/platform",
       "destination": "/it/plugins/platform/",
       "permanent": true
     },
     {
-      "source": "/en/plugins/leo-domain-product",
+      "source": "/en/plugins/product",
       "destination": "/en/plugins/product/",
       "permanent": true
     },
     {
-      "source": "/it/plugins/leo-domain-product",
+      "source": "/it/plugins/product",
       "destination": "/it/plugins/product/",
       "permanent": true
     },
     {
-      "source": "/en/plugins/leo-domain-qa",
+      "source": "/en/plugins/qa",
       "destination": "/en/plugins/qa/",
       "permanent": true
     },
     {
-      "source": "/it/plugins/leo-domain-qa",
+      "source": "/it/plugins/qa",
       "destination": "/it/plugins/qa/",
       "permanent": true
     },
     {
-      "source": "/en/plugins/leo-domain-security",
+      "source": "/en/plugins/security",
       "destination": "/en/plugins/security/",
       "permanent": true
     },
     {
-      "source": "/it/plugins/leo-domain-security",
+      "source": "/it/plugins/security",
       "destination": "/it/plugins/security/",
       "permanent": true
     },
     {
-      "source": "/en/plugins/leo-domain-visual",
+      "source": "/en/plugins/visual",
       "destination": "/en/plugins/visual/",
       "permanent": true
     },
     {
-      "source": "/it/plugins/leo-domain-visual",
+      "source": "/it/plugins/visual",
       "destination": "/it/plugins/visual/",
       "permanent": true
     },
     {
-      "source": "/en/plugins/leo-domain-management",
+      "source": "/en/plugins/management",
       "destination": "/en/plugins/management/",
       "permanent": true
     },
     {
-      "source": "/it/plugins/leo-domain-management",
+      "source": "/it/plugins/management",
       "destination": "/it/plugins/management/",
       "permanent": true
     },
     {
-      "source": "/en/plugins/leo-infra-souls",
+      "source": "/en/plugins/souls",
       "destination": "/en/plugins/souls/",
       "permanent": true
     },
     {
-      "source": "/it/plugins/leo-infra-souls",
+      "source": "/it/plugins/souls",
       "destination": "/it/plugins/souls/",
       "permanent": true
     },
     {
-      "source": "/en/plugins/leo-domain-ui-design",
+      "source": "/en/plugins/ui-design",
       "destination": "/en/plugins/ui-design/",
       "permanent": true
     },
     {
-      "source": "/it/plugins/leo-domain-ui-design",
+      "source": "/it/plugins/ui-design",
       "destination": "/it/plugins/ui-design/",
       "permanent": true
     },
     {
-      "source": "/en/plugins/leo-domain-product-research",
+      "source": "/en/plugins/product-research",
       "destination": "/en/plugins/product-research/",
       "permanent": true
     },
     {
-      "source": "/it/plugins/leo-domain-product-research",
+      "source": "/it/plugins/product-research",
       "destination": "/it/plugins/product-research/",
       "permanent": true
     }

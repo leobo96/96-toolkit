@@ -92,7 +92,7 @@ never reaches a server, so no host can redirect them server-side. A
 client shim on every page reads the hash, maps it through the generated
 `redirects.json` (from `scripts/renames.tsv`, plus the IA section merges)
 and `location.replace`s to the new path. Path-based old plugin ids
-(`/en/plugins/leo-domain-qa/`) and flat skill aliases are static redirect
+(`/en/plugins/qa/`) and flat skill aliases are static redirect
 pages, so GitHub Pages works without server rules; `vercel.json` carries
 the same redirects as host rules (168, far under the 2,048 limit).
 

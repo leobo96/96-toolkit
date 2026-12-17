@@ -29,8 +29,8 @@ The skill writes `design.md` with six sections, in order: surfaces, color, typog
 *Verify against the live tree; this may be stale.*
 
 - `plugins/agentic-visual-designer/skills/visual-design/SKILL.md`
-- `plugins/agentic-visual-designer/agents/visual-designer-visual-design-builder.md`
-- `plugins/agentic-visual-designer/agents/visual-designer-visual-design-reviewer.md`
+- `plugins/agentic-visual-designer/agents/visual-design-builder.md`
+- `plugins/agentic-visual-designer/agents/visual-design-reviewer.md`
 
 ---
 

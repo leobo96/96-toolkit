@@ -242,8 +242,8 @@ UI design as a library: design-system rules, tokens, components and contracts, c
 - skill `design-system-templates`
 - skill `design-system-tokens`
 - skill `design-system-triage`
-- skill `manager-entry-template-design`
-- skill `manager-entry-template-design-reviewer`
+- skill `ui-design-builder-template`
+- skill `ui-design-reviewer-template`
 - skill `prototype-builder-agent-soul`
 - skill `prototype-reviewer-agent-soul`
 - skill `ui-copy-rules`
@@ -286,8 +286,8 @@ Depends on: none
 
 Visual design shared by every surface, as a library: visual foundations (hierarchy, spacing, surfaces, icons), color rules (OKLCH, contrast, dark mode), typography rules (type scale, leading, fonts), web design rules (surface modes, macrostructure, gates for landing/pricing/docs/blog/portfolio) and slide design rules (sequence, action titles, diagrams, pacing, facts-only lint for decks) and the parallel visual reviewer that is the shared visual critique base for every surface (modes Persuade/Read/Experience/Operate declared before scoring, detector taxonomy, seven-dimension critique); product review potentiates it with an Operate lens in product, and the DESIGN.md init skill that records a project's visual identity layer from its real code.
 
-- agent `visual-designer-visual-design-builder`
-- agent `visual-designer-visual-design-reviewer`
+- agent `visual-design-builder`
+- agent `visual-design-reviewer`
 - skill `color-rules`
 - skill `design-md-model`
 - skill `foundations-rules`
@@ -295,8 +295,8 @@ Visual design shared by every surface, as a library: visual foundations (hierarc
 - skill `typography-rules`
 - skill `visual-critique-review`
 - skill `visual-design`
-- skill `visual-designer-visual-design-builder-agent-soul`
-- skill `visual-designer-visual-design-reviewer-agent-soul`
+- skill `visual-design-builder-agent-soul`
+- skill `visual-design-reviewer-agent-soul`
 - skill `web-design-rules`
 
 Depends on: none

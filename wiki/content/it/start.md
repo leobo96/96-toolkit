@@ -35,7 +35,7 @@ Con lui, routing, debugging e verifica invocano le sue skill. Senza, le skill ch
 
 ## Dai vecchi nomi
 
-Marketplace, plugin, skill e agenti hanno perso il vecchio prefisso `leo-` (per esempio `leo-domain-qa` ora è `qa@96-toolkit`). Gli install esistenti non migrano attraverso il rename del marketplace: rimuovi il vecchio marketplace, aggiungi di nuovo questo repo e reinstalla i plugin che usi. I vecchi link della wiki redirigono alle nuove pagine; `scripts/renames.tsv` nel repository registra ogni vecchio nome.
+Marketplace, plugin, skill e agenti hanno perso il vecchio prefisso `leo-` (per esempio `qa` ora è `qa@96-toolkit`). Gli install esistenti non migrano attraverso il rename del marketplace: rimuovi il vecchio marketplace, aggiungi di nuovo questo repo e reinstalla i plugin che usi. I vecchi link della wiki redirigono alle nuove pagine; `scripts/renames.tsv` nel repository registra ogni vecchio nome.
 
 ## Fuori da Claude Code
 

@@ -1,4 +1,4 @@
-# visual-designer-visual-design-reviewer-agent-soul
+# visual-design-reviewer-agent-soul
 
 Use when reviewing visual designs — adversarial critique and scoring
 
@@ -7,11 +7,11 @@ User-invocable: false
 Allowed tools: ''
 
 ## Source
-Location: `plugins/souls/skills/visual-designer-visual-design-reviewer-agent-soul`
+Location: `plugins/souls/skills/visual-design-reviewer-agent-soul`
 
 ## Capabilities
 
 See `SKILL.md` frontmatter `capabilities` block for inputs, outputs, preconditions, effects, and eval.
 
 ## References
-- [SKILL.md](plugins/souls/skills/visual-designer-visual-design-reviewer-agent-soul/SKILL.md)
+- [SKILL.md](plugins/souls/skills/visual-design-reviewer-agent-soul/SKILL.md)

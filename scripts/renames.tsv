@@ -690,3 +690,9 @@ skill	adapters-vocabulary	vocabulary-adapters	word
 skill	adapters-launchdarkly	feature-flags-launchdarkly	word
 skill	adapters-airtable	tables-airtable	word
 skill	adapters-slack	chat-slack	word
+agent	visual-designer-visual-design-builder	visual-design-builder	word
+agent	visual-designer-visual-design-reviewer	visual-design-reviewer	word
+skill	visual-designer-visual-design-builder-agent-soul	visual-design-builder-agent-soul	word
+skill	visual-designer-visual-design-reviewer-agent-soul	visual-design-reviewer-agent-soul	word
+skill	manager-entry-template-design-reviewer	ui-design-reviewer-template	word
+skill	manager-entry-template-design	ui-design-builder-template	word

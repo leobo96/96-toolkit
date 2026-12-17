@@ -1,5 +1,5 @@
 ---
-name: visual-designer-visual-design-builder-agent-soul
+name: visual-design-builder-agent-soul
 description: Use when building visual designs from briefs — surfaces, color, typography
 allowed-tools: ''
 user-invocable: false
@@ -26,7 +26,7 @@ capabilities:
     timeout: 60
 ---
 
-# Visual-design builder (visual-designer-visual-design-builder)
+# Visual-design builder (visual-design-builder)
 
 ## Capabilities
 

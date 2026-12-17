@@ -18,7 +18,7 @@
     }
   },
   "agents": [
-    "./agents/visual-designer-visual-design-builder.md",
-    "./agents/visual-designer-visual-design-reviewer.md"
+    "./agents/visual-design-builder.md",
+    "./agents/visual-design-reviewer.md"
   ]
 }

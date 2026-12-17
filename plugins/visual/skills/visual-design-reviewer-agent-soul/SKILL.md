@@ -1,5 +1,5 @@
 ---
-name: visual-designer-visual-design-reviewer-agent-soul
+name: visual-design-reviewer-agent-soul
 description: Use when reviewing visual designs — adversarial critique and scoring
 allowed-tools: ''
 user-invocable: false
@@ -22,7 +22,7 @@ capabilities:
     timeout: 60
 ---
 
-# Visual-design reviewer (visual-designer-visual-design-reviewer)
+# Visual-design reviewer (visual-design-reviewer)
 
 ## Capabilities
 

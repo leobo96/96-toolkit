@@ -35,7 +35,7 @@ With it, routing, debugging and verification steps invoke its skills. Without it
 
 ## Coming from the old names
 
-The marketplace and every plugin, skill and agent dropped the old `leo-` prefix (for example `leo-domain-qa` is now `qa@96-toolkit`). Existing installs do not migrate across the marketplace rename: remove the old marketplace, add this repo again, and reinstall the plugins you use. Old wiki links redirect to the new pages; `scripts/renames.tsv` in the repository records every old name.
+The marketplace and every plugin, skill and agent dropped the old `leo-` prefix (for example `qa` is now `qa@96-toolkit`). Existing installs do not migrate across the marketplace rename: remove the old marketplace, add this repo again, and reinstall the plugins you use. Old wiki links redirect to the new pages; `scripts/renames.tsv` in the repository records every old name.
 
 ## Outside Claude Code
 

@@ -1,5 +1,5 @@
 ---
-name: manager-entry-template-design-reviewer
+name: ui-design-reviewer-template
 description: Use when running adversarial design reviews and critiques (template entry): scores screens, flows and prototypes through the rendered and usability lenses and outputs the designer audit reports. Sidecar to the designer; never writes production code.
 allowed-tools: ''
 user-invocable: false

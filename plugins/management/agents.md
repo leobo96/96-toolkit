@@ -20,8 +20,8 @@ Machine-readable index of all agents in the repository. Each agent is defined by
 | `copywriter-reviewer` | copywriting | copywriter-reviewer-agent-soul | manager-entry | false | copy-reviewing |
 | `librarian-builder` | documentation | librarian-builder-agent-soul | manager-entry | false | curate-wiki |
 | `librarian-reviewer` | documentation | librarian-reviewer-agent-soul | manager-entry | false | docs-governance |
-| `visual-designer-visual-design-builder` | visual | visual-designer-visual-design-builder-agent-soul | manager-entry | false | visual-design |
-| `visual-designer-visual-design-reviewer` | visual | visual-designer-visual-design-reviewer-agent-soul | manager-entry | false | visual-critique-review |
+| `visual-design-builder` | visual | visual-design-builder-agent-soul | manager-entry | false | visual-design |
+| `visual-design-reviewer` | visual | visual-design-reviewer-agent-soul | manager-entry | false | visual-critique-review |
 | `ui-design-builder` | ui-design | ui-design-builder-agent-soul | manager-entry | false | agentic-manager-product-design-ui-prototype-design |
 | `ui-design-reviewer` | ui-design | ui-design-reviewer-agent-soul | manager-entry | false | agentic-manager-product-design-reviewer-critique-review |
 | `prototype-builder` | ui-design | prototype-builder-agent-soul | manager-entry | false | agentic-manager-product-design-ui-prototype-design |

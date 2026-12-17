@@ -1927,20 +1927,6 @@
       "path": "plugins/ui-design/skills/design-system-triage/SKILL.md"
     },
     {
-      "name": "manager-entry-template-design",
-      "description": "Use when designing canvas specs, UI motion, prototypes, journeys and UX rules (template entry). Designer hand: owns UI design work end to end. Designs in canvas first. Outputs template-agentic-design documents for the coder to implement; every output is audited by the design reviewer.",
-      "plugin": "ui-design",
-      "kind": "skill",
-      "path": "plugins/ui-design/skills/manager-entry-template-design/SKILL.md"
-    },
-    {
-      "name": "manager-entry-template-design-reviewer",
-      "description": "Use when running adversarial design reviews and critiques (template entry): scores screens, flows and prototypes through the rendered and usability lenses and outputs the designer audit reports. Sidecar to the designer; never writes production code.",
-      "plugin": "ui-design",
-      "kind": "skill",
-      "path": "plugins/ui-design/skills/manager-entry-template-design-reviewer/SKILL.md"
-    },
-    {
       "name": "prototype-builder-agent-soul",
       "description": "Use when building interactive prototype artifacts from canvas specs",
       "plugin": "ui-design",
@@ -1983,11 +1969,25 @@
       "path": "plugins/ui-design/skills/ui-design-builder-agent-soul/SKILL.md"
     },
     {
+      "name": "ui-design-builder-template",
+      "description": "Use when designing canvas specs, UI motion, prototypes, journeys and UX rules (template entry). Designer hand: owns UI design work end to end. Designs in canvas first. Outputs template-agentic-design documents for the coder to implement; every output is audited by the design reviewer.",
+      "plugin": "ui-design",
+      "kind": "skill",
+      "path": "plugins/ui-design/skills/ui-design-builder-template/SKILL.md"
+    },
+    {
       "name": "ui-design-reviewer-agent-soul",
       "description": "Use when reviewing UI designs — adversarial critique, scoring, design-system completeness.",
       "plugin": "ui-design",
       "kind": "skill",
       "path": "plugins/ui-design/skills/ui-design-reviewer-agent-soul/SKILL.md"
+    },
+    {
+      "name": "ui-design-reviewer-template",
+      "description": "Use when running adversarial design reviews and critiques (template entry): scores screens, flows and prototypes through the rendered and usability lenses and outputs the designer audit reports. Sidecar to the designer; never writes production code.",
+      "plugin": "ui-design",
+      "kind": "skill",
+      "path": "plugins/ui-design/skills/ui-design-reviewer-template/SKILL.md"
     },
     {
       "name": "ui-motion-rules",
@@ -2067,18 +2067,18 @@
       "path": "plugins/visual/skills/visual-design/SKILL.md"
     },
     {
-      "name": "visual-designer-visual-design-builder-agent-soul",
+      "name": "visual-design-builder-agent-soul",
       "description": "Use when building visual designs from briefs — surfaces, color, typography",
       "plugin": "visual",
       "kind": "skill",
-      "path": "plugins/visual/skills/visual-designer-visual-design-builder-agent-soul/SKILL.md"
+      "path": "plugins/visual/skills/visual-design-builder-agent-soul/SKILL.md"
     },
     {
-      "name": "visual-designer-visual-design-reviewer-agent-soul",
+      "name": "visual-design-reviewer-agent-soul",
       "description": "Use when reviewing visual designs — adversarial critique and scoring",
       "plugin": "visual",
       "kind": "skill",
-      "path": "plugins/visual/skills/visual-designer-visual-design-reviewer-agent-soul/SKILL.md"
+      "path": "plugins/visual/skills/visual-design-reviewer-agent-soul/SKILL.md"
     },
     {
       "name": "web-design-rules",
@@ -2202,18 +2202,18 @@
       "path": "plugins/ui-design/agents/ui-design-reviewer.md"
     },
     {
-      "name": "visual-designer-visual-design-builder",
+      "name": "visual-design-builder",
       "description": "Visual-design builder: produces visual designs — surfaces, color, typography, layout and hierarchy — from a brief. Verifies the design system is initialized before designing; closes gaps in DESIGN.md, tokens, components, contracts and rules when missing. Outputs visual-design documents, never production code.",
       "plugin": "visual",
       "kind": "agent",
-      "path": "plugins/visual/agents/visual-designer-visual-design-builder.md"
+      "path": "plugins/visual/agents/visual-design-builder.md"
     },
     {
-      "name": "visual-designer-visual-design-reviewer",
+      "name": "visual-design-reviewer",
       "description": "Visual-design reviewer: adversarial critique of visual designs — scores surfaces, finds defects, never grades its own work. Assumes the design is wrong until proven right. Also reviews design-system completeness: DESIGN.md, tokens, components, contracts, CMP-01 to CMP-04.",
       "plugin": "visual",
       "kind": "agent",
-      "path": "plugins/visual/agents/visual-designer-visual-design-reviewer.md"
+      "path": "plugins/visual/agents/visual-design-reviewer.md"
     }
   ]
 }
