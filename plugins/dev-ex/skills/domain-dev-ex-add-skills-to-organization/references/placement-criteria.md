@@ -9,6 +9,7 @@ Score each skill on these, in order. Cite the evidence (a line from the skill) f
 | Actor | the agent that would run it (coder, reviewer, designer, PM, release, QA) | the plugin that owns that agent |
 | Trigger | agent-only, or user-invoked (`disable-model-invocation: true`) | agent-only skills attach to an agent's `skills:`; user-invoked ones need an alias command |
 | Tools and effects | edits product code, touches infra or release, reads trackers, edits skills | product / platform / prod-ops / dev-ex |
+| Slice | the one capability a skill serves, per `repo-organization.md` | the plugin named for that capability, never a layer or grab-bag plugin |
 | Neighbours | existing skills in the candidate plugin covering the same topic | the plugin with the closest neighbours |
 | Vocabulary | product names in a generic skill (see the `repo-vocabulary` dependency) | flag it; the skill may be repo-specific and belong in the repo, not a `*` plugin |
 

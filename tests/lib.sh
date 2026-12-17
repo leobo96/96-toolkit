@@ -5,25 +5,9 @@ SRC="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 ROOT="$SRC/plugins/guard"
 # Constitution plugin carries the four core soft skills
 # All plugins that carry skills/commands (no duplication, no symlinks — each skill lives in exactly one)
-SKILL_PLUGINS=(
-  "$SRC/plugins/common"
-  "$SRC/plugins/common"
-  "$SRC/plugins/management"
-  "$SRC/plugins/documentation"
-  "$SRC/plugins/admin"
-  "$SRC/plugins/product"
-  "$SRC/plugins/engineering"
-  "$SRC/plugins/product-research"
-  "$SRC/plugins/application"
-  "$SRC/plugins/qa"
-  "$SRC/plugins/security"
-  "$SRC/plugins/dev-ex"
-  "$SRC/plugins/platform"
-  "$SRC/plugins/manager-entry"
-    "$SRC/plugins/visual"
-    "$SRC/plugins/ports"
-    "$SRC/plugins/application"
-)
+# Every plugin is checked: the list comes from the folder, never from a hand-kept array.
+SKILL_PLUGINS=()
+for _p in "$SRC"/plugins/*/; do SKILL_PLUGINS+=("${_p%/}"); done
 PASS=0; FAIL=0
 WORK="$(mktemp -d)"
 trap 'rm -rf "$WORK"' EXIT

@@ -41,6 +41,7 @@ is, never by which command invoked this skill.
 
 - **One home per skill and per piece of knowledge.** Never copy into two
   plugins; a second consumer references the owner by name or registry alias.
+- **Screaming, feature-sliced layout.** Placement follows `references/repo-organization.md`: plugins are named for the capability they deliver and hold the whole slice; technical layers are not folders.
 - **Generic first.** Product names and mechanics in `SKILL.md` are
   generalized (vocabulary technique, policy/exec refactor) before anything
   is placed, or flagged repo-specific and kept out of the plugins.

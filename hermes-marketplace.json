@@ -41,6 +41,20 @@
       "displayName": "96 Admin"
     },
     {
+      "name": "release",
+      "source": "./plugins/release",
+      "description": "Release commands for the plugin owner: ship, promote, backport, hotfix and retarget a branch. User-invoked only (disable-model-invocation: true); each aliases the platform skill that holds the rules.",
+      "version": "1.0.0",
+      "displayName": "96 Release"
+    },
+    {
+      "name": "triage",
+      "source": "./plugins/triage",
+      "description": "Triage slice: the unresolved prod and non-prod error-monitoring issues, Dependabot PRs, PR review comments and the combined inbox, each ending in a verdict or a tracker issue. Includes the user-invoked triage commands.",
+      "version": "1.0.0",
+      "displayName": "96 Triage"
+    },
+    {
       "name": "adapters",
       "source": "./plugins/adapters",
       "description": "Real adapter skills for outside systems: one adapter per product (Linear, Intercom, Sentry, LaunchDarkly, Slack, Airtable). Linked to management; management is the only caller.",

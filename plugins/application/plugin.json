@@ -3,7 +3,7 @@
   "name": "application",
   "displayName": "96 Application",
   "version": "1.0.0",
-  "description": "Request-type use cases for the entry shell — bugfix, create feature, refactor, umbrella PR ship, triage and more. Routes each request type to the right domain role.",
+  "description": "Request-type use cases for the entry shell — bugfix, create feature, refactor, umbrella PR ship and more. Routes each request type to the right domain role.",
   "author": {
     "name": "Leonardo Bonaventura"
   },

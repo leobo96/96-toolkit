@@ -1,0 +1,16 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "release",
+  "displayName": "96 Release",
+  "version": "1.0.0",
+  "description": "Release commands for the plugin owner: ship, promote, backport, hotfix and retarget a branch. User-invoked only (disable-model-invocation: true); each aliases the platform skill that holds the rules.",
+  "author": {
+    "name": "Leonardo Bonaventura"
+  },
+  "license": "MIT",
+  "extensions": {
+    "com.nousresearch.hermes": {
+      "skills": "skills"
+    }
+  }
+}

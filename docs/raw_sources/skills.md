@@ -115,6 +115,24 @@ Agents (preloaded skills per agent are in each plugin's `agents/` folder): `mana
 | `docs-governance` | documentation | domain | Librarian (docs governance) |
 | `copy-building` | copywriting | domain | Personal copy |
 | `copy-reviewing` | copywriting | domain | Personal copy |
+| `adapters-claude-artifact` | adapters | infra | Adapters |
+| `manager-entry-template-design-reviewer` | souls | infra | Souls |
+| `manager-entry-template-design` | souls | infra | Souls |
+| `ui-design-builder-soul` | souls | infra | Souls |
+| `ui-design-reviewer-soul` | souls | infra | Souls |
+| `ux-researcher-agent-soul` | souls | infra | Souls |
+| `design-system-agents-md` | ui-design | domain | Designer |
+| `design-system-cmp-checks` | ui-design | domain | Designer |
+| `design-system-components` | ui-design | domain | Designer |
+| `design-system-contracts` | ui-design | domain | Designer |
+| `design-system-decision-map` | ui-design | domain | Designer |
+| `design-system-harness` | ui-design | domain | Designer |
+| `design-system-rules` | ui-design | domain | Designer |
+| `design-system-templates` | ui-design | domain | Designer |
+| `design-system-tokens` | ui-design | domain | Designer |
+| `design-system-triage` | ui-design | domain | Designer |
+| `ui-copy-rules` | ui-design | domain | Designer |
+| `ui-critique-review` | ui-design | domain | Designer |
 | `visual-design` | visual | domain | visual-designer-builder / visual-designer-reviewer |
 | `design-md-model` | visual | domain | library (DESIGN.md model and compliance gate) |
 | `eng-agent-soul` | souls | infra | eng |

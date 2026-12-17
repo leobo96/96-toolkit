@@ -105,22 +105,16 @@ Depends on: none
 
 ## `application` (role)
 
-Product operate & support skills: support articles, error tracker triage, Dependabot, inbox and PR-comment triage — codebase-wide audits and cleanups. Plus the general use-case skills: add content, bugfix, create feature, docs consistency audit, refresh UI, refactor, umbrella PR ship, write docs, designer quality review. Routes each request type to the right domain role.
+Product operate & support skills: support articles — codebase-wide audits and cleanups. Plus the general use-case skills: add content, bugfix, create feature, docs consistency audit, refresh UI, refactor, umbrella PR ship, write docs, designer quality review. Routes each request type to the right domain role.
 
 - skill `use-case-add-content`
 - skill `use-case-bugfix`
 - skill `use-case-create-feature`
 - skill `use-case-designer-quality-review`
 - skill `use-case-docs-consistency-audit`
-- skill `use-case-nonprod-error-triage`
-- skill `use-case-prod-error-resolution`
-- skill `use-case-prod-error-triage`
 - skill `use-case-prd-to-tracker-work`
 - skill `use-case-refactor`
 - skill `use-case-refresh-ui`
-- skill `use-case-triage-dependabot`
-- skill `use-case-triage-inbox`
-- skill `use-case-triage-pr-comments`
 - skill `use-case-umbrella-pr-ship`
 - skill `use-case-write-docs`
 - skill `use-case-write-support-articles`
@@ -167,6 +161,36 @@ Product platform and product-feature skills: code review conventions, frontend l
 - skill `satellite-app-linking`
 
 Depends on: none
+
+## `release` (library)
+
+Release commands for the plugin owner: ship, promote, backport, hotfix and retarget a branch. User-invoked only (disable-model-invocation: true); each aliases the platform skill that holds the rules.
+
+- command `backport`
+- command `hotfix`
+- command `promote`
+- command `retarget-branch`
+- command `ship`
+
+Depends on: none
+
+## `triage` (library)
+
+Triage slice: the unresolved prod and non-prod error-monitoring issues, Dependabot PRs, PR review comments and the combined inbox, each ending in a verdict or a tracker issue. Includes the user-invoked triage commands.
+
+- skill `use-case-nonprod-error-triage`
+- skill `use-case-prod-error-resolution`
+- skill `use-case-prod-error-triage`
+- skill `use-case-triage-dependabot`
+- skill `use-case-triage-inbox`
+- skill `use-case-triage-pr-comments`
+- command `triage-dependabot`
+- command `triage-inbox`
+- command `triage-pr-comments`
+- command `triage-sentry-nonprod`
+- command `triage-sentry-prod`
+
+Depends on: ports (ports for tracker, support-inbox, error-monitor, library-docs)
 
 ## `ui-design` (library)
 

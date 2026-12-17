@@ -1,0 +1,16 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "triage",
+  "displayName": "96 Triage",
+  "version": "1.0.0",
+  "description": "Triage slice: the unresolved prod and non-prod error-monitoring issues, Dependabot PRs, PR review comments and the combined inbox, each ending in a verdict or a tracker issue. Includes the user-invoked triage commands.",
+  "author": {
+    "name": "Leonardo Bonaventura"
+  },
+  "license": "MIT",
+  "extensions": {
+    "com.nousresearch.hermes": {
+      "skills": "skills"
+    }
+  }
+}

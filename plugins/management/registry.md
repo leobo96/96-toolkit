@@ -83,6 +83,10 @@ The only place an alias is bound to a plugin. A plugin's text says "the `<alias>
 | `wiki-curation` | capability | `admin` | `curate-wiki` | optional |
 | `wiki-guidelines` | knowledge | `documentation` | `wiki-guidelines` | optional |
 
-Names that stay literal because the harness needs them: an agent's `skills:` preload, hook scripts, templates and config values, and the `admin` commands. A slash command needs a fixed target, so each command names the skill it aliases.
+Names that stay literal because the harness needs them: an agent's `skills:` preload, hook scripts, templates and config values, and the `admin`, `release` and `triage` commands. A slash command needs a fixed target, so each command names the skill it aliases.
 
-`admin` commands: `add-rule`, `add-skills-to-organization`, `backport`, `create-tracker-issue`, `curate-wiki`, `extract-components`, `find-enforcement-opportunities`, `hotfix`, `init-design`, `init-product`, `plan-my-cycle`, `promote`, `retarget-branch`, `session-prompt-audit`, `ship`, `triage-dependabot`, `triage-inbox`, `triage-pr-comments`, `triage-sentry-nonprod`, `triage-sentry-prod`.
+`release` commands: `backport`, `hotfix`, `promote`, `retarget-branch`, `ship`.
+
+`admin` commands: `add-rule`, `add-skills-to-organization`, `create-tracker-issue`, `curate-wiki`, `extract-components`, `find-enforcement-opportunities`, `init-product`, `plan-my-cycle`, `session-prompt-audit`.
+
+`triage` commands: `triage-dependabot`, `triage-inbox`, `triage-pr-comments`, `triage-sentry-nonprod`, `triage-sentry-prod`.

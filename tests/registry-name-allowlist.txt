@@ -36,7 +36,7 @@ plugins/application/skills/use-case-refresh-ui/SKILL.md|design-md-model
 plugins/application/skills/use-case-refresh-ui/SKILL.md|eng
 plugins/application/skills/use-case-refresh-ui/SKILL.md|eng-reviewer
 plugins/application/skills/use-case-refresh-ui/SKILL.md|prototype-reviewer
-plugins/application/skills/use-case-triage-inbox/references/triage-inbox-execution.md|main
+plugins/triage/skills/use-case-triage-inbox/references/triage-inbox-execution.md|main
 plugins/application/skills/use-case-write-docs/SKILL.md|docs-governance
 plugins/common/skills/auq/SKILL.md|preferences
 plugins/dev-ex/skills/domain-dev-ex-add-skills-to-organization/references/organization-map.md|agent-behavior-rules
@@ -85,3 +85,7 @@ plugins/visual/skills/design-md-model/references/parts-map.md|design-system-toke
 plugins/visual/skills/design-md-model/references/parts-map.md|ui-critique-review
 plugins/visual/skills/design-md-model/references/parts-map.md|ui-motion-rules
 plugins/visual/skills/design-md-model/references/parts-map.md|ui-prototype-design
+# the owner preferences name the release command `promote` as the human-only step.
+plugins/admin/skills/preferences/references/preferences.md|promote
+# triage-inbox hands support-article work to the support-articles use case (cross-slice by design until that skill gets a home of its own).
+plugins/triage/skills/use-case-triage-inbox/SKILL.md|use-case-write-support-articles

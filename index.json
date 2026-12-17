@@ -62,15 +62,15 @@
       "kind": "library"
     },
     {
-      "name": "product",
-      "kind": "library"
-    },
-    {
       "name": "product-research",
       "kind": "library"
     },
     {
       "name": "qa",
+      "kind": "library"
+    },
+    {
+      "name": "release",
       "kind": "library"
     },
     {
@@ -80,6 +80,10 @@
     {
       "name": "souls",
       "kind": "role"
+    },
+    {
+      "name": "triage",
+      "kind": "library"
     },
     {
       "name": "ui-design",
@@ -942,13 +946,6 @@
       "path": "plugins/admin/commands/auq/SKILL.md"
     },
     {
-      "name": "backport",
-      "description": "Use when the base branch must be merged back into the integration branch — alias for the `backport` skill; see that skill for full rules, steps and output.",
-      "plugin": "admin",
-      "kind": "command",
-      "path": "plugins/admin/commands/backport/SKILL.md"
-    },
-    {
       "name": "create-tracker-issue",
       "description": "Use when authoring a tracker issue in two parts (engineer view, then agent context) — the `create-tracker-issue` skill in `product-research`; see that skill for full rules, steps and output.",
       "plugin": "admin",
@@ -977,13 +974,6 @@
       "path": "plugins/admin/commands/find-enforcement-opportunities/SKILL.md"
     },
     {
-      "name": "hotfix",
-      "description": "Use when a fix must reach production without waiting for the next integration-to-base promotion — alias for the `hotfix` skill; see that skill for full rules, steps and output.",
-      "plugin": "admin",
-      "kind": "command",
-      "path": "plugins/admin/commands/hotfix/SKILL.md"
-    },
-    {
       "name": "init-product",
       "description": "Use when initializing or updating a project's PRODUCT.md context layer — the `init-product-context` skill in `product-research`; see that skill for full rules, steps and output.",
       "plugin": "admin",
@@ -1005,67 +995,11 @@
       "path": "plugins/admin/commands/plan-my-cycle/SKILL.md"
     },
     {
-      "name": "promote",
-      "description": "Use when opening or updating a promotion draft PR between long-lived branches — alias for the `promote` skill; see that skill for full rules, steps and output.",
-      "plugin": "admin",
-      "kind": "command",
-      "path": "plugins/admin/commands/promote/SKILL.md"
-    },
-    {
-      "name": "retarget-branch",
-      "description": "Use when a PR is CONFLICTING and must be rebased, or when a feature branch and its PR must move to another base — alias for the `retarget-branch` skill; see that skill for full rules, steps and output.",
-      "plugin": "admin",
-      "kind": "command",
-      "path": "plugins/admin/commands/retarget-branch/SKILL.md"
-    },
-    {
       "name": "session-prompt-audit",
       "description": "Use when auditing session prompts — alias for the `domain-dev-ex-session-prompt-audit` skill; see that skill for full rules, steps and output.",
       "plugin": "admin",
       "kind": "command",
       "path": "plugins/admin/commands/session-prompt-audit/SKILL.md"
-    },
-    {
-      "name": "ship",
-      "description": "Use when asked to ship or merge and clean up a PR — alias for the `ship` skill; see that skill for full rules, steps and output.",
-      "plugin": "admin",
-      "kind": "command",
-      "path": "plugins/admin/commands/ship/SKILL.md"
-    },
-    {
-      "name": "triage-dependabot",
-      "description": "Use when asked to triage open Dependabot PRs, giving one verdict per PR — alias for the `use-case-triage-dependabot` skill; see that skill for full rules, steps and output.",
-      "plugin": "admin",
-      "kind": "command",
-      "path": "plugins/admin/commands/triage-dependabot/SKILL.md"
-    },
-    {
-      "name": "triage-inbox",
-      "description": "Use when running the `use-case-triage-inbox` skill by command. Alias for that skill — see it for full rules, steps and output.",
-      "plugin": "admin",
-      "kind": "command",
-      "path": "plugins/admin/commands/triage-inbox/SKILL.md"
-    },
-    {
-      "name": "triage-pr-comments",
-      "description": "Use when running the `use-case-triage-pr-comments` skill by command. Alias for that skill — see it for full rules, steps and output.",
-      "plugin": "admin",
-      "kind": "command",
-      "path": "plugins/admin/commands/triage-pr-comments/SKILL.md"
-    },
-    {
-      "name": "triage-sentry-nonprod",
-      "description": "Use when listing and triaging unresolved NON-PROD error-monitoring issues. Alias for the `use-case-nonprod-error-triage` skill — see that skill for full rules, steps and output.",
-      "plugin": "admin",
-      "kind": "command",
-      "path": "plugins/admin/commands/triage-sentry-nonprod/SKILL.md"
-    },
-    {
-      "name": "triage-sentry-prod",
-      "description": "Use when triaging unresolved PROD error-monitoring issues. Alias for the `use-case-prod-error-triage` skill — see that skill for full rules, steps and output.",
-      "plugin": "admin",
-      "kind": "command",
-      "path": "plugins/admin/commands/triage-sentry-prod/SKILL.md"
     },
     {
       "name": "whats-next",
@@ -1117,13 +1051,6 @@
       "path": "plugins/application/skills/use-case-idea-to-prd/SKILL.md"
     },
     {
-      "name": "use-case-nonprod-error-triage",
-      "description": "Use when listing and triaging unresolved NON-PROD error-monitoring issues (staging, dev, personal stages), grouped by stage then category, to catch regressions before promotion; report-only. Prod is `use-case-prod-error-triage`.",
-      "plugin": "application",
-      "kind": "skill",
-      "path": "plugins/application/skills/use-case-nonprod-error-triage/SKILL.md"
-    },
-    {
       "name": "use-case-plan-my-cycle",
       "description": "Use when listing assigned cycle issues (Todo/In Progress, all teams) and proposing a ranked plan. Ends with a Plan/Decisions HTML page for approval. Never implements; an approved plan is implemented with one umbrella PR per day.",
       "plugin": "application",
@@ -1136,20 +1063,6 @@
       "plugin": "application",
       "kind": "skill",
       "path": "plugins/application/skills/use-case-prd-to-tracker-work/SKILL.md"
-    },
-    {
-      "name": "use-case-prod-error-resolution",
-      "description": "Use when findings from a prod error triage, audit or review need fixing (one umbrella PR with one sub-PR per fix, planning first and building only after the user says yes) or when error-monitoring issues must be resolved after a fix merged. Investigation is `use-case-prod-error-triage`.",
-      "plugin": "application",
-      "kind": "skill",
-      "path": "plugins/application/skills/use-case-prod-error-resolution/SKILL.md"
-    },
-    {
-      "name": "use-case-prod-error-triage",
-      "description": "Use when triaging unresolved PROD error-monitoring issues (ranked by user and revenue impact) and root-causing each one; investigation only, report-only. Fixing and resolving the issues is `use-case-prod-error-resolution`.",
-      "plugin": "application",
-      "kind": "skill",
-      "path": "plugins/application/skills/use-case-prod-error-triage/SKILL.md"
     },
     {
       "name": "use-case-product-flow-coordination",
@@ -1171,27 +1084,6 @@
       "plugin": "application",
       "kind": "skill",
       "path": "plugins/application/skills/use-case-refresh-ui/SKILL.md"
-    },
-    {
-      "name": "use-case-triage-dependabot",
-      "description": "Use when asked to triage open Dependabot PRs, giving one verdict per PR (READY, NEEDS-WORK or BLOCK) from the manifest diff, pin leaks, hazard packages and CI by head SHA. Report-only; needs `Base branch` and `Package manager`.",
-      "plugin": "application",
-      "kind": "skill",
-      "path": "plugins/application/skills/use-case-triage-dependabot/SKILL.md"
-    },
-    {
-      "name": "use-case-triage-inbox",
-      "description": "Use when asked to triage CI, error monitoring, support inbox and Linear inbox together. Opens tracker umbrella issue with 3-line TL;DR plus one table per inbox, root-causes every item, specs rest as related issues, then stops. Never implements.",
-      "plugin": "application",
-      "kind": "skill",
-      "path": "plugins/application/skills/use-case-triage-inbox/SKILL.md"
-    },
-    {
-      "name": "use-case-triage-pr-comments",
-      "description": "Use when asked to triage the human comments on the user's own PRs (open and merged) and on the linked tracker issues, fix what they raise in one umbrella PR, and reply on the PR and the tracker.",
-      "plugin": "application",
-      "kind": "skill",
-      "path": "plugins/application/skills/use-case-triage-pr-comments/SKILL.md"
     },
     {
       "name": "use-case-umbrella-pr-ship",
@@ -1719,6 +1611,41 @@
       "path": "plugins/qa/skills/test-suite-audit/SKILL.md"
     },
     {
+      "name": "backport",
+      "description": "Use when the base branch must be merged back into the integration branch — alias for the `backport` skill; see that skill for full rules, steps and output.",
+      "plugin": "release",
+      "kind": "command",
+      "path": "plugins/release/commands/backport/SKILL.md"
+    },
+    {
+      "name": "hotfix",
+      "description": "Use when a fix must reach production without waiting for the next integration-to-base promotion — alias for the `hotfix` skill; see that skill for full rules, steps and output.",
+      "plugin": "release",
+      "kind": "command",
+      "path": "plugins/release/commands/hotfix/SKILL.md"
+    },
+    {
+      "name": "promote",
+      "description": "Use when opening or updating a promotion draft PR between long-lived branches — alias for the `promote` skill; see that skill for full rules, steps and output.",
+      "plugin": "release",
+      "kind": "command",
+      "path": "plugins/release/commands/promote/SKILL.md"
+    },
+    {
+      "name": "retarget-branch",
+      "description": "Use when a PR is CONFLICTING and must be rebased, or when a feature branch and its PR must move to another base — alias for the `retarget-branch` skill; see that skill for full rules, steps and output.",
+      "plugin": "release",
+      "kind": "command",
+      "path": "plugins/release/commands/retarget-branch/SKILL.md"
+    },
+    {
+      "name": "ship",
+      "description": "Use when asked to ship or merge and clean up a PR — alias for the `ship` skill; see that skill for full rules, steps and output.",
+      "plugin": "release",
+      "kind": "command",
+      "path": "plugins/release/commands/ship/SKILL.md"
+    },
+    {
       "name": "security-pre-launch-sweep",
       "description": "Use when a release or a security-relevant change needs a security sweep before ship: ownership checks, headers and CORS, personal data in logs and telemetry, dependencies and secrets, integration spot-checks, listing what needs a deployed stage or a human.",
       "plugin": "security",
@@ -1790,7 +1717,7 @@
     },
     {
       "name": "manager-entry-template-design-reviewer",
-      "description": "Use when running adversarial design reviews and critiques (template entry). Design-review hand: runs adversarial design reviews and critiques (rendered and usability lenses; the code lens is run by the code reviewer), scores screens, flows and prototypes with an adversarial stance, and outputs the designer audit reports. Sidecar oversight of the designer work — never downstream, never writes production code.",
+      "description": "Use when running adversarial design reviews and critiques (template entry): scores screens, flows and prototypes through the rendered and usability lenses and outputs the designer audit reports. Sidecar to the designer; never writes production code.",
       "plugin": "souls",
       "kind": "skill",
       "path": "plugins/souls/skills/manager-entry-template-design-reviewer/SKILL.md"
@@ -1871,6 +1798,83 @@
       "plugin": "souls",
       "kind": "skill",
       "path": "plugins/souls/skills/visual-designer-visual-design-reviewer-agent-soul/SKILL.md"
+    },
+    {
+      "name": "use-case-nonprod-error-triage",
+      "description": "Use when listing and triaging unresolved NON-PROD error-monitoring issues (staging, dev, personal stages), grouped by stage then category, to catch regressions before promotion; report-only. Prod is `use-case-prod-error-triage`.",
+      "plugin": "triage",
+      "kind": "skill",
+      "path": "plugins/triage/skills/use-case-nonprod-error-triage/SKILL.md"
+    },
+    {
+      "name": "use-case-prod-error-resolution",
+      "description": "Use when findings from a prod error triage, audit or review need fixing (one umbrella PR with one sub-PR per fix, planning first and building only after the user says yes) or when error-monitoring issues must be resolved after a fix merged. Investigation is `use-case-prod-error-triage`.",
+      "plugin": "triage",
+      "kind": "skill",
+      "path": "plugins/triage/skills/use-case-prod-error-resolution/SKILL.md"
+    },
+    {
+      "name": "use-case-prod-error-triage",
+      "description": "Use when triaging unresolved PROD error-monitoring issues (ranked by user and revenue impact) and root-causing each one; investigation only, report-only. Fixing and resolving the issues is `use-case-prod-error-resolution`.",
+      "plugin": "triage",
+      "kind": "skill",
+      "path": "plugins/triage/skills/use-case-prod-error-triage/SKILL.md"
+    },
+    {
+      "name": "use-case-triage-dependabot",
+      "description": "Use when asked to triage open Dependabot PRs, giving one verdict per PR (READY, NEEDS-WORK or BLOCK) from the manifest diff, pin leaks, hazard packages and CI by head SHA. Report-only; needs `Base branch` and `Package manager`.",
+      "plugin": "triage",
+      "kind": "skill",
+      "path": "plugins/triage/skills/use-case-triage-dependabot/SKILL.md"
+    },
+    {
+      "name": "use-case-triage-inbox",
+      "description": "Use when asked to triage CI, error monitoring, support inbox and Linear inbox together. Opens tracker umbrella issue with 3-line TL;DR plus one table per inbox, root-causes every item, specs rest as related issues, then stops. Never implements.",
+      "plugin": "triage",
+      "kind": "skill",
+      "path": "plugins/triage/skills/use-case-triage-inbox/SKILL.md"
+    },
+    {
+      "name": "use-case-triage-pr-comments",
+      "description": "Use when asked to triage the human comments on the user's own PRs (open and merged) and on the linked tracker issues, fix what they raise in one umbrella PR, and reply on the PR and the tracker.",
+      "plugin": "triage",
+      "kind": "skill",
+      "path": "plugins/triage/skills/use-case-triage-pr-comments/SKILL.md"
+    },
+    {
+      "name": "triage-dependabot",
+      "description": "Use when asked to triage open Dependabot PRs, giving one verdict per PR — alias for the `use-case-triage-dependabot` skill; see that skill for full rules, steps and output.",
+      "plugin": "triage",
+      "kind": "command",
+      "path": "plugins/triage/commands/triage-dependabot/SKILL.md"
+    },
+    {
+      "name": "triage-inbox",
+      "description": "Use when running the `use-case-triage-inbox` skill by command. Alias for that skill — see it for full rules, steps and output.",
+      "plugin": "triage",
+      "kind": "command",
+      "path": "plugins/triage/commands/triage-inbox/SKILL.md"
+    },
+    {
+      "name": "triage-pr-comments",
+      "description": "Use when running the `use-case-triage-pr-comments` skill by command. Alias for that skill — see it for full rules, steps and output.",
+      "plugin": "triage",
+      "kind": "command",
+      "path": "plugins/triage/commands/triage-pr-comments/SKILL.md"
+    },
+    {
+      "name": "triage-sentry-nonprod",
+      "description": "Use when listing and triaging unresolved NON-PROD error-monitoring issues. Alias for the `use-case-nonprod-error-triage` skill — see that skill for full rules, steps and output.",
+      "plugin": "triage",
+      "kind": "command",
+      "path": "plugins/triage/commands/triage-sentry-nonprod/SKILL.md"
+    },
+    {
+      "name": "triage-sentry-prod",
+      "description": "Use when triaging unresolved PROD error-monitoring issues. Alias for the `use-case-prod-error-triage` skill — see that skill for full rules, steps and output.",
+      "plugin": "triage",
+      "kind": "command",
+      "path": "plugins/triage/commands/triage-sentry-prod/SKILL.md"
     },
     {
       "name": "canvas-spec",
@@ -1965,7 +1969,7 @@
     },
     {
       "name": "ui-design",
-      "description": "Common knowledge for UI design and design-system work — references every skill in the plugin: canvas spec, motion, prototypes, journeys, UX rules, copy, critique review, and design system (tokens, components, templates, contracts, rules, harness, CMP checks, triage).",
+      "description": "Use when starting UI design or design-system work and you need the map of every skill in the plugin: canvas spec, motion, prototypes, journeys, UX rules, copy, critique review, and design system (tokens, components, templates, contracts, rules, harness, CMP checks, triage).",
       "plugin": "ui-design",
       "kind": "skill",
       "path": "plugins/ui-design/skills/ui-design/SKILL.md"

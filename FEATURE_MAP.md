@@ -51,7 +51,7 @@ Each entry is verified at its own commit. An entry whose paths changed since the
 - **Backend:** `plugins/admin/commands/<name>/SKILL.md`; each sets `disable-model-invocation: true` and mostly aliases a skill in another plugin (`ship` is `ship`).
 - **Specs:** `plugins/admin/commands/<name>/eval`, `tests/cases/14-add-rule.sh`, `tests/cases/20-docs-list-every-skill.sh`.
 - **Terms:** alias: a command that only points to the skill holding the rules.
-- **Entry points:** `plugins/admin/commands/ship/SKILL.md`, `plugins/admin/commands/hotfix/SKILL.md`.
+- **Entry points:** `plugins/release/commands/ship/SKILL.md`, `plugins/release/commands/hotfix/SKILL.md`.
 - **Verified:** 61ff795d · 2026-12-08 · confidence medium
 
 ## Manager and routing
@@ -86,7 +86,7 @@ Each entry is verified at its own commit. An entry whose paths changed since the
 - **Backend:** `plugins/application/skills/*` (6 skills).
 - **Integrations:** Sentry, Dependabot, the support inbox.
 - **Terms:** umbrella PR: one PR with one sub-PR per fix; hotfix: a fix branched from the Base branch, needs an `Integration branch` key.
-- **Entry points:** `plugins/application/skills/use-case-prod-error-triage/SKILL.md`, `plugins/agentic-platform/skills/hotfix/SKILL.md`.
+- **Entry points:** `plugins/triage/skills/use-case-prod-error-triage/SKILL.md`, `plugins/agentic-platform/skills/hotfix/SKILL.md`.
 - **Verified:** 61ff795d · 2026-12-08 · confidence medium
 
 ## QA and security sign-off

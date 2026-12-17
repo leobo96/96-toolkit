@@ -15,7 +15,7 @@
     "leo-domain-copywriting": "copywriting",
     "leo-domain-documentation": "documentation",
     "leo-domain-platform": "platform",
-    "leo-domain-product": "product",
+    "leo-domain-product": "application",
     "leo-domain-qa": "qa",
     "leo-domain-security": "security",
     "leo-domain-visual": "visual",
@@ -42,7 +42,7 @@
     {
       "name": "application",
       "source": "./plugins/application",
-      "description": "Request-type use cases for the entry shell — bugfix, create feature, refactor, umbrella PR ship, triage and more. Routes each request type to the right domain role.",
+      "description": "Request-type use cases for the entry shell — bugfix, create feature, refactor, umbrella PR ship and more. Routes each request type to the right domain role.",
       "version": "1.0.0",
       "displayName": "96 Application"
     },
@@ -59,6 +59,20 @@
       "description": "Admin skills for the plugin owner: user-invoked commands (hotfix, ship, promote, backport and more, each with disable-model-invocation: true) and the owner's personal working preferences.",
       "version": "1.0.0",
       "displayName": "96 Admin"
+    },
+    {
+      "name": "release",
+      "source": "./plugins/release",
+      "description": "Release commands for the plugin owner: ship, promote, backport, hotfix and retarget a branch. User-invoked only (disable-model-invocation: true); each aliases the platform skill that holds the rules.",
+      "version": "1.0.0",
+      "displayName": "96 Release"
+    },
+    {
+      "name": "triage",
+      "source": "./plugins/triage",
+      "description": "Triage slice: the unresolved prod and non-prod error-monitoring issues, Dependabot PRs, PR review comments and the combined inbox, each ending in a verdict or a tracker issue. Includes the user-invoked triage commands.",
+      "version": "1.0.0",
+      "displayName": "96 Triage"
     },
     {
       "name": "adapters",
@@ -101,13 +115,6 @@
       "description": "Platform and release skills: SST stage ops, git flow, merge and PR-hygiene gates, preflight checks, persisted-schema migration and satellite-app linking.",
       "version": "1.0.0",
       "displayName": "96 Platform"
-    },
-    {
-      "name": "product",
-      "source": "./plugins/product",
-      "description": "Product flow coordination: the manager-owned flow across product roles — specs, reviews, canvas, prototype, code and review steps; each step is brief in, report plus artifact out. It holds no skills of its own.",
-      "version": "1.0.0",
-      "displayName": "96 Product"
     },
     {
       "name": "qa",

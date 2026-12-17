@@ -6,7 +6,7 @@ SETUP="$SRC/scripts/setup/setup.py"
 R="$WORK/agent-repo"; rm -rf "$R"; mkdir -p "$R"; git -C "$R" init -q -b main
 printf '# Repo\n\n## Orchestrator\n\n- **Base branch:** `staging`. (note)\n- **Custom thing:** keep\n\n<!-- marker -->\n\n## Next\n' > "$R/CLAUDE.md"
 echo '{"dependencies":{"hono":"4"}}' > "$R/package.json"; echo '{}' > "$R/pnpm-lock.yaml"
-scan="$(python3 "$SETUP" scan --root "$R")"
+scan="$(PYTHONUSERBASE="$(python3 -m site --user-base)" HOME="$WORK/home" python3 "$SETUP" scan --root "$R")"  # hermetic: ignore the installed plugin cache
 check "scan lists the vocabulary" "$(jq '.keys | length > 50' <<<"$scan")" "true"
 check "scan marks a defined key" "$(jq -r '.keys[] | select(.name=="Base branch") | .defined' <<<"$scan")" "true"
 check "scan keeps a repo-only key" "$(jq -r '[.keys[].name] | index("Custom thing") != null' <<<"$scan")" "true"
