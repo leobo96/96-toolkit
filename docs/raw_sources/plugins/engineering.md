@@ -23,3 +23,7 @@ Source: `./plugins/engineering`
 - [`product-eng-storybook-rules`](skills/product-eng-storybook-rules/) — Use when writing or reviewing Storybook stories, i18n glossary implementation, shadcn primitive wrappers, test providers, or test copy assertions. The coder's Storybook and UI-copy mechanics.
 - [`product-eng-typescript-rules`](skills/product-eng-typescript-rules/) — Use when writing or reviewing TypeScript that writes comments, declares constants, enum-like unions, zod enums, money fields, or groups/tallies collections. The user's naming and typing conventions beyond the always-loaded core.
 - [`product-eng-zod-schema-rules`](skills/product-eng-zod-schema-rules/) — Use when writing or reviewing zod schemas for entities, add/edit commands, read models, forms, or repo input types. The user's Base/Read pair, Required/Clearable/Stated split, nullable vs optional rules.
+
+## Commands (1)
+
+- [`extract-components`](commands/extract-components/) — Use when extracting reusable components or ui-designer tokens from an app codebase — alias for the `product-eng-extract-components` skill; see that skill for full rules, steps and output.

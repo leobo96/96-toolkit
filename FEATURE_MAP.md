@@ -7,7 +7,7 @@ Each entry is verified at its own commit. An entry whose paths changed since the
 - This repo is the source of the `96-toolkit` plugin marketplace, not an app. A "feature" is a capability a plugin gives an agent or the user.
 - Every plugin lives in `plugins/<name>/` with two manifests: `.claude-plugin/plugin.json` (Claude Code) and `plugin.json` at the plugin root (Hermes); the marketplace (`96-toolkit`) list is `.claude-plugin/marketplace.json`.
 - Policy lives in `skills/<name>/SKILL.md`; commands, flags and queries live in that skill's `references/` or `scripts/` (see `ARCHITECTURE.md`).
-- Agents are `plugins/<name>/agents/*.md`; user-only commands are `plugins/admin/commands/*`.
+- Agents are `plugins/<name>/agents/*.md`; user-only commands are `plugins/<name>/commands/*`.
 - No CI workflows exist. The checks are local: `bash tests/run.sh`.
 - Repo vocabulary values live in `.claude/repo-values.json` (mostly `n/a` here; the `Wiki ...` keys and `Feature map` are set).
 - Default owner: Leo.
@@ -18,10 +18,10 @@ Each entry is verified at its own commit. An entry whose paths changed since the
 ## Core behavior rules
 
 - **What:** the always-on rules every agent follows: behavior, engineer roles, repo vocabulary.
-- **Backend:** `plugins/common/skills/*` (4 skills).
+- **Backend:** `plugins/management/skills/*` (4 skills).
 - **Specs:** `tests/cases/21-one-home-per-core-rule.sh`, `tests/cases/26-vocabulary.sh`.
 - **Terms:** vocabulary key: a named repo value such as Base branch.
-- **Entry points:** `plugins/template-agentic-manager-entry/skills/port-vocabulary/SKILL.md`, `plugins/adapters/skills/infra-adapters-vocabulary/SKILL.md`, `plugins/common/skills/agent-behavior-rules/SKILL.md`.
+- **Entry points:** `plugins/template-agentic-manager-entry/skills/port-vocabulary/SKILL.md`, `plugins/adapters/skills/infra-adapters-vocabulary/SKILL.md`, `plugins/management/skills/agent-behavior-rules/SKILL.md`.
 - **Verified:** 61ff795d · 2026-12-08 · confidence medium
 
 ## Guard hooks
@@ -48,8 +48,8 @@ Each entry is verified at its own commit. An entry whose paths changed since the
 
 - **What:** 19 commands only the user can invoke: ship, promote, hotfix, backport, retarget, triage, add rule, add skills, init product, init design and more.
 - **Surfaces:** `/*` slash commands.
-- **Backend:** `plugins/admin/commands/<name>/SKILL.md`; each sets `disable-model-invocation: true` and mostly aliases a skill in another plugin (`ship` is `ship`).
-- **Specs:** `plugins/admin/commands/<name>/eval`, `tests/cases/14-add-rule.sh`, `tests/cases/20-docs-list-every-skill.sh`.
+- **Backend:** `plugins/<owner-plugin>/commands/<name>/SKILL.md`; each sets `disable-model-invocation: true` and mostly aliases a skill in another plugin (`ship` is `ship`).
+- **Specs:** `plugins/<owner-plugin>/commands/<name>/eval`, `tests/cases/14-add-rule.sh`, `tests/cases/20-docs-list-every-skill.sh`.
 - **Terms:** alias: a command that only points to the skill holding the rules.
 - **Entry points:** `plugins/release/commands/ship/SKILL.md`, `plugins/release/commands/hotfix/SKILL.md`.
 - **Verified:** 61ff795d · 2026-12-08 · confidence medium
@@ -57,10 +57,10 @@ Each entry is verified at its own commit. An entry whose paths changed since the
 ## Manager and routing
 
 - **What:** the Tech Lead agent sizes a change (tier S, M, L), briefs coders, coordinates review and QA.
-- **Backend:** `plugins/manager-entry/agents/manager-entry.md`, `plugins/common/skills/assign-issue`, `plugins/common/skills/routing`, `plugins/common/skills/manager-entry-manager-onboard`.
-- **Specs:** `plugins/common/skills/assign-issue/eval`, `plugins/common/skills/manager-entry-manager-onboard/eval`.
+- **Backend:** `plugins/manager-entry/agents/manager-entry.md`, `plugins/management/skills/assign-issue`, `plugins/management/skills/routing`, `plugins/management/skills/manager-entry-manager-onboard`.
+- **Specs:** `plugins/management/skills/assign-issue/eval`, `plugins/management/skills/manager-entry-manager-onboard/eval`.
 - **Terms:** tier S/M/L: change size that decides how much planning and review it gets.
-- **Entry points:** `plugins/manager-entry/agents/manager-entry.md`, `plugins/common/skills/routing/SKILL.md`.
+- **Entry points:** `plugins/manager-entry/agents/manager-entry.md`, `plugins/management/skills/routing/SKILL.md`.
 - **Verified:** 5103afb8 (uncommitted changes on top) · 2026-12-08 · confidence medium
 
 ## Product team
@@ -119,8 +119,8 @@ Each entry is verified at its own commit. An entry whose paths changed since the
 ## Soft skills
 
 - **What:** helpers outside the role hierarchy: feature map, dev servers, what's next, impersonating a role. Handoff, team messages and slides artifacts live in `comms`.
-- **Backend:** `plugins/common/skills/*` (7 skills, including impersonating a role), `plugins/common/skills/*` (3 skills).
-- **Entry points:** `plugins/common/skills/feature-map/SKILL.md`, `plugins/common/skills/create-slides-artifact/SKILL.md`.
+- **Backend:** `plugins/management/skills/*` (7 skills, including impersonating a role), `plugins/management/skills/*` (3 skills).
+- **Entry points:** `plugins/dev-ex/skills/feature-map/SKILL.md`, `plugins/documentation/skills/create-slides-artifact/SKILL.md`.
 - **Verified:** 61ff795d · 2026-12-08 · confidence medium
 
 ## Personal copy
@@ -142,7 +142,7 @@ Each entry is verified at its own commit. An entry whose paths changed since the
 ## Router, registry and personal preferences
 
 - **What:** how the plugins compose: a module is a plugin that refers only to itself; every plugin depends only on the router, whose registry table defines each dependency alias and which holds the repo vocabulary; and the owner's personal working preferences.
-- **Backend:** `plugins/manager-entry/skills/manager-entry/SKILL.md`, `plugins/admin/skills/preferences/SKILL.md`.
+- **Backend:** `plugins/manager-entry/skills/manager-entry/SKILL.md`, `plugins/management/skills/preferences/SKILL.md`.
 - **Terms:** module: a plugin; dependency alias: a name for something in another module, defined only in the entry's registry table (`references/registry.md`); entry: what each module provides and depends on (the `manager-entry` plugin); direct report: a role the tech lead delegates to (the product roles, QA, Security, the platform manager, the product maintainer, DevEx, the Librarian).
 - **Entry points:** `plugins/manager-entry/skills/manager-entry/SKILL.md`, `ARCHITECTURE.md` (Entry and registry).
 - **Verified:** not yet verified

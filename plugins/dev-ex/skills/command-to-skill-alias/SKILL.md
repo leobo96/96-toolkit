@@ -31,7 +31,7 @@ A user-invoked command that needs implementation lives as a skill in its role's 
 ## Prerequisites
 
 - Target plugin exists (for example the product manager, the maintainer, the developer experience agent or the platform operator)
-- The command folder exists under `plugins/admin/commands/<name>/`
+- The command folder exists under `plugins/<owner-plugin>/commands/<name>/`
 - `scripts/renames.tsv` is writable
 
 ## Steps
@@ -39,7 +39,7 @@ A user-invoked command that needs implementation lives as a skill in its role's 
 ### 1. Move the command folder to skills
 
 ```bash
-git mv plugins/admin/commands/<name> plugins/<target-plugin>/skills/<name>
+git mv plugins/<owner-plugin>/commands/<name> plugins/<target-plugin>/skills/<name>
 ```
 
 Move all contents: `SKILL.md`, `references/`, `scripts/`.
@@ -56,7 +56,7 @@ Skills do not set this flag; only user-invoked commands do.
 
 ### 3. Create the alias command (only if the name was user-invoked)
 
-If the old command name was invoked by users via slash commands, create `plugins/admin/commands/<name>/SKILL.md`:
+If the old command name was invoked by users via slash commands, create `plugins/<target-plugin>/commands/<name>/SKILL.md`:
 
 ```yaml
 ---
@@ -114,4 +114,4 @@ Commit all changes together.
 
 ## Commands that stay as commands (no skill)
 
-None today: every command in `plugins/admin/commands/` is an alias. A user-invoked-only command with no corresponding skill would stay a command without an alias and be listed here.
+None today: every command in a plugin's `commands/` folder is an alias. A user-invoked-only command with no corresponding skill would stay a command without an alias and be listed here.

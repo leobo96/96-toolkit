@@ -2,24 +2,7 @@
 
 A module is a plugin, of one of three kinds, declared in its heading. A **role** module's interface is its agent (or agents): capability aliases that resolve into it name the agent, and its skills are the role's private implementation. A **library** module has no agent facade: its interface is the skill or port an alias names. An **enforced** module exposes nothing to call: hooks and lint rules act on their own. Each section lists what the module provides (its agents and skills; each one's own description says when to use it) and which modules it depends on. Aliases resolve in `registry.md`; this file only describes the composition.
 
-## `admin` (library)
 
-Admin skills for the plugin owner: user-invoked commands (hotfix, ship, promote, backport and more, each with disable-model-invocation: true) and the owner's personal working preferences.
-
-- skill `preferences`
-
-Depends on: none
-
-## `common` (library)
-
-Communication skills: write a handoff note for a human teammate, draft team-channel messages and transactional email copy, and build slide decks as Claude artifacts (audience, message and artifact mechanics; slide design itself is consumed through the `slide-design` dependency).
-
-- skill `create-slides-artifact`
-- skill `decision-artifact`
-- skill `handoff`
-- skill `write-team-messages`
-
-Depends on: none
 
 ## `copywriting` (library)
 
@@ -42,6 +25,12 @@ DevEx skills: improve agent capabilities, set context, change model mix, codebas
 - skill `monorepo-health-check`
 - skill `domain-dev-ex-declutter-cleanup`
 - skill `domain-dev-ex-session-prompt-audit`
+- skill `dev-servers`
+- skill `feature-map`
+- command `add-rule`
+- command `add-skills-to-organization`
+- command `find-enforcement-opportunities`
+- command `session-prompt-audit`
 
 Depends on: none
 
@@ -66,6 +55,7 @@ Engineering skills catalogue: product-engineering rules for backend (serverless,
 - skill `product-eng-storybook-rules`
 - skill `product-eng-typescript-rules`
 - skill `product-eng-zod-schema-rules`
+- command `extract-components`
 
 Depends on: none
 
@@ -81,6 +71,10 @@ Documentation skills: docs governance — every doc produced is saved in docs/ra
 
 - skill `curate-wiki`
 - skill `docs-governance`
+- skill `create-slides-artifact`
+- skill `decision-artifact`
+- skill `curate-wiki`
+- command `curate-wiki`
 
 Depends on: none
 
@@ -120,6 +114,7 @@ Product operate & support skills: support articles — codebase-wide audits and 
 - skill `use-case-write-support-articles`
 - skill `use-case-idea-to-prd`
 - skill `use-case-product-flow-coordination`
+- command `plan-my-cycle`
 
 Depends on: ports (ports for tracker, support-inbox, error-monitor, library-docs), product-research (product research)
 
@@ -229,6 +224,8 @@ Product research skills catalogue: idea to PRD, PRD to tracker work, tracker iss
 - skill `use-case-prd-to-tracker-work`
 - skill `reviewing`
 - skill `site-ui-refresh`
+- command `create-tracker-issue`
+- command `init-product`
 
 Depends on: none
 
@@ -270,6 +267,16 @@ Management skills: issue assignment, role impersonation, routing, agent behavior
 - skill `composition-root`
 - skill `impersonate-role`
 - skill `routing`
+- skill `auq`
+- skill `main`
+- skill `whats-next`
+- skill `handoff`
+- skill `write-team-messages`
+- skill `domain-shared-pb`
+- skill `preferences`
+- command `auq`
+- command `main`
+- command `whats-next`
 
 Depends on: none
 
@@ -318,16 +325,6 @@ Real adapter skills for outside systems: one adapter per product (Linear, Interc
 
 Depends on: none
 
-## `common` (library)
-
-Shared rules and conventions that apply to every plugin: engineer roles, dev servers, feature map, what's next.
-
-- skill `dev-servers`
-- skill `shared-engineer-roles`
-- skill `feature-map`
-- skill `whats-next`
-
-Depends on: none
 
 ## `souls` (role)
 

@@ -37,10 +37,11 @@ PLUGIN_SKILLS = get_plugin_skills()
 SKILL_PLUGIN = {
     skill: plugin for plugin, skills in PLUGIN_SKILLS.items() for skill in skills
 }
-COMMANDS = set()
-commands_dir = PLUGINS_DIR / "admin" / "commands"
-if commands_dir.is_dir():
-    COMMANDS = {d.name for d in commands_dir.iterdir() if d.is_dir()}
+# Commands live in the commands/ folder of the plugin that owns the capability.
+COMMANDS = {}
+for _cmd_dir in sorted(PLUGINS_DIR.glob("*/commands/*")):
+    if _cmd_dir.is_dir():
+        COMMANDS.setdefault(_cmd_dir.name, _cmd_dir.parent.parent.name)
 AGENTS = sorted(f.stem for f in (RAW / "agents").glob("*.md"))
 
 # The viewer resolves links root-relative within docs/wiki/<lang>/, so
@@ -53,7 +54,7 @@ def rewrite_links(content):
         if kind == "skills" and name in SKILL_PLUGIN:
             return f"[{label}](skills/{name}.md)"
         if name in COMMANDS:
-            return f"[{label}](../../../plugins/admin/commands/{name}/)"
+            return f"[{label}](../../../plugins/{COMMANDS[name]}/commands/{name}/)"
         # Target does not exist in the repo (e.g. the stale init-design
         # alias): keep the label, drop the dead link.
         return label
@@ -144,11 +145,11 @@ PAGE_MAP = [
     ("repo-values.md", "concepts/how-the-repo-evolved.md", "How the repo evolved", []),
     ("ORGANOGRAM_TARGET_STATE.md", "concepts/org-model.md", "Organigram — target state", []),
     ("layout.md", "concepts/policy-and-mechanism.md", "Policy and mechanism", []),
-    ("enforcement.md", "concepts/policy-and-mechanism.md", "Rule to enforcer map", ["admin"]),
+    ("enforcement.md", "concepts/policy-and-mechanism.md", "Rule to enforcer map", ["dev-ex"]),
     ("visual-design.md", "concepts/visual-design.md", "Visual design", ["visual"]),
     ("skills.md", "concepts/skills.md", "Skills", []),
     ("skills-by-intent.md", "concepts/skills-by-intent.md", "Skills by intent", []),
-    ("harness-mapping.md", "concepts/repo-vocabulary.md", "Repo vocabulary", ["admin"]),
+    ("harness-mapping.md", "concepts/repo-vocabulary.md", "Repo vocabulary", ["dev-ex"]),
     
     # Domains
     ("skill-use-case-gap-analysis.md", "domains/devex.md", "DevEx", ["dev-ex"]),
@@ -161,9 +162,9 @@ PAGE_MAP = [
     
     # Infrastructure
     ("adapters.md", "infrastructure/guard-hooks.md", "Guard hooks", ["adapters"]),
-    ("settings.md", "infrastructure/tests-evals-and-releasing.md", "Tests, evals & releasing", ["admin"]),
+    ("settings.md", "infrastructure/tests-evals-and-releasing.md", "Tests, evals & releasing", ["dev-ex"]),
     ("enforcement.md", "infrastructure/lint-and-enforcement.md", "Lint & enforcement", ["guard"]),
-    ("harness-mapping.md", "infrastructure/setup-and-prerequisites.md", "Setup & prerequisites", ["admin"]),
+    ("harness-mapping.md", "infrastructure/setup-and-prerequisites.md", "Setup & prerequisites", ["dev-ex"]),
     ("settings.md", "domains/docs-and-shared-skills.md", "Docs & shared skills", ["documentation"]),
     
     # Plugins - each plugin gets its own page with skill navigation
@@ -182,11 +183,9 @@ PAGE_MAP = [
     ("plugins/ui-design.md", "plugins/ui-design.md", "ui-design", ["ui-design"]),
     ("plugins/visual.md", "plugins/visual.md", "visual", ["visual"]),
     ("plugins/adapters.md", "plugins/adapters.md", "adapters", ["adapters"]),
-    ("plugins/admin.md", "plugins/admin.md", "admin", ["admin"]),
     ("plugins/guard.md", "plugins/guard.md", "guard", ["guard"]),
     ("plugins/ports.md", "plugins/ports.md", "ports", ["ports"]),
     ("plugins/souls.md", "plugins/souls.md", "souls", ["souls"]),
-    ("plugins/common.md", "plugins/common.md", "common", ["common"]),
 ]
 
 # Add skill pages: one per real skill. Skills without a raw source page
@@ -286,9 +285,9 @@ The wiki is curated from `docs/raw_sources/` and from the skills and agents of t
 
 | Layer | Plugins | Purpose |
 |---|---|---|
-| Domain | `copywriting`, `dev-ex`, `documentation`, `engineering`, `management`, `platform`, `ports`, `product-research`, `product`, `qa`, `security`, `common`, `ui-design`, `visual` | Core orchestratable skills — atomic capabilities that use cases compose |
+| Domain | `copywriting`, `dev-ex`, `documentation`, `engineering`, `management`, `platform`, `ports`, `product-research`, `qa`, `release`, `security`, `triage`, `ui-design`, `visual` | Core orchestratable skills — atomic capabilities that use cases compose |
 | Application | `application` | Use-case workflows that orchestrate domain skills |
-| Infra | `adapters`, `admin`, `guard`, `souls` | Cross-repo adaptation plumbing — adapters, administration, guard, souls |
+| Infra | `adapters`, `guard`, `souls` | Cross-repo adaptation plumbing — adapters, guard, souls |
 
 ## Concepts
 

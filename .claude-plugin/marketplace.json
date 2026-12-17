@@ -7,8 +7,8 @@
     "leo-infra-guard": "guard",
     "leo-infra-ports": "ports",
     "leo-application": "application",
-    "leo-common": "common",
-    "leo-infra-administration": "admin",
+    "leo-common": "management",
+    "leo-infra-administration": "management",
     "leo-infra-adapters": "adapters",
     "leo-domain-dev-ex": "dev-ex",
     "leo-domain-engineering": "engineering",
@@ -22,7 +22,10 @@
     "leo-domain-management": "management",
     "leo-infra-souls": "souls",
     "leo-domain-ui-design": "ui-design",
-    "leo-domain-product-research": "product-research"
+    "leo-domain-product-research": "product-research",
+    "admin": "management",
+    "common": "management",
+    "product": "application"
   },
   "plugins": [
     {
@@ -45,20 +48,6 @@
       "description": "Request-type use cases for the entry shell — bugfix, create feature, refactor, umbrella PR ship and more. Routes each request type to the right domain role.",
       "version": "1.0.0",
       "displayName": "96 Application"
-    },
-    {
-      "name": "common",
-      "source": "./plugins/common",
-      "description": "Shared conventions every plugin loads: dev servers, the feature map, handoffs, decision and slide artifacts, team messages, what's next.",
-      "version": "1.0.0",
-      "displayName": "96 Common"
-    },
-    {
-      "name": "admin",
-      "source": "./plugins/admin",
-      "description": "Admin skills for the plugin owner: user-invoked commands (hotfix, ship, promote, backport and more, each with disable-model-invocation: true) and the owner's personal working preferences.",
-      "version": "1.0.0",
-      "displayName": "96 Admin"
     },
     {
       "name": "release",

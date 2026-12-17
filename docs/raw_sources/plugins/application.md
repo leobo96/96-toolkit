@@ -20,3 +20,7 @@ Source: `./plugins/application`
 - [`use-case-umbrella-pr-ship`](skills/use-case-umbrella-pr-ship/) — Use when the person asks to implement work under one umbrella PR, merge sub-PRs autonomously, or ship to staging; request type = umbrella PR ship.
 - [`use-case-write-docs`](skills/use-case-write-docs/) — Use when the person asks to write documentation for a change, decision, or feature, saved as source of truth; request type = write docs.
 - [`use-case-write-support-articles`](skills/use-case-write-support-articles/) — Use when writing or revising support-center articles so the inbox's AI agent can auto-answer recurring tickets, or when mining resolved conversations for that content. Evidence-based authoring and ticket-versus-bug triage; needs the `Support inbox` key.
+
+## Commands (1)
+
+- [`plan-my-cycle`](commands/plan-my-cycle/) — Use when running the `use-case-plan-my-cycle` skill by command (plan the current cycle, page in the user's language). Alias for that skill. See the skill for full rules, steps and output.

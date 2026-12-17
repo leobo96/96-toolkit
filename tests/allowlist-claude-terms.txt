@@ -8,4 +8,4 @@ plugins/adapters/skills/adapters-vocabulary/references/harness-mapping.md
 plugins/guard/hooks/guards/require-ask-user-question.sh
 plugins/dev-ex/skills/domain-dev-ex-session-prompt-audit/scripts/audit-prompts.py
 scripts/setup/settings/settings.template.json
-plugins/common/skills/auq/SKILL.md
+plugins/management/skills/auq/SKILL.md

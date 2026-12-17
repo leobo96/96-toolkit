@@ -27,20 +27,6 @@
       "displayName": "96 Application"
     },
     {
-      "name": "common",
-      "source": "./plugins/common",
-      "description": "Shared rules and conventions that apply to every plugin: agent behavior rules, engineer roles, impersonating a role, dev servers, feature map, what's next.",
-      "version": "1.0.0",
-      "displayName": "96 Common"
-    },
-    {
-      "name": "admin",
-      "source": "./plugins/admin",
-      "description": "Admin skills for the plugin owner: user-invoked commands (hotfix, ship, promote, backport and more, each with disable-model-invocation: true) and the owner's personal working preferences.",
-      "version": "1.0.0",
-      "displayName": "96 Admin"
-    },
-    {
       "name": "release",
       "source": "./plugins/release",
       "description": "Release commands for the plugin owner: ship, promote, backport, hotfix and retarget a branch. User-invoked only (disable-model-invocation: true); each aliases the platform skill that holds the rules.",

@@ -42,6 +42,7 @@ Agents (preloaded skills per agent are in each plugin's `agents/` folder): `mana
 | `product-eng-scaffold-backend-module` | engineering | domain | eng |
 | `command-to-skill-alias` | dev-ex | domain | DevEx |
 | `cut-text` | dev-ex | domain | DevEx |
+| `resume-e2e-audit` | dev-ex | domain | DevEx |
 | `product-eng-extract-components` | engineering | domain | eng |
 | `satellite-app-linking` | product | domain | eng |
 | `ci-failure-fixing` | product | domain | eng |
@@ -69,15 +70,15 @@ Agents (preloaded skills per agent are in each plugin's `agents/` folder): `mana
 | `use-case-triage-pr-comments` | application | application | Product Ops |
 | `use-case-write-support-articles` | application | application | Product Ops |
 | `ship` | platform | domain | platform |
-| `preferences` | admin | infra | Personal |
+| `preferences` | management | infra | Personal |
 | `admin-dependencies` | admin | infra | Dependencies |
 | `manager-entry-dependencies` | infra-management | infra | Dependencies |
 | `shared-dependencies` | common | domain | Dependencies |
 | `comms-dependencies` | management | domain | Dependencies |
-| `handoff` | common | domain | Communication |
-| `write-team-messages` | common | domain | Communication |
-| `create-slides-artifact` | common | domain | Communication |
-| `decision-artifact` | common | domain | Communication |
+| `handoff` | management | domain | Communication |
+| `write-team-messages` | management | domain | Communication |
+| `create-slides-artifact` | documentation | domain | Communication |
+| `decision-artifact` | documentation | domain | Communication |
 | `dev-ex-dependencies` | dev-ex | domain | Dependencies |
 | `port-tracker` | ports | domain | Adapters |
 | `port-support-inbox` | ports | domain | Adapters |
@@ -91,11 +92,11 @@ Agents (preloaded skills per agent are in each plugin's `agents/` folder): `mana
 | `infra-adapters-slack` | adapters | infra | Adapters |
 | `infra-adapters-posthog` | adapters | infra | Adapters |
 | `infra-adapters-vocabulary` | adapters | infra | Registry |
-|| `agent-behavior-rules` | common | domain | Soft skills ||
-|| `routing` | common | domain | Soft skills ||
+|| `agent-behavior-rules` | management | domain | Soft skills ||
+|| `routing` | management | domain | Soft skills ||
 || `manager-entry-manager-onboard` | management | domain | Soft skills ||
 || `shared-engineer-roles` | common | domain | Soft skills ||
-|| `dev-servers` | common | domain | Soft skills ||
+|| `dev-servers` | dev-ex | domain | Soft skills ||
 || `impersonate-role` | management | domain | Soft skills ||
 || `rebuild-wiki` | documentation | domain | Librarian (wiki rebuild) ||
 || `wiki-guidelines` | documentation | domain | Librarian (wiki guidelines) ||

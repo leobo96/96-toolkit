@@ -28,13 +28,13 @@ The only place an alias is bound to a plugin. A plugin's text says "the `<alias>
 | `design-reviewer` | capability | `souls` | `ui-design-reviewer` | optional |
 | `docs-policy` | capability | `documentation` | `docs-governance` | optional |
 | `error-monitor` | capability | `ports` | `port-error-monitor` | optional |
-| `handoff` | knowledge | `common` | `handoff` | optional |
+| `handoff` | knowledge | `management` | `handoff` | optional |
 | `interface-copy` | knowledge | `ui-design` | `ui-copy-rules` | optional |
 | `issue-creation` | capability | `souls` | `ux-researcher` | optional |
 | `launch-readiness` | capability | `souls` | `qa` | optional |
 | `library-docs` | capability | `ports` | `port-library-docs` | optional |
-| `local-servers` | knowledge | `common` | `dev-servers` | optional |
-| `owner-preferences` | knowledge | `admin` | `preferences` | optional |
+| `local-servers` | knowledge | `dev-ex` | `dev-servers` | optional |
+| `owner-preferences` | knowledge | `management` | `preferences` | optional |
 | `pipeline-repair` | capability | `souls` | `qa` | optional |
 | `platform-operator` | capability | `souls` | `platform` | optional |
 | `pr-readiness` | capability | `souls` | `platform` | optional |
@@ -69,7 +69,7 @@ The only place an alias is bound to a plugin. A plugin's text says "the `<alias>
 | `slide-design` | knowledge | `visual` | `slide-design-rules` | optional |
 | `spec-driven-coding` | knowledge | `engineering` | `product-eng-coder-spec-driven` | optional |
 | `support-inbox` | capability | `ports` | `port-support-inbox` | optional |
-| `team-messaging` | knowledge | `common` | `write-team-messages` | optional |
+| `team-messaging` | knowledge | `management` | `write-team-messages` | optional |
 | `test-strategy` | knowledge | `qa` | `test-architecture-rules` | optional |
 | `tracker` | capability | `ports` | `port-tracker` | optional |
 | `typed-language-rules` | knowledge | `engineering` | `product-eng-typescript-rules` | optional |
@@ -80,13 +80,18 @@ The only place an alias is bound to a plugin. A plugin's text says "the `<alias>
 | `visual-review` | knowledge | `visual` | `visual-critique-review` | optional |
 | `visual-typography` | knowledge | `visual` | `typography-rules` | optional |
 | `web-design` | knowledge | `visual` | `web-design-rules` | optional |
-| `wiki-curation` | capability | `admin` | `curate-wiki` | optional |
+| `wiki-curation` | capability | `documentation` | `curate-wiki` | optional |
 | `wiki-guidelines` | knowledge | `documentation` | `wiki-guidelines` | optional |
 
-Names that stay literal because the harness needs them: an agent's `skills:` preload, hook scripts, templates and config values, and the `admin`, `release` and `triage` commands. A slash command needs a fixed target, so each command names the skill it aliases.
+Names that stay literal because the harness needs them: an agent's `skills:` preload, hook scripts, templates and config values, and the commands. A slash command needs a fixed target, so each command names the skill it aliases. A command lives in the `commands/` folder of the plugin that owns the capability.
 
-`release` commands: `backport`, `hotfix`, `promote`, `retarget-branch`, `ship`.
+Commands by plugin:
 
-`admin` commands: `add-rule`, `add-skills-to-organization`, `create-tracker-issue`, `curate-wiki`, `extract-components`, `find-enforcement-opportunities`, `init-product`, `plan-my-cycle`, `session-prompt-audit`.
-
-`triage` commands: `triage-dependabot`, `triage-inbox`, `triage-pr-comments`, `triage-sentry-nonprod`, `triage-sentry-prod`.
+- `dev-ex`: `add-rule`, `add-skills-to-organization`, `find-enforcement-opportunities`, `session-prompt-audit`.
+- `documentation`: `curate-wiki`.
+- `engineering`: `extract-components`.
+- `application`: `plan-my-cycle`.
+- `management`: `auq`, `main`, `whats-next`.
+- `product-research`: `create-tracker-issue`, `init-product`.
+- `release`: `backport`, `hotfix`, `promote`, `retarget-branch`, `ship`.
+- `triage`: `triage-dependabot`, `triage-inbox`, `triage-pr-comments`, `triage-sentry-nonprod`, `triage-sentry-prod`.

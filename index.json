@@ -18,16 +18,8 @@
       "kind": "library"
     },
     {
-      "name": "admin",
-      "kind": "library"
-    },
-    {
       "name": "application",
       "kind": "role"
-    },
-    {
-      "name": "common",
-      "kind": "library"
     },
     {
       "name": "copywriting",
@@ -308,11 +300,11 @@
     {
       "alias": "handoff",
       "type": "knowledge",
-      "plugin": "common",
+      "plugin": "management",
       "module_kind": "library",
       "target": "handoff",
       "target_kind": "skill",
-      "target_path": "plugins/common/skills/handoff/SKILL.md",
+      "target_path": "plugins/management/skills/handoff/SKILL.md",
       "need": "optional"
     },
     {
@@ -358,21 +350,21 @@
     {
       "alias": "local-servers",
       "type": "knowledge",
-      "plugin": "common",
+      "plugin": "dev-ex",
       "module_kind": "library",
       "target": "dev-servers",
       "target_kind": "skill",
-      "target_path": "plugins/common/skills/dev-servers/SKILL.md",
+      "target_path": "plugins/dev-ex/skills/dev-servers/SKILL.md",
       "need": "optional"
     },
     {
       "alias": "owner-preferences",
       "type": "knowledge",
-      "plugin": "admin",
+      "plugin": "management",
       "module_kind": "library",
       "target": "preferences",
       "target_kind": "skill",
-      "target_path": "plugins/admin/skills/preferences/SKILL.md",
+      "target_path": "plugins/management/skills/preferences/SKILL.md",
       "need": "optional"
     },
     {
@@ -718,11 +710,11 @@
     {
       "alias": "team-messaging",
       "type": "knowledge",
-      "plugin": "common",
+      "plugin": "management",
       "module_kind": "library",
       "target": "write-team-messages",
       "target_kind": "skill",
-      "target_path": "plugins/common/skills/write-team-messages/SKILL.md",
+      "target_path": "plugins/management/skills/write-team-messages/SKILL.md",
       "need": "optional"
     },
     {
@@ -828,11 +820,11 @@
     {
       "alias": "wiki-curation",
       "type": "capability",
-      "plugin": "admin",
+      "plugin": "documentation",
       "module_kind": "library",
       "target": "curate-wiki",
       "target_kind": "skill",
-      "target_path": "plugins/admin/skills/curate-wiki/SKILL.md",
+      "target_path": "plugins/documentation/skills/curate-wiki/SKILL.md",
       "need": "optional"
     },
     {
@@ -909,104 +901,6 @@
       "plugin": "adapters",
       "kind": "skill",
       "path": "plugins/adapters/skills/adapters-vocabulary/SKILL.md"
-    },
-    {
-      "name": "curate-wiki",
-      "description": "Use when asked to curate or refresh a repo's LLM wiki from its raw sources.",
-      "plugin": "admin",
-      "kind": "skill",
-      "path": "plugins/admin/skills/curate-wiki/SKILL.md"
-    },
-    {
-      "name": "preferences",
-      "description": "Use when about to ask the user for a confirmation, approval, decision or next step, when ending a reply, or when choosing how much to check in before acting. Holds the plugin owner's personal working preferences; they apply only where this plugin is installed.",
-      "plugin": "admin",
-      "kind": "skill",
-      "path": "plugins/admin/skills/preferences/SKILL.md"
-    },
-    {
-      "name": "add-rule",
-      "description": "Use when adding one rule bullet to a skill, or turning PR review comments into rules — alias for the add-one-rule mode of the `domain-dev-ex-add-skills-to-organization` skill; see that skill for full rules, steps and output.",
-      "plugin": "admin",
-      "kind": "command",
-      "path": "plugins/admin/commands/add-rule/SKILL.md"
-    },
-    {
-      "name": "add-skills-to-organization",
-      "description": "Use when new knowledge enters the organization — placing skills in their owning plugin and agents, folding a rule corpus, or extracting from an external package — alias for the `domain-dev-ex-add-skills-to-organization` skill; see that skill for full rules, steps and output.",
-      "plugin": "admin",
-      "kind": "command",
-      "path": "plugins/admin/commands/add-skills-to-organization/SKILL.md"
-    },
-    {
-      "name": "auq",
-      "description": "Use when the agent must put a pending decision or next step to the user instead of prose — alias for the `auq` skill; see that skill for full rules, steps and output.",
-      "plugin": "admin",
-      "kind": "command",
-      "path": "plugins/admin/commands/auq/SKILL.md"
-    },
-    {
-      "name": "create-tracker-issue",
-      "description": "Use when authoring a tracker issue in two parts (engineer view, then agent context) — the `create-tracker-issue` skill in `product-research`; see that skill for full rules, steps and output.",
-      "plugin": "admin",
-      "kind": "command",
-      "path": "plugins/admin/commands/create-tracker-issue/SKILL.md"
-    },
-    {
-      "name": "curate-wiki",
-      "description": "Use when asked to curate or refresh a repo's LLM wiki from its raw sources — alias for the `curate-wiki` skill; see that skill for full rules, steps and output.",
-      "plugin": "admin",
-      "kind": "command",
-      "path": "plugins/admin/commands/curate-wiki/SKILL.md"
-    },
-    {
-      "name": "extract-components",
-      "description": "Use when extracting reusable components or ui-designer tokens from an app codebase — alias for the `product-eng-extract-components` skill; see that skill for full rules, steps and output.",
-      "plugin": "admin",
-      "kind": "command",
-      "path": "plugins/admin/commands/extract-components/SKILL.md"
-    },
-    {
-      "name": "find-enforcement-opportunities",
-      "description": "Use when looking for skill rules that a Grit lint rule or a post-edit hook could enforce — alias for the `domain-dev-ex-find-enforcement-opportunities` skill; see that skill for full rules, steps and output.",
-      "plugin": "admin",
-      "kind": "command",
-      "path": "plugins/admin/commands/find-enforcement-opportunities/SKILL.md"
-    },
-    {
-      "name": "init-product",
-      "description": "Use when initializing or updating a project's PRODUCT.md context layer — the `init-product-context` skill in `product-research`; see that skill for full rules, steps and output.",
-      "plugin": "admin",
-      "kind": "command",
-      "path": "plugins/admin/commands/init-product/SKILL.md"
-    },
-    {
-      "name": "main",
-      "description": "Use when starting or resuming the main body of work in a session — alias for the `main` skill; see that skill for full rules, steps and output.",
-      "plugin": "admin",
-      "kind": "command",
-      "path": "plugins/admin/commands/main/SKILL.md"
-    },
-    {
-      "name": "plan-my-cycle",
-      "description": "Use when running the `use-case-plan-my-cycle` skill by command (plan the current cycle, page in the user's language). Alias for that skill. See the skill for full rules, steps and output.",
-      "plugin": "admin",
-      "kind": "command",
-      "path": "plugins/admin/commands/plan-my-cycle/SKILL.md"
-    },
-    {
-      "name": "session-prompt-audit",
-      "description": "Use when auditing session prompts — alias for the `domain-dev-ex-session-prompt-audit` skill; see that skill for full rules, steps and output.",
-      "plugin": "admin",
-      "kind": "command",
-      "path": "plugins/admin/commands/session-prompt-audit/SKILL.md"
-    },
-    {
-      "name": "whats-next",
-      "description": "Use when asked what is next, where things stand, or for a progress bar (\"pb\") — alias for the `whats-next` skill; see that skill for full rules, steps and output.",
-      "plugin": "admin",
-      "kind": "command",
-      "path": "plugins/admin/commands/whats-next/SKILL.md"
     },
     {
       "name": "use-case-add-content",
@@ -1107,74 +1001,11 @@
       "path": "plugins/application/skills/use-case-write-support-articles/SKILL.md"
     },
     {
-      "name": "auq",
-      "description": "Use when the agent must put a pending decision or next step to the user through the AskUserQuestion tool instead of prose, so the person decides before any write.",
-      "plugin": "common",
-      "kind": "skill",
-      "path": "plugins/common/skills/auq/SKILL.md"
-    },
-    {
-      "name": "create-slides-artifact",
-      "description": "Use when asked to make a slide deck, presentation or handoff deck as a Claude artifact, or to restyle or extend one, so the design system is resolved before any colour or typeface is chosen.",
-      "plugin": "common",
-      "kind": "skill",
-      "path": "plugins/common/skills/create-slides-artifact/SKILL.md"
-    },
-    {
-      "name": "decision-artifact",
-      "description": "Use when the user's decisions from a triage, audit or plan are collected on an artifact page (a decision sheet with options and notes), when asked to build, update or check one, or when told to \"check the decision artifact\" before acting.",
-      "plugin": "common",
-      "kind": "skill",
-      "path": "plugins/common/skills/decision-artifact/SKILL.md"
-    },
-    {
-      "name": "dev-servers",
-      "description": "Use when starting the dev servers or Storybook for the current worktree, after checking the gitignored env files and any local auth database; Storybook picks a free port and narrows to the changed stories.",
-      "plugin": "common",
-      "kind": "skill",
-      "path": "plugins/common/skills/dev-servers/SKILL.md"
-    },
-    {
-      "name": "domain-shared-pb",
-      "description": "Use when asked for a progress bar or \"pb\": prints a 20-cell bar with percent, the step list and one next action for where the current work stands. Report-only.",
-      "plugin": "common",
-      "kind": "skill",
-      "path": "plugins/common/skills/domain-shared-pb/SKILL.md"
-    },
-    {
-      "name": "feature-map",
-      "description": "Use when starting work in a repo and a feature map exists or is missing, before planning or briefing a change, when a PR adds, moves or removes a mapped path, or when asked to map, re-map or update the codebase map.",
-      "plugin": "common",
-      "kind": "skill",
-      "path": "plugins/common/skills/feature-map/SKILL.md"
-    },
-    {
-      "name": "handoff",
-      "description": "Use when writing a handoff note for a human teammate taking over this work - TL;DR, what is done, risks, open items with owners, how to verify and gotchas, with secrets redacted.",
-      "plugin": "common",
-      "kind": "skill",
-      "path": "plugins/common/skills/handoff/SKILL.md"
-    },
-    {
-      "name": "main",
-      "description": "Use when starting or resuming the main body of work in a session — confirm the base branch and the current main task, then name the single next action on it. Report-only.",
-      "plugin": "common",
-      "kind": "skill",
-      "path": "plugins/common/skills/main/SKILL.md"
-    },
-    {
-      "name": "whats-next",
-      "description": "Use when asked what is next, where things stand, or for a progress bar (\"pb\"), reporting open PRs, runs, worktrees and open items and ranking at most five next actions, or printing a 20-cell progress bar with percent and one next action. Report-only.",
-      "plugin": "common",
-      "kind": "skill",
-      "path": "plugins/common/skills/whats-next/SKILL.md"
-    },
-    {
-      "name": "write-team-messages",
-      "description": "Use when drafting a team-channel message or transactional email copy that introduces a sequence with a colon; writes drafts for user consent before sending.",
-      "plugin": "common",
-      "kind": "skill",
-      "path": "plugins/common/skills/write-team-messages/SKILL.md"
+      "name": "plan-my-cycle",
+      "description": "Use when running the `use-case-plan-my-cycle` skill by command (plan the current cycle, page in the user's language). Alias for that skill. See the skill for full rules, steps and output.",
+      "plugin": "application",
+      "kind": "command",
+      "path": "plugins/application/commands/plan-my-cycle/SKILL.md"
     },
     {
       "name": "copy-building",
@@ -1212,6 +1043,13 @@
       "path": "plugins/dev-ex/skills/cut-text/SKILL.md"
     },
     {
+      "name": "dev-servers",
+      "description": "Use when starting the dev servers or Storybook for the current worktree, after checking the gitignored env files and any local auth database; Storybook picks a free port and narrows to the changed stories.",
+      "plugin": "dev-ex",
+      "kind": "skill",
+      "path": "plugins/dev-ex/skills/dev-servers/SKILL.md"
+    },
+    {
       "name": "domain-dev-ex-add-skills-to-organization",
       "description": "Use when new knowledge enters the organization — placing skills in their owning plugin and agents, folding a rule corpus into references, extracting from an external package, or adding one rule bullet to a skill (including PR review comments into rules).",
       "plugin": "dev-ex",
@@ -1240,11 +1078,67 @@
       "path": "plugins/dev-ex/skills/domain-dev-ex-session-prompt-audit/SKILL.md"
     },
     {
+      "name": "feature-map",
+      "description": "Use when starting work in a repo and a feature map exists or is missing, before planning or briefing a change, when a PR adds, moves or removes a mapped path, or when asked to map, re-map or update the codebase map.",
+      "plugin": "dev-ex",
+      "kind": "skill",
+      "path": "plugins/dev-ex/skills/feature-map/SKILL.md"
+    },
+    {
       "name": "monorepo-health-check",
       "description": "Use when auditing monorepo health — typechecking, dependency resolution, lockfile conflicts, workspace exports, Biome/Grit plugin cost.",
       "plugin": "dev-ex",
       "kind": "skill",
       "path": "plugins/dev-ex/skills/monorepo-health-check/SKILL.md"
+    },
+    {
+      "name": "add-rule",
+      "description": "Use when adding one rule bullet to a skill, or turning PR review comments into rules — alias for the add-one-rule mode of the `domain-dev-ex-add-skills-to-organization` skill; see that skill for full rules, steps and output.",
+      "plugin": "dev-ex",
+      "kind": "command",
+      "path": "plugins/dev-ex/commands/add-rule/SKILL.md"
+    },
+    {
+      "name": "add-skills-to-organization",
+      "description": "Use when new knowledge enters the organization — placing skills in their owning plugin and agents, folding a rule corpus, or extracting from an external package — alias for the `domain-dev-ex-add-skills-to-organization` skill; see that skill for full rules, steps and output.",
+      "plugin": "dev-ex",
+      "kind": "command",
+      "path": "plugins/dev-ex/commands/add-skills-to-organization/SKILL.md"
+    },
+    {
+      "name": "find-enforcement-opportunities",
+      "description": "Use when looking for skill rules that a Grit lint rule or a post-edit hook could enforce — alias for the `domain-dev-ex-find-enforcement-opportunities` skill; see that skill for full rules, steps and output.",
+      "plugin": "dev-ex",
+      "kind": "command",
+      "path": "plugins/dev-ex/commands/find-enforcement-opportunities/SKILL.md"
+    },
+    {
+      "name": "session-prompt-audit",
+      "description": "Use when auditing session prompts — alias for the `domain-dev-ex-session-prompt-audit` skill; see that skill for full rules, steps and output.",
+      "plugin": "dev-ex",
+      "kind": "command",
+      "path": "plugins/dev-ex/commands/session-prompt-audit/SKILL.md"
+    },
+    {
+      "name": "create-slides-artifact",
+      "description": "Use when asked to make a slide deck, presentation or handoff deck as a Claude artifact, or to restyle or extend one, so the design system is resolved before any colour or typeface is chosen.",
+      "plugin": "documentation",
+      "kind": "skill",
+      "path": "plugins/documentation/skills/create-slides-artifact/SKILL.md"
+    },
+    {
+      "name": "curate-wiki",
+      "description": "Use when asked to curate or refresh a repo's LLM wiki from its raw sources.",
+      "plugin": "documentation",
+      "kind": "skill",
+      "path": "plugins/documentation/skills/curate-wiki/SKILL.md"
+    },
+    {
+      "name": "decision-artifact",
+      "description": "Use when the user's decisions from a triage, audit or plan are collected on an artifact page (a decision sheet with options and notes), when asked to build, update or check one, or when told to \"check the decision artifact\" before acting.",
+      "plugin": "documentation",
+      "kind": "skill",
+      "path": "plugins/documentation/skills/decision-artifact/SKILL.md"
     },
     {
       "name": "docs-governance",
@@ -1266,6 +1160,13 @@
       "plugin": "documentation",
       "kind": "skill",
       "path": "plugins/documentation/skills/wiki-guidelines/SKILL.md"
+    },
+    {
+      "name": "curate-wiki",
+      "description": "Use when asked to curate or refresh a repo's LLM wiki from its raw sources — alias for the `curate-wiki` skill; see that skill for full rules, steps and output.",
+      "plugin": "documentation",
+      "kind": "command",
+      "path": "plugins/documentation/commands/curate-wiki/SKILL.md"
     },
     {
       "name": "product-eng-app-routing-rules",
@@ -1387,6 +1288,13 @@
       "path": "plugins/engineering/skills/product-eng-zod-schema-rules/SKILL.md"
     },
     {
+      "name": "extract-components",
+      "description": "Use when extracting reusable components or ui-designer tokens from an app codebase — alias for the `product-eng-extract-components` skill; see that skill for full rules, steps and output.",
+      "plugin": "engineering",
+      "kind": "command",
+      "path": "plugins/engineering/commands/extract-components/SKILL.md"
+    },
+    {
       "name": "agent-behavior-rules",
       "description": "Use when a request is ambiguous or large, when answering or reviewing in chat, spawning subagents, before a costly operation, for anything scheduled, headless or cloud-run, or when weighing adding a skill, rule or always-loaded instruction.",
       "plugin": "management",
@@ -1401,11 +1309,32 @@
       "path": "plugins/management/skills/assign-issue/SKILL.md"
     },
     {
+      "name": "auq",
+      "description": "Use when the agent must put a pending decision or next step to the user through the AskUserQuestion tool instead of prose, so the person decides before any write.",
+      "plugin": "management",
+      "kind": "skill",
+      "path": "plugins/management/skills/auq/SKILL.md"
+    },
+    {
       "name": "composition-root",
       "description": "Use when you meet \"the `<alias>` dependency\" in any 96 Toolkit plugin and need the module and skill or agent it stands for, what to do when it is not installed, or when adding a dependency; also to see how the modules compose.",
       "plugin": "management",
       "kind": "skill",
       "path": "plugins/management/skills/composition-root/SKILL.md"
+    },
+    {
+      "name": "domain-shared-pb",
+      "description": "Use when asked for a progress bar or \"pb\": prints a 20-cell bar with percent, the step list and one next action for where the current work stands. Report-only.",
+      "plugin": "management",
+      "kind": "skill",
+      "path": "plugins/management/skills/domain-shared-pb/SKILL.md"
+    },
+    {
+      "name": "handoff",
+      "description": "Use when writing a handoff note for a human teammate taking over this work - TL;DR, what is done, risks, open items with owners, how to verify and gotchas, with secrets redacted.",
+      "plugin": "management",
+      "kind": "skill",
+      "path": "plugins/management/skills/handoff/SKILL.md"
     },
     {
       "name": "impersonate-role",
@@ -1415,11 +1344,60 @@
       "path": "plugins/management/skills/impersonate-role/SKILL.md"
     },
     {
+      "name": "main",
+      "description": "Use when starting or resuming the main body of work in a session — confirm the base branch and the current main task, then name the single next action on it. Report-only.",
+      "plugin": "management",
+      "kind": "skill",
+      "path": "plugins/management/skills/main/SKILL.md"
+    },
+    {
+      "name": "preferences",
+      "description": "Use when about to ask the user for a confirmation, approval, decision or next step, when ending a reply, or when choosing how much to check in before acting. Holds the plugin owner's personal working preferences; they apply only where this plugin is installed.",
+      "plugin": "management",
+      "kind": "skill",
+      "path": "plugins/management/skills/preferences/SKILL.md"
+    },
+    {
       "name": "routing",
       "description": "Use when a lead (the orchestrator) sizes a change (tier S, M, L), plans, routes or briefs the roles below it, runs a tier L plan, proposes an e2e run, waits on CI, or checks git, PR and worktree preconditions; holds the long steps the lead agents cite.",
       "plugin": "management",
       "kind": "skill",
       "path": "plugins/management/skills/routing/SKILL.md"
+    },
+    {
+      "name": "whats-next",
+      "description": "Use when asked what is next, where things stand, or for a progress bar (\"pb\"), reporting open PRs, runs, worktrees and open items and ranking at most five next actions, or printing a 20-cell progress bar with percent and one next action. Report-only.",
+      "plugin": "management",
+      "kind": "skill",
+      "path": "plugins/management/skills/whats-next/SKILL.md"
+    },
+    {
+      "name": "write-team-messages",
+      "description": "Use when drafting a team-channel message or transactional email copy that introduces a sequence with a colon; writes drafts for user consent before sending.",
+      "plugin": "management",
+      "kind": "skill",
+      "path": "plugins/management/skills/write-team-messages/SKILL.md"
+    },
+    {
+      "name": "auq",
+      "description": "Use when the agent must put a pending decision or next step to the user instead of prose — alias for the `auq` skill; see that skill for full rules, steps and output.",
+      "plugin": "management",
+      "kind": "command",
+      "path": "plugins/management/commands/auq/SKILL.md"
+    },
+    {
+      "name": "main",
+      "description": "Use when starting or resuming the main body of work in a session — alias for the `main` skill; see that skill for full rules, steps and output.",
+      "plugin": "management",
+      "kind": "command",
+      "path": "plugins/management/commands/main/SKILL.md"
+    },
+    {
+      "name": "whats-next",
+      "description": "Use when asked what is next, where things stand, or for a progress bar (\"pb\") — alias for the `whats-next` skill; see that skill for full rules, steps and output.",
+      "plugin": "management",
+      "kind": "command",
+      "path": "plugins/management/commands/whats-next/SKILL.md"
     },
     {
       "name": "git-flow-release",
@@ -1553,6 +1531,20 @@
       "plugin": "product-research",
       "kind": "skill",
       "path": "plugins/product-research/skills/site-ui-refresh/SKILL.md"
+    },
+    {
+      "name": "create-tracker-issue",
+      "description": "Use when authoring a tracker issue in two parts (engineer view, then agent context) — the `create-tracker-issue` skill in `product-research`; see that skill for full rules, steps and output.",
+      "plugin": "product-research",
+      "kind": "command",
+      "path": "plugins/product-research/commands/create-tracker-issue/SKILL.md"
+    },
+    {
+      "name": "init-product",
+      "description": "Use when initializing or updating a project's PRODUCT.md context layer — the `init-product-context` skill in `product-research`; see that skill for full rules, steps and output.",
+      "plugin": "product-research",
+      "kind": "command",
+      "path": "plugins/product-research/commands/init-product/SKILL.md"
     },
     {
       "name": "ci-failure-fixing",

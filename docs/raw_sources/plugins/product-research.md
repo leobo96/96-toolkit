@@ -12,3 +12,8 @@ Source: `./plugins/product-research`
 - [`plg`](skills/plg/) — Use when planning or reviewing product-led growth for a feature - design a PLG strategy from an issue, or audit an implementation against PLG principles.
 - [`reviewing`](skills/reviewing/) — Use when reviewing PM output — auditing a PRD page written by ux-researcher (problem statement, success metrics, acceptance criteria, tracker linkage, edge cases) and scoring each finding P0 to P3. Sidecar review of ux-researcher work; reports to the dispatching lead when complete.
 - [`site-ui-refresh`](skills/site-ui-refresh/) — Use when refreshing the site UI per DESIGN.md tokens.
+
+## Commands (2)
+
+- [`create-tracker-issue`](commands/create-tracker-issue/) — Use when authoring a tracker issue in two parts (engineer view, then agent context) — the `create-tracker-issue` skill in `product-research`; see that skill for full rules, steps and output.
+- [`init-product`](commands/init-product/) — Use when initializing or updating a project's PRODUCT.md context layer — the `init-product-context` skill in `product-research`; see that skill for full rules, steps and output.
