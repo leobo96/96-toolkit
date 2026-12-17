@@ -1,12 +1,15 @@
 {
   "dependencies": {
+    "@leobo96/design-system": "file:../../design-system",
     "@tanstack/react-router": "^1.171.0",
     "@tanstack/react-start": "^1.170.1",
     "react": "^19.3.1",
     "react-dom": "^19.3.1"
   },
   "devDependencies": {
+    "@tailwindcss/vite": "^4.3.5",
     "@vitejs/plugin-react": "^5.0.0",
+    "tailwindcss": "^4.3.5",
     "typescript": "^5.9.0",
     "vite": "^8.4.4"
   },
@@ -17,7 +20,7 @@
     "dev": "node scripts/generate.mjs && vite dev",
     "generate": "node scripts/generate.mjs",
     "verify": "node scripts/verify.mjs dist/client",
-    "test": "node scripts/generate.mjs && node --test \"tests/*.test.mjs\""
+    "test": "node scripts/generate.mjs && node --test \"tests/*.test.mjs\" && design-check-arbitrary src --skip routeTree.gen.ts"
   },
   "type": "module"
 }

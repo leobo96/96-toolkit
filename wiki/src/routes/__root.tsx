@@ -21,7 +21,10 @@ import '../styles.css'
 // scripts/renames.tsv) and replaces the location. Works identically on
 // GitHub Pages and Vercel.
 const SHIM = `(function(){var h=location.hash;if(!h||h.length<3||h[1]!=='/')return;var m=location.pathname.match(/^(.*?)\\/(en|it)\\/?$/);var base=m?m[1]:location.pathname.replace(/\\/$/,'');var lang=m?m[2]:'en';fetch(base+'/redirects.json').then(function(r){return r.json()}).then(function(map){var p=h.slice(2).replace(/\\.md$/,'');var parts=p.split('/');var target=null;if(parts[0]==='skills')target=map.skills[parts[1]];else if(parts[0]==='agents')target=map.agents[parts[1]];else if(parts[0]==='plugins')target=(parts[2]==='skills'&&parts[3])?map.skills[parts[3]]:map.plugins[parts[1]];else target=map.pages[p];if(target!==null&&target!==undefined)location.replace(base+'/'+lang+'/'+target)}).catch(function(){})})()`
-const THEME = `(function(){try{var v=localStorage.getItem('wiki-theme');if(v)document.documentElement.dataset.theme=v}catch(e){}})()`
+// Resolves the saved choice (light | dark | auto) into data-theme before first paint.
+// The shared theme's dark: variant follows [data-theme="dark"] only, so Auto is
+// resolved here from the OS preference, and re-resolved when it changes.
+const THEME = `(function(){var d=document.documentElement,m=matchMedia('(prefers-color-scheme: dark)');function c(){try{var v=localStorage.getItem('wiki-theme');return v==='light'||v==='dark'?v:'auto'}catch(e){return'auto'}}function a(){var v=c();d.dataset.theme=v==='auto'?(m.matches?'dark':'light'):v}a();m.addEventListener('change',function(){if(c()==='auto')a()})})()`
 
 export const Route = createRootRoute({
   head: () => ({

@@ -4,6 +4,7 @@ import { fileURLToPath } from 'node:url'
 import { defineConfig } from 'vite'
 import { tanstackStart } from '@tanstack/react-start/plugin/vite'
 import viteReact from '@vitejs/plugin-react'
+import tailwindcss from '@tailwindcss/vite'
 
 // BASE_PATH is set by CI for a GitHub Pages project site (/<repo>/);
 // default '/' (custom domain / Vercel). Explicit prerender pages are
@@ -33,5 +34,6 @@ export default defineConfig({
       },
     }),
     viteReact(),
+    tailwindcss(),
   ],
 })
