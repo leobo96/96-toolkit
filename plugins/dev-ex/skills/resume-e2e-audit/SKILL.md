@@ -46,6 +46,12 @@ The scoring rules and process live in `e2e-score-to-max` (qa). This skill only s
 
 Full rescore after the votes are applied: independent read-only scorers (at most 35 specs each), durable JSON under `.logs/rescore/`, then republish the same artifact URL with the new score, max and provisional columns. Spawning scorers needs the agent-budget question first.
 
+**Traps (found at the 17 Dec rescore):**
+- **The row list goes stale.** `.logs/reclassify/classify.json` is the scorecard's row list and is not regenerated when specs change: new tests have no row and renamed tests keep their old title. A scorer's row is joined to the list by spec and fuzzy title, so an unjoined row silently counts as 10 (44 of 781 on 17 Dec: new or renamed tests in `open-the-checkup-as-a-customer`, `carry-utms-through-sign-in-tracking` and others). Before a rescore, list the current titles per touched spec (a `playwright test --list` needs consent like any run, or read the spec) and refresh the list. After the build, the log line `still unmatched` must read 0; a scored row left over is a defect, never a 10.
+- **Overrides outlive the text.** Old `FIXED`, `EDITED` and rescore-override maps raise a row to 10 by title. For a spec touched since the last rescore the fresh score wins; `build.py` skips those overrides through `TOUCHED` (`.logs/rescore2/touched.json`).
+- **A hand-counted scorer is a guess.** Ask each scorer for its test count and the files and helpers it did not open; list them under "unverified".
+- **A "new" placeholder row is scored 10 by hand.** Give it its real score once a scorer has read it.
+
 ## Consent gates
 
 Any Playwright or dev-server run needs explicit consent naming mode, specs and workers. Any agent dispatch needs the budget answer. Both go through ask-user.
