@@ -1,0 +1,55 @@
+---
+name: resume-e2e-audit
+description: Use when starting or resuming the E2E spec audit project (Plannix DEV-4019, the core/extra/other regroup and its scorecard artifact): rebuild state from the artifact votes, logs and branch, apply the votes, then rescore.
+capabilities:
+  inputs:
+    - name: artifact
+      type: string
+      description: Audit artifact link or slug
+  outputs:
+    - name: state
+      type: string
+      description: Votes applied, open decisions, rescore status
+  preconditions:
+    - Plannix checkout with the audit worktree
+  effects:
+    - asks_user: true
+      writes_outside: false
+  eval:
+    pass_criteria:
+      - Reads votes from the artifact database before acting
+      - Asks consent before any test run
+    timeout: 300
+---
+
+# Resume the E2E audit
+
+The scoring rules and process live in `e2e-score-to-max` (qa). This skill only starts or resumes the project: it finds the state and says what is next.
+
+## State to rebuild (in this order)
+
+1. **Artifact** (`E2E Spec Audit`, the Decisions tab): `db_list` collection `answers`. Each doc is `D<n>` with `choice`, `note`, `at`. The note beats the label (a note can change the choice). Open decisions are cards in `DEC` with no answer. Read `DEC` from the page source, never from memory.
+2. **Branch and PR:** worktree `<repo>/.claude/worktrees/extra-seams`, branch `leo/dev-4019-extra-seams`, draft PR #7357. Read `git log` and `git status` there.
+3. **Logs:** `<repo>/.claude/worktrees/.logs/` (`edit-progress.txt`, `d1run/` per-context run logs, `rescore/`, `scorecard/`, `reclassify/`). Never the scratchpad.
+4. **Tracker:** DEV-4019, in Italian, "Test, CI and Dev-ex" project.
+
+## Apply the votes
+
+- Map each answered card to an action; do the edit-only ones now (specs, deletes, helper extraction, product fixes already decided).
+- A vote that needs wording or a visible look (copy, a label) is a product decision: the owner's note decides who drafts. When the owner says "you draft, I approve", put the draft in the Product Decisions artifact for approval before implementing.
+- A vote that says "move to unit/component test" means write the test, then delete the e2e.
+- A vote of "keep fixme" changes nothing but the scorecard note.
+- **Cap rule (enforced):** a test may keep a max below 10 only if it sits in the `other` group of the scorecard (`other/to-unit`, `other/kept-in-e2e`, `other/harness`). A capped test left in core or extra is a defect: move it to `other` (with its reason in the group-reason column), or raise it to 10. Never accept a cap and leave the row in core or extra. When no component-test setup exists for a "move to unit/component" claim, move the row to `other/to-unit` instead of writing a new test setup, unless the owner asks for the setup. The rescore checks this: every row in core or extra has max 10, except quarantined `fixme` rows waiting on a named ticket.
+- Static gates only (`pnpm run check`, oxlint). One commit per change set, explicit-path `git add`, PR stays draft.
+
+## Rescore
+
+Full rescore after the votes are applied: independent read-only scorers (at most 35 specs each), durable JSON under `.logs/rescore/`, then republish the same artifact URL with the new score, max and provisional columns. Spawning scorers needs the agent-budget question first.
+
+## Consent gates
+
+Any Playwright or dev-server run needs explicit consent naming mode, specs and workers. Any agent dispatch needs the budget answer. Both go through ask-user.
+
+## Report
+
+Result first: votes applied (n of 27), decisions still open, rows at 10 versus rows with max below 10 (list any such row still in core or extra: a cap-rule violation), what is unverified.
