@@ -224,7 +224,7 @@ for (const [q, expected] of samples) {
   }
   const badOrder = []
   for (const p of data.plugins) {
-    const labels = sidebarLabels(read(`${base ? base.slice(1) + '/' : ''}en/plugins/${p.name}`))
+    const labels = sidebarLabels(read(`en/plugins/${p.name}`))
     const idx = labels.map((l) => CORE.indexOf(l))
     if (!labels.length || idx.some((v, i) => i && v <= idx[i - 1])) badOrder.push(`${p.name}: ${labels.join(' > ') || 'no sidebar'}`)
   }
@@ -233,7 +233,7 @@ for (const [q, expected] of samples) {
   const badSkill = []
   const refInstall = []
   for (const sk of data.skills) {
-    const html = read(`${base ? base.slice(1) + '/' : ''}en/plugins/${sk.plugin}/skills/${sk.name}`)
+    const html = read(`en/plugins/${sk.plugin}/skills/${sk.name}`)
     const how = html.includes('id="how-to-invoke"')
     const ident = html.includes('id="identifier"')
     if (!html.includes('class="chip') || how === ident || how !== (sk.type === 'how-to')) badSkill.push(sk.name)
@@ -242,17 +242,17 @@ for (const [q, expected] of samples) {
   check('skill pages: a type chip and exactly one of how-to-invoke / identifier', badSkill.length === 0, badSkill.slice(0, 5).join(', '))
   check('no Reference skill page carries an install command', refInstall.length === 0, refInstall.slice(0, 5).join(', '))
 
-  const guard = sidebarLabels(read(`${base ? base.slice(1) + '/' : ''}en/plugins/guard`))
+  const guard = sidebarLabels(read(`en/plugins/guard`))
   check('en/plugins/guard shows only Overview', guard.join() === 'Overview', guard.join(' > '))
-  check('en/plugins/release has no install command', !read(`${base ? base.slice(1) + '/' : ''}en/plugins/release`).includes('claude plugin install'))
-  check('agent prototype-reviewer page shows its manager', read(`${base ? base.slice(1) + '/' : ''}en/agents/prototype-reviewer`).includes('manager-entry'))
-  const skillDirs = data.skills.filter((sk) => existsSync(join(dist, base ? base.slice(1) : '', 'en/plugins', sk.plugin, 'skills', sk.name, 'index.html'))).length
+  check('en/plugins/release has no install command', !read(`en/plugins/release`).includes('claude plugin install'))
+  check('agent prototype-reviewer page shows its manager', read(`en/agents/prototype-reviewer`).includes('manager-entry'))
+  const skillDirs = data.skills.filter((sk) => existsSync(join(dist, 'en/plugins', sk.plugin, 'skills', sk.name, 'index.html'))).length
   check('skill page count equals public skills', skillDirs === data.skills.length, `${skillDirs}/${data.skills.length} (en)`)
 }
 
 // --- home: plugins by purpose (each exactly once), jobs, three paths ---
 {
-  const homeHtml = readFileSync(join(dist, base ? base.slice(1) : '', 'en/index.html'), 'utf8')
+  const homeHtml = readFileSync(join(dist, 'en/index.html'), 'utf8')
   const region = (id) => {
     const at = homeHtml.indexOf(`id="${id}"`)
     return at < 0 ? '' : homeHtml.slice(at).split('</section>')[0]
@@ -264,12 +264,12 @@ for (const [q, expected] of samples) {
   const missingJobs = data.jobs.filter(([label]) => !jobs.includes(label.replace(/&/g, '&amp;'))).map((j) => j[0])
   check('home lists every job', jobs !== '' && missingJobs.length === 0, missingJobs.join(', '))
   check('home has the three paths (Start, Browse by job, Plugins)', ['/en/start/', '#jobs', '/en/plugins/'].every((x) => homeHtml.includes(`href="${base}${x}"`) || homeHtml.includes(`href="${x}"`)))
-  check('start page is a Get started page', readFileSync(join(dist, base ? base.slice(1) : '', 'en/start/index.html'), 'utf8').includes('Get started'))
+  check('start page is a Get started page', readFileSync(join(dist, 'en/start/index.html'), 'utf8').includes('Get started'))
 }
 
 // --- concepts, reference index and resources ---
 {
-  const root = join(dist, base ? base.slice(1) : '')
+  const root = dist
   const page = (rel) => (existsSync(join(root, rel, 'index.html')) ? readFileSync(join(root, rel, 'index.html'), 'utf8') : '')
   const missingRes = []
   for (const lang of ['en', 'it'])
@@ -303,7 +303,7 @@ for (const [q, expected] of samples) {
 
 // --- Italian chrome parity ---
 {
-  const root = join(dist, base ? base.slice(1) : '')
+  const root = dist
   const page = (rel) => (existsSync(join(root, rel, 'index.html')) ? readFileSync(join(root, rel, 'index.html'), 'utf8') : '')
   const sample = [['plugin', 'plugins/qa'], ['skill', 'plugins/qa/skills/sign-off']]
   const bad = []
@@ -316,6 +316,27 @@ for (const [q, expected] of samples) {
   if (!home.includes('Parti da qui')) bad.push('home: no Parti da qui')
   if (!home.includes(`href="${base}/en/"`)) bad.push('home: language switch')
   check('it chrome: Sezioni on docs pages, Parti da qui on home, language switch to the same en path', bad.length === 0, bad.join('; '))
+}
+
+// --- old URLs and redirects ---
+{
+  const root = dist
+  const has = (rel) => existsSync(join(root, rel, 'index.html'))
+  check('skill alias and canonical pages both exist', has('en/skills/sign-off') && has('en/plugins/qa/skills/sign-off'))
+  const oldPlugin = has('en/plugins/leo-domain-qa') ? readFileSync(join(root, 'en/plugins/leo-domain-qa/index.html'), 'utf8') : ''
+  check('an old plugin id still redirects', /http-equiv="refresh"[^>]*plugins\/qa\//.test(oldPlugin), oldPlugin ? '' : 'page missing')
+  const redirects = existsSync(join(root, 'redirects.json')) ? JSON.parse(readFileSync(join(root, 'redirects.json'), 'utf8')) : { skills: {} }
+  check('redirects.json maps an old skill name', Object.keys(redirects.skills || {}).some((k) => k.startsWith('leo-')), `${Object.keys(redirects.skills || {}).length} skills`)
+  const scrolling = []
+  const walkSrc = (d) => {
+    for (const f of readdirSync(d)) {
+      const full = join(d, f)
+      if (statSync(full).isDirectory()) { if (f !== 'generated') walkSrc(full) }
+      else if (/\.(tsx?|jsx?)$/.test(f) && readFileSync(full, 'utf8').includes('scrollIntoView')) scrolling.push(full.replace(wiki, ''))
+    }
+  }
+  walkSrc(join(wiki, 'src'))
+  check('no scrollIntoView in src (hash links and scroll-margin do the work)', scrolling.length === 0, scrolling.join(', '))
 }
 
 console.log(failures ? `\n${failures} FAILURE(S)` : '\nall checks passed')
