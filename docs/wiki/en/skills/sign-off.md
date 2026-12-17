@@ -26,13 +26,14 @@ See `SKILL.md` frontmatter `capabilities` block for inputs, outputs, preconditio
 
 ## Plugin: `qa`
 
-**8 skill(s):**
+**9 skill(s):**
 
 - [`ci-failure-fixing`](skills/ci-failure-fixing.md)
 - [`debug-bug-fix-verification`](skills/debug-bug-fix-verification.md)
 - [`e2e-score-to-max`](skills/e2e-score-to-max.md)
 - [`journey-walk`](skills/journey-walk.md)
 - [`pre-launch-sweep`](skills/pre-launch-sweep.md)
+- [`qa-agent-soul`](skills/qa-agent-soul.md)
 - [`sign-off`](skills/sign-off.md)
 - [`test-architecture-rules`](skills/test-architecture-rules.md)
 - [`test-suite-audit`](skills/test-suite-audit.md)

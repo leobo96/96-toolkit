@@ -22,27 +22,20 @@ See `SKILL.md` frontmatter `capabilities` block for inputs, outputs, preconditio
 
 ---
 
-## Plugin: `souls`
+## Plugin: `documentation`
 
-**20 skill(s):**
+**13 skill(s):**
 
-- [`copywriter-builder-agent-soul`](skills/copywriter-builder-agent-soul.md)
-- [`copywriter-reviewer-agent-soul`](skills/copywriter-reviewer-agent-soul.md)
-- [`eng-agent-soul`](skills/eng-agent-soul.md)
-- [`eng-reviewer-agent-soul`](skills/eng-reviewer-agent-soul.md)
+- [`create-slides-artifact`](skills/create-slides-artifact.md)
+- [`curate-wiki`](skills/curate-wiki.md)
+- [`decision-artifact`](skills/decision-artifact.md)
+- [`docs-governance`](skills/docs-governance.md)
+- [`handoff`](skills/handoff.md)
 - [`librarian-builder-agent-soul`](skills/librarian-builder-agent-soul.md)
 - [`librarian-reviewer-agent-soul`](skills/librarian-reviewer-agent-soul.md)
-- [`manager-entry-agent-soul`](skills/manager-entry-agent-soul.md)
-- [`manager-entry-template-design`](skills/manager-entry-template-design.md)
-- [`manager-entry-template-design-reviewer`](skills/manager-entry-template-design-reviewer.md)
-- [`platform-agent-soul`](skills/platform-agent-soul.md)
-- [`pm-reviewer-agent-soul`](skills/pm-reviewer-agent-soul.md)
-- [`prototype-builder-agent-soul`](skills/prototype-builder-agent-soul.md)
-- [`prototype-reviewer-agent-soul`](skills/prototype-reviewer-agent-soul.md)
-- [`qa-agent-soul`](skills/qa-agent-soul.md)
-- [`security-agent-soul`](skills/security-agent-soul.md)
-- [`ui-design-builder-soul`](skills/ui-design-builder-soul.md)
-- [`ui-design-reviewer-soul`](skills/ui-design-reviewer-soul.md)
-- [`ux-researcher-agent-soul`](skills/ux-researcher-agent-soul.md)
-- [`visual-designer-visual-design-builder-agent-soul`](skills/visual-designer-visual-design-builder-agent-soul.md)
-- [`visual-designer-visual-design-reviewer-agent-soul`](skills/visual-designer-visual-design-reviewer-agent-soul.md)
+- [`rebuild-wiki`](skills/rebuild-wiki.md)
+- [`use-case-docs-consistency-audit`](skills/use-case-docs-consistency-audit.md)
+- [`use-case-write-docs`](skills/use-case-write-docs.md)
+- [`use-case-write-support-articles`](skills/use-case-write-support-articles.md)
+- [`wiki-guidelines`](skills/wiki-guidelines.md)
+- [`write-team-messages`](skills/write-team-messages.md)

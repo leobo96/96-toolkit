@@ -29,12 +29,13 @@ See `SKILL.md` frontmatter `capabilities` block for inputs, outputs, preconditio
 
 ---
 
-## Plugin: `management`
+## Plugin: `session`
 
-**5 skill(s):**
+**6 skill(s):**
 
 - [`agent-behavior-rules`](skills/agent-behavior-rules.md)
-- [`assign-issue`](skills/assign-issue.md)
-- [`composition-root`](skills/composition-root.md)
-- [`impersonate-role`](skills/impersonate-role.md)
-- [`routing`](skills/routing.md)
+- [`auq`](skills/auq.md)
+- [`main`](skills/main.md)
+- [`preferences`](skills/preferences.md)
+- [`progress-bar`](skills/progress-bar.md)
+- [`whats-next`](skills/whats-next.md)

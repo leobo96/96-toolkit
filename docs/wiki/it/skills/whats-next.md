@@ -24,17 +24,13 @@ See `SKILL.md` frontmatter `capabilities` block for inputs, outputs, preconditio
 
 ---
 
-## Plugin: `common`
+## Plugin: `session`
 
-**10 skill(s):**
+**6 skill(s):**
 
+- [`agent-behavior-rules`](skills/agent-behavior-rules.md)
 - [`auq`](skills/auq.md)
-- [`create-slides-artifact`](skills/create-slides-artifact.md)
-- [`decision-artifact`](skills/decision-artifact.md)
-- [`dev-servers`](skills/dev-servers.md)
-- [`domain-shared-pb`](skills/domain-shared-pb.md)
-- [`feature-map`](skills/feature-map.md)
-- [`handoff`](skills/handoff.md)
 - [`main`](skills/main.md)
+- [`preferences`](skills/preferences.md)
+- [`progress-bar`](skills/progress-bar.md)
 - [`whats-next`](skills/whats-next.md)
-- [`write-team-messages`](skills/write-team-messages.md)

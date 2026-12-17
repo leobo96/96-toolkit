@@ -22,27 +22,31 @@ See `SKILL.md` frontmatter `capabilities` block for inputs, outputs, preconditio
 
 ---
 
-## Plugin: `souls`
+## Plugin: `ui-design`
 
-**20 skill(s):**
+**24 skill(s):**
 
-- [`copywriter-builder-agent-soul`](skills/copywriter-builder-agent-soul.md)
-- [`copywriter-reviewer-agent-soul`](skills/copywriter-reviewer-agent-soul.md)
-- [`eng-agent-soul`](skills/eng-agent-soul.md)
-- [`eng-reviewer-agent-soul`](skills/eng-reviewer-agent-soul.md)
-- [`librarian-builder-agent-soul`](skills/librarian-builder-agent-soul.md)
-- [`librarian-reviewer-agent-soul`](skills/librarian-reviewer-agent-soul.md)
-- [`manager-entry-agent-soul`](skills/manager-entry-agent-soul.md)
-- [`manager-entry-template-design`](skills/manager-entry-template-design.md)
-- [`manager-entry-template-design-reviewer`](skills/manager-entry-template-design-reviewer.md)
-- [`platform-agent-soul`](skills/platform-agent-soul.md)
-- [`pm-reviewer-agent-soul`](skills/pm-reviewer-agent-soul.md)
+- [`canvas-spec`](skills/canvas-spec.md)
+- [`design-system-agents-md`](skills/design-system-agents-md.md)
+- [`design-system-cmp-checks`](skills/design-system-cmp-checks.md)
+- [`design-system-components`](skills/design-system-components.md)
+- [`design-system-contracts`](skills/design-system-contracts.md)
+- [`design-system-decision-map`](skills/design-system-decision-map.md)
+- [`design-system-harness`](skills/design-system-harness.md)
+- [`design-system-rules`](skills/design-system-rules.md)
+- [`design-system-templates`](skills/design-system-templates.md)
+- [`design-system-tokens`](skills/design-system-tokens.md)
+- [`design-system-triage`](skills/design-system-triage.md)
 - [`prototype-builder-agent-soul`](skills/prototype-builder-agent-soul.md)
 - [`prototype-reviewer-agent-soul`](skills/prototype-reviewer-agent-soul.md)
-- [`qa-agent-soul`](skills/qa-agent-soul.md)
-- [`security-agent-soul`](skills/security-agent-soul.md)
-- [`ui-design-builder-soul`](skills/ui-design-builder-soul.md)
-- [`ui-design-reviewer-soul`](skills/ui-design-reviewer-soul.md)
-- [`ux-researcher-agent-soul`](skills/ux-researcher-agent-soul.md)
-- [`visual-designer-visual-design-builder-agent-soul`](skills/visual-designer-visual-design-builder-agent-soul.md)
-- [`visual-designer-visual-design-reviewer-agent-soul`](skills/visual-designer-visual-design-reviewer-agent-soul.md)
+- [`ui-copy-rules`](skills/ui-copy-rules.md)
+- [`ui-critique-review`](skills/ui-critique-review.md)
+- [`ui-design`](skills/ui-design.md)
+- [`ui-design-builder-agent-soul`](skills/ui-design-builder-agent-soul.md)
+- [`ui-design-builder-template`](skills/ui-design-builder-template.md)
+- [`ui-design-reviewer-agent-soul`](skills/ui-design-reviewer-agent-soul.md)
+- [`ui-design-reviewer-template`](skills/ui-design-reviewer-template.md)
+- [`ui-motion-rules`](skills/ui-motion-rules.md)
+- [`ui-prototype-design`](skills/ui-prototype-design.md)
+- [`user-journey-flow-design`](skills/user-journey-flow-design.md)
+- [`ux-rules`](skills/ux-rules.md)

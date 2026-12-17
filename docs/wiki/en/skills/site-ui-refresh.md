@@ -24,11 +24,17 @@ See `SKILL.md` frontmatter `capabilities` block for inputs, outputs, preconditio
 
 ## Plugin: `product-research`
 
-**6 skill(s):**
+**12 skill(s):**
 
 - [`create-tracker-issue`](skills/create-tracker-issue.md)
 - [`email-practices`](skills/email-practices.md)
 - [`init-product-context`](skills/init-product-context.md)
 - [`plg`](skills/plg.md)
+- [`pm-reviewer-agent-soul`](skills/pm-reviewer-agent-soul.md)
 - [`reviewing`](skills/reviewing.md)
 - [`site-ui-refresh`](skills/site-ui-refresh.md)
+- [`use-case-idea-to-prd`](skills/use-case-idea-to-prd.md)
+- [`use-case-plan-my-cycle`](skills/use-case-plan-my-cycle.md)
+- [`use-case-prd-to-tracker-work`](skills/use-case-prd-to-tracker-work.md)
+- [`use-case-product-flow-coordination`](skills/use-case-product-flow-coordination.md)
+- [`ux-researcher-agent-soul`](skills/ux-researcher-agent-soul.md)

@@ -26,13 +26,16 @@ See `SKILL.md` frontmatter `capabilities` block for inputs, outputs, preconditio
 
 ## Plugin: `dev-ex`
 
-**8 skill(s):**
+**11 skill(s):**
 
+- [`add-skills-to-organization`](skills/add-skills-to-organization.md)
 - [`analytics-tracking-audit`](skills/analytics-tracking-audit.md)
 - [`command-to-skill-alias`](skills/command-to-skill-alias.md)
 - [`cut-text`](skills/cut-text.md)
-- [`domain-dev-ex-add-skills-to-organization`](skills/domain-dev-ex-add-skills-to-organization.md)
-- [`domain-dev-ex-declutter-cleanup`](skills/domain-dev-ex-declutter-cleanup.md)
-- [`domain-dev-ex-find-enforcement-opportunities`](skills/domain-dev-ex-find-enforcement-opportunities.md)
-- [`domain-dev-ex-session-prompt-audit`](skills/domain-dev-ex-session-prompt-audit.md)
+- [`declutter-cleanup`](skills/declutter-cleanup.md)
+- [`dev-servers`](skills/dev-servers.md)
+- [`feature-map`](skills/feature-map.md)
+- [`find-enforcement-opportunities`](skills/find-enforcement-opportunities.md)
 - [`monorepo-health-check`](skills/monorepo-health-check.md)
+- [`resume-e2e-audit`](skills/resume-e2e-audit.md)
+- [`session-prompt-audit`](skills/session-prompt-audit.md)

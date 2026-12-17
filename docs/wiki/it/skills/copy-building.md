@@ -27,7 +27,9 @@ See `SKILL.md` frontmatter `capabilities` block for inputs, outputs, preconditio
 
 ## Plugin: `copywriting`
 
-**2 skill(s):**
+**4 skill(s):**
 
 - [`copy-building`](skills/copy-building.md)
 - [`copy-reviewing`](skills/copy-reviewing.md)
+- [`copywriter-builder-agent-soul`](skills/copywriter-builder-agent-soul.md)
+- [`copywriter-reviewer-agent-soul`](skills/copywriter-reviewer-agent-soul.md)

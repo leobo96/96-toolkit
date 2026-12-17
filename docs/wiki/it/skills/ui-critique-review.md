@@ -24,7 +24,7 @@ See `SKILL.md` frontmatter `capabilities` block for inputs, outputs, preconditio
 
 ## Plugin: `ui-design`
 
-**18 skill(s):**
+**24 skill(s):**
 
 - [`canvas-spec`](skills/canvas-spec.md)
 - [`design-system-agents-md`](skills/design-system-agents-md.md)
@@ -37,9 +37,15 @@ See `SKILL.md` frontmatter `capabilities` block for inputs, outputs, preconditio
 - [`design-system-templates`](skills/design-system-templates.md)
 - [`design-system-tokens`](skills/design-system-tokens.md)
 - [`design-system-triage`](skills/design-system-triage.md)
+- [`prototype-builder-agent-soul`](skills/prototype-builder-agent-soul.md)
+- [`prototype-reviewer-agent-soul`](skills/prototype-reviewer-agent-soul.md)
 - [`ui-copy-rules`](skills/ui-copy-rules.md)
 - [`ui-critique-review`](skills/ui-critique-review.md)
 - [`ui-design`](skills/ui-design.md)
+- [`ui-design-builder-agent-soul`](skills/ui-design-builder-agent-soul.md)
+- [`ui-design-builder-template`](skills/ui-design-builder-template.md)
+- [`ui-design-reviewer-agent-soul`](skills/ui-design-reviewer-agent-soul.md)
+- [`ui-design-reviewer-template`](skills/ui-design-reviewer-template.md)
 - [`ui-motion-rules`](skills/ui-motion-rules.md)
 - [`ui-prototype-design`](skills/ui-prototype-design.md)
 - [`user-journey-flow-design`](skills/user-journey-flow-design.md)

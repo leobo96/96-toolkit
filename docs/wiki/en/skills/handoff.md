@@ -23,17 +23,20 @@ See `SKILL.md` frontmatter `capabilities` block for inputs, outputs, preconditio
 
 ---
 
-## Plugin: `common`
+## Plugin: `documentation`
 
-**10 skill(s):**
+**13 skill(s):**
 
-- [`auq`](skills/auq.md)
 - [`create-slides-artifact`](skills/create-slides-artifact.md)
+- [`curate-wiki`](skills/curate-wiki.md)
 - [`decision-artifact`](skills/decision-artifact.md)
-- [`dev-servers`](skills/dev-servers.md)
-- [`domain-shared-pb`](skills/domain-shared-pb.md)
-- [`feature-map`](skills/feature-map.md)
+- [`docs-governance`](skills/docs-governance.md)
 - [`handoff`](skills/handoff.md)
-- [`main`](skills/main.md)
-- [`whats-next`](skills/whats-next.md)
+- [`librarian-builder-agent-soul`](skills/librarian-builder-agent-soul.md)
+- [`librarian-reviewer-agent-soul`](skills/librarian-reviewer-agent-soul.md)
+- [`rebuild-wiki`](skills/rebuild-wiki.md)
+- [`use-case-docs-consistency-audit`](skills/use-case-docs-consistency-audit.md)
+- [`use-case-write-docs`](skills/use-case-write-docs.md)
+- [`use-case-write-support-articles`](skills/use-case-write-support-articles.md)
+- [`wiki-guidelines`](skills/wiki-guidelines.md)
 - [`write-team-messages`](skills/write-team-messages.md)

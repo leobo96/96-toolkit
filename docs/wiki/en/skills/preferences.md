@@ -23,9 +23,13 @@ See `SKILL.md` frontmatter `capabilities` block for inputs, outputs, preconditio
 
 ---
 
-## Plugin: `admin`
+## Plugin: `session`
 
-**2 skill(s):**
+**6 skill(s):**
 
-- [`curate-wiki`](skills/curate-wiki.md)
+- [`agent-behavior-rules`](skills/agent-behavior-rules.md)
+- [`auq`](skills/auq.md)
+- [`main`](skills/main.md)
 - [`preferences`](skills/preferences.md)
+- [`progress-bar`](skills/progress-bar.md)
+- [`whats-next`](skills/whats-next.md)

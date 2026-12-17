@@ -123,8 +123,8 @@ Every worker's own `<plugin>-dependencies` skill states what happens when someth
 
 **5 skill(s):**
 
-- [`agent-behavior-rules`](skills/agent-behavior-rules.md)
 - [`assign-issue`](skills/assign-issue.md)
 - [`composition-root`](skills/composition-root.md)
 - [`impersonate-role`](skills/impersonate-role.md)
+- [`manager-entry-agent-soul`](skills/manager-entry-agent-soul.md)
 - [`routing`](skills/routing.md)

@@ -33,7 +33,7 @@ If no adapter is bound (key unset, vendor not listed, plugin not installed), the
 - Vendor words in role skills (Linear conventions such as `<KEY>-NNN`) may stay; tool permissions, connection steps and per-tool traps move to the adapter's `references/mechanics.md`.
 
 ## Add an adapter for a new product (same port)
-1. Create `plugins/adapters/skills/repo-adapter-<product>/SKILL.md`: description "Use when the repo's `<Key>` is <Product>...", `allowed-tools` with the read-only tools, a table "port operation to tool", a Permissions section, and `references/mechanics.md` for traps.
+1. Create `plugins/integrations/skills/repo-adapter-<product>/SKILL.md`: description "Use when the repo's `<Key>` is <Product>...", `allowed-tools` with the read-only tools, a table "port operation to tool", a Permissions section, and `references/mechanics.md` for traps.
 2. Add the product to the port skill's table ("`<Key>` value to adapter skill").
 3. Add `eval/repo-adapter-<product>-eval.sh`, a row in `scripts/evals/cases.tsv` (then `python3 -I scripts/evals/generate-cases.py`), rows in `docs/raw_sources/skills.md` and the plugin's section of `modules.md`, and the SKILL.md path in `tests/allowlist-claude-terms.txt` if its body names `mcp__`.
 4. Run `bash tests/run.sh`; tests/cases/34-registry.sh` checks that every adapter a port names exists.
@@ -60,16 +60,6 @@ If no adapter is bound (key unset, vendor not listed, plugin not installed), the
 
 ---
 
-## Plugin: `adapters`
+## Plugin: `guard`
 
-**9 skill(s):**
-
-- [`adapters-airtable`](skills/adapters-airtable.md)
-- [`adapters-claude-artifact`](skills/adapters-claude-artifact.md)
-- [`adapters-intercom`](skills/adapters-intercom.md)
-- [`adapters-launchdarkly`](skills/adapters-launchdarkly.md)
-- [`adapters-linear`](skills/adapters-linear.md)
-- [`adapters-posthog`](skills/adapters-posthog.md)
-- [`adapters-sentry`](skills/adapters-sentry.md)
-- [`adapters-slack`](skills/adapters-slack.md)
-- [`adapters-vocabulary`](skills/adapters-vocabulary.md)
+*(no skills listed)*

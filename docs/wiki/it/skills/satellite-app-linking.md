@@ -25,11 +25,12 @@ See `SKILL.md` frontmatter `capabilities` block for inputs, outputs, preconditio
 
 ## Plugin: `platform`
 
-**7 skill(s):**
+**8 skill(s):**
 
 - [`git-flow-release`](skills/git-flow-release.md)
 - [`merge-gate`](skills/merge-gate.md)
 - [`persisted-schema-migration`](skills/persisted-schema-migration.md)
+- [`platform-agent-soul`](skills/platform-agent-soul.md)
 - [`pr-hygiene-gate`](skills/pr-hygiene-gate.md)
 - [`preflight-checks`](skills/preflight-checks.md)
 - [`satellite-app-linking`](skills/satellite-app-linking.md)

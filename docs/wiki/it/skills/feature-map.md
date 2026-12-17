@@ -25,17 +25,18 @@ See `SKILL.md` frontmatter `capabilities` block for inputs, outputs, preconditio
 
 ---
 
-## Plugin: `common`
+## Plugin: `dev-ex`
 
-**10 skill(s):**
+**11 skill(s):**
 
-- [`auq`](skills/auq.md)
-- [`create-slides-artifact`](skills/create-slides-artifact.md)
-- [`decision-artifact`](skills/decision-artifact.md)
+- [`add-skills-to-organization`](skills/add-skills-to-organization.md)
+- [`analytics-tracking-audit`](skills/analytics-tracking-audit.md)
+- [`command-to-skill-alias`](skills/command-to-skill-alias.md)
+- [`cut-text`](skills/cut-text.md)
+- [`declutter-cleanup`](skills/declutter-cleanup.md)
 - [`dev-servers`](skills/dev-servers.md)
-- [`domain-shared-pb`](skills/domain-shared-pb.md)
 - [`feature-map`](skills/feature-map.md)
-- [`handoff`](skills/handoff.md)
-- [`main`](skills/main.md)
-- [`whats-next`](skills/whats-next.md)
-- [`write-team-messages`](skills/write-team-messages.md)
+- [`find-enforcement-opportunities`](skills/find-enforcement-opportunities.md)
+- [`monorepo-health-check`](skills/monorepo-health-check.md)
+- [`resume-e2e-audit`](skills/resume-e2e-audit.md)
+- [`session-prompt-audit`](skills/session-prompt-audit.md)

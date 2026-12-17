@@ -26,22 +26,22 @@ Bands: 90–100 excellent, 75–89 good, 60–74 needs work, 0–59 poor or bloc
 
 ## Output contract
 
-The skill writes `design.md` with six sections, in order: surfaces, color, typography, layout, hierarchy, edge cases. If the user wants the design turned into components, the document is handed to the coder (`product-eng-react-component-rules` or equivalent). Design and implementation are never done in the same turn unless the user asks.
+The skill writes `design.md` with six sections, in order: surfaces, color, typography, layout, hierarchy, edge cases. If the user wants the design turned into components, the document is handed to the coder (`react-component-rules` or equivalent). Design and implementation are never done in the same turn unless the user asks.
 
 ## Where the code lives
 
 *Verify against the live tree; this may be stale.*
 
 - `plugins/agentic-visual-designer/skills/visual-design/SKILL.md`
-- `plugins/agentic-visual-designer/agents/visual-designer-visual-design-builder.md`
-- `plugins/agentic-visual-designer/agents/visual-designer-visual-design-reviewer.md`
+- `plugins/agentic-visual-designer/agents/visual-design-builder.md`
+- `plugins/agentic-visual-designer/agents/visual-design-reviewer.md`
 
 
 ---
 
 ## Plugin: `visual`
 
-**8 skill(s):**
+**10 skill(s):**
 
 - [`color-rules`](skills/color-rules.md)
 - [`design-md-model`](skills/design-md-model.md)
@@ -50,4 +50,6 @@ The skill writes `design.md` with six sections, in order: surfaces, color, typog
 - [`typography-rules`](skills/typography-rules.md)
 - [`visual-critique-review`](skills/visual-critique-review.md)
 - [`visual-design`](skills/visual-design.md)
+- [`visual-design-builder-agent-soul`](skills/visual-design-builder-agent-soul.md)
+- [`visual-design-reviewer-agent-soul`](skills/visual-design-reviewer-agent-soul.md)
 - [`web-design-rules`](skills/web-design-rules.md)

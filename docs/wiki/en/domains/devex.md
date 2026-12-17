@@ -32,7 +32,7 @@ Mapping each flowchart use-case step to the skill that covers it, and identifyin
 
 | Step | Flowchart node | Skill | Status | Notes |
 |---|---|---|---|---|
-| Build | Build → Test conventions | `product-eng-coder-spec-driven` | COVERED | Research, scope, test-first, verify and report rules shared by every coder agent |
+| Build | Build → Test conventions | `coder-spec-driven` | COVERED | Research, scope, test-first, verify and report rules shared by every coder agent |
 | Test conventions | Build → Test conventions | `test-architecture-rules` | COVERED | Layer rules, result assertions (static → unit → UI) |
 | Hygiene gate | Hygiene gate → Ship | `pr-hygiene-gate` | COVERED | Pre-PR hygiene gate and PR body lint (report-only) |
 | Ship PR | Ship PR | `ship` | COVERED | Ship a PR end to end (open → merge → tracker) |
@@ -57,7 +57,7 @@ Mapping each flowchart use-case step to the skill that covers it, and identifyin
 
 | Step | Flowchart node | Skill | Status | Notes |
 |---|---|---|---|---|
-| Improve skills | Upgrade agent capabilities | — | GAP | No skill dedicated to upgrading/improving agent capabilities. `domain-dev-ex-add-skills-to-organization` touches this partially (add a rule bullet to a skill) but is not about improving agent capabilities broadly. |
+| Improve skills | Upgrade agent capabilities | — | GAP | No skill dedicated to upgrading/improving agent capabilities. `add-skills-to-organization` touches this partially (add a rule bullet to a skill) but is not about improving agent capabilities broadly. |
 | Set context | Shape what agents know | `agent-behavior-rules` | PARTIAL | Defines agent working style and token discipline. Covers "what agents know" partially but not broadly about setting context for the platform. |
 | Change model mix | Adjust model selection | — | GAP | No skill for adjusting the model mix used by agents in the platform. |
 
@@ -81,7 +81,7 @@ Mapping each flowchart use-case step to the skill that covers it, and identifyin
 
 | Step | Flowchart node | Skill | Status | Notes |
 |---|---|---|---|---|
-| Agent PRs | Propose changes | `domain-dev-ex-add-skills-to-organization` | PARTIAL | Adds a coding rule as a bullet to a skill. Related to agent-proposed changes but not framed as platform self-improvement PRs specifically. |
+| Agent PRs | Propose changes | `add-skills-to-organization` | PARTIAL | Adds a coding rule as a bullet to a skill. Related to agent-proposed changes but not framed as platform self-improvement PRs specifically. |
 | Platform definition | Stored in code | — | GAP | No skill for managing the platform definition stored in code (self-improvement loop target). |
 
 **Gaps:** 1 (Factory definition); 1 partial (Agent PRs)
@@ -103,7 +103,7 @@ Mapping each flowchart use-case step to the skill that covers it, and identifyin
 | Step | Flowchart node | Skill | Status | Notes |
 |---|---|---|---|---|
 | Preflight checks | Report-only | `preflight-checks` | COVERED | Report-only checks before a ticket |
-| Spec-driven build | Brief → research → red | `product-eng-coder-spec-driven` | COVERED | Research, scope, test-first, verify and report rules |
+| Spec-driven build | Brief → research → red | `coder-spec-driven` | COVERED | Research, scope, test-first, verify and report rules |
 | Write tests | Layer rules, asserts | `test-architecture-rules` | COVERED | Static → unit → UI layer placement |
 | Pre-PR gate | Typecheck, lint, review | `pr-hygiene-gate` | COVERED | Report-only pre-PR gate |
 | Ship PR | Squash, cleanup, tracker | `ship` | COVERED | Ship a PR end to end |
@@ -141,7 +141,7 @@ Mapping each flowchart use-case step to the skill that covers it, and identifyin
 
 1. **Set context** (Factory · Improve Factory) — `agent-behavior-rules` partially covers
 2. **DORA cycle time** (Factory · Watch Productivity) — `ci-failure-fixing` partially covers
-3. **Agent PRs** (Factory · Self-Improvement) — `domain-dev-ex-add-skills-to-organization` partially covers
+3. **Agent PRs** (Factory · Self-Improvement) — `add-skills-to-organization` partially covers
 4. **AI infrastructure mgmt** (Factory · AI Infrastructure) — `sst-stage-ops` partially covers
 
 ---
@@ -162,7 +162,7 @@ Mapping each flowchart use-case step to the skill that covers it, and identifyin
 |---|---|---|
 | `agent-behavior-rules` | Set context | Add context-shaping section for factory agents |
 | `ci-failure-fixing` | DORA cycle time | Add DORA metric tracking, not just failure fixing |
-| `domain-dev-ex-add-skills-to-organization` | Agent PRs | Frame as factory self-improvement PR generation |
+| `add-skills-to-organization` | Agent PRs | Frame as factory self-improvement PR generation |
 | `sst-stage-ops` | AI infrastructure mgmt | Broaden from stage ops to full AI infra management |
 
 ---
@@ -174,13 +174,16 @@ Mapping each flowchart use-case step to the skill that covers it, and identifyin
 
 ## Plugin: `dev-ex`
 
-**8 skill(s):**
+**11 skill(s):**
 
+- [`add-skills-to-organization`](skills/add-skills-to-organization.md)
 - [`analytics-tracking-audit`](skills/analytics-tracking-audit.md)
 - [`command-to-skill-alias`](skills/command-to-skill-alias.md)
 - [`cut-text`](skills/cut-text.md)
-- [`domain-dev-ex-add-skills-to-organization`](skills/domain-dev-ex-add-skills-to-organization.md)
-- [`domain-dev-ex-declutter-cleanup`](skills/domain-dev-ex-declutter-cleanup.md)
-- [`domain-dev-ex-find-enforcement-opportunities`](skills/domain-dev-ex-find-enforcement-opportunities.md)
-- [`domain-dev-ex-session-prompt-audit`](skills/domain-dev-ex-session-prompt-audit.md)
+- [`declutter-cleanup`](skills/declutter-cleanup.md)
+- [`dev-servers`](skills/dev-servers.md)
+- [`feature-map`](skills/feature-map.md)
+- [`find-enforcement-opportunities`](skills/find-enforcement-opportunities.md)
 - [`monorepo-health-check`](skills/monorepo-health-check.md)
+- [`resume-e2e-audit`](skills/resume-e2e-audit.md)
+- [`session-prompt-audit`](skills/session-prompt-audit.md)

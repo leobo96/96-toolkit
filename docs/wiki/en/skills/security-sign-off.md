@@ -24,7 +24,8 @@ See `SKILL.md` frontmatter `capabilities` block for inputs, outputs, preconditio
 
 ## Plugin: `security`
 
-**2 skill(s):**
+**3 skill(s):**
 
+- [`security-agent-soul`](skills/security-agent-soul.md)
 - [`security-pre-launch-sweep`](skills/security-pre-launch-sweep.md)
 - [`security-sign-off`](skills/security-sign-off.md)

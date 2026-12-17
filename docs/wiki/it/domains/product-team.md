@@ -9,7 +9,7 @@ The leo plugins work with the `superpowers` plugin but does not require it. Inst
 
 - **Why not a manifest dependency:** `plugin.json` `dependencies` are always hard. A hard dependency would disable the 96 Toolkit plugins whenever `superpowers` is off, and the fallback would never run.
 - **With superpowers:** its skills (brainstorming, writing-plans, TDD, debugging, review, ...) are used, under the user's rules (5-bullet plan and "go" gate, no per-task typecheck, coders never create worktrees, consent only for shared branches).
-- **Without it:** `shared-superpowers-stand-ins` maps each superpowers skill to a stand-in: `product-eng-coder-spec-driven`, `debug-bug-fix-verification`, `agent-behavior-rules`, `git-flow-release`, or a compact section in the fallback skill itself (brainstorm, plan, subagent and inline execution, request and receive review, finish a branch, write a skill).
+- **Without it:** `shared-superpowers-stand-ins` maps each superpowers skill to a stand-in: `coder-spec-driven`, `debug-bug-fix-verification`, `agent-behavior-rules`, `git-flow-release`, or a compact section in the fallback skill itself (brainstorm, plan, subagent and inline execution, request and receive review, finish a branch, write a skill).
 - **Adding a 96 Toolkit skill that overlaps a superpowers one:** add a row to the coverage map in `plugins/common/skills/shared-superpowers-stand-ins/SKILL.md`.
 
 
@@ -23,11 +23,17 @@ Per-repo overrides: `.claude/prereqs.json` → `{ "<id>": { "path": "...", "igno
 
 ## Plugin: `product-research`
 
-**6 skill(s):**
+**12 skill(s):**
 
 - [`create-tracker-issue`](skills/create-tracker-issue.md)
 - [`email-practices`](skills/email-practices.md)
 - [`init-product-context`](skills/init-product-context.md)
 - [`plg`](skills/plg.md)
+- [`pm-reviewer-agent-soul`](skills/pm-reviewer-agent-soul.md)
 - [`reviewing`](skills/reviewing.md)
 - [`site-ui-refresh`](skills/site-ui-refresh.md)
+- [`use-case-idea-to-prd`](skills/use-case-idea-to-prd.md)
+- [`use-case-plan-my-cycle`](skills/use-case-plan-my-cycle.md)
+- [`use-case-prd-to-tracker-work`](skills/use-case-prd-to-tracker-work.md)
+- [`use-case-product-flow-coordination`](skills/use-case-product-flow-coordination.md)
+- [`ux-researcher-agent-soul`](skills/ux-researcher-agent-soul.md)

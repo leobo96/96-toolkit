@@ -39,9 +39,18 @@ Files that legitimately name the Claude names are listed in `tests/allowlist-cla
 
 ---
 
-## Plugin: `admin`
+## Plugin: `dev-ex`
 
-**2 skill(s):**
+**11 skill(s):**
 
-- [`curate-wiki`](skills/curate-wiki.md)
-- [`preferences`](skills/preferences.md)
+- [`add-skills-to-organization`](skills/add-skills-to-organization.md)
+- [`analytics-tracking-audit`](skills/analytics-tracking-audit.md)
+- [`command-to-skill-alias`](skills/command-to-skill-alias.md)
+- [`cut-text`](skills/cut-text.md)
+- [`declutter-cleanup`](skills/declutter-cleanup.md)
+- [`dev-servers`](skills/dev-servers.md)
+- [`feature-map`](skills/feature-map.md)
+- [`find-enforcement-opportunities`](skills/find-enforcement-opportunities.md)
+- [`monorepo-health-check`](skills/monorepo-health-check.md)
+- [`resume-e2e-audit`](skills/resume-e2e-audit.md)
+- [`session-prompt-audit`](skills/session-prompt-audit.md)

@@ -4,7 +4,7 @@
 
 # e2e-score-to-max
 
-Use when asked to raise a large Playwright e2e corpus (hundreds of specs, thousands of tests) to the maximum score on the five-criteria rubric, or to rescore it and publish the audit. The fastest process from the Plannix wave-2 work (check every edit against the source and the trap list before spending a test run), what worked and what did not, Leo's preferences (raise the max first, decisions by question, reuse the design system), and when spawning agents is worth it.
+Use when raising a large Playwright e2e corpus to the top score on the five-criteria rubric, or rescoring it and publishing the audit. Covers checking edits before a test run, what worked, and when agents pay off.
 
 Plugin: `qa`
 
@@ -23,13 +23,14 @@ See `SKILL.md` frontmatter `capabilities` block for inputs, outputs, preconditio
 
 ## Plugin: `qa`
 
-**8 skill(s):**
+**9 skill(s):**
 
 - [`ci-failure-fixing`](skills/ci-failure-fixing.md)
 - [`debug-bug-fix-verification`](skills/debug-bug-fix-verification.md)
 - [`e2e-score-to-max`](skills/e2e-score-to-max.md)
 - [`journey-walk`](skills/journey-walk.md)
 - [`pre-launch-sweep`](skills/pre-launch-sweep.md)
+- [`qa-agent-soul`](skills/qa-agent-soul.md)
 - [`sign-off`](skills/sign-off.md)
 - [`test-architecture-rules`](skills/test-architecture-rules.md)
 - [`test-suite-audit`](skills/test-suite-audit.md)

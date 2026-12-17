@@ -30,7 +30,7 @@ See `SKILL.md` frontmatter `capabilities` block for inputs, outputs, preconditio
 
 ## Plugin: `visual`
 
-**8 skill(s):**
+**10 skill(s):**
 
 - [`color-rules`](skills/color-rules.md)
 - [`design-md-model`](skills/design-md-model.md)
@@ -39,4 +39,6 @@ See `SKILL.md` frontmatter `capabilities` block for inputs, outputs, preconditio
 - [`typography-rules`](skills/typography-rules.md)
 - [`visual-critique-review`](skills/visual-critique-review.md)
 - [`visual-design`](skills/visual-design.md)
+- [`visual-design-builder-agent-soul`](skills/visual-design-builder-agent-soul.md)
+- [`visual-design-reviewer-agent-soul`](skills/visual-design-reviewer-agent-soul.md)
 - [`web-design-rules`](skills/web-design-rules.md)
