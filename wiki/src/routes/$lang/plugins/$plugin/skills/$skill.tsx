@@ -47,11 +47,11 @@ function SkillPage() {
         <br />
         <div>{s.briefIn}</div>
         <div>
-          <span className="k">{skill.inputs.length ? skill.inputs.join(' · ') : '—'}</span>
+          <span className="k">{skill.inputs.length ? skill.inputs.map((i) => i.name).join(' · ') : '—'}</span>
         </div>
         <div>{s.reportOut}</div>
         <div>
-          <span className="k">{skill.outputs.length ? skill.outputs.join(' · ') : '—'}</span>
+          <span className="k">{skill.outputs.length ? skill.outputs.map((o) => o.name).join(' · ') : '—'}</span>
         </div>
         <br />
         <div>{s.source}</div>

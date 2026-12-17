@@ -24,6 +24,7 @@
 import { existsSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs'
 import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
+import { frontmatter } from './lib/frontmatter.mjs'
 
 const here = dirname(fileURLToPath(import.meta.url))
 const wiki = join(here, '..')
@@ -35,37 +36,7 @@ const marketplace = readJson(join(repo, '.claude-plugin/marketplace.json'))
 const index = readJson(join(repo, 'index.json'))
 const moduleKind = Object.fromEntries(index.modules.map((m) => [m.name, m.kind]))
 
-// ---------- tiny frontmatter + markdown (no dependencies) ----------
-function frontmatter(text) {
-  const m = text.match(/^---\n([\s\S]*?)\n---\n?/)
-  if (!m) return { fm: {}, body: text }
-  const fm = {}
-  let listKey = null
-  for (const line of m[1].split('\n')) {
-    const kv = line.match(/^([a-zA-Z-]+):\s*(.*)$/)
-    if (kv) {
-      listKey = kv[2] === '' ? kv[1] : null
-      fm[kv[1]] = kv[2].replace(/^['"]|['"]$/g, '')
-      if (listKey) fm[listKey] = []
-      continue
-    }
-    const item = line.match(/^\s+-\s+(.*)$/)
-    if (item && listKey && Array.isArray(fm[listKey])) {
-      const named = item[1].match(/^name:\s*(.*)$/)
-      fm[listKey].push(named ? named[1] : item[1])
-    }
-  }
-  // capabilities inputs/outputs are nested lists of `- name: x`
-  const cap = (key) => {
-    const seg = m[1].match(new RegExp(`^  ${key}:\\n((?:    .*\\n?)*)`, 'm'))
-    if (!seg) return []
-    return [...seg[1].matchAll(/- name:\s*(\S+)/g)].map((x) => x[1])
-  }
-  fm._inputs = cap('inputs')
-  fm._outputs = cap('outputs')
-  return { fm, body: text.slice(m[0].length) }
-}
-
+// ---------- tiny markdown (no dependencies); frontmatter lives in scripts/lib ----------
 const esc = (s) =>
   s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;')
 function inline(s) {
@@ -183,6 +154,17 @@ const bodiesDir = join(wiki, 'src/generated/bodies')
 rmSync(join(wiki, 'src/generated'), { recursive: true, force: true })
 mkdirSync(bodiesDir, { recursive: true })
 
+// Some sources declare an argument-hint that an older tool split on commas into
+// several fake inputs ("Who", "and"). When every input's description is a
+// fragment of the hint, the hint itself is the one input.
+function realInputs(fm) {
+  const hint = fm['argument-hint']
+  const items = fm.capInputs
+  if (hint && items.length > 1 && items.every((i) => i.description && hint.includes(i.description)))
+    return [{ name: hint, type: 'string', required: false, description: '' }]
+  return items
+}
+
 function skillRecord(s) {
   const { fm, body } = frontmatter(read(join(repo, s.path)))
   return {
@@ -191,8 +173,8 @@ function skillRecord(s) {
     description: s.description,
     invocable: fm['user-invocable'] === 'true' ? 'user' : 'agent',
     argumentHint: fm['argument-hint'] || null,
-    inputs: fm._inputs,
-    outputs: fm._outputs,
+    inputs: realInputs(fm),
+    outputs: fm.capOutputs,
     source: s.path.replace(/\/SKILL\.md$/, ''),
     intents: intents.get(s.name) || [],
     _bodyHtml: mdToHtml(body),
