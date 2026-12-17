@@ -25,6 +25,7 @@ import { existsSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync
 import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { frontmatter } from './lib/frontmatter.mjs'
+import { gitDate, isShallow } from './lib/gitdate.mjs'
 import { sectionOf, startHereFor, typeOf } from '../src/lib/sections.js'
 
 const here = dirname(fileURLToPath(import.meta.url))
@@ -32,6 +33,9 @@ const wiki = join(here, '..')
 const repo = join(wiki, '..')
 const read = (p) => readFileSync(p, 'utf8')
 const readJson = (p) => JSON.parse(read(p))
+
+if (isShallow(repo))
+  console.warn('generate: shallow or non-git checkout, "last updated" dates are not tracked (null)')
 
 const marketplace = readJson(join(repo, '.claude-plugin/marketplace.json'))
 const index = readJson(join(repo, 'index.json'))
@@ -177,6 +181,8 @@ function skillRecord(s) {
     inputs: realInputs(fm),
     outputs: fm.capOutputs,
     source: s.path.replace(/\/SKILL\.md$/, ''),
+    updated: gitDate(repo, s.path),
+    edit: s.path,
     intents: intents.get(s.name) || [],
     _bodyHtml: mdToHtml(body),
   }
@@ -211,6 +217,8 @@ const agents = index.agents
       })),
       souls: souls.map(({ _bodyHtml, ...rest }) => rest),
       source: a.path,
+      updated: gitDate(repo, a.path),
+      edit: a.path,
       _soulHtml: souls.map((s) => ({ name: s.name, html: s._bodyHtml })),
     }
   })
@@ -306,7 +314,8 @@ const conceptDefs = [
 const concepts = conceptDefs.map((c, i) => {
   const md = read(join(wiki, 'content/en/concepts', c.file))
   const lede = md.split('\n').find((l) => l.trim() && !l.startsWith('#')) || ''
-  return { ...c, plugin: curated.conceptPlugin[c.slug] || null, n: String(i + 1).padStart(2, '0'), lede: lede.trim(), html: mdToHtml(md) }
+  const source = `wiki/content/en/concepts/${c.file}`
+  return { ...c, source, updated: gitDate(repo, source), edit: source, plugin: curated.conceptPlugin[c.slug] || null, n: String(i + 1).padStart(2, '0'), lede: lede.trim(), html: mdToHtml(md) }
 })
 const startEn = mdToHtml(read(join(wiki, 'content/en/start.md')))
 const startIt = mdToHtml(read(join(wiki, 'content/it/start.md')))
