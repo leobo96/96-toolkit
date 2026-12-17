@@ -1,9 +1,0 @@
-{
-  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
-  "name": "leo-domain-engineering",
-  "version": "0.1.0",
-  "description": "Engineering skills catalogue.",
-  "skills": [
-    "./skills/"
-  ]
-}
