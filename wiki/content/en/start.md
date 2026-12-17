@@ -30,7 +30,7 @@ With it, routing, debugging and verification steps invoke its skills. Without it
 
 ## Owner-only
 
-- `admin` is owner — listed, not offered: the owner's commands and preferences, in the public marketplace and in the index, with an `owner` note instead of an install command. This wiki hides the command, not the access.
+- `release` is owner — listed, not offered: the owner's commands and preferences, in the public marketplace and in the index, with an `owner` note instead of an install command. This wiki hides the command, not the access.
 - Everything else in the index installs as shown.
 
 ## Coming from the old names
