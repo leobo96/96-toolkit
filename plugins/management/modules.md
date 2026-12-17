@@ -116,6 +116,7 @@ Integrations slice: how the entry shell reaches outside systems. Each capability
 - skill `analytics-posthog`
 - skill `artifact-claude`
 - skill `artifact-local`
+- skill `artifact-opendesign`
 - skill `artifact-port`
 - skill `chat-slack`
 - skill `error-monitor-port`
@@ -251,6 +252,7 @@ UI design as a library: design-system rules, tokens, components and contracts, c
 - skill `ui-design`
 - skill `ui-design-builder-agent-soul`
 - skill `ui-design-reviewer-agent-soul`
+- skill `prototype-before-plan`
 - skill `ui-motion-rules`
 - skill `ui-prototype-design`
 - skill `user-journey-flow-design`

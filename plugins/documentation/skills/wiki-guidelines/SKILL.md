@@ -52,6 +52,10 @@ Ogni pagina del wiki segue:
 6. **Sentence case.** Ogni intestazione in sentence case. Niente trattini em dash; usa virgola, due punti, parentesi o una frase nuova.
 7. **Grassetto.** Al massimo una volta per sezione, per l'unico termine che il lettore non deve perdersi.
 
+## Standard di settore
+
+Struttura, shell e controlli di una pagina seguono `references/industry-standards.md`: una pagina un solo tipo (Diátaxis), sezioni core fisse nello stesso ordine per ogni plugin (Overview, Get started, Guide, Concetti, Reference, Agenti), un gruppo Resources a livello toolkit (FAQ, Troubleshooting, Changelog), e la shell che il lettore si aspetta (ricerca con scorciatoia, sidebar raggruppata, On this page, precedente e successivo, link di modifica, data di aggiornamento, skip link, tema Light, Dark, Auto). Chi costruisce applica la checklist di build; chi rivede applica la checklist di review e i livelli P0-P3 del file. Prima di una riprogettazione, o se il file ha più di sei mesi, rifai l'esplorazione e aggiorna il file: i lettori arrivano dalla ricerca, quindi ogni pagina dice dove si trova.
+
 ## Tabelle e diagrammi
 
 - Una tabella merita il suo posto quando le righe condividono tre o più attributi. Non ripetere un valore nella prima colonna; raggruppa le righe sotto un'intestazione o metti il valore condiviso nella frase di introduzione.

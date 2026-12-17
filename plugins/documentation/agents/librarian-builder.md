@@ -8,6 +8,7 @@ tools: Read, Grep, Glob, Write, Bash, Agent, AskUserQuestion, Skill, TodoWrite, 
 disallowedTools: mcp__*
 skills:
   - curate-wiki
+  - wiki-guidelines
   - docs-governance
 ---
 

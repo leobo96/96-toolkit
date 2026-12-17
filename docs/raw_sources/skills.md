@@ -17,6 +17,7 @@ Agents (preloaded skills per agent are in each plugin's `agents/` folder): `mana
 | `canvas-spec` | ui-design | domain | ui-designer |
 | `ui-motion-rules` | ui-design | domain | ui-designer |
 | `ui-prototype-design` | ui-design | domain | ui-designer |
+| `prototype-before-plan` | ui-design | application | ui-designer |
 | `foundations-rules` | visual | domain | library (visual foundations) |
 | `color-rules` | visual | domain | library (visual foundations) |
 | `typography-rules` | visual | domain | library (visual foundations) |
@@ -110,6 +111,7 @@ Agents (preloaded skills per agent are in each plugin's `agents/` folder): `mana
 | `copy-reviewing` | copywriting | domain | Personal copy |
 | `artifact-claude` | integrations | infra | Adapters |
 | `artifact-local` | integrations | infra | Adapters |
+| `artifact-opendesign` | integrations | infra | Adapters |
 | `ui-design-reviewer-template` | ui-design | infra | Souls |
 | `ui-design-builder-template` | ui-design | infra | Souls |
 | `ui-design-builder-agent-soul` | ui-design | infra | Souls |

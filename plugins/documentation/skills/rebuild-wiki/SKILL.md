@@ -54,6 +54,7 @@ Raw sources in `docs/raw_sources/` are the source of content. Wiki pages organiz
 
 ## Come è fatto
 
+0. **Standards first.** Read the `wiki-guidelines` skill and the industry standards it holds. For a redesign or a new structure, refresh that reference first (explore industry standards, open every source you quote, date it), then prototype (`prototype-gate`), then build. Its build checklist is the acceptance for the result.
 1. **Read raw sources.** Each wiki page maps to one or more files in `docs/raw_sources/`. Those files are the source of content.
 2. **Organize.** Write each wiki page with:
    - A standfirst (one or two sentences under the title)

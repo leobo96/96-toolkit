@@ -18,8 +18,8 @@ Machine-readable index of all agents in the repository. Each agent is defined by
 | `dev-ex-reviewer` | souls | dev-ex-reviewer-agent-soul | manager-entry | false | monorepo-health-check |
 | `copywriter-builder` | copywriting | copywriter-builder-agent-soul | manager-entry | false | copy-building |
 | `copywriter-reviewer` | copywriting | copywriter-reviewer-agent-soul | manager-entry | false | copy-reviewing |
-| `librarian-builder` | documentation | librarian-builder-agent-soul | manager-entry | false | curate-wiki |
-| `librarian-reviewer` | documentation | librarian-reviewer-agent-soul | manager-entry | false | docs-governance |
+| `librarian-builder` | documentation | librarian-builder-agent-soul | manager-entry | false | curate-wiki, wiki-guidelines |
+| `librarian-reviewer` | documentation | librarian-reviewer-agent-soul | manager-entry | false | docs-governance, wiki-guidelines |
 | `visual-design-builder` | visual | visual-design-builder-agent-soul | manager-entry | false | visual-design |
 | `visual-design-reviewer` | visual | visual-design-reviewer-agent-soul | manager-entry | false | visual-critique-review |
 | `ui-design-builder` | ui-design | ui-design-builder-agent-soul | manager-entry | false | agentic-manager-product-design-ui-prototype-design |

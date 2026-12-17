@@ -34,6 +34,7 @@ The only place an alias is bound to a plugin. A plugin's text says "the `<alias>
 | `issue-creation` | capability | `product-research` | `ux-researcher` | optional |
 | `launch-readiness` | capability | `qa` | `qa` | optional |
 | `library-docs` | capability | `integrations` | `library-docs-port` | optional |
+| `opendesign-artifact` | capability | `integrations` | `artifact-opendesign` | optional |
 | `local-artifact` | capability | `integrations` | `artifact-local` | optional |
 | `local-servers` | knowledge | `dev-ex` | `dev-servers` | optional |
 | `owner-preferences` | knowledge | `session` | `preferences` | optional |
@@ -41,6 +42,7 @@ The only place an alias is bound to a plugin. A plugin's text says "the `<alias>
 | `platform-operator` | capability | `platform` | `platform` | optional |
 | `pr-readiness` | capability | `platform` | `platform` | optional |
 | `pre-work-checks` | capability | `platform` | `platform` | optional |
+| `prototype-gate` | capability | `ui-design` | `prototype-before-plan` | optional |
 | `product-manager` | capability | `product-research` | `ux-researcher` | optional |
 | `product-flow` | knowledge | `product-research` | `use-case-product-flow-coordination` | optional |
 | `product-context` | knowledge | `product-research` | `init-product-context` | optional |

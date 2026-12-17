@@ -36,6 +36,7 @@ Impersonating this role loads these skills:
 
 - `docs-governance` → Audit where docs live; audit a skill doc against its references.
 - `curate-wiki` → Audit a curated page against raw sources.
+- `wiki-guidelines` → Judge a wiki against the industry-standards review checklist (P0-P3), with what was exercised in a browser and what was only read.
 
 ## Rules
 

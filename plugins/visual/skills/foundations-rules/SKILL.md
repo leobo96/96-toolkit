@@ -46,6 +46,7 @@ Judgment for how a surface looks, as paired right and wrong decisions. This skil
 |---|---|
 | Looks off, needs an audit; hierarchy, spacing, layout, information architecture, interaction states, UI copy, common mistakes checklist | `references/foundations.md` |
 | Choosing or drawing icons, empty-state or error illustrations | `references/icons-and-illustrations.md` |
+| Defining or auditing a spacing scale, spacing token names, semantic aliases, spacing vs sizing tokens | `references/spacing-tokens.md` |
 | Cards, modals, dropdowns, elevation, borders vs shadows, nested radii, gradients, fades, image outlines, dark-mode surfaces | `references/surfaces.md` |
 
 ## Related skills

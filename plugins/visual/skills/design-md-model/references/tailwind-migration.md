@@ -43,6 +43,11 @@ Harness noise, not regressions:
 |---|---|---|
 | No `--spacing-0` | `m-0`, `p-0`, `last:mb-0` silently produce nothing once `--spacing-*: initial` | Define `--spacing-0: 0px` |
 | Resetting the default namespaces | Default `p-4` is 16px, not your 4px | `--spacing-*`, `--color-*`, `--font-*`, `--radius-*`, `--ease-*`, `--breakpoint-*: initial` in the `@theme` block, then define yours |
+| Layout var outside the theme (`--page-gap`, `gap-[var(--page-gap)]`) | No utility; arbitrary-value class repeats the var | Name it `--spacing-<name>` in `@theme static`, use `gap-<name>`; the sync script strips the `spacing-` prefix |
+| Px literal inside a spacing `calc()` | Bypasses the scale | `calc(var(--spacing-content-max)+var(--spacing-56))` |
+| Default namespaces left on (`text`, `leading`, `shadow`, `container`, `black`/`white`) | Base Tailwind tokens leak into markup | Start `@theme static` with `--*: initial`; classes like `bg-black/5` then generate nothing, so remove them |
+| Arbitrary value `[..]` for a property with no namespace | Bypasses the tokens | Named `@utility` or `@custom-variant`, named by meaning; enforce with a check script in `lint` |
+| Sizes in the `--spacing-*` namespace | `w-portrait` reads a spacing token; padding and width share one scale | Keep sizing in `--size-*` and generate `w-size-*`, `h-size-*`, `min-w-size-*`, `max-w-size-*` with functional `@utility` rules (`--value(--size-*)`); a spacing class never reads a size token, enforced by a check |
 | `max-[1100px]:` | Exclusive (`width < 1100`) | `[@media(max-width:1100px)]:` for inclusive |
 | `max-*` of an integer breakpoint | Closes the 1024-1025px fractional gap the old integer queries left | Intended; note it in the PR |
 | `border-dotted` | Styles all four sides, other sides default to a 3px width | `border-0 border-t border-dotted` |

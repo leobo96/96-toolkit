@@ -77,7 +77,7 @@ The entry shell does not do refresh-ui work itself at tier M/L; it writes the br
 2. **Confirmation gate** ← **hard stop**; ask the person whether to proceed
 3. **Design canvas** (`ui-designer`): canvas spec for the surface being refreshed, grounded in `DESIGN.md` tokens
 4. **Design canvas review** (`ui-designer-reviewer`): canvas spec → audit report
-5. **Prototype review** (`prototype-reviewer`, tier L only): artifact + ledger → usability scores + findings
+5. **Prototype** (the `prototype-gate` dependency, tier L only; always before the implementation plan): build, publish and review (`prototype-reviewer`) the prototype artifact → usability scores + findings → the person picks a variant
 6. **Code** (`eng`): implemented code per canvas spec
 7. **Code review** (`eng-reviewer`): convention + load-speed findings
 

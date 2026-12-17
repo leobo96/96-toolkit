@@ -59,6 +59,7 @@ Read the repo's `Artifacts` key straight from its vocabulary (the `Repo values` 
 |---|---|
 | Claude artifact | risolto dal registry (the registry table at the plugin root, `registry.md`) |
 | Local file | risolto dal registry (the registry table at the plugin root, `registry.md`) |
+| OpenDesign | risolto dal registry (the registry table at the plugin root, `registry.md`) |
 
 Unset: use the Claude artifact adapter when its tools are connected, else the local adapter, and suggest saving `Artifacts` in the repo's vocabulary or personal memory.
 

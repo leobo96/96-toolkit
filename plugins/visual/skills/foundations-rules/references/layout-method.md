@@ -18,7 +18,7 @@ Primary reading path, what groups together, what leads and what supports, target
 
 ## Apply
 - Group by meaning with proximity before adding boxes or decoration.
-- Use the project's spacing scale (a 4-unit base gives the useful middle steps); `gap` for sibling rhythm.
+- Use the project's spacing scale (a 4-unit base gives the useful middle steps); `gap` for sibling rhythm. Defining and naming the scale: `spacing-tokens.md`.
 - Hierarchy follows product priority; responsive means structural change (reorder, collapse, reveal), not shrinking.
 - Prefer container-aware components when one component appears in several contexts.
 - Keep touch targets usable even when the visible mark is small; depth only to show state or hierarchy; optical fixes only after seeing the render.

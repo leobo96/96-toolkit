@@ -51,7 +51,7 @@ orchestrator, not straight to code:
 1. **Product decision (ux-researcher):** scope the refresh — which surfaces
    change, what trade-offs (e.g. focus rings vs. visual minimalism), whether a
    PRD/tracker issue is needed. Decided before any code is written.
-2. **Design (designer, routed via the lead):** canvas spec / visual spec per DESIGN.md tokens, approved by the design reviewer. The designer's DESIGN.md output is reported as the canvas artifact through OpenDesign — select the claude design system in OpenDesign's Design System surface (daemon at `http://127.0.0.1:52797`) and provide the DESIGN.md as the brief; OpenDesign applies tokens at artifact-generation time.
+2. **Design (designer, routed via the lead):** canvas spec / visual spec per DESIGN.md tokens, approved by the design reviewer. The designer's output is reported as a canvas artifact through the `opendesign-artifact` dependency (DESIGN.md as the brief, the claude design system selected); the adapter holds the daemon steps.
 3. **Implementation (coder, routed via the lead):** edits to src/styles and
    src/components per this skill's procedure.
 4. **QA sign-off (qa):** typecheck, build, lint, browser verification
@@ -67,6 +67,8 @@ preceding step completes.
 
 ## Guard rails
 
+- **No arbitrary values, no Tailwind default tokens.** `@theme static` opens with `--*: initial`, so only our tokens generate classes. No `[..]` in a class string, for any property (text size, leading, tracking, radius, z-index, grid columns, filters, transitions, `calc()`/`min()` sizes): a value is a named theme token (`--text-*`, `--leading-*`, `--radius-*`, `--spacing-*`, ...) or a named `@utility` / `@custom-variant` in `src/styles/utilities.css`, named by meaning. The repo's `npm run check:arbitrary` fails on a violation; add it to `lint` when missing.
+- **Design tokens live in the Tailwind theme.** Every spacing token (scale steps and layout sizes such as page gap, section padding, rail and content widths) is a `--spacing-<name>` entry in the `@theme static` block of `marginalia.css`, and markup uses the generated utility (`gap-page-gap`, `py-section-y`, `max-w-content-max`, `scroll-mt-36`). No `gap-[var(--x)]`, no raw px in a spacing class, no arbitrary `calc()` with a px literal: put the step in `@theme` (and DESIGN.md) first, then use the utility. Viewport-driven values are overridden on `:root` as the same `--spacing-<name>` variable. Sizes of icons and hairlines (`w-[1px]`) are not spacing.
 - Styling is Tailwind v4 utilities over the `marginalia.css` tokens (spacing scale, `--text-<role>` roles). Call `Typography` with a role only. Migration method and traps: the Tailwind migration reference of the `design-md-model` skill.
 
 - Light is the base; dark is a full token remap, never the default, never
