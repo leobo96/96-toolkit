@@ -67,7 +67,7 @@ preceding step completes.
 
 ## Guard rails
 
-- Styling is Tailwind v4 utilities over the `marginalia.css` tokens (spacing scale, `--text-<role>` roles). Call `Typography` with a role only. Migration method and traps: `design-md-model` `references/tailwind-migration.md`.
+- Styling is Tailwind v4 utilities over the `marginalia.css` tokens (spacing scale, `--text-<role>` roles). Call `Typography` with a role only. Migration method and traps: the Tailwind migration reference of the `design-md-model` skill.
 
 - Light is the base; dark is a full token remap, never the default, never
   derived from prefers-color-scheme.

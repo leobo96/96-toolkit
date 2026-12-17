@@ -1678,7 +1678,7 @@
     },
     {
       "name": "e2e-score-to-max",
-      "description": "Use when asked to raise a large Playwright e2e corpus (hundreds of specs, thousands of tests) to the maximum score on the five-criteria rubric, or to rescore it and publish the audit. Covers checking every edit against the source and the trap list before spending a test run, what worked and what did not, and when spawning agents is worth it.",
+      "description": "Use when raising a large Playwright e2e corpus to the top score on the five-criteria rubric, or rescoring it and publishing the audit. Covers checking edits before a test run, what worked, and when agents pay off.",
       "plugin": "qa",
       "kind": "skill",
       "path": "plugins/qa/skills/e2e-score-to-max/SKILL.md"

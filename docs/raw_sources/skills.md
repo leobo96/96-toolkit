@@ -52,6 +52,7 @@ Agents (preloaded skills per agent are in each plugin's `agents/` folder): `mana
 | `debug-bug-fix-verification` | qa | domain | QA |
 | `test-architecture-rules` | qa | domain | QA |
 | `test-suite-audit` | qa | domain | QA |
+| `e2e-score-to-max` | qa | domain | QA |
 | `sign-off` | qa | domain | QA |
 | `pre-launch-sweep` | qa | domain | QA |
 | `journey-walk` | qa | domain | QA |

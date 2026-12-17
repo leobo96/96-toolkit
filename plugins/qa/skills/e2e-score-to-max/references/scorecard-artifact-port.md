@@ -18,7 +18,7 @@ Input: the rows `{t, n, s, j, sc, w, c, x, k, m, g}` (test title, count, spec ke
 
 ## Adapter 2: Claude artifact (only when the session model is Claude)
 
-- Detect: the artifact tools exist (`mcp__claude-artifacts__*`) and the model is Claude. Otherwise stop at adapter 1.
+- Detect: the artifact tools exist (the `claude-artifacts` server tools) and the model is Claude. Otherwise stop at adapter 1.
 - Existing artifact (slug known, e.g. `20d08609-2cfc-4661-b05f-d9a19e7ab9e4`): `get_artifact`, then publish the html of adapter 1 with `publish_version` (`base_version` = live version, `shared_live` = its `read` value, `artifact_title` when shared). A page over 1 MB cannot be read back by `read_artifact` in one call: publish from the file, do not patch.
 - No artifact yet: `guide` (intent `other`), then create with `publish_version` (no slug), private to the user.
 - Read the page back with `get_artifact` for the new version id and report the URL.

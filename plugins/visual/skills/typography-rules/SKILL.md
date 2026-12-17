@@ -50,7 +50,7 @@ Prescriptive rules for text on the web. This skill is a router: load the full gu
 
 The project's own type tokens come first; these references fill the gaps they leave.
 
-- **Roles, not overrides:** give each text style a named role (`--text-<role>` token plus utilities) and pass only the role at call sites, never size, weight, colour or `className`. Details: `design-md-model` `references/tailwind-migration.md`.
+- **Roles, not overrides:** give each text style a named role (`--text-<role>` token plus utilities) and pass only the role at call sites, never size, weight, colour or `className`. Details: the Tailwind migration reference of the `design-md-model` skill.
 
 ## DESIGN.md gate
 
