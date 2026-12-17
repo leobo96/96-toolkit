@@ -18,14 +18,19 @@ claude plugin install qa@96-toolkit --scope user
 
 `qa` is a good first install: independent verification, journey walks, the sign-off gate before ship. Repeat per plugin, or read the index and pick by problem.
 
-## 3. Prerequisite: superpowers
+## 3. Companion: superpowers
 
-The `superpowers` plugin is required. Routing, debugging and verification steps invoke its skills directly; no fallback copies ship here. Install it alongside the first 96 Toolkit plugin, or those steps will stop and say what is missing.
+The `superpowers` plugin is a recommended companion, not a requirement. Install it for the full workflow:
 
-## Paid, owner-only, free
+```
+claude plugin install superpowers@claude-plugins-official
+```
 
-- A piece marked with an asterisk after its name is paid. The footnote `* some pieces are paid` appears on every index; a marker appears only where a piece is actually declared paid.
-- `admin` is owner-only: the owner's commands and preferences, listed in the index with an `owner` note instead of an install command. Owner-only is not paid and never uses the asterisk.
+With it, routing, debugging and verification steps invoke its skills. Without it, the overlapping skills carry their own fallback process — debugging and spec-driven coding included — so nothing stops; the workflow is just less guided.
+
+## Owner-only
+
+- `admin` is owner — listed, not offered: the owner's commands and preferences, in the public marketplace and in the index, with an `owner` note instead of an install command. This wiki hides the command, not the access.
 - Everything else in the index installs as shown.
 
 ## Coming from the old names
@@ -38,4 +43,4 @@ The marketplace and every plugin, skill and agent dropped the old `leo-` prefix 
 
 ## Contributing
 
-Tests, evals and releasing are repository matters, not install matters: see `CONTRIBUTING.md` and `tests/run.sh` in the repo.
+Tests, evals and releasing live in the repo: see `CONTRIBUTING.md` and `tests/run.sh`.

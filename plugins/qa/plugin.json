@@ -3,7 +3,7 @@
   "name": "qa",
   "displayName": "96 QA",
   "version": "1.0.0",
-  "description": "Quality assurance skills catalogue: independent verification, test architecture, QA sign-off gate.",
+  "description": "QA skills: independent verification, journey walks, CI failure fixing, bug-fix verification, test architecture and suite audits, e2e scoring, pre-launch sweep and the sign-off gate.",
   "author": {
     "name": "Leonardo Bonaventura"
   },

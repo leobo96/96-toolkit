@@ -30,12 +30,10 @@ Copywriting skill catalogue: builder/reviewer split for personal-site copy and w
 
 Depends on: none
 
-## `dev-ex` (role)
+## `dev-ex` (library)
 
 DevEx skills: improve agent capabilities, set context, change model mix, codebase health (monorepo, declutter), enforcement discovery.
 
-- agent `dev-ex-reviewer`
-- agent `dev-ex`
 - skill `domain-dev-ex-add-skills-to-organization`
 - skill `analytics-tracking-audit`
 - skill `command-to-skill-alias`

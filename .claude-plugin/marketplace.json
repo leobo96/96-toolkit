@@ -42,14 +42,14 @@
     {
       "name": "application",
       "source": "./plugins/application",
-      "description": "Request-type use cases for the entry shell: add content, bugfix, create feature, docs consistency audit, refresh UI, refactor, umbrella PR ship, write docs, designer quality review. Routes each request type to the right domain role.",
+      "description": "Request-type use cases for the entry shell — bugfix, create feature, refactor, umbrella PR ship, triage and more. Routes each request type to the right domain role.",
       "version": "1.0.0",
       "displayName": "96 Application"
     },
     {
       "name": "common",
       "source": "./plugins/common",
-      "description": "Shared rules and conventions that apply to every plugin: engineer roles, dev servers, feature map, what's next.",
+      "description": "Shared conventions every plugin loads: dev servers, the feature map, handoffs, decision and slide artifacts, team messages, what's next.",
       "version": "1.0.0",
       "displayName": "96 Common"
     },
@@ -63,21 +63,21 @@
     {
       "name": "adapters",
       "source": "./plugins/adapters",
-      "description": "Real adapter skills for outside systems: one adapter per product (Linear, Intercom, Sentry, LaunchDarkly, Slack, Airtable). Linked to management; management is the only caller.",
+      "description": "Adapter skills for outside systems, one per product: Linear, Intercom, Sentry, LaunchDarkly, Slack, Airtable, PostHog, Claude artifacts and the repo vocabulary. The entry shell calls them through ports; roles return outside_requests instead of naming a vendor.",
       "version": "1.0.0",
       "displayName": "96 Adapters"
     },
     {
       "name": "dev-ex",
       "source": "./plugins/dev-ex",
-      "description": "DevEx skill packet: codebase health (monorepo, declutter), enforcement discovery, add-skills-to-organization, command-to-skill-alias. (Library \u2014 no agent.)",
+      "description": "DevEx skills: codebase health (monorepo, declutter), enforcement discovery, adding skills to the organisation, command-to-skill aliases, analytics tracking audits, session prompt audits and cut-text. A library — no agent; other roles load it when the codebase itself is the problem.",
       "version": "1.0.0",
       "displayName": "96 DevEx"
     },
     {
       "name": "engineering",
       "source": "./plugins/engineering",
-      "description": "Engineering skills catalogue: product-engineering rules for backend (serverless, DDD/CQRS), frontend (React, routing, API layer, craft, Storybook), TypeScript and Zod conventions, security rules, coding principles, component extraction, coder spec-driven workflow, and eng reviewer audits.",
+      "description": "Engineering skills, including product-engineering rules for backend (serverless, DDD/CQRS), frontend (React, routing, API layer, craft, Storybook), TypeScript and Zod conventions, security rules, coding principles, component extraction, the coder spec-driven workflow, and eng reviewer audits.",
       "version": "1.0.0",
       "displayName": "96 Engineering"
     },
@@ -91,28 +91,28 @@
     {
       "name": "documentation",
       "source": "./plugins/documentation",
-      "description": "Librarian skills catalogue: docs governance, curate-wiki, wiki guidelines.",
+      "description": "Documentation skills: docs governance, wiki rebuilds from raw sources, wiki guidelines.",
       "version": "1.0.0",
       "displayName": "96 Documentation"
     },
     {
       "name": "platform",
       "source": "./plugins/platform",
-      "description": "Platform and release skills catalogue: SST stage ops, ship PRs, promotion PRs, git flow, back-port, hotfix, retarget branch.",
+      "description": "Platform and release skills: SST stage ops, git flow, merge and PR-hygiene gates, preflight checks, persisted-schema migration and satellite-app linking.",
       "version": "1.0.0",
       "displayName": "96 Platform"
     },
     {
       "name": "product",
       "source": "./plugins/product",
-      "description": "Product flow coordination skill: the manager-owned flow across product roles \u2014 specs, reviews, canvas, prototype, code and review steps; each step is brief in, report + artifact out.",
+      "description": "Product flow coordination: the manager-owned flow across product roles — specs, reviews, canvas, prototype, code and review steps; each step is brief in, report plus artifact out. It holds no skills of its own.",
       "version": "1.0.0",
       "displayName": "96 Product"
     },
     {
       "name": "qa",
       "source": "./plugins/qa",
-      "description": "Quality assurance skills catalogue: independent verification, test architecture, QA sign-off gate.",
+      "description": "QA skills: independent verification, journey walks, CI failure fixing, bug-fix verification, test architecture and suite audits, e2e scoring, pre-launch sweep and the sign-off gate.",
       "version": "1.0.0",
       "displayName": "96 QA"
     },
@@ -126,21 +126,21 @@
     {
       "name": "visual",
       "source": "./plugins/visual",
-      "description": "Visual design foundations shared by every surface: visual foundations, color rules, typography rules, web design rules, slide design rules, visual reviewer, DESIGN.md init.",
+      "description": "Visual design foundations shared by every surface: visual foundations, colour rules, typography rules, web design rules, slide design rules, visual reviewer, DESIGN.md init.",
       "version": "1.0.0",
       "displayName": "96 Visual"
     },
     {
       "name": "management",
       "source": "./plugins/management",
-      "description": "Management skills: issue assignment, role impersonation, routing, agent behavior rules.",
+      "description": "Management skills: issue assignment, role impersonation, routing, agent behaviour rules.",
       "version": "1.0.0",
       "displayName": "96 Management"
     },
     {
       "name": "souls",
       "source": "./plugins/souls",
-      "description": "Agent souls and personas \u2014 thin composition layers that load skill catalogues from domain plugins.",
+      "description": "Agent souls and personas — thin composition layers that load skill catalogues from domain plugins.",
       "version": "1.0.0",
       "displayName": "96 Souls"
     },

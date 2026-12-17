@@ -1,7 +1,7 @@
 import { Link, createFileRoute, notFound } from '@tanstack/react-router'
 import { useMemo, useState } from 'react'
 import { Ast, Install, Margin, PluginRow } from '../../components/ui'
-import { basePath, counts, plugins, skills } from '../../lib/data'
+import { basePath, counts, plugins, skills, version } from '../../lib/data'
 import { isLang, t, type Lang } from '../../lib/i18n'
 // @ts-ignore plain-JS module shared with scripts/verify.mjs
 import { searchEntries } from '../../lib/search.js'
@@ -47,7 +47,7 @@ function Home() {
           <span className="k">{counts.agents}</span> {s.agents.toLowerCase()}
         </div>
         <div>
-          {s.version} <span className="k">1.0.0</span>
+          {s.version} <span className="k">{version}</span>
         </div>
         <div>
           {s.license} <span className="k">MIT</span>
@@ -55,13 +55,7 @@ function Home() {
         <br />
         <div>{s.legend}</div>
         <div>
-          <span className="k">
-            piece<Ast />
-          </span>{' '}
-          {s.paidPiece}
-        </div>
-        <div>
-          <span className="k">owner</span> {s.ownerNotPublic}
+          <span className="k">owner</span> {s.ownerListed}
         </div>
       </Margin>
       <section>
@@ -72,7 +66,7 @@ function Home() {
         <p className="note">{s.sublede}</p>
         <Install
           lang={lang}
-          command="claude plugin marketplace add leobo96/96-toolkit && claude plugin install qa@96-toolkit"
+          command="claude plugin marketplace add leobo96/96-toolkit && claude plugin install qa@96-toolkit --scope user"
         />
         <p className="note">
           {s.requires}{' '}
@@ -116,7 +110,9 @@ function Home() {
             ))}
           </ol>
         )}
+        <p className="note">{s.container}</p>
         <p className="note">{s.ownerLine}</p>
+        {lang === 'it' ? <p className="note">{s.dataInEnglish}</p> : null}
         <p className="note">{s.history}</p>
       </section>
     </main>

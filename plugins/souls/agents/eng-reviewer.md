@@ -1,6 +1,6 @@
 ---
 name: eng-reviewer
-description: Eng-reviewer hand: audits code diffs against committed conventions (convention audit) and reviews frontend perceived speed (load speed). Sidecar oversight of the coder work — reviews what the coder produces, never downstream; never writes production code.
+description: Eng-reviewer agent: audits code diffs against committed conventions (convention audit) and reviews frontend perceived speed (load speed). Sidecar oversight of the coder work — reviews what the coder produces, never downstream; never writes production code.
 model: inherit
 reports_to: manager-entry
 can_spawn: false

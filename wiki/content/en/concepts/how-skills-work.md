@@ -14,8 +14,8 @@ Most public skills are invoked by agents, not typed by hand: the description is 
 
 ## Finding one
 
-With this many skills, nobody browses. Search by problem — CI failing, a release to sign off, a page to design — or read the index by intent. The skill page shows the brief it takes and the report it returns before you install anything.
+With this many skills, nobody browses. Search by problem — CI failing, a release to sign off, a page to design — or read the index by intent. The skill page shows its description and, where the frontmatter declares them, the brief inputs and report outputs — before you install anything.
 
 ## One home per rule
 
-Each rule lives in exactly one skill. Other skills reference it by capability alias through the registry, so a rule can move plugins without breaking every mention. Duplicated rules are how toolkits rot; the registry is the countermeasure.
+Each rule lives in exactly one skill. Other skills reference it by capability alias through the registry, so a rule can move plugins without breaking every mention. The registry is the countermeasure when a rule would otherwise be copied.

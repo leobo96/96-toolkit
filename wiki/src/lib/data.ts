@@ -8,6 +8,7 @@ export const skills: any[] = data.skills
 export const agents: any[] = data.agents
 export const concepts: any[] = data.concepts
 export const counts = data.counts
+export const version: string = data.version
 export const pluginByName = Object.fromEntries(plugins.map((p) => [p.name, p]))
 export const skillByName = Object.fromEntries(skills.map((s) => [s.name, s]))
 export const agentByName = Object.fromEntries(agents.map((a) => [a.name, a]))

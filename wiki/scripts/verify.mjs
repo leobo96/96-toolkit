@@ -1,7 +1,8 @@
 // Post-build verification over the static output. Run in CI after build:
 //   node scripts/verify.mjs dist/client
 // Checks page counts vs the registry, internal links, leo- exceptions,
-// search samples and the paid/owner grammar. Exits non-zero on any failure.
+// search samples and the no-paid-promise / owner grammar. Exits non-zero
+// on any failure.
 import { existsSync, readFileSync, readdirSync, statSync } from 'node:fs'
 import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
@@ -120,21 +121,29 @@ const leoBad = leoFiles.map((f) => f.replace(dist + '/', '')).filter((r) => !all
 check('leo- only in motivated exceptions', leoBad.length === 0,
   `${leoFiles.length} files with leo- (shim map, old-id redirect pages, migration notes, bundle); unexpected: ${leoBad.join(', ') || 'none'}`)
 
-// --- paid / owner grammar ---
+// --- no paid promise / owner grammar (decision A, 2026-12-17) ---
 const home = readFileSync(join(dist, 'en/index.html'), 'utf8')
-check('footnote paid on home', home.includes('some pieces are paid'))
+check('descriptor without paid clause',
+  home.includes('A dev toolkit of AI plugins by Leonardo Bonaventura. Install what you need.') &&
+    !home.includes('some pieces are paid'))
 check('signature on home', home.includes('by Leonardo Bonaventura'))
+check('container line on home', home.includes('The toolkit is the container'))
 const paidDeclared = marketplace.plugins.filter((p) => p.paid === true)
 check('no piece marked paid (none declared)', paidDeclared.length === 0,
   `${paidDeclared.length} paid in marketplace`)
+const startEn = readFileSync(join(dist, 'en/start/index.html'), 'utf8')
+check('start: superpowers companion + official install, no paid section',
+  startEn.includes('recommended companion, not a requirement') &&
+    startEn.includes('superpowers@claude-plugins-official') &&
+    !startEn.includes('some pieces are paid'))
 const adminPage = readFileSync(join(dist, 'en/plugins/admin/index.html'), 'utf8')
-check('admin owner-only, no install command',
-  adminPage.includes('owner-only') && !adminPage.includes('claude plugin install admin'))
+check('admin owner listed-not-offered, no install command',
+  adminPage.includes('listed, not offered') && !adminPage.includes('claude plugin install admin'))
 const qaPage = readFileSync(join(dist, 'en/plugins/qa/index.html'), 'utf8')
 check('qa page has install + sign-off skill',
   qaPage.includes('claude plugin install qa@96-toolkit') && qaPage.includes('sign-off'))
 const itConcept = readFileSync(join(dist, 'it/concepts/policy-and-mechanism/index.html'), 'utf8')
-check('it fallback declared', itConcept.includes('not yet translated — showing English'))
+check('it fallback declared in Italian', itConcept.includes('non ancora tradotto'))
 
 // --- search samples on the generated index ---
 const searchIndex = JSON.parse(readFileSync(join(dist, 'search-index.json'), 'utf8'))

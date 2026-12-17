@@ -1,6 +1,6 @@
 // Generation step: every wiki datum is DERIVED at build time from the repo
 // registry, never hand-copied. Sources:
-//   ../.claude-plugin/marketplace.json  plugins, displayName, version, paid?
+//   ../.claude-plugin/marketplace.json  plugins, displayName, version
 //   ../index.json                       skills, agents, aliases, module kinds
 //   ../plugins/**/SKILL.md, agents/*.md frontmatter + body (brief/report)
 //   ../docs/wiki/en/concepts/skills-by-intent.md   intent phrases for search
@@ -243,6 +243,8 @@ for (const a of agents) {
   const candidates = [
     a.name.replace(/-builder$/, '-reviewer'),
     a.name.replace(/-reviewer$/, '-builder'),
+    // eng <-> eng-reviewer: the base name is the builder side.
+    a.name.replace(/-reviewer$/, ''),
     `${a.name}-reviewer`,
   ]
   a.pair = candidates.find((c) => c !== a.name && agentNames.has(c)) || null
@@ -275,14 +277,10 @@ const plugins = marketplace.plugins
       description: p.description,
       version: p.version,
       kind: moduleKind[p.name] || 'library',
-      // Paid is a marketplace datum (IA §6). No plugin declares it yet, so
-      // no listing carries the asterisk; the footnote stays as grammar.
-      paid: p.paid === true,
       ownerOnly: p.name === 'admin',
       skillCount: own.length,
       skills: own.map((s) => s.name),
       note: notes[p.name]?.why || null,
-      merged: notes[p.name]?.merged || null,
       source: `plugins/${p.name}`,
       ...(p.name === 'guard' ? { hooks: guardHooks, gritCount } : {}),
       ...(p.name === 'admin' ? { ownerPieceCount: adminSkills.length } : {}),
@@ -307,8 +305,12 @@ const concepts = conceptDefs.map((c, i) => {
 const startEn = mdToHtml(read(join(wiki, 'content/en/start.md')))
 const startIt = mdToHtml(read(join(wiki, 'content/it/start.md')))
 
+const versions = [...new Set(plugins.map((p) => p.version))]
 const data = {
   marketplace: marketplace.name,
+  // Derived, never hardcoded in a route: the shared plugin version, or
+  // 'varies' once plugins stop moving together.
+  version: versions.length === 1 ? versions[0] : 'varies',
   owner: marketplace.owner?.name || 'Leonardo Bonaventura',
   counts: {
     plugins: plugins.length,

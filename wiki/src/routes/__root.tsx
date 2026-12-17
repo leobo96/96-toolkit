@@ -8,7 +8,7 @@ import {
 } from '@tanstack/react-router'
 import { useEffect, useRef, useState } from 'react'
 import { Ast } from '../components/ui'
-import { basePath, counts } from '../lib/data'
+import { basePath } from '../lib/data'
 import { isLang, t, type Lang } from '../lib/i18n'
 // @ts-ignore plain-JS module shared with scripts/verify.mjs
 import { searchEntries } from '../lib/search.js'
@@ -32,13 +32,13 @@ export const Route = createRootRoute({
       {
         name: 'description',
         content:
-          'A dev toolkit of AI plugins by Leonardo Bonaventura. Install what you need; some pieces are paid.',
+          'A dev toolkit of AI plugins by Leonardo Bonaventura. Install what you need.',
       },
       { property: 'og:title', content: '96 Toolkit* — wiki' },
       {
         property: 'og:description',
         content:
-          'A dev toolkit of AI plugins by Leonardo Bonaventura. Install what you need; some pieces are paid.',
+          'A dev toolkit of AI plugins by Leonardo Bonaventura. Install what you need.',
       },
       { property: 'og:type', content: 'website' },
       { property: 'og:url', content: 'https://leobo96.github.io/96-toolkit/' },
@@ -207,14 +207,13 @@ function Root() {
           <Outlet />
           <footer className="site">
             <span>
-              <Ast /> {s.footnote}
-            </span>
-            <span>
               <span className="brand-name">96 Toolkit<Ast /></span> — {s.by}
             </span>
             <span>
-              {counts.plugins} {s.plugins.toLowerCase()} · {counts.publicSkills}{' '}
-              {s.publicSkills} · {counts.agents} {s.agents.toLowerCase()}
+              <a href="https://github.com/leobo96/96-toolkit" target="_blank" rel="noreferrer">
+                source
+              </a>{' '}
+              · MIT
             </span>
           </footer>
         </div>

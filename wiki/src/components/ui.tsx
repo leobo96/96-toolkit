@@ -6,13 +6,6 @@ export function Ast() {
   return <span className="ast">*</span>
 }
 
-// Paid marker: asterisk after the name, in every occurrence. It is text, so
-// it survives copy-paste, screen readers and print. No piece is declared
-// paid in the marketplace yet, so this renders nothing anywhere today.
-export function PaidMark({ paid }: { paid?: boolean }) {
-  return paid ? <Ast /> : null
-}
-
 export function Margin({ children }: { children: ReactNode }) {
   return <aside className="margin">{children}</aside>
 }
@@ -55,7 +48,6 @@ export function PluginRow({ lang, plugin }: { lang: Lang; plugin: any }) {
         params={{ lang, plugin: plugin.name }}
       >
         {plugin.displayName}
-        <PaidMark paid={plugin.paid} />
       </Link>
       <span className="id">{plugin.name}@96-toolkit</span>
       <span className="desc">{plugin.description}</span>

@@ -55,6 +55,7 @@ function SkillsIndex() {
       <section>
         <p className="crumb">02 {s.skills}</p>
         <h1>{s.skills}</h1>
+        {lang === 'it' ? <p className="note">{s.dataInEnglish}</p> : null}
         <input
           className="search"
           type="search"

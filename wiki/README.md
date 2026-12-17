@@ -35,9 +35,7 @@ files with and without `BASE_PATH`).
 `scripts/generate.mjs` runs before every build and derives everything from
 the registry:
 
-- `.claude-plugin/marketplace.json` — plugins, `displayName`, version, the
-  future `paid` flag (a marketplace datum; the wiki only renders it as an
-  asterisk).
+- `.claude-plugin/marketplace.json` — plugins, `displayName`, version.
 - `index.json` — skills, agents, aliases, module kinds.
 - `plugins/**/SKILL.md` and `plugins/souls/agents/*.md` — frontmatter
   (invocable, argument, brief inputs, report outputs) and body.
@@ -68,8 +66,8 @@ plugins (stable alphabetical numbering: qa is 15 and stays 15). Skill
 pages are nested (`/en/plugins/qa/skills/sign-off/`) with a flat alias
 redirect. Soul skills appear as sections of the agent page (the two
 manager-entry template layers on the manager-entry page). `admin` is
-visible in the index with an `owner` note and no install command,
-distinct from paid. Search is client-side over the generated index
+visible in the index with an `owner — listed, not offered` note and no
+install command. Search is client-side over the generated index
 (19 plugins + 129 skills + 18 agents + 4 concepts), shortcut `/`, in the
 header of every page. `domains/` and `infrastructure/` are merged per the
 IA (guard hooks on the guard page, setup as Start, lint as an appendix of
@@ -83,10 +81,9 @@ in English in both languages (product interface), and curated pages not
 yet translated show English with a declared `not yet translated` note —
 never a stale copy.
 
-No piece is marked paid: none is declared in the marketplace yet. The
-footnote `* some pieces are paid` and the legend specimen are present as
-grammar; when a plugin declares `"paid": true` in `marketplace.json`, the
-asterisk appears after its name in the index and on its page.
+No piece is marked paid and no paid promise is made (decision A,
+2026-12-17): the asterisk is only the family mark in `96 Toolkit*`, with
+no footnote and no legend entry.
 
 ## Redirects from the old wiki
 
@@ -104,8 +101,8 @@ the same redirects as host rules (168, far under the 2,048 limit).
 GitHub Pages now (`.github/workflows/wiki-pages.yml`, prepared but gated:
 it deploys on manual dispatch, or on push once the repository variable
 `WIKI_PAGES_ENABLED` is `true` — flip it only after deleting the two old
-Pages workflows, so deploys never compete). Vercel later if the paid
-pieces become real sales: Hobby is non-commercial only by its terms, so
+Pages workflows, so deploys never compete). Vercel later if pieces ever
+become real sales: Hobby is non-commercial only by its terms, so
 the conforming tier is Pro; `vercel.json` here is ready (static output,
 root directory = `wiki/`), no account or project exists yet.
 
@@ -113,7 +110,7 @@ root directory = `wiki/`), no account or project exists yet.
 
 1. Default language: English (adopted).
 2. Italian coverage: chrome + home + Start, declared fallback elsewhere.
-3. Which pieces are paid: none marked until declared in the marketplace.
+3. Paid pieces: none promised or marked (decision A, 2026-12-17).
 4. `admin`: visible in the index, owner-only, no install command.
 5. Plugin numbering: stable alphabetical by id.
 6. Concepts: 4, routing excluded (explained on the management page).

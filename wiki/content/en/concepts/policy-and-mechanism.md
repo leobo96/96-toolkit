@@ -7,7 +7,7 @@ Most agent toolkits are policy all the way down: rules in prose, hoping the mode
 ## The split
 
 - **Policy** lives in `SKILL.md` files: when to use a skill, what brief it takes, what report it returns, what it must never do.
-- **Mechanism** lives in the `guard` plugin: session, pre-tool and stop hooks, workflow guards, and Biome GritQL lint plugins. Guard has no skills because it is not advice.
+- **Mechanism** lives in the `guard` plugin: session, pre-tool and stop hooks, workflow guards, and Biome GritQL lint plugins. Guard blocks the mistakes that are expensive to undo — blanket git adds, force-pushes, worktree deletes, lint suppressions without a reason — and has no skills because it is not advice.
 - **Routing** decides which policy applies: the entry shell sizes a request, resolves capability aliases through the registry, and dispatches to a role with a brief.
 
 ## Brief in, report out

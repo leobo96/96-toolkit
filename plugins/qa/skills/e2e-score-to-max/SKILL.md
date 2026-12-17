@@ -1,6 +1,6 @@
 ---
 name: e2e-score-to-max
-description: Use when asked to raise a large Playwright e2e corpus (hundreds of specs, thousands of tests) to the maximum score on the five-criteria rubric, or to rescore it and publish the audit. The fastest process from the Plannix wave-2 work (check every edit against the source and the trap list before spending a test run), what worked and what did not, Leo's preferences (raise the max first, decisions by question, reuse the design system), and when spawning agents is worth it.
+description: Use when asked to raise a large Playwright e2e corpus (hundreds of specs, thousands of tests) to the maximum score on the five-criteria rubric, or to rescore it and publish the audit. Covers checking every edit against the source and the trap list before spending a test run, what worked and what did not, and when spawning agents is worth it.
 ---
 
 # E2E score to max (personal)

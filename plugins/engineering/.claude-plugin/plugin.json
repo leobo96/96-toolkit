@@ -3,7 +3,7 @@
   "name": "engineering",
   "displayName": "96 Engineering",
   "version": "1.0.0",
-  "description": "Engineering skills catalogue.",
+  "description": "Engineering skills, including product-engineering rules for backend (serverless, DDD/CQRS), frontend (React, routing, API layer, craft, Storybook), TypeScript and Zod conventions, security rules, coding principles, component extraction, the coder spec-driven workflow, and eng reviewer audits.",
   "skills": [
     "./skills/"
   ]

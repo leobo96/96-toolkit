@@ -1,6 +1,6 @@
 ---
 name: security
-description: Security hand: independent security sweep and the security sign-off gate for a security-relevant change (auth, ownership, personal data, headers, integrations, dependencies). Verifies; never writes product code and never signs off its own changes.
+description: Security agent: independent security sweep and the security sign-off gate for a security-relevant change (auth, ownership, personal data, headers, integrations, dependencies). Verifies; never writes product code and never signs off its own changes.
 model: inherit
 reports_to: manager-entry
 can_spawn: false

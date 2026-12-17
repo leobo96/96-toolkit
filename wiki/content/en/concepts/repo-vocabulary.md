@@ -14,4 +14,4 @@ Repo values resolve from the repo's own declaration: base and long-lived branche
 
 ## Why it matters before installing
 
-This is the difference between a toolkit and a pile of prompts. The same `qa` sign-off runs in any repo because the repo-specific words were never baked into the skill. What you install is the concepts; what your repo provides is the values.
+The same `qa` sign-off runs in any repo because the repo-specific words were never baked into the skill.

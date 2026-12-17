@@ -1,13 +1,13 @@
 # 96 Toolkit
 
-A dev toolkit of AI plugins by Leonardo Bonaventura. Install what you need; some pieces are paid.
+A dev toolkit of AI plugins by Leonardo Bonaventura. Install what you need.
 
 Nineteen plugins in one marketplace (`96-toolkit`), each in `plugins/<name>/`: `guard`, `ports`, `application`, `common`, `admin`, `adapters`, `dev-ex`, `engineering`, `copywriting`, `documentation`, `platform`, `product`, `qa`, `security`, `visual`, `management`, `souls`, `ui-design`, `product-research`. What each one holds: [FEATURE_MAP.md](FEATURE_MAP.md). Settings and installers live in `scripts/setup/`. Repo values live in each repo (Plannix: `.claude/skills/working-with-plannix/`), defined against the concepts in `registry-repo-concepts`.
 
 > Renamed from `leo-agent-plugins` (renames-skip): the marketplace id is now `96-toolkit` and plugin ids dropped their `leo-`/`domain-`/`infra-` prefixes (for example `leo-domain-qa` is now `qa@96-toolkit`). Existing installs do not migrate across the marketplace rename: remove the old marketplace, add this repo again, and reinstall the plugins you use.
 > Skill, agent, hook and script names dropped the same prefix in a second step (for example `leo-qa` is now the `qa` agent and `leo-use-case-triage-inbox` is now `use-case-triage-inbox`); `scripts/renames.tsv` records every old name, and `scripts/apply-renames.py` rewrites a repo that vendored the old names. (renames-skip)
 
-The `superpowers` plugin is required: the routing, debugging and verification steps invoke its skills directly (no fallback copies ship here).
+The `superpowers` plugin is a recommended companion, not a requirement: install it for the full workflow (`claude plugin install superpowers@claude-plugins-official`); without it, the overlapping skills carry their own fallback process.
 
 ## Install from the local checkout
 ```

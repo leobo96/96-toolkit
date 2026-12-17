@@ -35,7 +35,7 @@
     },
     {
       "name": "dev-ex",
-      "kind": "role"
+      "kind": "library"
     },
     {
       "name": "documentation",
@@ -1678,7 +1678,7 @@
     },
     {
       "name": "e2e-score-to-max",
-      "description": "Use when asked to raise a large Playwright e2e corpus (hundreds of specs, thousands of tests) to the maximum score on the five-criteria rubric, or to rescore it and publish the audit. The fastest process from the Plannix wave-2 work (check every edit against the source and the trap list before spending a test run), what worked and what did not, Leo's preferences (raise the max first, decisions by question, reuse the design system), and when spawning agents is worth it.",
+      "description": "Use when asked to raise a large Playwright e2e corpus (hundreds of specs, thousands of tests) to the maximum score on the five-criteria rubric, or to rescore it and publish the audit. Covers checking every edit against the source and the trap list before spending a test run, what worked and what did not, and when spawning agents is worth it.",
       "plugin": "qa",
       "kind": "skill",
       "path": "plugins/qa/skills/e2e-score-to-max/SKILL.md"
@@ -2072,28 +2072,28 @@
     },
     {
       "name": "eng-reviewer",
-      "description": "Eng-reviewer hand: audits code diffs against committed conventions (convention audit) and reviews frontend perceived speed (load speed). Sidecar oversight of the coder work — reviews what the coder produces, never downstream; never writes production code.",
+      "description": "Eng-reviewer agent: audits code diffs against committed conventions (convention audit) and reviews frontend perceived speed (load speed). Sidecar oversight of the coder work — reviews what the coder produces, never downstream; never writes production code.",
       "plugin": "souls",
       "kind": "agent",
       "path": "plugins/souls/agents/eng-reviewer.md"
     },
     {
       "name": "eng",
-      "description": "Coder hand: implements backend and frontend code — DDD/CQRS/FCIS backend modules, app routing, React components, frontend API layer, serverless backend, TypeScript and Zod conventions. Never designs; never reviews its own work.",
+      "description": "Coder agent: implements backend and frontend code — DDD/CQRS/FCIS backend modules, app routing, React components, frontend API layer, serverless backend, TypeScript and Zod conventions. Never designs; never reviews its own work.",
       "plugin": "souls",
       "kind": "agent",
       "path": "plugins/souls/agents/eng.md"
     },
     {
       "name": "librarian-builder",
-      "description": "Librarian builder hand: drafts docs, wiki pages and skill docs from raw sources, and hands the draft to the reviewer. Never audits its own output.",
+      "description": "Librarian builder agent: drafts docs, wiki pages and skill docs from raw sources, and hands the draft to the reviewer. Never audits its own output.",
       "plugin": "souls",
       "kind": "agent",
       "path": "plugins/souls/agents/librarian-builder.md"
     },
     {
       "name": "librarian-reviewer",
-      "description": "Librarian reviewer hand: audits docs and wiki pages against docs governance — raw_sources first, no duplication, accurate citation — and reports findings P0-P3. Never drafts its own docs.",
+      "description": "Librarian reviewer agent: audits docs and wiki pages against docs governance — raw_sources first, no duplication, accurate citation — and reports findings P0-P3. Never drafts its own docs.",
       "plugin": "souls",
       "kind": "agent",
       "path": "plugins/souls/agents/librarian-reviewer.md"
@@ -2114,35 +2114,35 @@
     },
     {
       "name": "pm-reviewer",
-      "description": "PM-review hand: audits the PM work product (PRD pages, tracker completeness, acceptance-criteria clarity, tracker linkage and edge cases) and outputs a scored PRD audit report. Sidecar oversight of ux-researcher — never downstream, never writes production code.",
+      "description": "PM-review agent: audits the PM work product (PRD pages, tracker completeness, acceptance-criteria clarity, tracker linkage and edge cases) and outputs a scored PRD audit report. Sidecar oversight of ux-researcher — never downstream, never writes production code.",
       "plugin": "souls",
       "kind": "agent",
       "path": "plugins/souls/agents/pm-reviewer.md"
     },
     {
       "name": "prototype-builder",
-      "description": "Prototype-builder hand: builds interactive prototype artifacts from a canvas spec or requirements, scripted for heuristic review — the flows and states that make Nielsen's behavioral heuristics judgeable. Throwaway artifact code, never production code.",
+      "description": "Prototype-builder agent: builds interactive prototype artifacts from a canvas spec or requirements, scripted for heuristic review — the flows and states that make Nielsen's behavioural heuristics judgeable. Throwaway artifact code, never production code.",
       "plugin": "souls",
       "kind": "agent",
       "path": "plugins/souls/agents/prototype-builder.md"
     },
     {
       "name": "prototype-reviewer",
-      "description": "Prototype-review hand: exercises interactive prototype artifacts and owns the whole usability score when a prototype exists — the rendered lens judged through the real states, plus Nielsen's behavioral heuristics and observable interaction behaviour. Judges the exercised prototype, never canvas boards; never judges code.",
+      "description": "Prototype-review agent: exercises interactive prototype artifacts and owns the whole usability score when a prototype exists — the rendered lens judged through the real states, plus Nielsen's behavioural heuristics and observable interaction behaviour. Judges the exercised prototype, never canvas boards; never judges code.",
       "plugin": "souls",
       "kind": "agent",
       "path": "plugins/souls/agents/prototype-reviewer.md"
     },
     {
       "name": "qa",
-      "description": "QA hand: independent verification before completion, test architecture and audits, journey walks, pre-launch sweeps, CI failure fixing and the QA sign-off gate before ship. Verifies the coder's work; never writes product code and never signs off its own changes.",
+      "description": "QA agent: independent verification before completion, test architecture and audits, journey walks, pre-launch sweeps, CI failure fixing and the QA sign-off gate before ship. Verifies the coder's work; never writes product code and never signs off its own changes.",
       "plugin": "souls",
       "kind": "agent",
       "path": "plugins/souls/agents/qa.md"
     },
     {
       "name": "security",
-      "description": "Security hand: independent security sweep and the security sign-off gate for a security-relevant change (auth, ownership, personal data, headers, integrations, dependencies). Verifies; never writes product code and never signs off its own changes.",
+      "description": "Security agent: independent security sweep and the security sign-off gate for a security-relevant change (auth, ownership, personal data, headers, integrations, dependencies). Verifies; never writes product code and never signs off its own changes.",
       "plugin": "souls",
       "kind": "agent",
       "path": "plugins/souls/agents/security.md"

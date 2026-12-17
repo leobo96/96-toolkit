@@ -8,7 +8,9 @@ export const Route = createFileRoute('/$lang/start')({
     if (!isLang(params.lang)) throw notFound()
     return { lang: params.lang as Lang }
   },
-  head: () => ({ meta: [{ title: '05 Start — 96 Toolkit*' }] }),
+  head: ({ loaderData }: any) => ({
+    meta: [{ title: `05 ${loaderData?.lang === 'it' ? 'Inizia' : 'Start'} — 96 Toolkit*` }],
+  }),
   component: StartPage,
 })
 
@@ -22,7 +24,7 @@ function StartPage() {
           marketplace <span className="k">96-toolkit</span>
         </div>
         <div>
-          prerequisite <span className="k">superpowers</span>
+          companion <span className="k">superpowers</span>
         </div>
         <br />
         <div>05 / 05</div>

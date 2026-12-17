@@ -3,7 +3,7 @@
   "name": "product",
   "displayName": "96 Product",
   "version": "1.0.0",
-  "description": "Product flow coordination skill: the manager-owned flow across product roles \u2014 specs, reviews, canvas, prototype, code and review steps; each step is brief in, report + artifact out.",
+  "description": "Product flow coordination: the manager-owned flow across product roles — specs, reviews, canvas, prototype, code and review steps; each step is brief in, report plus artifact out. It holds no skills of its own.",
   "author": {
     "name": "Leonardo Bonaventura"
   },

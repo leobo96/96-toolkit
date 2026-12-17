@@ -1,6 +1,6 @@
 ---
 name: qa
-description: QA hand: independent verification before completion, test architecture and audits, journey walks, pre-launch sweeps, CI failure fixing and the QA sign-off gate before ship. Verifies the coder's work; never writes product code and never signs off its own changes.
+description: QA agent: independent verification before completion, test architecture and audits, journey walks, pre-launch sweeps, CI failure fixing and the QA sign-off gate before ship. Verifies the coder's work; never writes product code and never signs off its own changes.
 model: inherit
 reports_to: manager-entry
 can_spawn: false

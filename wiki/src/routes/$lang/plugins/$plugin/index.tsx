@@ -1,5 +1,5 @@
 import { Link, createFileRoute, notFound } from '@tanstack/react-router'
-import { FallbackNote, Install, Margin, PaidMark, SkillRow } from '../../../../components/ui'
+import { FallbackNote, Install, Margin, SkillRow } from '../../../../components/ui'
 import { agents, basePath, data as wikiData, pluginByName, plugins, skillByName } from '../../../../lib/data'
 import { isLang, t, type Lang } from '../../../../lib/i18n'
 
@@ -88,18 +88,15 @@ function PluginPage() {
         <p className="crumb">
           01 {s.plugins} / {p.n}
         </p>
-        <h1>
-          {p.displayName}
-          <PaidMark paid={p.paid} />
-        </h1>
+        <h1>{p.displayName}</h1>
         <p className="note">
-          <code>{p.name}@96-toolkit</code> · {p.ownerOnly ? 'owner' : p.kind} ·{' '}
+          <code>{p.name}@96-toolkit</code> ·{' '}
+          {p.ownerOnly ? `owner — ${s.ownerListed}` : p.kind} ·{' '}
           {p.skillCount} {s.skills.toLowerCase()}
         </p>
         <FallbackNote lang={lang} />
         <p className="lede">{p.description}</p>
         {p.note ? <p>{p.note}</p> : null}
-        {p.merged ? <p className="note">{p.merged}</p> : null}
         {p.ownerOnly ? (
           <p className="note">
             {s.ownerOnlyNote} ({p.ownerPieceCount} {s.ownerPieces}.)

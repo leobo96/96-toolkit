@@ -1,1 +1,59 @@
-{"adapters":{"why":"One adapter per outside system, so no other plugin names a vendor. Roles ask for a capability; the adapter is where the product name, the CLI and the token live."},"admin":{"merged":"owner-only is a different note from paid: it never uses the asterisk.","why":"The owner's own commands and working preferences. Listed because it is in the marketplace; it is not part of the public toolkit and carries no install command here."},"application":{"why":"Request-type use cases for the entry shell. A request arrives as bugfix, feature, triage or ship; this plugin routes it to the domain role that owns it, brief in, report out."},"common":{"why":"Shared rules and conventions that apply to every plugin: engineer roles, dev servers, the feature map, what is next. The floor the rest stands on."},"copywriting":{"why":"Builder/reviewer split for copy. The builder drafts only from a brief with a claim ledger; unsupported proof becomes a marked placeholder. The reviewer works in fresh context and never reviews its own draft."},"dev-ex":{"merged":"The old domains/devex page lives here now: the catalogue is the page.","why":"Codebase health as a catalogue: monorepo shape, declutter, enforcement discovery. A library, no agent — other roles load it when the codebase itself is the problem."},"documentation":{"why":"The librarian catalogue: docs governance, wiki curation, wiki guidelines. Documentation is derived from sources, never a second hand-written copy."},"engineering":{"why":"The engineering catalogue: backend and frontend rules, TypeScript and Zod conventions, security rules, coding principles, and the reviewer audits that check them."},"guard":{"merged":"The old infrastructure/guard-hooks page lives here now.","why":"Hooks, not skills. Guard blocks the costliest mistakes before they happen: blanket git adds, force-pushes, worktree deletes, lint suppressions without a reason. It has no skills because it is mechanism, not policy."},"management":{"merged":"Routing (the old domains/tech-lead-and-routing page) is explained here and in Concepts, not as a fifth concept.","why":"Issue assignment, role impersonation, routing, agent behaviour rules. This is where who-does-what is decided; the registry that maps aliases to owners lives here too."},"platform":{"merged":"The old domains/platform-and-release page lives here and in Start.","why":"Platform and release: stage ops, ship and promotion PRs, git flow, back-port, hotfix. The merge decision belongs to this lane; QA only signs off."},"ports":{"why":"Vendor-neutral contracts for outside systems: tracker, support inbox, error monitor, library docs, vocabulary, analytics. Skills speak in concepts; every repo provides its own values through a port."},"product":{"why":"Product flow coordination: the manager-owned flow across product roles — specs, reviews, canvas, prototype, code, review. Each step is brief in, report plus artifact out. It holds no skills of its own; the flow is the product."},"product-research":{"why":"Idea to PRD, PRD to tracker work, product context, growth and email practices, PRD review. The research hand that feeds the product flow."},"qa":{"merged":"The old domains/quality-and-security page was superseded; its why lives here and in security.","why":"QA verifies the coder's work; it never writes product code and never signs off its own changes. The sign-off is advisory — the merge step makes the merge decision."},"security":{"merged":"The old domains/quality-and-security page was superseded; its why lives here and in qa.","why":"The security lens on the same gates QA runs: pre-launch sweep and sign-off for security-relevant changes. Separate plugin, separate verdict."},"souls":{"why":"Agent souls and personas: thin composition layers that load skill catalogues from domain plugins. A soul is not installed or invoked on its own; it is read on the agent page."},"ui-design":{"why":"Repo UI design capabilities: design-system work, interaction flows, prototypes and their reviews, inside a product codebase."},"visual":{"merged":"See Concepts, Visual design.","why":"Visual foundations shared by every surface: colour, typography, web and slide design rules, and the visual reviewer. This wiki is set in the same system."}}
+{
+  "adapters": {
+    "why": "One adapter per outside system, so no other plugin names a vendor. Roles ask for a capability; the adapter is where the product name, the CLI and the token live."
+  },
+  "admin": {
+    "why": "The owner's own commands and working preferences. It sits in the public marketplace and is listed here; this wiki offers no install command for it."
+  },
+  "application": {
+    "why": "Request-type use cases for the entry shell. A request arrives as bugfix, feature, triage, ship or another named type; this plugin routes it to the domain role that owns it, brief in, report out."
+  },
+  "common": {
+    "why": "Rules that belong to no single role live here once — dev servers, the feature map, handoffs, what is next — so domain plugins reference them instead of restating them."
+  },
+  "copywriting": {
+    "why": "Builder/reviewer split for copy. The builder drafts only from a brief with a claim ledger; unsupported proof becomes a marked placeholder. The reviewer works in fresh context and never reviews its own draft."
+  },
+  "dev-ex": {
+    "why": "Monorepo shape, declutter, enforcement discovery, analytics and session-prompt audits: the codebase itself as the patient. A library, no agent — other roles load it when the codebase is the problem."
+  },
+  "documentation": {
+    "why": "Documentation is derived from sources, never a second hand-written copy. Governance decides where a doc lives; wiki rebuilds and wiki guidelines do the writing."
+  },
+  "engineering": {
+    "why": "Backend and frontend rules, TypeScript and Zod conventions, security rules and coding principles — the conventions the eng agent builds to and the eng-reviewer audits against."
+  },
+  "guard": {
+    "why": "Hooks, not skills. Guard has no skills because it is mechanism, not policy."
+  },
+  "management": {
+    "why": "Issue assignment, role impersonation, routing, agent behaviour rules. This is where who-does-what is decided; the registry that maps aliases to owners lives here too."
+  },
+  "platform": {
+    "why": "Platform and release: stage ops, git flow, merge gate, preflight checks. The merge decision belongs to this lane; QA only signs off."
+  },
+  "ports": {
+    "why": "Vendor-neutral contracts for outside systems: tracker, support inbox, error monitor, library docs, vocabulary, analytics. Skills speak in concepts; every repo provides its own values through a port."
+  },
+  "product": {
+    "why": "The flow lives here as coordination, not skills: product roles do the steps — specs, reviews, canvas, prototype, code, review — and this plugin names their order and the brief and report each step exchanges."
+  },
+  "product-research": {
+    "why": "Idea to PRD, PRD to tracker work, product context, growth and email practices, PRD review. The research role that feeds the product flow."
+  },
+  "qa": {
+    "why": "QA verifies the coder's work; it never writes product code and never signs off its own changes. The sign-off is advisory — the merge step makes the merge decision."
+  },
+  "security": {
+    "why": "The security lens on the same gates QA runs: pre-launch sweep and sign-off for security-relevant changes."
+  },
+  "souls": {
+    "why": "Agent souls and personas: thin composition layers that load skill catalogues from domain plugins. A soul is read on the agent page and not invoked on its own; installing this plugin is how the agents arrive."
+  },
+  "ui-design": {
+    "why": "Repo UI design capabilities: design-system work, interaction flows, prototypes and their reviews, inside a product codebase."
+  },
+  "visual": {
+    "why": "Visual foundations shared by every surface: colour, typography, web and slide design rules, and the visual reviewer. This wiki is set in the same system."
+  }
+}

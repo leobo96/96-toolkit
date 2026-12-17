@@ -4,8 +4,7 @@ import { basePath, skillByName } from '../../../lib/data'
 import { isLang, t, type Lang } from '../../../lib/i18n'
 
 // Flat alias /<lang>/skills/<skill>/ -> canonical nested
-// /<lang>/plugins/<plugin>/skills/<skill>/ (ownership and any future paid
-// marker stay visible in the canonical URL). Static redirect page: GitHub
+// /<lang>/plugins/<plugin>/skills/<skill>/ (ownership stays visible in the canonical URL). Static redirect page: GitHub
 // Pages has no server redirects.
 export const Route = createFileRoute('/$lang/skills/$skill')({
   loader: ({ params }) => {

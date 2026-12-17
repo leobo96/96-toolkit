@@ -3,7 +3,7 @@
   "name": "adapters",
   "displayName": "96 Adapters",
   "version": "1.0.0",
-  "description": "Real adapter skills for outside systems: one adapter per product (Linear, Intercom, Sentry, LaunchDarkly, Slack, Airtable). Linked to management; management is the only caller.",
+  "description": "Adapter skills for outside systems, one per product: Linear, Intercom, Sentry, LaunchDarkly, Slack, Airtable, PostHog, Claude artifacts and the repo vocabulary. The entry shell calls them through ports; roles return outside_requests instead of naming a vendor.",
   "author": {
     "name": "Leonardo Bonaventura"
   },

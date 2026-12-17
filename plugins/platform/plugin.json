@@ -3,7 +3,7 @@
   "name": "platform",
   "displayName": "96 Platform",
   "version": "1.0.0",
-  "description": "Platform and release skills catalogue: SST stage ops, ship PRs, promotion PRs, git flow, back-port, hotfix, retarget branch.",
+  "description": "Platform and release skills: SST stage ops, git flow, merge and PR-hygiene gates, preflight checks, persisted-schema migration and satellite-app linking.",
   "author": {
     "name": "Leonardo Bonaventura"
   },
