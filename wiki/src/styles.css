@@ -3,12 +3,19 @@
    utilities. Everything else is theme utilities in the markup. */
 @import "@leobo96/design-system/theme.css";
 
+/* Desktop layout: sidebar, content and the on-this-page rail side by side. */
+@custom-variant wide (@media (min-width: 1025px));
+
 @theme static {
   --size-sidebar-width: calc(var(--spacing-64) * 4);
   --size-toc-width: calc(var(--spacing-64) * 3);
   --size-header-height: var(--spacing-56);
+  --size-page-width: calc(var(--spacing-64) * 18);
 }
 
+@utility max-w-page {
+  max-width: var(--size-page-width);
+}
 @utility w-sidebar {
   width: var(--size-sidebar-width);
 }
