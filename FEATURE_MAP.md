@@ -83,7 +83,7 @@ Each entry is verified at its own commit. An entry whose paths changed since the
 ## Product operations
 
 - **What:** error-tracker triage, Dependabot triage, hotfixes, support articles.
-- **Backend:** `plugins/application/skills/*` (6 skills).
+- **Backend:** `plugins/delivery/skills/*` (6 skills).
 - **Integrations:** Sentry, Dependabot, the support inbox.
 - **Terms:** umbrella PR: one PR with one sub-PR per fix; hotfix: a fix branched from the Base branch, needs an `Integration branch` key.
 - **Entry points:** `plugins/triage/skills/use-case-prod-error-triage/SKILL.md`, `plugins/agentic-platform/skills/hotfix/SKILL.md`.

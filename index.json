@@ -14,11 +14,11 @@
   },
   "modules": [
     {
-      "name": "application",
-      "kind": "role"
+      "name": "copywriting",
+      "kind": "library"
     },
     {
-      "name": "copywriting",
+      "name": "delivery",
       "kind": "library"
     },
     {
@@ -440,11 +440,11 @@
     {
       "alias": "product-flow",
       "type": "capability",
-      "plugin": "application",
-      "module_kind": "role",
+      "plugin": "product-research",
+      "module_kind": "library",
       "target": "use-case-product-flow-coordination",
       "target_kind": "skill",
-      "target_path": "plugins/application/skills/use-case-product-flow-coordination/SKILL.md",
+      "target_path": "plugins/product-research/skills/use-case-product-flow-coordination/SKILL.md",
       "need": "optional"
     },
     {
@@ -860,111 +860,6 @@
   ],
   "skills": [
     {
-      "name": "use-case-add-content",
-      "description": "Use when the person asks to add a new page, post, or note to the personal site; request type = add content.",
-      "plugin": "application",
-      "kind": "skill",
-      "path": "plugins/application/skills/use-case-add-content/SKILL.md"
-    },
-    {
-      "name": "use-case-bugfix",
-      "description": "Use when the person asks to fix or investigate a bug, a failing test, or unexpected behavior; request type = bugfix.",
-      "plugin": "application",
-      "kind": "skill",
-      "path": "plugins/application/skills/use-case-bugfix/SKILL.md"
-    },
-    {
-      "name": "use-case-create-feature",
-      "description": "Use when the person asks for a new feature, capability, or end-user-facing change that does not exist yet; request type = create feature.",
-      "plugin": "application",
-      "kind": "skill",
-      "path": "plugins/application/skills/use-case-create-feature/SKILL.md"
-    },
-    {
-      "name": "use-case-designer-quality-review",
-      "description": "Use when the person asks for a designer review pass, to style a surface with designer skills, or to remove AI slop from a visual output; request type = designer quality review.",
-      "plugin": "application",
-      "kind": "skill",
-      "path": "plugins/application/skills/use-case-designer-quality-review/SKILL.md"
-    },
-    {
-      "name": "use-case-docs-consistency-audit",
-      "description": "Use when the person asks to audit docs for stale, conflicting, or duplicated content, or to check that docs and code agree; request type = docs consistency audit.",
-      "plugin": "application",
-      "kind": "skill",
-      "path": "plugins/application/skills/use-case-docs-consistency-audit/SKILL.md"
-    },
-    {
-      "name": "use-case-idea-to-prd",
-      "description": "Use when a marketing or product idea (campaign, offer, pricing, new flow) has to become a spec and a PRD page with a decisions tab, or when new input arrives for a feature that already has one. Product thinking only, never the tracker.",
-      "plugin": "application",
-      "kind": "skill",
-      "path": "plugins/application/skills/use-case-idea-to-prd/SKILL.md"
-    },
-    {
-      "name": "use-case-plan-my-cycle",
-      "description": "Use when listing assigned cycle issues (Todo/In Progress, all teams) and proposing a ranked plan. Ends with a Plan/Decisions HTML page for approval. Never implements; an approved plan is implemented with one umbrella PR per day.",
-      "plugin": "application",
-      "kind": "skill",
-      "path": "plugins/application/skills/use-case-plan-my-cycle/SKILL.md"
-    },
-    {
-      "name": "use-case-prd-to-tracker-work",
-      "description": "Use when a feature with a PRD page has to become or stay tracker work (milestones, macro issues, sub-issues, triage, due dates), or when the PRD page version changed and the tracker must follow.",
-      "plugin": "application",
-      "kind": "skill",
-      "path": "plugins/application/skills/use-case-prd-to-tracker-work/SKILL.md"
-    },
-    {
-      "name": "use-case-product-flow-coordination",
-      "description": "Use when coordinating the product flow across roles: specs, reviews, canvas, prototype, code and review steps; each step is brief in, report + artifact out. The manager owns the flow and never does the step's work itself.",
-      "plugin": "application",
-      "kind": "skill",
-      "path": "plugins/application/skills/use-case-product-flow-coordination/SKILL.md"
-    },
-    {
-      "name": "use-case-refactor",
-      "description": "Use when the person asks to improve existing code, restructure, rename internals, or clean up without adding a capability and without anything being broken; request type = refactor.",
-      "plugin": "application",
-      "kind": "skill",
-      "path": "plugins/application/skills/use-case-refactor/SKILL.md"
-    },
-    {
-      "name": "use-case-refresh-ui",
-      "description": "Use when the person asks for a UI refresh, redesign pass or visual polish of a surface; request type = refresh ui.",
-      "plugin": "application",
-      "kind": "skill",
-      "path": "plugins/application/skills/use-case-refresh-ui/SKILL.md"
-    },
-    {
-      "name": "use-case-umbrella-pr-ship",
-      "description": "Use when the person asks to implement work under one umbrella PR, merge sub-PRs autonomously, or ship to staging; request type = umbrella PR ship.",
-      "plugin": "application",
-      "kind": "skill",
-      "path": "plugins/application/skills/use-case-umbrella-pr-ship/SKILL.md"
-    },
-    {
-      "name": "use-case-write-docs",
-      "description": "Use when the person asks to write documentation for a change, decision, or feature, saved as source of truth; request type = write docs.",
-      "plugin": "application",
-      "kind": "skill",
-      "path": "plugins/application/skills/use-case-write-docs/SKILL.md"
-    },
-    {
-      "name": "use-case-write-support-articles",
-      "description": "Use when writing or revising support-center articles so the inbox's AI agent can auto-answer recurring tickets, or when mining resolved conversations for that content. Evidence-based authoring and ticket-versus-bug triage; needs the `Support inbox` key.",
-      "plugin": "application",
-      "kind": "skill",
-      "path": "plugins/application/skills/use-case-write-support-articles/SKILL.md"
-    },
-    {
-      "name": "plan-my-cycle",
-      "description": "Use when running the `use-case-plan-my-cycle` skill by command (plan the current cycle, page in the user's language). Alias for that skill. See the skill for full rules, steps and output.",
-      "plugin": "application",
-      "kind": "command",
-      "path": "plugins/application/commands/plan-my-cycle/SKILL.md"
-    },
-    {
       "name": "copy-building",
       "description": "Use when drafting new personal-site copy or a work note from a brief, when turning facts and a claim ledger into a first draft, or when applying accepted review findings to a draft. Not for judging existing copy; that is the copy reviewer.",
       "plugin": "copywriting",
@@ -977,6 +872,55 @@
       "plugin": "copywriting",
       "kind": "skill",
       "path": "plugins/copywriting/skills/copy-reviewing/SKILL.md"
+    },
+    {
+      "name": "use-case-add-content",
+      "description": "Use when the person asks to add a new page, post, or note to the personal site; request type = add content.",
+      "plugin": "delivery",
+      "kind": "skill",
+      "path": "plugins/delivery/skills/use-case-add-content/SKILL.md"
+    },
+    {
+      "name": "use-case-bugfix",
+      "description": "Use when the person asks to fix or investigate a bug, a failing test, or unexpected behavior; request type = bugfix.",
+      "plugin": "delivery",
+      "kind": "skill",
+      "path": "plugins/delivery/skills/use-case-bugfix/SKILL.md"
+    },
+    {
+      "name": "use-case-create-feature",
+      "description": "Use when the person asks for a new feature, capability, or end-user-facing change that does not exist yet; request type = create feature.",
+      "plugin": "delivery",
+      "kind": "skill",
+      "path": "plugins/delivery/skills/use-case-create-feature/SKILL.md"
+    },
+    {
+      "name": "use-case-designer-quality-review",
+      "description": "Use when the person asks for a designer review pass, to style a surface with designer skills, or to remove AI slop from a visual output; request type = designer quality review.",
+      "plugin": "delivery",
+      "kind": "skill",
+      "path": "plugins/delivery/skills/use-case-designer-quality-review/SKILL.md"
+    },
+    {
+      "name": "use-case-refactor",
+      "description": "Use when the person asks to improve existing code, restructure, rename internals, or clean up without adding a capability and without anything being broken; request type = refactor.",
+      "plugin": "delivery",
+      "kind": "skill",
+      "path": "plugins/delivery/skills/use-case-refactor/SKILL.md"
+    },
+    {
+      "name": "use-case-refresh-ui",
+      "description": "Use when the person asks for a UI refresh, redesign pass or visual polish of a surface; request type = refresh ui.",
+      "plugin": "delivery",
+      "kind": "skill",
+      "path": "plugins/delivery/skills/use-case-refresh-ui/SKILL.md"
+    },
+    {
+      "name": "use-case-umbrella-pr-ship",
+      "description": "Use when the person asks to implement work under one umbrella PR, merge sub-PRs autonomously, or ship to staging; request type = umbrella PR ship.",
+      "plugin": "delivery",
+      "kind": "skill",
+      "path": "plugins/delivery/skills/use-case-umbrella-pr-ship/SKILL.md"
     },
     {
       "name": "add-skills-to-organization",
@@ -1124,6 +1068,27 @@
       "plugin": "documentation",
       "kind": "skill",
       "path": "plugins/documentation/skills/rebuild-wiki/SKILL.md"
+    },
+    {
+      "name": "use-case-docs-consistency-audit",
+      "description": "Use when the person asks to audit docs for stale, conflicting, or duplicated content, or to check that docs and code agree; request type = docs consistency audit.",
+      "plugin": "documentation",
+      "kind": "skill",
+      "path": "plugins/documentation/skills/use-case-docs-consistency-audit/SKILL.md"
+    },
+    {
+      "name": "use-case-write-docs",
+      "description": "Use when the person asks to write documentation for a change, decision, or feature, saved as source of truth; request type = write docs.",
+      "plugin": "documentation",
+      "kind": "skill",
+      "path": "plugins/documentation/skills/use-case-write-docs/SKILL.md"
+    },
+    {
+      "name": "use-case-write-support-articles",
+      "description": "Use when writing or revising support-center articles so the inbox's AI agent can auto-answer recurring tickets, or when mining resolved conversations for that content. Evidence-based authoring and ticket-versus-bug triage; needs the `Support inbox` key.",
+      "plugin": "documentation",
+      "kind": "skill",
+      "path": "plugins/documentation/skills/use-case-write-support-articles/SKILL.md"
     },
     {
       "name": "wiki-guidelines",
@@ -1511,6 +1476,34 @@
       "path": "plugins/product-research/skills/site-ui-refresh/SKILL.md"
     },
     {
+      "name": "use-case-idea-to-prd",
+      "description": "Use when a marketing or product idea (campaign, offer, pricing, new flow) has to become a spec and a PRD page with a decisions tab, or when new input arrives for a feature that already has one. Product thinking only, never the tracker.",
+      "plugin": "product-research",
+      "kind": "skill",
+      "path": "plugins/product-research/skills/use-case-idea-to-prd/SKILL.md"
+    },
+    {
+      "name": "use-case-plan-my-cycle",
+      "description": "Use when listing assigned cycle issues (Todo/In Progress, all teams) and proposing a ranked plan. Ends with a Plan/Decisions HTML page for approval. Never implements; an approved plan is implemented with one umbrella PR per day.",
+      "plugin": "product-research",
+      "kind": "skill",
+      "path": "plugins/product-research/skills/use-case-plan-my-cycle/SKILL.md"
+    },
+    {
+      "name": "use-case-prd-to-tracker-work",
+      "description": "Use when a feature with a PRD page has to become or stay tracker work (milestones, macro issues, sub-issues, triage, due dates), or when the PRD page version changed and the tracker must follow.",
+      "plugin": "product-research",
+      "kind": "skill",
+      "path": "plugins/product-research/skills/use-case-prd-to-tracker-work/SKILL.md"
+    },
+    {
+      "name": "use-case-product-flow-coordination",
+      "description": "Use when coordinating the product flow across roles: specs, reviews, canvas, prototype, code and review steps; each step is brief in, report + artifact out. The manager owns the flow and never does the step's work itself.",
+      "plugin": "product-research",
+      "kind": "skill",
+      "path": "plugins/product-research/skills/use-case-product-flow-coordination/SKILL.md"
+    },
+    {
       "name": "create-tracker-issue",
       "description": "Use when authoring a tracker issue in two parts (engineer view, then agent context) — the `create-tracker-issue` skill in `product-research`; see that skill for full rules, steps and output.",
       "plugin": "product-research",
@@ -1523,6 +1516,13 @@
       "plugin": "product-research",
       "kind": "command",
       "path": "plugins/product-research/commands/init-product/SKILL.md"
+    },
+    {
+      "name": "plan-my-cycle",
+      "description": "Use when running the `use-case-plan-my-cycle` skill by command (plan the current cycle, page in the user's language). Alias for that skill. See the skill for full rules, steps and output.",
+      "plugin": "product-research",
+      "kind": "command",
+      "path": "plugins/product-research/commands/plan-my-cycle/SKILL.md"
     },
     {
       "name": "ci-failure-fixing",

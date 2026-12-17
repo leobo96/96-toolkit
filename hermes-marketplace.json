@@ -20,13 +20,6 @@
       "displayName": "96 Integrations"
     },
     {
-      "name": "application",
-      "source": "./plugins/application",
-      "description": "Request-type use cases for the entry shell: add content, bugfix, create feature, docs consistency audit, refresh UI, refactor, umbrella PR ship, write docs, designer quality review. Routes each request type to the right domain role.",
-      "version": "1.0.0",
-      "displayName": "96 Application"
-    },
-    {
       "name": "release",
       "source": "./plugins/release",
       "description": "Release commands for the plugin owner: ship, promote, backport, hotfix and retarget a branch. User-invoked only (disable-model-invocation: true); each aliases the platform skill that holds the rules.",
@@ -39,6 +32,13 @@
       "description": "Triage slice: the unresolved prod and non-prod error-monitoring issues, Dependabot PRs, PR review comments and the combined inbox, each ending in a verdict or a tracker issue. Includes the user-invoked triage commands.",
       "version": "1.0.0",
       "displayName": "96 Triage"
+    },
+    {
+      "name": "delivery",
+      "source": "./plugins/delivery",
+      "description": "Delivery use cases: fix a bug, build a feature, refactor, ship work under one umbrella PR, refresh the UI, run a designer quality review and add content. Each is a workflow that routes the request to the right role and ends in a verified change.",
+      "version": "1.0.0",
+      "displayName": "96 Delivery"
     },
     {
       "name": "dev-ex",

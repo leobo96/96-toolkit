@@ -6,9 +6,9 @@ Agents (preloaded skills per agent are in each plugin's `agents/` folder): `mana
 
 | Skill | Plugin | Layer | Role |
 |---|---|---|---|
-| `use-case-idea-to-prd` | application | domain | ux-researcher |
+| `use-case-idea-to-prd` | product-research | domain | ux-researcher |
 | `init-product-context` | product-research | domain | ux-researcher |
-| `use-case-prd-to-tracker-work` | application | application | ux-researcher |
+| `use-case-prd-to-tracker-work` | product-research | application | ux-researcher |
 | `create-tracker-issue` | product-research | domain | ux-researcher |
 | `reviewing` | product-research | domain | ux-researcher |
 | `email-practices` | product-research | domain | ui-designer |
@@ -64,9 +64,9 @@ Agents (preloaded skills per agent are in each plugin's `agents/` folder): `mana
 | `use-case-prod-error-resolution` | triage | application | Product Ops |
 | `use-case-triage-dependabot` | triage | application | Product Ops |
 | `use-case-triage-inbox` | triage | application | Product Ops |
-| `use-case-plan-my-cycle` | application | application | Product Ops |
+| `use-case-plan-my-cycle` | product-research | application | Product Ops |
 | `use-case-triage-pr-comments` | triage | application | Product Ops |
-| `use-case-write-support-articles` | application | application | Product Ops |
+| `use-case-write-support-articles` | documentation | application | Product Ops |
 | `ship` | release | domain | platform |
 | `preferences` | session | infra | Personal |
 | `handoff` | documentation | domain | Communication |
@@ -95,15 +95,15 @@ Agents (preloaded skills per agent are in each plugin's `agents/` folder): `mana
 || `merge-gate` | platform | domain | platform ||
 || `analytics-port` | integrations | domain | Registry ||
 | `vocabulary-port` | integrations | domain | Registry |
-| `use-case-refresh-ui` | application | application | Tech Lead / EM |
-| `use-case-bugfix` | application | application | Tech Lead / EM |
-| `use-case-create-feature` | application | application | Tech Lead / EM |
-| `use-case-refactor` | application | application | Tech Lead / EM |
-| `use-case-write-docs` | application | application | Tech Lead / EM |
-| `use-case-add-content` | application | application | Tech Lead / EM |
-| `use-case-docs-consistency-audit` | application | application | Tech Lead / EM |
-| `use-case-umbrella-pr-ship` | application | application | Tech Lead / EM |
-| `use-case-designer-quality-review` | application | application | Tech Lead / EM |
+| `use-case-refresh-ui` | delivery | application | Tech Lead / EM |
+| `use-case-bugfix` | delivery | application | Tech Lead / EM |
+| `use-case-create-feature` | delivery | application | Tech Lead / EM |
+| `use-case-refactor` | delivery | application | Tech Lead / EM |
+| `use-case-write-docs` | documentation | application | Tech Lead / EM |
+| `use-case-add-content` | delivery | application | Tech Lead / EM |
+| `use-case-docs-consistency-audit` | documentation | application | Tech Lead / EM |
+| `use-case-umbrella-pr-ship` | delivery | application | Tech Lead / EM |
+| `use-case-designer-quality-review` | delivery | application | Tech Lead / EM |
 | `assign-issue` | management | domain | Tech Lead / EM |
 | `docs-governance` | documentation | domain | Librarian (docs governance) |
 | `copy-building` | copywriting | domain | Personal copy |
@@ -170,9 +170,9 @@ All use-case skills are named `use-case-*` and live in `plugins/application/skil
 
 | Skill | Plugin | Layer | Role |
 |---|---|---|---|
-| `use-case-idea-to-prd` | application | application | ux-researcher |
-| `use-case-prd-to-tracker-work` | application | application | ux-researcher |
-| `use-case-product-flow-coordination` | application | application | Product flow coordination |
+| `use-case-idea-to-prd` | product-research | application | ux-researcher |
+| `use-case-prd-to-tracker-work` | product-research | application | ux-researcher |
+| `use-case-product-flow-coordination` | product-research | application | Product flow coordination |
 
 Every command in `plugins/admin/commands/` is a thin alias of a skill, except `auq`, a standalone command that calls `ask-user` on the pending decision ("auq" means ask-user). `triage-sentry-nonprod` and `triage-sentry-prod` alias `use-case-nonprod-error-triage` and `use-case-prod-error-triage`, `add-skills-to-organization` and `add-rule` alias `add-skills-to-organization` (the latter its add-one-rule mode). `init-product` and `init-design` alias `init-product-context` and `domain-visual-init-design-context`. `triage-inbox` and `triage-pr-comments` alias `use-case-triage-inbox` and `use-case-triage-pr-comments`. `plan-my-cycle` aliases `use-case-plan-my-cycle`. `whats-next` aliases `whats-next` ("what is next"); `pb` aliases `whats-next` (the progress bar). Commands that share their skill's name: `curate-wiki`, `hotfix`, `ship`, `promote`, `backport`, `retarget-branch`, `create-tracker-issue`, `extract-components`, `session-prompt-audit`, `triage-dependabot`, `find-enforcement-opportunities`.
 

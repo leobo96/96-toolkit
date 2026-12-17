@@ -42,7 +42,7 @@ The only place an alias is bound to a plugin. A plugin's text says "the `<alias>
 | `pr-readiness` | capability | `souls` | `platform` | optional |
 | `pre-work-checks` | capability | `souls` | `platform` | optional |
 | `product-manager` | capability | `souls` | `ux-researcher` | optional |
-| `product-flow` | capability | `application` | `use-case-product-flow-coordination` | optional |
+| `product-flow` | capability | `product-research` | `use-case-product-flow-coordination` | optional |
 | `product-context` | knowledge | `product-research` | `init-product-context` | optional |
 | `maintainer` | capability | `souls` | `manager-entry` | optional |
 | `promotion` | capability | `souls` | `platform` | optional |
@@ -92,8 +92,7 @@ Commands by plugin:
 - `dev-ex`: `add-rule`, `add-skills-to-organization`, `find-enforcement-opportunities`, `session-prompt-audit`.
 - `documentation`: `curate-wiki`.
 - `engineering`: `extract-components`.
-- `application`: `plan-my-cycle`.
 - `session`: `auq`, `main`, `whats-next`.
-- `product-research`: `create-tracker-issue`, `init-product`.
+- `product-research`: `create-tracker-issue`, `init-product`, `plan-my-cycle`.
 - `release`: `backport`, `hotfix`, `promote`, `retarget-branch`, `ship`.
 - `triage`: `triage-dependabot`, `triage-inbox`, `triage-pr-comments`, `triage-sentry-nonprod`, `triage-sentry-prod`.

@@ -23,20 +23,20 @@ plugins/dev-ex/skills/add-skills-to-organization/scripts/add-rule.py|add-rule
 # Each pair is a candidate for an alias dependency through the registry;
 # new cross-references must not be added here without a reason above.
 plugins/integrations/skills/support-inbox-intercom/references/mechanics.md|admin
-plugins/application/skills/use-case-create-feature/SKILL.md|eng
-plugins/application/skills/use-case-create-feature/SKILL.md|eng-reviewer
-plugins/application/skills/use-case-create-feature/SKILL.md|pm-reviewer
-plugins/application/skills/use-case-create-feature/SKILL.md|ux-researcher
-plugins/application/skills/use-case-docs-consistency-audit/SKILL.md|docs-governance
-plugins/application/skills/use-case-prd-to-tracker-work/SKILL.md|create-tracker-issue
-plugins/application/skills/use-case-refactor/SKILL.md|eng
-plugins/application/skills/use-case-refactor/SKILL.md|eng-reviewer
-plugins/application/skills/use-case-refresh-ui/SKILL.md|design-md-model
-plugins/application/skills/use-case-refresh-ui/SKILL.md|eng
-plugins/application/skills/use-case-refresh-ui/SKILL.md|eng-reviewer
-plugins/application/skills/use-case-refresh-ui/SKILL.md|prototype-reviewer
+plugins/delivery/skills/use-case-create-feature/SKILL.md|eng
+plugins/delivery/skills/use-case-create-feature/SKILL.md|eng-reviewer
+plugins/delivery/skills/use-case-create-feature/SKILL.md|pm-reviewer
+plugins/delivery/skills/use-case-create-feature/SKILL.md|ux-researcher
+plugins/documentation/skills/use-case-docs-consistency-audit/SKILL.md|docs-governance
+plugins/product-research/skills/use-case-prd-to-tracker-work/SKILL.md|create-tracker-issue
+plugins/delivery/skills/use-case-refactor/SKILL.md|eng
+plugins/delivery/skills/use-case-refactor/SKILL.md|eng-reviewer
+plugins/delivery/skills/use-case-refresh-ui/SKILL.md|design-md-model
+plugins/delivery/skills/use-case-refresh-ui/SKILL.md|eng
+plugins/delivery/skills/use-case-refresh-ui/SKILL.md|eng-reviewer
+plugins/delivery/skills/use-case-refresh-ui/SKILL.md|prototype-reviewer
 plugins/triage/skills/use-case-triage-inbox/references/triage-inbox-execution.md|main
-plugins/application/skills/use-case-write-docs/SKILL.md|docs-governance
+plugins/documentation/skills/use-case-write-docs/SKILL.md|docs-governance
 plugins/session/skills/auq/SKILL.md|preferences
 plugins/dev-ex/skills/add-skills-to-organization/references/organization-map.md|agent-behavior-rules
 plugins/dev-ex/skills/add-skills-to-organization/references/organization-map.md|routing

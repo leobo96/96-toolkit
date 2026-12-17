@@ -11,6 +11,20 @@ Copywriting skill catalogue: builder/reviewer split for personal-site copy and w
 
 Depends on: none
 
+## `delivery` (library)
+
+Delivery use cases: fix a bug, build a feature, refactor, ship work under one umbrella PR, refresh the UI, run a designer quality review and add content. Each is a workflow that routes the request to the right role and ends in a verified change.
+
+- skill `use-case-add-content`
+- skill `use-case-bugfix`
+- skill `use-case-create-feature`
+- skill `use-case-designer-quality-review`
+- skill `use-case-refactor`
+- skill `use-case-refresh-ui`
+- skill `use-case-umbrella-pr-ship`
+
+Depends on: none
+
 ## `dev-ex` (library)
 
 DevEx skills: improve agent capabilities, set context, change model mix, codebase health (monorepo, declutter), enforcement discovery.
@@ -73,6 +87,9 @@ Documentation skills: docs governance — every doc produced is saved in docs/ra
 - skill `docs-governance`
 - skill `handoff`
 - skill `rebuild-wiki`
+- skill `use-case-docs-consistency-audit`
+- skill `use-case-write-docs`
+- skill `use-case-write-support-articles`
 - skill `wiki-guidelines`
 - skill `write-team-messages`
 - command `curate-wiki`
@@ -121,29 +138,6 @@ Platform and release skills: SST stage ops, cloud infrastructure management, shi
 - skill `sst-stage-ops`
 
 Depends on: none
-
-## `application` (role)
-
-Product operate & support skills: support articles — codebase-wide audits and cleanups. Plus the general use-case skills: add content, bugfix, create feature, docs consistency audit, refresh UI, refactor, umbrella PR ship, write docs, designer quality review. Routes each request type to the right domain role.
-
-- skill `use-case-add-content`
-- skill `use-case-bugfix`
-- skill `use-case-create-feature`
-- skill `use-case-designer-quality-review`
-- skill `use-case-docs-consistency-audit`
-- skill `use-case-prd-to-tracker-work`
-- skill `use-case-refactor`
-- skill `use-case-refresh-ui`
-- skill `use-case-umbrella-pr-ship`
-- skill `use-case-write-docs`
-- skill `use-case-write-support-articles`
-- skill `use-case-idea-to-prd`
-- skill `use-case-product-flow-coordination`
-- command `plan-my-cycle`
-
-Depends on: integrations (tracker, support-inbox, error-monitor, library-docs), product-research (product research)
-
-Used by: management (composition root routes request types through use cases)
 
 ## `product` (library)
 
@@ -251,14 +245,17 @@ Product research skills catalogue: idea to PRD, PRD to tracker work, tracker iss
 
 - skill `create-tracker-issue`
 - skill `email-practices`
-- skill `use-case-idea-to-prd`
 - skill `init-product-context`
 - skill `plg`
-- skill `use-case-prd-to-tracker-work`
 - skill `reviewing`
 - skill `site-ui-refresh`
+- skill `use-case-idea-to-prd`
+- skill `use-case-plan-my-cycle`
+- skill `use-case-prd-to-tracker-work`
+- skill `use-case-product-flow-coordination`
 - command `create-tracker-issue`
 - command `init-product`
+- command `plan-my-cycle`
 
 Depends on: none
 

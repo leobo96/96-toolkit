@@ -168,7 +168,7 @@ PAGE_MAP = [
     ("settings.md", "domains/docs-and-shared-skills.md", "Docs & shared skills", ["documentation"]),
     
     # Plugins - each plugin gets its own page with skill navigation
-    ("plugins/application.md", "plugins/application.md", "application", ["application"]),
+    ("plugins/delivery.md", "plugins/delivery.md", "delivery", ["delivery"]),
     ("plugins/copywriting.md", "plugins/copywriting.md", "copywriting", ["copywriting"]),
     ("plugins/dev-ex.md", "plugins/dev-ex.md", "dev-ex", ["dev-ex"]),
     ("plugins/documentation.md", "plugins/documentation.md", "documentation", ["documentation"]),
@@ -285,8 +285,7 @@ The wiki is curated from `docs/raw_sources/` and from the skills and agents of t
 
 | Layer | Plugins | Purpose |
 |---|---|---|
-| Domain | `copywriting`, `dev-ex`, `documentation`, `engineering`, `management`, `platform`, `integrations`, `product-research`, `qa`, `release`, `security`, `session`, `triage`, `ui-design`, `visual` | Core orchestratable skills — atomic capabilities that use cases compose |
-| Application | `application` | Use-case workflows that orchestrate domain skills |
+| Domain | `copywriting`, `delivery`, `dev-ex`, `documentation`, `engineering`, `management`, `platform`, `integrations`, `product-research`, `qa`, `release`, `security`, `session`, `triage`, `ui-design`, `visual` | Core orchestratable skills — atomic capabilities that use cases compose |
 | Infra | `guard`, `souls` | Cross-repo adaptation plumbing — guard, souls |
 
 ## Concepts

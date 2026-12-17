@@ -1,10 +1,10 @@
-# product-research (0.1.0)
+# product-research (1.0.0)
 
 Product research skills catalogue: idea to PRD, PRD to tracker work, tracker issues, PRODUCT.md context, product email practices, PLG, site UI refresh, PRD review, and the ux-researcher persona.
 
 Source: `./plugins/product-research`
 
-## Skills (6)
+## Skills (10)
 
 - [`create-tracker-issue`](skills/create-tracker-issue/) — Use when authoring a tracker issue in two parts (engineer view, then agent context); tracker, key and language come from the parent issue or the repo's vocabulary, with the tracker's tools reached through the `tracker` dependency.
 - [`email-practices`](skills/email-practices/) — Use when deciding product email strategy before any template is built - which emails to send, the transactional catalog, lifecycle and marketing emails, signup and capture forms, list management and unsubscribes, and legal compliance (CAN-SPAM, GDPR, CASL).
@@ -12,8 +12,13 @@ Source: `./plugins/product-research`
 - [`plg`](skills/plg/) — Use when planning or reviewing product-led growth for a feature - design a PLG strategy from an issue, or audit an implementation against PLG principles.
 - [`reviewing`](skills/reviewing/) — Use when reviewing PM output — auditing a PRD page written by ux-researcher (problem statement, success metrics, acceptance criteria, tracker linkage, edge cases) and scoring each finding P0 to P3. Sidecar review of ux-researcher work; reports to the dispatching lead when complete.
 - [`site-ui-refresh`](skills/site-ui-refresh/) — Use when refreshing the site UI per DESIGN.md tokens.
+- [`use-case-idea-to-prd`](skills/use-case-idea-to-prd/) — Use when a marketing or product idea (campaign, offer, pricing, new flow) has to become a spec and a PRD page with a decisions tab, or when new input arrives for a feature that already has one. Product thinking only, never the tracker.
+- [`use-case-plan-my-cycle`](skills/use-case-plan-my-cycle/) — Use when listing assigned cycle issues (Todo/In Progress, all teams) and proposing a ranked plan. Ends with a Plan/Decisions HTML page for approval. Never implements; an approved plan is implemented with one umbrella PR per day.
+- [`use-case-prd-to-tracker-work`](skills/use-case-prd-to-tracker-work/) — Use when a feature with a PRD page has to become or stay tracker work (milestones, macro issues, sub-issues, triage, due dates), or when the PRD page version changed and the tracker must follow.
+- [`use-case-product-flow-coordination`](skills/use-case-product-flow-coordination/) — Use when coordinating the product flow across roles: specs, reviews, canvas, prototype, code and review steps; each step is brief in, report + artifact out. The manager owns the flow and never does the step's work itself.
 
-## Commands (2)
+## Commands (3)
 
 - [`create-tracker-issue`](commands/create-tracker-issue/) — Use when authoring a tracker issue in two parts (engineer view, then agent context) — the `create-tracker-issue` skill in `product-research`; see that skill for full rules, steps and output.
 - [`init-product`](commands/init-product/) — Use when initializing or updating a project's PRODUCT.md context layer — the `init-product-context` skill in `product-research`; see that skill for full rules, steps and output.
+- [`plan-my-cycle`](commands/plan-my-cycle/) — Use when running the `use-case-plan-my-cycle` skill by command (plan the current cycle, page in the user's language). Alias for that skill. See the skill for full rules, steps and output.
