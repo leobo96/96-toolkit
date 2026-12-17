@@ -2,6 +2,7 @@ import { createFileRoute, notFound } from '@tanstack/react-router'
 import { Ast, FallbackNote, Install, PluginRow } from '../../components/ui'
 import { hrefFor } from '../../components/docs/Sidebar'
 import { data, pluginByName } from '../../lib/data'
+import { curated } from '../../lib/curated'
 import { isLang, t, type Lang } from '../../lib/i18n'
 import { MARKETPLACE_COMMAND, installCommand } from '../../lib/model'
 
@@ -58,7 +59,7 @@ function Home() {
                 href={hrefFor(lang, skill ? `plugins/${plugin}/skills/${skill}/` : `plugins/${plugin}/`)}
                 className="flex min-h-44 items-baseline justify-between gap-16 border-b border-border-subtle py-12 text-text-primary no-underline"
               >
-                <span>{label}</span>
+                <span>{curated(lang, label, label)}</span>
                 <span className="shrink-0 font-mono text-13 text-text-secondary">{skill ? plugin : `${plugin} · ${s.noGuideYet}`}</span>
               </a>
             </li>
@@ -69,7 +70,7 @@ function Home() {
         <h2 id="by-purpose-title" className="font-mono text-14 font-normal uppercase tracking-120 text-text-secondary">{s.pluginsByPurpose}</h2>
         {data.groups.map((g: any) => (
           <div key={g.id} className="flex flex-col gap-8">
-            <h3 className="font-serif text-entryTitleCompact">{g.title}</h3>
+            <h3 className="font-serif text-entryTitleCompact">{curated(lang, g.id, g.title)}</h3>
             <ul>
               {g.plugins.map((name: string) => (
                 <PluginRow key={name} lang={lang} plugin={pluginByName[name]} />

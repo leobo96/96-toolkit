@@ -1,23 +1,22 @@
 import { createFileRoute, notFound } from '@tanstack/react-router'
 import { DocsPage } from '../../components/docs/DocsPage'
-import { data } from '../../lib/data'
+import { loadBody } from '../../lib/data'
 import { headingsOf } from '../../lib/headings'
 import { isLang, t, type Lang } from '../../lib/i18n'
 import { toolkitSidebar } from '../../lib/model'
 
 export const Route = createFileRoute('/$lang/start')({
-  loader: ({ params }) => {
+  loader: async ({ params }) => {
     if (!isLang(params.lang)) throw notFound()
-    return { lang: params.lang as Lang }
+    return { lang: params.lang as Lang, html: ((await loadBody('page--start'))?.[params.lang] || '') as string }
   },
   head: ({ loaderData }: any) => ({ meta: [{ title: `${loaderData?.lang === 'it' ? 'Inizia' : 'Start'} — 96 Toolkit*` }] }),
   component: StartPage,
 })
 
 function StartPage() {
-  const { lang } = Route.useLoaderData()
+  const { lang, html } = Route.useLoaderData()
   const s = t(lang)
-  const html: string = data.start[lang]
   return (
     <DocsPage
       lang={lang}

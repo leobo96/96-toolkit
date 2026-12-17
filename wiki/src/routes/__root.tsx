@@ -5,6 +5,7 @@ import {
   Scripts,
   createRootRoute,
   useLocation,
+  useRouter,
 } from '@tanstack/react-router'
 import { useEffect, useRef } from 'react'
 import { Header } from '../components/shell/Header'
@@ -69,6 +70,26 @@ export const Route = createRootRoute({
 
 function Root() {
   const location = useLocation()
+  const router = useRouter()
+  // Internal <a href> links navigate client-side (no full reload). Modified
+  // clicks, targets, downloads, other origins and non-wiki paths keep the browser default.
+  useEffect(() => {
+    const onClick = (e: MouseEvent) => {
+      if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return
+      const a = (e.target as Element | null)?.closest?.('a[href]') as HTMLAnchorElement | null
+      if (!a || (a.target && a.target !== '_self') || a.hasAttribute('download')) return
+      const u = new URL(a.href)
+      const base = basePath()
+      if (u.origin !== window.location.origin || !u.pathname.startsWith(`${base}/`)) return
+      const to = u.pathname.slice(base.length)
+      if (!/^\/(en|it)\//.test(to)) return
+      if (to === window.location.pathname.slice(base.length) && u.hash) return
+      e.preventDefault()
+      router.navigate({ to: to as any, hash: u.hash.slice(1) || undefined })
+    }
+    document.addEventListener('click', onClick)
+    return () => document.removeEventListener('click', onClick)
+  }, [router])
   const seg = location.pathname.replace(basePath(), '').split('/').filter(Boolean)
   const lang: Lang = isLang(seg[0] || '') ? (seg[0] as Lang) : 'en'
   const s = t(lang)

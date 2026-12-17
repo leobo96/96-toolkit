@@ -1,25 +1,25 @@
 import { createFileRoute, notFound } from '@tanstack/react-router'
 import { DocsPage } from '../../../components/docs/DocsPage'
 import { FallbackNote } from '../../../components/ui'
-import { data } from '../../../lib/data'
+import { loadBody } from '../../../lib/data'
 import { slugify } from '../../../lib/headings'
 import { isLang, t, type Lang } from '../../../lib/i18n'
 import { toolkitSidebar } from '../../../lib/model'
 
 export const Route = createFileRoute('/$lang/resources/changelog')({
-  loader: ({ params }) => {
+  loader: async ({ params }) => {
     if (!isLang(params.lang)) throw notFound()
-    return { lang: params.lang as Lang }
+    return { lang: params.lang as Lang, changelog: ((await loadBody('page--changelog'))?.entries || []) as Array<{ title: string; html: string }> }
   },
   head: ({ loaderData }: any) => ({ meta: [{ title: `${t(loaderData?.lang ?? 'en').changelog} — 96 Toolkit*` }] }),
   component: Page,
 })
 
 function Page() {
-  const { lang } = Route.useLoaderData()
+  const { lang, changelog } = Route.useLoaderData()
   const s = t(lang)
   const taken = new Set<string>()
-  const entries = (data.resources.changelog as Array<{ title: string; html: string }>).map((e) => ({ ...e, id: slugify(e.title, taken) }))
+  const entries = changelog.map((e) => ({ ...e, id: slugify(e.title, taken) }))
   return (
     <DocsPage
       lang={lang}

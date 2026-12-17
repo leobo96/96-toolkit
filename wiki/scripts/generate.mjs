@@ -371,10 +371,17 @@ const data = {
   agents,
   concepts,
   oldPluginRenames: marketplace.renames || {},
-  start: { en: startEn, it: startIt },
-  resources,
+  // Page bodies live in lazy chunks (bodies/page--*.json), not in the shared bundle.
+  resources: {
+    faq: { edit: resources.faq.edit, updated: resources.faq.updated },
+    troubleshooting: { edit: resources.troubleshooting.edit, updated: resources.troubleshooting.updated },
+  },
 }
 writeFileSync(join(wiki, 'src/generated/data.json'), JSON.stringify(data))
+writeFileSync(join(bodiesDir, 'page--faq.json'), JSON.stringify({ html: resources.faq.html }))
+writeFileSync(join(bodiesDir, 'page--troubleshooting.json'), JSON.stringify({ html: resources.troubleshooting.html }))
+writeFileSync(join(bodiesDir, 'page--changelog.json'), JSON.stringify({ entries: resources.changelog }))
+writeFileSync(join(bodiesDir, 'page--start.json'), JSON.stringify({ en: startEn, it: startIt }))
 
 // ---------- search index ----------
 const searchIndex = [
