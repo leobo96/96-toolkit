@@ -354,6 +354,16 @@
       "need": "optional"
     },
     {
+      "alias": "opendesign-artifact",
+      "type": "capability",
+      "plugin": "integrations",
+      "module_kind": "library",
+      "target": "artifact-opendesign",
+      "target_kind": "skill",
+      "target_path": "plugins/integrations/skills/artifact-opendesign/SKILL.md",
+      "need": "optional"
+    },
+    {
       "alias": "local-artifact",
       "type": "capability",
       "plugin": "integrations",
@@ -421,6 +431,16 @@
       "target": "platform",
       "target_kind": "agent",
       "target_path": "plugins/platform/agents/platform.md",
+      "need": "optional"
+    },
+    {
+      "alias": "prototype-gate",
+      "type": "capability",
+      "plugin": "ui-design",
+      "module_kind": "role",
+      "target": "prototype-before-plan",
+      "target_kind": "skill",
+      "target_path": "plugins/ui-design/skills/prototype-before-plan/SKILL.md",
       "need": "optional"
     },
     {
@@ -1311,6 +1331,13 @@
       "path": "plugins/integrations/skills/artifact-local/SKILL.md"
     },
     {
+      "name": "artifact-opendesign",
+      "description": "Use when the repo's `Artifacts` is OpenDesign and a skill has a finished HTML page (a prototype, a plan) to create as an OpenDesign project, update, or read back, without naming the tool: the operations, their order and the limits.",
+      "plugin": "integrations",
+      "kind": "skill",
+      "path": "plugins/integrations/skills/artifact-opendesign/SKILL.md"
+    },
+    {
       "name": "artifact-port",
       "description": "Use when a skill has a finished HTML page (a plan, a report, a decisions page) to publish or update and must not name a host: this is the artifact port, it defines the operations and picks the adapter by the repo's `Artifacts` key, falling back to a local file when the host is not connected.",
       "plugin": "integrations",
@@ -1932,6 +1959,13 @@
       "plugin": "ui-design",
       "kind": "skill",
       "path": "plugins/ui-design/skills/design-system-triage/SKILL.md"
+    },
+    {
+      "name": "prototype-before-plan",
+      "description": "Use when a task changes what a person sees or how information is organised (UI, redesign, site or wiki structure) at tier L: a reviewed prototype artifact and the person's pick come before the implementation plan.",
+      "plugin": "ui-design",
+      "kind": "skill",
+      "path": "plugins/ui-design/skills/prototype-before-plan/SKILL.md"
     },
     {
       "name": "prototype-builder-agent-soul",
