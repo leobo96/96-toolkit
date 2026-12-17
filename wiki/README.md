@@ -19,7 +19,6 @@ on-this-page rail and prev/next links; the home page is browse-by-job.
 Tailwind v4 with the shared theme from `@leobo96/design-system` (git dependency
 pinned to a version tag in `package.json`). Use theme utilities only; no
 arbitrary values. To bump: change the tag, `npm install`, run `npm test`.
-The dependency currently resolves via `file:../../design-system` until the repo is pushed.
 
 This app is isolated: its own `package.json`/lockfile, no root
 `package.json`, no workspace. The marketplace, `index.json` and the Python
