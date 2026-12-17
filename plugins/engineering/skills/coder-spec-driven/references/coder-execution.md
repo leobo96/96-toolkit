@@ -15,16 +15,9 @@ Commands and invocation mechanics behind the `coder-spec-driven` policy. `SKILL.
 - `<package-manager> --directory <path> <command>` for package-manager commands
 - `kill <pid>` or `kill $(lsof -t -i:<port>)` by PID or port
 
-## Superpowers invocation
+## No external dependency
 
-When `superpowers:test-driven-development`, `superpowers:systematic-debugging` or `superpowers:verification-before-completion` is listed:
-
-```bash
-# Invoke the matching superpower skill
-/hermes/skills/autonomous-ai-agents/<superpower-name>/SKILL.md
-```
-
-Without superpowers, the Red first and Checks sections in `SKILL.md` apply. On conflict, this skill's check commands and no-worktree rule win.
+This skill is self-contained: the Red first and Checks sections in `SKILL.md` are the primary process. On conflict, this skill's check commands and no-worktree rule win.
 
 ## Test execution
 

@@ -88,5 +88,6 @@ plugins/visual/skills/design-md-model/references/parts-map.md|ui-prototype-desig
 plugins/session/skills/preferences/references/preferences.md|promote
 # triage-inbox hands support-article work to the support-articles use case (cross-slice by design until that skill gets a home of its own).
 plugins/triage/skills/use-case-triage-inbox/SKILL.md|use-case-write-support-articles
+plugins/ui-design/skills/prototype-before-plan/SKILL.md|plan
 # resume-e2e-audit resumes the qa e2e audit; it names that skill on purpose.
 plugins/dev-ex/skills/resume-e2e-audit/SKILL.md|e2e-score-to-max

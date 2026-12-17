@@ -58,7 +58,7 @@ The task changes a screen, a flow, a navigation or the way information is organi
 5. **Publish.** Publish through the artifact port (`artifact-publishing` dependency): the adapter for the repo's `Artifacts` value binds it to Claude, OpenDesign or a local file. Update an earlier version of the same prototype instead of creating a duplicate.
 6. **Review.** Dispatch `prototype-reviewer` on the published artifact (a different agent from the builder). Fix every P0 and P1 finding, republish.
 7. **Decide.** Give the person the link and ask which variant to take, or what to change, through the ask-user tool. Their pick is recorded in the design document.
-8. **Plan.** Only now invoke `writing-plans`. The plan names the prototype and the chosen variant as its source of truth for the interface.
+8. **Plan.** Only now invoke `plan`. The plan names the prototype and the chosen variant as its source of truth for the interface.
 
 ## What the prototype must show
 
@@ -83,4 +83,4 @@ The states that decide the design, as one self-contained page the person can cli
 - **Decision:** the variant the person picked or the changes asked for, or `pending`.
 - **Unverified:** states not exercised, or `none`.
 - **Outside requests:** the publish, if the entry shell must fulfil it.
-- **Next steps:** `writing-plans` when the decision is recorded.
+- **Next steps:** `plan` when the decision is recorded.

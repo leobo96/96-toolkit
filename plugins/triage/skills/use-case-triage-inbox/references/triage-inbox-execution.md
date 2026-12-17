@@ -83,6 +83,14 @@
 
 +++
 
++++ Intercom, risposte da inviare
+
+| Stato | Original issue | Indagine | Linear issue |
+|---|---|---|---|
+| ⬜ | <ticket link> · <few words> | [indagine](<umbrella URL>#comment-<first 8 chars of the comment id>) | <reason: reply to send, draft held on umbrella comment> |
+
++++
+
 +++ Rimandati
 
 | Stato | Inbox | Original issue | Indagine | Linear issue |

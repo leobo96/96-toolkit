@@ -7,7 +7,7 @@ Seventeen plugins in one marketplace (`96-toolkit`), each in `plugins/<name>/`: 
 > Renamed from `leo-agent-plugins` (renames-skip): the marketplace id is now `96-toolkit` and plugin ids dropped their `leo-`/`domain-`/`infra-` prefixes (for example `leo-domain-qa` is now `qa@96-toolkit`). Existing installs do not migrate across the marketplace rename: remove the old marketplace, add this repo again, and reinstall the plugins you use.
 > Skill, agent, hook and script names dropped the same prefix in a second step (for example `leo-qa` is now the `qa` agent and `leo-use-case-triage-inbox` is now `use-case-triage-inbox`); `scripts/renames.tsv` records every old name, and `scripts/apply-renames.py` rewrites a repo that vendored the old names. (renames-skip)
 
-The `superpowers` plugin is a recommended companion, not a requirement: install it for the full workflow (`claude plugin install superpowers@claude-plugins-official`); without it, the overlapping skills carry their own fallback process.
+Each plugin carries its own fallback process so no skill depends on an external companion.
 
 ## Install from the local checkout
 ```

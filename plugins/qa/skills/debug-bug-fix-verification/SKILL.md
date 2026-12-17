@@ -23,9 +23,11 @@ capabilities:
 
 # Debugging and verification
 
-**Base process: `superpowers:systematic-debugging`** (bug, test failure, unexpected behavior) and **`superpowers:verification-before-completion`** (before claiming done). Invoke them first and follow them; the sections after the fallback are the user's overrides and additions, and they win on conflict (above all: report the root-cause findings and wait for the go-ahead before editing code). When the superpowers skills are not in the skill list, use the fallback below instead.
+# Base process (self-contained)
 
-## Fallback process (only when `superpowers:systematic-debugging` is absent)
+Bug, test failure, unexpected behavior — and verification before claiming done. Follow the process below; the sections after it are the user's overrides and additions, and they win on conflict (above all: report the root-cause findings and wait for the go-ahead before editing code).
+
+## Fallback process
 Iron law: no fix without a root cause.
 1. Read the error and stack trace completely. Reproduce it reliably; if you cannot, gather more data instead of guessing.
 2. Check what changed: diff, recent commits, dependencies, config, environment.

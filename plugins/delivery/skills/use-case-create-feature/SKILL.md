@@ -50,7 +50,7 @@ A create feature request adds a capability the product does not have: a new scre
 
 - **Tier S** does not apply to create feature: a new capability is never mechanical three-file work. Escalate to tier M or L.
 - **Tier M** when one module/package adds a known capability with no open design question: the 5-bullet plan (scope, architecture + one alternative, behavior change, tests, PR split), one coder run impersonated by default, one engineering reviewer pass when the diff is risky.
-- **Tier L** when there is an open design question, multiple modules, or schema/persisted shape change: `superpowers:brainstorming` → spec → `superpowers:writing-plans` → person's go-ahead → `superpowers:subagent-driven-development` or `executing-plans`; per-task reviews and a final whole-branch review through `code-reviewer` (independence). Tier L plans with 2+ PRs ship as one umbrella.
+- **Tier L** when there is an open design question, multiple modules, or schema/persisted shape change: coder-spec-driven research and scope, then a written plan, person's go-ahead → agent-behavior-rules for implementation dispatch; per-task reviews and a final whole-branch review through `code-reviewer` (independence). Tier L plans with 2+ PRs ship as one umbrella.
 
 ## Create feature flow (tier L)
 

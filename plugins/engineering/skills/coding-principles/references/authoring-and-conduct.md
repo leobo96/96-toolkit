@@ -6,7 +6,7 @@
 - **A plan that follows an approved spec links it** in one line and does not restate its goal, rationale or data tables. New information (which pattern a task mirrors, exact signatures, commands) still belongs in the plan.
 - **Approving a spec is standing consent to write its plan** as its own file, no re-ask. Starting implementation from the plan is still a separate gate. Requested spec changes cancel the consent until the revised spec is approved.
 - **Never reference local-only or gitignored plan files** in PR descriptions or commit messages; the link 404s. Summarize inline.
-- **Never commit spec, plan or ui-designer docs to git,** and skip the "commit the ui-designer doc" step of brainstorming/writing-plans flows: plans are working scratch, not history.
+- **Never commit spec, plan or ui-designer docs to git,** and skip the "commit the ui-designer doc" step of brainstorming flows: plans are working scratch, not history.
 
 ## PRs
 - **Refresh the PR description after each logical chunk**: rewrite it (don't append) so it reflects all current commits and any scope shift: per-chunk summary, a Verification checklist with the latest typecheck/hygiene state, a Commits list (hash plus one-liner).

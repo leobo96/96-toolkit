@@ -52,7 +52,7 @@ A publish returns `slug`, `version`, `url`, `read` (who can see it; `owner` when
 - A new page needs `<meta name="claude:search" content="...">` right after `<title>` (two to four plain sentences, under 600 characters, no names or saved data); `render_plan_html.py` writes it. Add it to any other page, and keep it right on every later edit.
 - A new artifact is **private to the owner**. The server cannot share, web-publish or unshare: say so and give the link; the person decides.
 - Update, never duplicate: `list_artifacts` by title first, then republish with the live version. When `read` is `users`, `org` or `public`, pass it as `shared_live` (and `artifact_title` for `public`).
-- `icon` is one short generic word (for example `plan`, `checklist`).
+- `icon` is one short generic word (for example plan, checklist).
 - Never put secrets, tokens or customer data in the page; cite issue keys and links.
 - A local file stays the source: publishing does not delete or move it.
 - Wording: say the artifact was created or updated, never "published" (people read that as shared).

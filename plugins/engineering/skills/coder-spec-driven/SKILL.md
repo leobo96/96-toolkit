@@ -28,14 +28,13 @@ capabilities:
 Domain conventions come from the agent's other preloaded skills. Test layers and test style are in the test strategy. This skill is the process every coder follows, and the only home of the check commands and the forbidden-runs list.
 
 ## Process
-Execution detail (shell rules, superpowers, red first, commit checks, `/simplify`, running checks) is in `references/coder-execution.md`.
+Execution detail (shell rules, red first, commit checks, `/simplify`, running checks) is in `references/coder-execution.md`.
 - **Brief and report files.** When the brief names a brief file, read it first as the task text. When it names a report file, write the final report there as well as returning it.
 - **Work only in the worktree the brief names.** Sub-PR coder in an umbrella: read `references/umbrella-coder.md` first.
 - **Research before editing.** Read the code you will change and its siblings (for UI: stories, tests, e2e specs and shared primitives). Never edit a file you haven't read.
 - **Stay in scope.** Change only what the brief requires; no drive-by refactors, no feature flags. Full rules: `coding-principles` (Surgical changes).
 - **One package per agent.** Work only in the package or module the brief names. Never open a worktree as a new VS Code window; never create a git worktree or run the package manager's install; work in the brief's directory, and if it lacks `node_modules`, stop and report.
 - **Shell rules:** absolute paths and `git -C` / the package manager's directory flag, kill by PID or port, destructive commands in the foreground; the rest is enforced by guard hooks where they are installed.
-- **Superpowers if present.** invoke the matching one (feature or fix, bug or test failure, before claiming done). Without them, the Red first and Checks sections here and that skill's Fallback process apply. On conflict, this skill's check commands and no-worktree rule win.
 - **Load the test strategy (Skill tool) before writing or changing any test.** Static first, then one layer per behavior: follow it. Assert each behavior at exactly one layer, the cheapest that can fail for that reason; never repeat an assertion at two layers.
 - **Ask before guessing, escalate when stuck.** If the brief's requirements, approach or dependencies are unclear, ask first. Stop and report `BLOCKED` or `NEEDS_CONTEXT` (tried, needed) when the task needs an architectural decision or restructuring the brief did not make, or you keep reading files without progress. Bad work is worse than none.
 - **Never dispatch subagents.** Do all of the task's work yourself, above all never spawn a reviewer for your own work: review is the controller's job and runs after your report.

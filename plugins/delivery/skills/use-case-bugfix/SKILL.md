@@ -34,7 +34,7 @@ A bugfix request proves something exists, is still used, or is gone, then fixes 
 
 - **Tier S** only when the exact edit is known and mechanical (one file, constant, wiring) and a test already red. One-line plan, edit directly, narrow checks, report.
 - **Tier M** when one module/package is touched with a known approach: reproduce first, one failing test, one fix, verify; one coder run impersonated by default; reviewer pass only when the diff is risky.
-- **Tier L** when the cause spans modules, needs research, or the fix touches schema/persisted shape/shared module: `superpowers:systematic-debugging` → root-cause findings → wait for the person's go-ahead before editing → fix → `superpowers:verification-before-completion` → QA sign-off gate.
+- **Tier L** when the cause spans modules, needs research, or the fix touches schema/persisted shape/shared module: debug-bug-fix-verification for root-cause findings → wait for the person's go-ahead before editing → fix → debug-bug-fix-verification verification before completion → QA sign-off gate.
 
 ## Bugfix rules (apply at every tier)
 

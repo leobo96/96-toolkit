@@ -1017,7 +1017,7 @@
     },
     {
       "name": "resume-e2e-audit",
-      "description": "Use when starting or resuming the E2E spec audit project (Plannix DEV-4019, the core/extra/other regroup and its scorecard artifact): rebuild state from the artifact votes, logs and branch, apply the votes, then rescore.",
+      "description": "Use when starting or resuming the E2E spec audit project: rebuild state from the artifact votes, logs and branch, apply the votes, then rescore.",
       "plugin": "dev-ex",
       "kind": "skill",
       "path": "plugins/dev-ex/skills/resume-e2e-audit/SKILL.md"
@@ -1539,6 +1539,13 @@
       "plugin": "product-research",
       "kind": "skill",
       "path": "plugins/product-research/skills/init-product-context/SKILL.md"
+    },
+    {
+      "name": "plan",
+      "description": "Use when a request needs a plan before implementation. Dispatches by task size: small tasks get a one-line plan and proceed, medium tasks get a 5-bullet plan then wait for go-ahead, large tasks spec first then writing plans parallel.",
+      "plugin": "product-research",
+      "kind": "skill",
+      "path": "plugins/product-research/skills/plan/SKILL.md"
     },
     {
       "name": "plg",

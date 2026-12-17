@@ -195,13 +195,14 @@ Every command in `plugins/admin/commands/` is a thin alias of a skill, except `a
 - **Orchestration and review:** `routing` (long-form steps of the orchestrator agent), `add-skills-to-organization` (the knowledge-entry skill: place skills, fold corpora, extract external packages, add one rule).
 - **Test corpus and strategy:** `test-suite-audit` (QA; strategy, layer placement, corpus and import-time modes; also e2e spec drift after merges).
 - **Setup:** `scripts/setup/setup.py` (vocabulary keys, prerequisites and plugins; a tool, not a plugin skill).
-- **Superpowers fallback:** `shared-superpowers-stand-ins` (coverage map and stand-ins when `superpowers` is absent).
 - **Coders:** `coder-spec-driven` (research, scope, test-first, verify and report rules shared by every coder agent).
+- **Planning:** `plan` (one plan skill for every task size: small one-line plan and proceed, medium 5-bullet plan then go-ahead, large spec first then writing plans parallel then go-ahead).
 - **Craft rules:** `frontend-craft-rules` (performance, forms, touch and keyboard, mobile-web, AI-code cleanup, UI review standards), `foundations-rules` (hierarchy, spacing, states, surfaces, polish), `color-rules`, `typography-rules`, `pre-launch-sweep` (QA).
 - **Design references:** `agentic-manager-product-design-ui-prototype-design` carries the Mobbin and Refero reference search and the reference-first method in its references.
 - **Wiki curation:** `curate-wiki` (propose and approve wiki updates from raw sources, user-invoked) reads the repo's `Wiki ...` keys via its alias command `curate-wiki`; governed by `docs-governance` which enforces that all docs live in `docs/raw_sources/` first.
 - **Ported from `~/.claude`:** `extract-components` (extract, set up and audit a component library; long detail in references); the `manager-entry-manager-onboard` skill (in `management`) layers a personal entry shell on a repo's own one.
 - **Typed skills and utilities:** `handoff` (note for a teammate taking over), `pr-hygiene-gate` (pre-PR hygiene gate and PR body lint), `persisted-schema-migration` (platform; when a change must split into separate PRs), `sst-stage-ops` (missing or unbound secret), `declutter-cleanup` (dev-ex; delete landed branches and worktrees); the long steps live in each skill's `references/`.
+- **Cache skills:** `add-catalog-cache` (engineering; manages the catalog cache for design-system/component lookups).
 - **Personal copy:** `copy-building` (drafts personal-site copy and work notes from a brief and claim ledger; only ledger claims may appear) and `copy-reviewing` (hard copy review; one engine, one reference per content type). Builder/reviewer split: the reviewer runs in a fresh context, max two rounds. The `copywriter` plugin is housed in this repo for now and is intended to move to its own repository later.
 - **Moved out:** the resume/cover-letter skills live in the separate `leo-personal-life-plugin` repository.
 
@@ -209,7 +210,7 @@ Every command in `plugins/admin/commands/` is a thin alias of a skill, except `a
 
 The skill folders are flat (`skills/<name>/`); each skill's spec-driven development phase is listed here.
 
-- **0-core:** `create-slides-artifact`, `handoff`, `shared-superpowers-stand-ins`, `write-team-messages`, `vocabulary-port`, `infra-adapters-vocabulary`, `whats-next`, `main`, `auq`, `manager-entry-agent-soul`, `progress-bar`, `composition-root`
+- **0-core:** `create-slides-artifact`, `handoff`, `write-team-messages`, `vocabulary-port`, `infra-adapters-vocabulary`, `whats-next`, `main`, `auq`, `manager-entry-agent-soul`, `progress-bar`, `composition-root`
 - **1-specify:** `use-case-idea-to-prd`, `agentic-manager-product-design-ui-prototype-design`, `use-case-write-support-articles`, `agentic-manager-product-design-ux-rules`
 - **2-plan:** `create-tracker-issue`, `coding-principles`, `use-case-prd-to-tracker-work`, `use-case-prod-error-triage`, `use-case-nonprod-error-triage`, `preflight-checks`, `persisted-schema-migration` (platform)
 - **3-implement:** `serverless-backend`, `coder-spec-driven`, `ddd-cqrs-backend`, `agentic-manager-product-design-ui-motion-rules`, `reviewer-frontend-load-speed`, `product-eng-scaffold-backend-module`, `react-component-rules`, `frontend-api-layer`, `app-routing-rules`, `storybook-rules`, `typescript-rules`, `zod-schema-rules`

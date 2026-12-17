@@ -269,6 +269,7 @@ Product research skills catalogue: idea to PRD, PRD to tracker work, tracker iss
 - skill `create-tracker-issue`
 - skill `email-practices`
 - skill `init-product-context`
+- skill `plan`
 - skill `plg`
 - skill `pm-reviewer-agent-soul`
 - skill `reviewing`
