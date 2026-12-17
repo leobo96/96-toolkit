@@ -68,6 +68,7 @@ Group items sharing root cause across sources: same title with different ids is 
 ## 6. Global plan
 When every group spec'd, write plan in umbrella's agent block replacing draft: fix order, dependencies, what runs parallel, rows needing prod go/schema step, build mechanics:
 - one umbrella PR into Base branch, opened as draft;
+- **exactly one PR per triage run, and it is the umbrella PR.** Every fix goes into it as a commit: Sentry noise filters, a lint rule, a follow-up to an older PR, a skill edit. Never a second or third PR, even when the change is unrelated in area or the user's wording sounds like "separate". Before opening any PR run `gh pr list --head <umbrella branch>` and `gh pr list --search "<umbrella key>"`: if the umbrella PR exists, commit to its branch. A change that truly cannot ship with the rest (a different base branch, a prod-only step) is named in the plan with the reason and asked as a decision box, never opened on its own. Before the final report, count the open PRs that name the umbrella key: the count must be 1;
 - every follow-up goes into same umbrella PR, never second PR, never left undone;
 - Leftovers leave umbrella: issue umbrella PR didn't fix (cause unverified, no code change, data case, decision pending) moved to tracker's triage status, detached from the umbrella (`linear issue relation delete`); copy investigation into issue as one comment titled with origin (umbrella key, date): parent's lines, what run verified, what's open, outside links (support conversation, monitor id);
 - Clean umbrella at end: rewrite it to its final state, as `references/triage-inbox-execution.md`, "Clean umbrella at end", says;
@@ -80,4 +81,4 @@ Take recommended implementation mode (subagent-driven: one coder per sub-issue +
 **Write only to the tracker issues this run created/edits (umbrella, comments, sub-issues).** Every other system read-only: no resolve/ignore/assign/note in error monitor, no support-inbox reply/note, no PR comment, no repo write. Log-only/already-fixed/vendor-transient item gets proposed outcome in umbrella comment/table; person resolves it. Do not implement. Do not open worktree/branch/PR: plan only describes them. Do not reply to customers. Implementation starts only from new instruction naming umbrella issue.
 
 ## After the run
-Replies, row and item counts, owners of open rows, stale decision sheets: `references/triage-inbox-execution.md`, "After the run".
+One PR only: a run that ended with several PRs for one umbrella (17/12 run: umbrella, Sentry filters, NumberText follow-up) merges them into the umbrella branch and closes the extras with a pointer comment. Replies, row and item counts, owners of open rows, stale decision sheets: `references/triage-inbox-execution.md`, "After the run".
