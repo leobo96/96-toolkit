@@ -25,6 +25,7 @@ import { existsSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync
 import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { frontmatter } from './lib/frontmatter.mjs'
+import { sectionOf, startHereFor, typeOf } from '../src/lib/sections.js'
 
 const here = dirname(fileURLToPath(import.meta.url))
 const wiki = join(here, '..')
@@ -270,6 +271,31 @@ const plugins = marketplace.plugins
   .sort((a, b) => a.name.localeCompare(b.name))
 plugins.forEach((p, i) => (p.n = String(i + 1).padStart(2, '0')))
 
+
+// ---------- sections, purpose groups, jobs (curated in content/en/sections.json) ----------
+const curated = readJson(join(wiki, 'content/en/sections.json'))
+const groupOf = {}
+for (const g of curated.groups) for (const pn of g.plugins) groupOf[pn] = g.id
+const conceptsByPlugin = {}
+for (const [slug, pn] of Object.entries(curated.conceptPlugin)) (conceptsByPlugin[pn] ||= []).push(slug)
+for (const p of plugins) {
+  if (!groupOf[p.name]) throw new Error(`plugin ${p.name} is in no purpose group`)
+  p.group = groupOf[p.name]
+  const own = p.skills
+  p.sections = {
+    guides: own.filter((n) => sectionOf(n) === 'guides'),
+    reference: own.filter((n) => sectionOf(n) === 'reference'),
+    startHere: startHereFor(p.name, own, curated.startHere),
+    concepts: conceptsByPlugin[p.name] || [],
+    agents: agents.filter((a) => a.plugin === p.name).map((a) => a.name),
+  }
+}
+for (const s of skills) {
+  s.section = sectionOf(s.name)
+  s.type = typeOf(s.section)
+  s.startHere = plugins.find((p) => p.name === s.plugin).sections.startHere === s.name
+}
+
 // ---------- curated concepts + start ----------
 const conceptDefs = [
   { slug: 'policy-and-mechanism', title: 'Policy and mechanism', file: 'policy-and-mechanism.md' },
@@ -280,7 +306,7 @@ const conceptDefs = [
 const concepts = conceptDefs.map((c, i) => {
   const md = read(join(wiki, 'content/en/concepts', c.file))
   const lede = md.split('\n').find((l) => l.trim() && !l.startsWith('#')) || ''
-  return { ...c, n: String(i + 1).padStart(2, '0'), lede: lede.trim(), html: mdToHtml(md) }
+  return { ...c, plugin: curated.conceptPlugin[c.slug] || null, n: String(i + 1).padStart(2, '0'), lede: lede.trim(), html: mdToHtml(md) }
 })
 const startEn = mdToHtml(read(join(wiki, 'content/en/start.md')))
 const startIt = mdToHtml(read(join(wiki, 'content/it/start.md')))
@@ -300,6 +326,8 @@ const data = {
     indexSkills: allSkills.length,
     soulSkills: soulSkills.length,
   },
+  groups: curated.groups,
+  jobs: curated.jobs,
   plugins,
   skills: skills.map(({ _bodyHtml, ...rest }) => rest),
   agents,

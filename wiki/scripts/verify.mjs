@@ -31,6 +31,25 @@ console.log(
     `- ${souls} souls = ${publicSkills} public, ${index.agents.length} agents`,
 )
 
+
+// --- curated sections, groups and jobs (data.json) ---
+const data = JSON.parse(readFileSync(join(wiki, 'src/generated/data.json'), 'utf8'))
+{
+  const groupCount = Object.fromEntries(data.plugins.map((p) => [p.name, 0]))
+  for (const g of data.groups) for (const pn of g.plugins) groupCount[pn] = (groupCount[pn] ?? 0) + 1
+  const badGroups = Object.entries(groupCount).filter(([, n]) => n !== 1).map(([pn]) => pn)
+  check('every plugin is in exactly one purpose group', badGroups.length === 0, badGroups.join(', '))
+  const noSection = data.skills.filter((s) => !['guides', 'reference'].includes(s.section)).map((s) => s.name)
+  check('every public skill has a section', noSection.length === 0, noSection.slice(0, 5).join(', '))
+  const badJobs = data.jobs.filter(([, pn, sk]) => {
+    const pl = data.plugins.find((p) => p.name === pn)
+    return !pl || (sk !== null && !pl.skills.includes(sk))
+  })
+  check('every job names a real plugin and skill', badJobs.length === 0, badJobs.map((j) => j[0]).join(', '))
+  const badConcepts = data.concepts.filter((c) => c.plugin && !data.plugins.some((p) => p.name === c.plugin))
+  check('every concept plugin exists', badConcepts.length === 0, badConcepts.map((c) => c.slug).join(', '))
+}
+
 const pages = JSON.parse(readFileSync(join(wiki, 'src/generated/pages.json'), 'utf8'))
 const fileFor = (p) =>
   p === '/' ? join(dist, 'index.html') : join(dist, p.replace(/^\//, ''), 'index.html')
