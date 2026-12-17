@@ -68,6 +68,16 @@ A read-only audit proposes a group for every row from its claim, using `referenc
 - **Merge checks:** every change matches a today row by file and title and its today group; no duplicate; counts match. Put the diff on the scorecard as a Regroup tab (type, today, proposed, evidence) for review before applying.
 - **Apply only moves that involve `other` and `extra`.** Core changes wait for the core pass. A row moved from `other` into core or extra with a max below 10 is raised to 10 (it now has an on-screen claim), otherwise the cap rule is broken.
 
+### Core pass (per goal, after the other moves)
+
+Runs after the grouping audit's other-only moves are applied. It settles one core test per goal and proposes the file split.
+- **Chunk by goal, not by spec.** A goal is the core file and the extra files of the same name in one journey. Build `goals-N.json` (journey, goal, files, rows) with all files of a goal in one chunk, at most 35 files per chunk (17 Dec: 548 goals, 839 files, 25 chunks). Keep the reader brief in one `prompt.txt` with `@N@` and dispatch short prompts that point at it, so every reader gets the same text.
+- **Reader output:** `cp-N.tests.tsv` (rows whose group or target file changes: file, title, today, proposed, target file, reason, critical), `cp-N.goals.tsv` (journey, goal, status ok/promote/demote/gap/multi-fixed, core title, core target, extra target, note), `cp-N.count` equal to the core/extra rows of the chunk.
+- **One core per goal, at most.** Keep a good core, demote extras that compete, promote one clearly happy-path extra row, or report a gap. Readers' promotions are proposals: show them in the Regroup tab and list the weak calls (a promoted row that reads like a variant, a mocked-error path). No `@critical` row moves without the owner's OK.
+- **Merge checks:** counts match, every change matches a row and its today group, no duplicate; compute the after-state per goal and require core>1 = 0. The goal is one core per goal; goals with none stay gaps, each decided by the owner (write one, promote one, or accept edge-only).
+- **`cosmetic/` is not a journey.** Goals whose specs live in `cosmetic/` have no journey home, so a reader can only guess one. List those files (17 Dec: 88) with a suggested journey and get approval before planning any file move.
+- **Apply group changes only.** Core and extra changes go into the scorecard (no spec edits); gaps are marked in the group-reason column; file moves (renames, new `core/<goal>.spec.ts` files, loop splits for `for`-generated tests) are a separate reviewed step for a coder.
+
 ## Consent gates
 
 Any Playwright or dev-server run needs explicit consent naming mode, specs and workers. Any agent dispatch needs the budget answer. Both go through ask-user.
