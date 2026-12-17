@@ -301,5 +301,22 @@ for (const [q, expected] of samples) {
   check('every className in src resolves to built CSS', out === '', out.split('\n').slice(0, 5).join(' | '))
 }
 
+// --- Italian chrome parity ---
+{
+  const root = join(dist, base ? base.slice(1) : '')
+  const page = (rel) => (existsSync(join(root, rel, 'index.html')) ? readFileSync(join(root, rel, 'index.html'), 'utf8') : '')
+  const sample = [['plugin', 'plugins/qa'], ['skill', 'plugins/qa/skills/sign-off']]
+  const bad = []
+  for (const [label, rel] of sample) {
+    const it = page(`it/${rel}`)
+    if (!it.includes('aria-label="Sezioni"')) bad.push(`${label}: no Sezioni`)
+    if (!it.includes(`href="${base}/en/${rel}/"`)) bad.push(`${label}: language switch does not point to en/${rel}/`)
+  }
+  const home = page('it')
+  if (!home.includes('Parti da qui')) bad.push('home: no Parti da qui')
+  if (!home.includes(`href="${base}/en/"`)) bad.push('home: language switch')
+  check('it chrome: Sezioni on docs pages, Parti da qui on home, language switch to the same en path', bad.length === 0, bad.join('; '))
+}
+
 console.log(failures ? `\n${failures} FAILURE(S)` : '\nall checks passed')
 process.exit(failures ? 1 : 0)

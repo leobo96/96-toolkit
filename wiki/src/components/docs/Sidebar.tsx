@@ -1,7 +1,7 @@
 import { basePath } from '../../lib/data'
 import { t, type Lang } from '../../lib/i18n'
 
-export type NavItem = { title: string; href: string; mono?: boolean }
+export type NavItem = { title: string; key?: string; href: string; mono?: boolean }
 export type NavGroup = { id: string; title: string; items: NavItem[] }
 
 const LABEL: Record<string, keyof ReturnType<typeof t>> = {
@@ -14,6 +14,9 @@ const LABEL: Record<string, keyof ReturnType<typeof t>> = {
   toolkit: 'groupToolkit',
   resources: 'groupResources',
 }
+
+// Static labels carry an i18n key; page titles (skill names, concept titles) stay as they are.
+export const labelOf = (lang: Lang, item: NavItem) => ((item.key && (t(lang) as any)[item.key]) as string) || item.title
 
 export const hrefFor = (lang: Lang, href: string) => `${basePath()}/${lang}/${href}`
 
@@ -39,7 +42,7 @@ export function Sidebar({ lang, groups, current }: { lang: Lang; groups: NavGrou
                       on ? 'border-accent-text-small font-semibold text-accent-text-small' : 'border-border-subtle text-text-primary'
                     }`}
                   >
-                    {i.title}
+                    {labelOf(lang, i)}
                   </a>
                 </li>
               )

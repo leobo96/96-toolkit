@@ -5,9 +5,9 @@ const alpha = (a, b) => a.localeCompare(b)
 export function buildPluginSidebar(plugin, skillByName, conceptBySlug, agentByName) {
   const s = plugin.sections
   const skillItem = (name) => ({ title: name, href: `plugins/${plugin.name}/skills/${name}/`, mono: true })
-  const groups = [{ id: 'overview', title: 'Overview', items: [{ title: 'Overview', href: `plugins/${plugin.name}/` }] }]
+  const groups = [{ id: 'overview', title: 'Overview', items: [{ title: 'Overview', key: 'typeOverview', href: `plugins/${plugin.name}/` }] }]
   if (s.startHere)
-    groups.push({ id: 'get-started', title: 'Get started', items: [{ title: 'Get started', href: `plugins/${plugin.name}/get-started/` }] })
+    groups.push({ id: 'get-started', title: 'Get started', items: [{ title: 'Get started', key: 'typeGetStarted', href: `plugins/${plugin.name}/get-started/` }] })
   if (s.guides.length)
     groups.push({ id: 'guides', title: 'Guides', items: [...s.guides].sort(alpha).filter((n) => skillByName[n]).map(skillItem) })
   const concepts = s.concepts.filter((c) => conceptBySlug[c])
@@ -24,20 +24,20 @@ export function buildPluginSidebar(plugin, skillByName, conceptBySlug, agentByNa
 export function buildToolkitSidebar(concepts) {
   return {
     groups: [
-      { id: 'toolkit', title: 'Toolkit', items: [{ title: 'Start', href: 'start/' }, { title: 'Plugins', href: 'plugins/' }] },
+      { id: 'toolkit', title: 'Toolkit', items: [{ title: 'Start', key: 'navStart', href: 'start/' }, { title: 'Plugins', key: 'navPlugins', href: 'plugins/' }] },
       {
         id: 'concepts',
         title: 'Concepts',
-        items: [{ title: 'All concepts', href: 'concepts/' }, ...concepts.map((c) => ({ title: c.title, href: `concepts/${c.slug}/` }))],
+        items: [{ title: 'All concepts', key: 'allConcepts', href: 'concepts/' }, ...concepts.map((c) => ({ title: c.title, href: `concepts/${c.slug}/` }))],
       },
-      { id: 'reference', title: 'Reference', items: [{ title: 'Skills', href: 'skills/' }, { title: 'Agents', href: 'agents/' }] },
+      { id: 'reference', title: 'Reference', items: [{ title: 'Skills', key: 'allSkills', href: 'skills/' }, { title: 'Agents', key: 'allAgents', href: 'agents/' }] },
       {
         id: 'resources',
         title: 'Resources',
         items: [
-          { title: 'FAQ', href: 'resources/faq/' },
-          { title: 'Troubleshooting', href: 'resources/troubleshooting/' },
-          { title: 'Changelog', href: 'resources/changelog/' },
+          { title: 'FAQ', key: 'faq', href: 'resources/faq/' },
+          { title: 'Troubleshooting', key: 'troubleshooting', href: 'resources/troubleshooting/' },
+          { title: 'Changelog', key: 'changelog', href: 'resources/changelog/' },
         ],
       },
     ],
