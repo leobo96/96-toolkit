@@ -1,14 +1,16 @@
-import { Link, createFileRoute, notFound } from '@tanstack/react-router'
-import { Margin } from '../../../components/ui'
-import { concepts, counts } from '../../../lib/data'
+import { createFileRoute, notFound } from '@tanstack/react-router'
+import { DocsPage } from '../../../components/docs/DocsPage'
+import { hrefFor } from '../../../components/docs/Sidebar'
+import { concepts } from '../../../lib/data'
 import { isLang, t, type Lang } from '../../../lib/i18n'
+import { toolkitSidebar } from '../../../lib/model'
 
 export const Route = createFileRoute('/$lang/concepts/')({
   loader: ({ params }) => {
     if (!isLang(params.lang)) throw notFound()
     return { lang: params.lang as Lang }
   },
-  head: () => ({ meta: [{ title: '04 Concepts — 96 Toolkit*' }] }),
+  head: () => ({ meta: [{ title: 'Concepts — 96 Toolkit*' }] }),
   component: ConceptsIndex,
 })
 
@@ -16,35 +18,28 @@ function ConceptsIndex() {
   const { lang } = Route.useLoaderData()
   const s = t(lang)
   return (
-    <main className="page">
-      <Margin>
-        <div>
-          <span className="k">{counts.concepts}</span> {s.concepts.toLowerCase()}
-        </div>
-        <br />
-        <div>04 / 05</div>
-      </Margin>
-      <section>
-        <p className="crumb">04 {s.concepts}</p>
-        <h1>{s.concepts}</h1>
-        <p className="lede">{s.conceptsLede}</p>
-        <ol className="index">
-          {concepts.map((c) => (
-            <li key={c.slug}>
-              <span className="n">{c.n}</span>
-              <Link
-                className="name"
-                to="/$lang/concepts/$concept"
-                params={{ lang, concept: c.slug }}
-              >
-                {c.title}
-              </Link>
-              <span className="desc keep">{c.lede}</span>
-              <span className="id">{c.slug}</span>
-            </li>
-          ))}
-        </ol>
-      </section>
-    </main>
+    <DocsPage
+      lang={lang}
+      sidebar={toolkitSidebar()}
+      href="concepts/"
+      crumbs={[{ title: s.groupToolkit }, { title: s.navConcepts }]}
+      type={s.typeNavigation}
+      where={[[s.whereLabelSection, s.groupToolkit], [s.whereLabelType, s.typeNavigation]]}
+      title={s.navConcepts}
+      tracked={false}
+      headings={[]}
+    >
+      <p className="text-intro">{s.conceptsLede}</p>
+      <ul>
+        {concepts.map((c: any) => (
+          <li key={c.slug}>
+            <a href={hrefFor(lang, `concepts/${c.slug}/`)} className="flex min-h-44 flex-col gap-4 border-b border-border-subtle py-12 text-text-primary no-underline">
+              <span className="font-serif text-entryTitleCompact">{c.title}</span>
+              <span className="text-text-secondary">{c.lede}</span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </DocsPage>
   )
 }

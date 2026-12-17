@@ -1,0 +1,117 @@
+{
+  "startHere": {
+    "copywriting": "copy-building",
+    "dev-ex": "dev-servers",
+    "engineering": "coding-principles",
+    "integrations": "vocabulary-port",
+    "management": "routing",
+    "platform": "preflight-checks",
+    "qa": "sign-off",
+    "security": "security-sign-off",
+    "session": "main",
+    "ui-design": "ui-design",
+    "visual": "foundations-rules"
+  },
+  "conceptPlugin": {
+    "repo-vocabulary": "integrations",
+    "visual-design": "visual",
+    "how-skills-work": "management"
+  },
+  "groups": [
+    {
+      "id": "build",
+      "title": "Build",
+      "plugins": [
+        "engineering",
+        "delivery",
+        "dev-ex"
+      ]
+    },
+    {
+      "id": "quality-and-security",
+      "title": "Quality and security",
+      "plugins": [
+        "qa",
+        "security"
+      ]
+    },
+    {
+      "id": "ship-and-operate",
+      "title": "Ship and operate",
+      "plugins": [
+        "platform",
+        "release",
+        "triage"
+      ]
+    },
+    {
+      "id": "design",
+      "title": "Design",
+      "plugins": [
+        "ui-design",
+        "visual"
+      ]
+    },
+    {
+      "id": "product-and-docs",
+      "title": "Product and docs",
+      "plugins": [
+        "product-research",
+        "documentation",
+        "copywriting"
+      ]
+    },
+    {
+      "id": "foundations",
+      "title": "Foundations",
+      "plugins": [
+        "management",
+        "session",
+        "integrations",
+        "guard"
+      ]
+    }
+  ],
+  "jobs": [
+    [
+      "Ship work under one umbrella PR",
+      "delivery",
+      "use-case-umbrella-pr-ship"
+    ],
+    [
+      "Fix a bug",
+      "delivery",
+      "use-case-bugfix"
+    ],
+    [
+      "Triage production errors",
+      "triage",
+      "use-case-prod-error-triage"
+    ],
+    [
+      "Build a new feature",
+      "delivery",
+      "use-case-create-feature"
+    ],
+    [
+      "Write documentation",
+      "documentation",
+      "use-case-write-docs"
+    ],
+    [
+      "Turn an idea into a PRD",
+      "product-research",
+      "use-case-idea-to-prd"
+    ],
+    [
+      "Refresh a UI",
+      "delivery",
+      "use-case-refresh-ui"
+    ],
+    [
+      "Connect an outside tool (tracker, error monitor, Slack)",
+      "integrations",
+      null
+    ]
+  ]
+}

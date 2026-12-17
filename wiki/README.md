@@ -1,12 +1,24 @@
 # 96 Toolkit wiki (TanStack Start, static prerender)
 
 The public reading/decision surface of 96 Toolkit: what to install, which
-piece does the thing you need, how the system reasons. Marginalia level 2
-(dev dosage): mono carries indices, commands and metadata; Newsreader
-(self-hosted in `public/fonts/`, no CDN) appears only in product names; one
-vivid per surface, the magenta asterisk (`#B03A78` on Carta `#F7F3EE`,
-`#D65A9E` on Carbone `#2D292E` in dark mode). No turquoise, no mascots, no
-gradients.
+piece does the thing you need, how the system reasons. Each plugin is its own
+docs area (Overview, Get started, Guides, Concepts, Reference, Agents) with an
+on-this-page rail and prev/next links; the home page is browse-by-job.
+
+## Routes and content
+
+- `/{en,it}/` home (jobs), `/start/`, `/plugins/<id>/` (+ `get-started/`, `skills/<skill>/`),
+  `/agents/`, `/concepts/`, `/skills/`, `/resources/{faq,troubleshooting,changelog}/`.
+- `content/en/sections.json` declares sections, groups and jobs; a plugin missing
+  from a group fails the build. `faq.md` and `troubleshooting.md` feed Resources.
+- Data fields are derived by `scripts/generate.mjs` into `src/generated/*.json`.
+- Tests: `npm test` (node tests incl. contrast, design tokens, arbitrary-value check).
+
+## Styling
+
+Tailwind v4 with the shared theme from `@leobo96/design-system` (git dependency
+pinned to a version tag in `package.json`). Use theme utilities only; no
+arbitrary values. To bump: change the tag, `npm install`, run `npm test`.
 
 This app is isolated: its own `package.json`/lockfile, no root
 `package.json`, no workspace. The marketplace, `index.json` and the Python

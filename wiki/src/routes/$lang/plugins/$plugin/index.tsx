@@ -1,7 +1,10 @@
-import { Link, createFileRoute, notFound } from '@tanstack/react-router'
-import { FallbackNote, Install, Margin, SkillRow } from '../../../../components/ui'
-import { agents, basePath, data as wikiData, pluginByName, plugins, skillByName } from '../../../../lib/data'
+import { createFileRoute, notFound } from '@tanstack/react-router'
+import { DocsPage, H2 } from '../../../../components/docs/DocsPage'
+import { hrefFor } from '../../../../components/docs/Sidebar'
+import { FallbackNote, Install } from '../../../../components/ui'
+import { basePath, data as wikiData, pluginByName } from '../../../../lib/data'
 import { isLang, t, type Lang } from '../../../../lib/i18n'
+import { installCommand, pluginSidebar } from '../../../../lib/model'
 
 export const Route = createFileRoute('/$lang/plugins/$plugin/')({
   loader: ({ params }) => {
@@ -19,18 +22,9 @@ export const Route = createFileRoute('/$lang/plugins/$plugin/')({
   },
   head: ({ loaderData }: any) => ({
     meta: [
-      {
-        title: loaderData?.plugin
-          ? `${loaderData.plugin.displayName} — 96 Toolkit*`
-          : '96 Toolkit*',
-      },
+      { title: loaderData?.plugin ? `${loaderData.plugin.displayName} — 96 Toolkit*` : '96 Toolkit*' },
       ...(loaderData?.redirectTo
-        ? [
-            {
-              httpEquiv: 'refresh',
-              content: `0; url=${basePath()}/${loaderData.lang}/plugins/${loaderData.redirectTo}/`,
-            },
-          ]
+        ? [{ httpEquiv: 'refresh', content: `0; url=${basePath()}/${loaderData.lang}/plugins/${loaderData.redirectTo}/` }]
         : []),
     ],
   }),
@@ -44,126 +38,86 @@ function PluginPage() {
   if (data.redirectTo) {
     const href = `${basePath()}/${lang}/plugins/${data.redirectTo}/`
     return (
-      <main className="page">
-        <Margin />
-        <section>
-          <p className="note">
-            {s.redirecting} <a href={href}>{data.redirectTo}@96-toolkit</a>
-          </p>
-        </section>
-      </main>
+      <section className="mx-auto max-w-measure px-16 py-48">
+        <p className="font-mono text-13 text-text-secondary">
+          {s.redirecting} <a href={href}>{data.redirectTo}@96-toolkit</a>
+        </p>
+      </section>
     )
   }
   const p = data.plugin
-  const ownSkills = p.skills.map((n: string) => skillByName[n]).filter(Boolean)
-  const relatedAgents = agents.filter((a) =>
-    a.preloaded.some((x: any) => x.plugin === p.name),
-  )
+  const sec = p.sections
+  const contents: Array<[string, string, number | null]> = []
+  if (sec.startHere) contents.push([s.groupGetStarted, `plugins/${p.name}/get-started/`, null])
+  if (sec.guides.length) contents.push([s.groupGuides, `plugins/${p.name}/skills/${sec.guides[0]}/`, sec.guides.length])
+  if (sec.concepts.length) contents.push([s.groupConcepts, `concepts/${sec.concepts[0]}/`, sec.concepts.length])
+  if (sec.reference.length) contents.push([s.groupReference, `plugins/${p.name}/skills/${[...sec.reference].sort()[0]}/`, sec.reference.length])
+  if (sec.agents.length) contents.push([s.groupAgents, `agents/${sec.agents[0]}/`, sec.agents.length])
+  const headings = [
+    { id: 'install', title: s.install },
+    { id: 'purpose', title: s.purpose },
+    ...(contents.length ? [{ id: 'contents', title: s.contentsTitle }] : []),
+    ...(p.name === 'guard' ? [{ id: 'hooks', title: s.hooks }] : []),
+  ]
   return (
-    <main className="page">
-      <Margin>
-        <div>
-          {s.index} <span className="k">{p.n} / {plugins.length}</span>
-        </div>
-        <div>
-          {s.version} <span className="k">{p.version}</span>
-        </div>
-        <div>
-          {s.license} <span className="k">MIT</span>
-        </div>
-        <div>
-          kind <span className="k">{p.ownerOnly ? 'owner' : p.kind}</span>
-        </div>
-        <div>
-          {s.source} <span className="k">{p.source}</span>
-        </div>
-        <br />
-        <div>
-          <Link to="/$lang/plugins" params={{ lang }}>
-            {s.backToPlugins}
-          </Link>
-        </div>
-      </Margin>
-      <section>
-        <p className="crumb">
-          01 {s.plugins} / {p.n}
-        </p>
-        <h1>{p.displayName}</h1>
-        <p className="note">
-          <code>{p.name}@96-toolkit</code> ·{' '}
-          {p.ownerOnly ? `owner — ${s.ownerListed}` : p.kind} ·{' '}
-          {p.skillCount} {s.skills.toLowerCase()}
-        </p>
-        <FallbackNote lang={lang} />
-        <p className="lede">{p.description}</p>
-        {p.note ? <p>{p.note}</p> : null}
+    <DocsPage
+      lang={lang}
+      sidebar={pluginSidebar(p)}
+      href={`plugins/${p.name}/`}
+      crumbs={[{ title: s.navPlugins, href: 'plugins/' }, { title: p.displayName }]}
+      type={s.typeOverview}
+      where={[[s.whereLabelPlugin, `${p.name}@96-toolkit`], [s.whereLabelType, p.ownerOnly ? 'owner' : p.kind]]}
+      title={p.displayName}
+      updated={null}
+      edit=".claude-plugin/marketplace.json"
+      tracked={false}
+      headings={headings}
+    >
+      <FallbackNote lang={lang} />
+      <section className="flex flex-col gap-16">
+        <H2 id="install">{s.install}</H2>
         {p.ownerOnly ? (
-          <p className="note">
-            {s.ownerOnlyNote} ({p.ownerPieceCount} {s.ownerPieces}.)
-          </p>
+          <p className="text-text-secondary">{s.noInstallOwner} ({p.ownerPieceCount} {s.ownerPieces}.)</p>
         ) : (
-          <Install
-            lang={lang}
-            command={`claude plugin install ${p.name}@96-toolkit --scope user`}
-          />
+          <Install lang={lang} command={installCommand(p.name)} />
         )}
-        {p.name === 'guard' ? (
-          <>
-            <h2>{s.hooks}</h2>
-            <ol className="index">
-              {p.hooks.map((h: string, i: number) => (
-                <li key={h}>
-                  <span className="n">{String(i + 1).padStart(2, '0')}</span>
-                  <span className="name mono">{h}</span>
-                </li>
-              ))}
-            </ol>
-            <p className="note">
-              + {p.gritCount} {s.gritRules} (<code>plugins/guard/biome-plugins</code>).
-            </p>
-          </>
-        ) : null}
-        {ownSkills.length ? (
-          <>
-            <h2>{s.skillsInPlugin}</h2>
-            <ol className="index">
-              {ownSkills.map((sk: any, i: number) => (
-                <SkillRow
-                  key={sk.name}
-                  lang={lang}
-                  skill={sk}
-                  n={String(i + 1).padStart(2, '0')}
-                />
-              ))}
-            </ol>
-          </>
-        ) : p.name !== 'guard' ? (
-          <p className="note">{s.noSkills}</p>
-        ) : null}
-        {relatedAgents.length ? (
-          <p className="note">
-            {s.agent}:{' '}
-            {relatedAgents.map((a, i) => (
-              <span key={a.name}>
-                {i ? ' · ' : ''}
-                <Link to="/$lang/agents/$agent" params={{ lang, agent: a.name }}>
-                  {a.name}
-                </Link>
-              </span>
-            ))}
-          </p>
-        ) : null}
-        {p.name === 'visual' ? (
-          <p className="note">
-            <Link
-              to="/$lang/concepts/$concept"
-              params={{ lang, concept: 'visual-design' }}
-            >
-              04 {s.concepts} / Visual design
-            </Link>
-          </p>
-        ) : null}
       </section>
-    </main>
+      <section className="flex flex-col gap-16">
+        <H2 id="purpose">{s.purpose}</H2>
+        <p className="text-intro">{p.description}</p>
+        {p.note ? <p>{p.note}</p> : null}
+        <p className="font-mono text-13 text-text-secondary">
+          {p.skillCount} {s.skillsCount} · {sec.agents.length} {s.groupAgents.toLowerCase()} · {s.version} {p.version}
+        </p>
+      </section>
+      {contents.length ? (
+        <section className="flex flex-col gap-16">
+          <H2 id="contents">{s.contentsTitle}</H2>
+          <ul className="flex flex-col">
+            {contents.map(([label, href, n]) => (
+              <li key={label}>
+                <a href={hrefFor(lang, href)} className="flex min-h-44 items-baseline justify-between gap-16 border-b border-border-subtle no-underline">
+                  <span>{label}</span>
+                  {n ? <span className="font-mono text-13 text-text-secondary">{n}</span> : null}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </section>
+      ) : null}
+      {p.name === 'guard' ? (
+        <section className="flex flex-col gap-16">
+          <H2 id="hooks">{s.hooks}</H2>
+          <ul className="flex flex-col font-mono text-14">
+            {p.hooks.map((h: string) => (
+              <li key={h} className="border-b border-border-subtle py-8">{h}</li>
+            ))}
+          </ul>
+          <p className="font-mono text-13 text-text-secondary">
+            + {p.gritCount} {s.gritRules} (<code>plugins/guard/biome-plugins</code>).
+          </p>
+        </section>
+      ) : null}
+    </DocsPage>
   )
 }

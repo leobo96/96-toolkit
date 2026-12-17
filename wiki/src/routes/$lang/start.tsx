@@ -1,42 +1,35 @@
 import { createFileRoute, notFound } from '@tanstack/react-router'
-import { Margin } from '../../components/ui'
-import { data } from '../../lib/data'
+import { DocsPage } from '../../components/docs/DocsPage'
+import { loadBody } from '../../lib/data'
+import { headingsOf } from '../../lib/headings'
 import { isLang, t, type Lang } from '../../lib/i18n'
+import { toolkitSidebar } from '../../lib/model'
 
 export const Route = createFileRoute('/$lang/start')({
-  loader: ({ params }) => {
+  loader: async ({ params }) => {
     if (!isLang(params.lang)) throw notFound()
-    return { lang: params.lang as Lang }
+    return { lang: params.lang as Lang, html: ((await loadBody('page--start'))?.[params.lang] || '') as string }
   },
-  head: ({ loaderData }: any) => ({
-    meta: [{ title: `05 ${loaderData?.lang === 'it' ? 'Inizia' : 'Start'} — 96 Toolkit*` }],
-  }),
+  head: ({ loaderData }: any) => ({ meta: [{ title: `${loaderData?.lang === 'it' ? 'Inizia' : 'Start'} — 96 Toolkit*` }] }),
   component: StartPage,
 })
 
 function StartPage() {
-  const { lang } = Route.useLoaderData()
+  const { lang, html } = Route.useLoaderData()
   const s = t(lang)
   return (
-    <main className="page">
-      <Margin>
-        <div>
-          marketplace <span className="k">96-toolkit</span>
-        </div>
-        <div>
-          companion <span className="k">superpowers</span>
-        </div>
-        <br />
-        <div>05 / 05</div>
-      </Margin>
-      <section>
-        <p className="crumb">05 {s.start}</p>
-        <h1>{s.startTitle}</h1>
-        <div
-          className="prose"
-          dangerouslySetInnerHTML={{ __html: data.start[lang] }}
-        />
-      </section>
-    </main>
+    <DocsPage
+      lang={lang}
+      sidebar={toolkitSidebar()}
+      href="start/"
+      crumbs={[{ title: s.groupToolkit }, { title: s.startTitle }]}
+      type={s.typeGetStarted}
+      where={[[s.whereLabelSection, s.groupToolkit], [s.whereLabelType, s.typeGetStarted]]}
+      title={s.startTitle}
+      edit="wiki/content/en/start.md"
+      headings={headingsOf(html)}
+    >
+      <div className="prose-doc" dangerouslySetInnerHTML={{ __html: html }} />
+    </DocsPage>
   )
 }

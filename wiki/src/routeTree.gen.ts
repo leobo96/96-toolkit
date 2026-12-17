@@ -17,9 +17,13 @@ import { Route as LangAgentsAgentRouteImport } from './routes/$lang/agents/$agen
 import { Route as LangConceptsIndexRouteImport } from './routes/$lang/concepts/index'
 import { Route as LangConceptsConceptRouteImport } from './routes/$lang/concepts/$concept'
 import { Route as LangPluginsIndexRouteImport } from './routes/$lang/plugins/index'
+import { Route as LangResourcesChangelogRouteImport } from './routes/$lang/resources/changelog'
+import { Route as LangResourcesFaqRouteImport } from './routes/$lang/resources/faq'
+import { Route as LangResourcesTroubleshootingRouteImport } from './routes/$lang/resources/troubleshooting'
 import { Route as LangSkillsIndexRouteImport } from './routes/$lang/skills/index'
 import { Route as LangSkillsSkillRouteImport } from './routes/$lang/skills/$skill'
 import { Route as LangPluginsPluginIndexRouteImport } from './routes/$lang/plugins/$plugin/index'
+import { Route as LangPluginsPluginGetStartedRouteImport } from './routes/$lang/plugins/$plugin/get-started'
 import { Route as LangPluginsPluginSkillsSkillRouteImport } from './routes/$lang/plugins/$plugin/skills/$skill'
 
 const IndexRoute = IndexRouteImport.update({
@@ -62,6 +66,22 @@ const LangPluginsIndexRoute = LangPluginsIndexRouteImport.update({
   path: '/$lang/plugins/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const LangResourcesChangelogRoute = LangResourcesChangelogRouteImport.update({
+  id: '/$lang/resources/changelog',
+  path: '/$lang/resources/changelog',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const LangResourcesFaqRoute = LangResourcesFaqRouteImport.update({
+  id: '/$lang/resources/faq',
+  path: '/$lang/resources/faq',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const LangResourcesTroubleshootingRoute =
+  LangResourcesTroubleshootingRouteImport.update({
+    id: '/$lang/resources/troubleshooting',
+    path: '/$lang/resources/troubleshooting',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 const LangSkillsIndexRoute = LangSkillsIndexRouteImport.update({
   id: '/$lang/skills/',
   path: '/$lang/skills/',
@@ -77,6 +97,12 @@ const LangPluginsPluginIndexRoute = LangPluginsPluginIndexRouteImport.update({
   path: '/$lang/plugins/$plugin/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const LangPluginsPluginGetStartedRoute =
+  LangPluginsPluginGetStartedRouteImport.update({
+    id: '/$lang/plugins/$plugin/get-started',
+    path: '/$lang/plugins/$plugin/get-started',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 const LangPluginsPluginSkillsSkillRoute =
   LangPluginsPluginSkillsSkillRouteImport.update({
     id: '/$lang/plugins/$plugin/skills/$skill',
@@ -90,11 +116,15 @@ export interface FileRoutesByFullPath {
   '/$lang/': typeof LangIndexRoute
   '/$lang/agents/$agent': typeof LangAgentsAgentRoute
   '/$lang/concepts/$concept': typeof LangConceptsConceptRoute
+  '/$lang/resources/changelog': typeof LangResourcesChangelogRoute
+  '/$lang/resources/faq': typeof LangResourcesFaqRoute
+  '/$lang/resources/troubleshooting': typeof LangResourcesTroubleshootingRoute
   '/$lang/skills/$skill': typeof LangSkillsSkillRoute
   '/$lang/agents/': typeof LangAgentsIndexRoute
   '/$lang/concepts/': typeof LangConceptsIndexRoute
   '/$lang/plugins/': typeof LangPluginsIndexRoute
   '/$lang/skills/': typeof LangSkillsIndexRoute
+  '/$lang/plugins/$plugin/get-started': typeof LangPluginsPluginGetStartedRoute
   '/$lang/plugins/$plugin/': typeof LangPluginsPluginIndexRoute
   '/$lang/plugins/$plugin/skills/$skill': typeof LangPluginsPluginSkillsSkillRoute
 }
@@ -104,11 +134,15 @@ export interface FileRoutesByTo {
   '/$lang': typeof LangIndexRoute
   '/$lang/agents/$agent': typeof LangAgentsAgentRoute
   '/$lang/concepts/$concept': typeof LangConceptsConceptRoute
+  '/$lang/resources/changelog': typeof LangResourcesChangelogRoute
+  '/$lang/resources/faq': typeof LangResourcesFaqRoute
+  '/$lang/resources/troubleshooting': typeof LangResourcesTroubleshootingRoute
   '/$lang/skills/$skill': typeof LangSkillsSkillRoute
   '/$lang/agents': typeof LangAgentsIndexRoute
   '/$lang/concepts': typeof LangConceptsIndexRoute
   '/$lang/plugins': typeof LangPluginsIndexRoute
   '/$lang/skills': typeof LangSkillsIndexRoute
+  '/$lang/plugins/$plugin/get-started': typeof LangPluginsPluginGetStartedRoute
   '/$lang/plugins/$plugin': typeof LangPluginsPluginIndexRoute
   '/$lang/plugins/$plugin/skills/$skill': typeof LangPluginsPluginSkillsSkillRoute
 }
@@ -119,11 +153,15 @@ export interface FileRoutesById {
   '/$lang/': typeof LangIndexRoute
   '/$lang/agents/$agent': typeof LangAgentsAgentRoute
   '/$lang/concepts/$concept': typeof LangConceptsConceptRoute
+  '/$lang/resources/changelog': typeof LangResourcesChangelogRoute
+  '/$lang/resources/faq': typeof LangResourcesFaqRoute
+  '/$lang/resources/troubleshooting': typeof LangResourcesTroubleshootingRoute
   '/$lang/skills/$skill': typeof LangSkillsSkillRoute
   '/$lang/agents/': typeof LangAgentsIndexRoute
   '/$lang/concepts/': typeof LangConceptsIndexRoute
   '/$lang/plugins/': typeof LangPluginsIndexRoute
   '/$lang/skills/': typeof LangSkillsIndexRoute
+  '/$lang/plugins/$plugin/get-started': typeof LangPluginsPluginGetStartedRoute
   '/$lang/plugins/$plugin/': typeof LangPluginsPluginIndexRoute
   '/$lang/plugins/$plugin/skills/$skill': typeof LangPluginsPluginSkillsSkillRoute
 }
@@ -135,11 +173,15 @@ export interface FileRouteTypes {
     | '/$lang/'
     | '/$lang/agents/$agent'
     | '/$lang/concepts/$concept'
+    | '/$lang/resources/changelog'
+    | '/$lang/resources/faq'
+    | '/$lang/resources/troubleshooting'
     | '/$lang/skills/$skill'
     | '/$lang/agents/'
     | '/$lang/concepts/'
     | '/$lang/plugins/'
     | '/$lang/skills/'
+    | '/$lang/plugins/$plugin/get-started'
     | '/$lang/plugins/$plugin/'
     | '/$lang/plugins/$plugin/skills/$skill'
   fileRoutesByTo: FileRoutesByTo
@@ -149,11 +191,15 @@ export interface FileRouteTypes {
     | '/$lang'
     | '/$lang/agents/$agent'
     | '/$lang/concepts/$concept'
+    | '/$lang/resources/changelog'
+    | '/$lang/resources/faq'
+    | '/$lang/resources/troubleshooting'
     | '/$lang/skills/$skill'
     | '/$lang/agents'
     | '/$lang/concepts'
     | '/$lang/plugins'
     | '/$lang/skills'
+    | '/$lang/plugins/$plugin/get-started'
     | '/$lang/plugins/$plugin'
     | '/$lang/plugins/$plugin/skills/$skill'
   id:
@@ -163,11 +209,15 @@ export interface FileRouteTypes {
     | '/$lang/'
     | '/$lang/agents/$agent'
     | '/$lang/concepts/$concept'
+    | '/$lang/resources/changelog'
+    | '/$lang/resources/faq'
+    | '/$lang/resources/troubleshooting'
     | '/$lang/skills/$skill'
     | '/$lang/agents/'
     | '/$lang/concepts/'
     | '/$lang/plugins/'
     | '/$lang/skills/'
+    | '/$lang/plugins/$plugin/get-started'
     | '/$lang/plugins/$plugin/'
     | '/$lang/plugins/$plugin/skills/$skill'
   fileRoutesById: FileRoutesById
@@ -178,11 +228,15 @@ export interface RootRouteChildren {
   LangIndexRoute: typeof LangIndexRoute
   LangAgentsAgentRoute: typeof LangAgentsAgentRoute
   LangConceptsConceptRoute: typeof LangConceptsConceptRoute
+  LangResourcesChangelogRoute: typeof LangResourcesChangelogRoute
+  LangResourcesFaqRoute: typeof LangResourcesFaqRoute
+  LangResourcesTroubleshootingRoute: typeof LangResourcesTroubleshootingRoute
   LangSkillsSkillRoute: typeof LangSkillsSkillRoute
   LangAgentsIndexRoute: typeof LangAgentsIndexRoute
   LangConceptsIndexRoute: typeof LangConceptsIndexRoute
   LangPluginsIndexRoute: typeof LangPluginsIndexRoute
   LangSkillsIndexRoute: typeof LangSkillsIndexRoute
+  LangPluginsPluginGetStartedRoute: typeof LangPluginsPluginGetStartedRoute
   LangPluginsPluginIndexRoute: typeof LangPluginsPluginIndexRoute
   LangPluginsPluginSkillsSkillRoute: typeof LangPluginsPluginSkillsSkillRoute
 }
@@ -245,6 +299,27 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof LangPluginsIndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/$lang/resources/changelog': {
+      id: '/$lang/resources/changelog'
+      path: '/$lang/resources/changelog'
+      fullPath: '/$lang/resources/changelog'
+      preLoaderRoute: typeof LangResourcesChangelogRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/$lang/resources/faq': {
+      id: '/$lang/resources/faq'
+      path: '/$lang/resources/faq'
+      fullPath: '/$lang/resources/faq'
+      preLoaderRoute: typeof LangResourcesFaqRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/$lang/resources/troubleshooting': {
+      id: '/$lang/resources/troubleshooting'
+      path: '/$lang/resources/troubleshooting'
+      fullPath: '/$lang/resources/troubleshooting'
+      preLoaderRoute: typeof LangResourcesTroubleshootingRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/$lang/skills/': {
       id: '/$lang/skills/'
       path: '/$lang/skills'
@@ -266,6 +341,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof LangPluginsPluginIndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/$lang/plugins/$plugin/get-started': {
+      id: '/$lang/plugins/$plugin/get-started'
+      path: '/$lang/plugins/$plugin/get-started'
+      fullPath: '/$lang/plugins/$plugin/get-started'
+      preLoaderRoute: typeof LangPluginsPluginGetStartedRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/$lang/plugins/$plugin/skills/$skill': {
       id: '/$lang/plugins/$plugin/skills/$skill'
       path: '/$lang/plugins/$plugin/skills/$skill'
@@ -282,11 +364,15 @@ const rootRouteChildren: RootRouteChildren = {
   LangIndexRoute: LangIndexRoute,
   LangAgentsAgentRoute: LangAgentsAgentRoute,
   LangConceptsConceptRoute: LangConceptsConceptRoute,
+  LangResourcesChangelogRoute: LangResourcesChangelogRoute,
+  LangResourcesFaqRoute: LangResourcesFaqRoute,
+  LangResourcesTroubleshootingRoute: LangResourcesTroubleshootingRoute,
   LangSkillsSkillRoute: LangSkillsSkillRoute,
   LangAgentsIndexRoute: LangAgentsIndexRoute,
   LangConceptsIndexRoute: LangConceptsIndexRoute,
   LangPluginsIndexRoute: LangPluginsIndexRoute,
   LangSkillsIndexRoute: LangSkillsIndexRoute,
+  LangPluginsPluginGetStartedRoute: LangPluginsPluginGetStartedRoute,
   LangPluginsPluginIndexRoute: LangPluginsPluginIndexRoute,
   LangPluginsPluginSkillsSkillRoute: LangPluginsPluginSkillsSkillRoute,
 }

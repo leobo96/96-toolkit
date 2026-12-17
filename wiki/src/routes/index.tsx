@@ -11,16 +11,13 @@ export const Route = createFileRoute('/')({
     ],
   }),
   component: () => (
-    <main className="page">
-      <aside className="margin" />
-      <section>
-        <h1>
-          96 Toolkit<span className="ast">*</span>
-        </h1>
-        <p className="note">
-          <a href={`${basePath()}/en/`}>/en/</a> · <a href={`${basePath()}/it/`}>/it/</a>
-        </p>
-      </section>
-    </main>
+    <section className="mx-auto flex max-w-measure flex-col gap-16 px-16 py-48">
+      <h1 className="font-serif text-sectionHeading">
+        96 Toolkit<span className="text-vivid-once">*</span>
+      </h1>
+      <p className="font-mono text-13 text-text-secondary">
+        <a href={`${basePath()}/en/`}>/en/</a> · <a href={`${basePath()}/it/`}>/it/</a>
+      </p>
+    </section>
   ),
 })

@@ -24,6 +24,9 @@
 import { existsSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs'
 import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
+import { frontmatter } from './lib/frontmatter.mjs'
+import { gitDate, isShallow } from './lib/gitdate.mjs'
+import { sectionOf, startHereFor, typeOf } from '../src/lib/sections.js'
 
 const here = dirname(fileURLToPath(import.meta.url))
 const wiki = join(here, '..')
@@ -31,41 +34,14 @@ const repo = join(wiki, '..')
 const read = (p) => readFileSync(p, 'utf8')
 const readJson = (p) => JSON.parse(read(p))
 
+if (isShallow(repo))
+  console.warn('generate: shallow or non-git checkout, "last updated" dates are not tracked (null)')
+
 const marketplace = readJson(join(repo, '.claude-plugin/marketplace.json'))
 const index = readJson(join(repo, 'index.json'))
 const moduleKind = Object.fromEntries(index.modules.map((m) => [m.name, m.kind]))
 
-// ---------- tiny frontmatter + markdown (no dependencies) ----------
-function frontmatter(text) {
-  const m = text.match(/^---\n([\s\S]*?)\n---\n?/)
-  if (!m) return { fm: {}, body: text }
-  const fm = {}
-  let listKey = null
-  for (const line of m[1].split('\n')) {
-    const kv = line.match(/^([a-zA-Z-]+):\s*(.*)$/)
-    if (kv) {
-      listKey = kv[2] === '' ? kv[1] : null
-      fm[kv[1]] = kv[2].replace(/^['"]|['"]$/g, '')
-      if (listKey) fm[listKey] = []
-      continue
-    }
-    const item = line.match(/^\s+-\s+(.*)$/)
-    if (item && listKey && Array.isArray(fm[listKey])) {
-      const named = item[1].match(/^name:\s*(.*)$/)
-      fm[listKey].push(named ? named[1] : item[1])
-    }
-  }
-  // capabilities inputs/outputs are nested lists of `- name: x`
-  const cap = (key) => {
-    const seg = m[1].match(new RegExp(`^  ${key}:\\n((?:    .*\\n?)*)`, 'm'))
-    if (!seg) return []
-    return [...seg[1].matchAll(/- name:\s*(\S+)/g)].map((x) => x[1])
-  }
-  fm._inputs = cap('inputs')
-  fm._outputs = cap('outputs')
-  return { fm, body: text.slice(m[0].length) }
-}
-
+// ---------- tiny markdown (no dependencies); frontmatter lives in scripts/lib ----------
 const esc = (s) =>
   s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;')
 function inline(s) {
@@ -74,9 +50,19 @@ function inline(s) {
     .replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>')
     .replace(/(^|[^*])\*([^*\n]+)\*/g, '$1<em>$2</em>')
     .replace(/\[([^\]]+)\]\((https?:[^)\s]+)\)/g, '<a href="$2" target="_blank" rel="noreferrer">$1</a>')
+    // Root-relative links stay links; the page layer adds the language and base path.
+    .replace(/\[([^\]]+)\]\((\/[^)\s]*)\)/g, '<a data-internal href="$2">$1</a>')
     .replace(/\[([^\]]+)\]\([^)\s]+\)/g, '$1')
 }
-function mdToHtml(md) {
+function mdToHtml(md, headingOffset = 1, idPrefix = '') {
+  const seenIds = new Set()
+  const slug = (text) => {
+    const base = text.toLowerCase().replace(/<[^>]*>/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'section'
+    let id = idPrefix + base
+    for (let n = 2; seenIds.has(id); n++) id = `${idPrefix}${base}-${n}`
+    seenIds.add(id)
+    return id
+  }
   const lines = md.replace(/\r/g, '').split('\n')
   const out = []
   let i = 0
@@ -95,8 +81,8 @@ function mdToHtml(md) {
     if (h) {
       // The page title is rendered by the route; drop the body's first H1.
       if (h[1] === '#' && !firstHeadingSkipped) { firstHeadingSkipped = true; i++; continue }
-      const level = Math.min(h[1].length + 1, 4)
-      out.push(`<h${level}>${inline(h[2])}</h${level}>`)
+      const level = Math.min(h[1].length + headingOffset, 4)
+      out.push(`<h${level} id="${slug(h[2])}">${inline(h[2])}</h${level}>`)
       i++
       continue
     }
@@ -183,6 +169,17 @@ const bodiesDir = join(wiki, 'src/generated/bodies')
 rmSync(join(wiki, 'src/generated'), { recursive: true, force: true })
 mkdirSync(bodiesDir, { recursive: true })
 
+// Some sources declare an argument-hint that an older tool split on commas into
+// several fake inputs ("Who", "and"). When every input's description is a
+// fragment of the hint, the hint itself is the one input.
+function realInputs(fm) {
+  const hint = fm['argument-hint']
+  const items = fm.capInputs
+  if (hint && items.length > 1 && items.every((i) => i.description && hint.includes(i.description)))
+    return [{ name: hint, type: 'string', required: false, description: '' }]
+  return items
+}
+
 function skillRecord(s) {
   const { fm, body } = frontmatter(read(join(repo, s.path)))
   return {
@@ -191,11 +188,13 @@ function skillRecord(s) {
     description: s.description,
     invocable: fm['user-invocable'] === 'true' ? 'user' : 'agent',
     argumentHint: fm['argument-hint'] || null,
-    inputs: fm._inputs,
-    outputs: fm._outputs,
+    inputs: realInputs(fm),
+    outputs: fm.capOutputs,
     source: s.path.replace(/\/SKILL\.md$/, ''),
+    updated: gitDate(repo, s.path),
+    edit: s.path,
     intents: intents.get(s.name) || [],
-    _bodyHtml: mdToHtml(body),
+    _bodyHtml: mdToHtml(body, 1, `${s.name}--`),
   }
 }
 const skills = publicSkills.map(skillRecord).sort((a, b) => a.name.localeCompare(b.name))
@@ -228,6 +227,8 @@ const agents = index.agents
       })),
       souls: souls.map(({ _bodyHtml, ...rest }) => rest),
       source: a.path,
+      updated: gitDate(repo, a.path),
+      edit: a.path,
       _soulHtml: souls.map((s) => ({ name: s.name, html: s._bodyHtml })),
     }
   })
@@ -288,6 +289,36 @@ const plugins = marketplace.plugins
   .sort((a, b) => a.name.localeCompare(b.name))
 plugins.forEach((p, i) => (p.n = String(i + 1).padStart(2, '0')))
 
+
+// ---------- sections, purpose groups, jobs (curated in content/en/sections.json) ----------
+const curated = readJson(join(wiki, 'content/en/sections.json'))
+const groupOf = {}
+for (const g of curated.groups)
+  for (const pn of g.plugins) {
+    if (!plugins.some((p) => p.name === pn)) throw new Error(`group ${g.id} names unknown plugin ${pn}`)
+    if (groupOf[pn]) throw new Error(`plugin ${pn} is in two purpose groups`)
+    groupOf[pn] = g.id
+  }
+const conceptsByPlugin = {}
+for (const [slug, pn] of Object.entries(curated.conceptPlugin)) (conceptsByPlugin[pn] ||= []).push(slug)
+for (const p of plugins) {
+  if (!groupOf[p.name]) throw new Error(`plugin ${p.name} is in no purpose group`)
+  p.group = groupOf[p.name]
+  const own = p.skills
+  p.sections = {
+    guides: own.filter((n) => sectionOf(n) === 'guides'),
+    reference: own.filter((n) => sectionOf(n) === 'reference'),
+    startHere: startHereFor(p.name, own, curated.startHere),
+    concepts: conceptsByPlugin[p.name] || [],
+    agents: agents.filter((a) => a.plugin === p.name).map((a) => a.name),
+  }
+}
+for (const s of skills) {
+  s.section = sectionOf(s.name)
+  s.type = typeOf(s.section)
+  s.startHere = plugins.find((p) => p.name === s.plugin).sections.startHere === s.name
+}
+
 // ---------- curated concepts + start ----------
 const conceptDefs = [
   { slug: 'policy-and-mechanism', title: 'Policy and mechanism', file: 'policy-and-mechanism.md' },
@@ -298,10 +329,25 @@ const conceptDefs = [
 const concepts = conceptDefs.map((c, i) => {
   const md = read(join(wiki, 'content/en/concepts', c.file))
   const lede = md.split('\n').find((l) => l.trim() && !l.startsWith('#')) || ''
-  return { ...c, n: String(i + 1).padStart(2, '0'), lede: lede.trim(), html: mdToHtml(md) }
+  const source = `wiki/content/en/concepts/${c.file}`
+  return { ...c, source, updated: gitDate(repo, source), edit: source, plugin: curated.conceptPlugin[c.slug] || null, n: String(i + 1).padStart(2, '0'), lede: lede.trim(), html: mdToHtml(md, 0) }
 })
-const startEn = mdToHtml(read(join(wiki, 'content/en/start.md')))
-const startIt = mdToHtml(read(join(wiki, 'content/it/start.md')))
+const startEn = mdToHtml(read(join(wiki, 'content/en/start.md')), 0)
+const startIt = mdToHtml(read(join(wiki, 'content/it/start.md')), 0)
+
+// ---------- resources: FAQ, troubleshooting (curated), changelog (the repo's CHANGELOG.md) ----------
+const resources = {
+  faq: { html: mdToHtml(read(join(wiki, 'content/en/faq.md')), 0), edit: 'wiki/content/en/faq.md', updated: gitDate(repo, 'wiki/content/en/faq.md') },
+  troubleshooting: { html: mdToHtml(read(join(wiki, 'content/en/troubleshooting.md')), 0), edit: 'wiki/content/en/troubleshooting.md', updated: gitDate(repo, 'wiki/content/en/troubleshooting.md') },
+  // One entry per `## ` heading, file order (newest first). The source has no dates.
+  changelog: read(join(repo, 'CHANGELOG.md'))
+    .split(/^## /m)
+    .slice(1)
+    .map((chunk) => {
+      const [title, ...rest] = chunk.split('\n')
+      return { title: title.trim(), html: mdToHtml(rest.join('\n'), 2) }
+    }),
+}
 
 const versions = [...new Set(plugins.map((p) => p.version))]
 const data = {
@@ -318,14 +364,24 @@ const data = {
     indexSkills: allSkills.length,
     soulSkills: soulSkills.length,
   },
+  groups: curated.groups,
+  jobs: curated.jobs,
   plugins,
   skills: skills.map(({ _bodyHtml, ...rest }) => rest),
   agents,
   concepts,
   oldPluginRenames: marketplace.renames || {},
-  start: { en: startEn, it: startIt },
+  // Page bodies live in lazy chunks (bodies/page--*.json), not in the shared bundle.
+  resources: {
+    faq: { edit: resources.faq.edit, updated: resources.faq.updated },
+    troubleshooting: { edit: resources.troubleshooting.edit, updated: resources.troubleshooting.updated },
+  },
 }
 writeFileSync(join(wiki, 'src/generated/data.json'), JSON.stringify(data))
+writeFileSync(join(bodiesDir, 'page--faq.json'), JSON.stringify({ html: resources.faq.html }))
+writeFileSync(join(bodiesDir, 'page--troubleshooting.json'), JSON.stringify({ html: resources.troubleshooting.html }))
+writeFileSync(join(bodiesDir, 'page--changelog.json'), JSON.stringify({ entries: resources.changelog }))
+writeFileSync(join(bodiesDir, 'page--start.json'), JSON.stringify({ en: startEn, it: startIt }))
 
 // ---------- search index ----------
 const searchIndex = [
@@ -405,8 +461,9 @@ writeFileSync(join(wiki, 'public/redirects.json'), JSON.stringify(shim))
 const oldPluginNames = Object.keys(marketplace.renames || {})
 const pages = ['/']
 for (const lang of ['en', 'it']) {
-  pages.push(`/${lang}`, `/${lang}/plugins`, `/${lang}/skills`, `/${lang}/agents`, `/${lang}/concepts`, `/${lang}/start`)
+  pages.push(`/${lang}`, `/${lang}/plugins`, `/${lang}/skills`, `/${lang}/agents`, `/${lang}/concepts`, `/${lang}/start`, `/${lang}/resources/faq`, `/${lang}/resources/troubleshooting`, `/${lang}/resources/changelog`)
   for (const p of plugins) pages.push(`/${lang}/plugins/${p.name}`)
+  for (const p of plugins) if (p.sections.startHere) pages.push(`/${lang}/plugins/${p.name}/get-started`)
   for (const old of oldPluginNames) pages.push(`/${lang}/plugins/${old}`)
   for (const s of skills) {
     pages.push(`/${lang}/plugins/${s.plugin}/skills/${s.name}`)

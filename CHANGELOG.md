@@ -1,4 +1,8 @@
 # Changelog
+## Unreleased: wiki redesign
+
+- The wiki is organised as plugin-as-library docs areas with browse-by-job home, on-this-page, prev/next, search palette, FAQ/troubleshooting/changelog resources, and styled from the shared `@leobo96/design-system` Tailwind v4 theme. Old URLs still redirect.
+
 ## Unreleased: plugins reorganized into feature slices
 
 Plugins are named for what they do and hold their whole slice (commands, agents, skills, workflows). Old plugin ids still resolve through the marketplace `renames` map, but a slash command or agent id now carries its new plugin.

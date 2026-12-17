@@ -1,5 +1,4 @@
 import { createFileRoute, notFound } from '@tanstack/react-router'
-import { Margin } from '../../../components/ui'
 import { basePath, skillByName } from '../../../lib/data'
 import { isLang, t, type Lang } from '../../../lib/i18n'
 
@@ -36,13 +35,10 @@ function AliasPage() {
   const s = t(lang)
   const href = `${basePath()}/${lang}/plugins/${skill.plugin}/skills/${skill.name}/`
   return (
-    <main className="page">
-      <Margin />
-      <section>
-        <p className="note">
-          {s.redirecting} <a href={href}>{skill.plugin}/skills/{skill.name}</a>
-        </p>
-      </section>
-    </main>
+    <section className="mx-auto max-w-measure px-16 py-48">
+      <p className="font-mono text-13 text-text-secondary">
+        {s.redirecting} <a href={href}>{skill.plugin}/skills/{skill.name}</a>
+      </p>
+    </section>
   )
 }

@@ -8,7 +8,7 @@ The visual builder owns a surface end to end and produces the design document. T
 
 ## This wiki as specimen
 
-The `visual` plugin carries the foundations every surface shares. This wiki is set in one of those systems, Marginalia at dev dosage: mono carries indices, commands and metadata; the serif appears only in product names; one vivid colour per surface, spent on a single asterisk. If a page here looks like an annotated index, that is the system working, not a missing theme.
+The `visual` plugin carries the foundations every surface shares. This wiki follows the same rules: neutral surfaces, one accent colour, mono type only for code, commands and paths.
 
 ## Where it sits
 
