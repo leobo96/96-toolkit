@@ -28,7 +28,6 @@ plugins/application/skills/use-case-create-feature/SKILL.md|eng-reviewer
 plugins/application/skills/use-case-create-feature/SKILL.md|pm-reviewer
 plugins/application/skills/use-case-create-feature/SKILL.md|ux-researcher
 plugins/application/skills/use-case-docs-consistency-audit/SKILL.md|docs-governance
-plugins/application/skills/use-case-plan-my-cycle/references/mechanics.md|adapters-claude-artifact
 plugins/application/skills/use-case-prd-to-tracker-work/SKILL.md|create-tracker-issue
 plugins/application/skills/use-case-refactor/SKILL.md|eng
 plugins/application/skills/use-case-refactor/SKILL.md|eng-reviewer

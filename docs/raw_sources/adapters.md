@@ -62,7 +62,7 @@ If no adapter is bound (key unset, vendor not listed, plugin not installed), the
 **9 skill(s):**
 
 - [`adapters-airtable`](skills/adapters-airtable/)
-- [`adapters-claude-artifact`](skills/adapters-claude-artifact/)
+- [`artifact-claude`](skills/artifact-claude/)
 - [`adapters-intercom`](skills/adapters-intercom/)
 - [`adapters-launchdarkly`](skills/adapters-launchdarkly/)
 - [`adapters-linear`](skills/adapters-linear/)

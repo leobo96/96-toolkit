@@ -34,6 +34,12 @@ capabilities:
       reason: References use-case-write-docs in skill body
     - skill: port-support-inbox
       reason: References port-support-inbox in skill body
+    - skill: port-artifact
+      reason: References port-artifact in skill body
+    - skill: artifact-claude
+      reason: References artifact-claude in skill body
+    - skill: artifact-local
+      reason: References artifact-local in skill body
     - skill: use-case-bugfix
       reason: References use-case-bugfix in skill body
     - skill: use-case-refresh-ui
@@ -79,6 +85,7 @@ Impersonating this role loads these skills:
 
 - `port-tracker` — issue tracker port (read/write issues, comments, projects, teams, statuses, labels)
 - `port-support-inbox` — support inbox port (conversations, help-center articles)
+- `port-artifact` — artifact port (publish, update, read, find an HTML page; hosted or local)
 - `port-error-monitor` — error monitor port (grouped issues, events, resources)
 - `port-library-docs` — library documentation port (Context7 ctx7 CLI)
 - `port-vocabulary` — repo vocabulary port (Base branch, Tracker, Typecheck command)
@@ -98,6 +105,8 @@ Additional lane skills (adapter skills for outside systems):
 
 - `adapters-airtable` — Airtable adapter
 - `adapters-intercom` — Intercom adapter
+- `artifact-claude` — Claude artifact adapter (hosted pages)
+- `artifact-local` — local file adapter (fallback when the host is not connected)
 - `adapters-launchdarkly` — LaunchDarkly adapter
 - `adapters-linear` — Linear adapter
 - `adapters-posthog` — PostHog adapter

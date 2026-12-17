@@ -100,11 +100,11 @@
     {
       "alias": "artifact-publishing",
       "type": "capability",
-      "plugin": "adapters",
+      "plugin": "ports",
       "module_kind": "library",
-      "target": "adapters-claude-artifact",
+      "target": "port-artifact",
       "target_kind": "skill",
-      "target_path": "plugins/adapters/skills/adapters-claude-artifact/SKILL.md",
+      "target_path": "plugins/ports/skills/port-artifact/SKILL.md",
       "need": "optional"
     },
     {
@@ -155,6 +155,16 @@
       "target": "platform",
       "target_kind": "agent",
       "target_path": "plugins/souls/agents/platform.md",
+      "need": "optional"
+    },
+    {
+      "alias": "claude-artifact",
+      "type": "capability",
+      "plugin": "adapters",
+      "module_kind": "library",
+      "target": "artifact-claude",
+      "target_kind": "skill",
+      "target_path": "plugins/adapters/skills/artifact-claude/SKILL.md",
       "need": "optional"
     },
     {
@@ -345,6 +355,16 @@
       "target": "port-library-docs",
       "target_kind": "skill",
       "target_path": "plugins/ports/skills/port-library-docs/SKILL.md",
+      "need": "optional"
+    },
+    {
+      "alias": "local-artifact",
+      "type": "capability",
+      "plugin": "adapters",
+      "module_kind": "library",
+      "target": "artifact-local",
+      "target_kind": "skill",
+      "target_path": "plugins/adapters/skills/artifact-local/SKILL.md",
       "need": "optional"
     },
     {
@@ -847,13 +867,6 @@
       "path": "plugins/adapters/skills/adapters-airtable/SKILL.md"
     },
     {
-      "name": "adapters-claude-artifact",
-      "description": "Use when a skill has a finished HTML page (a plan, a report) and must publish it as a Claude artifact, update one it published before, or read one back, without naming the tool: the operations, their order and the limits.",
-      "plugin": "adapters",
-      "kind": "skill",
-      "path": "plugins/adapters/skills/adapters-claude-artifact/SKILL.md"
-    },
-    {
       "name": "adapters-intercom",
       "description": "Use when the repo's `Support inbox` is Intercom and a support-inbox operation is needed: which Intercom CLI (`fin`) command serves each port operation, signing in with an access token, and the permissions.",
       "plugin": "adapters",
@@ -901,6 +914,20 @@
       "plugin": "adapters",
       "kind": "skill",
       "path": "plugins/adapters/skills/adapters-vocabulary/SKILL.md"
+    },
+    {
+      "name": "artifact-claude",
+      "description": "Use when a skill has a finished HTML page (a plan, a report) and must publish it as a Claude artifact, update one it published before, or read one back, without naming the tool: the operations, their order and the limits.",
+      "plugin": "adapters",
+      "kind": "skill",
+      "path": "plugins/adapters/skills/artifact-claude/SKILL.md"
+    },
+    {
+      "name": "artifact-local",
+      "description": "Use when the repo's `Artifacts` is Local file, or the hosted artifact host is not connected, and a skill has a finished HTML page (a plan, a report, a decisions page) that must still reach the person: writes it as a self-contained file in the artifacts folder and reports the absolute path.",
+      "plugin": "adapters",
+      "kind": "skill",
+      "path": "plugins/adapters/skills/artifact-local/SKILL.md"
     },
     {
       "name": "use-case-add-content",
@@ -1461,6 +1488,13 @@
       "plugin": "ports",
       "kind": "skill",
       "path": "plugins/ports/skills/port-analytics/SKILL.md"
+    },
+    {
+      "name": "port-artifact",
+      "description": "Use when a skill has a finished HTML page (a plan, a report, a decisions page) to publish or update and must not name a host: this is the artifact port, it defines the operations and picks the adapter by the repo's `Artifacts` key, falling back to a local file when the host is not connected.",
+      "plugin": "ports",
+      "kind": "skill",
+      "path": "plugins/ports/skills/port-artifact/SKILL.md"
     },
     {
       "name": "port-error-monitor",

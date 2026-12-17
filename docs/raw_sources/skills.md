@@ -74,6 +74,7 @@ Agents (preloaded skills per agent are in each plugin's `agents/` folder): `mana
 | `create-slides-artifact` | documentation | domain | Communication |
 | `decision-artifact` | documentation | domain | Communication |
 | `port-tracker` | ports | domain | Adapters |
+| `port-artifact` | ports | domain | Adapters |
 | `port-support-inbox` | ports | domain | Adapters |
 | `port-error-monitor` | ports | domain | Adapters |
 | `port-library-docs` | ports | domain | Adapters |
@@ -107,7 +108,8 @@ Agents (preloaded skills per agent are in each plugin's `agents/` folder): `mana
 | `docs-governance` | documentation | domain | Librarian (docs governance) |
 | `copy-building` | copywriting | domain | Personal copy |
 | `copy-reviewing` | copywriting | domain | Personal copy |
-| `adapters-claude-artifact` | adapters | infra | Adapters |
+| `artifact-claude` | adapters | infra | Adapters |
+| `artifact-local` | adapters | infra | Adapters |
 | `manager-entry-template-design-reviewer` | souls | infra | Souls |
 | `manager-entry-template-design` | souls | infra | Souls |
 | `ui-design-builder-agent-soul` | souls | infra | Souls |

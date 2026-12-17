@@ -1,5 +1,5 @@
 ---
-name: adapters-claude-artifact
+name: artifact-claude
 description: Use when a skill has a finished HTML page (a plan, a report) and must publish it as a Claude artifact, update one it published before, or read one back, without naming the tool: the operations, their order and the limits.
 user-invocable: false
 capabilities:
@@ -40,6 +40,7 @@ Binds "publish this HTML page" to the artifacts server of the harness. No CLI co
 | find-mine | `list_artifacts` (`query` on title) to find an earlier plan before publishing a duplicate | read |
 
 ## Mechanics
+- **Host not connected:** when the artifacts tools are missing, or a call fails to reach the host, do not retry in a loop: say the host is unavailable (the person connects it through the claude.ai connector settings, or `/mcp` in an interactive session) and hand the page to the local adapter (`artifact-local`) in the same run.
 - Call the server's `guide` (topic `pages`) once per session before the first publish; follow its page rules.
 - The page must be one self-contained `index.html`: inline CSS, no external fonts, scripts or images.
 - A new page needs `<meta name="claude:search" content="...">` right after `<title>` (two to four plain sentences, under 600 characters, no names or saved data); `render_plan_html.py` writes it. Add it to any other page before publishing.
