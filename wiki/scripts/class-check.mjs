@@ -1,6 +1,7 @@
 import { readdirSync, readFileSync, statSync } from 'node:fs'
 import { join } from 'node:path'
-const css = readdirSync('dist/client/assets').filter((f) => f.endsWith('.css')).map((f) => readFileSync(join('dist/client/assets', f), 'utf8')).join('\n')
+const dist = process.argv[2] || 'dist/client'
+const css = readdirSync(join(dist, 'assets')).filter((f) => f.endsWith('.css')).map((f) => readFileSync(join(dist, 'assets', f), 'utf8')).join('\n')
 const walk = (d) => readdirSync(d).flatMap((f) => { const p = join(d, f); return statSync(p).isDirectory() ? (f === 'generated' ? [] : walk(p)) : [p] })
 const missing = new Map()
 const esc = (c) => c.replace(/([^a-zA-Z0-9_-])/g, '\\$1')

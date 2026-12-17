@@ -5,3 +5,16 @@ export function headingsOf(html: string): Array<{ id: string; title: string }> {
     title: m[2].replace(/<[^>]*>/g, '').replace(/&amp;/g, '&').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"'),
   }))
 }
+
+// Root-relative internal links from the generator get the language and base path.
+export function localize(html: string, lang: string, base: string): string {
+  return html.replace(/<a data-internal href="\//g, `<a href="${base}/${lang}/`)
+}
+
+export function slugify(text: string, taken: Set<string>): string {
+  const root = text.toLowerCase().replace(/\W+/g, '-').replace(/^-|-$/g, '') || 'entry'
+  let id = root
+  for (let n = 2; taken.has(id); n++) id = `${root}-${n}`
+  taken.add(id)
+  return id
+}

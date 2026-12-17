@@ -332,8 +332,8 @@ const startIt = mdToHtml(read(join(wiki, 'content/it/start.md')), 0)
 
 // ---------- resources: FAQ, troubleshooting (curated), changelog (the repo's CHANGELOG.md) ----------
 const resources = {
-  faq: { html: mdToHtml(read(join(wiki, 'content/en/faq.md')), 0) },
-  troubleshooting: { html: mdToHtml(read(join(wiki, 'content/en/troubleshooting.md')), 0) },
+  faq: { html: mdToHtml(read(join(wiki, 'content/en/faq.md')), 0), edit: 'wiki/content/en/faq.md', updated: gitDate(repo, 'wiki/content/en/faq.md') },
+  troubleshooting: { html: mdToHtml(read(join(wiki, 'content/en/troubleshooting.md')), 0), edit: 'wiki/content/en/troubleshooting.md', updated: gitDate(repo, 'wiki/content/en/troubleshooting.md') },
   // One entry per `## ` heading, file order (newest first). The source has no dates.
   changelog: read(join(repo, 'CHANGELOG.md'))
     .split(/^## /m)

@@ -1,14 +1,9 @@
-import { useState, type ReactNode } from 'react'
+import { useState } from 'react'
 import { basePath } from '../lib/data'
 import { t, type Lang } from '../lib/i18n'
 
 export function Ast() {
   return <span className="text-vivid-once">*</span>
-}
-
-// Removed in Task 10 with the last legacy routes.
-export function Margin({ children }: { children?: ReactNode }) {
-  return <aside>{children}</aside>
 }
 
 export function Install({ command, lang }: { command: string; lang: Lang }) {

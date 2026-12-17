@@ -135,6 +135,7 @@ const allowed = (rel) =>
   rel === 'redirects.json' ||
   /^(en|it)\/plugins\/leo-[a-z-]+\/index\.html$/.test(rel) ||
   /^(en|it)\/(index\.html|start\/index\.html)$/.test(rel) ||
+  /^(en|it)\/resources\/(faq|troubleshooting|changelog)\/index\.html$/.test(rel) || // rename history is the content
   /^assets\/.*\.js$/.test(rel) // bundle carries oldPluginRenames + shim + migration copy
 const leoBad = leoFiles.map((f) => f.replace(dist + '/', '')).filter((r) => !allowed(r))
 check('leo- only in motivated exceptions', leoBad.length === 0,
@@ -264,6 +265,40 @@ for (const [q, expected] of samples) {
   check('home lists every job', jobs !== '' && missingJobs.length === 0, missingJobs.join(', '))
   check('home has the three paths (Start, Browse by job, Plugins)', ['/en/start/', '#jobs', '/en/plugins/'].every((x) => homeHtml.includes(`href="${base}${x}"`) || homeHtml.includes(`href="${x}"`)))
   check('start page is a Get started page', readFileSync(join(dist, base ? base.slice(1) : '', 'en/start/index.html'), 'utf8').includes('Get started'))
+}
+
+// --- concepts, reference index and resources ---
+{
+  const root = join(dist, base ? base.slice(1) : '')
+  const page = (rel) => (existsSync(join(root, rel, 'index.html')) ? readFileSync(join(root, rel, 'index.html'), 'utf8') : '')
+  const missingRes = []
+  for (const lang of ['en', 'it'])
+    for (const r of ['faq', 'troubleshooting', 'changelog']) {
+      const html = page(`${lang}/resources/${r}`)
+      if (!html.includes('id="page-title"') || html.includes('>' + r + '</h1>')) missingRes.push(`${lang}/${r}`)
+    }
+  check('resources pages exist for en and it (real content, not placeholders)', missingRes.length === 0, missingRes.join(', '))
+  const itBad = ['faq', 'troubleshooting', 'changelog'].filter((r) => !page(`it/resources/${r}`).includes('non ancora tradotto'))
+  check('it resources pages carry the Italian fallback note', itBad.length === 0, itBad.join(', '))
+  const withMarginalia = files.filter((f) => f.endsWith('.html') && readFileSync(f, 'utf8').includes('Marginalia')).map((f) => f.replace(dist, ''))
+  check('no built page contains "Marginalia"', withMarginalia.length === 0, withMarginalia.slice(0, 3).join(', '))
+  const noChip = data.concepts.filter((c) => !page(`en/concepts/${c.slug}`).includes('>Concept</span>')).map((c) => c.slug)
+  check('every concept page has the Concept chip', noChip.length === 0, noChip.join(', '))
+  const faq = page('en/resources/faq')
+  check('FAQ page keeps its six questions', (faq.match(/<h2 id="/g) || []).length >= 6)
+  check('changelog page shows no last-updated line', !page('en/resources/changelog').includes('Last updated:'))
+}
+
+// --- every class used in src exists in the built CSS (no silent unstyled elements) ---
+{
+  const { execFileSync } = await import('node:child_process')
+  let out = ''
+  try {
+    out = execFileSync('node', [join(here, 'class-check.mjs'), process.argv[2] || 'dist/client'], { cwd: wiki, encoding: 'utf8' }).trim()
+  } catch (e) {
+    out = `class-check failed: ${e.message}`
+  }
+  check('every className in src resolves to built CSS', out === '', out.split('\n').slice(0, 5).join(' | '))
 }
 
 console.log(failures ? `\n${failures} FAILURE(S)` : '\nall checks passed')

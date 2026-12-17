@@ -1,8 +1,10 @@
 import { createFileRoute, notFound } from '@tanstack/react-router'
 import { useMemo, useState } from 'react'
-import { Margin, SkillRow } from '../../../components/ui'
+import { DocsPage } from '../../../components/docs/DocsPage'
+import { SkillRow } from '../../../components/ui'
 import { counts, plugins, skills } from '../../../lib/data'
 import { isLang, t, type Lang } from '../../../lib/i18n'
+import { toolkitSidebar } from '../../../lib/model'
 // @ts-ignore plain-JS module shared with scripts/verify.mjs
 import { searchEntries } from '../../../lib/search.js'
 
@@ -11,7 +13,7 @@ export const Route = createFileRoute('/$lang/skills/')({
     if (!isLang(params.lang)) throw notFound()
     return { lang: params.lang as Lang }
   },
-  head: () => ({ meta: [{ title: '02 Skills — 96 Toolkit*' }] }),
+  head: () => ({ meta: [{ title: 'Skills — 96 Toolkit*' }] }),
   component: SkillsIndex,
 })
 
@@ -19,83 +21,48 @@ function SkillsIndex() {
   const { lang } = Route.useLoaderData()
   const s = t(lang)
   const [q, setQ] = useState('')
-  const [plugin, setPlugin] = useState('all')
   const entries = useMemo(
-    () =>
-      skills.map((sk) => ({
-        ...sk,
-        type: 'skill',
-        title: sk.name,
-        text: `${sk.description} ${sk.intents.join(' ')}`,
-        path: `plugins/${sk.plugin}/skills/${sk.name}/`,
-      })),
+    () => skills.map((sk) => ({ ...sk, type: 'skill', title: sk.name, text: `${sk.description} ${sk.intents.join(' ')}` })),
     [],
   )
-  const byPlugin = plugin === 'all' ? entries : entries.filter((e) => e.plugin === plugin)
-  const shown = q ? searchEntries(byPlugin, q, byPlugin.length) : byPlugin
-  const withSkills = plugins.filter((p) => p.skillCount > 0)
+  const shown: any[] = q.trim() ? searchEntries(entries, q, entries.length) : entries
+  const withSkills = plugins.filter((p) => shown.some((e) => e.plugin === p.name))
   return (
-    <div className="page">
-      <Margin>
-        <div>
-          <span className="k">{counts.publicSkills}</span> {s.publicSkills}
-        </div>
-        <div>
-          <span className="k">{counts.indexSkills}</span> index
-        </div>
-        <div>
-          − <span className="k">{counts.soulSkills}</span> souls
-        </div>
-        <br />
-        <div>02 / 05</div>
-      </Margin>
-      <section>
-        <p className="crumb">02 {s.skills}</p>
-        <h1>{s.skills}</h1>
-        {lang === 'it' ? <p className="note">{s.dataInEnglish}</p> : null}
+    <DocsPage
+      lang={lang}
+      sidebar={toolkitSidebar()}
+      href="skills/"
+      crumbs={[{ title: s.navReference }, { title: s.allSkills }]}
+      type={s.typeReference}
+      where={[[s.whereLabelSection, s.navReference], [s.whereLabelType, s.typeReference]]}
+      title={s.allSkills}
+      tracked={false}
+      headings={plugins.filter((p) => p.skillCount > 0).map((p) => ({ id: p.name, title: p.displayName }))}
+    >
+      <p className="font-mono text-13 text-text-secondary">{counts.publicSkills} {s.publicSkills}</p>
+      {lang === 'it' ? <p className="font-mono text-13 text-text-secondary">{s.dataInEnglish}</p> : null}
+      <label className="flex flex-col gap-8">
+        <span className="font-mono text-13 text-text-secondary">{s.filterSkills}</span>
         <input
-          className="search"
           type="search"
           value={q}
           onChange={(e) => setQ(e.target.value)}
           placeholder={s.searchSkills}
-          aria-label={s.searchSkills}
+          className="min-h-44 w-full max-w-measure rounded-2 border border-border-subtle bg-surface-page px-12 font-mono text-16 text-text-primary"
         />
-        <div className="filters">
-          <button
-            type="button"
-            className={plugin === 'all' ? 'on' : ''}
-            aria-pressed={plugin === 'all'}
-            onClick={() => setPlugin('all')}
-          >
-            {s.all}
-          </button>
-          {withSkills.map((p) => (
-            <button
-              key={p.name}
-              type="button"
-              className={plugin === p.name ? 'on' : ''}
-              aria-pressed={plugin === p.name}
-              onClick={() => setPlugin(p.name)}
-            >
-              {p.name}
-            </button>
-          ))}
-        </div>
-        <p className="note" aria-live="polite">
-          {shown.length} {s.of} {counts.publicSkills}
-        </p>
-        <ol className="index">
-          {shown.map((sk: any, i: number) => (
-            <SkillRow
-              key={sk.name}
-              lang={lang}
-              skill={sk}
-              n={String(i + 1).padStart(3, '0')}
-            />
-          ))}
-        </ol>
-      </section>
-    </div>
+      </label>
+      <p aria-live="polite" className="font-mono text-13 text-text-secondary">{shown.length} {s.results}</p>
+      {shown.length === 0 ? <p className="text-text-secondary">{s.noMatches}</p> : null}
+      {withSkills.map((p) => (
+        <section key={p.name} className="flex flex-col gap-8">
+          <h2 id={p.name} className="scroll-mt-header font-mono text-14 font-normal uppercase tracking-120 text-text-secondary">{p.displayName}</h2>
+          <ul>
+            {shown.filter((e) => e.plugin === p.name).map((sk) => (
+              <SkillRow key={sk.name} lang={lang} skill={sk} />
+            ))}
+          </ul>
+        </section>
+      ))}
+    </DocsPage>
   )
 }
