@@ -11,7 +11,7 @@ Plugins are named for what they do and hold their whole slice (commands, agents,
 ## Unreleased: decision sheets get a general note and a local database
 
 - `decision-artifact`: a «Note» tab (one general note, document `notes/general`) next to the decision cards; answers and notes are stored in the artifact database on the host and on disk locally, with one page code path (`openDb()`).
-- `adapters-local-artifact`: new `scripts/local-db-server.py` (stdlib, 127.0.0.1 only, `X-Local-Db` header, Host check, documents as `<slug>/db/<collection>/<id>.json`) and `references/local-db-shim.js`; operations `db-open`, `db-read`, `db-write`. `port-artifact` gains `db-open` and `db-read`; `adapters-claude-artifact` maps them to `declare_capabilities`, `db_list` and `db_get`. New test case `42-local-db-server.sh`.
+- `artifact-local`: new `scripts/local-db-server.py` (stdlib, 127.0.0.1 only, `X-Local-Db` header, Host check, documents as `<slug>/db/<collection>/<id>.json`) and `references/local-db-shim.js`; operations `db-open`, `db-read`, `db-write`. `artifact-port` gains `db-open` and `db-read`; `artifact-claude` maps them to `declare_capabilities`, `db_list` and `db_get`. New test case `42-local-db-server.sh`.
 
 ## Unreleased: decision artifact is a plan page in the repo's design system
 
@@ -19,11 +19,11 @@ Plugins are named for what they do and hold their whole slice (commands, agents,
 
 ## Unreleased: PostHog adapter uses the real CLI, `hog`
 
-- `adapters-posthog` named a `posthog` npm package that is unpublished (E404) and commands (`posthog events query`, `feature-flags set`) that no PostHog CLI has. It now binds to PostHog's official `hog` (HogQL through `hog query run`, the rest through `hog api call <tool>`), with the sign-in options and the deprecated `posthog-cli` migration. `capture-event` is marked unsupported by the CLI. Checked on `hog` 1.3.3; no calls were made against a project (not logged in).
+- `analytics-posthog` named a `posthog` npm package that is unpublished (E404) and commands (`posthog events query`, `feature-flags set`) that no PostHog CLI has. It now binds to PostHog's official `hog` (HogQL through `hog query run`, the rest through `hog api call <tool>`), with the sign-in options and the deprecated `posthog-cli` migration. `capture-event` is marked unsupported by the CLI. Checked on `hog` 1.3.3; no calls were made against a project (not logged in).
 
 ## Unreleased: artifact adapter and port match the real tools
 
-- `adapters-claude-artifact` and `port-artifact` now name the tools as a real session shows them (`mcp__claude-artifacts__publish_files`, `publish_version`, `edit_version`, `get_artifact`, `read_artifact`, `list_artifacts`, `list_files`, comment and db tools), the publish result fields (`slug`, `version`, `url`, `read`), the conflict and `shared_live` rules, and the `CLAUDE_CODE_ARTIFACT` flag behind a missing host. Say "created" or "updated", never "published".
+- `artifact-claude` and `artifact-port` now name the tools as a real session shows them (`mcp__claude-artifacts__publish_files`, `publish_version`, `edit_version`, `get_artifact`, `read_artifact`, `list_artifacts`, `list_files`, comment and db tools), the publish result fields (`slug`, `version`, `url`, `read`), the conflict and `shared_live` rules, and the `CLAUDE_CODE_ARTIFACT` flag behind a missing host. Say "created" or "updated", never "published".
 
 ## Unreleased: setup turns on the artifact tools
 
@@ -31,7 +31,7 @@ Plugins are named for what they do and hold their whole slice (commands, agents,
 
 ## Unreleased: artifact port with a hosted and a local adapter
 
-- New port `port-artifact` (publish-new, update, read, find-mine) behind the `artifact-publishing` alias, chosen by the repo's `Artifacts` key (`Claude artifact` or `Local file`; folder in `Artifacts folder`). New adapter `adapters-local-artifact` writes the page to disk; `adapters-claude-artifact` and the port fall back to it when the hosted host is not connected.
+- New port `artifact-port` (publish-new, update, read, find-mine) behind the `artifact-publishing` alias, chosen by the repo's `Artifacts` key (`Claude artifact` or `Local file`; folder in `Artifacts folder`). New adapter `artifact-local` writes the page to disk; `artifact-claude` and the port fall back to it when the hosted host is not connected.
 - `use-case-triage-inbox` publishes its "Decisions for you" page through the port and reports the local path when the host is unavailable. `manager-entry` preloads the port and both adapters.
 
 ## Unreleased: dropped the old brand prefix from skills, agents and scripts

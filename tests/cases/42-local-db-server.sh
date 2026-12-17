@@ -1,6 +1,6 @@
 # sourced by tests/run.sh; uses its helpers and variables
 echo "== local artifact database"
-LDB="$SRC/plugins/adapters/skills/adapters-local-artifact/scripts/local-db-server.py"
+LDB="$SRC/plugins/integrations/skills/artifact-local/scripts/local-db-server.py"
 LROOT="$WORK/local-artifacts"; rm -rf "$LROOT"; mkdir -p "$LROOT/plan"; echo '<!doctype html><title>t</title>' > "$LROOT/plan/index.html"
 LOUT="$WORK/local-db.out"; python3 "$LDB" --root "$LROOT" > "$LOUT" 2>&1 & LPID=$!
 for _ in 1 2 3 4 5 6 7 8 9 10; do grep -q '^http://127.0.0.1:' "$LOUT" 2>/dev/null && break; sleep 0.3; done

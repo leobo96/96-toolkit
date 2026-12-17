@@ -10,36 +10,36 @@ capabilities:
       type: string
       description: Result of the skill execution
   preconditions:
-    - skill: adapters-intercom
-      reason: References adapters-intercom in skill body
-    - skill: adapters-vocabulary
-      reason: References adapters-vocabulary in skill body
-    - skill: adapters-launchdarkly
-      reason: References adapters-launchdarkly in skill body
-    - skill: port-vocabulary
-      reason: References port-vocabulary in skill body
-    - skill: adapters-sentry
-      reason: References adapters-sentry in skill body
+    - skill: support-inbox-intercom
+      reason: References support-inbox-intercom in skill body
+    - skill: vocabulary-adapters
+      reason: References vocabulary-adapters in skill body
+    - skill: feature-flags-launchdarkly
+      reason: References feature-flags-launchdarkly in skill body
+    - skill: vocabulary-port
+      reason: References vocabulary-port in skill body
+    - skill: error-monitor-sentry
+      reason: References error-monitor-sentry in skill body
     - skill: use-case-add-content
       reason: References use-case-add-content in skill body
     - skill: use-case-create-feature
       reason: References use-case-create-feature in skill body
-    - skill: port-error-monitor
-      reason: References port-error-monitor in skill body
+    - skill: error-monitor-port
+      reason: References error-monitor-port in skill body
     - skill: use-case-docs-consistency-audit
       reason: References use-case-docs-consistency-audit in skill body
-    - skill: adapters-linear
-      reason: References adapters-linear in skill body
+    - skill: tracker-linear
+      reason: References tracker-linear in skill body
     - skill: use-case-write-docs
       reason: References use-case-write-docs in skill body
-    - skill: port-support-inbox
-      reason: References port-support-inbox in skill body
-    - skill: port-artifact
-      reason: References port-artifact in skill body
-    - skill: adapters-claude-artifact
-      reason: References adapters-claude-artifact in skill body
-    - skill: adapters-local-artifact
-      reason: References adapters-local-artifact in skill body
+    - skill: support-inbox-port
+      reason: References support-inbox-port in skill body
+    - skill: artifact-port
+      reason: References artifact-port in skill body
+    - skill: artifact-claude
+      reason: References artifact-claude in skill body
+    - skill: artifact-local
+      reason: References artifact-local in skill body
     - skill: use-case-bugfix
       reason: References use-case-bugfix in skill body
     - skill: use-case-refresh-ui
@@ -48,20 +48,20 @@ capabilities:
       reason: References use-case-umbrella-pr-ship in skill body
     - skill: use-case-refactor
       reason: References use-case-refactor in skill body
-    - skill: adapters-slack
-      reason: References adapters-slack in skill body
-    - skill: adapters-airtable
-      reason: References adapters-airtable in skill body
-    - skill: adapters-posthog
-      reason: References adapters-posthog in skill body
-    - skill: port-tracker
-      reason: References port-tracker in skill body
-    - skill: port-library-docs
-      reason: References port-library-docs in skill body
+    - skill: chat-slack
+      reason: References chat-slack in skill body
+    - skill: tables-airtable
+      reason: References tables-airtable in skill body
+    - skill: analytics-posthog
+      reason: References analytics-posthog in skill body
+    - skill: tracker-port
+      reason: References tracker-port in skill body
+    - skill: library-docs-port
+      reason: References library-docs-port in skill body
     - skill: use-case-designer-quality-review
       reason: References use-case-designer-quality-review in skill body
-    - skill: port-analytics
-      reason: References port-analytics in skill body
+    - skill: analytics-port
+      reason: References analytics-port in skill body
   effects:
     - asks_user: false
       writes_outside: false
@@ -83,13 +83,13 @@ Full session entry and routing: holds the session tools and permissions, sizes a
 
 Impersonating this role loads these skills:
 
-- `port-tracker` — issue tracker port (read/write issues, comments, projects, teams, statuses, labels)
-- `port-support-inbox` — support inbox port (conversations, help-center articles)
-- `port-artifact` — artifact port (publish, update, read, find an HTML page; hosted or local)
-- `port-error-monitor` — error monitor port (grouped issues, events, resources)
-- `port-library-docs` — library documentation port (Context7 ctx7 CLI)
-- `port-vocabulary` — repo vocabulary port (Base branch, Tracker, Typecheck command)
-- `port-analytics` — product analytics port (events, funnels, feature flags, insights)
+- `tracker-port` — issue tracker port (read/write issues, comments, projects, teams, statuses, labels)
+- `support-inbox-port` — support inbox port (conversations, help-center articles)
+- `artifact-port` — artifact port (publish, update, read, find an HTML page; hosted or local)
+- `error-monitor-port` — error monitor port (grouped issues, events, resources)
+- `library-docs-port` — library documentation port (Context7 ctx7 CLI)
+- `vocabulary-port` — repo vocabulary port (Base branch, Tracker, Typecheck command)
+- `analytics-port` — product analytics port (events, funnels, feature flags, insights)
 - `use-case-add-content` — route add-content requests
 - `use-case-bugfix` — route bugfix requests
 - `use-case-create-feature` — route create-feature requests
@@ -99,19 +99,19 @@ Impersonating this role loads these skills:
 - `use-case-refresh-ui` — route refresh-ui requests
 - `use-case-umbrella-pr-ship` — route umbrella PR ship requests
 - `use-case-write-docs` — route write-docs requests
-- `adapters-vocabulary` — adapter vocabulary (Linear project key, Sentry org slug, Intercom workspace id)
+- `vocabulary-adapters` — adapter vocabulary (Linear project key, Sentry org slug, Intercom workspace id)
 
 Additional lane skills (adapter skills for outside systems):
 
-- `adapters-airtable` — Airtable adapter
-- `adapters-intercom` — Intercom adapter
-- `adapters-claude-artifact` — Claude artifact adapter (hosted pages)
-- `adapters-local-artifact` — local file adapter (fallback when the host is not connected)
-- `adapters-launchdarkly` — LaunchDarkly adapter
-- `adapters-linear` — Linear adapter
-- `adapters-posthog` — PostHog adapter
-- `adapters-sentry` — Sentry adapter
-- `adapters-slack` — Slack adapter
+- `tables-airtable` — Airtable adapter
+- `support-inbox-intercom` — Intercom adapter
+- `artifact-claude` — Claude artifact adapter (hosted pages)
+- `artifact-local` — local file adapter (fallback when the host is not connected)
+- `feature-flags-launchdarkly` — LaunchDarkly adapter
+- `tracker-linear` — Linear adapter
+- `analytics-posthog` — PostHog adapter
+- `error-monitor-sentry` — Sentry adapter
+- `chat-slack` — Slack adapter
 
 ## Rules
 

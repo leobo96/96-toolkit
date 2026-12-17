@@ -1,6 +1,6 @@
 # integrations (1.0.0)
 
-Integrations slice: how the entry shell reaches outside systems. Each capability is a vendor-neutral contract (`<capability>-port`) with its adapters beside it (`<capability>-<host>`). Roles return outside_requests; only the entry shell calls these.
+Integrations slice: how the entry shell reaches outside systems. Each capability is a vendor-neutral contract (tracker-port, error-monitor-port, support-inbox-port, analytics-port, artifact-port, library-docs-port, vocabulary-port) with its adapters beside it (tracker-linear, error-monitor-sentry, support-inbox-intercom, analytics-posthog, artifact-claude, artifact-local, feature-flags-launchdarkly, tables-airtable, chat-slack). Roles return outside_requests; only the entry shell calls these.
 
 Source: `./plugins/integrations`
 

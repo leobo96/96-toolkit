@@ -1,5 +1,5 @@
 ---
-name: adapters-claude-artifact
+name: artifact-claude
 description: Use when a skill has a finished HTML page (a plan, a report) and must publish it as a Claude artifact, update one it published before, or read one back, without naming the tool: the operations, their order and the limits.
 user-invocable: false
 capabilities:
@@ -46,7 +46,7 @@ Binds "publish this HTML page" to the artifacts server of the harness. No CLI co
 A publish returns `slug`, `version`, `url`, `read` (who can see it; `owner` when new) and `title`. Echo `version` as the next `base_version`; a mismatch is a conflict: read again, redo the change, retry.
 
 ## Mechanics
-- **Tools missing:** `ToolSearch` finds nothing named `artifact`, or the process has `CLAUDE_CODE_ARTIFACT=0` (a launcher can export it). Do not retry in a loop and do not invent names: say the host is unavailable, name the flag (`env.CLAUDE_CODE_ARTIFACT` is `"1"` in `~/.claude/settings.json`, which `scripts/setup/install-settings.py` writes; it applies once the settings reload) and hand the page to `adapters-local-artifact` in the same run. After the settings edit the tools can appear in the same session; check again before giving up.
+- **Tools missing:** `ToolSearch` finds nothing named `artifact`, or the process has `CLAUDE_CODE_ARTIFACT=0` (a launcher can export it). Do not retry in a loop and do not invent names: say the host is unavailable, name the flag (`env.CLAUDE_CODE_ARTIFACT` is `"1"` in `~/.claude/settings.json`, which `scripts/setup/install-settings.py` writes; it applies once the settings reload) and hand the page to `artifact-local` in the same run. After the settings edit the tools can appear in the same session; check again before giving up.
 - Call `guide` (topic `pages`) once per session before the first publish, and `guide` with `intent: other` before a new page; follow the page rules.
 - The page is one self-contained `index.html`: inline CSS and scripts; remote images and other hosts are blocked, fonts and libraries only from the hosts the guide lists. Read a file you did not write before publishing it.
 - A new page needs `<meta name="claude:search" content="...">` right after `<title>` (two to four plain sentences, under 600 characters, no names or saved data); `render_plan_html.py` writes it. Add it to any other page, and keep it right on every later edit.
