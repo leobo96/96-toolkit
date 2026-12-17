@@ -74,6 +74,7 @@ export function Palette({ lang }: { lang: Lang }) {
           role="combobox"
           aria-expanded={hits.length > 0}
           aria-controls="palette-results"
+          aria-activedescendant={hits.length > 0 ? `palette-opt-${active}` : undefined}
           aria-label={s.paletteLabel}
           placeholder={s.palettePlaceholder}
           value={q}
@@ -97,7 +98,7 @@ export function Palette({ lang }: { lang: Lang }) {
         />
         <ul id="palette-results" role="listbox" aria-label={s.paletteLabel} className="flex flex-col">
           {hits.map((h, i) => (
-            <li key={`${h.type}-${h.name}`} role="option" aria-selected={i === active}>
+            <li key={`${h.type}-${h.name}`} id={`palette-opt-${i}`} role="option" aria-selected={i === active}>
               <a
                 tabIndex={-1}
                 href={href(h)}

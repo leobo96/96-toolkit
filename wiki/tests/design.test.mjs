@@ -39,3 +39,16 @@ test('no colour or px literal in src outside styles.css', () => {
   }
   assert.deepEqual(bad, [])
 })
+
+test('palette announces the active result to screen readers', () => {
+  const src = readFileSync(join(root, 'src/components/shell/Palette.tsx'), 'utf8')
+  assert.match(src, /aria-activedescendant/)
+  assert.match(src, /id=\{`palette-opt-\$\{i\}`\}\s+role="option"/)
+})
+
+test('phones get the primary nav and the theme control in a second header row', () => {
+  const src = readFileSync(join(root, 'src/components/shell/Header.tsx'), 'utf8')
+  assert.match(src, /phone:hidden/)
+  assert.equal((src.match(/<ThemeSelect/g) || []).length, 2)
+  assert.equal((src.match(/<NavLinks/g) || []).length, 2)
+})

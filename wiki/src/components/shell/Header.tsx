@@ -13,6 +13,24 @@ const NAV = [
   ['resources/faq', 'navResources'],
 ] as const
 
+function NavLinks({ lang, current, s }: { lang: Lang; current: (key: string) => boolean; s: ReturnType<typeof t> }) {
+  return (
+    <>
+      {NAV.map(([key, label]) => (
+        <Link
+          key={key}
+          to={`/$lang/${key}` as any}
+          params={{ lang } as any}
+          aria-current={current(key) ? 'page' : undefined}
+          className={`flex min-h-44 items-center px-8 no-underline ${current(key) ? 'text-text-primary underline decoration-2 underline-offset-4' : 'text-text-secondary'}`}
+        >
+          {s[label]}
+        </Link>
+      ))}
+    </>
+  )
+}
+
 // seg: the current path split on "/", language first.
 export function Header({ lang, seg }: { lang: Lang; seg: string[] }) {
   const s = t(lang)
@@ -22,6 +40,7 @@ export function Header({ lang, seg }: { lang: Lang; seg: string[] }) {
   const otherHref = `${basePath()}/${otherLang}/${rest}${rest ? '/' : ''}`
   const current = (key: string) => section === key.split('/')[0] || (key === 'skills' && section === 'agents')
   return (
+    <>
     <header className="h-header sticky top-0 z-40 flex items-center gap-24 border-b border-border-subtle bg-surface-page px-16">
       <Link
         to="/$lang"
@@ -32,17 +51,7 @@ export function Header({ lang, seg }: { lang: Lang; seg: string[] }) {
         96 Toolkit<Ast />
       </Link>
       <nav aria-label={s.primaryNav} className="hidden items-center gap-4 font-mono text-14 phone:flex">
-        {NAV.map(([key, label]) => (
-          <Link
-            key={key}
-            to={`/$lang/${key}` as any}
-            params={{ lang } as any}
-            aria-current={current(key) ? 'page' : undefined}
-            className={`flex min-h-44 items-center px-8 no-underline ${current(key) ? 'text-text-primary underline decoration-2 underline-offset-4' : 'text-text-secondary'}`}
-          >
-            {s[label]}
-          </Link>
-        ))}
+        <NavLinks lang={lang} current={current} s={s} />
       </nav>
       <div className="ml-auto flex items-center gap-12">
         <button
@@ -67,5 +76,12 @@ export function Header({ lang, seg }: { lang: Lang; seg: string[] }) {
         </a>
       </div>
     </header>
+      <div className="flex items-center gap-8 overflow-x-auto border-b border-border-subtle bg-surface-page px-16 font-mono text-14 phone:hidden">
+        <nav aria-label={s.primaryNav} className="flex items-center gap-4">
+          <NavLinks lang={lang} current={current} s={s} />
+        </nav>
+        <ThemeSelect lang={lang} />
+      </div>
+    </>
   )
 }

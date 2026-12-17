@@ -206,6 +206,13 @@ for (const [q, expected] of samples) {
     if (!firstLink || firstLink[1] !== '#main' || mains !== 1 || h1s !== 1)
       bad.push(`${f.replace(dist, '')} (first link ${firstLink?.[1]}, main ${mains}, h1 ${h1s})`)
   }
+  const dupIds = []
+  for (const f of htmlFiles) {
+    const ids = [...readFileSync(f, 'utf8').matchAll(/\sid="([^"]+)"/g)].map((m) => m[1])
+    const dup = ids.filter((x, i) => ids.indexOf(x) !== i)
+    if (dup.length) dupIds.push(`${f.replace(dist, '')}: ${[...new Set(dup)].join(',')}`)
+  }
+  check('no duplicate element ids on any page', dupIds.length === 0, `${dupIds.length} pages: ${dupIds.slice(0, 3).join('; ')}`)
   check('every page: skip link first, exactly one main and one h1', bad.length === 0,
     `${htmlFiles.length - bad.length}/${htmlFiles.length}${bad.length ? ' bad: ' + bad.slice(0, 3).join('; ') : ''}`)
 }

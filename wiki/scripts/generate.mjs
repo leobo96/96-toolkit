@@ -54,12 +54,12 @@ function inline(s) {
     .replace(/\[([^\]]+)\]\((\/[^)\s]*)\)/g, '<a data-internal href="$2">$1</a>')
     .replace(/\[([^\]]+)\]\([^)\s]+\)/g, '$1')
 }
-function mdToHtml(md, headingOffset = 1) {
+function mdToHtml(md, headingOffset = 1, idPrefix = '') {
   const seenIds = new Set()
   const slug = (text) => {
     const base = text.toLowerCase().replace(/<[^>]*>/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'section'
-    let id = base
-    for (let n = 2; seenIds.has(id); n++) id = `${base}-${n}`
+    let id = idPrefix + base
+    for (let n = 2; seenIds.has(id); n++) id = `${idPrefix}${base}-${n}`
     seenIds.add(id)
     return id
   }
@@ -194,7 +194,7 @@ function skillRecord(s) {
     updated: gitDate(repo, s.path),
     edit: s.path,
     intents: intents.get(s.name) || [],
-    _bodyHtml: mdToHtml(body),
+    _bodyHtml: mdToHtml(body, 1, `${s.name}--`),
   }
 }
 const skills = publicSkills.map(skillRecord).sort((a, b) => a.name.localeCompare(b.name))
