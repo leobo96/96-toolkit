@@ -203,7 +203,7 @@ for (const [q, expected] of samples) {
     const firstLink = html.match(/<a\b[^>]*href="([^"]*)"/)
     const mains = (html.match(/<main\b/g) || []).length
     const h1s = (html.match(/<h1\b/g) || []).length
-    if (!firstLink || firstLink[1] !== '#main' || mains !== 1 || h1s !== 1)
+    if (!firstLink || firstLink[1] !== '#page-title' || mains !== 1 || h1s !== 1)
       bad.push(`${f.replace(dist, '')} (first link ${firstLink?.[1]}, main ${mains}, h1 ${h1s})`)
   }
   const dupIds = []

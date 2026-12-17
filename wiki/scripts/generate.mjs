@@ -293,7 +293,12 @@ plugins.forEach((p, i) => (p.n = String(i + 1).padStart(2, '0')))
 // ---------- sections, purpose groups, jobs (curated in content/en/sections.json) ----------
 const curated = readJson(join(wiki, 'content/en/sections.json'))
 const groupOf = {}
-for (const g of curated.groups) for (const pn of g.plugins) groupOf[pn] = g.id
+for (const g of curated.groups)
+  for (const pn of g.plugins) {
+    if (!plugins.some((p) => p.name === pn)) throw new Error(`group ${g.id} names unknown plugin ${pn}`)
+    if (groupOf[pn]) throw new Error(`plugin ${pn} is in two purpose groups`)
+    groupOf[pn] = g.id
+  }
 const conceptsByPlugin = {}
 for (const [slug, pn] of Object.entries(curated.conceptPlugin)) (conceptsByPlugin[pn] ||= []).push(slug)
 for (const p of plugins) {

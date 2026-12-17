@@ -15,7 +15,7 @@ export function Breadcrumb({ lang, crumbs }: { lang: Lang; crumbs: Crumb[] }) {
                 {c.title}
               </a>
             ) : (
-              <span aria-current="page">{c.title}</span>
+              <span aria-current={i === crumbs.length - 1 ? 'page' : undefined}>{c.title}</span>
             )}
             {i < crumbs.length - 1 ? <span aria-hidden="true">/</span> : null}
           </li>
