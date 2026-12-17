@@ -196,3 +196,15 @@ Every decision the autonomous run left for the person is published at the end of
 - **Link it** from the umbrella (one comment, "Decisioni per te", with the artifact link and the decision ids) and from the report. A run with no decision publishes nothing and says "no decisions".
 - **Self-check before the report:** the saved umbrella description has a `Decisioni per te` heading whose first line links the artifact (or gives the local path), the "Decisioni per te" comment exists, and every decision listed in the description has its box in the page (same ids, counted by a script over the description). No link or a count mismatch means the artifact was not published or not linked: do it in the same run, never report "decisions pending" without the link.
 - A decision applied later is one new run or session that reads the pasted block, makes the writes, and updates the row and the umbrella comment.
+
+## Clean umbrella at end
+
+Rewrite description to final state (3-line tl;dr, six inbox tables and the `rimandati` section with status emoji updated, delivered sub-issues with status, leftovers named as moved to triage, already covered, monitor issues proposed for resolve, pr that replaced another); replace progress comments with one final-state comment, delete stale ones only after content in final comment/issues;
+
+## Status emojis and rows (moved from SKILL.md)
+
+Status emoji: ⬜ todo, 🔄 in progress, ✅ done, ⏸️ postponed. Every ⏸️ row goes to its own collapsible section `Rimandati` (extra column `Inbox`), out of its inbox table; only the provider-pending section keeps its own ⏸️ rows. A Linear inbox item that needs an answer is ✅ once the reply is given.
+
+## Classes and outcomes
+
+Classes: regression, outdated, flaky, unclear, log-only, support-question. Outcomes: fix (names files + test layer), propose-resolve (log-only: proposal written, monitor not touched), quarantine (flaky), defer, answer customer, already fixed (names commit).
