@@ -7,11 +7,11 @@ User-invocable: false
 Allowed tools: 
 
 ## Source
-Location: `plugins/adapters/skills/artifact-local`
+Location: `plugins/integrations/skills/artifact-local`
 
 ## Capabilities
 
 See `SKILL.md` frontmatter `capabilities` block for inputs, outputs, preconditions, effects, and eval.
 
 ## References
-- [SKILL.md](plugins/adapters/skills/artifact-local/SKILL.md)
+- [SKILL.md](plugins/integrations/skills/artifact-local/SKILL.md)

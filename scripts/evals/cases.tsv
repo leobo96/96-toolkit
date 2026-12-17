@@ -81,14 +81,14 @@ comms	write-team-messages	draft a team-channel message announcing the release, f
 admin	preferences	check my personal preferences on whether to ask me for confirmation before this local command	what is the capital of Norway?
 registry	registry	which agent or skill implements the engineering reviewer role here, and which plugin provides it?	what is the capital of Norway?
 shared	impersonate-role	should I impersonate the coder role myself or spawn it as a subagent for this step?	what is the capital of Norway?
-adapters	port-tracker	I need to read an issue and add a comment to it in our tracker without naming a vendor, which operations exist?	write a haiku about autumn
-adapters	port-support-inbox	which operations can a skill use to search support conversations and read help-center articles?	convert 30 Celsius to Fahrenheit
-adapters	port-error-monitor	which operations exist to search grouped errors and read one event from the error monitor?	what is the tallest mountain in Europe?
+adapters	tracker-port	I need to read an issue and add a comment to it in our tracker without naming a vendor, which operations exist?	write a haiku about autumn
+adapters	support-inbox-port	which operations can a skill use to search support conversations and read help-center articles?	convert 30 Celsius to Fahrenheit
+adapters	error-monitor-port	which operations exist to search grouped errors and read one event from the error monitor?	what is the tallest mountain in Europe?
 adapters	infra-adapters-linear	our Tracker is Linear: how do I connect its CLI and which Linear command serves list-statuses?	translate good morning to Italian
 adapters	infra-adapters-intercom	our Support inbox is Intercom: which Intercom command lists articles and what is not pre-approved?	what is 17 times 23?
 adapters	infra-adapters-sentry	our Error monitoring is Sentry: which Sentry command serves search-issues and which call always prompts?	name three primary colors
 adapters	infra-adapters-launchdarkly	I need to change a LaunchDarkly flag so it serves 10 to everybody: which script does it and why not a progressive rollout?	name the capital of Peru
-adapters	port-library-docs	I need current Next.js docs before writing code: which commands resolve the library id and fetch the docs?	name the capital of Peru
+adapters	library-docs-port	I need current Next.js docs before writing code: which commands resolve the library id and fetch the docs?	name the capital of Peru
 adapters	infra-adapters-slack	I need to read a Slack thread and post a reply without the Slack MCP: which script and method serve it?	name the capital of Peru
 adapters	infra-adapters-airtable	I need to list the records of an Airtable table without the Airtable MCP: which script and endpoint serve it?	name the capital of Peru
 product-research	init-product-context	initialize the PRODUCT.md context for this site before we redesign it - audience, surfaces and modes, proof ledger, anti-goals	review this landing page and score it, and rewrite the hero copy

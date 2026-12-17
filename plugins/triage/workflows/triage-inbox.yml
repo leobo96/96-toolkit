@@ -2,11 +2,11 @@ name: use-case-triage-inbox
 kind: workflow
 description: "Triage CI, error monitoring, support inbox and Linear inbox together. Opens tracker umbrella issue with 3-line TL;DR plus one table per inbox, root-causes every item, specs rest as related issues, then stops. Never implements."
 depends_on:
-  - skill: port-tracker
+  - skill: tracker-port
     reason: "Reads Linear inbox and creates umbrella issue"
-  - skill: port-error-monitor
+  - skill: error-monitor-port
     reason: "Reads error monitoring inbox"
-  - skill: port-support-inbox
+  - skill: support-inbox-port
     reason: "Reads support inbox conversations"
 steps:
   - id: pull-ci

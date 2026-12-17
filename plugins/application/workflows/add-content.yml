@@ -2,7 +2,7 @@ name: use-case-add-content
 kind: workflow
 description: "Add a new page, post, or note to the personal site. Routes markdown-only content to librarian; design/coding work to product."
 depends_on:
-  - skill: port-vocabulary
+  - skill: vocabulary-port
     reason: "Reads repo vocabulary for base branch and content paths"
   - skill: copy-building
     reason: "Drafts content from brief and claim ledger"

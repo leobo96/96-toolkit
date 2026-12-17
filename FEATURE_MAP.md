@@ -21,7 +21,7 @@ Each entry is verified at its own commit. An entry whose paths changed since the
 - **Backend:** `plugins/management/skills/*` (4 skills).
 - **Specs:** `tests/cases/21-one-home-per-core-rule.sh`, `tests/cases/26-vocabulary.sh`.
 - **Terms:** vocabulary key: a named repo value such as Base branch.
-- **Entry points:** `plugins/template-agentic-manager-entry/skills/port-vocabulary/SKILL.md`, `plugins/adapters/skills/infra-adapters-vocabulary/SKILL.md`, `plugins/management/skills/agent-behavior-rules/SKILL.md`.
+- **Entry points:** `plugins/integrations/skills/vocabulary-port/SKILL.md`, `plugins/integrations/skills/vocabulary-adapters/SKILL.md`, `plugins/management/skills/agent-behavior-rules/SKILL.md`.
 - **Verified:** 61ff795d · 2026-12-08 · confidence medium
 
 ## Guard hooks

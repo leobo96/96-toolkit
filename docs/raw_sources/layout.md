@@ -41,7 +41,7 @@
 
 | Part | Role | Where |
 |---|---|---|
-| Vocabulary key | `Feature map` names the map file; fallback `FEATURE_MAP.md`, `n/a` means the repo has none | `port-vocabulary/references/concepts.md`, repo instructions file (`AGENTS.md`, else `CLAUDE.md`) `## Orchestrator` |
+| Vocabulary key | `Feature map` names the map file; fallback `FEATURE_MAP.md`, `n/a` means the repo has none | `vocabulary-port/references/concepts.md`, repo instructions file (`AGENTS.md`, else `CLAUDE.md`) `## Orchestrator` |
 | Setup (report only) | `scan` returns `featureMap` (`present` with entry count, `missing`, `n/a`); the TUI Apply screen shows it and points to the skill when missing. Setup never builds or edits the map | `scripts/setup/setup.py` (`feature_map_status`), `scripts/setup/README.md` |
 | Skill (rules and build) | When to read the map, how to update it when a PR adds, moves or removes a mapped path, how to build it | `plugins/common/skills/feature-map/` (`references/format.md`, `update.md`, `build.md`) |
 | Users | `manager-entry` reads it before planning and briefing and keeps it current; coders get the relevant entries in the brief and do not load the skill | `manager-entry` agent, briefs |

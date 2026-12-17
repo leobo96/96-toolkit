@@ -124,8 +124,8 @@ Rough order: preflight, then PR hygiene, then ship, with merge-gate and promote 
 ## Orchestration and plumbing (rarely invoked by a human)
 
 - Routing and ownership: `assign-issue`, `manager-entry-manager-onboard`, `routing`, `impersonate-role`, `shared-superpowers-stand-ins`, `agent-behavior-rules`, `preferences`.
-- Registry: `manager-entry`, `port-vocabulary` (in `ports`).
-- Adapters (tracker, error monitor, support inbox, library docs, and their Linear / Sentry / Intercom / LaunchDarkly / Slack / Airtable implementations): `port-tracker`, `-port-support-inbox`, `-port-error-monitor`, `-port-library-docs` in `ports`; `infra-adapters-linear`, `-intercom`, `-sentry`, `-launchdarkly`, `-slack`, `-airtable` in `adapters`.
+- Registry: `manager-entry`, `vocabulary-port` (in `ports`).
+- Adapters (tracker, error monitor, support inbox, library docs, and their Linear / Sentry / Intercom / LaunchDarkly / Slack / Airtable implementations): `tracker-port`, `-port-support-inbox`, `-port-error-monitor`, `-port-library-docs` in `ports`; `infra-adapters-linear`, `-intercom`, `-sentry`, `-launchdarkly`, `-slack`, `-airtable` in `adapters`.
 - One `-dependencies` skill per plugin (11): resolves "the `<alias>` dependency".
 
 ## Naming issues resolved (#179, 2026-12-10)

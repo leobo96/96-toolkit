@@ -12,9 +12,9 @@
 - Skill, agent, hook and script names carry no brand prefix: `<skill-name>`, not `<plugin-name>-<skill-name>`. The brand lives in the marketplace namespace (`96-toolkit`) and the plugin `displayName` labels. A command lives in the `commands/` folder of the plugin that owns the capability and may share a bare name with its skill (`auq`, `main`, `whats-next`, `curate-wiki`); the plugin namespace distinguishes them.
 - One skill per folder; plugin membership is declared by location, not by name prefix.
 - Plugin ids are descriptive, with the brand carried by the marketplace namespace and the `displayName` label (`qa@96-toolkit`, "96 QA"). Conceptually they still follow three layers:
-  - Domain plugins (`copywriting`, `dev-ex`, `documentation`, `engineering`, `management`, `platform`, `ports`, `product-research`, `qa`, `release`, `security`, `triage`, `ui-design`, `visual`) — core orchestratable skills, the atomic capabilities that use cases compose.
+  - Domain plugins (`copywriting`, `dev-ex`, `documentation`, `engineering`, `management`, `platform`, `integrations`, `product-research`, `qa`, `release`, `security`, `triage`, `ui-design`, `visual`) — core orchestratable skills, the atomic capabilities that use cases compose.
   - `application` — use-case workflows that orchestrate domain skills. All use-case skills are named `use-case-*` (e.g. `use-case-triage-inbox`, `use-case-prod-error-triage`).
-  - Infra plugins (`adapters`, `guard`, `souls`) — cross-repo adaptation plumbing. These adapt the repository to work in a different host repository (e.g. Plannix).
+  - Infra plugins (`guard`, `souls`) — cross-repo adaptation plumbing. These adapt the repository to work in a different host repository (e.g. Plannix).
 
 ## Agent naming and soul skills
 

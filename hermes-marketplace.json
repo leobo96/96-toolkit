@@ -13,11 +13,11 @@
       "displayName": "96 Guard"
     },
     {
-      "name": "ports",
-      "source": "./plugins/ports",
-      "description": "Port contracts for outside systems: tracker, support-inbox, error-monitor, library-docs, vocabulary, analytics. Defines vendor-neutral operations; the entry shell resolves each port through an adapter skill.",
+      "name": "integrations",
+      "source": "./plugins/integrations",
+      "description": "Integrations slice: how the entry shell reaches outside systems. Each capability is a vendor-neutral contract (tracker-port, error-monitor-port, support-inbox-port, analytics-port, artifact-port, library-docs-port, vocabulary-port) with its adapters beside it (tracker-linear, error-monitor-sentry, support-inbox-intercom, analytics-posthog, artifact-claude, artifact-local, feature-flags-launchdarkly, tables-airtable, chat-slack). Roles return outside_requests; only the entry shell calls these.",
       "version": "1.0.0",
-      "displayName": "96 Ports"
+      "displayName": "96 Integrations"
     },
     {
       "name": "application",
@@ -39,13 +39,6 @@
       "description": "Triage slice: the unresolved prod and non-prod error-monitoring issues, Dependabot PRs, PR review comments and the combined inbox, each ending in a verdict or a tracker issue. Includes the user-invoked triage commands.",
       "version": "1.0.0",
       "displayName": "96 Triage"
-    },
-    {
-      "name": "adapters",
-      "source": "./plugins/adapters",
-      "description": "Real adapter skills for outside systems: one adapter per product (Linear, Intercom, Sentry, LaunchDarkly, Slack, Airtable). Linked to management; management is the only caller.",
-      "version": "1.0.0",
-      "displayName": "96 Adapters"
     },
     {
       "name": "dev-ex",

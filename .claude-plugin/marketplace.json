@@ -5,11 +5,11 @@
   },
   "renames": {
     "leo-infra-guard": "guard",
-    "leo-infra-ports": "ports",
+    "leo-infra-ports": "integrations",
     "leo-application": "application",
     "leo-common": "management",
     "leo-infra-administration": "management",
-    "leo-infra-adapters": "adapters",
+    "leo-infra-adapters": "integrations",
     "leo-domain-dev-ex": "dev-ex",
     "leo-domain-engineering": "engineering",
     "leo-domain-copywriting": "copywriting",
@@ -24,6 +24,8 @@
     "leo-domain-ui-design": "ui-design",
     "leo-domain-product-research": "product-research",
     "admin": "management",
+    "ports": "integrations",
+    "adapters": "integrations",
     "common": "management",
     "product": "application"
   },
@@ -36,11 +38,11 @@
       "displayName": "96 Guard"
     },
     {
-      "name": "ports",
-      "source": "./plugins/ports",
-      "description": "Port contracts for outside systems: tracker, support-inbox, error-monitor, library-docs, vocabulary, analytics. Defines vendor-neutral operations; the entry shell resolves each port through an adapter skill.",
+      "name": "integrations",
+      "source": "./plugins/integrations",
+      "description": "Integrations slice: how the entry shell reaches outside systems. Each capability is a vendor-neutral contract (tracker-port, error-monitor-port, support-inbox-port, analytics-port, artifact-port, library-docs-port, vocabulary-port) with its adapters beside it (tracker-linear, error-monitor-sentry, support-inbox-intercom, analytics-posthog, artifact-claude, artifact-local, feature-flags-launchdarkly, tables-airtable, chat-slack). Roles return outside_requests; only the entry shell calls these.",
       "version": "1.0.0",
-      "displayName": "96 Ports"
+      "displayName": "96 Integrations"
     },
     {
       "name": "application",
@@ -62,13 +64,6 @@
       "description": "Triage slice: the unresolved prod and non-prod error-monitoring issues, Dependabot PRs, PR review comments and the combined inbox, each ending in a verdict or a tracker issue. Includes the user-invoked triage commands.",
       "version": "1.0.0",
       "displayName": "96 Triage"
-    },
-    {
-      "name": "adapters",
-      "source": "./plugins/adapters",
-      "description": "Adapter skills for outside systems, one per product: Linear, Intercom, Sentry, LaunchDarkly, Slack, Airtable, PostHog, Claude artifacts and the repo vocabulary. The entry shell calls them through ports; roles return outside_requests instead of naming a vendor.",
-      "version": "1.0.0",
-      "displayName": "96 Adapters"
     },
     {
       "name": "dev-ex",

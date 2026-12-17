@@ -73,19 +73,19 @@ Agents (preloaded skills per agent are in each plugin's `agents/` folder): `mana
 | `write-team-messages` | management | domain | Communication |
 | `create-slides-artifact` | documentation | domain | Communication |
 | `decision-artifact` | documentation | domain | Communication |
-| `port-tracker` | ports | domain | Adapters |
-| `port-artifact` | ports | domain | Adapters |
-| `port-support-inbox` | ports | domain | Adapters |
-| `port-error-monitor` | ports | domain | Adapters |
-| `port-library-docs` | ports | domain | Adapters |
-| `adapters-airtable` | adapters | infra | Adapters |
-| `adapters-intercom` | adapters | infra | Adapters |
-| `adapters-launchdarkly` | adapters | infra | Adapters |
-| `adapters-linear` | adapters | infra | Adapters |
-| `adapters-sentry` | adapters | infra | Adapters |
-| `adapters-slack` | adapters | infra | Adapters |
-| `adapters-posthog` | adapters | infra | Adapters |
-| `adapters-vocabulary` | adapters | infra | Registry |
+| `tracker-port` | integrations | domain | Adapters |
+| `artifact-port` | integrations | domain | Adapters |
+| `support-inbox-port` | integrations | domain | Adapters |
+| `error-monitor-port` | integrations | domain | Adapters |
+| `library-docs-port` | integrations | domain | Adapters |
+| `tables-airtable` | integrations | infra | Adapters |
+| `support-inbox-intercom` | integrations | infra | Adapters |
+| `feature-flags-launchdarkly` | integrations | infra | Adapters |
+| `tracker-linear` | integrations | infra | Adapters |
+| `error-monitor-sentry` | integrations | infra | Adapters |
+| `chat-slack` | integrations | infra | Adapters |
+| `analytics-posthog` | integrations | infra | Adapters |
+| `vocabulary-adapters` | integrations | infra | Registry |
 || `agent-behavior-rules` | management | domain | Soft skills ||
 || `routing` | management | domain | Soft skills ||
 || `dev-servers` | dev-ex | domain | Soft skills ||
@@ -93,8 +93,8 @@ Agents (preloaded skills per agent are in each plugin's `agents/` folder): `mana
 || `rebuild-wiki` | documentation | domain | Librarian (wiki rebuild) ||
 || `wiki-guidelines` | documentation | domain | Librarian (wiki guidelines) ||
 || `merge-gate` | platform | domain | platform ||
-|| `port-analytics` | ports | domain | Registry ||
-| `port-vocabulary` | ports | domain | Registry |
+|| `analytics-port` | integrations | domain | Registry ||
+| `vocabulary-port` | integrations | domain | Registry |
 | `use-case-refresh-ui` | application | application | Tech Lead / EM |
 | `use-case-bugfix` | application | application | Tech Lead / EM |
 | `use-case-create-feature` | application | application | Tech Lead / EM |
@@ -108,8 +108,8 @@ Agents (preloaded skills per agent are in each plugin's `agents/` folder): `mana
 | `docs-governance` | documentation | domain | Librarian (docs governance) |
 | `copy-building` | copywriting | domain | Personal copy |
 | `copy-reviewing` | copywriting | domain | Personal copy |
-| `artifact-claude` | adapters | infra | Adapters |
-| `artifact-local` | adapters | infra | Adapters |
+| `artifact-claude` | integrations | infra | Adapters |
+| `artifact-local` | integrations | infra | Adapters |
 | `manager-entry-template-design-reviewer` | souls | infra | Souls |
 | `manager-entry-template-design` | souls | infra | Souls |
 | `ui-design-builder-agent-soul` | souls | infra | Souls |
@@ -178,12 +178,12 @@ Every command in `plugins/admin/commands/` is a thin alias of a skill, except `a
 
 ## Skill notes
 
-- **Vocabulary:** `port-vocabulary` (every concept a skill may name, its vocabulary key, and the stop-ask-save protocol for an undefined key).
+- **Vocabulary:** `vocabulary-port` (every concept a skill may name, its vocabulary key, and the stop-ask-save protocol for an undefined key).
 - **Language and schemas:** `typescript-rules`, `zod-schema-rules`.
 - **Frontend:** `react-component-rules`, `frontend-api-layer`, `storybook-rules`, `app-routing-rules`, `reviewer-frontend-load-speed` (eng-reviewer), `test-architecture-rules` (QA).
 - **Backend:** `ddd-cqrs-backend`, `serverless-backend`.
 - **Context and CI:** `agent-behavior-rules` (weigh per-session token cost; also scheduled, headless and cloud-run work), `ci-failure-fixing` (parallel CI diagnose-and-fix).
-- **Git flow by repo roles:** `preflight-checks` (report-only checks before a ticket), `hotfix`, `backport` (merges the base into the integration branch); they read the base, integration and release branches and the tool keys from the repo's vocabulary (concepts in `port-vocabulary`).
+- **Git flow by repo roles:** `preflight-checks` (report-only checks before a ticket), `hotfix`, `backport` (merges the base into the integration branch); they read the base, integration and release branches and the tool keys from the repo's vocabulary (concepts in `vocabulary-port`).
 - **Generalized:** `ship` (ship a PR end to end by repo roles), `use-case-prod-error-triage`, `use-case-nonprod-error-triage`, `use-case-triage-dependabot`, `analytics-tracking-audit`, `use-case-idea-to-prd`, `use-case-prd-to-tracker-work`, `use-case-write-support-articles`, `test-suite-audit`, `persisted-schema-migration` (also PR split and release sequencing), `sst-stage-ops` (CloudFormation export removal, secret fixes, full stage wipe); each reads its tools and paths from the repo's vocabulary keys.
 - **New apps:** `satellite-app-linking`.
 - **Shell and environment:** `plugins/guard/hooks/guards/` (`guard-prod-curl-pkill.sh`, `guard-aws-stripe-destructive.sh`, `guard-lockfiles.sh`, `guard-worktree-rm.sh`, `guard-test-invocation.sh`).
@@ -207,7 +207,7 @@ Every command in `plugins/admin/commands/` is a thin alias of a skill, except `a
 
 The skill folders are flat (`skills/<name>/`); each skill's spec-driven development phase is listed here.
 
-- **0-core:** `create-slides-artifact`, `handoff`, `shared-superpowers-stand-ins`, `write-team-messages`, `port-vocabulary`, `infra-adapters-vocabulary`, `whats-next`, `main`, `auq`, `manager-entry-agent-soul`, `progress-bar`, `composition-root`
+- **0-core:** `create-slides-artifact`, `handoff`, `shared-superpowers-stand-ins`, `write-team-messages`, `vocabulary-port`, `infra-adapters-vocabulary`, `whats-next`, `main`, `auq`, `manager-entry-agent-soul`, `progress-bar`, `composition-root`
 - **1-specify:** `use-case-idea-to-prd`, `agentic-manager-product-design-ui-prototype-design`, `use-case-write-support-articles`, `agentic-manager-product-design-ux-rules`
 - **2-plan:** `create-tracker-issue`, `coding-principles`, `use-case-prd-to-tracker-work`, `use-case-prod-error-triage`, `use-case-nonprod-error-triage`, `preflight-checks`, `persisted-schema-migration` (platform)
 - **3-implement:** `serverless-backend`, `coder-spec-driven`, `ddd-cqrs-backend`, `agentic-manager-product-design-ui-motion-rules`, `reviewer-frontend-load-speed`, `product-eng-scaffold-backend-module`, `react-component-rules`, `frontend-api-layer`, `app-routing-rules`, `storybook-rules`, `typescript-rules`, `zod-schema-rules`

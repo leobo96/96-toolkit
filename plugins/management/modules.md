@@ -2,8 +2,6 @@
 
 A module is a plugin, of one of three kinds, declared in its heading. A **role** module's interface is its agent (or agents): capability aliases that resolve into it name the agent, and its skills are the role's private implementation. A **library** module has no agent facade: its interface is the skill or port an alias names. An **enforced** module exposes nothing to call: hooks and lint rules act on their own. Each section lists what the module provides (its agents and skills; each one's own description says when to use it) and which modules it depends on. Aliases resolve in `registry.md`; this file only describes the composition.
 
-
-
 ## `copywriting` (library)
 
 Copywriting skill catalogue: builder/reviewer split for personal-site copy and work notes. Domain skills consumed by copywriter agents in agentic-souls.
@@ -78,6 +76,30 @@ Documentation skills: docs governance — every doc produced is saved in docs/ra
 
 Depends on: none
 
+## `integrations` (library)
+
+Integrations slice: how the entry shell reaches outside systems. Each capability is a vendor-neutral contract (`<capability>-port`) with its adapters beside it (`<capability>-<host>`). Roles return outside_requests; only the entry shell calls these.
+
+- skill `analytics-port`
+- skill `analytics-posthog`
+- skill `artifact-claude`
+- skill `artifact-local`
+- skill `artifact-port`
+- skill `chat-slack`
+- skill `error-monitor-port`
+- skill `error-monitor-sentry`
+- skill `feature-flags-launchdarkly`
+- skill `library-docs-port`
+- skill `support-inbox-intercom`
+- skill `support-inbox-port`
+- skill `tables-airtable`
+- skill `tracker-linear`
+- skill `tracker-port`
+- skill `vocabulary-adapters`
+- skill `vocabulary-port`
+
+Depends on: none
+
 ## `platform` (library)
 
 Platform and release skills: SST stage ops, cloud infrastructure management, ship PRs, promotion PRs, git flow release, back-port, retarget branch, persisted schema migration — platform/release manager for prod deployments.
@@ -116,17 +138,9 @@ Product operate & support skills: support articles — codebase-wide audits and 
 - skill `use-case-product-flow-coordination`
 - command `plan-my-cycle`
 
-Depends on: ports (ports for tracker, support-inbox, error-monitor, library-docs), product-research (product research)
+Depends on: integrations (tracker, support-inbox, error-monitor, library-docs), product-research (product research)
 
 Used by: management (composition root routes request types through use cases)
-
-## `infra-adapters-vocabulary` (library)
-
-Adapter vocabulary for outside systems: adapter-specific concept keys (Linear project key, Sentry org slug, Intercom workspace id) that the repo binds to tools or values once, so each adapter skill works in any repo. Linked to adapters; management remains the only caller of outside ports.
-
-- skill `infra-adapters-vocabulary`
-
-Depends on: none
 
 ## `product` (library)
 
@@ -185,7 +199,7 @@ Triage slice: the unresolved prod and non-prod error-monitoring issues, Dependab
 - command `triage-sentry-nonprod`
 - command `triage-sentry-prod`
 
-Depends on: ports (ports for tracker, support-inbox, error-monitor, library-docs)
+Depends on: integrations (tracker, support-inbox, error-monitor, library-docs)
 
 ## `ui-design` (library)
 
@@ -280,30 +294,6 @@ Management skills: issue assignment, role impersonation, routing, agent behavior
 
 Depends on: none
 
-## `ports` (library)
-
-Port contracts for outside systems: tracker, support-inbox, error-monitor, library-docs, vocabulary and analytics. Defines vendor-neutral operations; the entry shell resolves each port through an adapter skill.
-
-- skill `port-artifact`
-- skill `port-error-monitor`
-- skill `port-library-docs`
-- skill `port-support-inbox`
-- skill `port-tracker`
-- skill `port-vocabulary`
-- skill `port-analytics`
-
-Depends on: domain modules via alias resolution (registry.md)
-
-Used by: management (composition root calls its port contracts through adapter skills)
-
-## `infra-adapters-vocabulary` (library)
-
-Adapter vocabulary for outside systems: adapter-specific concept keys (Linear project key, Sentry org slug, Intercom workspace id) that the repo binds to tools or values once, so each adapter skill works in any repo. Linked to adapters; management remains the only caller of outside ports.
-
-- skill `infra-adapters-vocabulary`
-
-Depends on: none
-
 ## `security` (library)
 
 Security verification skills: pre-launch security sweep, independent security sign-off gate before shipping.
@@ -312,22 +302,6 @@ Security verification skills: pre-launch security sweep, independent security si
 - skill `security-sign-off`
 
 Depends on: none
-
-## `adapters` (library)
-
-Real adapter skills for outside systems: one adapter per product (Linear, Intercom, Sentry, LaunchDarkly, Slack, Airtable). Linked to management; management is the only caller.
-
-- skill `infra-adapters-airtable`
-- skill `artifact-claude`
-- skill `artifact-local`
-- skill `infra-adapters-intercom`
-- skill `infra-adapters-launchdarkly`
-- skill `infra-adapters-linear`
-- skill `infra-adapters-sentry`
-- skill `infra-adapters-slack`
-
-Depends on: none
-
 
 ## `souls` (role)
 

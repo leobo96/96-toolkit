@@ -2,7 +2,7 @@ name: use-case-triage-dependabot
 kind: workflow
 description: "Triage open Dependabot PRs. One verdict per PR (READY, NEEDS-WORK or BLOCK) from manifest diff, pin leaks, hazard packages and CI by head SHA. Report-only."
 depends_on:
-  - skill: port-tracker
+  - skill: tracker-port
     reason: "Reads tracker for Dependabot PR records"
 steps:
   - id: pull-dependabot-prs

@@ -2,7 +2,7 @@ name: use-case-write-support-articles
 kind: workflow
 description: "Write or revise support-center articles so the inbox's AI agent can auto-answer recurring tickets. Evidence-based authoring and ticket-versus-bug triage."
 depends_on:
-  - skill: port-support-inbox
+  - skill: support-inbox-port
     reason: "Reads support inbox conversations for recurring themes"
 steps:
   - id: mine-tickets

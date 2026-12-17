@@ -2,9 +2,9 @@ name: use-case-prod-error-triage
 kind: workflow
 description: "Triage unresolved PROD error-monitoring issues. Ranked by user and revenue impact, root-caused, grouped, spec'd as related issues. Investigation only, report-only."
 depends_on:
-  - skill: port-error-monitor
+  - skill: error-monitor-port
     reason: "Reads prod error monitoring issues"
-  - skill: port-tracker
+  - skill: tracker-port
     reason: "Creates spec issues for root-caused groups"
 steps:
   - id: pull-errors

@@ -674,3 +674,19 @@ skill	ui-design-reviewer-soul	ui-design-reviewer-agent-soul	word
 # Group the artifact capability in the folder tree: artifact-<host>.
 skill	adapters-claude-artifact	artifact-claude	word
 skill	adapters-local-artifact	artifact-local	word
+# Wave 6 (integrations slice): capability first, then role or host: <capability>-port for the contract, <capability>-<host> for an adapter. Never equal to a registry alias.
+skill	port-tracker	tracker-port	word
+skill	adapters-linear	tracker-linear	word
+skill	port-error-monitor	error-monitor-port	word
+skill	adapters-sentry	error-monitor-sentry	word
+skill	port-support-inbox	support-inbox-port	word
+skill	adapters-intercom	support-inbox-intercom	word
+skill	port-analytics	analytics-port	word
+skill	adapters-posthog	analytics-posthog	word
+skill	port-artifact	artifact-port	word
+skill	port-library-docs	library-docs-port	word
+skill	port-vocabulary	vocabulary-port	word
+skill	adapters-vocabulary	vocabulary-adapters	word
+skill	adapters-launchdarkly	feature-flags-launchdarkly	word
+skill	adapters-airtable	tables-airtable	word
+skill	adapters-slack	chat-slack	word

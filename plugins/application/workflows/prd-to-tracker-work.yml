@@ -2,7 +2,7 @@ name: use-case-prd-to-tracker-work
 kind: workflow
 description: "Turn a decided PRD into tracker milestones and issues."
 depends_on:
-  - skill: port-tracker
+  - skill: tracker-port
     reason: "Creates tracker milestones and issues"
 steps:
   - id: read-prd

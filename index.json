@@ -14,10 +14,6 @@
   },
   "modules": [
     {
-      "name": "adapters",
-      "kind": "library"
-    },
-    {
       "name": "application",
       "kind": "role"
     },
@@ -42,15 +38,15 @@
       "kind": "enforced"
     },
     {
+      "name": "integrations",
+      "kind": "library"
+    },
+    {
       "name": "management",
       "kind": "library"
     },
     {
       "name": "platform",
-      "kind": "library"
-    },
-    {
-      "name": "ports",
       "kind": "library"
     },
     {
@@ -100,11 +96,11 @@
     {
       "alias": "artifact-publishing",
       "type": "capability",
-      "plugin": "ports",
+      "plugin": "integrations",
       "module_kind": "library",
-      "target": "port-artifact",
+      "target": "artifact-port",
       "target_kind": "skill",
-      "target_path": "plugins/ports/skills/port-artifact/SKILL.md",
+      "target_path": "plugins/integrations/skills/artifact-port/SKILL.md",
       "need": "optional"
     },
     {
@@ -160,11 +156,11 @@
     {
       "alias": "claude-artifact",
       "type": "capability",
-      "plugin": "adapters",
+      "plugin": "integrations",
       "module_kind": "library",
       "target": "artifact-claude",
       "target_kind": "skill",
-      "target_path": "plugins/adapters/skills/artifact-claude/SKILL.md",
+      "target_path": "plugins/integrations/skills/artifact-claude/SKILL.md",
       "need": "optional"
     },
     {
@@ -300,11 +296,11 @@
     {
       "alias": "error-monitor",
       "type": "capability",
-      "plugin": "ports",
+      "plugin": "integrations",
       "module_kind": "library",
-      "target": "port-error-monitor",
+      "target": "error-monitor-port",
       "target_kind": "skill",
-      "target_path": "plugins/ports/skills/port-error-monitor/SKILL.md",
+      "target_path": "plugins/integrations/skills/error-monitor-port/SKILL.md",
       "need": "optional"
     },
     {
@@ -350,21 +346,21 @@
     {
       "alias": "library-docs",
       "type": "capability",
-      "plugin": "ports",
+      "plugin": "integrations",
       "module_kind": "library",
-      "target": "port-library-docs",
+      "target": "library-docs-port",
       "target_kind": "skill",
-      "target_path": "plugins/ports/skills/port-library-docs/SKILL.md",
+      "target_path": "plugins/integrations/skills/library-docs-port/SKILL.md",
       "need": "optional"
     },
     {
       "alias": "local-artifact",
       "type": "capability",
-      "plugin": "adapters",
+      "plugin": "integrations",
       "module_kind": "library",
       "target": "artifact-local",
       "target_kind": "skill",
-      "target_path": "plugins/adapters/skills/artifact-local/SKILL.md",
+      "target_path": "plugins/integrations/skills/artifact-local/SKILL.md",
       "need": "optional"
     },
     {
@@ -510,31 +506,31 @@
     {
       "alias": "repo-vocabulary",
       "type": "knowledge",
-      "plugin": "ports",
+      "plugin": "integrations",
       "module_kind": "library",
-      "target": "port-vocabulary",
+      "target": "vocabulary-port",
       "target_kind": "skill",
-      "target_path": "plugins/ports/skills/port-vocabulary/SKILL.md",
+      "target_path": "plugins/integrations/skills/vocabulary-port/SKILL.md",
       "need": "required"
     },
     {
-      "alias": "adapters-vocabulary",
+      "alias": "vocabulary-adapters",
       "type": "knowledge",
-      "plugin": "adapters",
+      "plugin": "integrations",
       "module_kind": "library",
-      "target": "adapters-vocabulary",
+      "target": "vocabulary-adapters",
       "target_kind": "skill",
-      "target_path": "plugins/adapters/skills/adapters-vocabulary/SKILL.md",
+      "target_path": "plugins/integrations/skills/vocabulary-adapters/SKILL.md",
       "need": "optional"
     },
     {
       "alias": "analytics",
       "type": "capability",
-      "plugin": "ports",
+      "plugin": "integrations",
       "module_kind": "library",
-      "target": "port-analytics",
+      "target": "analytics-port",
       "target_kind": "skill",
-      "target_path": "plugins/ports/skills/port-analytics/SKILL.md",
+      "target_path": "plugins/integrations/skills/analytics-port/SKILL.md",
       "need": "optional"
     },
     {
@@ -570,71 +566,71 @@
     {
       "alias": "airtable",
       "type": "capability",
-      "plugin": "adapters",
+      "plugin": "integrations",
       "module_kind": "library",
-      "target": "adapters-airtable",
+      "target": "tables-airtable",
       "target_kind": "skill",
-      "target_path": "plugins/adapters/skills/adapters-airtable/SKILL.md",
+      "target_path": "plugins/integrations/skills/tables-airtable/SKILL.md",
       "need": "optional"
     },
     {
       "alias": "intercom",
       "type": "capability",
-      "plugin": "adapters",
+      "plugin": "integrations",
       "module_kind": "library",
-      "target": "adapters-intercom",
+      "target": "support-inbox-intercom",
       "target_kind": "skill",
-      "target_path": "plugins/adapters/skills/adapters-intercom/SKILL.md",
+      "target_path": "plugins/integrations/skills/support-inbox-intercom/SKILL.md",
       "need": "optional"
     },
     {
       "alias": "launchdarkly",
       "type": "capability",
-      "plugin": "adapters",
+      "plugin": "integrations",
       "module_kind": "library",
-      "target": "adapters-launchdarkly",
+      "target": "feature-flags-launchdarkly",
       "target_kind": "skill",
-      "target_path": "plugins/adapters/skills/adapters-launchdarkly/SKILL.md",
+      "target_path": "plugins/integrations/skills/feature-flags-launchdarkly/SKILL.md",
       "need": "optional"
     },
     {
       "alias": "linear",
       "type": "capability",
-      "plugin": "adapters",
+      "plugin": "integrations",
       "module_kind": "library",
-      "target": "adapters-linear",
+      "target": "tracker-linear",
       "target_kind": "skill",
-      "target_path": "plugins/adapters/skills/adapters-linear/SKILL.md",
+      "target_path": "plugins/integrations/skills/tracker-linear/SKILL.md",
       "need": "optional"
     },
     {
       "alias": "sentry",
       "type": "capability",
-      "plugin": "adapters",
+      "plugin": "integrations",
       "module_kind": "library",
-      "target": "adapters-sentry",
+      "target": "error-monitor-sentry",
       "target_kind": "skill",
-      "target_path": "plugins/adapters/skills/adapters-sentry/SKILL.md",
+      "target_path": "plugins/integrations/skills/error-monitor-sentry/SKILL.md",
       "need": "optional"
     },
     {
       "alias": "slack",
       "type": "capability",
-      "plugin": "adapters",
+      "plugin": "integrations",
       "module_kind": "library",
-      "target": "adapters-slack",
+      "target": "chat-slack",
       "target_kind": "skill",
-      "target_path": "plugins/adapters/skills/adapters-slack/SKILL.md",
+      "target_path": "plugins/integrations/skills/chat-slack/SKILL.md",
       "need": "optional"
     },
     {
       "alias": "posthog",
       "type": "capability",
-      "plugin": "adapters",
+      "plugin": "integrations",
       "module_kind": "library",
-      "target": "adapters-posthog",
+      "target": "analytics-posthog",
       "target_kind": "skill",
-      "target_path": "plugins/adapters/skills/adapters-posthog/SKILL.md",
+      "target_path": "plugins/integrations/skills/analytics-posthog/SKILL.md",
       "need": "optional"
     },
     {
@@ -720,11 +716,11 @@
     {
       "alias": "support-inbox",
       "type": "capability",
-      "plugin": "ports",
+      "plugin": "integrations",
       "module_kind": "library",
-      "target": "port-support-inbox",
+      "target": "support-inbox-port",
       "target_kind": "skill",
-      "target_path": "plugins/ports/skills/port-support-inbox/SKILL.md",
+      "target_path": "plugins/integrations/skills/support-inbox-port/SKILL.md",
       "need": "optional"
     },
     {
@@ -750,11 +746,11 @@
     {
       "alias": "tracker",
       "type": "capability",
-      "plugin": "ports",
+      "plugin": "integrations",
       "module_kind": "library",
-      "target": "port-tracker",
+      "target": "tracker-port",
       "target_kind": "skill",
-      "target_path": "plugins/ports/skills/port-tracker/SKILL.md",
+      "target_path": "plugins/integrations/skills/tracker-port/SKILL.md",
       "need": "optional"
     },
     {
@@ -859,76 +855,6 @@
     }
   ],
   "skills": [
-    {
-      "name": "adapters-airtable",
-      "description": "Use when a skill needs to read or change Airtable bases, tables or records with the Airtable REST API through `curl` and no Airtable MCP: the token, the endpoint per operation, and the permissions.",
-      "plugin": "adapters",
-      "kind": "skill",
-      "path": "plugins/adapters/skills/adapters-airtable/SKILL.md"
-    },
-    {
-      "name": "adapters-intercom",
-      "description": "Use when the repo's `Support inbox` is Intercom and a support-inbox operation is needed: which Intercom CLI (`fin`) command serves each port operation, signing in with an access token, and the permissions.",
-      "plugin": "adapters",
-      "kind": "skill",
-      "path": "plugins/adapters/skills/adapters-intercom/SKILL.md"
-    },
-    {
-      "name": "adapters-launchdarkly",
-      "description": "Use when the repo uses LaunchDarkly feature flags and a flag must be read or changed: the `ldcli` commands, the helper scripts, the permissions, and why a progressive rollout does not fit a flag that carries a number.",
-      "plugin": "adapters",
-      "kind": "skill",
-      "path": "plugins/adapters/skills/adapters-launchdarkly/SKILL.md"
-    },
-    {
-      "name": "adapters-linear",
-      "description": "Use when the repo's `Tracker` is Linear and a tracker operation is needed: which `linear` CLI command serves each port operation, the helper scripts for recurring queries, and the permissions.",
-      "plugin": "adapters",
-      "kind": "skill",
-      "path": "plugins/adapters/skills/adapters-linear/SKILL.md"
-    },
-    {
-      "name": "adapters-posthog",
-      "description": "Use when the repo's `Analytics` is PostHog and an analytics operation is needed: which `posthog` CLI command serves each port operation, helper scripts, and permissions.",
-      "plugin": "adapters",
-      "kind": "skill",
-      "path": "plugins/adapters/skills/adapters-posthog/SKILL.md"
-    },
-    {
-      "name": "adapters-sentry",
-      "description": "Use when the repo's `Error monitoring` is Sentry and an error-monitor operation is needed: the CLI and REST commands that serve each port operation, the helper scripts for recurring queries, and the permissions.",
-      "plugin": "adapters",
-      "kind": "skill",
-      "path": "plugins/adapters/skills/adapters-sentry/SKILL.md"
-    },
-    {
-      "name": "adapters-slack",
-      "description": "Use when a skill needs to read Slack channels or threads, search messages or post one, with the Slack Web API through `curl` and no Slack MCP: the token, the method per operation, and the permissions.",
-      "plugin": "adapters",
-      "kind": "skill",
-      "path": "plugins/adapters/skills/adapters-slack/SKILL.md"
-    },
-    {
-      "name": "adapters-vocabulary",
-      "description": "Use when a skill or agent names an adapter-specific concept such as the Linear CLI command, the Sentry API endpoint, the Intercom access token, or any adapter-specific key, or when a key it needs is not defined in the adapter vocabulary.",
-      "plugin": "adapters",
-      "kind": "skill",
-      "path": "plugins/adapters/skills/adapters-vocabulary/SKILL.md"
-    },
-    {
-      "name": "artifact-claude",
-      "description": "Use when a skill has a finished HTML page (a plan, a report) and must publish it as a Claude artifact, update one it published before, or read one back, without naming the tool: the operations, their order and the limits.",
-      "plugin": "adapters",
-      "kind": "skill",
-      "path": "plugins/adapters/skills/artifact-claude/SKILL.md"
-    },
-    {
-      "name": "artifact-local",
-      "description": "Use when the repo's `Artifacts` is Local file, or the hosted artifact host is not connected, and a skill has a finished HTML page (a plan, a report, a decisions page) that must still reach the person: writes it as a self-contained file in the artifacts folder and reports the absolute path.",
-      "plugin": "adapters",
-      "kind": "skill",
-      "path": "plugins/adapters/skills/artifact-local/SKILL.md"
-    },
     {
       "name": "use-case-add-content",
       "description": "Use when the person asks to add a new page, post, or note to the personal site; request type = add content.",
@@ -1329,6 +1255,125 @@
       "path": "plugins/engineering/commands/extract-components/SKILL.md"
     },
     {
+      "name": "analytics-port",
+      "description": "Use when a skill needs the repo's product analytics (events, funnels, feature flags, insights) and must not name a vendor: this is the analytics port, it defines the operations and picks the adapter by the repo's `Analytics` key.",
+      "plugin": "integrations",
+      "kind": "skill",
+      "path": "plugins/integrations/skills/analytics-port/SKILL.md"
+    },
+    {
+      "name": "analytics-posthog",
+      "description": "Use when the repo's `Analytics` is PostHog and an analytics operation is needed: which `posthog` CLI command serves each port operation, helper scripts, and permissions.",
+      "plugin": "integrations",
+      "kind": "skill",
+      "path": "plugins/integrations/skills/analytics-posthog/SKILL.md"
+    },
+    {
+      "name": "artifact-claude",
+      "description": "Use when a skill has a finished HTML page (a plan, a report) and must publish it as a Claude artifact, update one it published before, or read one back, without naming the tool: the operations, their order and the limits.",
+      "plugin": "integrations",
+      "kind": "skill",
+      "path": "plugins/integrations/skills/artifact-claude/SKILL.md"
+    },
+    {
+      "name": "artifact-local",
+      "description": "Use when the repo's `Artifacts` is Local file, or the hosted artifact host is not connected, and a skill has a finished HTML page (a plan, a report, a decisions page) that must still reach the person: writes it as a self-contained file in the artifacts folder and reports the absolute path.",
+      "plugin": "integrations",
+      "kind": "skill",
+      "path": "plugins/integrations/skills/artifact-local/SKILL.md"
+    },
+    {
+      "name": "artifact-port",
+      "description": "Use when a skill has a finished HTML page (a plan, a report, a decisions page) to publish or update and must not name a host: this is the artifact port, it defines the operations and picks the adapter by the repo's `Artifacts` key, falling back to a local file when the host is not connected.",
+      "plugin": "integrations",
+      "kind": "skill",
+      "path": "plugins/integrations/skills/artifact-port/SKILL.md"
+    },
+    {
+      "name": "chat-slack",
+      "description": "Use when a skill needs to read Slack channels or threads, search messages or post one, with the Slack Web API through `curl` and no Slack MCP: the token, the method per operation, and the permissions.",
+      "plugin": "integrations",
+      "kind": "skill",
+      "path": "plugins/integrations/skills/chat-slack/SKILL.md"
+    },
+    {
+      "name": "error-monitor-port",
+      "description": "Use when a skill needs the repo's error-monitoring tool (grouped issues, events, resources) and must not name a vendor: this is the error monitor port, it defines the operations and picks the adapter by the repo's `Error monitoring` key.",
+      "plugin": "integrations",
+      "kind": "skill",
+      "path": "plugins/integrations/skills/error-monitor-port/SKILL.md"
+    },
+    {
+      "name": "error-monitor-sentry",
+      "description": "Use when the repo's `Error monitoring` is Sentry and an error-monitor operation is needed: the CLI and REST commands that serve each port operation, the helper scripts for recurring queries, and the permissions.",
+      "plugin": "integrations",
+      "kind": "skill",
+      "path": "plugins/integrations/skills/error-monitor-sentry/SKILL.md"
+    },
+    {
+      "name": "feature-flags-launchdarkly",
+      "description": "Use when the repo uses LaunchDarkly feature flags and a flag must be read or changed: the `ldcli` commands, the helper scripts, the permissions, and why a progressive rollout does not fit a flag that carries a number.",
+      "plugin": "integrations",
+      "kind": "skill",
+      "path": "plugins/integrations/skills/feature-flags-launchdarkly/SKILL.md"
+    },
+    {
+      "name": "library-docs-port",
+      "description": "Use when current library or framework documentation is needed before writing code that uses it: the `ctx7` CLI commands that resolve a library id and fetch docs, with no Context7 MCP.",
+      "plugin": "integrations",
+      "kind": "skill",
+      "path": "plugins/integrations/skills/library-docs-port/SKILL.md"
+    },
+    {
+      "name": "support-inbox-intercom",
+      "description": "Use when the repo's `Support inbox` is Intercom and a support-inbox operation is needed: which Intercom CLI (`fin`) command serves each port operation, signing in with an access token, and the permissions.",
+      "plugin": "integrations",
+      "kind": "skill",
+      "path": "plugins/integrations/skills/support-inbox-intercom/SKILL.md"
+    },
+    {
+      "name": "support-inbox-port",
+      "description": "Use when a skill needs the repo's support inbox (conversations and help-center articles) and must not name a vendor: this is the support inbox port, it defines the operations and picks the adapter by the repo's `Support inbox` key.",
+      "plugin": "integrations",
+      "kind": "skill",
+      "path": "plugins/integrations/skills/support-inbox-port/SKILL.md"
+    },
+    {
+      "name": "tables-airtable",
+      "description": "Use when a skill needs to read or change Airtable bases, tables or records with the Airtable REST API through `curl` and no Airtable MCP: the token, the endpoint per operation, and the permissions.",
+      "plugin": "integrations",
+      "kind": "skill",
+      "path": "plugins/integrations/skills/tables-airtable/SKILL.md"
+    },
+    {
+      "name": "tracker-linear",
+      "description": "Use when the repo's `Tracker` is Linear and a tracker operation is needed: which `linear` CLI command serves each port operation, the helper scripts for recurring queries, and the permissions.",
+      "plugin": "integrations",
+      "kind": "skill",
+      "path": "plugins/integrations/skills/tracker-linear/SKILL.md"
+    },
+    {
+      "name": "tracker-port",
+      "description": "Use when a skill needs the repo's issue tracker (read or write issues, comments, projects, teams, statuses, labels) and must not name a vendor: this is the tracker port, it defines the operations and picks the adapter by the repo's `Tracker` key.",
+      "plugin": "integrations",
+      "kind": "skill",
+      "path": "plugins/integrations/skills/tracker-port/SKILL.md"
+    },
+    {
+      "name": "vocabulary-adapters",
+      "description": "Use when a skill or agent names an adapter-specific concept such as the Linear CLI command, the Sentry API endpoint, the Intercom access token, or any adapter-specific key, or when a key it needs is not defined in the adapter vocabulary.",
+      "plugin": "integrations",
+      "kind": "skill",
+      "path": "plugins/integrations/skills/vocabulary-adapters/SKILL.md"
+    },
+    {
+      "name": "vocabulary-port",
+      "description": "Use when a skill or agent names a repo-specific concept such as the base branch, tracker, error-monitoring tool or typecheck command; stops and asks once if the key is undefined.",
+      "plugin": "integrations",
+      "kind": "skill",
+      "path": "plugins/integrations/skills/vocabulary-port/SKILL.md"
+    },
+    {
       "name": "agent-behavior-rules",
       "description": "Use when a request is ambiguous or large, when answering or reviewing in chat, spawning subagents, before a costly operation, for anything scheduled, headless or cloud-run, or when weighing adding a skill, rule or always-loaded instruction.",
       "plugin": "management",
@@ -1481,55 +1526,6 @@
       "plugin": "platform",
       "kind": "skill",
       "path": "plugins/platform/skills/sst-stage-ops/SKILL.md"
-    },
-    {
-      "name": "port-analytics",
-      "description": "Use when a skill needs the repo's product analytics (events, funnels, feature flags, insights) and must not name a vendor: this is the analytics port, it defines the operations and picks the adapter by the repo's `Analytics` key.",
-      "plugin": "ports",
-      "kind": "skill",
-      "path": "plugins/ports/skills/port-analytics/SKILL.md"
-    },
-    {
-      "name": "port-artifact",
-      "description": "Use when a skill has a finished HTML page (a plan, a report, a decisions page) to publish or update and must not name a host: this is the artifact port, it defines the operations and picks the adapter by the repo's `Artifacts` key, falling back to a local file when the host is not connected.",
-      "plugin": "ports",
-      "kind": "skill",
-      "path": "plugins/ports/skills/port-artifact/SKILL.md"
-    },
-    {
-      "name": "port-error-monitor",
-      "description": "Use when a skill needs the repo's error-monitoring tool (grouped issues, events, resources) and must not name a vendor: this is the error monitor port, it defines the operations and picks the adapter by the repo's `Error monitoring` key.",
-      "plugin": "ports",
-      "kind": "skill",
-      "path": "plugins/ports/skills/port-error-monitor/SKILL.md"
-    },
-    {
-      "name": "port-library-docs",
-      "description": "Use when current library or framework documentation is needed before writing code that uses it: the `ctx7` CLI commands that resolve a library id and fetch docs, with no Context7 MCP.",
-      "plugin": "ports",
-      "kind": "skill",
-      "path": "plugins/ports/skills/port-library-docs/SKILL.md"
-    },
-    {
-      "name": "port-support-inbox",
-      "description": "Use when a skill needs the repo's support inbox (conversations and help-center articles) and must not name a vendor: this is the support inbox port, it defines the operations and picks the adapter by the repo's `Support inbox` key.",
-      "plugin": "ports",
-      "kind": "skill",
-      "path": "plugins/ports/skills/port-support-inbox/SKILL.md"
-    },
-    {
-      "name": "port-tracker",
-      "description": "Use when a skill needs the repo's issue tracker (read or write issues, comments, projects, teams, statuses, labels) and must not name a vendor: this is the tracker port, it defines the operations and picks the adapter by the repo's `Tracker` key.",
-      "plugin": "ports",
-      "kind": "skill",
-      "path": "plugins/ports/skills/port-tracker/SKILL.md"
-    },
-    {
-      "name": "port-vocabulary",
-      "description": "Use when a skill or agent names a repo-specific concept such as the base branch, tracker, error-monitoring tool or typecheck command; stops and asks once if the key is undefined.",
-      "plugin": "ports",
-      "kind": "skill",
-      "path": "plugins/ports/skills/port-vocabulary/SKILL.md"
     },
     {
       "name": "create-tracker-issue",

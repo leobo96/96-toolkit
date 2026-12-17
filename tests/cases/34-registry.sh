@@ -39,20 +39,20 @@ check "every registry target exists" "$(printf '%s' "$PROBLEMS" | grep -E '^targ
 check "no alias resolves to two targets" "$(printf '%s' "$PROBLEMS" | grep -E '^alias twice' | tr '\n' ';')" ""
 check "capability aliases into role modules target the agent" "$(printf '%s' "$PROBLEMS" | grep -E '^capability bypass' | tr '\n' ';')" ""
 check "every alias target plugin declares its module kind" "$(printf '%s' "$PROBLEMS" | grep -E '^module kind undeclared' | tr '\n' ';')" ""
-# the vocabulary lives in the ports plugin
-check "vocabulary skill lives in the ports plugin" "$(test -d "$SRC/plugins/ports/skills/port-vocabulary" || echo missing)" ""
+# the vocabulary lives in the integrations plugin
+check "vocabulary skill lives in the integrations plugin" "$(test -d "$SRC/plugins/integrations/skills/vocabulary-port" || echo missing)" ""
 # wiki/ is excluded: it is a derived app (node_modules, dist, generated data), not registry prose
 check "the old vocabulary skill name is gone" "$(grep -rl 'shared-repo-concepts' "$SRC" --include=* --exclude-dir=wiki 2>/dev/null | grep -vE '/(CHANGELOG\.md|\.git/|docs/raw_sources/(superpowers|dependency-map|audit-|REORG|plugin-reorg|role-mismatch|skills\.md))' | grep -v 'tests/cases/34-registry.sh' | grep -vE 'scripts/(renames\.tsv|move_skills\.sh)' | tr '\n' ';')" ""
 # the independent plugins use no alias and name no other plugin
 for pdir in "$SRC"/plugins/*; do
   pl="$(basename "$pdir")"
   if [[ "$pl" == guard ]]; then
-    check "$pl is independent: no skills, no alias, no other plugin named" "$(ls "$pdir/skills" 2>/dev/null; grep -rlE '[a-z0-9-]+` dependenc(y|ies)|`(management|common|product|qa|security|platform|dev-ex|documentation|admin|adapters|souls|visual|ui-design|copywriting|engineering|ports|application|product-research)`' "$pdir" --include=*.md --include=*.sh --include=*.json 2>/dev/null | grep -v biome-plugins/__fixtures__)" ""
+    check "$pl is independent: no skills, no alias, no other plugin named" "$(ls "$pdir/skills" 2>/dev/null; grep -rlE '[a-z0-9-]+` dependenc(y|ies)|`(management|common|product|qa|security|platform|dev-ex|documentation|admin|integrations|souls|visual|ui-design|copywriting|engineering|application|product-research)`' "$pdir" --include=*.md --include=*.sh --include=*.json 2>/dev/null | grep -v biome-plugins/__fixtures__)" ""
   fi
 done
 # no plugin outside the registry names another plugin or one of its skills, agents or commands
 # (exceptions: the admin commands and the pairs in tests/registry-name-allowlist.txt)
 check "no plugin outside the registry names another plugin or skill" "$(python3 "$SRC/tests/registry-name-scan.py" "$SRC" | cut -f2,3 | tr '\n' ';')" ""
-# every adapter a port skill names exists in the adapters plugin
-check "every adapter named in a port skill exists" "$(grep -rhoE 'adapters-[a-z-]+' "$SRC"/plugins/ports/skills/port-tracker/SKILL.md "$SRC"/plugins/ports/skills/port-support-inbox/SKILL.md "$SRC"/plugins/ports/skills/port-error-monitor/SKILL.md "$SRC"/plugins/ports/skills/port-artifact/SKILL.md | sort -u | while read -r n; do [[ -d "$SRC/plugins/adapters/skills/$n" ]] || printf '%s ' "$n"; done)" ""
+# every adapter a contract skill names exists in the integrations plugin (adapters are named <capability>-<host>)
+check "every adapter named in a contract skill exists" "$(grep -rhoE '(tracker|support-inbox|error-monitor|analytics|artifact)-(linear|intercom|sentry|posthog|claude|local)' "$SRC"/plugins/integrations/skills/tracker-port/SKILL.md "$SRC"/plugins/integrations/skills/support-inbox-port/SKILL.md "$SRC"/plugins/integrations/skills/error-monitor-port/SKILL.md "$SRC"/plugins/integrations/skills/artifact-port/SKILL.md | sort -u | while read -r n; do [[ -d "$SRC/plugins/integrations/skills/$n" ]] || printf '%s ' "$n"; done)" ""
 ok

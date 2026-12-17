@@ -17,7 +17,7 @@ check "no agent but the orchestrator has an outside tool other than the browser 
 check "every agent without the browser denies outside tools (disallowedTools: mcp__*)" "$(for f in "$SRC"/plugins/*/agents/*.md; do grep -qE '^tools:.*mcp__claude-in-chrome__\*' "$f" || grep -qE '^disallowedTools:.*mcp__\*' "$f" || echo "$f"; done | grep -v manager-entry.md | tr '\n' ' ')" ""
 check "an agent that lists the browser does not also deny outside tools (the deny would block it)" "$(for f in "$SRC"/plugins/*/agents/*.md; do grep -qE '^tools:.*mcp__claude-in-chrome__\*' "$f" && grep -qE '^disallowedTools:.*mcp__' "$f" && echo "$f"; done | tr '\n' ' ')" ""
 check "an agent that lists the browser also lists ToolSearch (its tools are deferred)" "$(for f in "$SRC"/plugins/*/agents/*.md; do grep -qE '^tools:.*mcp__claude-in-chrome__\*' "$f" && ! grep -qE '^tools:.*ToolSearch' "$f" && echo "$f"; done | tr '\n' ' ')" ""
-for f in "$SRC/plugins/adapters/skills/*/SKILL.md"; do
+for f in "$SRC/plugins/integrations/skills/*/SKILL.md"; do
   srv=$(grep -m1 '^allowed-tools:' "$f" | grep -oE 'mcp__[A-Za-z0-9_-]+__' | head -1)
   [[ -n "$srv" ]] || continue
   check "the orchestrator tools line allows the $srv server of $(basename "$(dirname "$f")")" "$(grep -m1 '^tools:' "$CTPO" | grep -qF -- "$srv*" && echo yes)" "yes"

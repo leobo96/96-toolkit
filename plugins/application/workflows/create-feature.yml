@@ -2,7 +2,7 @@ name: use-case-create-feature
 kind: workflow
 description: "Create a new feature end-to-end: spec, design, implement, review, ship."
 depends_on:
-  - skill: port-tracker
+  - skill: tracker-port
     reason: "Creates tracker issues for feature work"
   - skill: coder-spec-driven
     reason: "Implements feature code"

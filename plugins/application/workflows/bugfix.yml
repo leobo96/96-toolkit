@@ -2,7 +2,7 @@ name: use-case-bugfix
 kind: workflow
 description: "Fix or investigate a bug. Reproduces, finds root cause, fixes at root cause layer, verifies."
 depends_on:
-  - skill: port-tracker
+  - skill: tracker-port
     reason: "Reads/writes tracker issues for bug records"
   - skill: coder-spec-driven
     reason: "Implements the fix following spec-driven rules"

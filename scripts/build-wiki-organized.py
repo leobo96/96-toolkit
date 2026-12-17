@@ -161,7 +161,7 @@ PAGE_MAP = [
     ("communication.md", "domains/tech-lead-and-routing.md", "Tech lead & routing", ["management"]),
     
     # Infrastructure
-    ("adapters.md", "infrastructure/guard-hooks.md", "Guard hooks", ["adapters"]),
+    ("adapters.md", "infrastructure/guard-hooks.md", "Guard hooks", ["guard"]),
     ("settings.md", "infrastructure/tests-evals-and-releasing.md", "Tests, evals & releasing", ["dev-ex"]),
     ("enforcement.md", "infrastructure/lint-and-enforcement.md", "Lint & enforcement", ["guard"]),
     ("harness-mapping.md", "infrastructure/setup-and-prerequisites.md", "Setup & prerequisites", ["dev-ex"]),
@@ -182,9 +182,8 @@ PAGE_MAP = [
     ("plugins/security.md", "plugins/security.md", "security", ["security"]),
     ("plugins/ui-design.md", "plugins/ui-design.md", "ui-design", ["ui-design"]),
     ("plugins/visual.md", "plugins/visual.md", "visual", ["visual"]),
-    ("plugins/adapters.md", "plugins/adapters.md", "adapters", ["adapters"]),
+    ("plugins/integrations.md", "plugins/integrations.md", "integrations", ["integrations"]),
     ("plugins/guard.md", "plugins/guard.md", "guard", ["guard"]),
-    ("plugins/ports.md", "plugins/ports.md", "ports", ["ports"]),
     ("plugins/souls.md", "plugins/souls.md", "souls", ["souls"]),
 ]
 
@@ -285,9 +284,9 @@ The wiki is curated from `docs/raw_sources/` and from the skills and agents of t
 
 | Layer | Plugins | Purpose |
 |---|---|---|
-| Domain | `copywriting`, `dev-ex`, `documentation`, `engineering`, `management`, `platform`, `ports`, `product-research`, `qa`, `release`, `security`, `triage`, `ui-design`, `visual` | Core orchestratable skills — atomic capabilities that use cases compose |
+| Domain | `copywriting`, `dev-ex`, `documentation`, `engineering`, `management`, `platform`, `integrations`, `product-research`, `qa`, `release`, `security`, `triage`, `ui-design`, `visual` | Core orchestratable skills — atomic capabilities that use cases compose |
 | Application | `application` | Use-case workflows that orchestrate domain skills |
-| Infra | `adapters`, `guard`, `souls` | Cross-repo adaptation plumbing — adapters, guard, souls |
+| Infra | `guard`, `souls` | Cross-repo adaptation plumbing — guard, souls |
 
 ## Concepts
 

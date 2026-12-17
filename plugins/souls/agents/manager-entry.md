@@ -21,7 +21,7 @@ Only the entry shell reads or changes outside systems (tracker, support inbox, e
 
 ## Composition root
 
-The alias table and modules map live in `plugins/management/modules.md` and `plugins/management/registry.md`. Port contracts live in `ports`; use cases live in `application`; real adapters live in `adapters`.
+The alias table and modules map live in `plugins/management/modules.md` and `plugins/management/registry.md`. Port contracts (`<capability>-port`) and real adapters (`<capability>-<host>`) live in `integrations`; use cases live in `application`.
 
 ## Harness mapping (Claude Code)
 

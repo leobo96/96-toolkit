@@ -2,9 +2,9 @@ name: use-case-nonprod-error-triage
 kind: workflow
 description: "Triage unresolved NON-PROD error-monitoring issues. Grouped by stage then category, to catch regressions before promotion; report-only."
 depends_on:
-  - skill: port-error-monitor
+  - skill: error-monitor-port
     reason: "Reads non-prod error monitoring issues"
-  - skill: port-tracker
+  - skill: tracker-port
     reason: "Creates tracker items for triage results"
 steps:
   - id: pull-errors
