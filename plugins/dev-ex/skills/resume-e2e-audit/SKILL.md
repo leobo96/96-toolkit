@@ -103,6 +103,8 @@ New core specs and the earlier promotions need a second look. Every step is owne
 
 ### Reaudit and suite consolidation (17 Dec procedure and traps)
 
+- **Owner rule 17 Dec: every high-value test is in core** (see `references/grouping-rules.md`, "Value decides the group"). The scorecard moved the 759 high-value extras to core (core 1,245, extra 2,335); the spec files were not moved yet.
+
 Test by test: layer (core, extra, other), value (high, medium, low) and a suite key. Core and extra are audited separately; the owner picks the suite size rule (17 Dec: core at most 12 tests, extra at most 30, per journey by page or feature key).
 - **Readers: about 15 core chunks of 35 files and 19 extra chunks of 200 tests**, input and output as TSV under `.logs/reaudit/`. Check every output has the same row count as its input.
 - **Spot-check before applying anything.** A second auditor re-reads about 20% of the verdicts, with the sibling file and helpers open. 17 Dec result: layer moves between core and extra were unreliable (14 of 18 core-to-extra demotions reversed, 107 of 107 sampled extra-to-core flags rejected), while rows kept in core were confirmed 24 of 24. Drop core/extra layer moves unless two passes agree; keep only `other` moves both passes confirm (204 of 302).

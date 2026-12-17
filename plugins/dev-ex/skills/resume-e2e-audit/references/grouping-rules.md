@@ -6,9 +6,13 @@ Draft for approval (17 Dec 2026). The grouping audit reads each test against the
 
 What breaks if the test is removed? A person sees a broken result on screen: core or extra. Only a number, a style or an event is wrong: other.
 
-## Core: the happy path of one goal
+## Value decides the group (17 Dec 2026 owner rule)
 
-- One test per user goal (a goal is a spec file in `ui/<journey>/core/` or `extra/`, named for what the person does).
+Every test gets a value: `high` (unique, a real user goal, only e2e can catch it), `medium` (real but narrow or overlapping), `low` (redundant, trivial or repeated by another test). **Every high-value test is in core**, whether or not it is the happy path of its goal. Core is the high-value set, so a goal can have several core tests. Medium and low tests stay in extra (low ones are deletion candidates once a second reviewer confirms another test covers them). Ratings come from reading the spec, its sibling and its helpers; a second reader re-checks them before files move, because a second look disagreed on value for about one test in eight.
+
+## Core: the happy path of one goal, and every other high-value test
+
+- The goal's happy path is always core, and so is any other high-value test of the goal (see the value rule above). A goal is a spec file in `ui/<journey>/core/` or `extra/`, named for what the person does).
 - A person does the thing they came to do and the result is visible on screen.
 - Fits: «renaming a residential property shows the new name» (`edit-residential-real-estate`).
 - Not core: «after a failed save the code is not asked again» (`retry-the-checkup-save-after-the-code`): an edge case.

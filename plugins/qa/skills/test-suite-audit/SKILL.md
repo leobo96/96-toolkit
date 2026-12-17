@@ -51,3 +51,4 @@ Strategy usually comes first; layer placement, corpus and import-time are the de
 - **E2E spec drift:** When CI shows red UI or e2e specs after merges: read `references/e2e-spec-drift.md`.
 
 - **Authoring gate, low-value tests, flake fixes:** read `references/test-authoring-gate.md`.
+- **Group by value:** rate each e2e test high, medium or low (what breaks, and who notices, if it is removed). Every high-value test goes in the core group; medium stays in extra; low is a deletion candidate only after a second reviewer finds another test that asserts the same on-screen result. Detail and the 17 Dec Plannix audit: `dev-ex:resume-e2e-audit` (`references/grouping-rules.md`).
