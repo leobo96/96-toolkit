@@ -4,7 +4,7 @@ Usage: registry-name-scan.py <repo-root> [plugin ...]   Prints `plugin<TAB>path:
 Names are descriptive now (no brand prefix), so only backticked names count:
 a bare word like `main` or `product` is usually prose, not a reference.
 Skipped: the registry plugin (management, its job is to name everyone), the
-souls plugin (agents preload capability skills by name, by design), evals,
+agent manifests and soul skills (agents preload capability skills by name, by design), evals,
 commands (user-invoked aliases name their target skill), and the pairs in
 tests/registry-name-allowlist.txt (`path|name`, `#` comments)."""
 import collections, os, re, sys
@@ -33,11 +33,11 @@ if os.path.isfile(af):
         if l and not l.startswith('#'):
             allow.add(l)
 for p in plugins:
-    if p in ('management', 'souls') or (only and p not in only):
+    if p == 'management' or (only and p not in only):
         continue
     for dp, dn, fs in os.walk(os.path.join(pdir, p)):
         rel_dir = os.path.relpath(dp, os.path.join(pdir, p))
-        if re.search(r'(^|/)evals?(/|$)', rel_dir) or rel_dir.startswith('commands'):
+        if re.search(r'(^|/)evals?(/|$)', rel_dir) or rel_dir.startswith(('commands', 'agents')) or re.search(r'^skills/[^/]*(-agent-soul|-template-design[^/]*)(/|$)', rel_dir):
             continue
         for f in fs:
             if not f.endswith(('.md', '.sh', '.py', '.json', '.tsv')):

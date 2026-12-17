@@ -4,6 +4,7 @@
     "name": "Leonardo Bonaventura"
   },
   "renames": {
+    "souls": "management",
     "application": "delivery",
     "leo-infra-guard": "guard",
     "leo-infra-ports": "integrations",
@@ -21,7 +22,7 @@
     "leo-domain-security": "security",
     "leo-domain-visual": "visual",
     "leo-domain-management": "management",
-    "leo-infra-souls": "souls",
+    "leo-infra-souls": "management",
     "leo-domain-ui-design": "ui-design",
     "leo-domain-product-research": "product-research",
     "admin": "management",
@@ -135,13 +136,6 @@
       "description": "Orchestration: sizing and routing a request, the composition root (alias table and modules map), issue assignment and role impersonation.",
       "version": "1.0.0",
       "displayName": "96 Management"
-    },
-    {
-      "name": "souls",
-      "source": "./plugins/souls",
-      "description": "Agent souls and personas — thin composition layers that load skill catalogues from domain plugins.",
-      "version": "1.0.0",
-      "displayName": "96 Souls"
     },
     {
       "name": "ui-design",

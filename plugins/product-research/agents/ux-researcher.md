@@ -13,9 +13,9 @@ skills:
 ---
 ## Scope
 
-Agent persona for `ux-researcher`. Full rules, preloaded skills (lane load), and report contract live in `plugins/souls/skills/ux-researcher-agent-soul/SKILL.md`.
+Agent persona for `ux-researcher`. Full rules, preloaded skills (lane load), and report contract live in `plugins/product-research/skills/ux-researcher-agent-soul/SKILL.md`.
 
-Soul: plugins/souls/skills/ux-researcher-agent-soul/SKILL.md
+Soul: plugins/product-research/skills/ux-researcher-agent-soul/SKILL.md
 
 ## Outside requests
 

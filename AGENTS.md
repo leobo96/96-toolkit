@@ -14,13 +14,13 @@
 - Plugin ids are descriptive, with the brand carried by the marketplace namespace and the `displayName` label (`qa@96-toolkit`, "96 QA"). Conceptually they still follow three layers:
   - Domain plugins (`copywriting`, `dev-ex`, `documentation`, `engineering`, `delivery`, `management`, `platform`, `integrations`, `product-research`, `qa`, `release`, `security`, `session`, `triage`, `ui-design`, `visual`) — core orchestratable skills, the atomic capabilities that use cases compose.
   - Use cases are slices too: a use-case skill (named `use-case-*`, e.g. `use-case-triage-inbox`) and its workflow live in the plugin of the capability they deliver (`delivery`, `triage`, `product-research`, `documentation`), never in a generic use-case plugin.
-  - Infra plugins (`guard`, `souls`) — cross-repo adaptation plumbing. These adapt the repository to work in a different host repository (e.g. Plannix).
+  - Infra plugin (`guard`) — cross-repo adaptation plumbing: hooks and lint rules. These adapt the repository to work in a different host repository (e.g. Plannix).
 
 ## Agent naming and soul skills
 
-- Agents are lean composition layers; their description and rules are delegated to the `<agent-name>-agent-soul` skill inside the `souls` plugin.
-- The agent file in `plugins/souls/agents/` preloads the matching `<skill-name>` skills from their owning domain plugins.
-- Skill names describe **capabilities**, never roles. A role (for example `ux-researcher`) is not a skill: it is delegated to a `<role-name>-agent-soul` skill inside `souls`, which preloads the capability skills the role needs.
+- Agents are lean composition layers; their description and rules are delegated to the `<agent-name>-agent-soul` skill inside the same plugin.
+- The agent file in `plugins/<plugin>/agents/` preloads the matching `<skill-name>` skills from their owning domain plugins.
+- Skill names describe **capabilities**, never roles. A role (for example `ux-researcher`) is not a skill: it is delegated to a `<role-name>-agent-soul` skill inside the plugin of its capability, which preloads the capability skills the role needs.
 
 ## Workflows
 
@@ -36,13 +36,13 @@
 
 ## Agent manifest and contract
 
-- Agent manifests live in `plugins/souls/agents/<agent-name>.md` and are validated against `schemas/agent.schema.json`.
+- Agent manifests live in `plugins/<plugin>/agents/<agent-name>.md` and are validated against `schemas/agent.schema.json`.
 - Each manifest declares `name`, `description`, `model`, `tools`, `skills` (preloaded capabilities), plus optional `soul_skill`, `reports_to`, `can_spawn`, `disallowed_tools` and `impersonation_mode`.
-- The full rules for each agent live in its soul skill: `plugins/souls/skills/<agent-name>-agent-soul/SKILL.md`.
-- The agent registry (`plugins/souls/registry.md`) maps every agent to its soul skill, reporting line, spawn permission and preloaded skills.
+- The full rules for each agent live in its soul skill: `plugins/<plugin>/skills/<agent-name>-agent-soul/SKILL.md`.
+- The agent registry (`plugins/management/agents.md`) maps every agent to its soul skill, reporting line, spawn permission and preloaded skills.
 - Agents exchange structured briefs and reports per `schemas/handoff.schema.json`:
   - **Brief** (input): agent, task, acceptance criteria, context, allowed tools, timeout, outside_requests_allowed.
   - **Report** (output): status (done/partial/blocked/needs_context), outcome, changed files, checks, unverified items, open risks, artifacts, outside_requests, next_steps, asks_user.
-- Agent state persists across turns in `.hermes/agents/<agent-name>/state.json` (template in `plugins/souls/references/agent-state-template.md`).
+- Agent state persists across turns in `.hermes/agents/<agent-name>/state.json` (template in `plugins/management/references/agent-state-template.md`).
 - Outside requests in reports are fulfilled by the orchestrator through infra adapters — agents never call adapters directly.
 

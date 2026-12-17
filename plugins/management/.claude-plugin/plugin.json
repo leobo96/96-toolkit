@@ -10,5 +10,14 @@
   "license": "MIT",
   "skills": [
     "./skills/"
+  ],
+  "extensions": {
+    "com.nousresearch.hermes": {
+      "agents": "agents",
+      "skills": "skills"
+    }
+  },
+  "agents": [
+    "./agents/manager-entry.md"
   ]
 }

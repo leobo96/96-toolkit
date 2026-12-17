@@ -15,7 +15,7 @@
   "modules": [
     {
       "name": "copywriting",
-      "kind": "library"
+      "kind": "role"
     },
     {
       "name": "delivery",
@@ -27,11 +27,11 @@
     },
     {
       "name": "documentation",
-      "kind": "library"
+      "kind": "role"
     },
     {
       "name": "engineering",
-      "kind": "library"
+      "kind": "role"
     },
     {
       "name": "guard",
@@ -43,19 +43,19 @@
     },
     {
       "name": "management",
-      "kind": "library"
+      "kind": "role"
     },
     {
       "name": "platform",
-      "kind": "library"
+      "kind": "role"
     },
     {
       "name": "product-research",
-      "kind": "library"
+      "kind": "role"
     },
     {
       "name": "qa",
-      "kind": "library"
+      "kind": "role"
     },
     {
       "name": "release",
@@ -63,15 +63,11 @@
     },
     {
       "name": "security",
-      "kind": "library"
+      "kind": "role"
     },
     {
       "name": "session",
       "kind": "library"
-    },
-    {
-      "name": "souls",
-      "kind": "role"
     },
     {
       "name": "triage",
@@ -79,11 +75,11 @@
     },
     {
       "name": "ui-design",
-      "kind": "library"
+      "kind": "role"
     },
     {
       "name": "visual",
-      "kind": "library"
+      "kind": "role"
     }
   ],
   "aliases": [
@@ -111,7 +107,7 @@
       "alias": "authentication",
       "type": "knowledge",
       "plugin": "engineering",
-      "module_kind": "library",
+      "module_kind": "role",
       "target": "auth",
       "target_kind": "skill",
       "target_path": "plugins/engineering/skills/auth/SKILL.md",
@@ -120,28 +116,28 @@
     {
       "alias": "branch-retargeting",
       "type": "capability",
-      "plugin": "souls",
+      "plugin": "platform",
       "module_kind": "role",
       "target": "platform",
       "target_kind": "agent",
-      "target_path": "plugins/souls/agents/platform.md",
+      "target_path": "plugins/platform/agents/platform.md",
       "need": "optional"
     },
     {
       "alias": "branch-workflow",
       "type": "capability",
-      "plugin": "souls",
+      "plugin": "platform",
       "module_kind": "role",
       "target": "platform",
       "target_kind": "agent",
-      "target_path": "plugins/souls/agents/platform.md",
+      "target_path": "plugins/platform/agents/platform.md",
       "need": "optional"
     },
     {
       "alias": "bug-diagnosis",
       "type": "knowledge",
       "plugin": "qa",
-      "module_kind": "library",
+      "module_kind": "role",
       "target": "debug-bug-fix-verification",
       "target_kind": "skill",
       "target_path": "plugins/qa/skills/debug-bug-fix-verification/SKILL.md",
@@ -150,11 +146,11 @@
     {
       "alias": "change-propagation",
       "type": "capability",
-      "plugin": "souls",
+      "plugin": "platform",
       "module_kind": "role",
       "target": "platform",
       "target_kind": "agent",
-      "target_path": "plugins/souls/agents/platform.md",
+      "target_path": "plugins/platform/agents/platform.md",
       "need": "optional"
     },
     {
@@ -170,88 +166,88 @@
     {
       "alias": "code-reviewer",
       "type": "capability",
-      "plugin": "souls",
+      "plugin": "engineering",
       "module_kind": "role",
       "target": "eng-reviewer",
       "target_kind": "agent",
-      "target_path": "plugins/souls/agents/eng-reviewer.md",
+      "target_path": "plugins/engineering/agents/eng-reviewer.md",
       "need": "optional"
     },
     {
       "alias": "coder",
       "type": "capability",
-      "plugin": "souls",
+      "plugin": "engineering",
       "module_kind": "role",
       "target": "eng",
       "target_kind": "agent",
-      "target_path": "plugins/souls/agents/eng.md",
+      "target_path": "plugins/engineering/agents/eng.md",
       "need": "optional"
     },
     {
       "alias": "component-extraction",
       "type": "capability",
-      "plugin": "souls",
+      "plugin": "engineering",
       "module_kind": "role",
       "target": "eng",
       "target_kind": "agent",
-      "target_path": "plugins/souls/agents/eng.md",
+      "target_path": "plugins/engineering/agents/eng.md",
       "need": "optional"
     },
     {
       "alias": "convention-audit",
       "type": "capability",
-      "plugin": "souls",
+      "plugin": "engineering",
       "module_kind": "role",
       "target": "eng-reviewer",
       "target_kind": "agent",
-      "target_path": "plugins/souls/agents/eng-reviewer.md",
+      "target_path": "plugins/engineering/agents/eng-reviewer.md",
       "need": "optional"
     },
     {
       "alias": "copy-build",
       "type": "capability",
       "plugin": "copywriting",
-      "module_kind": "library",
-      "target": "copy-building",
-      "target_kind": "skill",
-      "target_path": "plugins/copywriting/skills/copy-building/SKILL.md",
+      "module_kind": "role",
+      "target": "copywriter-builder",
+      "target_kind": "agent",
+      "target_path": "plugins/copywriting/agents/copywriter-builder.md",
       "need": "optional"
     },
     {
       "alias": "copy-review",
       "type": "capability",
       "plugin": "copywriting",
-      "module_kind": "library",
-      "target": "copy-reviewing",
-      "target_kind": "skill",
-      "target_path": "plugins/copywriting/skills/copy-reviewing/SKILL.md",
+      "module_kind": "role",
+      "target": "copywriter-reviewer",
+      "target_kind": "agent",
+      "target_path": "plugins/copywriting/agents/copywriter-reviewer.md",
       "need": "optional"
     },
     {
       "alias": "data-migration",
       "type": "capability",
-      "plugin": "souls",
+      "plugin": "platform",
       "module_kind": "role",
       "target": "platform",
       "target_kind": "agent",
-      "target_path": "plugins/souls/agents/platform.md",
+      "target_path": "plugins/platform/agents/platform.md",
       "need": "optional"
     },
     {
       "alias": "designer",
       "type": "capability",
-      "plugin": "souls",
+      "plugin": "ui-design",
       "module_kind": "role",
       "target": "ui-design-builder",
       "target_kind": "agent",
-      "target_path": "plugins/souls/agents/ui-design-builder.md",
+      "target_path": "plugins/ui-design/agents/ui-design-builder.md",
       "need": "optional"
     },
     {
       "alias": "design-context",
       "type": "knowledge",
       "plugin": "visual",
-      "module_kind": "library",
+      "module_kind": "role",
       "target": "visual-design",
       "target_kind": "skill",
       "target_path": "plugins/visual/skills/visual-design/SKILL.md",
@@ -261,7 +257,7 @@
       "alias": "design-model",
       "type": "knowledge",
       "plugin": "visual",
-      "module_kind": "library",
+      "module_kind": "role",
       "target": "design-md-model",
       "target_kind": "skill",
       "target_path": "plugins/visual/skills/design-md-model/SKILL.md",
@@ -271,7 +267,7 @@
       "alias": "design-critique",
       "type": "knowledge",
       "plugin": "ui-design",
-      "module_kind": "library",
+      "module_kind": "role",
       "target": "ui-critique-review",
       "target_kind": "skill",
       "target_path": "plugins/ui-design/skills/ui-critique-review/SKILL.md",
@@ -280,18 +276,18 @@
     {
       "alias": "design-reviewer",
       "type": "capability",
-      "plugin": "souls",
+      "plugin": "ui-design",
       "module_kind": "role",
       "target": "ui-design-reviewer",
       "target_kind": "agent",
-      "target_path": "plugins/souls/agents/ui-design-reviewer.md",
+      "target_path": "plugins/ui-design/agents/ui-design-reviewer.md",
       "need": "optional"
     },
     {
       "alias": "docs-policy",
-      "type": "capability",
+      "type": "knowledge",
       "plugin": "documentation",
-      "module_kind": "library",
+      "module_kind": "role",
       "target": "docs-governance",
       "target_kind": "skill",
       "target_path": "plugins/documentation/skills/docs-governance/SKILL.md",
@@ -311,7 +307,7 @@
       "alias": "handoff",
       "type": "knowledge",
       "plugin": "documentation",
-      "module_kind": "library",
+      "module_kind": "role",
       "target": "handoff",
       "target_kind": "skill",
       "target_path": "plugins/documentation/skills/handoff/SKILL.md",
@@ -321,7 +317,7 @@
       "alias": "interface-copy",
       "type": "knowledge",
       "plugin": "ui-design",
-      "module_kind": "library",
+      "module_kind": "role",
       "target": "ui-copy-rules",
       "target_kind": "skill",
       "target_path": "plugins/ui-design/skills/ui-copy-rules/SKILL.md",
@@ -330,21 +326,21 @@
     {
       "alias": "issue-creation",
       "type": "capability",
-      "plugin": "souls",
+      "plugin": "product-research",
       "module_kind": "role",
       "target": "ux-researcher",
       "target_kind": "agent",
-      "target_path": "plugins/souls/agents/ux-researcher.md",
+      "target_path": "plugins/product-research/agents/ux-researcher.md",
       "need": "optional"
     },
     {
       "alias": "launch-readiness",
       "type": "capability",
-      "plugin": "souls",
+      "plugin": "qa",
       "module_kind": "role",
       "target": "qa",
       "target_kind": "agent",
-      "target_path": "plugins/souls/agents/qa.md",
+      "target_path": "plugins/qa/agents/qa.md",
       "need": "optional"
     },
     {
@@ -390,58 +386,58 @@
     {
       "alias": "pipeline-repair",
       "type": "capability",
-      "plugin": "souls",
+      "plugin": "qa",
       "module_kind": "role",
       "target": "qa",
       "target_kind": "agent",
-      "target_path": "plugins/souls/agents/qa.md",
+      "target_path": "plugins/qa/agents/qa.md",
       "need": "optional"
     },
     {
       "alias": "platform-operator",
       "type": "capability",
-      "plugin": "souls",
+      "plugin": "platform",
       "module_kind": "role",
       "target": "platform",
       "target_kind": "agent",
-      "target_path": "plugins/souls/agents/platform.md",
+      "target_path": "plugins/platform/agents/platform.md",
       "need": "optional"
     },
     {
       "alias": "pr-readiness",
       "type": "capability",
-      "plugin": "souls",
+      "plugin": "platform",
       "module_kind": "role",
       "target": "platform",
       "target_kind": "agent",
-      "target_path": "plugins/souls/agents/platform.md",
+      "target_path": "plugins/platform/agents/platform.md",
       "need": "optional"
     },
     {
       "alias": "pre-work-checks",
       "type": "capability",
-      "plugin": "souls",
+      "plugin": "platform",
       "module_kind": "role",
       "target": "platform",
       "target_kind": "agent",
-      "target_path": "plugins/souls/agents/platform.md",
+      "target_path": "plugins/platform/agents/platform.md",
       "need": "optional"
     },
     {
       "alias": "product-manager",
       "type": "capability",
-      "plugin": "souls",
+      "plugin": "product-research",
       "module_kind": "role",
       "target": "ux-researcher",
       "target_kind": "agent",
-      "target_path": "plugins/souls/agents/ux-researcher.md",
+      "target_path": "plugins/product-research/agents/ux-researcher.md",
       "need": "optional"
     },
     {
       "alias": "product-flow",
-      "type": "capability",
+      "type": "knowledge",
       "plugin": "product-research",
-      "module_kind": "library",
+      "module_kind": "role",
       "target": "use-case-product-flow-coordination",
       "target_kind": "skill",
       "target_path": "plugins/product-research/skills/use-case-product-flow-coordination/SKILL.md",
@@ -451,7 +447,7 @@
       "alias": "product-context",
       "type": "knowledge",
       "plugin": "product-research",
-      "module_kind": "library",
+      "module_kind": "role",
       "target": "init-product-context",
       "target_kind": "skill",
       "target_path": "plugins/product-research/skills/init-product-context/SKILL.md",
@@ -460,48 +456,48 @@
     {
       "alias": "maintainer",
       "type": "capability",
-      "plugin": "souls",
+      "plugin": "management",
       "module_kind": "role",
       "target": "manager-entry",
       "target_kind": "agent",
-      "target_path": "plugins/souls/agents/manager-entry.md",
+      "target_path": "plugins/management/agents/manager-entry.md",
       "need": "optional"
     },
     {
       "alias": "promotion",
       "type": "capability",
-      "plugin": "souls",
+      "plugin": "platform",
       "module_kind": "role",
       "target": "platform",
       "target_kind": "agent",
-      "target_path": "plugins/souls/agents/platform.md",
+      "target_path": "plugins/platform/agents/platform.md",
       "need": "optional"
     },
     {
       "alias": "quality-assurance",
       "type": "capability",
-      "plugin": "souls",
+      "plugin": "qa",
       "module_kind": "role",
       "target": "qa",
       "target_kind": "agent",
-      "target_path": "plugins/souls/agents/qa.md",
+      "target_path": "plugins/qa/agents/qa.md",
       "need": "optional"
     },
     {
       "alias": "quality-gate",
       "type": "capability",
-      "plugin": "souls",
+      "plugin": "qa",
       "module_kind": "role",
       "target": "qa",
       "target_kind": "agent",
-      "target_path": "plugins/souls/agents/qa.md",
+      "target_path": "plugins/qa/agents/qa.md",
       "need": "optional"
     },
     {
       "alias": "registry",
       "type": "knowledge",
       "plugin": "management",
-      "module_kind": "library",
+      "module_kind": "role",
       "target": "composition-root",
       "target_kind": "skill",
       "target_path": "plugins/management/skills/composition-root/SKILL.md",
@@ -541,7 +537,7 @@
       "alias": "role-playing",
       "type": "knowledge",
       "plugin": "management",
-      "module_kind": "library",
+      "module_kind": "role",
       "target": "impersonate-role",
       "target_kind": "skill",
       "target_path": "plugins/management/skills/impersonate-role/SKILL.md",
@@ -550,18 +546,18 @@
     {
       "alias": "router",
       "type": "capability",
-      "plugin": "souls",
+      "plugin": "management",
       "module_kind": "role",
       "target": "manager-entry",
       "target_kind": "agent",
-      "target_path": "plugins/souls/agents/manager-entry.md",
+      "target_path": "plugins/management/agents/manager-entry.md",
       "need": "optional"
     },
     {
       "alias": "routing",
       "type": "knowledge",
       "plugin": "management",
-      "module_kind": "library",
+      "module_kind": "role",
       "target": "routing",
       "target_kind": "skill",
       "target_path": "plugins/management/skills/routing/SKILL.md",
@@ -640,18 +636,18 @@
     {
       "alias": "satellite-app-handoff",
       "type": "capability",
-      "plugin": "souls",
+      "plugin": "platform",
       "module_kind": "role",
       "target": "platform",
       "target_kind": "agent",
-      "target_path": "plugins/souls/agents/platform.md",
+      "target_path": "plugins/platform/agents/platform.md",
       "need": "optional"
     },
     {
       "alias": "secure-coding",
       "type": "knowledge",
       "plugin": "engineering",
-      "module_kind": "library",
+      "module_kind": "role",
       "target": "security-rules",
       "target_kind": "skill",
       "target_path": "plugins/engineering/skills/security-rules/SKILL.md",
@@ -660,28 +656,28 @@
     {
       "alias": "security-assurance",
       "type": "capability",
-      "plugin": "souls",
+      "plugin": "security",
       "module_kind": "role",
       "target": "security",
       "target_kind": "agent",
-      "target_path": "plugins/souls/agents/security.md",
+      "target_path": "plugins/security/agents/security.md",
       "need": "optional"
     },
     {
       "alias": "security-gate",
       "type": "capability",
-      "plugin": "souls",
+      "plugin": "security",
       "module_kind": "role",
       "target": "security",
       "target_kind": "agent",
-      "target_path": "plugins/souls/agents/security.md",
+      "target_path": "plugins/security/agents/security.md",
       "need": "optional"
     },
     {
       "alias": "serverless-hosting",
       "type": "knowledge",
       "plugin": "engineering",
-      "module_kind": "library",
+      "module_kind": "role",
       "target": "serverless-backend",
       "target_kind": "skill",
       "target_path": "plugins/engineering/skills/serverless-backend/SKILL.md",
@@ -690,18 +686,18 @@
     {
       "alias": "shipping",
       "type": "capability",
-      "plugin": "souls",
+      "plugin": "platform",
       "module_kind": "role",
       "target": "platform",
       "target_kind": "agent",
-      "target_path": "plugins/souls/agents/platform.md",
+      "target_path": "plugins/platform/agents/platform.md",
       "need": "optional"
     },
     {
       "alias": "slide-design",
       "type": "knowledge",
       "plugin": "visual",
-      "module_kind": "library",
+      "module_kind": "role",
       "target": "slide-design-rules",
       "target_kind": "skill",
       "target_path": "plugins/visual/skills/slide-design-rules/SKILL.md",
@@ -711,7 +707,7 @@
       "alias": "spec-driven-coding",
       "type": "knowledge",
       "plugin": "engineering",
-      "module_kind": "library",
+      "module_kind": "role",
       "target": "coder-spec-driven",
       "target_kind": "skill",
       "target_path": "plugins/engineering/skills/coder-spec-driven/SKILL.md",
@@ -731,7 +727,7 @@
       "alias": "team-messaging",
       "type": "knowledge",
       "plugin": "documentation",
-      "module_kind": "library",
+      "module_kind": "role",
       "target": "write-team-messages",
       "target_kind": "skill",
       "target_path": "plugins/documentation/skills/write-team-messages/SKILL.md",
@@ -741,7 +737,7 @@
       "alias": "test-strategy",
       "type": "knowledge",
       "plugin": "qa",
-      "module_kind": "library",
+      "module_kind": "role",
       "target": "test-architecture-rules",
       "target_kind": "skill",
       "target_path": "plugins/qa/skills/test-architecture-rules/SKILL.md",
@@ -761,7 +757,7 @@
       "alias": "typed-language-rules",
       "type": "knowledge",
       "plugin": "engineering",
-      "module_kind": "library",
+      "module_kind": "role",
       "target": "typescript-rules",
       "target_kind": "skill",
       "target_path": "plugins/engineering/skills/typescript-rules/SKILL.md",
@@ -770,28 +766,28 @@
     {
       "alias": "urgent-fix",
       "type": "capability",
-      "plugin": "souls",
+      "plugin": "platform",
       "module_kind": "role",
       "target": "platform",
       "target_kind": "agent",
-      "target_path": "plugins/souls/agents/platform.md",
+      "target_path": "plugins/platform/agents/platform.md",
       "need": "optional"
     },
     {
       "alias": "user-journey-check",
       "type": "capability",
-      "plugin": "souls",
+      "plugin": "qa",
       "module_kind": "role",
       "target": "qa",
       "target_kind": "agent",
-      "target_path": "plugins/souls/agents/qa.md",
+      "target_path": "plugins/qa/agents/qa.md",
       "need": "optional"
     },
     {
       "alias": "visual-color",
       "type": "knowledge",
       "plugin": "visual",
-      "module_kind": "library",
+      "module_kind": "role",
       "target": "color-rules",
       "target_kind": "skill",
       "target_path": "plugins/visual/skills/color-rules/SKILL.md",
@@ -801,7 +797,7 @@
       "alias": "visual-foundations",
       "type": "knowledge",
       "plugin": "visual",
-      "module_kind": "library",
+      "module_kind": "role",
       "target": "foundations-rules",
       "target_kind": "skill",
       "target_path": "plugins/visual/skills/foundations-rules/SKILL.md",
@@ -811,7 +807,7 @@
       "alias": "visual-review",
       "type": "knowledge",
       "plugin": "visual",
-      "module_kind": "library",
+      "module_kind": "role",
       "target": "visual-critique-review",
       "target_kind": "skill",
       "target_path": "plugins/visual/skills/visual-critique-review/SKILL.md",
@@ -821,7 +817,7 @@
       "alias": "visual-typography",
       "type": "knowledge",
       "plugin": "visual",
-      "module_kind": "library",
+      "module_kind": "role",
       "target": "typography-rules",
       "target_kind": "skill",
       "target_path": "plugins/visual/skills/typography-rules/SKILL.md",
@@ -831,7 +827,7 @@
       "alias": "web-design",
       "type": "knowledge",
       "plugin": "visual",
-      "module_kind": "library",
+      "module_kind": "role",
       "target": "web-design-rules",
       "target_kind": "skill",
       "target_path": "plugins/visual/skills/web-design-rules/SKILL.md",
@@ -839,9 +835,9 @@
     },
     {
       "alias": "wiki-curation",
-      "type": "capability",
+      "type": "knowledge",
       "plugin": "documentation",
-      "module_kind": "library",
+      "module_kind": "role",
       "target": "curate-wiki",
       "target_kind": "skill",
       "target_path": "plugins/documentation/skills/curate-wiki/SKILL.md",
@@ -851,7 +847,7 @@
       "alias": "wiki-guidelines",
       "type": "knowledge",
       "plugin": "documentation",
-      "module_kind": "library",
+      "module_kind": "role",
       "target": "wiki-guidelines",
       "target_kind": "skill",
       "target_path": "plugins/documentation/skills/wiki-guidelines/SKILL.md",
@@ -872,6 +868,20 @@
       "plugin": "copywriting",
       "kind": "skill",
       "path": "plugins/copywriting/skills/copy-reviewing/SKILL.md"
+    },
+    {
+      "name": "copywriter-builder-agent-soul",
+      "description": "Use when drafting personal-site copy or work notes from a brief",
+      "plugin": "copywriting",
+      "kind": "skill",
+      "path": "plugins/copywriting/skills/copywriter-builder-agent-soul/SKILL.md"
+    },
+    {
+      "name": "copywriter-reviewer-agent-soul",
+      "description": "Use when reviewing copy — diagnosis, seven sweeps, reader test, score",
+      "plugin": "copywriting",
+      "kind": "skill",
+      "path": "plugins/copywriting/skills/copywriter-reviewer-agent-soul/SKILL.md"
     },
     {
       "name": "use-case-add-content",
@@ -1063,6 +1073,20 @@
       "path": "plugins/documentation/skills/handoff/SKILL.md"
     },
     {
+      "name": "librarian-builder-agent-soul",
+      "description": "Use when drafting docs, wiki pages and skill docs from raw sources",
+      "plugin": "documentation",
+      "kind": "skill",
+      "path": "plugins/documentation/skills/librarian-builder-agent-soul/SKILL.md"
+    },
+    {
+      "name": "librarian-reviewer-agent-soul",
+      "description": "Use when auditing docs and wiki pages against docs governance",
+      "plugin": "documentation",
+      "kind": "skill",
+      "path": "plugins/documentation/skills/librarian-reviewer-agent-soul/SKILL.md"
+    },
+    {
       "name": "rebuild-wiki",
       "description": "Use when rebuilding wiki pages from raw sources: reorganize raw source content into organized wiki pages with plugin navigation sections, keeping wiki structure (folders, index.html, JS assets).",
       "plugin": "documentation",
@@ -1152,6 +1176,20 @@
       "plugin": "engineering",
       "kind": "skill",
       "path": "plugins/engineering/skills/email/SKILL.md"
+    },
+    {
+      "name": "eng-agent-soul",
+      "description": "Use when implementing backend and frontend code — DDD/CQRS, React, TypeScript",
+      "plugin": "engineering",
+      "kind": "skill",
+      "path": "plugins/engineering/skills/eng-agent-soul/SKILL.md"
+    },
+    {
+      "name": "eng-reviewer-agent-soul",
+      "description": "Use when auditing code diffs against conventions and frontend load speed",
+      "plugin": "engineering",
+      "kind": "skill",
+      "path": "plugins/engineering/skills/eng-reviewer-agent-soul/SKILL.md"
     },
     {
       "name": "extract-components",
@@ -1378,6 +1416,13 @@
       "path": "plugins/management/skills/impersonate-role/SKILL.md"
     },
     {
+      "name": "manager-entry-agent-soul",
+      "description": "Use when running the entry shell and tech lead role — sizes and routes the person's request, owns the composition root (alias table, modules map), dispatches to port contracts and use cases, coordinates code review and QA sign-off.",
+      "plugin": "management",
+      "kind": "skill",
+      "path": "plugins/management/skills/manager-entry-agent-soul/SKILL.md"
+    },
+    {
       "name": "routing",
       "description": "Use when a lead (the orchestrator) sizes a change (tier S, M, L), plans, routes or briefs the roles below it, runs a tier L plan, proposes an e2e run, waits on CI, or checks git, PR and worktree preconditions; holds the long steps the lead agents cite.",
       "plugin": "management",
@@ -1404,6 +1449,13 @@
       "plugin": "platform",
       "kind": "skill",
       "path": "plugins/platform/skills/persisted-schema-migration/SKILL.md"
+    },
+    {
+      "name": "platform-agent-soul",
+      "description": "Use when releasing to prod — ship, promote, CI/CD, git flow",
+      "plugin": "platform",
+      "kind": "skill",
+      "path": "plugins/platform/skills/platform-agent-soul/SKILL.md"
     },
     {
       "name": "pr-hygiene-gate",
@@ -1462,6 +1514,13 @@
       "path": "plugins/product-research/skills/plg/SKILL.md"
     },
     {
+      "name": "pm-reviewer-agent-soul",
+      "description": "Use when auditing PM output — PRD pages, tracker completeness, acceptance criteria",
+      "plugin": "product-research",
+      "kind": "skill",
+      "path": "plugins/product-research/skills/pm-reviewer-agent-soul/SKILL.md"
+    },
+    {
       "name": "reviewing",
       "description": "Use when reviewing PM output — auditing a PRD page written by ux-researcher (problem statement, success metrics, acceptance criteria, tracker linkage, edge cases) and scoring each finding P0 to P3. Sidecar review of ux-researcher work; reports to the dispatching lead when complete.",
       "plugin": "product-research",
@@ -1502,6 +1561,13 @@
       "plugin": "product-research",
       "kind": "skill",
       "path": "plugins/product-research/skills/use-case-product-flow-coordination/SKILL.md"
+    },
+    {
+      "name": "ux-researcher-agent-soul",
+      "description": "Use when product scope or user-research insight is needed — decides scope, priorities and trade-offs, gathers user evidence, and hands implementation and design work to the lead that dispatched it.",
+      "plugin": "product-research",
+      "kind": "skill",
+      "path": "plugins/product-research/skills/ux-researcher-agent-soul/SKILL.md"
     },
     {
       "name": "create-tracker-issue",
@@ -1560,6 +1626,13 @@
       "path": "plugins/qa/skills/pre-launch-sweep/SKILL.md"
     },
     {
+      "name": "qa-agent-soul",
+      "description": "Use when verifying before completion — QA sign-off, test audits, journey walks, pre-launch sweeps, CI fixes",
+      "plugin": "qa",
+      "kind": "skill",
+      "path": "plugins/qa/skills/qa-agent-soul/SKILL.md"
+    },
+    {
       "name": "sign-off",
       "description": "Use when asked to sign off a PR before shipping to prod — independent QA verification that the change is tested, verified, and safe to release. Blocks ship until QA signs off.",
       "plugin": "qa",
@@ -1614,6 +1687,13 @@
       "plugin": "release",
       "kind": "command",
       "path": "plugins/release/commands/ship/SKILL.md"
+    },
+    {
+      "name": "security-agent-soul",
+      "description": "Use when a security-relevant change needs a pre-launch sweep or sign-off",
+      "plugin": "security",
+      "kind": "skill",
+      "path": "plugins/security/skills/security-agent-soul/SKILL.md"
     },
     {
       "name": "security-pre-launch-sweep",
@@ -1691,146 +1771,6 @@
       "plugin": "session",
       "kind": "command",
       "path": "plugins/session/commands/whats-next/SKILL.md"
-    },
-    {
-      "name": "copywriter-builder-agent-soul",
-      "description": "Use when drafting personal-site copy or work notes from a brief",
-      "plugin": "souls",
-      "kind": "skill",
-      "path": "plugins/souls/skills/copywriter-builder-agent-soul/SKILL.md"
-    },
-    {
-      "name": "copywriter-reviewer-agent-soul",
-      "description": "Use when reviewing copy — diagnosis, seven sweeps, reader test, score",
-      "plugin": "souls",
-      "kind": "skill",
-      "path": "plugins/souls/skills/copywriter-reviewer-agent-soul/SKILL.md"
-    },
-    {
-      "name": "eng-agent-soul",
-      "description": "Use when implementing backend and frontend code — DDD/CQRS, React, TypeScript",
-      "plugin": "souls",
-      "kind": "skill",
-      "path": "plugins/souls/skills/eng-agent-soul/SKILL.md"
-    },
-    {
-      "name": "eng-reviewer-agent-soul",
-      "description": "Use when auditing code diffs against conventions and frontend load speed",
-      "plugin": "souls",
-      "kind": "skill",
-      "path": "plugins/souls/skills/eng-reviewer-agent-soul/SKILL.md"
-    },
-    {
-      "name": "librarian-builder-agent-soul",
-      "description": "Use when drafting docs, wiki pages and skill docs from raw sources",
-      "plugin": "souls",
-      "kind": "skill",
-      "path": "plugins/souls/skills/librarian-builder-agent-soul/SKILL.md"
-    },
-    {
-      "name": "librarian-reviewer-agent-soul",
-      "description": "Use when auditing docs and wiki pages against docs governance",
-      "plugin": "souls",
-      "kind": "skill",
-      "path": "plugins/souls/skills/librarian-reviewer-agent-soul/SKILL.md"
-    },
-    {
-      "name": "manager-entry-agent-soul",
-      "description": "Use when running the entry shell and tech lead role — sizes and routes the person's request, owns the composition root (alias table, modules map), dispatches to port contracts and use cases, coordinates code review and QA sign-off.",
-      "plugin": "souls",
-      "kind": "skill",
-      "path": "plugins/souls/skills/manager-entry-agent-soul/SKILL.md"
-    },
-    {
-      "name": "manager-entry-template-design",
-      "description": "Use when designing canvas specs, UI motion, prototypes, journeys and UX rules (template entry). Designer hand: owns UI design work end to end. Designs in canvas first. Outputs template-agentic-design documents for the coder to implement; every output is audited by the design reviewer.",
-      "plugin": "souls",
-      "kind": "skill",
-      "path": "plugins/souls/skills/manager-entry-template-design/SKILL.md"
-    },
-    {
-      "name": "manager-entry-template-design-reviewer",
-      "description": "Use when running adversarial design reviews and critiques (template entry): scores screens, flows and prototypes through the rendered and usability lenses and outputs the designer audit reports. Sidecar to the designer; never writes production code.",
-      "plugin": "souls",
-      "kind": "skill",
-      "path": "plugins/souls/skills/manager-entry-template-design-reviewer/SKILL.md"
-    },
-    {
-      "name": "platform-agent-soul",
-      "description": "Use when releasing to prod — ship, promote, CI/CD, git flow",
-      "plugin": "souls",
-      "kind": "skill",
-      "path": "plugins/souls/skills/platform-agent-soul/SKILL.md"
-    },
-    {
-      "name": "pm-reviewer-agent-soul",
-      "description": "Use when auditing PM output — PRD pages, tracker completeness, acceptance criteria",
-      "plugin": "souls",
-      "kind": "skill",
-      "path": "plugins/souls/skills/pm-reviewer-agent-soul/SKILL.md"
-    },
-    {
-      "name": "prototype-builder-agent-soul",
-      "description": "Use when building interactive prototype artifacts from canvas specs",
-      "plugin": "souls",
-      "kind": "skill",
-      "path": "plugins/souls/skills/prototype-builder-agent-soul/SKILL.md"
-    },
-    {
-      "name": "prototype-reviewer-agent-soul",
-      "description": "Use when reviewing prototype artifacts — usability scoring",
-      "plugin": "souls",
-      "kind": "skill",
-      "path": "plugins/souls/skills/prototype-reviewer-agent-soul/SKILL.md"
-    },
-    {
-      "name": "qa-agent-soul",
-      "description": "Use when verifying before completion — QA sign-off, test audits, journey walks, pre-launch sweeps, CI fixes",
-      "plugin": "souls",
-      "kind": "skill",
-      "path": "plugins/souls/skills/qa-agent-soul/SKILL.md"
-    },
-    {
-      "name": "security-agent-soul",
-      "description": "Use when a security-relevant change needs a pre-launch sweep or sign-off",
-      "plugin": "souls",
-      "kind": "skill",
-      "path": "plugins/souls/skills/security-agent-soul/SKILL.md"
-    },
-    {
-      "name": "ui-design-builder-agent-soul",
-      "description": "Use when designing UIs — visual design, canvas specs, motion, prototypes, journeys, UX, copy.",
-      "plugin": "souls",
-      "kind": "skill",
-      "path": "plugins/souls/skills/ui-design-builder-agent-soul/SKILL.md"
-    },
-    {
-      "name": "ui-design-reviewer-agent-soul",
-      "description": "Use when reviewing UI designs — adversarial critique, scoring, design-system completeness.",
-      "plugin": "souls",
-      "kind": "skill",
-      "path": "plugins/souls/skills/ui-design-reviewer-agent-soul/SKILL.md"
-    },
-    {
-      "name": "ux-researcher-agent-soul",
-      "description": "Use when product scope or user-research insight is needed — decides scope, priorities and trade-offs, gathers user evidence, and hands implementation and design work to the lead that dispatched it.",
-      "plugin": "souls",
-      "kind": "skill",
-      "path": "plugins/souls/skills/ux-researcher-agent-soul/SKILL.md"
-    },
-    {
-      "name": "visual-designer-visual-design-builder-agent-soul",
-      "description": "Use when building visual designs from briefs — surfaces, color, typography",
-      "plugin": "souls",
-      "kind": "skill",
-      "path": "plugins/souls/skills/visual-designer-visual-design-builder-agent-soul/SKILL.md"
-    },
-    {
-      "name": "visual-designer-visual-design-reviewer-agent-soul",
-      "description": "Use when reviewing visual designs — adversarial critique and scoring",
-      "plugin": "souls",
-      "kind": "skill",
-      "path": "plugins/souls/skills/visual-designer-visual-design-reviewer-agent-soul/SKILL.md"
     },
     {
       "name": "use-case-nonprod-error-triage",
@@ -1987,6 +1927,34 @@
       "path": "plugins/ui-design/skills/design-system-triage/SKILL.md"
     },
     {
+      "name": "manager-entry-template-design",
+      "description": "Use when designing canvas specs, UI motion, prototypes, journeys and UX rules (template entry). Designer hand: owns UI design work end to end. Designs in canvas first. Outputs template-agentic-design documents for the coder to implement; every output is audited by the design reviewer.",
+      "plugin": "ui-design",
+      "kind": "skill",
+      "path": "plugins/ui-design/skills/manager-entry-template-design/SKILL.md"
+    },
+    {
+      "name": "manager-entry-template-design-reviewer",
+      "description": "Use when running adversarial design reviews and critiques (template entry): scores screens, flows and prototypes through the rendered and usability lenses and outputs the designer audit reports. Sidecar to the designer; never writes production code.",
+      "plugin": "ui-design",
+      "kind": "skill",
+      "path": "plugins/ui-design/skills/manager-entry-template-design-reviewer/SKILL.md"
+    },
+    {
+      "name": "prototype-builder-agent-soul",
+      "description": "Use when building interactive prototype artifacts from canvas specs",
+      "plugin": "ui-design",
+      "kind": "skill",
+      "path": "plugins/ui-design/skills/prototype-builder-agent-soul/SKILL.md"
+    },
+    {
+      "name": "prototype-reviewer-agent-soul",
+      "description": "Use when reviewing prototype artifacts — usability scoring",
+      "plugin": "ui-design",
+      "kind": "skill",
+      "path": "plugins/ui-design/skills/prototype-reviewer-agent-soul/SKILL.md"
+    },
+    {
       "name": "ui-copy-rules",
       "description": "Use when writing or reviewing user-facing copy, translation/glossary content, and Italian copy: voice, tone and language conventions.",
       "plugin": "ui-design",
@@ -2006,6 +1974,20 @@
       "plugin": "ui-design",
       "kind": "skill",
       "path": "plugins/ui-design/skills/ui-design/SKILL.md"
+    },
+    {
+      "name": "ui-design-builder-agent-soul",
+      "description": "Use when designing UIs — visual design, canvas specs, motion, prototypes, journeys, UX, copy.",
+      "plugin": "ui-design",
+      "kind": "skill",
+      "path": "plugins/ui-design/skills/ui-design-builder-agent-soul/SKILL.md"
+    },
+    {
+      "name": "ui-design-reviewer-agent-soul",
+      "description": "Use when reviewing UI designs — adversarial critique, scoring, design-system completeness.",
+      "plugin": "ui-design",
+      "kind": "skill",
+      "path": "plugins/ui-design/skills/ui-design-reviewer-agent-soul/SKILL.md"
     },
     {
       "name": "ui-motion-rules",
@@ -2085,6 +2067,20 @@
       "path": "plugins/visual/skills/visual-design/SKILL.md"
     },
     {
+      "name": "visual-designer-visual-design-builder-agent-soul",
+      "description": "Use when building visual designs from briefs — surfaces, color, typography",
+      "plugin": "visual",
+      "kind": "skill",
+      "path": "plugins/visual/skills/visual-designer-visual-design-builder-agent-soul/SKILL.md"
+    },
+    {
+      "name": "visual-designer-visual-design-reviewer-agent-soul",
+      "description": "Use when reviewing visual designs — adversarial critique and scoring",
+      "plugin": "visual",
+      "kind": "skill",
+      "path": "plugins/visual/skills/visual-designer-visual-design-reviewer-agent-soul/SKILL.md"
+    },
+    {
       "name": "web-design-rules",
       "description": "Use when designing, redesigning or auditing a web surface a visitor reads or acts on - landing, pricing, docs, blog, portfolio, personal site. Not for app UI, dashboards or forms, which are product design.",
       "plugin": "visual",
@@ -2096,128 +2092,128 @@
     {
       "name": "copywriter-builder",
       "description": "Copy builder: drafts personal-site copy and work notes from a brief and claim ledger, hands the draft to the reviewer, never reviews its own draft.",
-      "plugin": "souls",
+      "plugin": "copywriting",
       "kind": "agent",
-      "path": "plugins/souls/agents/copywriter-builder.md"
+      "path": "plugins/copywriting/agents/copywriter-builder.md"
     },
     {
       "name": "copywriter-reviewer",
       "description": "Copy reviewer: judges personal-site copy and work notes with one review engine — diagnosis, seven sweeps, reader test, claim ledger, findings P0-P3, score — never duplicating engine rules into a type reference.",
-      "plugin": "souls",
+      "plugin": "copywriting",
       "kind": "agent",
-      "path": "plugins/souls/agents/copywriter-reviewer.md"
-    },
-    {
-      "name": "eng-reviewer",
-      "description": "Eng-reviewer agent: audits code diffs against committed conventions (convention audit) and reviews frontend perceived speed (load speed). Sidecar oversight of the coder work — reviews what the coder produces, never downstream; never writes production code.",
-      "plugin": "souls",
-      "kind": "agent",
-      "path": "plugins/souls/agents/eng-reviewer.md"
-    },
-    {
-      "name": "eng",
-      "description": "Coder agent: implements backend and frontend code — DDD/CQRS/FCIS backend modules, app routing, React components, frontend API layer, serverless backend, TypeScript and Zod conventions. Never designs; never reviews its own work.",
-      "plugin": "souls",
-      "kind": "agent",
-      "path": "plugins/souls/agents/eng.md"
+      "path": "plugins/copywriting/agents/copywriter-reviewer.md"
     },
     {
       "name": "librarian-builder",
       "description": "Librarian builder agent: drafts docs, wiki pages and skill docs from raw sources, and hands the draft to the reviewer. Never audits its own output.",
-      "plugin": "souls",
+      "plugin": "documentation",
       "kind": "agent",
-      "path": "plugins/souls/agents/librarian-builder.md"
+      "path": "plugins/documentation/agents/librarian-builder.md"
     },
     {
       "name": "librarian-reviewer",
       "description": "Librarian reviewer agent: audits docs and wiki pages against docs governance — raw_sources first, no duplication, accurate citation — and reports findings P0-P3. Never drafts its own docs.",
-      "plugin": "souls",
+      "plugin": "documentation",
       "kind": "agent",
-      "path": "plugins/souls/agents/librarian-reviewer.md"
+      "path": "plugins/documentation/agents/librarian-reviewer.md"
+    },
+    {
+      "name": "eng-reviewer",
+      "description": "Eng-reviewer agent: audits code diffs against committed conventions (convention audit) and reviews frontend perceived speed (load speed). Sidecar oversight of the coder work — reviews what the coder produces, never downstream; never writes production code.",
+      "plugin": "engineering",
+      "kind": "agent",
+      "path": "plugins/engineering/agents/eng-reviewer.md"
+    },
+    {
+      "name": "eng",
+      "description": "Coder agent: implements backend and frontend code — DDD/CQRS/FCIS backend modules, app routing, React components, frontend API layer, serverless backend, TypeScript and Zod conventions. Never designs; never reviews its own work.",
+      "plugin": "engineering",
+      "kind": "agent",
+      "path": "plugins/engineering/agents/eng.md"
     },
     {
       "name": "manager-entry",
       "description": "Session entry shell and tech lead: holds the session tools and permissions, sizes and routes the person's request, is the only outside-system caller, and coordinates code review and QA sign-off.",
-      "plugin": "souls",
+      "plugin": "management",
       "kind": "agent",
-      "path": "plugins/souls/agents/manager-entry.md"
+      "path": "plugins/management/agents/manager-entry.md"
     },
     {
       "name": "platform",
       "description": "Platform / DevOps agent (release manager). Owns pipeline infrastructure and release tooling: ship PRs, promotion PRs, git flow release, backport, retarget branch, persisted schema migration, SST stage ops. Promotion to prod, shipping PRs and CI/CD infrastructure are devops responsibilities — not individual coder test failures.",
-      "plugin": "souls",
+      "plugin": "platform",
       "kind": "agent",
-      "path": "plugins/souls/agents/platform.md"
+      "path": "plugins/platform/agents/platform.md"
     },
     {
       "name": "pm-reviewer",
       "description": "PM-review agent: audits the PM work product (PRD pages, tracker completeness, acceptance-criteria clarity, tracker linkage and edge cases) and outputs a scored PRD audit report. Sidecar oversight of ux-researcher — never downstream, never writes production code.",
-      "plugin": "souls",
+      "plugin": "product-research",
       "kind": "agent",
-      "path": "plugins/souls/agents/pm-reviewer.md"
-    },
-    {
-      "name": "prototype-builder",
-      "description": "Prototype-builder agent: builds interactive prototype artifacts from a canvas spec or requirements, scripted for heuristic review — the flows and states that make Nielsen's behavioural heuristics judgeable. Throwaway artifact code, never production code.",
-      "plugin": "souls",
-      "kind": "agent",
-      "path": "plugins/souls/agents/prototype-builder.md"
-    },
-    {
-      "name": "prototype-reviewer",
-      "description": "Prototype-review agent: exercises interactive prototype artifacts and owns the whole usability score when a prototype exists — the rendered lens judged through the real states, plus Nielsen's behavioural heuristics and observable interaction behaviour. Judges the exercised prototype, never canvas boards; never judges code.",
-      "plugin": "souls",
-      "kind": "agent",
-      "path": "plugins/souls/agents/prototype-reviewer.md"
-    },
-    {
-      "name": "qa",
-      "description": "QA agent: independent verification before completion, test architecture and audits, journey walks, pre-launch sweeps, CI failure fixing and the QA sign-off gate before ship. Verifies the coder's work; never writes product code and never signs off its own changes.",
-      "plugin": "souls",
-      "kind": "agent",
-      "path": "plugins/souls/agents/qa.md"
-    },
-    {
-      "name": "security",
-      "description": "Security agent: independent security sweep and the security sign-off gate for a security-relevant change (auth, ownership, personal data, headers, integrations, dependencies). Verifies; never writes product code and never signs off its own changes.",
-      "plugin": "souls",
-      "kind": "agent",
-      "path": "plugins/souls/agents/security.md"
-    },
-    {
-      "name": "ui-design-builder",
-      "description": "UI designer builder — lean agent: canvas specs, UI motion, prototypes, journeys, UX rules, copy. Delegates to tool adapter (claude-code, open-code).",
-      "plugin": "souls",
-      "kind": "agent",
-      "path": "plugins/souls/agents/ui-design-builder.md"
-    },
-    {
-      "name": "ui-design-reviewer",
-      "description": "UI design reviewer — lean agent: adversarial critique, scoring, design-system completeness, CMP-01 to CMP-04, triage routing. Delegates to tool adapter (claude-code, open-code).",
-      "plugin": "souls",
-      "kind": "agent",
-      "path": "plugins/souls/agents/ui-design-reviewer.md"
+      "path": "plugins/product-research/agents/pm-reviewer.md"
     },
     {
       "name": "ux-researcher",
       "description": "Product lead: decides PRDs from ideas, turns PRDs into tracker work, creates tracker issues, and hands design and implementation needs to the lead that dispatched it. Never writes production code and never dispatches another product role directly.",
-      "plugin": "souls",
+      "plugin": "product-research",
       "kind": "agent",
-      "path": "plugins/souls/agents/ux-researcher.md"
+      "path": "plugins/product-research/agents/ux-researcher.md"
+    },
+    {
+      "name": "qa",
+      "description": "QA agent: independent verification before completion, test architecture and audits, journey walks, pre-launch sweeps, CI failure fixing and the QA sign-off gate before ship. Verifies the coder's work; never writes product code and never signs off its own changes.",
+      "plugin": "qa",
+      "kind": "agent",
+      "path": "plugins/qa/agents/qa.md"
+    },
+    {
+      "name": "security",
+      "description": "Security agent: independent security sweep and the security sign-off gate for a security-relevant change (auth, ownership, personal data, headers, integrations, dependencies). Verifies; never writes product code and never signs off its own changes.",
+      "plugin": "security",
+      "kind": "agent",
+      "path": "plugins/security/agents/security.md"
+    },
+    {
+      "name": "prototype-builder",
+      "description": "Prototype-builder agent: builds interactive prototype artifacts from a canvas spec or requirements, scripted for heuristic review — the flows and states that make Nielsen's behavioural heuristics judgeable. Throwaway artifact code, never production code.",
+      "plugin": "ui-design",
+      "kind": "agent",
+      "path": "plugins/ui-design/agents/prototype-builder.md"
+    },
+    {
+      "name": "prototype-reviewer",
+      "description": "Prototype-review agent: exercises interactive prototype artifacts and owns the whole usability score when a prototype exists — the rendered lens judged through the real states, plus Nielsen's behavioural heuristics and observable interaction behaviour. Judges the exercised prototype, never canvas boards; never judges code.",
+      "plugin": "ui-design",
+      "kind": "agent",
+      "path": "plugins/ui-design/agents/prototype-reviewer.md"
+    },
+    {
+      "name": "ui-design-builder",
+      "description": "UI designer builder — lean agent: canvas specs, UI motion, prototypes, journeys, UX rules, copy. Delegates to tool adapter (claude-code, open-code).",
+      "plugin": "ui-design",
+      "kind": "agent",
+      "path": "plugins/ui-design/agents/ui-design-builder.md"
+    },
+    {
+      "name": "ui-design-reviewer",
+      "description": "UI design reviewer — lean agent: adversarial critique, scoring, design-system completeness, CMP-01 to CMP-04, triage routing. Delegates to tool adapter (claude-code, open-code).",
+      "plugin": "ui-design",
+      "kind": "agent",
+      "path": "plugins/ui-design/agents/ui-design-reviewer.md"
     },
     {
       "name": "visual-designer-visual-design-builder",
       "description": "Visual-design builder: produces visual designs — surfaces, color, typography, layout and hierarchy — from a brief. Verifies the design system is initialized before designing; closes gaps in DESIGN.md, tokens, components, contracts and rules when missing. Outputs visual-design documents, never production code.",
-      "plugin": "souls",
+      "plugin": "visual",
       "kind": "agent",
-      "path": "plugins/souls/agents/visual-designer-visual-design-builder.md"
+      "path": "plugins/visual/agents/visual-designer-visual-design-builder.md"
     },
     {
       "name": "visual-designer-visual-design-reviewer",
       "description": "Visual-design reviewer: adversarial critique of visual designs — scores surfaces, finds defects, never grades its own work. Assumes the design is wrong until proven right. Also reviews design-system completeness: DESIGN.md, tokens, components, contracts, CMP-01 to CMP-04.",
-      "plugin": "souls",
+      "plugin": "visual",
       "kind": "agent",
-      "path": "plugins/souls/agents/visual-designer-visual-design-reviewer.md"
+      "path": "plugins/visual/agents/visual-designer-visual-design-reviewer.md"
     }
   ]
 }

@@ -4,13 +4,15 @@ Documentation skills: docs governance, wiki rebuilds from raw sources, wiki guid
 
 Source: `./plugins/documentation`
 
-## Skills (11)
+## Skills (13)
 
 - [`create-slides-artifact`](skills/create-slides-artifact/) — Use when asked to make a slide deck, presentation or handoff deck as a Claude artifact, or to restyle or extend one, so the design system is resolved before any colour or typeface is chosen.
 - [`curate-wiki`](skills/curate-wiki/) — Use when asked to curate or refresh a repo's LLM wiki from its raw sources.
 - [`decision-artifact`](skills/decision-artifact/) — Use when the user's decisions from a triage, audit or plan are collected on an artifact page (a decision sheet with options and notes), when asked to build, update or check one, or when told to "check the decision artifact" before acting.
 - [`docs-governance`](skills/docs-governance/) — Use when auditing that every doc produced is saved in docs/raw_sources/ (committed) or .docs/ (gitignored working docs) as the source of truth, and that the curate-wiki process reads from raw_sources to keep the wiki updated.
 - [`handoff`](skills/handoff/) — Use when writing a handoff note for a human teammate taking over this work - TL;DR, what is done, risks, open items with owners, how to verify and gotchas, with secrets redacted.
+- [`librarian-builder-agent-soul`](skills/librarian-builder-agent-soul/) — Use when drafting docs, wiki pages and skill docs from raw sources
+- [`librarian-reviewer-agent-soul`](skills/librarian-reviewer-agent-soul/) — Use when auditing docs and wiki pages against docs governance
 - [`rebuild-wiki`](skills/rebuild-wiki/) — Use when rebuilding wiki pages from raw sources: reorganize raw source content into organized wiki pages with plugin navigation sections, keeping wiki structure (folders, index.html, JS assets).
 - [`use-case-docs-consistency-audit`](skills/use-case-docs-consistency-audit/) — Use when the person asks to audit docs for stale, conflicting, or duplicated content, or to check that docs and code agree; request type = docs consistency audit.
 - [`use-case-write-docs`](skills/use-case-write-docs/) — Use when the person asks to write documentation for a change, decision, or feature, saved as source of truth; request type = write docs.
@@ -21,3 +23,8 @@ Source: `./plugins/documentation`
 ## Commands (1)
 
 - [`curate-wiki`](commands/curate-wiki/) — Use when asked to curate or refresh a repo's LLM wiki from its raw sources — alias for the `curate-wiki` skill; see that skill for full rules, steps and output.
+
+## Agents (2)
+
+- [`librarian-builder`](agents/librarian-builder.md) — Librarian builder agent: drafts docs, wiki pages and skill docs from raw sources, and hands the draft to the reviewer. Never audits its own output.
+- [`librarian-reviewer`](agents/librarian-reviewer.md) — Librarian reviewer agent: audits docs and wiki pages against docs governance — raw_sources first, no duplication, accurate citation — and reports findings P0-P3. Never drafts its own docs.

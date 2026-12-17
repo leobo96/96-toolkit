@@ -1,7 +1,7 @@
 # sourced by tests/run.sh; uses its helpers and variables
 echo "== outside requests: only the orchestrator calls adapters; roles hand requests up"
 REF="$SRC/plugins/management/skills/routing/references/outside-requests.md"
-CTPO="$SRC/plugins/souls/agents/manager-entry.md"
+CTPO="$SRC/plugins/management/agents/manager-entry.md"
 for s in 'Outside data' 'Outside requests' 'Outside writes' 'delete' 'more than 5' 'the brief did not name' 'none'; do
   check "the outside-requests rule says: $s" "$(grep -qF -- "$s" "$REF" 2>/dev/null && echo yes)" "yes"
 done
@@ -23,7 +23,7 @@ for f in "$SRC/plugins/integrations/skills/*/SKILL.md"; do
   check "the orchestrator tools line allows the $srv server of $(basename "$(dirname "$f")")" "$(grep -m1 '^tools:' "$CTPO" | grep -qF -- "$srv*" && echo yes)" "yes"
 done
 check "no skill outside adapters allowlists an outside tool" "$(grep -lE '^allowed-tools:.*mcp__' "$SRC"/plugins/*/skills/*/SKILL.md | grep -v '/adapters/' | tr '\n' ' ')" ""
-for a in souls/agents/ux-researcher.md; do
+for a in product-research/agents/ux-researcher.md; do
   check "$a asks for outside changes in its report (Outside requests)" "$(grep -qF 'Outside requests' "$SRC/plugins/$a" && echo yes)" "yes"
 done
 ok

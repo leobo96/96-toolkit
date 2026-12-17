@@ -185,7 +185,6 @@ PAGE_MAP = [
     ("plugins/visual.md", "plugins/visual.md", "visual", ["visual"]),
     ("plugins/integrations.md", "plugins/integrations.md", "integrations", ["integrations"]),
     ("plugins/guard.md", "plugins/guard.md", "guard", ["guard"]),
-    ("plugins/souls.md", "plugins/souls.md", "souls", ["souls"]),
 ]
 
 # Add skill pages: one per real skill. Skills without a raw source page
@@ -286,7 +285,7 @@ The wiki is curated from `docs/raw_sources/` and from the skills and agents of t
 | Layer | Plugins | Purpose |
 |---|---|---|
 | Domain | `copywriting`, `delivery`, `dev-ex`, `documentation`, `engineering`, `management`, `platform`, `integrations`, `product-research`, `qa`, `release`, `security`, `session`, `triage`, `ui-design`, `visual` | Core orchestratable skills — atomic capabilities that use cases compose |
-| Infra | `guard`, `souls` | Cross-repo adaptation plumbing — guard, souls |
+| Infra | `guard` | Cross-repo adaptation plumbing — hooks and lint rules |
 
 ## Concepts
 

@@ -1,10 +1,10 @@
-# engineering (0.1.0)
+# engineering (1.0.0)
 
-Engineering skills catalogue: product-engineering rules for backend (serverless, DDD/CQRS), frontend (React, routing, API layer, craft, Storybook), TypeScript and Zod conventions, security rules, coding principles, component extraction, coder spec-driven workflow, and eng reviewer audits.
+Engineering skills, including product-engineering rules for backend (serverless, DDD/CQRS), frontend (React, routing, API layer, craft, Storybook), TypeScript and Zod conventions, security rules, coding principles, component extraction, the coder spec-driven workflow, and eng reviewer audits.
 
 Source: `./plugins/engineering`
 
-## Skills (17)
+## Skills (19)
 
 - [`app-routing-rules`](skills/app-routing-rules/) — Use when writing or reviewing routing code - TanStack Router code-based route trees, layout guards, typed navigation and the link wrapper, or Next.js Pages Router pages, query params, auth and navigation callbacks. Pages layer vs framework-agnostic modules.
 - [`auth`](skills/auth/) — Use when implementing authentication with Better Auth in a TypeScript app - sign-in, email and password, two-factor, organizations and roles, session and CSRF security, or creating an auth layer.
@@ -12,6 +12,8 @@ Source: `./plugins/engineering`
 - [`coding-principles`](skills/coding-principles/) — Use when designing classes or layers, deciding whether to add an abstraction, dependency, flag or config option, writing a plan or PR description, or reviewing a change for scope creep. OOP, architecture, simplicity and surgical-change rules.
 - [`ddd-cqrs-backend`](skills/ddd-cqrs-backend/) — Use when writing or reviewing backend TypeScript organised as DDD/CQRS modules with constructor DI - module folders, public index, aggregates, entities, serializers, repositories, command and query handlers, engines, module interfaces, read-schema naming.
 - [`email`](skills/email/) — Use when building email features in code - templates, sending and receiving through the repo's email provider, webhooks, retries and idempotency, suppression, deliverability and sender authentication.
+- [`eng-agent-soul`](skills/eng-agent-soul/) — Use when implementing backend and frontend code — DDD/CQRS, React, TypeScript
+- [`eng-reviewer-agent-soul`](skills/eng-reviewer-agent-soul/) — Use when auditing code diffs against conventions and frontend load speed
 - [`extract-components`](skills/extract-components/) — Use when extracting reusable components or ui-designer tokens from an app codebase, consolidating duplicated UI, or setting up or restructuring a component library or ui-designer system (tokens, variants, a11y, Storybook, packaging, adoption).
 - [`frontend-api-layer`](skills/frontend-api-layer/) — Use when writing or reviewing TanStack Query hooks, query/command files, cache keys, mock fixtures for fetched shapes, optimistic mutations, mutation toasts, react-hook-form field naming, or frontend error reporting. The user's API-layer conventions.
 - [`frontend-craft-rules`](skills/frontend-craft-rules/) — Use when building or reviewing frontend UI code for speed (long lists, fonts, layout shift), forms and inputs, touch and keyboard access, mobile-web quirks, cleaning up AI-written code, or the standards a UI diff review applies.
@@ -27,3 +29,8 @@ Source: `./plugins/engineering`
 ## Commands (1)
 
 - [`extract-components`](commands/extract-components/) — Use when extracting reusable components or ui-designer tokens from an app codebase — alias for the `extract-components` skill; see that skill for full rules, steps and output.
+
+## Agents (2)
+
+- [`eng-reviewer`](agents/eng-reviewer.md) — Eng-reviewer agent: audits code diffs against committed conventions (convention audit) and reviews frontend perceived speed (load speed). Sidecar oversight of the coder work — reviews what the coder produces, never downstream; never writes production code.
+- [`eng`](agents/eng.md) — Coder agent: implements backend and frontend code — DDD/CQRS/FCIS backend modules, app routing, React components, frontend API layer, serverless backend, TypeScript and Zod conventions. Never designs; never reviews its own work.

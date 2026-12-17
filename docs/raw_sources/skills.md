@@ -110,11 +110,11 @@ Agents (preloaded skills per agent are in each plugin's `agents/` folder): `mana
 | `copy-reviewing` | copywriting | domain | Personal copy |
 | `artifact-claude` | integrations | infra | Adapters |
 | `artifact-local` | integrations | infra | Adapters |
-| `manager-entry-template-design-reviewer` | souls | infra | Souls |
-| `manager-entry-template-design` | souls | infra | Souls |
-| `ui-design-builder-agent-soul` | souls | infra | Souls |
-| `ui-design-reviewer-agent-soul` | souls | infra | Souls |
-| `ux-researcher-agent-soul` | souls | infra | Souls |
+| `manager-entry-template-design-reviewer` | ui-design | infra | Souls |
+| `manager-entry-template-design` | ui-design | infra | Souls |
+| `ui-design-builder-agent-soul` | ui-design | infra | Souls |
+| `ui-design-reviewer-agent-soul` | ui-design | infra | Souls |
+| `ux-researcher-agent-soul` | product-research | infra | Souls |
 | `design-system-agents-md` | ui-design | domain | Designer |
 | `design-system-cmp-checks` | ui-design | domain | Designer |
 | `design-system-components` | ui-design | domain | Designer |
@@ -129,20 +129,20 @@ Agents (preloaded skills per agent are in each plugin's `agents/` folder): `mana
 | `ui-critique-review` | ui-design | domain | Designer |
 | `visual-design` | visual | domain | visual-designer-builder / visual-designer-reviewer |
 | `design-md-model` | visual | domain | library (DESIGN.md model and compliance gate) |
-| `eng-agent-soul` | souls | infra | eng |
-| `eng-reviewer-agent-soul` | souls | infra | eng-reviewer |
-| `pm-reviewer-agent-soul` | souls | infra | pm-reviewer |
-| `prototype-builder-agent-soul` | souls | infra | ui-designer |
-| `prototype-reviewer-agent-soul` | souls | infra | ui-designer |
-| `qa-agent-soul` | souls | infra | QA |
-| `security-agent-soul` | souls | infra | Security |
-| `visual-designer-visual-design-builder-agent-soul` | souls | infra | visual-designer-builder |
-| `visual-designer-visual-design-reviewer-agent-soul` | souls | infra | visual-designer-reviewer |
-| `copywriter-builder-agent-soul` | souls | infra | Personal copy |
-| `copywriter-reviewer-agent-soul` | souls | infra | Personal copy |
-| `librarian-builder-agent-soul` | souls | infra | Librarian |
-| `librarian-reviewer-agent-soul` | souls | infra | Librarian |
-| `platform-agent-soul` | souls | infra | platform |
+| `eng-agent-soul` | engineering | infra | eng |
+| `eng-reviewer-agent-soul` | engineering | infra | eng-reviewer |
+| `pm-reviewer-agent-soul` | product-research | infra | pm-reviewer |
+| `prototype-builder-agent-soul` | ui-design | infra | ui-designer |
+| `prototype-reviewer-agent-soul` | ui-design | infra | ui-designer |
+| `qa-agent-soul` | qa | infra | QA |
+| `security-agent-soul` | security | infra | Security |
+| `visual-designer-visual-design-builder-agent-soul` | visual | infra | visual-designer-builder |
+| `visual-designer-visual-design-reviewer-agent-soul` | visual | infra | visual-designer-reviewer |
+| `copywriter-builder-agent-soul` | copywriting | infra | Personal copy |
+| `copywriter-reviewer-agent-soul` | copywriting | infra | Personal copy |
+| `librarian-builder-agent-soul` | documentation | infra | Librarian |
+| `librarian-reviewer-agent-soul` | documentation | infra | Librarian |
+| `platform-agent-soul` | platform | infra | platform |
 
 ## Use-case skills in application
 

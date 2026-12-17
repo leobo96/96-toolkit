@@ -10,5 +10,17 @@
   "license": "MIT",
   "skills": [
     "./skills/"
+  ],
+  "extensions": {
+    "com.nousresearch.hermes": {
+      "agents": "agents",
+      "skills": "skills"
+    }
+  },
+  "agents": [
+    "./agents/prototype-builder.md",
+    "./agents/prototype-reviewer.md",
+    "./agents/ui-design-builder.md",
+    "./agents/ui-design-reviewer.md"
   ]
 }

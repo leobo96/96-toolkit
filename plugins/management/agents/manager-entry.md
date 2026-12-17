@@ -11,7 +11,7 @@ skills:
 
 ## Scope
 
-Agent persona for `manager-entry`. Full rules, preloaded skills (lane load), and report contract live in `plugins/souls/skills/manager-entry-agent-soul/SKILL.md`.
+Agent persona for `manager-entry`. Full rules, preloaded skills (lane load), and report contract live in `plugins/management/skills/manager-entry-agent-soul/SKILL.md`.
 
 Soul: skills/manager-entry-agent-soul/SKILL.md
 
@@ -21,7 +21,7 @@ Only the entry shell reads or changes outside systems (tracker, support inbox, e
 
 ## Composition root
 
-The alias table and modules map live in `plugins/management/modules.md` and `plugins/management/registry.md`. Port contracts (`<capability>-port`) and real adapters (`<capability>-<host>`) live in `integrations`; use cases live in `application`.
+The alias table and modules map live in `plugins/management/modules.md` and `plugins/management/registry.md`. Port contracts (`<capability>-port`) and real adapters (`<capability>-<host>`) live in `integrations`; use cases live in the plugin of the capability they deliver.
 
 ## Harness mapping (Claude Code)
 

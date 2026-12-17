@@ -3,14 +3,15 @@
   "name": "copywriting",
   "displayName": "96 Copywriting",
   "version": "1.0.0",
-  "description": "Copywriting skill catalogue: builder/reviewer split for personal-site copy and work notes. Domain skills consumed by copywriter agents in agentic-souls.",
+  "description": "Copywriting skill catalogue: builder/reviewer split for personal-site copy and work notes. The copywriter builder and reviewer agents live here.",
   "author": {
     "name": "Leonardo Bonaventura"
   },
   "license": "MIT",
   "extensions": {
     "com.nousresearch.hermes": {
-      "skills": "skills"
+      "skills": "skills",
+      "agents": "agents"
     }
   }
 }

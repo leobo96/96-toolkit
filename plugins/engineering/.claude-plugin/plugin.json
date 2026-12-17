@@ -7,5 +7,15 @@
   "skills": [
     "./commands/",
     "./skills/"
+  ],
+  "extensions": {
+    "com.nousresearch.hermes": {
+      "agents": "agents",
+      "skills": "skills"
+    }
+  },
+  "agents": [
+    "./agents/eng.md",
+    "./agents/eng-reviewer.md"
   ]
 }
