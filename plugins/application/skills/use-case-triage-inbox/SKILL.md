@@ -25,6 +25,8 @@ capabilities:
       reason: References use-case-prod-error-triage in skill body
     - skill: tracker
       reason: Requires tracker dependency port
+    - skill: artifact-publishing
+      reason: Publishes the Decisions for you page; falls back to a local file when the host is not connected
   effects:
     - asks_user: true
       writes_outside: false

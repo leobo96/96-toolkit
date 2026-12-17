@@ -8,12 +8,13 @@ The only place an alias is bound to a plugin. A plugin's text says "the `<alias>
 | Alias | Type | Plugin | Name | Need |
 |---|---|---|---|---|
 | `agent-conduct` | knowledge | `management` | `agent-behavior-rules` | optional |
-| `artifact-publishing` | capability | `adapters` | `adapters-claude-artifact` | optional |
+| `artifact-publishing` | capability | `ports` | `port-artifact` | optional |
 | `authentication` | knowledge | `engineering` | `product-eng-auth` | optional |
 | `branch-retargeting` | capability | `souls` | `platform` | optional |
 | `branch-workflow` | capability | `souls` | `platform` | optional |
 | `bug-diagnosis` | knowledge | `qa` | `debug-bug-fix-verification` | optional |
 | `change-propagation` | capability | `souls` | `platform` | optional |
+| `claude-artifact` | capability | `adapters` | `adapters-claude-artifact` | optional |
 | `code-reviewer` | capability | `souls` | `eng-reviewer` | optional |
 | `coder` | capability | `souls` | `eng` | optional |
 | `component-extraction` | capability | `souls` | `eng` | optional |
@@ -33,6 +34,7 @@ The only place an alias is bound to a plugin. A plugin's text says "the `<alias>
 | `issue-creation` | capability | `souls` | `ux-researcher` | optional |
 | `launch-readiness` | capability | `souls` | `qa` | optional |
 | `library-docs` | capability | `ports` | `port-library-docs` | optional |
+| `local-artifact` | capability | `adapters` | `adapters-local-artifact` | optional |
 | `local-servers` | knowledge | `common` | `dev-servers` | optional |
 | `owner-preferences` | knowledge | `admin` | `preferences` | optional |
 | `pipeline-repair` | capability | `souls` | `qa` | optional |

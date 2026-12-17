@@ -253,6 +253,7 @@ Depends on: none
 
 Port contracts for outside systems: tracker, support-inbox, error-monitor, library-docs, vocabulary and analytics. Defines vendor-neutral operations; the entry shell resolves each port through an adapter skill.
 
+- skill `port-artifact`
 - skill `port-error-monitor`
 - skill `port-library-docs`
 - skill `port-support-inbox`
@@ -286,6 +287,8 @@ Depends on: none
 Real adapter skills for outside systems: one adapter per product (Linear, Intercom, Sentry, LaunchDarkly, Slack, Airtable). Linked to management; management is the only caller.
 
 - skill `infra-adapters-airtable`
+- skill `adapters-claude-artifact`
+- skill `adapters-local-artifact`
 - skill `infra-adapters-intercom`
 - skill `infra-adapters-launchdarkly`
 - skill `infra-adapters-linear`

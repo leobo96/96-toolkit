@@ -104,11 +104,11 @@
     {
       "alias": "artifact-publishing",
       "type": "capability",
-      "plugin": "adapters",
+      "plugin": "ports",
       "module_kind": "library",
-      "target": "adapters-claude-artifact",
+      "target": "port-artifact",
       "target_kind": "skill",
-      "target_path": "plugins/adapters/skills/adapters-claude-artifact/SKILL.md",
+      "target_path": "plugins/ports/skills/port-artifact/SKILL.md",
       "need": "optional"
     },
     {
@@ -159,6 +159,16 @@
       "target": "platform",
       "target_kind": "agent",
       "target_path": "plugins/souls/agents/platform.md",
+      "need": "optional"
+    },
+    {
+      "alias": "claude-artifact",
+      "type": "capability",
+      "plugin": "adapters",
+      "module_kind": "library",
+      "target": "adapters-claude-artifact",
+      "target_kind": "skill",
+      "target_path": "plugins/adapters/skills/adapters-claude-artifact/SKILL.md",
       "need": "optional"
     },
     {
@@ -349,6 +359,16 @@
       "target": "port-library-docs",
       "target_kind": "skill",
       "target_path": "plugins/ports/skills/port-library-docs/SKILL.md",
+      "need": "optional"
+    },
+    {
+      "alias": "local-artifact",
+      "type": "capability",
+      "plugin": "adapters",
+      "module_kind": "library",
+      "target": "adapters-local-artifact",
+      "target_kind": "skill",
+      "target_path": "plugins/adapters/skills/adapters-local-artifact/SKILL.md",
       "need": "optional"
     },
     {
@@ -877,6 +897,13 @@
       "plugin": "adapters",
       "kind": "skill",
       "path": "plugins/adapters/skills/adapters-linear/SKILL.md"
+    },
+    {
+      "name": "adapters-local-artifact",
+      "description": "Use when the repo's `Artifacts` is Local file, or the hosted artifact host is not connected, and a skill has a finished HTML page (a plan, a report, a decisions page) that must still reach the person: writes it as a self-contained file in the artifacts folder and reports the absolute path.",
+      "plugin": "adapters",
+      "kind": "skill",
+      "path": "plugins/adapters/skills/adapters-local-artifact/SKILL.md"
     },
     {
       "name": "adapters-posthog",
@@ -1584,6 +1611,13 @@
       "plugin": "ports",
       "kind": "skill",
       "path": "plugins/ports/skills/port-analytics/SKILL.md"
+    },
+    {
+      "name": "port-artifact",
+      "description": "Use when a skill has a finished HTML page (a plan, a report, a decisions page) to publish or update and must not name a host: this is the artifact port, it defines the operations and picks the adapter by the repo's `Artifacts` key, falling back to a local file when the host is not connected.",
+      "plugin": "ports",
+      "kind": "skill",
+      "path": "plugins/ports/skills/port-artifact/SKILL.md"
     },
     {
       "name": "port-error-monitor",

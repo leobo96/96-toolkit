@@ -80,6 +80,7 @@ Agents (preloaded skills per agent are in each plugin's `agents/` folder): `mana
 | `decision-artifact` | common | domain | Communication |
 | `dev-ex-dependencies` | dev-ex | domain | Dependencies |
 | `port-tracker` | ports | domain | Adapters |
+| `port-artifact` | ports | domain | Adapters |
 | `port-support-inbox` | ports | domain | Adapters |
 | `port-error-monitor` | ports | domain | Adapters |
 | `port-library-docs` | ports | domain | Adapters |

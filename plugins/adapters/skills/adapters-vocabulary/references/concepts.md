@@ -15,6 +15,7 @@ One row per concept: what it means, the key a repo defines, and an example value
 | A repo script that does the triage | `Triage script` | `node scripts/triage.mjs` |
 | Product analytics tool, its projects and the repo's event rules | `Analytics`, `Analytics projects`, `Tracking guidelines` | `Mixpanel`, `prod 123, non-prod 456`, `docs/TRACKING.md` |
 | Domain ownership rules a spec must respect | `Domains` | `billing owns payments; sales views live in internal web` |
+| Where finished HTML pages go (hosted artifact or a local file) and the folder for local ones | `Artifacts`, `Artifacts folder` | `Claude artifact`, `.claude/artifacts` |
 | Support inbox, its knowledge reference and ids | `Support inbox`, `Product knowledge`, `Support knowledge ids` | `Intercom`, `docs/product-model.md`, `wrapper skill` |
 | Status an issue gets after the base merge, and the bug-backlog project | `Status after base merge`, `Bug backlog project` | `Released Staging`, `Zero Bug Backlog` |
 | Local quality gates | `Typecheck command`, `Related-test command` | `pnpm check`, `pnpm test` |

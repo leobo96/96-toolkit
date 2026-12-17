@@ -1,4 +1,9 @@
 # Changelog
+## Unreleased: artifact port with a hosted and a local adapter
+
+- New port `port-artifact` (publish-new, update, read, find-mine) behind the `artifact-publishing` alias, chosen by the repo's `Artifacts` key (`Claude artifact` or `Local file`; folder in `Artifacts folder`). New adapter `adapters-local-artifact` writes the page to disk; `adapters-claude-artifact` and the port fall back to it when the hosted host is not connected.
+- `use-case-triage-inbox` publishes its "Decisions for you" page through the port and reports the local path when the host is unavailable. `manager-entry` preloads the port and both adapters.
+
 ## Unreleased: dropped the old brand prefix from skills, agents and scripts
 
 - Skill, agent, hook, Grit rule and script names no longer carry the `leo-` prefix: `leo-qa` is the `qa` agent, `leo-use-case-triage-inbox` is `use-case-triage-inbox`, soul skills are `<agent-name>-agent-soul`, and the repo-values convention is `working-with-<repo>`. The brand lives in the marketplace namespace (`96-toolkit`) and the plugin display labels. (renames-skip)
