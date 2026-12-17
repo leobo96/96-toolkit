@@ -1,0 +1,19 @@
+# Oxlint JS plugins
+
+Copied from the Plannix repo (`oxlint-plugins/`, 17 Dec 2026). Rules are written against the Oxlint JS plugin API (ESLint-compatible `create(context)` visitors), loaded through `jsPlugins` in `.oxlintrc.json`.
+
+| File | Holds |
+|---|---|
+| `index.mjs` | Plugin entry: `meta.name` `plannix` (rename it when you adopt the pack) and the merged `rules` map |
+| `plugin2.mjs`, `plugin3.mjs` | Ports of the Biome GritQL rules in `../biome-plugins` plus later rules |
+| `native-ports.mjs` | Rules ported natively from Biome built-ins |
+| `italian-copy-json.mjs`, `italian-copy-host.ts` | `italian-copy-json`: flags English UI copy in Italian JSON dictionaries |
+| `__fixtures__/` | `bad` / `good` fixtures per rule |
+
+Use:
+```json
+{ "jsPlugins": [{ "name": "plannix", "specifier": "./oxlint-plugins/index.mjs" }],
+  "rules": { "plannix/<rule>": "error" } }
+```
+
+Some rules are Plannix-specific (names, paths, vocabulary). Read a rule before registering it and scope it with `overrides[].files`. Biome rules remain in `../biome-plugins` for repos that still use Biome.
