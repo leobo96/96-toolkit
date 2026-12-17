@@ -57,6 +57,17 @@ Full rescore after the votes are applied: independent read-only scorers (at most
 
 Which group a test belongs in follows `references/grouping-rules.md` (core = the goal's happy path, extra = an edge case that needs the whole system, other = the claim does not need e2e). Read it before any regroup or grouping audit.
 
+### Grouping audit (17 Dec procedure and traps)
+
+A read-only audit proposes a group for every row from its claim, using `references/grouping-rules.md`.
+- **Chunks:** at most 35 specs per reader, split by journey, one `today-N.json` (file, line, title, group, score) and one `chunk-N.txt` per reader; four readers at once after the agent-budget question. A reader writes `out-N.tsv` (only rows whose group changes: file, title, today, proposed, evidence), `out-N.goals.tsv` and `out-N.count`, and the count must equal the rows in `today-N.json`.
+- **Read every spec.** Say it in the brief: "open and read every spec in full; titles alone are not a reading; list a spec you did not read." A reader that skims returns a plausible diff (chunk 7 judged 25 of 35 specs from titles); check the reply for "skimmed" and redo that chunk.
+- **A goal spans files.** The core file and the extra file of one goal (`x.spec.ts` in `core/` and `extra/`) are one goal; a per-file reader cannot see the sibling, so a promotion in one and a kept core in the other gives two core tests, and a demotion leaves none (17 Dec: no-core goals went from 149 to 245, multi-core from 4 to 16). Do not accept core changes from per-file readers. Run a separate core pass per goal, reading both files, after the other moves.
+- **A gap is reported, never filled.** Tell readers not to promote an edge case to core for a goal that has no happy path; the owner decides goal by goal.
+- **`@critical` rows** are flagged and never moved without the owner's OK.
+- **Merge checks:** every change matches a today row by file and title and its today group; no duplicate; counts match. Put the diff on the scorecard as a Regroup tab (type, today, proposed, evidence) for review before applying.
+- **Apply only moves that involve `other` and `extra`.** Core changes wait for the core pass. A row moved from `other` into core or extra with a max below 10 is raised to 10 (it now has an on-screen claim), otherwise the cap rule is broken.
+
 ## Consent gates
 
 Any Playwright or dev-server run needs explicit consent naming mode, specs and workers. Any agent dispatch needs the budget answer. Both go through ask-user.
