@@ -1,4 +1,8 @@
 # Changelog
+## Unreleased: artifact adapter and port match the real tools
+
+- `adapters-claude-artifact` and `port-artifact` now name the tools as a real session shows them (`mcp__claude-artifacts__publish_files`, `publish_version`, `edit_version`, `get_artifact`, `read_artifact`, `list_artifacts`, `list_files`, comment and db tools), the publish result fields (`slug`, `version`, `url`, `read`), the conflict and `shared_live` rules, and the `CLAUDE_CODE_ARTIFACT` flag behind a missing host. Say "created" or "updated", never "published".
+
 ## Unreleased: setup turns on the artifact tools
 
 - `install-settings.py` sets `env.CLAUDE_CODE_ARTIFACT` to `"1"` (in code, because the template holds no `env`), so `setup.py apply --global-settings` and `install-settings.py` enable the artifact tools for new sessions (a launcher that exports 0 left them off). The template's default agent is now `souls:manager-entry` (it named the old `manager-entry:manager-entry` plugin).

@@ -46,7 +46,7 @@ A host-neutral set of operations on the repo's artifacts. Callers say "the `arti
 | read | read | one artifact's content and version |
 | find-mine | read | earlier artifacts matching a title, so none is duplicated |
 
-A page is one self-contained `index.html`: inline CSS and scripts, no external fonts, images or calls. It cites issue keys and links, never secrets, tokens or customer data. Publishing never deletes or moves the source file. Hosted writes always prompt; never pre-approve them. A new hosted artifact starts private to its owner: sharing is the person's decision.
+A page is one self-contained `index.html`: inline CSS and scripts; remote images and calls to other hosts are blocked. It cites issue keys and links, never secrets, tokens or customer data. Publishing never deletes or moves the source file. A new hosted artifact starts private to its owner: sharing is the person's decision, and no operation here shares or unshares. A hosted write needs no extra prompt when the person asked for the page; it never changes who can see it.
 
 ## Choosing the adapter
 Read the repo's `Artifacts` key straight from its vocabulary (the `Repo values` section of CLAUDE.md); no other plugin is needed.
@@ -59,4 +59,4 @@ Read the repo's `Artifacts` key straight from its vocabulary (the `Repo values` 
 Unset: use the Claude artifact adapter when its tools are connected, else the local adapter, and suggest saving `Artifacts` in the repo's vocabulary or personal memory.
 
 ## Hosted host not connected
-When the hosted adapter's tools are missing or the host fails to connect, do not stop and do not ask the person to wait: say once that the host is unavailable (the person connects it through the host's connector settings or `/mcp` in an interactive session), then use the local adapter in the same run. The report gives the local path and says the page was not published. A later run publishes the same file when the host is back.
+When the hosted adapter's tools are missing (the `artifact` tools are absent, or `CLAUDE_CODE_ARTIFACT` is 0) or the host fails to connect, do not stop and do not ask the person to wait: say once that the host is unavailable (the adapter names the flag or connector to fix), then use the local adapter in the same run. The report gives the local path and says the page was not published. A later run publishes the same file when the host is back.

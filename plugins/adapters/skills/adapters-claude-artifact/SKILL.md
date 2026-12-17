@@ -29,24 +29,29 @@ capabilities:
 
 # Claude artifact adapter
 
-Binds "publish this HTML page" to the artifacts server of the harness. No CLI covers it, so the artifacts MCP tools are the route (`publish_files`, `publish_version`, `edit_version`, `read_artifact`, `get_artifact`, `list_artifacts`). The page itself is built by the calling skill; this adapter only moves it.
+Binds "publish this HTML page" to the artifacts server of the harness. No CLI covers it, so the server's MCP tools are the route; verified on a real session (Claude Code 2.1.351), where they appear as `mcp__claude-artifacts__<name>`. The page itself is built by the calling skill; this adapter only moves it.
 
 ## Operations
-| Operation | Tool | Kind |
+| Operation | Tool (`mcp__claude-artifacts__`…) | Kind |
 |---|---|---|
-| publish-new | `publish_files` (`files: [{as: "index.html", path: <absolute path>}]`, `title`, `icon`) for a file on disk; `publish_version` (`content`, `title`, `icon`) when the HTML is only in context | write |
-| update | `get_artifact` for the live `base_version`, then `publish_files` / `publish_version` with `slug` and `base_version`; `edit_version` for a small text change | write |
-| read | `read_artifact` (`slug` or claude.ai link) | read |
-| find-mine | `list_artifacts` (`query` on title) to find an earlier plan before publishing a duplicate | read |
+| publish-new | `publish_files` (`title`, `icon`, `files: [{as: "index.html", path: <absolute path>}]`, no `slug`) for a file on disk; `publish_version` (`title`, `icon`, `content`) only when the HTML is in context | write |
+| update | `get_artifact` for the live version, then `publish_files` or `publish_version` with `slug` and `base_version`; `list_files` first for a multi-file artifact; `edit_version` (`slug`, `base_version`, `edits: [{old_text, new_text}]`) for a small text change | write |
+| read | `read_artifact` (`slug` or claude.ai link) for the HTML, `get_artifact` for slug, version, title and `read` mode only | read |
+| find-mine | `list_artifacts` (`query` on title) to find an earlier page before publishing a duplicate | read |
+| comments | `read_comments`, `read_all_comments`, `reply_comment`, `resolve_comment` | read / write |
+| page data | `db_get`, `db_list`, `db_query`, `db_write`, only for a page that declares a database | read / write |
+
+A publish returns `slug`, `version`, `url`, `read` (who can see it; `owner` when new) and `title`. Echo `version` as the next `base_version`; a mismatch is a conflict: read again, redo the change, retry.
 
 ## Mechanics
-- **Host not connected:** when the artifacts tools are missing, or a call fails to reach the host, do not retry in a loop: say the host is unavailable (the person connects it through the claude.ai connector settings, or `/mcp` in an interactive session) and hand the page to the local adapter (`adapters-local-artifact`) in the same run.
-- Call the server's `guide` (topic `pages`) once per session before the first publish; follow its page rules.
-- The page must be one self-contained `index.html`: inline CSS, no external fonts, scripts or images.
-- A new page needs `<meta name="claude:search" content="...">` right after `<title>` (two to four plain sentences, under 600 characters, no names or saved data); `render_plan_html.py` writes it. Add it to any other page before publishing.
-- A new artifact starts **private to the owner**. This adapter cannot share, publish to the web or unshare: say so and give the link; the person decides on sharing.
-- Update, never duplicate: search `list_artifacts` by title (for example the cycle number) first, then republish with the live `base_version`. When the artifact is already shared, echo its `read` value as `shared_live`; a mismatch is rejected, so re-read it.
-- `icon` is one short generic word (for example `plan`, `calendar`).
-- Never put secrets, tokens or customer data in the page; a plan cites issue keys and links, not personal details.
+- **Tools missing:** `ToolSearch` finds nothing named `artifact`, or the process has `CLAUDE_CODE_ARTIFACT=0` (a launcher can export it). Do not retry in a loop and do not invent names: say the host is unavailable, name the flag (`env.CLAUDE_CODE_ARTIFACT` is `"1"` in `~/.claude/settings.json`, which `scripts/setup/install-settings.py` writes; it applies once the settings reload) and hand the page to `adapters-local-artifact` in the same run. After the settings edit the tools can appear in the same session; check again before giving up.
+- Call `guide` (topic `pages`) once per session before the first publish, and `guide` with `intent: other` before a new page; follow the page rules.
+- The page is one self-contained `index.html`: inline CSS and scripts; remote images and other hosts are blocked, fonts and libraries only from the hosts the guide lists. Read a file you did not write before publishing it.
+- A new page needs `<meta name="claude:search" content="...">` right after `<title>` (two to four plain sentences, under 600 characters, no names or saved data); `render_plan_html.py` writes it. Add it to any other page, and keep it right on every later edit.
+- A new artifact is **private to the owner**. The server cannot share, web-publish or unshare: say so and give the link; the person decides.
+- Update, never duplicate: `list_artifacts` by title first, then republish with the live version. When `read` is `users`, `org` or `public`, pass it as `shared_live` (and `artifact_title` for `public`).
+- `icon` is one short generic word (for example `plan`, `checklist`).
+- Never put secrets, tokens or customer data in the page; cite issue keys and links.
 - A local file stays the source: publishing does not delete or move it.
-- Report the artifact link, the version and whether it was created or updated.
+- Wording: say the artifact was created or updated, never "published" (people read that as shared).
+- Report the url, the version and whether it was created or updated.
