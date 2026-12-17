@@ -1,4 +1,8 @@
 # Changelog
+## Unreleased: setup turns on the artifact tools
+
+- `install-settings.py` sets `env.CLAUDE_CODE_ARTIFACT` to `"1"` (in code, because the template holds no `env`), so `setup.py apply --global-settings` and `install-settings.py` enable the artifact tools for new sessions (a launcher that exports 0 left them off). The template's default agent is now `souls:manager-entry` (it named the old `manager-entry:manager-entry` plugin).
+
 ## Unreleased: artifact port with a hosted and a local adapter
 
 - New port `port-artifact` (publish-new, update, read, find-mine) behind the `artifact-publishing` alias, chosen by the repo's `Artifacts` key (`Claude artifact` or `Local file`; folder in `Artifacts folder`). New adapter `adapters-local-artifact` writes the page to disk; `adapters-claude-artifact` and the port fall back to it when the hosted host is not connected.

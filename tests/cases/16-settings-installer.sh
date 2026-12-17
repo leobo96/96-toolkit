@@ -15,8 +15,9 @@ check "install sets the nested leaf" "$(jq -r '.permissions.defaultMode' "$STARG
 check "install keeps the permissions sibling" "$(jq -c '.permissions.allow' "$STARGET")" '["Bash(ls:*)"]'
 check "install keeps unrelated keys" "$(jq -c '[.env.K, .extra]' "$STARGET")" '["v",[1,2]]'
 check "install overwrites a template key" "$(jq -r '.model' "$STARGET")" "sonnet"
-check "install sets manager-entry as the default agent" "$(jq -r '.agent' "$STARGET")" "manager-entry:manager-entry"
-check "install sets manager-entry as the default entry shell" "$(jq -r '.defaultAgent' "$STARGET")" "manager-entry:manager-entry"
+check "install sets manager-entry as the default agent" "$(jq -r '.agent' "$STARGET")" "souls:manager-entry"
+check "install enables the artifact tools" "$(jq -r '.env.CLAUDE_CODE_ARTIFACT' "$STARGET")" "1"
+check "install sets manager-entry as the default entry shell" "$(jq -r '.defaultAgent' "$STARGET")" "souls:manager-entry"
 check "install keeps booleans typed" "$(jq -r '.verbose | type' "$STARGET")" "boolean"
 check "install backs up once" "$(baks)" "1"
 cmp -s "$WORK/settings-before.json" "$(ls "$(dirname "$STARGET")"/settings.json.bak-* | head -1)" && ok || bad "backup should hold the original bytes"
@@ -31,7 +32,7 @@ printf '{"permissions":"strict"}\n' > "$STARGET"; cp "$STARGET" "$WORK/settings-
 inst >/dev/null 2>&1; check "a non-object parent is refused" "$([[ $? -ne 0 ]] && echo refused)" "refused"
 cmp -s "$STARGET" "$WORK/settings-shape.json" && ok || bad "a refused merge must leave the file untouched"
 rm -f "$STARGET"; inst >/dev/null
-check "a missing target is created from the template" "$(jq -S -c . "$STARGET")" "$(jq -S -c . "$SRC/scripts/setup/settings/settings.template.json")"
+check "a missing target is created from the template plus the artifact env" "$(jq -S -c . "$STARGET")" "$(jq -S -c '. + {env: {CLAUDE_CODE_ARTIFACT: "1"}}' "$SRC/scripts/setup/settings/settings.template.json")"
 check "the HOME settings stay untouched" "$(cksum < "$SHOME/.claude/settings.json")" "$HOME_SUM"
 SLDIR="$WORK/symlink"; mkdir -p "$SLDIR/real"; printf '{"model":"opus"}\n' > "$SLDIR/real/settings.json"; ln -s "$SLDIR/real/settings.json" "$SLDIR/settings.json"
 HOME="$SHOME" python3 "$SRC/scripts/setup/install-settings.py" --target "$SLDIR/settings.json" >/dev/null

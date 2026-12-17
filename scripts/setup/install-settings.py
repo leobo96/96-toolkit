@@ -5,7 +5,7 @@
 
 Plugins cannot carry permissions, model or theme, so this sets just the leaf keys listed in
 `scripts/setup/settings/settings.template.json` (nested objects are merged leaf by leaf, so siblings such
-as permissions.allow survive). Keys outside the template are never touched. A no-op run and
+as permissions.allow survive). Keys outside the template are never touched, except `env.CLAUDE_CODE_ARTIFACT` = "1", which every install sets (a launcher that exports 0 turns the artifact tools off). A no-op run and
 --dry-run write nothing and create no backup. A real change backs the file up first, then
 writes through a temp file in the same directory and an atomic rename.
 --hooks also registers the guard hooks from `plugins/guard/hooks/hooks.settings.json` (script paths resolved to this
@@ -22,6 +22,8 @@ import tempfile
 import time
 
 SETUP = os.path.dirname(os.path.abspath(__file__))
+# Env vars every install sets. They live here, not in the template, which holds only portable keys (no env).
+REQUIRED_ENV = {"env": {"CLAUDE_CODE_ARTIFACT": "1"}}
 MISSING = object()
 
 
@@ -162,7 +164,7 @@ def main():
     args = parser.parse_args()
     args.target = os.path.realpath(args.target)
 
-    template = {} if args.hooks_only else read_json_object(args.template, "template")
+    template = {} if args.hooks_only else {**read_json_object(args.template, "template"), **REQUIRED_ENV}
     args.hooks = args.hooks or args.hooks_only
     exists = os.path.exists(args.target)
     settings = read_json_object(args.target, "target") if exists else {}
