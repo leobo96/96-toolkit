@@ -81,6 +81,7 @@
   & h2,
   & h3,
   & h4 {
+    scroll-margin-top: calc(var(--size-header-height) + var(--spacing-16));
     margin-top: var(--spacing-32);
     font-family: var(--font-mono);
     font-size: var(--text-13);

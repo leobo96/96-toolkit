@@ -249,5 +249,22 @@ for (const [q, expected] of samples) {
   check('skill page count equals public skills', skillDirs === data.skills.length, `${skillDirs}/${data.skills.length} (en)`)
 }
 
+// --- home: plugins by purpose (each exactly once), jobs, three paths ---
+{
+  const homeHtml = readFileSync(join(dist, base ? base.slice(1) : '', 'en/index.html'), 'utf8')
+  const region = (id) => {
+    const at = homeHtml.indexOf(`id="${id}"`)
+    return at < 0 ? '' : homeHtml.slice(at).split('</section>')[0]
+  }
+  const purpose = region('by-purpose')
+  const notOnce = data.plugins.filter((p) => (purpose.split(`/en/plugins/${p.name}/"`).length - 1) !== 1).map((p) => p.name)
+  check('home lists every plugin exactly once, grouped by purpose', purpose !== '' && notOnce.length === 0, notOnce.slice(0, 5).join(', '))
+  const jobs = region('jobs')
+  const missingJobs = data.jobs.filter(([label]) => !jobs.includes(label.replace(/&/g, '&amp;'))).map((j) => j[0])
+  check('home lists every job', jobs !== '' && missingJobs.length === 0, missingJobs.join(', '))
+  check('home has the three paths (Start, Browse by job, Plugins)', ['/en/start/', '#jobs', '/en/plugins/'].every((x) => homeHtml.includes(`href="${base}${x}"`) || homeHtml.includes(`href="${x}"`)))
+  check('start page is a Get started page', readFileSync(join(dist, base ? base.slice(1) : '', 'en/start/index.html'), 'utf8').includes('Get started'))
+}
+
 console.log(failures ? `\n${failures} FAILURE(S)` : '\nall checks passed')
 process.exit(failures ? 1 : 0)

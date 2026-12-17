@@ -55,6 +55,14 @@ function inline(s) {
     .replace(/\[([^\]]+)\]\([^)\s]+\)/g, '$1')
 }
 function mdToHtml(md, headingOffset = 1) {
+  const seenIds = new Set()
+  const slug = (text) => {
+    const base = text.toLowerCase().replace(/<[^>]*>/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'section'
+    let id = base
+    for (let n = 2; seenIds.has(id); n++) id = `${base}-${n}`
+    seenIds.add(id)
+    return id
+  }
   const lines = md.replace(/\r/g, '').split('\n')
   const out = []
   let i = 0
@@ -74,7 +82,7 @@ function mdToHtml(md, headingOffset = 1) {
       // The page title is rendered by the route; drop the body's first H1.
       if (h[1] === '#' && !firstHeadingSkipped) { firstHeadingSkipped = true; i++; continue }
       const level = Math.min(h[1].length + headingOffset, 4)
-      out.push(`<h${level}>${inline(h[2])}</h${level}>`)
+      out.push(`<h${level} id="${slug(h[2])}">${inline(h[2])}</h${level}>`)
       i++
       continue
     }
@@ -317,10 +325,10 @@ const concepts = conceptDefs.map((c, i) => {
   const md = read(join(wiki, 'content/en/concepts', c.file))
   const lede = md.split('\n').find((l) => l.trim() && !l.startsWith('#')) || ''
   const source = `wiki/content/en/concepts/${c.file}`
-  return { ...c, source, updated: gitDate(repo, source), edit: source, plugin: curated.conceptPlugin[c.slug] || null, n: String(i + 1).padStart(2, '0'), lede: lede.trim(), html: mdToHtml(md) }
+  return { ...c, source, updated: gitDate(repo, source), edit: source, plugin: curated.conceptPlugin[c.slug] || null, n: String(i + 1).padStart(2, '0'), lede: lede.trim(), html: mdToHtml(md, 0) }
 })
-const startEn = mdToHtml(read(join(wiki, 'content/en/start.md')))
-const startIt = mdToHtml(read(join(wiki, 'content/it/start.md')))
+const startEn = mdToHtml(read(join(wiki, 'content/en/start.md')), 0)
+const startIt = mdToHtml(read(join(wiki, 'content/it/start.md')), 0)
 
 // ---------- resources: FAQ, troubleshooting (curated), changelog (the repo's CHANGELOG.md) ----------
 const resources = {

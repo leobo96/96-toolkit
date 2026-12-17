@@ -1,67 +1,45 @@
 import { createFileRoute, notFound } from '@tanstack/react-router'
-import { useState } from 'react'
-import { Margin, PluginRow } from '../../../components/ui'
-import { counts, plugins } from '../../../lib/data'
+import { DocsPage } from '../../../components/docs/DocsPage'
+import { PluginRow } from '../../../components/ui'
+import { data, pluginByName } from '../../../lib/data'
 import { isLang, t, type Lang } from '../../../lib/i18n'
+import { toolkitSidebar } from '../../../lib/model'
 
 export const Route = createFileRoute('/$lang/plugins/')({
   loader: ({ params }) => {
     if (!isLang(params.lang)) throw notFound()
     return { lang: params.lang as Lang }
   },
-  head: () => ({ meta: [{ title: '01 Plugins — 96 Toolkit*' }] }),
+  head: () => ({ meta: [{ title: 'Plugins — 96 Toolkit*' }] }),
   component: PluginsIndex,
 })
-
-const FILTERS = [
-  ['all', () => true],
-  ['roles', (p: any) => p.kind === 'role'],
-  ['libraries', (p: any) => p.kind === 'library'],
-  ['infra', (p: any) => p.kind === 'enforced' || ['integrations', 'release', 'guard'].includes(p.name)],
-] as const
 
 function PluginsIndex() {
   const { lang } = Route.useLoaderData()
   const s = t(lang)
-  const [filter, setFilter] = useState<string>('all')
-  const shown = plugins.filter((p) => FILTERS.find(([k]) => k === filter)![1](p))
   return (
-    <div className="page">
-      <Margin>
-        <div>
-          <span className="k">{counts.plugins}</span> {s.plugins.toLowerCase()}
-        </div>
-        <div>
-          <span className="k">{counts.publicSkills}</span> {s.publicSkills}
-        </div>
-        <br />
-        <div>01 / 05</div>
-      </Margin>
-      <section>
-        <p className="crumb">01 {s.plugins}</p>
-        <h1>{s.plugins}</h1>
-        <p className="note">{s.ownerLine}</p>
-        <div className="filters">
-          {FILTERS.map(([key]) => (
-            <button
-              key={key}
-              type="button"
-              className={filter === key ? 'on' : ''}
-              onClick={() => setFilter(key)}
-            >
-              {(s as any)[key]}
-            </button>
-          ))}
-          <span className="note">
-            {shown.length} {s.of} {plugins.length}
-          </span>
-        </div>
-        <ol className="index">
-          {shown.map((p) => (
-            <PluginRow key={p.name} lang={lang} plugin={p} />
-          ))}
-        </ol>
-      </section>
-    </div>
+    <DocsPage
+      lang={lang}
+      sidebar={toolkitSidebar()}
+      href="plugins/"
+      crumbs={[{ title: s.groupToolkit }, { title: s.navPlugins }]}
+      type={s.typeNavigation}
+      where={[[s.whereLabelSection, s.groupToolkit], [s.whereLabelType, s.typeNavigation]]}
+      title={s.navPlugins}
+      tracked={false}
+      headings={data.groups.map((g: any) => ({ id: g.id, title: g.title }))}
+    >
+      <p className="font-mono text-13 text-text-secondary">{s.ownerLine}</p>
+      {data.groups.map((g: any) => (
+        <section key={g.id} className="flex flex-col gap-8">
+          <h2 id={g.id} className="scroll-mt-header font-mono text-14 font-normal uppercase tracking-120 text-text-secondary">{g.title}</h2>
+          <ul>
+            {g.plugins.map((name: string) => (
+              <PluginRow key={name} lang={lang} plugin={pluginByName[name]} />
+            ))}
+          </ul>
+        </section>
+      ))}
+    </DocsPage>
   )
 }
