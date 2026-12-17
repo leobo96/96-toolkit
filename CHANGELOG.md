@@ -1,4 +1,9 @@
 # Changelog
+## Unreleased: decision sheets get a general note and a local database
+
+- `decision-artifact`: a «Note» tab (one general note, document `notes/general`) next to the decision cards; answers and notes are stored in the artifact database on the host and on disk locally, with one page code path (`openDb()`).
+- `adapters-local-artifact`: new `scripts/local-db-server.py` (stdlib, 127.0.0.1 only, `X-Local-Db` header, Host check, documents as `<slug>/db/<collection>/<id>.json`) and `references/local-db-shim.js`; operations `db-open`, `db-read`, `db-write`. `port-artifact` gains `db-open` and `db-read`; `adapters-claude-artifact` maps them to `declare_capabilities`, `db_list` and `db_get`. New test case `42-local-db-server.sh`.
+
 ## Unreleased: decision artifact is a plan page in the repo's design system
 
 - `decision-artifact` now builds a plan artifact (Piano, Decisioni, Versioni tabs) like a PRD, and takes its look from the repo's design system (Plannix: `DESIGN.md` § Documents and the `fe-common` components) instead of the old PRD artifact's CSS. A correction made in a session updates the skill in that session (new preference 32).

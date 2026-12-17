@@ -38,8 +38,10 @@ Binds "publish this HTML page" to the artifacts server of the harness. No CLI co
 | update | `get_artifact` for the live version, then `publish_files` or `publish_version` with `slug` and `base_version`; `list_files` first for a multi-file artifact; `edit_version` (`slug`, `base_version`, `edits: [{old_text, new_text}]`) for a small text change | write |
 | read | `read_artifact` (`slug` or claude.ai link) for the HTML, `get_artifact` for slug, version, title and `read` mode only | read |
 | find-mine | `list_artifacts` (`query` on title) to find an earlier page before publishing a duplicate | read |
+| db-open | `read_declaration`, then `declare_capabilities` with `{db: {}}` and the live `base_version` (an existing page: declare first, then publish the code that uses it; a new page: publish, then declare) | write |
+| db-read | `db_list` (`slug`, `collection`) and `db_get` (`slug`, `path`); the page reaches the database through `claude.use("db")`, which the page's `openDb()` tries first | read |
 | comments | `read_comments`, `read_all_comments`, `reply_comment`, `resolve_comment` | read / write |
-| page data | `db_get`, `db_list`, `db_query`, `db_write`, only for a page that declares a database | read / write |
+| page data | `db_query`, `db_write`, only for a page that declares a database | read / write |
 
 A publish returns `slug`, `version`, `url`, `read` (who can see it; `owner` when new) and `title`. Echo `version` as the next `base_version`; a mismatch is a conflict: read again, redo the change, retry.
 
