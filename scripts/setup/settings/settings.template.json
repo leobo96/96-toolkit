@@ -1,6 +1,6 @@
 {
-  "agent": "manager-entry:manager-entry",
-  "defaultAgent": "manager-entry:manager-entry",
+  "agent": "souls:manager-entry",
+  "defaultAgent": "souls:manager-entry",
   "permissions": {
     "defaultMode": "auto"
   },

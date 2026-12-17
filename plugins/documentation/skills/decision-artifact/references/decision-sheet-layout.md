@@ -1,21 +1,23 @@
-# Decision sheet layout (from the PRD Regala Roadmap artifact)
+# Decision sheet layout (a plan artifact with a decisions tab)
 
-Reference page: slug `2da0c55d-4dfb-4e9a-a9d2-722e1cf7c7ac` (claude.ai/artifact/6dnvcnDLTMYQKhJAThdJEw), the «Decisioni» tab. Read it with `read_artifact` (the script and cards sit in the last third) before building or restyling; this file is the checklist, not a copy.
+The page is the plan and its decisions in one private artifact, in the repo's design system. For Plannix the source of truth is `DESIGN.md` § Documents (read it in full first) with § Colors, § Typography and § Components; the page declares those tokens once in `:root` and in the dark block. The older PRD artifact (`PRD Regala Roadmap Natale 2026`, slug `2da0c55d-4dfb-4e9a-a9d2-722e1cf7c7ac`) is a behaviour reference only (sub-tabs, hash routing, snapshots); do not copy its colours or fonts.
 
 ## Page structure
-1. `.masthead` > `.in`: eyebrow (12px, uppercase, accent), `h1` (clamp 2rem to 2.75rem), `.subtitle` (muted, 65ch).
-2. `nav.doctabs` (sticky, under the safe-area inset): links `Decisioni` (with `#badge-open`, hidden at 0) and `Registro`. A small script shows `#view-dec` or `#view-log` from `location.hash` and sets `aria-current="page"`.
-3. `#view-dec`: intro, sub-tabs (`role=tablist`, arrow keys, `Da decidere` and `Decise`, each with a count), `#dstatus` (role status), `#decisions` (the cards), `#dempty`.
-4. `#view-log`: the long notes of what was implemented, one paragraph per batch, newest first.
+1. Masthead: one `overline` eyebrow (12/16, uppercase at normal tracking, `ink-tertiary`), `h1` at `title-1` (32/36), a one-line subtitle, then the metadata list (Versione as `mono`, date, source issue, status) and the C / D / A legend once.
+2. Sticky tab bar (`label`, active tab `signal-blue-hover` over a 2px underline, routed by hash): `Piano`, `Decisioni` (open-count `Tag` count), `Note`, `Versioni`. Below `xl` the section index is a row of links above the content; from `xl` a rail beside the 768 column.
+3. `Piano`: TL;DR as a Callout (`info-surface`, no border, 12px), then sections 48 apart: what was found, the ranked plan as a table in one card (ID column `mono`, header `label-sm` sentence case `ink-tertiary` over a `line-strong` rule, rows 40 high divided by `line`), what is still open (each open decision links to its card), issues created. Ids and links only; no customer data.
+4. `Decisioni`: sub-tabs `Da decidere` and `Decise` with counts, a status line (role status) for the database, the cards, an empty state per sub-tab, «Copia risposte» as the fallback.
+5. `Note`: a title, one line saying what it is for, one textarea (field preset), «Salva note» (primary), the saved line (`Salvata il …`) and an error line; document `notes/general` `{text, at}`. Build once; fill from the snapshot only when the field is not dirty or focused.
+6. `Versioni`: table `Versione · Data · Modifiche`, newest first, the number in `mono`.
 
-## Tokens
-Light: bg `#fbfbfd`, surface `#fff`, fg `#16182b`, muted `#5b6079`, line `#e3e5ee`, accent `#2929dc`, accent-tint `#e6ecfb`, ok `#016f37` on `#e1faee`, open `#a02503` on `#ffe3da`. Dark: bg `#0f1020`, surface `#171931`, fg `#e9ebf5`, muted `#a0a5bf`, line `#2b2e4d`, accent `#8ea2ff`. Fonts Inter and JetBrains Mono; the id and counts in mono. Support `prefers-color-scheme` and `prefers-reduced-motion`.
+## Tokens (Plannix, from DESIGN.md)
+Light: `page-ground` oklch(0.98 0.002 260), `paper` #fff, `surface-inset` = the page colour, `hairline` oklch(0.915 0.004 260), `line` rgb(44 46 50 / .1), `line-strong` / .17, `field` / .2, ink 900 oklch(0.215 0.035 263), ink-secondary oklch(0.366 0.035 263), ink-tertiary #495464, ink-muted #5d6879, `signal-blue` oklch(0.469 0.191 262.15), hover oklch(0.41 0.17 263), tint oklch(0.972 0.013 263), `info-tint` oklch(0.937 0.03 263), success #016f37 on #def4e3, warning #974c00 on #ffebdf, error #b72826. Dark (px-theme, one navy, hue 263): sidebar oklch(0.145 0.030 263), page 0.170 0.032, card 0.212 0.030, raised 0.254 0.028; ink 900 oklch(0.965 0.006 263); marks and links `mark` oklch(0.68 0.15 258); fills under white text #0373e2; focus ring oklch(0.74 0.13 263). Type: Inter (InterVariable) with the `cv01 cv02 cv03 cv04 cv09 ss03` features; Geist Mono 400 13/18 for ids and inline code only; weights 400, 500, 600; radii 8 (control), 12 (card), 6 (badge), full for pills. Support `prefers-color-scheme` and `prefers-reduced-motion`. Pillar colours never mean a status.
 
 ## Card (`article.dec#dec-<id>`)
-- `header`: `.did` (mono id), `.dtitle`, pill `.pill.is-open` or `.pill.is-done`, optional owner line.
-- `.dctx`: the context (`why`), the code today (`now`) and, when useful, a numbered list of points (what, fix).
-- `form`: one `fieldset` with a radio per option (`label.choice`: title, «consigliata» mark, one line, optional preview), a note `textarea`, then «Salva decisione», «Riapri» (hidden until decided), the saved line and an error line (`role=alert`).
+- `header`: id in `mono`, title at `title-3`, a `tint` Tag pill (`Da decidere` warning tone, `Decisa` success tone), optional owner line.
+- Context (`why`), the code today (`now`) and a proposal in an inset panel.
+- `form`: one `fieldset`, a radio per option (title in `label`, «consigliata» Tag, one line in `caption`), note `textarea` (field preset), then «Salva decisione» (primary), «Riapri» (outline, hidden until decided), the saved line and an error line (`role=alert`).
 - Build once. On each snapshot update: pill, `Riapri` visibility, saved text, form values (only when the form is not dirty), card visibility by the active sub-tab, the counts and the badge.
 
 ## Data
-`db.doc("<collection>/<id>").set({choice, note, at})`; reopen with `set({..., reopened: true})`. Decided means a `choice` and `reopened !== true`. Read with `onSnapshot`, show «Caricamento lento» after 10 s, never seed data.
+The page resolves the database with `openDb()` (hosted `claude.use("db")`, else the local server's shim, else `null`): the local twin is the shim shipped by the artifact-local skill, inlined in the page. `db.doc("<collection>/<id>").set({choice, note, at})`; reopen with `set({..., reopened: true})`. Decided means a `choice` and `reopened !== true`. Read with `onSnapshot`, show «Caricamento lento» after 10 s, never seed data.

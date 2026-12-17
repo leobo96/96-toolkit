@@ -9,3 +9,4 @@ plugins/guard/hooks/guards/require-ask-user-question.sh
 plugins/dev-ex/skills/session-prompt-audit/scripts/audit-prompts.py
 scripts/setup/settings/settings.template.json
 plugins/session/skills/auq/SKILL.md
+plugins/integrations/skills/artifact-claude/SKILL.md

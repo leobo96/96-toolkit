@@ -44,6 +44,9 @@ The owner's own working style. These are not team rules, and a repo that does no
 
 31. **A product decision (copy wording, offer, behaviour the customer sees) is never decided by the agent, in chat or by an ask-user option: it is put in the PRD's decision tab for the owner to decide there.** Add the decision card to the PRD artifact with the options and a recommendation, tell the owner where it is, and wait for the answer. A decision already recorded in the PRD (or a decision page) is used as it stands. Not covered: engineering and tooling choices, which stay with preferences 4 and 30.
 
+32. **A correction made in a session updates the skill that produced the mistake in that same session, before or with the fix to the work itself.** The edit goes to the plugin repo through a temp worktree and a direct push to `main`, with the changelog entry.
+   Not covered: a one-off preference about a single piece of work that no skill governs.
+
 ## Adding a preference
 
 Append a numbered item above: one line of rule, one line saying what it does not cover. Keep each preference to its own item.

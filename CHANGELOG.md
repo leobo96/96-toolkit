@@ -8,6 +8,32 @@ Plugins are named for what they do and hold their whole slice (commands, agents,
 - Plugins removed: `admin`, `common`, `application`, `souls`, `ports`, `adapters`, `product`. New: `release`, `triage`, `session`, `delivery`, `integrations`.
 - Skill names lost their brand and layer prefixes (`product-eng-auth` is `auth`; `port-tracker` is `tracker-port`; `adapters-linear` is `tracker-linear`). <!-- renames-skip -->
 
+## Unreleased: decision sheets get a general note and a local database
+
+- `decision-artifact`: a «Note» tab (one general note, document `notes/general`) next to the decision cards; answers and notes are stored in the artifact database on the host and on disk locally, with one page code path (`openDb()`).
+- `adapters-local-artifact`: new `scripts/local-db-server.py` (stdlib, 127.0.0.1 only, `X-Local-Db` header, Host check, documents as `<slug>/db/<collection>/<id>.json`) and `references/local-db-shim.js`; operations `db-open`, `db-read`, `db-write`. `port-artifact` gains `db-open` and `db-read`; `adapters-claude-artifact` maps them to `declare_capabilities`, `db_list` and `db_get`. New test case `42-local-db-server.sh`.
+
+## Unreleased: decision artifact is a plan page in the repo's design system
+
+- `decision-artifact` now builds a plan artifact (Piano, Decisioni, Versioni tabs) like a PRD, and takes its look from the repo's design system (Plannix: `DESIGN.md` § Documents and the `fe-common` components) instead of the old PRD artifact's CSS. A correction made in a session updates the skill in that session (new preference 32).
+
+## Unreleased: PostHog adapter uses the real CLI, `hog`
+
+- `adapters-posthog` named a `posthog` npm package that is unpublished (E404) and commands (`posthog events query`, `feature-flags set`) that no PostHog CLI has. It now binds to PostHog's official `hog` (HogQL through `hog query run`, the rest through `hog api call <tool>`), with the sign-in options and the deprecated `posthog-cli` migration. `capture-event` is marked unsupported by the CLI. Checked on `hog` 1.3.3; no calls were made against a project (not logged in).
+
+## Unreleased: artifact adapter and port match the real tools
+
+- `adapters-claude-artifact` and `port-artifact` now name the tools as a real session shows them (`mcp__claude-artifacts__publish_files`, `publish_version`, `edit_version`, `get_artifact`, `read_artifact`, `list_artifacts`, `list_files`, comment and db tools), the publish result fields (`slug`, `version`, `url`, `read`), the conflict and `shared_live` rules, and the `CLAUDE_CODE_ARTIFACT` flag behind a missing host. Say "created" or "updated", never "published".
+
+## Unreleased: setup turns on the artifact tools
+
+- `install-settings.py` sets `env.CLAUDE_CODE_ARTIFACT` to `"1"` (in code, because the template holds no `env`), so `setup.py apply --global-settings` and `install-settings.py` enable the artifact tools for new sessions (a launcher that exports 0 left them off). The template's default agent is now `souls:manager-entry` (it named the old `manager-entry:manager-entry` plugin).
+
+## Unreleased: artifact port with a hosted and a local adapter
+
+- New port `port-artifact` (publish-new, update, read, find-mine) behind the `artifact-publishing` alias, chosen by the repo's `Artifacts` key (`Claude artifact` or `Local file`; folder in `Artifacts folder`). New adapter `adapters-local-artifact` writes the page to disk; `adapters-claude-artifact` and the port fall back to it when the hosted host is not connected.
+- `use-case-triage-inbox` publishes its "Decisions for you" page through the port and reports the local path when the host is unavailable. `manager-entry` preloads the port and both adapters.
+
 ## Unreleased: dropped the old brand prefix from skills, agents and scripts
 
 - Skill, agent, hook, Grit rule and script names no longer carry the `leo-` prefix: `leo-qa` is the `qa` agent, `leo-use-case-triage-inbox` is `use-case-triage-inbox`, soul skills are `<agent-name>-agent-soul`, and the repo-values convention is `working-with-<repo>`. The brand lives in the marketplace namespace (`96-toolkit`) and the plugin display labels. (renames-skip)

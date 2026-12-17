@@ -1053,7 +1053,7 @@
     },
     {
       "name": "decision-artifact",
-      "description": "Use when the user's decisions from a triage, audit or plan are collected on an artifact page (a decision sheet with options and notes), when asked to build, update or check one, or when told to \"check the decision artifact\" before acting.",
+      "description": "Use when the user's decisions from a triage, audit or plan are collected on an artifact page (a plan document with a decisions tab, options and notes), when asked to build, update or check one, or when told to \"check the decision artifact\" before acting.",
       "plugin": "documentation",
       "kind": "skill",
       "path": "plugins/documentation/skills/decision-artifact/SKILL.md"
@@ -1284,7 +1284,7 @@
     },
     {
       "name": "analytics-posthog",
-      "description": "Use when the repo's `Analytics` is PostHog and an analytics operation is needed: which `posthog` CLI command serves each port operation, helper scripts, and permissions.",
+      "description": "Use when the repo's `Analytics` is PostHog and an analytics operation is needed: which `hog` CLI command serves each port operation, and the permissions.",
       "plugin": "integrations",
       "kind": "skill",
       "path": "plugins/integrations/skills/analytics-posthog/SKILL.md"

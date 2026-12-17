@@ -1,10 +1,10 @@
 # analytics-posthog
 
-Use when the repo's `Analytics` is PostHog and an analytics operation is needed: which `posthog` CLI command serves each port operation, helper scripts, and permissions.
+Use when the repo's `Analytics` is PostHog and an analytics operation is needed: which `hog` CLI command serves each port operation, and the permissions.
 
 Plugin: `adapters`
 User-invocable: false
-Allowed tools: 'Bash(posthog insights list:*), Bash(posthog events query:*), Bash(posthog feature-flags list:*), Bash(posthog feature-flags view:*), Bash(posthog capture:*), Bash(posthog feature-flags set:*), Bash(posthog auth whoami:*)'
+Allowed tools: 'Bash(hog query run:*), Bash(hog query check:*), Bash(hog auth status:*), Bash(hog api call insights-list:*), Bash(hog api call insight-get:*), Bash(hog api call feature-flag-get-all:*), Bash(hog api call feature-flag-get-definition-by-key:*), Bash(hog api search:*), Bash(hog api info:*), Bash(hog api schema:*)'
 
 ## Source
 Location: `plugins/integrations/skills/analytics-posthog`

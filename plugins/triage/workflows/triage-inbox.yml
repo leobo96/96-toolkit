@@ -8,6 +8,8 @@ depends_on:
     reason: "Reads error monitoring inbox"
   - skill: support-inbox-port
     reason: "Reads support inbox conversations"
+  - skill: port-artifact
+    reason: "Publishes the Decisions for you page (local file when the host is not connected)"
 steps:
   - id: pull-ci
     skill: use-case-triage-inbox

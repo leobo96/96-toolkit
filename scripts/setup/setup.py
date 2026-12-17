@@ -316,6 +316,8 @@ def discover_vocabulary(existing: dict[str, str]) -> list[VocabKey]:
     tables = []
     for concepts_file in find_concepts_files():
         tables.extend(parse_concept_table(concepts_file.read_text()))
+    seen: set[str] = set()  # the checkout and the installed plugin cache carry the same table: list each key once
+    tables = [key for key in tables if not (key.name in seen or seen.add(key.name))]
     keys = tables or [VocabKey(name=name) for name in FALLBACK_KEYS]
     known = {key.name for key in keys}
     keys.extend(VocabKey(name=name, concept="defined in this repo") for name in existing if name not in known)
