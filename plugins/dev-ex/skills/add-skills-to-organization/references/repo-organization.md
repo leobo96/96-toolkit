@@ -36,6 +36,8 @@ Check these at the start of any new plugin, skill or move, not after the layout 
 | Hidden hub | A central alias table that every slice depends on, so no slice can be read or moved alone. | Keep the table as a lookup only. A slice names its dependencies in its own manifest and never reads another slice's references. |
 | Count drift | Two folders meant to mirror each other (skills and their aliases) gain or lose entries separately. | Add a test that lists both and fails on a difference. |
 | Role named as a skill | A skill named for a person or role instead of a capability. | Name it for what it does. A role is an agent plus its persona skill. |
+| Skill named like an alias or a common word | A rename drops a prefix and leaves the bare capability name. The registry already uses that word as an alias, and prose uses it too, so the name scan flags every mention and a word-mode rename cannot tell skill from prose. | Never name a skill as a registry alias or a plain word: use `<capability>-<role or host>`, for example a contract named `<capability>-port` and an adapter named `<capability>-<host>`. Rename from the hyphenated old name, never from the bare word. |
+| Renaming under another session's edits | A bulk rename rewrites files someone else has open, and the old text cannot be restored from the new. | Save the other work's files before a bulk rename, rename, then stage only your own files by explicit path (blob versions for mixed files). |
 | Layout by habit | Putting a new item where similar ones already sit, without asking which capability it serves. | Answer the placement checks first. Existing neighbours are evidence, not a reason. |
 
 ## Start-of-work routine
