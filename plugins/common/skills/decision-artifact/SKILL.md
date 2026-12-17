@@ -1,6 +1,6 @@
 ---
 name: decision-artifact
-description: Use when the user's decisions from a triage, audit or plan are collected on an artifact page (a decision sheet with options and notes), when asked to build, update or check one, or when told to "check the decision artifact" before acting.
+description: Use when the user's decisions from a triage, audit or plan are collected on an artifact page (a plan document with a decisions tab, options and notes), when asked to build, update or check one, or when told to "check the decision artifact" before acting.
 argument-hint: "Artifact link or slug, or the decisions to put on a new sheet"
 capabilities:
   inputs:
@@ -47,16 +47,19 @@ A decision artifact is one private page that holds the decisions waiting on the 
 - **A copy button stays** for pasting answers into another session. It is the fallback, not the way answers travel.
 - **"Check the decision artifact" means read the stored answers first**, from the database (not the page text, which only shows defaults), then act on them. Report each decision as answered, undecided or stale. Never ask the user to paste what is already stored.
 - **Compare before acting.** A stored answer, the sheet's recommendation and the latest note on the tracker issue can disagree. Name every conflict in one line each and ask the user which stands; the later user decision wins, never the sheet's default.
+- **A correction from the user changes this skill in the same session.** When the user corrects how a page was built or styled, edit this skill (and its references) before or with the page, never only the page.
 - **Keep the sheet true.** When the facts behind a card change (a fix already shipped, a cause disproved), edit that card, say what changed on it, and keep the stored answers and ids. Never reuse an id for another decision.
 - **Link it from the tracker umbrella issue** next to the decisions list, and update the card status there when a decision is answered.
-- **Layout: mimic the PRD artifact's decisions tab** (`PRD Regala Roadmap Natale 2026`, slug `2da0c55d-4dfb-4e9a-a9d2-722e1cf7c7ac`; read it before building or restyling and keep a durable copy of its CSS and card script). A masthead (eyebrow, title, subtitle); a sticky top bar with the tabs «Decisioni» (open-count badge) and «Registro» (the long notes of what was implemented), routed by hash; inside «Decisioni», sub-tabs «Da decidere» and «Decise» with counts, a status line for the database and an empty state per tab. A card shows the id in mono, the title, a pill (`Da decidere` / `Decisa`), the context, a radio per option (title, recommended mark, one line, optional preview), the note field, «Salva decisione», «Riapri» and a line «Decisa il 15 dic, 18:02». Light and dark palette from the reference.
+- **The page is a plan artifact, not a bare sheet.** It reads like a PRD: a document tab with the plan (TL;DR, what was found, the ranked plan as a table, what is still open, the issues it created), then «Decisioni» with the cards, then «Versioni». Open decisions are counted on the «Decisioni» tab and listed in the plan with a link to their card. A page that holds only cards is not enough when a plan exists.
+- **Look: the repo's design system, never a hand-rolled palette.** Read the repo's `DESIGN.md` section on documents (Plannix: `DESIGN.md` § Documents, plus § Colors, § Typography, § Components) and the `fe-common` components it names (`Tag`, `Card`, `Button`, `Callout`) before writing any CSS; copy their roles and measures into the page's `:root`, light and dark. Plannix: `page-ground` under `paper` cards with a 1px `line` edge at 12px, `surface-inset` panels, Signal Blue only for actions and links, Inter for text, Geist Mono only for ids and inline code, `title-1`/`title-page`/`title-2`/`body-lg`/`body`/`caption` and nothing off the ramp, an `overline` eyebrow in `ink-tertiary`, one 768 column, sticky tabs with the active tab in `signal-blue-hover` over a 2px underline, status as `Tag` tones (C success, D info, A warning; an open or decided pill is a `tint` Tag), fields with `rounded-control` and the `field` edge, one filled primary per card with `outline` beside it. Colours are the DESIGN.md values (oklch), not the old reference artifact's.
+- **Structure and behaviour** follow `references/decision-sheet-layout.md`; the old PRD artifact is only a behaviour reference (sub-tabs, hash routing, build once, database snapshots), not a style one.
 - **Build the cards once**, then update pill, visibility and saved text on each snapshot; rebuilding on every keystroke loses focus and typed text. Keep the document schema of the sheet when restyling an existing one (`choice`, `note`, `at`), so stored answers still load; «Riapri» writes `reopened: true` instead of deleting, and a card is decided when it has a `choice` and `reopened` is not true.
 - **Private, small, plain.** The page stays owner-only until the user shares it. Ids and keys only: no customer names, no emails, no secrets, no raw customer data.
 - **Write the card text in the repo's `Copy language`**, falling back to the user's language. Skill files stay English.
 - **Publish and edit without asking** (an artifact starts private); sharing is the user's, from the page's menu.
 
 ## Steps
-1. Call the artifact `guide` with intent `other`; read `describe_capabilities` for the database.
+1. Call the artifact `guide` with intent `other`; read `describe_capabilities` for the database; read the repo's design-system document (Plannix: `DESIGN.md` § Documents) and the components it names.
 2. New sheet: build from the cards above, publish, then declare the database; existing sheet: read the page, declare the database first, then edit. Keep ids and keys so stored answers still load.
 3. Reading: list `answers`, join with the cards, report the table (id, answer, note, status) and the conflicts, then continue the work the answers unblock.
 

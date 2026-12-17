@@ -23,3 +23,7 @@ Collection `answers`, document id = the card id.
 
 ## Editing an existing sheet
 `edit_version` with the live `base_version`; keep ids, option values and the `claude:search` meta, and update the meta when the page's purpose changes.
+
+## Pitfalls found on a real page
+- A class that sets `display` (a grid or block page wrapper) beats the browser's `[hidden]` rule: the tab highlights but its content does not switch. Put `[hidden]{display:none!important}` in the page CSS and check every tab in the browser before reporting.
+- Check each tab and both themes in the browser (screenshot) before saying the page works; a syntax check alone misses this.

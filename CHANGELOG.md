@@ -1,4 +1,8 @@
 # Changelog
+## Unreleased: decision artifact is a plan page in the repo's design system
+
+- `decision-artifact` now builds a plan artifact (Piano, Decisioni, Versioni tabs) like a PRD, and takes its look from the repo's design system (Plannix: `DESIGN.md` § Documents and the `fe-common` components) instead of the old PRD artifact's CSS. A correction made in a session updates the skill in that session (new preference 32).
+
 ## Unreleased: PostHog adapter uses the real CLI, `hog`
 
 - `adapters-posthog` named a `posthog` npm package that is unpublished (E404) and commands (`posthog events query`, `feature-flags set`) that no PostHog CLI has. It now binds to PostHog's official `hog` (HogQL through `hog query run`, the rest through `hog api call <tool>`), with the sign-in options and the deprecated `posthog-cli` migration. `capture-event` is marked unsupported by the CLI. Checked on `hog` 1.3.3; no calls were made against a project (not logged in).
