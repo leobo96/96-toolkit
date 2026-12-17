@@ -13,6 +13,15 @@
 - **New pages declare their layout wrapper** (e.g. a `getLayout` that supplies the sidebar shell).
 - **Stacked UI blocks always get a gap** (a list then an alert, a card then a card, a form then a note): wrap siblings in a flex/grid container with a spacing token (`gap-xl`, `gap-3xl`), never rely on adjacency or a block's own margin.
 
+## `className` only on HTML elements; layout and look apart
+- **`className` is valid only on native HTML elements** (`div`, `ul`, `li`, `a`, `section`, `span`...). A component never takes it, never forwards it and never accepts a look/class prop under another name.
+- **No layout components.** `Box`, `Stack` and `Grid` primitives are not used: layout is the HTML element with token classes (`<ul className="flex flex-col gap-12">`).
+- **Layout and look sit on different elements.** Layout (display, flex/grid, gap, padding, margin, width/height and min/max sizes, position and inset, scroll-margin, columns, areas, placement, alignment) goes on the wrapper or structural element; look (colour, border, background, shadow, radius, opacity, transition, filter, hover/focus/dark states, animation) goes on the element inside. No single `className` string mixes both. Responsive layout is the variant classes on the layout element.
+- **Wrap by default.** To space, align or restyle the container of a component, wrap it in an HTML element carrying the classes. Do not add a prop to the component for it.
+- **Components expose real variants only.** A prop from `tv()` (`VariantProps`) names a state or style of the component (`size`, `tone`, `linked`, `compact`). A prop that maps to one utility (`mb`, `gap`, `w`, `p`, `className` renamed) is a masked class and is not allowed.
+- **Text always through the typography component** with a role (a real variant). An element that holds text (`p`, `h1-h6`, `span`, `li` text, `a` text, `button` label) renders `<Typography>`; it sets no `text-*`, `font-*`, `leading-*`, `tracking-*`, `uppercase`/`italic` or text-colour class. A new look is a new role.
+- **Enforce** with check scripts in `lint`: a `className` string mixing layout and look classes, a text class outside the typography component, a `className` prop or `className=` on a component tag, a variant prop named after a utility.
+
 ## Motion
 - **Time motion with tokens, never a literal**: `duration-(--duration-*)` / `ease-*` tokens in CSS, shared duration and easing constants in JS animation. Duration limits are owned by `agentic-manager-product-design-ui-motion-rules`.
 - **Animate `transform` and `opacity` only.**

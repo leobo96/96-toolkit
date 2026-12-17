@@ -3,7 +3,7 @@
   "name": "guard",
   "displayName": "96 Guard",
   "version": "1.0.0",
-  "description": "Guard plugin: SessionStart/PreToolUse/Stop hooks, workflow guards, and Biome GritQL lint plugins.",
+  "description": "Guard plugin: SessionStart/PreToolUse/Stop hooks, workflow guards, Biome GritQL lint plugins and Oxlint JS plugins.",
   "author": {
     "name": "Leonardo Bonaventura"
   },

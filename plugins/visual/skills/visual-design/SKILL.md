@@ -45,7 +45,7 @@ Deliver `DESIGN.md` in the `design-md-model` model (frontmatter tokens and rules
 1. **Surfaces** — the named surface types and their elevation, background and border treatment.
 2. **Color** — palette, roles (primary, surface, inverse, feedback), contrast ratios and dark-mode mapping.
 3. **Typography** — type scale, font family, line height, wrapping and heading hierarchy.
-4. **Layout** — grid, spacing scale, breakpoints and responsive behaviour. Spacing scale and token names follow `foundations-rules/references/spacing-tokens.md`.
+4. **Layout** — grid, spacing scale, breakpoints and responsive behaviour. Spacing scale and token names follow the `foundations-rules` skill (spacing tokens).
 5. **Hierarchy** — visual weight, reading order and emphasis per surface.
 6. **Edge cases** — empty state, error state, loading state, disabled state, overflow behavior.
 7. **Icons** — icon tokens (name → SVG path/data), default icon per component type or state, sizing relative to cap height, spacing from adjacent text, accessible name (alt text) for icon-only controls, dark-mode and print overrides, monochrome vs multi-color rule.
