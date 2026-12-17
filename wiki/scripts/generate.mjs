@@ -50,9 +50,11 @@ function inline(s) {
     .replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>')
     .replace(/(^|[^*])\*([^*\n]+)\*/g, '$1<em>$2</em>')
     .replace(/\[([^\]]+)\]\((https?:[^)\s]+)\)/g, '<a href="$2" target="_blank" rel="noreferrer">$1</a>')
+    // Root-relative links stay links; the page layer adds the language and base path.
+    .replace(/\[([^\]]+)\]\((\/[^)\s]*)\)/g, '<a data-internal href="$2">$1</a>')
     .replace(/\[([^\]]+)\]\([^)\s]+\)/g, '$1')
 }
-function mdToHtml(md) {
+function mdToHtml(md, headingOffset = 1) {
   const lines = md.replace(/\r/g, '').split('\n')
   const out = []
   let i = 0
@@ -71,7 +73,7 @@ function mdToHtml(md) {
     if (h) {
       // The page title is rendered by the route; drop the body's first H1.
       if (h[1] === '#' && !firstHeadingSkipped) { firstHeadingSkipped = true; i++; continue }
-      const level = Math.min(h[1].length + 1, 4)
+      const level = Math.min(h[1].length + headingOffset, 4)
       out.push(`<h${level}>${inline(h[2])}</h${level}>`)
       i++
       continue
@@ -320,6 +322,20 @@ const concepts = conceptDefs.map((c, i) => {
 const startEn = mdToHtml(read(join(wiki, 'content/en/start.md')))
 const startIt = mdToHtml(read(join(wiki, 'content/it/start.md')))
 
+// ---------- resources: FAQ, troubleshooting (curated), changelog (the repo's CHANGELOG.md) ----------
+const resources = {
+  faq: { html: mdToHtml(read(join(wiki, 'content/en/faq.md')), 0) },
+  troubleshooting: { html: mdToHtml(read(join(wiki, 'content/en/troubleshooting.md')), 0) },
+  // One entry per `## ` heading, file order (newest first). The source has no dates.
+  changelog: read(join(repo, 'CHANGELOG.md'))
+    .split(/^## /m)
+    .slice(1)
+    .map((chunk) => {
+      const [title, ...rest] = chunk.split('\n')
+      return { title: title.trim(), html: mdToHtml(rest.join('\n'), 2) }
+    }),
+}
+
 const versions = [...new Set(plugins.map((p) => p.version))]
 const data = {
   marketplace: marketplace.name,
@@ -343,6 +359,7 @@ const data = {
   concepts,
   oldPluginRenames: marketplace.renames || {},
   start: { en: startEn, it: startIt },
+  resources,
 }
 writeFileSync(join(wiki, 'src/generated/data.json'), JSON.stringify(data))
 
