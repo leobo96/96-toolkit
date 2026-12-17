@@ -42,3 +42,12 @@ python3 scripts/toolkit.py show <alias-or-skill-or-agent> [--content]
 - [Companions and prerequisites](docs/raw_sources/companions.md)
 - [Authoring skills](docs/raw_sources/contributing/skill-skeletons.md) and [rule to enforcer map](docs/raw_sources/enforcement.md): see both before adding a rule, hook or skill
 - [Changelog](CHANGELOG.md)
+
+## Moved commands and agents
+
+Plugins are named for what they do and hold their whole slice (commands, agents, skills, workflows). Old plugin ids still resolve through the marketplace `renames` map, but a slash command or agent id now carries its new plugin.
+
+- Commands moved: `/admin:ship`, `/admin:promote`, `/admin:backport`, `/admin:hotfix`, `/admin:retarget-branch` are now `/release:*`; the five `/admin:triage-*` are `/triage:*`; `/admin:add-rule`, `/admin:add-skills-to-organization`, `/admin:find-enforcement-opportunities`, `/admin:session-prompt-audit` are `/dev-ex:*`; `/admin:create-tracker-issue`, `/admin:init-product`, `/admin:plan-my-cycle` are `/product-research:*`; `/admin:curate-wiki` is `/documentation:curate-wiki`; `/admin:extract-components` is `/engineering:extract-components`; `/admin:auq`, `/admin:main`, `/admin:whats-next` are `/session:*`.
+- Agents moved: `souls:<agent>` is now `<plugin>:<agent>` (for example `souls:manager-entry` is `management:manager-entry`, `souls:eng` is `engineering:eng`); update a session-agent setting that names the old id.
+- Plugins removed: `admin`, `common`, `application`, `souls`, `ports`, `adapters`, `product`. New: `release`, `triage`, `session`, `delivery`, `integrations`.
+- Skill names lost their brand and layer prefixes (`product-eng-auth` is `auth`; `port-tracker` is `tracker-port`; `adapters-linear` is `tracker-linear`). <!-- renames-skip -->

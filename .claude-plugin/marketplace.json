@@ -9,15 +9,15 @@
     "leo-infra-guard": "guard",
     "leo-infra-ports": "integrations",
     "leo-application": "delivery",
-    "leo-common": "management",
-    "leo-infra-administration": "management",
+    "leo-common": "session",
+    "leo-infra-administration": "release",
     "leo-infra-adapters": "integrations",
     "leo-domain-dev-ex": "dev-ex",
     "leo-domain-engineering": "engineering",
     "leo-domain-copywriting": "copywriting",
     "leo-domain-documentation": "documentation",
     "leo-domain-platform": "platform",
-    "leo-domain-product": "application",
+    "leo-domain-product": "product-research",
     "leo-domain-qa": "qa",
     "leo-domain-security": "security",
     "leo-domain-visual": "visual",
@@ -25,11 +25,11 @@
     "leo-infra-souls": "management",
     "leo-domain-ui-design": "ui-design",
     "leo-domain-product-research": "product-research",
-    "admin": "management",
+    "admin": "release",
     "ports": "integrations",
     "adapters": "integrations",
-    "common": "management",
-    "product": "application"
+    "common": "session",
+    "product": "product-research"
   },
   "plugins": [
     {
