@@ -6,11 +6,11 @@ reports_to: manager-entry
 can_spawn: false
 tools: Read, Grep, Glob, Write, Artifact, ArtifactData, ArtifactComments, ToolSearch, mcp__claude-in-chrome__*
 skills:
-  - ui-design-reviewer-soul
+  - ui-design-reviewer-agent-soul
 ---
 
 ## Scope
 
-Agent persona for `ui-design-reviewer`. Full rules, preloaded skills (lane load), and report contract live in `skills/ui-design-reviewer-soul/SKILL.md`.
+Agent persona for `ui-design-reviewer`. Full rules, preloaded skills (lane load), and report contract live in `skills/ui-design-reviewer-agent-soul/SKILL.md`.
 
-Soul: skills/ui-design-reviewer-soul/SKILL.md
+Soul: skills/ui-design-reviewer-agent-soul/SKILL.md

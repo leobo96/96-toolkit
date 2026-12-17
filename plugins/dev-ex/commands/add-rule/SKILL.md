@@ -1,6 +1,6 @@
 ---
 name: add-rule
-description: Use when adding one rule bullet to a skill, or turning PR review comments into rules — alias for the add-one-rule mode of the `domain-dev-ex-add-skills-to-organization` skill; see that skill for full rules, steps and output.
+description: Use when adding one rule bullet to a skill, or turning PR review comments into rules — alias for the add-one-rule mode of the `add-skills-to-organization` skill; see that skill for full rules, steps and output.
 argument-hint: <the rule, in one sentence>
 disable-model-invocation: true
 capabilities:
@@ -18,8 +18,8 @@ capabilities:
       type: string
       description: Result of the skill execution
   preconditions:
-    - skill: domain-dev-ex-add-skills-to-organization
-      reason: References domain-dev-ex-add-skills-to-organization in skill body
+    - skill: add-skills-to-organization
+      reason: References add-skills-to-organization in skill body
   effects:
     - asks_user: false
       writes_outside: false

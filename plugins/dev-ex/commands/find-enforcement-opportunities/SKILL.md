@@ -1,6 +1,6 @@
 ---
 name: find-enforcement-opportunities
-description: Use when looking for skill rules that a Grit lint rule or a post-edit hook could enforce — alias for the `domain-dev-ex-find-enforcement-opportunities` skill; see that skill for full rules, steps and output.
+description: Use when looking for skill rules that a Grit lint rule or a post-edit hook could enforce — alias for the `find-enforcement-opportunities` skill; see that skill for full rules, steps and output.
 argument-hint: '[skill name | "all"]'
 disable-model-invocation: true
 disallowed-tools: Edit Write NotebookEdit
@@ -15,8 +15,8 @@ capabilities:
       type: string
       description: Result of the skill execution
   preconditions:
-    - skill: domain-dev-ex-find-enforcement-opportunities
-      reason: References domain-dev-ex-find-enforcement-opportunities in skill body
+    - skill: find-enforcement-opportunities
+      reason: References find-enforcement-opportunities in skill body
   effects:
     - writes_file: true
       paths:
@@ -32,4 +32,4 @@ capabilities:
 
 ---
 
-Alias for `domain-dev-ex-find-enforcement-opportunities`.
+Alias for `find-enforcement-opportunities`.

@@ -6,9 +6,9 @@ reports_to: manager-entry
 can_spawn: false
 tools: Read, Grep, Glob, Edit, Write, Bash, Agent, AskUserQuestion, Skill, TodoWrite, WebFetch, WebSearch, Monitor, EnterWorktree, ToolSearch, Artifact, ArtifactData, ArtifactComments, mcp__claude-in-chrome__*
 skills:
-  - product-eng-reviewer-convention-audit
-  - product-eng-reviewer-frontend-load-speed
-  - product-eng-frontend-craft-rules
+  - reviewer-convention-audit
+  - reviewer-frontend-load-speed
+  - frontend-craft-rules
 ---
 
 ## Scope

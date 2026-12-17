@@ -6,8 +6,8 @@ reports_to: manager-entry
 can_spawn: false
 tools: Read, Grep, Glob, Edit, Write, Bash, Skill, TodoWrite, WebFetch, WebSearch, ToolSearch, mcp__claude-in-chrome__*
 skills:
-  - product-eng-coder-spec-driven
-  - product-eng-coding-principles
+  - coder-spec-driven
+  - coding-principles
 ---
 
 ## Scope

@@ -1,6 +1,6 @@
 ---
 name: add-skills-to-organization
-description: Use when new knowledge enters the organization — placing skills in their owning plugin and agents, folding a rule corpus, or extracting from an external package — alias for the `domain-dev-ex-add-skills-to-organization` skill; see that skill for full rules, steps and output.
+description: Use when new knowledge enters the organization — placing skills in their owning plugin and agents, folding a rule corpus, or extracting from an external package — alias for the `add-skills-to-organization` skill; see that skill for full rules, steps and output.
 argument-hint: <skill path | folder of skills | corpus folder | external package>
 disable-model-invocation: true
 capabilities:
@@ -14,8 +14,8 @@ capabilities:
       type: string
       description: Result of the skill execution
   preconditions:
-    - skill: domain-dev-ex-add-skills-to-organization
-      reason: References domain-dev-ex-add-skills-to-organization in skill body
+    - skill: add-skills-to-organization
+      reason: References add-skills-to-organization in skill body
   effects:
     - asks_user: false
       writes_outside: false
@@ -27,4 +27,4 @@ capabilities:
 
 ---
 
-Alias for `domain-dev-ex-add-skills-to-organization`.
+Alias for `add-skills-to-organization`.

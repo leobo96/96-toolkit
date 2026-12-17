@@ -1,7 +1,7 @@
 ---
 type: tool_used
 tool: Skill
-input_match: domain-dev-ex-declutter-cleanup
+input_match: declutter-cleanup
 min: 0
 max: 0
 weight: 1

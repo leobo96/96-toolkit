@@ -2,7 +2,7 @@ name: use-case-refactor
 kind: workflow
 description: "Improve existing code without adding capability: restructure, rename internals, clean up."
 depends_on:
-  - skill: product-eng-coder-spec-driven
+  - skill: coder-spec-driven
     reason: "Implements refactor following spec-driven rules"
 steps:
   - id: analyze-code
@@ -25,7 +25,7 @@ steps:
     depends_on:
       - analyze-code
   - id: implement-refactor
-    skill: product-eng-coder-spec-driven
+    skill: coder-spec-driven
     inputs:
       refactor_plan: "{{ steps.plan-refactor.outputs.refactor_plan }}"
       files_to_change: "{{ steps.plan-refactor.outputs.files_to_change }}"

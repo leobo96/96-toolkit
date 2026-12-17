@@ -10,36 +10,36 @@ capabilities:
       type: string
       description: Result of the skill execution
   preconditions:
-    - skill: product-eng-coder-spec-driven
-      reason: References product-eng-coder-spec-driven in skill body
-    - skill: product-eng-ddd-cqrs-backend
-      reason: References product-eng-ddd-cqrs-backend in skill body
-    - skill: product-eng-zod-schema-rules
-      reason: References product-eng-zod-schema-rules in skill body
-    - skill: product-eng-coding-principles
-      reason: References product-eng-coding-principles in skill body
-    - skill: product-eng-storybook-rules
-      reason: References product-eng-storybook-rules in skill body
-    - skill: product-eng-react-component-rules
-      reason: References product-eng-react-component-rules in skill body
-    - skill: product-eng-frontend-craft-rules
-      reason: References product-eng-frontend-craft-rules in skill body
-    - skill: product-eng-app-routing-rules
-      reason: References product-eng-app-routing-rules in skill body
-    - skill: product-eng-typescript-rules
-      reason: References product-eng-typescript-rules in skill body
-    - skill: product-eng-extract-components
-      reason: References product-eng-extract-components in skill body
-    - skill: product-eng-serverless-backend
-      reason: References product-eng-serverless-backend in skill body
-    - skill: product-eng-security-rules
-      reason: References product-eng-security-rules in skill body
-    - skill: product-eng-auth
-      reason: References product-eng-auth in skill body
-    - skill: product-eng-frontend-api-layer
-      reason: References product-eng-frontend-api-layer in skill body
-    - skill: product-eng-email
-      reason: References product-eng-email in skill body
+    - skill: coder-spec-driven
+      reason: References coder-spec-driven in skill body
+    - skill: ddd-cqrs-backend
+      reason: References ddd-cqrs-backend in skill body
+    - skill: zod-schema-rules
+      reason: References zod-schema-rules in skill body
+    - skill: coding-principles
+      reason: References coding-principles in skill body
+    - skill: storybook-rules
+      reason: References storybook-rules in skill body
+    - skill: react-component-rules
+      reason: References react-component-rules in skill body
+    - skill: frontend-craft-rules
+      reason: References frontend-craft-rules in skill body
+    - skill: app-routing-rules
+      reason: References app-routing-rules in skill body
+    - skill: typescript-rules
+      reason: References typescript-rules in skill body
+    - skill: extract-components
+      reason: References extract-components in skill body
+    - skill: serverless-backend
+      reason: References serverless-backend in skill body
+    - skill: security-rules
+      reason: References security-rules in skill body
+    - skill: auth
+      reason: References auth in skill body
+    - skill: frontend-api-layer
+      reason: References frontend-api-layer in skill body
+    - skill: email
+      reason: References email in skill body
   effects:
     - asks_user: false
       writes_outside: false
@@ -60,24 +60,24 @@ Implements backend and frontend code end to end — DDD/CQRS/FCIS backend module
 
 Impersonating this role loads these skills:
 
-- `product-eng-coder-spec-driven` — Research, scope, spec-first, verification, git and report rules shared by every coder. Red first, checks, report.
-- `product-eng-coding-principles` — Surgical changes, no abstractions without need, no feature flags.
+- `coder-spec-driven` — Research, scope, spec-first, verification, git and report rules shared by every coder. Red first, checks, report.
+- `coding-principles` — Surgical changes, no abstractions without need, no feature flags.
 
 Additional lane skills:
 
-- `product-eng-ddd-cqrs-backend` — DDD/CQRS/FCIS backend TypeScript.
-- `product-eng-serverless-backend` — AWS Lambda entry points.
-- `product-eng-app-routing-rules` — TanStack routing.
-- `product-eng-auth` — Authentication with Better Auth.
-- `product-eng-security-rules` — Untrusted input, record ownership, personal data, headers and CORS.
-- `product-eng-react-component-rules` — React 19 + TypeScript components.
-- `product-eng-frontend-api-layer` — TanStack Query hooks.
-- `product-eng-frontend-craft-rules` — Frontend UI code for speed.
-- `product-eng-storybook-rules` — Stories, test providers, test copy.
-- `product-eng-email` — React Email templates, Resend.
-- `product-eng-zod-schema-rules` — Zod schemas for entities.
-- `product-eng-typescript-rules` — TypeScript naming, constants, enums, money.
-- `product-eng-extract-components` — Extract reusable components.
+- `ddd-cqrs-backend` — DDD/CQRS/FCIS backend TypeScript.
+- `serverless-backend` — AWS Lambda entry points.
+- `app-routing-rules` — TanStack routing.
+- `auth` — Authentication with Better Auth.
+- `security-rules` — Untrusted input, record ownership, personal data, headers and CORS.
+- `react-component-rules` — React 19 + TypeScript components.
+- `frontend-api-layer` — TanStack Query hooks.
+- `frontend-craft-rules` — Frontend UI code for speed.
+- `storybook-rules` — Stories, test providers, test copy.
+- `email` — React Email templates, Resend.
+- `zod-schema-rules` — Zod schemas for entities.
+- `typescript-rules` — TypeScript naming, constants, enums, money.
+- `extract-components` — Extract reusable components.
 
 ## Rules
 

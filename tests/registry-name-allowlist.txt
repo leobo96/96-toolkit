@@ -3,19 +3,19 @@
 plugins/dev-ex/skills/command-to-skill-alias/SKILL.md|admin
 plugins/dev-ex/skills/command-to-skill-alias/SKILL.md|triage-sentry-prod
 plugins/dev-ex/skills/command-to-skill-alias/SKILL.md|triage-sentry-nonprod
-plugins/dev-ex/skills/domain-dev-ex-add-skills-to-organization/references/organization-map.md|admin
-plugins/dev-ex/skills/domain-dev-ex-add-skills-to-organization/references/apply-placement.md|admin
+plugins/dev-ex/skills/add-skills-to-organization/references/organization-map.md|admin
+plugins/dev-ex/skills/add-skills-to-organization/references/apply-placement.md|admin
 # enforcement targets: where a hook or lint rule lives on disk.
-plugins/dev-ex/skills/domain-dev-ex-add-skills-to-organization/references/fold-corpus.md|guard
-plugins/dev-ex/skills/domain-dev-ex-add-skills-to-organization/references/fold-corpus-execution.md|guard
+plugins/dev-ex/skills/add-skills-to-organization/references/fold-corpus.md|guard
+plugins/dev-ex/skills/add-skills-to-organization/references/fold-corpus-execution.md|guard
 # installed-catalog layout: a path the harness fixes.
-plugins/dev-ex/skills/domain-dev-ex-add-skills-to-organization/references/add-rule-execution.md|shared
+plugins/dev-ex/skills/add-skills-to-organization/references/add-rule-execution.md|shared
 # own command/script name mentioned by the knowledge-entry skill.
-plugins/dev-ex/skills/domain-dev-ex-add-skills-to-organization/SKILL.md|add-rule
-plugins/dev-ex/skills/domain-dev-ex-add-skills-to-organization/references/add-rule.md|add-rule
-plugins/dev-ex/skills/domain-dev-ex-add-skills-to-organization/references/add-rule-execution.md|add-rule
-plugins/dev-ex/skills/domain-dev-ex-add-skills-to-organization/references/apply-pr-comments.md|add-rule
-plugins/dev-ex/skills/domain-dev-ex-add-skills-to-organization/scripts/add-rule.py|add-rule
+plugins/dev-ex/skills/add-skills-to-organization/SKILL.md|add-rule
+plugins/dev-ex/skills/add-skills-to-organization/references/add-rule.md|add-rule
+plugins/dev-ex/skills/add-skills-to-organization/references/add-rule-execution.md|add-rule
+plugins/dev-ex/skills/add-skills-to-organization/references/apply-pr-comments.md|add-rule
+plugins/dev-ex/skills/add-skills-to-organization/scripts/add-rule.py|add-rule
 # comms hosts the entry skills; they reference manager-entry
 # composition root now lives in template-agentic-manager-entry; the entry shell skill references it
 # Pre-existing cross-references surfaced 2026-12-16 when the scan was repaired
@@ -39,14 +39,14 @@ plugins/application/skills/use-case-refresh-ui/SKILL.md|prototype-reviewer
 plugins/triage/skills/use-case-triage-inbox/references/triage-inbox-execution.md|main
 plugins/application/skills/use-case-write-docs/SKILL.md|docs-governance
 plugins/management/skills/auq/SKILL.md|preferences
-plugins/dev-ex/skills/domain-dev-ex-add-skills-to-organization/references/organization-map.md|agent-behavior-rules
-plugins/dev-ex/skills/domain-dev-ex-add-skills-to-organization/references/organization-map.md|routing
+plugins/dev-ex/skills/add-skills-to-organization/references/organization-map.md|agent-behavior-rules
+plugins/dev-ex/skills/add-skills-to-organization/references/organization-map.md|routing
 plugins/documentation/skills/docs-governance/SKILL.md|handoff
-plugins/engineering/skills/product-eng-email/SKILL.md|email-practices
-plugins/engineering/skills/product-eng-frontend-craft-rules/references/ui-code-review.md|eng-reviewer
-plugins/engineering/skills/product-eng-reviewer-convention-audit/references/reviewer-areas.md|eng-reviewer
-plugins/engineering/skills/product-eng-serverless-backend/SKILL.md|main
-plugins/engineering/skills/product-eng-serverless-backend/references/testing-wiring.md|main
+plugins/engineering/skills/email/SKILL.md|email-practices
+plugins/engineering/skills/frontend-craft-rules/references/ui-code-review.md|eng-reviewer
+plugins/engineering/skills/reviewer-convention-audit/references/reviewer-areas.md|eng-reviewer
+plugins/engineering/skills/serverless-backend/SKILL.md|main
+plugins/engineering/skills/serverless-backend/references/testing-wiring.md|main
 plugins/guard/hooks/guard-contract.md|preferences
 plugins/platform/skills/git-flow-release/SKILL.md|backport
 plugins/platform/skills/git-flow-release/SKILL.md|main
@@ -58,8 +58,8 @@ plugins/platform/skills/merge-gate/references/merge-steps.md|backport
 plugins/platform/skills/merge-gate/references/merge-steps.md|promote
 plugins/platform/skills/pr-hygiene-gate/references/stale-pr-triage.md|ship
 plugins/platform/skills/sst-stage-ops/references/fix-secret-issue.md|ship
-plugins/product-research/skills/email-practices/SKILL.md|product-eng-email
-plugins/product-research/skills/reviewing/references/scope-challenge.md|product-eng-coding-principles
+plugins/product-research/skills/email-practices/SKILL.md|email
+plugins/product-research/skills/reviewing/references/scope-challenge.md|coding-principles
 plugins/product-research/skills/site-ui-refresh/SKILL.md|design-md-model
 plugins/qa/skills/e2e-score-to-max/SKILL.md|decision-artifact
 plugins/qa/skills/test-architecture-rules/SKILL.md|main
@@ -89,3 +89,5 @@ plugins/visual/skills/design-md-model/references/parts-map.md|ui-prototype-desig
 plugins/management/skills/preferences/references/preferences.md|promote
 # triage-inbox hands support-article work to the support-articles use case (cross-slice by design until that skill gets a home of its own).
 plugins/triage/skills/use-case-triage-inbox/SKILL.md|use-case-write-support-articles
+# resume-e2e-audit resumes the qa e2e audit; it names that skill on purpose.
+plugins/dev-ex/skills/resume-e2e-audit/SKILL.md|e2e-score-to-max

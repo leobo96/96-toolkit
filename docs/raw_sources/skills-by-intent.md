@@ -34,21 +34,21 @@ Status: draft index, written 2026-12-10 from skill names, descriptions and a rea
 
 | I want to... | Skill |
 |---|---|
-| Implement code as a coder subagent | `product-eng-coder-spec-driven` |
-| Decide layers and abstractions | `product-eng-coding-principles` |
-| Backend: DDD/CQRS modules, scaffolding, Lambda/SST | `product-eng-ddd-cqrs-backend`, `-scaffold-backend-module`, `-serverless-backend` |
-| Frontend: components, API layer, routing, speed | `product-eng-react-component-rules`, `-frontend-api-layer`, `-app-routing-rules`, `-frontend-craft-rules` |
-| Language and schema rules | `product-eng-typescript-rules`, `-zod-schema-rules` |
-| Stories and i18n glossary | `product-eng-storybook-rules` |
-| Auth, email, untrusted input | `product-eng-auth`, `-email`, `-security-rules` |
-| Extract components or design tokens from an app | `product-eng-extract-components` |
+| Implement code as a coder subagent | `coder-spec-driven` |
+| Decide layers and abstractions | `coding-principles` |
+| Backend: DDD/CQRS modules, scaffolding, Lambda/SST | `ddd-cqrs-backend`, `-scaffold-backend-module`, `-serverless-backend` |
+| Frontend: components, API layer, routing, speed | `react-component-rules`, `-frontend-api-layer`, `-app-routing-rules`, `-frontend-craft-rules` |
+| Language and schema rules | `typescript-rules`, `-zod-schema-rules` |
+| Stories and i18n glossary | `storybook-rules` |
+| Auth, email, untrusted input | `auth`, `-email`, `-security-rules` |
+| Extract components or design tokens from an app | `extract-components` |
 
 ## Verify and review
 
 | I want to... | Skill |
 |---|---|
-| Audit a diff against the repo conventions | `product-eng-reviewer-convention-audit` |
-| Review frontend perceived speed | `product-eng-reviewer-frontend-load-speed` |
+| Audit a diff against the repo conventions | `reviewer-convention-audit` |
+| Review frontend perceived speed | `reviewer-frontend-load-speed` |
 | Fix or investigate a bug or failing test | `debug-bug-fix-verification` |
 | Fix failing CI | `ci-failure-fixing` |
 | Write or restructure tests | `test-architecture-rules` |
@@ -109,16 +109,16 @@ Rough order: preflight, then PR hygiene, then ship, with merge-gate and promote 
 
 | I want to... | Skill |
 |---|---|
-| Add a rule to a skill | `domain-dev-ex-add-skills-to-organization` |
-| Place a new skill in a plugin and layer | `domain-dev-ex-add-skills-to-organization` |
-| Fold a corpus of rules into skills | `domain-dev-ex-add-skills-to-organization` |
-| Extract knowledge from an external package | `domain-dev-ex-add-skills-to-organization` |
+| Add a rule to a skill | `add-skills-to-organization` |
+| Place a new skill in a plugin and layer | `add-skills-to-organization` |
+| Fold a corpus of rules into skills | `add-skills-to-organization` |
+| Extract knowledge from an external package | `add-skills-to-organization` |
 | Cut text without losing facts | `cut-text` |
 | Split a skill's policy from its execution | `dev-ex-skill-policy-exec-refactor` |
 | Convert a command to a skill alias | `command-to-skill-alias` |
-| Find rules a lint or hook could enforce | `domain-dev-ex-find-enforcement-opportunities` |
-| Audit session prompts for silent defaults | `domain-dev-ex-session-prompt-audit` |
-| Audit monorepo health or repo clutter | `monorepo-health-check`, `domain-dev-ex-declutter-cleanup` |
+| Find rules a lint or hook could enforce | `find-enforcement-opportunities` |
+| Audit session prompts for silent defaults | `session-prompt-audit` |
+| Audit monorepo health or repo clutter | `monorepo-health-check`, `declutter-cleanup` |
 | Audit product analytics tracking | `analytics-tracking-audit` |
 
 ## Orchestration and plumbing (rarely invoked by a human)

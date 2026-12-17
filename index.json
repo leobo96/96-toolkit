@@ -112,9 +112,9 @@
       "type": "knowledge",
       "plugin": "engineering",
       "module_kind": "library",
-      "target": "product-eng-auth",
+      "target": "auth",
       "target_kind": "skill",
-      "target_path": "plugins/engineering/skills/product-eng-auth/SKILL.md",
+      "target_path": "plugins/engineering/skills/auth/SKILL.md",
       "need": "optional"
     },
     {
@@ -632,9 +632,9 @@
       "type": "knowledge",
       "plugin": "engineering",
       "module_kind": "library",
-      "target": "product-eng-security-rules",
+      "target": "security-rules",
       "target_kind": "skill",
-      "target_path": "plugins/engineering/skills/product-eng-security-rules/SKILL.md",
+      "target_path": "plugins/engineering/skills/security-rules/SKILL.md",
       "need": "optional"
     },
     {
@@ -662,9 +662,9 @@
       "type": "knowledge",
       "plugin": "engineering",
       "module_kind": "library",
-      "target": "product-eng-serverless-backend",
+      "target": "serverless-backend",
       "target_kind": "skill",
-      "target_path": "plugins/engineering/skills/product-eng-serverless-backend/SKILL.md",
+      "target_path": "plugins/engineering/skills/serverless-backend/SKILL.md",
       "need": "optional"
     },
     {
@@ -692,9 +692,9 @@
       "type": "knowledge",
       "plugin": "engineering",
       "module_kind": "library",
-      "target": "product-eng-coder-spec-driven",
+      "target": "coder-spec-driven",
       "target_kind": "skill",
-      "target_path": "plugins/engineering/skills/product-eng-coder-spec-driven/SKILL.md",
+      "target_path": "plugins/engineering/skills/coder-spec-driven/SKILL.md",
       "need": "optional"
     },
     {
@@ -742,9 +742,9 @@
       "type": "knowledge",
       "plugin": "engineering",
       "module_kind": "library",
-      "target": "product-eng-typescript-rules",
+      "target": "typescript-rules",
       "target_kind": "skill",
-      "target_path": "plugins/engineering/skills/product-eng-typescript-rules/SKILL.md",
+      "target_path": "plugins/engineering/skills/typescript-rules/SKILL.md",
       "need": "optional"
     },
     {
@@ -1022,6 +1022,13 @@
       "path": "plugins/copywriting/skills/copy-reviewing/SKILL.md"
     },
     {
+      "name": "add-skills-to-organization",
+      "description": "Use when new knowledge enters the organization — placing skills in their owning plugin and agents, folding a rule corpus into references, extracting from an external package, or adding one rule bullet to a skill (including PR review comments into rules).",
+      "plugin": "dev-ex",
+      "kind": "skill",
+      "path": "plugins/dev-ex/skills/add-skills-to-organization/SKILL.md"
+    },
+    {
       "name": "analytics-tracking-audit",
       "description": "Use when auditing, planning or implementing product-analytics tracking for a feature, or when asked whether a flow's tracking works, scores or reconciles. Three modes (plan, implement, audit) with a scorecard; needs the repo's `Analytics` key.",
       "plugin": "dev-ex",
@@ -1043,39 +1050,18 @@
       "path": "plugins/dev-ex/skills/cut-text/SKILL.md"
     },
     {
+      "name": "declutter-cleanup",
+      "description": "Use when auditing repo-plus-setup hygiene — scouts find, the developer picks, edits land in small verified batches, everything outward goes through a draft PR.",
+      "plugin": "dev-ex",
+      "kind": "skill",
+      "path": "plugins/dev-ex/skills/declutter-cleanup/SKILL.md"
+    },
+    {
       "name": "dev-servers",
       "description": "Use when starting the dev servers or Storybook for the current worktree, after checking the gitignored env files and any local auth database; Storybook picks a free port and narrows to the changed stories.",
       "plugin": "dev-ex",
       "kind": "skill",
       "path": "plugins/dev-ex/skills/dev-servers/SKILL.md"
-    },
-    {
-      "name": "domain-dev-ex-add-skills-to-organization",
-      "description": "Use when new knowledge enters the organization — placing skills in their owning plugin and agents, folding a rule corpus into references, extracting from an external package, or adding one rule bullet to a skill (including PR review comments into rules).",
-      "plugin": "dev-ex",
-      "kind": "skill",
-      "path": "plugins/dev-ex/skills/domain-dev-ex-add-skills-to-organization/SKILL.md"
-    },
-    {
-      "name": "domain-dev-ex-declutter-cleanup",
-      "description": "Use when auditing repo-plus-setup hygiene — scouts find, the developer picks, edits land in small verified batches, everything outward goes through a draft PR.",
-      "plugin": "dev-ex",
-      "kind": "skill",
-      "path": "plugins/dev-ex/skills/domain-dev-ex-declutter-cleanup/SKILL.md"
-    },
-    {
-      "name": "domain-dev-ex-find-enforcement-opportunities",
-      "description": "Use when looking for skill rules that a Grit lint rule or a post-edit hook could enforce, measuring existing hits and proposing the cheapest enforcement; report only, writes nothing.",
-      "plugin": "dev-ex",
-      "kind": "skill",
-      "path": "plugins/dev-ex/skills/domain-dev-ex-find-enforcement-opportunities/SKILL.md"
-    },
-    {
-      "name": "domain-dev-ex-session-prompt-audit",
-      "description": "Use when auditing session logs for prompts the user always answers the same way, or making the orchestrator ask less: finds options accepted every time, manual approvals, one-word replies and hook denials, proposes silent defaults and applies the approved ones.",
-      "plugin": "dev-ex",
-      "kind": "skill",
-      "path": "plugins/dev-ex/skills/domain-dev-ex-session-prompt-audit/SKILL.md"
     },
     {
       "name": "feature-map",
@@ -1085,6 +1071,13 @@
       "path": "plugins/dev-ex/skills/feature-map/SKILL.md"
     },
     {
+      "name": "find-enforcement-opportunities",
+      "description": "Use when looking for skill rules that a Grit lint rule or a post-edit hook could enforce, measuring existing hits and proposing the cheapest enforcement; report only, writes nothing.",
+      "plugin": "dev-ex",
+      "kind": "skill",
+      "path": "plugins/dev-ex/skills/find-enforcement-opportunities/SKILL.md"
+    },
+    {
       "name": "monorepo-health-check",
       "description": "Use when auditing monorepo health — typechecking, dependency resolution, lockfile conflicts, workspace exports, Biome/Grit plugin cost.",
       "plugin": "dev-ex",
@@ -1092,29 +1085,43 @@
       "path": "plugins/dev-ex/skills/monorepo-health-check/SKILL.md"
     },
     {
+      "name": "resume-e2e-audit",
+      "description": "Use when starting or resuming the E2E spec audit project (Plannix DEV-4019, the core/extra/other regroup and its scorecard artifact): rebuild state from the artifact votes, logs and branch, apply the votes, then rescore.",
+      "plugin": "dev-ex",
+      "kind": "skill",
+      "path": "plugins/dev-ex/skills/resume-e2e-audit/SKILL.md"
+    },
+    {
+      "name": "session-prompt-audit",
+      "description": "Use when auditing session logs for prompts the user always answers the same way, or making the orchestrator ask less: finds options accepted every time, manual approvals, one-word replies and hook denials, proposes silent defaults and applies the approved ones.",
+      "plugin": "dev-ex",
+      "kind": "skill",
+      "path": "plugins/dev-ex/skills/session-prompt-audit/SKILL.md"
+    },
+    {
       "name": "add-rule",
-      "description": "Use when adding one rule bullet to a skill, or turning PR review comments into rules — alias for the add-one-rule mode of the `domain-dev-ex-add-skills-to-organization` skill; see that skill for full rules, steps and output.",
+      "description": "Use when adding one rule bullet to a skill, or turning PR review comments into rules — alias for the add-one-rule mode of the `add-skills-to-organization` skill; see that skill for full rules, steps and output.",
       "plugin": "dev-ex",
       "kind": "command",
       "path": "plugins/dev-ex/commands/add-rule/SKILL.md"
     },
     {
       "name": "add-skills-to-organization",
-      "description": "Use when new knowledge enters the organization — placing skills in their owning plugin and agents, folding a rule corpus, or extracting from an external package — alias for the `domain-dev-ex-add-skills-to-organization` skill; see that skill for full rules, steps and output.",
+      "description": "Use when new knowledge enters the organization — placing skills in their owning plugin and agents, folding a rule corpus, or extracting from an external package — alias for the `add-skills-to-organization` skill; see that skill for full rules, steps and output.",
       "plugin": "dev-ex",
       "kind": "command",
       "path": "plugins/dev-ex/commands/add-skills-to-organization/SKILL.md"
     },
     {
       "name": "find-enforcement-opportunities",
-      "description": "Use when looking for skill rules that a Grit lint rule or a post-edit hook could enforce — alias for the `domain-dev-ex-find-enforcement-opportunities` skill; see that skill for full rules, steps and output.",
+      "description": "Use when looking for skill rules that a Grit lint rule or a post-edit hook could enforce — alias for the `find-enforcement-opportunities` skill; see that skill for full rules, steps and output.",
       "plugin": "dev-ex",
       "kind": "command",
       "path": "plugins/dev-ex/commands/find-enforcement-opportunities/SKILL.md"
     },
     {
       "name": "session-prompt-audit",
-      "description": "Use when auditing session prompts — alias for the `domain-dev-ex-session-prompt-audit` skill; see that skill for full rules, steps and output.",
+      "description": "Use when auditing session prompts — alias for the `session-prompt-audit` skill; see that skill for full rules, steps and output.",
       "plugin": "dev-ex",
       "kind": "command",
       "path": "plugins/dev-ex/commands/session-prompt-audit/SKILL.md"
@@ -1169,127 +1176,127 @@
       "path": "plugins/documentation/commands/curate-wiki/SKILL.md"
     },
     {
-      "name": "product-eng-app-routing-rules",
+      "name": "app-routing-rules",
       "description": "Use when writing or reviewing routing code - TanStack Router code-based route trees, layout guards, typed navigation and the link wrapper, or Next.js Pages Router pages, query params, auth and navigation callbacks. Pages layer vs framework-agnostic modules.",
       "plugin": "engineering",
       "kind": "skill",
-      "path": "plugins/engineering/skills/product-eng-app-routing-rules/SKILL.md"
+      "path": "plugins/engineering/skills/app-routing-rules/SKILL.md"
     },
     {
-      "name": "product-eng-auth",
+      "name": "auth",
       "description": "Use when implementing authentication with Better Auth in a TypeScript app - sign-in, email and password, two-factor, organizations and roles, session and CSRF security, or creating an auth layer.",
       "plugin": "engineering",
       "kind": "skill",
-      "path": "plugins/engineering/skills/product-eng-auth/SKILL.md"
+      "path": "plugins/engineering/skills/auth/SKILL.md"
     },
     {
-      "name": "product-eng-coder-spec-driven",
+      "name": "coder-spec-driven",
       "description": "Use when implementing or refactoring code as a coder subagent (backend, frontend or any other type) - research, scope, spec-first, verification, git and report rules shared by every coder.",
       "plugin": "engineering",
       "kind": "skill",
-      "path": "plugins/engineering/skills/product-eng-coder-spec-driven/SKILL.md"
+      "path": "plugins/engineering/skills/coder-spec-driven/SKILL.md"
     },
     {
-      "name": "product-eng-coding-principles",
+      "name": "coding-principles",
       "description": "Use when designing classes or layers, deciding whether to add an abstraction, dependency, flag or config option, writing a plan or PR description, or reviewing a change for scope creep. OOP, architecture, simplicity and surgical-change rules.",
       "plugin": "engineering",
       "kind": "skill",
-      "path": "plugins/engineering/skills/product-eng-coding-principles/SKILL.md"
+      "path": "plugins/engineering/skills/coding-principles/SKILL.md"
     },
     {
-      "name": "product-eng-ddd-cqrs-backend",
+      "name": "ddd-cqrs-backend",
       "description": "Use when writing or reviewing backend TypeScript organised as DDD/CQRS modules with constructor DI - module folders, public index, aggregates, entities, serializers, repositories, command and query handlers, engines, module interfaces, read-schema naming.",
       "plugin": "engineering",
       "kind": "skill",
-      "path": "plugins/engineering/skills/product-eng-ddd-cqrs-backend/SKILL.md"
+      "path": "plugins/engineering/skills/ddd-cqrs-backend/SKILL.md"
     },
     {
-      "name": "product-eng-email",
+      "name": "email",
       "description": "Use when building email features in code - templates, sending and receiving through the repo's email provider, webhooks, retries and idempotency, suppression, deliverability and sender authentication.",
       "plugin": "engineering",
       "kind": "skill",
-      "path": "plugins/engineering/skills/product-eng-email/SKILL.md"
-    },
-    {
-      "name": "product-eng-extract-components",
-      "description": "Use when extracting reusable components or ui-designer tokens from an app codebase, consolidating duplicated UI, or setting up or restructuring a component library or ui-designer system (tokens, variants, a11y, Storybook, packaging, adoption).",
-      "plugin": "engineering",
-      "kind": "skill",
-      "path": "plugins/engineering/skills/product-eng-extract-components/SKILL.md"
-    },
-    {
-      "name": "product-eng-frontend-api-layer",
-      "description": "Use when writing or reviewing TanStack Query hooks, query/command files, cache keys, mock fixtures for fetched shapes, optimistic mutations, mutation toasts, react-hook-form field naming, or frontend error reporting. The user's API-layer conventions.",
-      "plugin": "engineering",
-      "kind": "skill",
-      "path": "plugins/engineering/skills/product-eng-frontend-api-layer/SKILL.md"
-    },
-    {
-      "name": "product-eng-frontend-craft-rules",
-      "description": "Use when building or reviewing frontend UI code for speed (long lists, fonts, layout shift), forms and inputs, touch and keyboard access, mobile-web quirks, cleaning up AI-written code, or the standards a UI diff review applies.",
-      "plugin": "engineering",
-      "kind": "skill",
-      "path": "plugins/engineering/skills/product-eng-frontend-craft-rules/SKILL.md"
-    },
-    {
-      "name": "product-eng-react-component-rules",
-      "description": "Use when writing or reviewing React 19 + TypeScript + Tailwind UI code - components, pages, containers/presentational splits, forms, contexts, module layout, ui-designer tokens, layout or motion. Component, page-architecture and styling conventions.",
-      "plugin": "engineering",
-      "kind": "skill",
-      "path": "plugins/engineering/skills/product-eng-react-component-rules/SKILL.md"
-    },
-    {
-      "name": "product-eng-reviewer-convention-audit",
-      "description": "Use when auditing the current git diff against this repo's committed conventions (CLAUDE.md, .claude/rules/*.md) and reporting violations as file:line with a suggested fix.",
-      "plugin": "engineering",
-      "kind": "skill",
-      "path": "plugins/engineering/skills/product-eng-reviewer-convention-audit/SKILL.md"
-    },
-    {
-      "name": "product-eng-reviewer-frontend-load-speed",
-      "description": "Use when building or reviewing frontend screens for perceived speed (loading states, prefetching, optimistic updates, parallel reads) or code that fetches, caches, persists, saves or redirects on server data (save panels, failure cases).",
-      "plugin": "engineering",
-      "kind": "skill",
-      "path": "plugins/engineering/skills/product-eng-reviewer-frontend-load-speed/SKILL.md"
-    },
-    {
-      "name": "product-eng-security-rules",
-      "description": "Use when writing or reviewing code that takes untrusted input, loads a record for a caller, stores or sends personal data, sets headers or CORS, or adds a dependency; threat model and resource-ownership rules.",
-      "plugin": "engineering",
-      "kind": "skill",
-      "path": "plugins/engineering/skills/product-eng-security-rules/SKILL.md"
-    },
-    {
-      "name": "product-eng-serverless-backend",
-      "description": "Use when writing or reviewing AWS Lambda entry points, SST stacks/env wiring, Hono routes, DynamoDB repositories (keys, query vs scan, filters, read-boundary normalization), or tests that touch DI/router/listener wiring. The user's backend glue rules.",
-      "plugin": "engineering",
-      "kind": "skill",
-      "path": "plugins/engineering/skills/product-eng-serverless-backend/SKILL.md"
-    },
-    {
-      "name": "product-eng-storybook-rules",
-      "description": "Use when writing or reviewing Storybook stories, i18n glossary implementation, shadcn primitive wrappers, test providers, or test copy assertions. The coder's Storybook and UI-copy mechanics.",
-      "plugin": "engineering",
-      "kind": "skill",
-      "path": "plugins/engineering/skills/product-eng-storybook-rules/SKILL.md"
-    },
-    {
-      "name": "product-eng-typescript-rules",
-      "description": "Use when writing or reviewing TypeScript that writes comments, declares constants, enum-like unions, zod enums, money fields, or groups/tallies collections. The user's naming and typing conventions beyond the always-loaded core.",
-      "plugin": "engineering",
-      "kind": "skill",
-      "path": "plugins/engineering/skills/product-eng-typescript-rules/SKILL.md"
-    },
-    {
-      "name": "product-eng-zod-schema-rules",
-      "description": "Use when writing or reviewing zod schemas for entities, add/edit commands, read models, forms, or repo input types. The user's Base/Read pair, Required/Clearable/Stated split, nullable vs optional rules.",
-      "plugin": "engineering",
-      "kind": "skill",
-      "path": "plugins/engineering/skills/product-eng-zod-schema-rules/SKILL.md"
+      "path": "plugins/engineering/skills/email/SKILL.md"
     },
     {
       "name": "extract-components",
-      "description": "Use when extracting reusable components or ui-designer tokens from an app codebase — alias for the `product-eng-extract-components` skill; see that skill for full rules, steps and output.",
+      "description": "Use when extracting reusable components or ui-designer tokens from an app codebase, consolidating duplicated UI, or setting up or restructuring a component library or ui-designer system (tokens, variants, a11y, Storybook, packaging, adoption).",
+      "plugin": "engineering",
+      "kind": "skill",
+      "path": "plugins/engineering/skills/extract-components/SKILL.md"
+    },
+    {
+      "name": "frontend-api-layer",
+      "description": "Use when writing or reviewing TanStack Query hooks, query/command files, cache keys, mock fixtures for fetched shapes, optimistic mutations, mutation toasts, react-hook-form field naming, or frontend error reporting. The user's API-layer conventions.",
+      "plugin": "engineering",
+      "kind": "skill",
+      "path": "plugins/engineering/skills/frontend-api-layer/SKILL.md"
+    },
+    {
+      "name": "frontend-craft-rules",
+      "description": "Use when building or reviewing frontend UI code for speed (long lists, fonts, layout shift), forms and inputs, touch and keyboard access, mobile-web quirks, cleaning up AI-written code, or the standards a UI diff review applies.",
+      "plugin": "engineering",
+      "kind": "skill",
+      "path": "plugins/engineering/skills/frontend-craft-rules/SKILL.md"
+    },
+    {
+      "name": "react-component-rules",
+      "description": "Use when writing or reviewing React 19 + TypeScript + Tailwind UI code - components, pages, containers/presentational splits, forms, contexts, module layout, ui-designer tokens, layout or motion. Component, page-architecture and styling conventions.",
+      "plugin": "engineering",
+      "kind": "skill",
+      "path": "plugins/engineering/skills/react-component-rules/SKILL.md"
+    },
+    {
+      "name": "reviewer-convention-audit",
+      "description": "Use when auditing the current git diff against this repo's committed conventions (CLAUDE.md, .claude/rules/*.md) and reporting violations as file:line with a suggested fix.",
+      "plugin": "engineering",
+      "kind": "skill",
+      "path": "plugins/engineering/skills/reviewer-convention-audit/SKILL.md"
+    },
+    {
+      "name": "reviewer-frontend-load-speed",
+      "description": "Use when building or reviewing frontend screens for perceived speed (loading states, prefetching, optimistic updates, parallel reads) or code that fetches, caches, persists, saves or redirects on server data (save panels, failure cases).",
+      "plugin": "engineering",
+      "kind": "skill",
+      "path": "plugins/engineering/skills/reviewer-frontend-load-speed/SKILL.md"
+    },
+    {
+      "name": "security-rules",
+      "description": "Use when writing or reviewing code that takes untrusted input, loads a record for a caller, stores or sends personal data, sets headers or CORS, or adds a dependency; threat model and resource-ownership rules.",
+      "plugin": "engineering",
+      "kind": "skill",
+      "path": "plugins/engineering/skills/security-rules/SKILL.md"
+    },
+    {
+      "name": "serverless-backend",
+      "description": "Use when writing or reviewing AWS Lambda entry points, SST stacks/env wiring, Hono routes, DynamoDB repositories (keys, query vs scan, filters, read-boundary normalization), or tests that touch DI/router/listener wiring. The user's backend glue rules.",
+      "plugin": "engineering",
+      "kind": "skill",
+      "path": "plugins/engineering/skills/serverless-backend/SKILL.md"
+    },
+    {
+      "name": "storybook-rules",
+      "description": "Use when writing or reviewing Storybook stories, i18n glossary implementation, shadcn primitive wrappers, test providers, or test copy assertions. The coder's Storybook and UI-copy mechanics.",
+      "plugin": "engineering",
+      "kind": "skill",
+      "path": "plugins/engineering/skills/storybook-rules/SKILL.md"
+    },
+    {
+      "name": "typescript-rules",
+      "description": "Use when writing or reviewing TypeScript that writes comments, declares constants, enum-like unions, zod enums, money fields, or groups/tallies collections. The user's naming and typing conventions beyond the always-loaded core.",
+      "plugin": "engineering",
+      "kind": "skill",
+      "path": "plugins/engineering/skills/typescript-rules/SKILL.md"
+    },
+    {
+      "name": "zod-schema-rules",
+      "description": "Use when writing or reviewing zod schemas for entities, add/edit commands, read models, forms, or repo input types. The user's Base/Read pair, Required/Clearable/Stated split, nullable vs optional rules.",
+      "plugin": "engineering",
+      "kind": "skill",
+      "path": "plugins/engineering/skills/zod-schema-rules/SKILL.md"
+    },
+    {
+      "name": "extract-components",
+      "description": "Use when extracting reusable components or ui-designer tokens from an app codebase — alias for the `extract-components` skill; see that skill for full rules, steps and output.",
       "plugin": "engineering",
       "kind": "command",
       "path": "plugins/engineering/commands/extract-components/SKILL.md"
@@ -1323,13 +1330,6 @@
       "path": "plugins/management/skills/composition-root/SKILL.md"
     },
     {
-      "name": "domain-shared-pb",
-      "description": "Use when asked for a progress bar or \"pb\": prints a 20-cell bar with percent, the step list and one next action for where the current work stands. Report-only.",
-      "plugin": "management",
-      "kind": "skill",
-      "path": "plugins/management/skills/domain-shared-pb/SKILL.md"
-    },
-    {
       "name": "handoff",
       "description": "Use when writing a handoff note for a human teammate taking over this work - TL;DR, what is done, risks, open items with owners, how to verify and gotchas, with secrets redacted.",
       "plugin": "management",
@@ -1356,6 +1356,13 @@
       "plugin": "management",
       "kind": "skill",
       "path": "plugins/management/skills/preferences/SKILL.md"
+    },
+    {
+      "name": "progress-bar",
+      "description": "Use when asked for a progress bar or \"pb\": prints a 20-cell bar with percent, the step list and one next action for where the current work stands. Report-only.",
+      "plugin": "management",
+      "kind": "skill",
+      "path": "plugins/management/skills/progress-bar/SKILL.md"
     },
     {
       "name": "routing",
@@ -1757,18 +1764,18 @@
       "path": "plugins/souls/skills/security-agent-soul/SKILL.md"
     },
     {
-      "name": "ui-design-builder-soul",
+      "name": "ui-design-builder-agent-soul",
       "description": "Use when designing UIs — visual design, canvas specs, motion, prototypes, journeys, UX, copy.",
       "plugin": "souls",
       "kind": "skill",
-      "path": "plugins/souls/skills/ui-design-builder-soul/SKILL.md"
+      "path": "plugins/souls/skills/ui-design-builder-agent-soul/SKILL.md"
     },
     {
-      "name": "ui-design-reviewer-soul",
+      "name": "ui-design-reviewer-agent-soul",
       "description": "Use when reviewing UI designs — adversarial critique, scoring, design-system completeness.",
       "plugin": "souls",
       "kind": "skill",
-      "path": "plugins/souls/skills/ui-design-reviewer-soul/SKILL.md"
+      "path": "plugins/souls/skills/ui-design-reviewer-agent-soul/SKILL.md"
     },
     {
       "name": "ux-researcher-agent-soul",

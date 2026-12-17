@@ -1,0 +1,84 @@
+---
+name: typescript-rules
+description: Use when writing or reviewing TypeScript that writes comments, declares constants, enum-like unions, zod enums, money fields, or groups/tallies collections. The user's naming and typing conventions beyond the always-loaded core.
+user-invocable: false
+capabilities:
+  inputs:
+  outputs:
+    - name: result
+      type: string
+      description: Result of the skill execution
+  preconditions:
+    - skill: coding-principles
+      reason: References coding-principles in skill body
+  effects:
+    - writes_file: true
+      paths:
+        - <skill-specific>
+      reason: Skill description indicates writing or creating content
+    - asks_user: false
+      writes_outside: false
+  eval:
+    pass_criteria:
+      - Skill completes without error
+      - Output matches expected format
+    timeout: 60
+---
+
+
+# TypeScript core conventions
+
+## Comments
+- **Zero by default, in every file type** (TypeScript, YAML, shell, hooks). A comment earns its slot only when a competent reader is confused without it: a non-obvious why that a clearer name, smaller function or constant can't carry. Author reasoning belongs in the PR or commit. Before reporting, grep the diff for added comment lines and remove them.
+- **Hard limit 2 lines** (`//`, `/* */`, JSDoc). Longer goes to a doc with a one-line pointer. Allowed: a why that can't be named; an invariant, workaround or bug ref that must travel with the code; an intentional anti-pattern a reviewer would "fix"; a non-obvious side effect (with the why). A doc comment may exceed 2 lines only for an external contract the code depends on (a site's markup, a title format a regex parses), kept beside the code that changes with it.
+- **No `as` casts** without asking; an `as cast` that stays carries a one-line comment naming its invariant. Prefer `safeParse` at boundaries, discriminated unions, or fixing the upstream type.
+- **Delete on sight, also in code you only edit nearby:** diff narration (`// add null check`), identifier restatement, work-marking (`// new`), fake section scaffolding (`// --- validation ---`), and history ("previously", "formerly", phase tags). One exception: a one-line reference when the historical fact is why a live constraint exists and it names that constraint (`// Old clients still send camelCase; accept both until v3 sunsets.`).
+- **Design rationale states the constraint, never the alternatives.** Skip a comment whose content goes stale (current state, numbers).
+
+## Naming data
+- **Name a constant, API/wire field, glossary entry or locale key for what the data IS, never for the UI that renders it.** `coverage_explainers`, not `coverage_cards`; `disclaimer_text`, not `tooltip_copy`; `is_recommended`, not `show_badge`.
+- **Banned in such a name:** `card`, `tile`, `badge`, `modal`, `sheet`, `tooltip`, `banner`, `chip`, `row`, `column`, `page`, `screen`, and any other component or layout noun. The locale key mirrors the constant's path, so it is covered too.
+- Why: a second surface showing the same value makes the name a lie, and **renaming a shipped wire field is a migration**.
+- **Prefer a long name that reads like a sentence over a short one that needs a comment.** Code is read far more than written: `friendRefundedAfterGrant` beats `refunded`, `donorEmailAtGrantTime` beats `email`; abbreviate only the universal (`id`, `url`, loop index).
+- **Name a lookup that can return nothing `find<Thing>`, never `maybe<Thing>` or `maybeGet<Thing>`.** `findBillingOutcomes` reads as a lookup that may come back empty, with no hedge word in the name.
+
+## Constants and types
+- **Value constants are camelCase** (`disabilityScopes`, `wealthTypeToCoverageType`); the derived type is PascalCase singular.
+- **ALL_CAPS is for numbers only**: thresholds, limits, counts, and objects whose values are all numbers (`MAX_RETRIES`, `LIQUIDITY_SHARE_GREEN_RANGE`). Lists and taxonomies stay camelCase even when closed or feeding `z.enum`.
+- **Enum types come from the const array**, never `z.infer`: `export type X = (typeof xs)[number]`. Inline `z.enum([...])` means extract `const xs = [...] as const` first. `z.infer` stays for `z.object` and discriminated unions.
+- **Inline single-use `z.enum` schemas.** Keep a named schema only at 2+ consumers.
+- **A list used by more than one app lives in the shared constants package**, next to its guard `isXType(value: unknown): value is XType`. Consumers call the guard instead of re-writing `xs.some(...)`.
+- **Enum-like const arrays and the types derived from them live in the module's constants file, never in the entity or handler that first uses them.** One home per list, so a second consumer imports it instead of redeclaring or reaching into the entity.
+
+## Money
+- A field shown in two currencies is two sibling keys, `xxx` + `xxx_in_display_currency`, never a `{ original, display }` wrapper.
+- The pair applies only to fields the customer typed in a source currency. Totals, aggregates and engine-derived figures carry `xxx_in_display_currency` only; assigning one computed number to both keys is the smell.
+- Annotate monetary schema fields `.describe("in <currency>")`.
+- If the client picks the display currency, the cache key includes it. When the producer owns the choice (it emits `display_currency` itself), the key stays currency-free.
+
+## Nullish
+- `x == null` when `0` or `""` are valid; a falsy check treats `0` as missing.
+- **Never assign `undefined`:** omit an absent key with a conditional spread, `...(x != null && { key: x })`, never `key: x ?? undefined`, `key: undefined` or `cond ? x : undefined`. An omitted key and a key set to `undefined` differ: the latter serialises into payloads, blanks a default on spread-merge and defeats `in` checks. Most common case: a nullable read to form `defaultValues` mapper, where absent must stay absent so react-hook-form treats the field as untouched; also command payloads, projections and fixtures. Exception: an interface requiring the key present-and-`undefined` (name why in a comment).
+- **A function returns `null`, never `undefined`, for "nothing"** (not found, not decided): `T | null` makes the empty case explicit.
+
+## Collections
+- **Map over object accumulators:** group, tally or index with `reduce` into a `Map`; an object only for a record with fixed known keys or an external API shape.
+- **Declarative loops:** `reduce`, `filter`, `map`, `flatMap` (and `Object.entries(...)`, `new Map(...)`) over `for...of`, `for...in`, index loops and `forEach`; `for...of` only for `await`, an early exit, or pure side effects; a classic `for` when declarative code is impossible (retry, stepping, lookahead); never `for...of` over `Array.from({ length })`. No single-letter counters.
+- **No `forEach`; keep side effects out of loops:** build values with `reduce`/`map`/`flatMap`/`Object.fromEntries`/`new Map(...)`; collect effects as data and run them together once (`await Promise.all(items.map(...))`, one batch call, one assertion on the whole array); an irreducible per-item effect is a `for...of` of call statements.
+
+## Refactoring
+- Abstraction and forwarder rules (3+ production consumers, a helper hides a decision, inline pure forwarders) are owned by `coding-principles`.
+- Before threading a new parameter through a call chain, check whether an existing container object already carries it.
+- **Separate a function body into paragraphs with one blank line:** a guard or control-flow statement, a multi-line statement, a change of kind (declarations, calls, return) each get air, so the steps read at a glance; same-kind one-liners stay together.
+- **Never destructure a function's or handler's input parameter** (`const { recipientPlan } = input`, `({ a, b }: Input)`); read `input.recipientPlan`, so every field names the object it comes from.
+
+- **Lookup maps keyed by a union use `satisfies Record<Union, V>`,** so a new member fails the build. **Type a nested element by indexing its parent** (`Snapshot["films"][number]`), not with a parallel type that can drift.
+- **Extracting something shared means grepping for and replacing every occurrence** in the same change.
+
+## References
+- **Typing traps and safe edits** (`references/typing-and-safe-edits.md`): `Extract` over a generic key collapses to an intersection; explicit, fail-closed lists over computed complements; YAGNI on provider-neutral types; no blind literal replace across files.
+- **Monorepo `tsc` speed** (`references/tsc-build-performance.md`): flatten sub-barrels, never package roots; per-symbol exports, no project references.
+Each file below covers detection, where to place, how to implement.
+- **Mechanical lint rules as plugins** (`references/biome-plugin-pack.md`): install and register Biome lint plugins.
+- **A shared list lives beside its `isXType` guard** (`references/shared-constants-guards.md`): implement per shared list.
+- **Money is one primitive** (`references/money-primitive.md`): implement minor-unit integers with rounding.

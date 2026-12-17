@@ -1,6 +1,6 @@
 ---
 name: session-prompt-audit
-description: Use when auditing session prompts — alias for the `domain-dev-ex-session-prompt-audit` skill; see that skill for full rules, steps and output.
+description: Use when auditing session prompts — alias for the `session-prompt-audit` skill; see that skill for full rules, steps and output.
 disable-model-invocation: true
 capabilities:
   inputs:
@@ -9,8 +9,8 @@ capabilities:
       type: string
       description: Result of the skill execution
   preconditions:
-    - skill: domain-dev-ex-session-prompt-audit
-      reason: References domain-dev-ex-session-prompt-audit in skill body
+    - skill: session-prompt-audit
+      reason: References session-prompt-audit in skill body
   effects:
     - asks_user: false
       writes_outside: false
@@ -22,4 +22,4 @@ capabilities:
 
 ---
 
-Alias for `domain-dev-ex-session-prompt-audit`.
+Alias for `session-prompt-audit`.

@@ -21,8 +21,8 @@ Source: `./plugins/souls`
 - [`prototype-reviewer-agent-soul`](skills/prototype-reviewer-agent-soul/) — Use when reviewing prototype artifacts — usability scoring
 - [`qa-agent-soul`](skills/qa-agent-soul/) — Use when verifying before completion — QA sign-off, test audits, journey walks, pre-launch sweeps, CI fixes
 - [`security-agent-soul`](skills/security-agent-soul/) — Use when a security-relevant change needs a pre-launch sweep or sign-off
-- [`ui-design-builder-soul`](skills/ui-design-builder-soul/) — Use when designing UIs — visual design, canvas specs, motion, prototypes, journeys, UX, copy.
-- [`ui-design-reviewer-soul`](skills/ui-design-reviewer-soul/) — Use when reviewing UI designs — adversarial critique, scoring, design-system completeness.
+- [`ui-design-builder-agent-soul`](skills/ui-design-builder-agent-soul/) — Use when designing UIs — visual design, canvas specs, motion, prototypes, journeys, UX, copy.
+- [`ui-design-reviewer-agent-soul`](skills/ui-design-reviewer-agent-soul/) — Use when reviewing UI designs — adversarial critique, scoring, design-system completeness.
 - [`ux-researcher-agent-soul`](skills/ux-researcher-agent-soul/) — Use when product scope or user-research insight is needed — decides scope, priorities and trade-offs, gathers user evidence, and hands implementation and design work to the lead that dispatched it.
 - [`visual-designer-visual-design-builder-agent-soul`](skills/visual-designer-visual-design-builder-agent-soul/) — Use when building visual designs from briefs — surfaces, color, typography
 - [`visual-designer-visual-design-reviewer-agent-soul`](skills/visual-designer-visual-design-reviewer-agent-soul/) — Use when reviewing visual designs — adversarial critique and scoring

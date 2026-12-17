@@ -18,7 +18,7 @@ One-line scope.
 ## Deeper references
 - `references/<topic>.md`: when to read it.
 ```
-Examples: `product-eng-typescript-rules`, `product-eng-zod-schema-rules`, `product-eng-ddd-cqrs-backend`.
+Examples: `typescript-rules`, `zod-schema-rules`, `ddd-cqrs-backend`.
 
 ## 2. Procedure (do X, in order)
 ```
@@ -37,4 +37,4 @@ Scope and inputs.
 ## Checks   (numbered, each with its evidence)
 ## Report   (format, severities)
 ```
-An audit says "report only" in its body and never edits. Examples: `product-eng-reviewer-convention-audit`, `test-suite-audit`.
+An audit says "report only" in its body and never edits. Examples: `reviewer-convention-audit`, `test-suite-audit`.

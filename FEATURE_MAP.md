@@ -69,7 +69,7 @@ Each entry is verified at its own commit. An entry whose paths changed since the
 - **Backend:** `plugins/agentic-manager-product/agents/*` (ux-researcher, pm-reviewer, ui-designer, ui-designer-reviewer, prototype-builder, prototype-reviewer, eng, eng-reviewer), `plugins/agentic-manager-product/skills/*` (31 skills: `product-pm-*`, `product-design-*`, `product-eng-*`).
 - **Specs:** `plugins/agentic-manager-product/evals`.
 - **Terms:** hand: a role bot; sidecar review: review that oversees work without being downstream of it.
-- **Entry points:** `plugins/agentic-manager-product/agents/ux-researcher.md`, `plugins/agentic-manager-product/skills/product-eng-coder-spec-driven/SKILL.md`.
+- **Entry points:** `plugins/agentic-manager-product/agents/ux-researcher.md`, `plugins/agentic-manager-product/skills/coder-spec-driven/SKILL.md`.
 - **Verified:** 5103afb8 (uncommitted changes on top) · 2026-12-08 · confidence medium
 
 ## Platform and release
@@ -102,7 +102,7 @@ Each entry is verified at its own commit. An entry whose paths changed since the
 - **What:** improves agent capabilities and codebase health: rules, enforcement discovery, declutter, session prompt audit.
 - **Backend:** `plugins/dev-ex/agents/*` (dev-ex, dev-ex-reviewer), `plugins/dev-ex/skills/*` (8 skills).
 - **Specs:** `plugins/dev-ex/evals`.
-- **Entry points:** `plugins/dev-ex/agents/dev-ex.md`, `plugins/dev-ex/skills/domain-dev-ex-find-enforcement-opportunities/SKILL.md`.
+- **Entry points:** `plugins/dev-ex/agents/dev-ex.md`, `plugins/dev-ex/skills/find-enforcement-opportunities/SKILL.md`.
 - **Verified:** 61ff795d · 2026-12-08 · confidence medium
 
 ## Docs governance

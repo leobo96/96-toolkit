@@ -9,7 +9,7 @@ The only place an alias is bound to a plugin. A plugin's text says "the `<alias>
 |---|---|---|---|---|
 | `agent-conduct` | knowledge | `management` | `agent-behavior-rules` | optional |
 | `artifact-publishing` | capability | `adapters` | `adapters-claude-artifact` | optional |
-| `authentication` | knowledge | `engineering` | `product-eng-auth` | optional |
+| `authentication` | knowledge | `engineering` | `auth` | optional |
 | `branch-retargeting` | capability | `souls` | `platform` | optional |
 | `branch-workflow` | capability | `souls` | `platform` | optional |
 | `bug-diagnosis` | knowledge | `qa` | `debug-bug-fix-verification` | optional |
@@ -61,18 +61,18 @@ The only place an alias is bound to a plugin. A plugin's text says "the `<alias>
 | `slack` | capability | `adapters` | `adapters-slack` | optional |
 | `posthog` | capability | `adapters` | `adapters-posthog` | optional |
 | `satellite-app-handoff` | capability | `souls` | `platform` | optional |
-| `secure-coding` | knowledge | `engineering` | `product-eng-security-rules` | optional |
+| `secure-coding` | knowledge | `engineering` | `security-rules` | optional |
 | `security-assurance` | capability | `souls` | `security` | optional |
 | `security-gate` | capability | `souls` | `security` | optional |
-| `serverless-hosting` | knowledge | `engineering` | `product-eng-serverless-backend` | optional |
+| `serverless-hosting` | knowledge | `engineering` | `serverless-backend` | optional |
 | `shipping` | capability | `souls` | `platform` | optional |
 | `slide-design` | knowledge | `visual` | `slide-design-rules` | optional |
-| `spec-driven-coding` | knowledge | `engineering` | `product-eng-coder-spec-driven` | optional |
+| `spec-driven-coding` | knowledge | `engineering` | `coder-spec-driven` | optional |
 | `support-inbox` | capability | `ports` | `port-support-inbox` | optional |
 | `team-messaging` | knowledge | `management` | `write-team-messages` | optional |
 | `test-strategy` | knowledge | `qa` | `test-architecture-rules` | optional |
 | `tracker` | capability | `ports` | `port-tracker` | optional |
-| `typed-language-rules` | knowledge | `engineering` | `product-eng-typescript-rules` | optional |
+| `typed-language-rules` | knowledge | `engineering` | `typescript-rules` | optional |
 | `urgent-fix` | capability | `souls` | `platform` | optional |
 | `user-journey-check` | capability | `souls` | `qa` | optional |
 | `visual-color` | knowledge | `visual` | `color-rules` | optional |

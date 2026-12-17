@@ -6,6 +6,6 @@ plugins/ports/skills/port-vocabulary/references/harness-mapping.md
 plugins/adapters/skills/adapters-vocabulary/references/concepts.md
 plugins/adapters/skills/adapters-vocabulary/references/harness-mapping.md
 plugins/guard/hooks/guards/require-ask-user-question.sh
-plugins/dev-ex/skills/domain-dev-ex-session-prompt-audit/scripts/audit-prompts.py
+plugins/dev-ex/skills/session-prompt-audit/scripts/audit-prompts.py
 scripts/setup/settings/settings.template.json
 plugins/management/skills/auq/SKILL.md

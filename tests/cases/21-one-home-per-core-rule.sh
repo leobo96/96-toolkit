@@ -1,5 +1,5 @@
 # sourced by tests/run.sh; uses its helpers and variables
 echo "== one home per core rule"
 check "plan-before-code small-change text lives only in the core, not in skills" "$(grep -rl 'at most 3 files' "$ROOT"/skills | wc -l | tr -d ' ')" "0"
-check "coder agents do not restate the spec-run rule (it lives in product-eng-coder-spec-driven)" "$(grep -l 'at most 2 workers' "$ROOT"/agents/*-coder.md | wc -l | tr -d ' ')" "0"
+check "coder agents do not restate the spec-run rule (it lives in coder-spec-driven)" "$(grep -l 'at most 2 workers' "$ROOT"/agents/*-coder.md | wc -l | tr -d ' ')" "0"
 check "no skill says coders never run Playwright" "$(grep -Rli 'coders never run' "$ROOT"/skills "$SRC/docs/raw_sources/skills.md" | wc -l | tr -d ' ')" "0"

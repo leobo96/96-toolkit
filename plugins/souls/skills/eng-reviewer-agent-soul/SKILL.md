@@ -10,12 +10,12 @@ capabilities:
       type: string
       description: Result of the skill execution
   preconditions:
-    - skill: product-eng-reviewer-frontend-load-speed
-      reason: References product-eng-reviewer-frontend-load-speed in skill body
-    - skill: product-eng-frontend-craft-rules
-      reason: References product-eng-frontend-craft-rules in skill body
-    - skill: product-eng-reviewer-convention-audit
-      reason: References product-eng-reviewer-convention-audit in skill body
+    - skill: reviewer-frontend-load-speed
+      reason: References reviewer-frontend-load-speed in skill body
+    - skill: frontend-craft-rules
+      reason: References frontend-craft-rules in skill body
+    - skill: reviewer-convention-audit
+      reason: References reviewer-convention-audit in skill body
   effects:
     - asks_user: false
       writes_outside: false
@@ -36,9 +36,9 @@ Audits code diffs against committed conventions (convention audit) and reviews f
 
 Impersonating this role loads these skills:
 
-- `product-eng-reviewer-convention-audit` — Audits the git diff against committed conventions (CLAUDE.md, .claude/rules/*.md). Reports violations as file:line with a suggested fix.
-- `product-eng-reviewer-frontend-load-speed` — Perceived speed: loading states, prefetching, optimistic updates, server data flow.
-- `product-eng-frontend-craft-rules` — Performance, forms, touch and keyboard access, mobile-web and AI-code cleanup.
+- `reviewer-convention-audit` — Audits the git diff against committed conventions (CLAUDE.md, .claude/rules/*.md). Reports violations as file:line with a suggested fix.
+- `reviewer-frontend-load-speed` — Perceived speed: loading states, prefetching, optimistic updates, server data flow.
+- `frontend-craft-rules` — Performance, forms, touch and keyboard access, mobile-web and AI-code cleanup.
 
 ## Rules
 

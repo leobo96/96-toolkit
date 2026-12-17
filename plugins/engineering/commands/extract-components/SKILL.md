@@ -1,6 +1,6 @@
 ---
 name: extract-components
-description: Use when extracting reusable components or ui-designer tokens from an app codebase — alias for the `product-eng-extract-components` skill; see that skill for full rules, steps and output.
+description: Use when extracting reusable components or ui-designer tokens from an app codebase — alias for the `extract-components` skill; see that skill for full rules, steps and output.
 disable-model-invocation: true
 capabilities:
   inputs:
@@ -9,8 +9,8 @@ capabilities:
       type: string
       description: Result of the skill execution
   preconditions:
-    - skill: product-eng-extract-components
-      reason: References product-eng-extract-components in skill body
+    - skill: extract-components
+      reason: References extract-components in skill body
   effects:
     - asks_user: false
       writes_outside: false
@@ -22,4 +22,4 @@ capabilities:
 
 ---
 
-Alias for `product-eng-extract-components`.
+Alias for `extract-components`.

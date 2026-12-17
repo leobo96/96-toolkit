@@ -23,7 +23,7 @@ Role: infrastructure. Lives at `plugins/core-plugin/skills/`
 | SKILL.md name | Folder name | What it does (from SKILL.md description) |
 |--------------|-------------|------------------------------------------|
 | `soft-skills-repo-concepts` | `soft-skills-repo-concepts` | Repo-specific concept vocabulary (Base branch, Tracker, Typecheck command, policy keys). Never products. |
-| `product-eng-typescript-rules` | `product-eng-typescript-rules` | TypeScript naming/typing: comments, naming data, constants, money, nullish, collections. |
+| `typescript-rules` | `typescript-rules` | TypeScript naming/typing: comments, naming data, constants, money, nullish, collections. |
 | `agent-behavior-rules` | `agent-behavior-rules` | Agent working style: token discipline, request conduct, output format, subagents, scheduled work. |
 | `skill-discovery-installer` | `skill-discovery-installer` | Find and install skills from open agent skills ecosystem (`npx skills`). |
 
@@ -37,10 +37,10 @@ Role: commands. Lives at `plugins/admin-commands/commands/`
 
 | SKILL.md name | Folder name | What it does |
 |--------------|-------------|--------------|
-| `domain-dev-ex-add-skills-to-organization` | `domain-dev-ex-add-skills-to-organization` | Add a coding rule as one bullet to a skill; dry-run, edit plugin + repo copy, never commits. |
+| `add-skills-to-organization` | `add-skills-to-organization` | Add a coding rule as one bullet to a skill; dry-run, edit plugin + repo copy, never commits. |
 | `backport` | `backport` | Back-port base branch into integration branch (real merge commit, temp worktree). |
 | `curate-wiki` | `curate-wiki` | Curate LLM wiki from raw sources; propose changes for human approval, never auto-write. |
-| `domain-dev-ex-find-enforcement-opportunities` | `domain-dev-ex-find-enforcement-opportunities` | Find skill rules a Grit lint rule or hook could enforce; report-only, writes nothing. |
+| `find-enforcement-opportunities` | `find-enforcement-opportunities` | Find skill rules a Grit lint rule or hook could enforce; report-only, writes nothing. |
 | `handoff` | `handoff` | Write handoff note for human teammate taking over work; TL;DR, done, risks, open items, verify, gotchas. |
 | `hotfix` | `hotfix` | Hotfix straight to base branch; branch from base, open draft PR, back-port. |
 | `product-eng-scaffold-backend-module` | `product-eng-scaffold-backend-module` | Scaffold new backend module (gen:module) or event-sourced subdomain (gen:es-module). |
@@ -60,8 +60,8 @@ Role: coder. Lives at `plugins/coder-skills/skills/`
 
 | SKILL.md name | Folder name | What it does |
 |--------------|-------------|--------------|
-| `product-eng-serverless-backend` | `product-eng-serverless-backend` | AWS Lambda entry points, SST stacks/env, Hono routes, DynamoDB repos. Backend glue rules. |
-| `product-eng-ddd-cqrs-backend` | `product-eng-ddd-cqrs-backend` | DDD/CQRS/FCIS backend: module boundaries, aggregates, repos, DI, command/query handlers, engines. |
+| `serverless-backend` | `serverless-backend` | AWS Lambda entry points, SST stacks/env, Hono routes, DynamoDB repos. Backend glue rules. |
+| `ddd-cqrs-backend` | `ddd-cqrs-backend` | DDD/CQRS/FCIS backend: module boundaries, aggregates, repos, DI, command/query handlers, engines. |
 | `debug-bug-fix-verification` | `debug-bug-fix-verification` | Find root cause of bugs/failing tests, prove fix before claiming done. Falls back to systematic debugging. |
 | `persisted-schema-migration` | `persisted-schema-migration` | Change persisted row shape, multi-PR safe deploy with heal/classify/close-out steps. |
 
@@ -69,29 +69,29 @@ Role: coder. Lives at `plugins/coder-skills/skills/`
 
 | SKILL.md name | Folder name | What it does |
 |--------------|-------------|--------------|
-| `product-eng-frontend-api-layer` | `product-eng-frontend-api-layer` | TanStack Query hooks, cache keys, optimistic mutations, react-hook-form naming, frontend error reporting. |
+| `frontend-api-layer` | `frontend-api-layer` | TanStack Query hooks, cache keys, optimistic mutations, react-hook-form naming, frontend error reporting. |
 | `satellite-app-linking` | `satellite-app-linking` | Link satellite app to main app: stage addresses, env, sign-in redirect, backend origin, hand-off link. |
-| `product-eng-react-component-rules` | `product-eng-react-component-rules` | React 19 + TypeScript + Tailwind: components, pages, containers/presentational, forms, contexts, tokens. |
-| `product-eng-app-routing-rules` | `product-eng-app-routing-rules` | Routing: TanStack Router route trees, layout guards, typed navigation, link wrapper, Next.js Pages Router. |
+| `react-component-rules` | `react-component-rules` | React 19 + TypeScript + Tailwind: components, pages, containers/presentational, forms, contexts, tokens. |
+| `app-routing-rules` | `app-routing-rules` | Routing: TanStack Router route trees, layout guards, typed navigation, link wrapper, Next.js Pages Router. |
 | `agentic-manager-product-design-ui-copy-rules` | `agentic-manager-product-design-ui-copy-rules` | Copy/i18n glossary, shadcn primitive wrappers, Italian copy. |
-| `product-eng-storybook-rules` | `product-eng-storybook-rules` | Storybook stories, test providers, test copy assertions. |
+| `storybook-rules` | `storybook-rules` | Storybook stories, test providers, test copy assertions. |
 
 ### Shared coding
 
 | SKILL.md name | Folder name | What it does |
 |--------------|-------------|--------------|
 | `install-prerequisites` | `install-prerequisites` | Install missing repo prerequisites from templates; list first, never overwrite. |
-| `product-eng-extract-components` | `product-eng-extract-components` | Extract reusable components/ui-designer tokens from app; setup new library or audit existing. |
+| `extract-components` | `extract-components` | Extract reusable components/ui-designer tokens from app; setup new library or audit existing. |
 | `product-ux-research-create-tracker-issue` | `product-ux-research-create-tracker-issue` | Author tracker issue in two parts (engineer + agent context); Linear MCP support. |
 | `start-dev-servers` | `start-dev-servers` | Start dev servers and Storybook for a worktree; env files, preflight, port management. |
-| `product-eng-coding-principles` | `product-eng-coding-principles` | OOP, architecture, simplicity, surgical-change rules. Design classes/layers, abstraction decisions. |
+| `coding-principles` | `coding-principles` | OOP, architecture, simplicity, surgical-change rules. Design classes/layers, abstraction decisions. |
 | `git-flow-release` | `git-flow-release` | Git branching, rebasing, force-push, PRs, releases, worktrees, consent for shared branches. |
 | `preflight-checks-checks` | `preflight-checks-checks` | Report-only checks before tickets/hotfixes: overlap, base freshness, cloud account, ownership, tracker. |
 | `retarget-branch` | `retarget-branch` | Rebase PR with other PRs stacked on it; retarget branch to another base; safe order, recovery. |
 || `shared-superpowers-stand-ins` | `shared-superpowers-stand-ins` | Stand-ins when superpowers skills absent: brainstorm, plans, implement, review, receive review, finish, write skills. |
 | `use-case-write-support-articles` | `use-case-write-support-articles` | Write support-center articles for AI inbox deflection; evidence-based, one use case per article. |
 | `write-team-messages` | `write-team-messages` | Draft team channel messages and email copy; no intro line, thread title format, no closing pleasantry. |
-| `product-eng-zod-schema-rules` | `product-eng-zod-schema-rules` | Zod schema conventions: Base/Read pair, optional vs nullable, Required/Clearable/Stated split, command derivation. |
+| `zod-schema-rules` | `zod-schema-rules` | Zod schema conventions: Base/Read pair, optional vs nullable, Required/Clearable/Stated split, command derivation. |
 
 ---
 
@@ -116,10 +116,10 @@ Role: reviewer. Lives at `plugins/reviewer-skills/skills/`
 
 | SKILL.md name | Folder name | What it does |
 |--------------|-------------|--------------|
-| `product-eng-reviewer-convention-audit` | `product-eng-reviewer-convention-audit` | Audit git diff against committed conventions; report violations as file:line with suggested fix. |
-| `domain-dev-ex-declutter-cleanup` | `domain-dev-ex-declutter-cleanup` | Repo hygiene: branches/worktrees, dead code/deps, stale comments, Claude setup + memory. |
+| `reviewer-convention-audit` | `reviewer-convention-audit` | Audit git diff against committed conventions; report violations as file:line with suggested fix. |
+| `declutter-cleanup` | `declutter-cleanup` | Repo hygiene: branches/worktrees, dead code/deps, stale comments, Claude setup + memory. |
 | `ci-failure-fixing` | `ci-failure-fixing` | Diagnose and fix red CI in parallel; root-cause every failure, fix only new failures, verify on CI only. |
-| `product-eng-reviewer-frontend-load-speed` | `product-eng-reviewer-frontend-load-speed` | Frontend perceived speed: loading states, prefetching, optimistic updates, server data flow. |
+| `reviewer-frontend-load-speed` | `reviewer-frontend-load-speed` | Frontend perceived speed: loading states, prefetching, optimistic updates, server data flow. |
 | `monorepo-health-check` | `monorepo-health-check` | Monorepo health: typechecking, dependency resolution, lockfile conflicts, workspace exports, Biome/Grit cost. |
 | `test-suite-audit` | `test-suite-audit` | Audit test suite: strategy, CI speed, flaky tests, import-time slowness, UI/e2e corpus scoring. |
 | `test-architecture-rules` | `test-architecture-rules` | Write/review tests: layer rules (static→unit→UI), e2e run policy, result-over-interaction, mocks/seams. |
@@ -138,7 +138,7 @@ Role: orchestrator. Lives at `plugins/orchestrator-skills/skills/`
 | `orchestrator-playbook-steps-steps` | `orchestrator-playbook-steps-steps` | Long steps the orchestrator agent points to: tier L, e2e, CI, git, agent budget, review, tiers, plan-route-brief. |
 | `orchestrator-sync-personal-personal` | `orchestrator-sync-personal-personal` | Layer personal orchestrator on a repo's orchestrator; find conflicts, ask resolution, save answers. |
 | `dev-ex-skill-policy-exec-refactor` | `dev-ex-skill-policy-exec-refactor` | Refactor skills into policy/exec pattern: SKILL.md = policy, references/scripts = mechanics. Corpus audit, script extraction plan, refactor execution. |
-| `product-eng-coder-spec-driven` | `product-eng-coder-spec-driven` | Spec-driven development process for coder agents: brief, research, scope, red-first, verification, git, report. |
+| `coder-spec-driven` | `coder-spec-driven` | Spec-driven development process for coder agents: brief, research, scope, red-first, verification, git, report. |
 
 ---
 

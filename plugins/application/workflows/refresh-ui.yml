@@ -4,7 +4,7 @@ description: "UI refresh, redesign pass or visual polish of a surface."
 depends_on:
   - skill: ui-critique-review
     reason: "Scores current surface before refresh"
-  - skill: product-eng-react-component-rules
+  - skill: react-component-rules
     reason: "Implements React component changes"
 steps:
   - id: assess-ui
@@ -27,7 +27,7 @@ steps:
     depends_on:
       - assess-ui
   - id: implement-refresh
-    skill: product-eng-react-component-rules
+    skill: react-component-rules
     inputs:
       recommendations: "{{ steps.refresh-design.outputs.design_recommendations }}"
       surface_path: "{{ inputs.surface_path }}"

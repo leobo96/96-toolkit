@@ -17,14 +17,14 @@ Depends on: none
 
 DevEx skills: improve agent capabilities, set context, change model mix, codebase health (monorepo, declutter), enforcement discovery.
 
-- skill `domain-dev-ex-add-skills-to-organization`
+- skill `add-skills-to-organization`
 - skill `analytics-tracking-audit`
 - skill `command-to-skill-alias`
 - skill `cut-text`
-- skill `domain-dev-ex-find-enforcement-opportunities`
+- skill `find-enforcement-opportunities`
 - skill `monorepo-health-check`
-- skill `domain-dev-ex-declutter-cleanup`
-- skill `domain-dev-ex-session-prompt-audit`
+- skill `declutter-cleanup`
+- skill `session-prompt-audit`
 - skill `dev-servers`
 - skill `feature-map`
 - command `add-rule`
@@ -38,23 +38,23 @@ Depends on: none
 
 Engineering skills catalogue: product-engineering rules for backend (serverless, DDD/CQRS), frontend (React, routing, API layer, craft, Storybook), TypeScript and Zod conventions, security rules, coding principles, component extraction, coder spec-driven workflow, and eng reviewer audits.
 
-- skill `product-eng-app-routing-rules`
-- skill `product-eng-auth`
-- skill `product-eng-coder-spec-driven`
-- skill `product-eng-coding-principles`
-- skill `product-eng-ddd-cqrs-backend`
-- skill `product-eng-email`
-- skill `product-eng-extract-components`
-- skill `product-eng-frontend-api-layer`
-- skill `product-eng-frontend-craft-rules`
-- skill `product-eng-react-component-rules`
-- skill `product-eng-reviewer-convention-audit`
-- skill `product-eng-reviewer-frontend-load-speed`
-- skill `product-eng-security-rules`
-- skill `product-eng-serverless-backend`
-- skill `product-eng-storybook-rules`
-- skill `product-eng-typescript-rules`
-- skill `product-eng-zod-schema-rules`
+- skill `app-routing-rules`
+- skill `auth`
+- skill `coder-spec-driven`
+- skill `coding-principles`
+- skill `ddd-cqrs-backend`
+- skill `email`
+- skill `extract-components`
+- skill `frontend-api-layer`
+- skill `frontend-craft-rules`
+- skill `react-component-rules`
+- skill `reviewer-convention-audit`
+- skill `reviewer-frontend-load-speed`
+- skill `security-rules`
+- skill `serverless-backend`
+- skill `storybook-rules`
+- skill `typescript-rules`
+- skill `zod-schema-rules`
 - command `extract-components`
 
 Depends on: none
@@ -132,23 +132,23 @@ Depends on: none
 
 Product platform and product-feature skills: code review conventions, frontend load speed, coder spec-driven workflow, DDD/CQRS backend, serverless backend, frontend API layer, React components, routing, TypeScript/Zod, Storybook, security rules, coding principles, component extraction, scaffold, CI failure fixing, preflight checks, PR hygiene gate.
 
-- skill `product-eng-app-routing-rules`
-- skill `product-eng-auth`
-- skill `product-eng-coder-spec-driven`
-- skill `product-eng-coding-principles`
-- skill `product-eng-ddd-cqrs-backend`
-- skill `product-eng-email`
-- skill `product-eng-extract-components`
-- skill `product-eng-frontend-api-layer`
-- skill `product-eng-frontend-craft-rules`
-- skill `product-eng-react-component-rules`
-- skill `product-eng-reviewer-convention-audit`
-- skill `product-eng-reviewer-frontend-load-speed`
-- skill `product-eng-security-rules`
-- skill `product-eng-serverless-backend`
-- skill `product-eng-storybook-rules`
-- skill `product-eng-typescript-rules`
-- skill `product-eng-zod-schema-rules`
+- skill `app-routing-rules`
+- skill `auth`
+- skill `coder-spec-driven`
+- skill `coding-principles`
+- skill `ddd-cqrs-backend`
+- skill `email`
+- skill `extract-components`
+- skill `frontend-api-layer`
+- skill `frontend-craft-rules`
+- skill `react-component-rules`
+- skill `reviewer-convention-audit`
+- skill `reviewer-frontend-load-speed`
+- skill `security-rules`
+- skill `serverless-backend`
+- skill `storybook-rules`
+- skill `typescript-rules`
+- skill `zod-schema-rules`
 - skill `product-eng-scaffold-backend-module`
 - skill `ci-failure-fixing`
 - skill `preflight-checks`
@@ -272,7 +272,7 @@ Management skills: issue assignment, role impersonation, routing, agent behavior
 - skill `whats-next`
 - skill `handoff`
 - skill `write-team-messages`
-- skill `domain-shared-pb`
+- skill `progress-bar`
 - skill `preferences`
 - command `auq`
 - command `main`

@@ -5,16 +5,16 @@ Machine-readable index of all agents in the repository. Each agent is defined by
 | Agent | Plugin | Soul skill | Reports to | Can spawn | Preloaded skills |
 |---|---|---|---|---|---|
 | `manager-entry` | souls | manager-entry-agent-soul | (orchestrator) | true | manager-entry-agent-soul |
-| `eng` | souls | eng-agent-soul | manager-entry | false | product-eng-coder-spec-driven, product-eng-coding-principles |
-| `eng-reviewer` | souls | eng-reviewer-agent-soul | manager-entry | false | product-eng-reviewer-convention-audit |
+| `eng` | souls | eng-agent-soul | manager-entry | false | coder-spec-driven, coding-principles |
+| `eng-reviewer` | souls | eng-reviewer-agent-soul | manager-entry | false | reviewer-convention-audit |
 | `ux-researcher` | souls | ux-researcher-agent-soul | manager-entry | false | use-case-idea-to-prd, use-case-prd-to-tracker-work |
-| `pm-reviewer` | souls | pm-reviewer-agent-soul | manager-entry | false | product-eng-reviewer-convention-audit |
+| `pm-reviewer` | souls | pm-reviewer-agent-soul | manager-entry | false | reviewer-convention-audit |
 | `ui-designer` | souls | ui-designer-agent-soul | manager-entry | false | agentic-manager-product-design-canvas-spec |
 | `ui-designer-reviewer` | souls | ui-designer-reviewer-agent-soul | manager-entry | false | agentic-manager-product-design-reviewer-critique-review |
 | `qa` | souls | qa-agent-soul | manager-entry | false | sign-off, pre-launch-sweep |
 | `security` | souls | security-agent-soul | manager-entry | false | security-pre-launch-sweep, security-sign-off |
 | `platform` | souls | platform-agent-soul | manager-entry | false | ship, promote |
-| `dev-ex` | souls | dev-ex-agent-soul | manager-entry | false | domain-dev-ex-add-skills-to-organization |
+| `dev-ex` | souls | dev-ex-agent-soul | manager-entry | false | add-skills-to-organization |
 | `dev-ex-reviewer` | souls | dev-ex-reviewer-agent-soul | manager-entry | false | monorepo-health-check |
 | `copywriter-builder` | souls | copywriter-builder-agent-soul | manager-entry | false | copy-building |
 | `copywriter-reviewer` | souls | copywriter-reviewer-agent-soul | manager-entry | false | copy-reviewing |
