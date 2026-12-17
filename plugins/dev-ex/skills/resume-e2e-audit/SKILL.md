@@ -55,6 +55,13 @@ Full rescore after the votes are applied: independent read-only scorers (at most
 
 Which group a test belongs in follows `references/grouping-rules.md` (core = the goal's happy path, extra = an edge case needing the whole system, other = the claim does not need e2e). Read it before any regroup or grouping audit.
 
+## Lessons from the DEV-4019 rounds (17 Dec)
+
+- **Deleting low-value tests:** a delete needs a named covering behavioural e2e or plain unit test (a story, a glossary-key test or a retired `*.ct.test.tsx` is no cover). Check cover cycles (two tests naming each other: keep one) and deletes whose cover is also deleted. Reviewers skim: demand a per-row evidence line for KEEP rows too, spot-check DELETEs, never touch `@critical` or `.t0`. Respect the agent limit the user sets (2 at once on 17 Dec). Coders narrow parametrized loops, so diff titles against a list taken before their edits.
+- **After deleting:** drop emptied files from `contexts.json` (filter brace-glob names whose file is gone), run `node scripts/gen-e2e-context-tasks.mjs` (needs a working `oxfmt`: `pnpm install --frozen-lockfile` first), then the strict contexts check and `pnpm check` (it catches variables a delete orphaned). Another session may push to the same PR: fetch before you start.
+- **Unit conversion:** write the unit test first, confirm each new assertion fails when the behaviour is broken, then delete the e2e. About a quarter of the candidates had a unit seam; the rest have none and stay in e2e.
+- **High-value move:** re-rate "high" from scratch before moving (759 rated high, 301 confirmed); downgraded ones stay in extra. Forbid `git checkout`, `git stash` and `git add` in coder briefs (a `git checkout -- apps/web/e2e/ui` wiped other coders' edits) and verify with the title multiset diff.
+
 ## Consent gates
 
 Any Playwright or dev-server run needs explicit consent naming mode, specs and workers. Any agent dispatch needs the budget answer. Both go through ask-user.
