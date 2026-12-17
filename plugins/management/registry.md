@@ -7,7 +7,7 @@ The only place an alias is bound to a plugin. A plugin's text says "the `<alias>
 
 | Alias | Type | Plugin | Name | Need |
 |---|---|---|---|---|
-| `agent-conduct` | knowledge | `management` | `agent-behavior-rules` | optional |
+| `agent-conduct` | knowledge | `session` | `agent-behavior-rules` | optional |
 | `artifact-publishing` | capability | `integrations` | `artifact-port` | optional |
 | `authentication` | knowledge | `engineering` | `auth` | optional |
 | `branch-retargeting` | capability | `souls` | `platform` | optional |
@@ -29,14 +29,14 @@ The only place an alias is bound to a plugin. A plugin's text says "the `<alias>
 | `design-reviewer` | capability | `souls` | `ui-design-reviewer` | optional |
 | `docs-policy` | capability | `documentation` | `docs-governance` | optional |
 | `error-monitor` | capability | `integrations` | `error-monitor-port` | optional |
-| `handoff` | knowledge | `management` | `handoff` | optional |
+| `handoff` | knowledge | `documentation` | `handoff` | optional |
 | `interface-copy` | knowledge | `ui-design` | `ui-copy-rules` | optional |
 | `issue-creation` | capability | `souls` | `ux-researcher` | optional |
 | `launch-readiness` | capability | `souls` | `qa` | optional |
 | `library-docs` | capability | `integrations` | `library-docs-port` | optional |
 | `local-artifact` | capability | `integrations` | `artifact-local` | optional |
 | `local-servers` | knowledge | `dev-ex` | `dev-servers` | optional |
-| `owner-preferences` | knowledge | `management` | `preferences` | optional |
+| `owner-preferences` | knowledge | `session` | `preferences` | optional |
 | `pipeline-repair` | capability | `souls` | `qa` | optional |
 | `platform-operator` | capability | `souls` | `platform` | optional |
 | `pr-readiness` | capability | `souls` | `platform` | optional |
@@ -71,7 +71,7 @@ The only place an alias is bound to a plugin. A plugin's text says "the `<alias>
 | `slide-design` | knowledge | `visual` | `slide-design-rules` | optional |
 | `spec-driven-coding` | knowledge | `engineering` | `coder-spec-driven` | optional |
 | `support-inbox` | capability | `integrations` | `support-inbox-port` | optional |
-| `team-messaging` | knowledge | `management` | `write-team-messages` | optional |
+| `team-messaging` | knowledge | `documentation` | `write-team-messages` | optional |
 | `test-strategy` | knowledge | `qa` | `test-architecture-rules` | optional |
 | `tracker` | capability | `integrations` | `tracker-port` | optional |
 | `typed-language-rules` | knowledge | `engineering` | `typescript-rules` | optional |
@@ -93,7 +93,7 @@ Commands by plugin:
 - `documentation`: `curate-wiki`.
 - `engineering`: `extract-components`.
 - `application`: `plan-my-cycle`.
-- `management`: `auq`, `main`, `whats-next`.
+- `session`: `auq`, `main`, `whats-next`.
 - `product-research`: `create-tracker-issue`, `init-product`.
 - `release`: `backport`, `hotfix`, `promote`, `retarget-branch`, `ship`.
 - `triage`: `triage-dependabot`, `triage-inbox`, `triage-pr-comments`, `triage-sentry-nonprod`, `triage-sentry-prod`.

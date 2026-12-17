@@ -66,6 +66,10 @@
       "kind": "library"
     },
     {
+      "name": "session",
+      "kind": "library"
+    },
+    {
       "name": "souls",
       "kind": "role"
     },
@@ -86,11 +90,11 @@
     {
       "alias": "agent-conduct",
       "type": "knowledge",
-      "plugin": "management",
+      "plugin": "session",
       "module_kind": "library",
       "target": "agent-behavior-rules",
       "target_kind": "skill",
-      "target_path": "plugins/management/skills/agent-behavior-rules/SKILL.md",
+      "target_path": "plugins/session/skills/agent-behavior-rules/SKILL.md",
       "need": "optional"
     },
     {
@@ -306,11 +310,11 @@
     {
       "alias": "handoff",
       "type": "knowledge",
-      "plugin": "management",
+      "plugin": "documentation",
       "module_kind": "library",
       "target": "handoff",
       "target_kind": "skill",
-      "target_path": "plugins/management/skills/handoff/SKILL.md",
+      "target_path": "plugins/documentation/skills/handoff/SKILL.md",
       "need": "optional"
     },
     {
@@ -376,11 +380,11 @@
     {
       "alias": "owner-preferences",
       "type": "knowledge",
-      "plugin": "management",
+      "plugin": "session",
       "module_kind": "library",
       "target": "preferences",
       "target_kind": "skill",
-      "target_path": "plugins/management/skills/preferences/SKILL.md",
+      "target_path": "plugins/session/skills/preferences/SKILL.md",
       "need": "optional"
     },
     {
@@ -726,11 +730,11 @@
     {
       "alias": "team-messaging",
       "type": "knowledge",
-      "plugin": "management",
+      "plugin": "documentation",
       "module_kind": "library",
       "target": "write-team-messages",
       "target_kind": "skill",
-      "target_path": "plugins/management/skills/write-team-messages/SKILL.md",
+      "target_path": "plugins/documentation/skills/write-team-messages/SKILL.md",
       "need": "optional"
     },
     {
@@ -1108,6 +1112,13 @@
       "path": "plugins/documentation/skills/docs-governance/SKILL.md"
     },
     {
+      "name": "handoff",
+      "description": "Use when writing a handoff note for a human teammate taking over this work - TL;DR, what is done, risks, open items with owners, how to verify and gotchas, with secrets redacted.",
+      "plugin": "documentation",
+      "kind": "skill",
+      "path": "plugins/documentation/skills/handoff/SKILL.md"
+    },
+    {
       "name": "rebuild-wiki",
       "description": "Use when rebuilding wiki pages from raw sources: reorganize raw source content into organized wiki pages with plugin navigation sections, keeping wiki structure (folders, index.html, JS assets).",
       "plugin": "documentation",
@@ -1120,6 +1131,13 @@
       "plugin": "documentation",
       "kind": "skill",
       "path": "plugins/documentation/skills/wiki-guidelines/SKILL.md"
+    },
+    {
+      "name": "write-team-messages",
+      "description": "Use when drafting a team-channel message or transactional email copy that introduces a sequence with a colon; writes drafts for user consent before sending.",
+      "plugin": "documentation",
+      "kind": "skill",
+      "path": "plugins/documentation/skills/write-team-messages/SKILL.md"
     },
     {
       "name": "curate-wiki",
@@ -1374,25 +1392,11 @@
       "path": "plugins/integrations/skills/vocabulary-port/SKILL.md"
     },
     {
-      "name": "agent-behavior-rules",
-      "description": "Use when a request is ambiguous or large, when answering or reviewing in chat, spawning subagents, before a costly operation, for anything scheduled, headless or cloud-run, or when weighing adding a skill, rule or always-loaded instruction.",
-      "plugin": "management",
-      "kind": "skill",
-      "path": "plugins/management/skills/agent-behavior-rules/SKILL.md"
-    },
-    {
       "name": "assign-issue",
       "description": "Use when a set of issues or use-cases is owned by manager-entry: size each one, decide which role one layer below is responsible, load that role's lane before it acts, and verify each task is completed before reporting.",
       "plugin": "management",
       "kind": "skill",
       "path": "plugins/management/skills/assign-issue/SKILL.md"
-    },
-    {
-      "name": "auq",
-      "description": "Use when the agent must put a pending decision or next step to the user through the AskUserQuestion tool instead of prose, so the person decides before any write.",
-      "plugin": "management",
-      "kind": "skill",
-      "path": "plugins/management/skills/auq/SKILL.md"
     },
     {
       "name": "composition-root",
@@ -1402,13 +1406,6 @@
       "path": "plugins/management/skills/composition-root/SKILL.md"
     },
     {
-      "name": "handoff",
-      "description": "Use when writing a handoff note for a human teammate taking over this work - TL;DR, what is done, risks, open items with owners, how to verify and gotchas, with secrets redacted.",
-      "plugin": "management",
-      "kind": "skill",
-      "path": "plugins/management/skills/handoff/SKILL.md"
-    },
-    {
       "name": "impersonate-role",
       "description": "Use when a lead must carry a role's work, when choosing between impersonating a role and spawning it as a subagent, or when switching roles inside one session.",
       "plugin": "management",
@@ -1416,67 +1413,11 @@
       "path": "plugins/management/skills/impersonate-role/SKILL.md"
     },
     {
-      "name": "main",
-      "description": "Use when starting or resuming the main body of work in a session — confirm the base branch and the current main task, then name the single next action on it. Report-only.",
-      "plugin": "management",
-      "kind": "skill",
-      "path": "plugins/management/skills/main/SKILL.md"
-    },
-    {
-      "name": "preferences",
-      "description": "Use when about to ask the user for a confirmation, approval, decision or next step, when ending a reply, or when choosing how much to check in before acting. Holds the plugin owner's personal working preferences; they apply only where this plugin is installed.",
-      "plugin": "management",
-      "kind": "skill",
-      "path": "plugins/management/skills/preferences/SKILL.md"
-    },
-    {
-      "name": "progress-bar",
-      "description": "Use when asked for a progress bar or \"pb\": prints a 20-cell bar with percent, the step list and one next action for where the current work stands. Report-only.",
-      "plugin": "management",
-      "kind": "skill",
-      "path": "plugins/management/skills/progress-bar/SKILL.md"
-    },
-    {
       "name": "routing",
       "description": "Use when a lead (the orchestrator) sizes a change (tier S, M, L), plans, routes or briefs the roles below it, runs a tier L plan, proposes an e2e run, waits on CI, or checks git, PR and worktree preconditions; holds the long steps the lead agents cite.",
       "plugin": "management",
       "kind": "skill",
       "path": "plugins/management/skills/routing/SKILL.md"
-    },
-    {
-      "name": "whats-next",
-      "description": "Use when asked what is next, where things stand, or for a progress bar (\"pb\"), reporting open PRs, runs, worktrees and open items and ranking at most five next actions, or printing a 20-cell progress bar with percent and one next action. Report-only.",
-      "plugin": "management",
-      "kind": "skill",
-      "path": "plugins/management/skills/whats-next/SKILL.md"
-    },
-    {
-      "name": "write-team-messages",
-      "description": "Use when drafting a team-channel message or transactional email copy that introduces a sequence with a colon; writes drafts for user consent before sending.",
-      "plugin": "management",
-      "kind": "skill",
-      "path": "plugins/management/skills/write-team-messages/SKILL.md"
-    },
-    {
-      "name": "auq",
-      "description": "Use when the agent must put a pending decision or next step to the user instead of prose — alias for the `auq` skill; see that skill for full rules, steps and output.",
-      "plugin": "management",
-      "kind": "command",
-      "path": "plugins/management/commands/auq/SKILL.md"
-    },
-    {
-      "name": "main",
-      "description": "Use when starting or resuming the main body of work in a session — alias for the `main` skill; see that skill for full rules, steps and output.",
-      "plugin": "management",
-      "kind": "command",
-      "path": "plugins/management/commands/main/SKILL.md"
-    },
-    {
-      "name": "whats-next",
-      "description": "Use when asked what is next, where things stand, or for a progress bar (\"pb\") — alias for the `whats-next` skill; see that skill for full rules, steps and output.",
-      "plugin": "management",
-      "kind": "command",
-      "path": "plugins/management/commands/whats-next/SKILL.md"
     },
     {
       "name": "git-flow-release",
@@ -1687,6 +1628,69 @@
       "plugin": "security",
       "kind": "skill",
       "path": "plugins/security/skills/security-sign-off/SKILL.md"
+    },
+    {
+      "name": "agent-behavior-rules",
+      "description": "Use when a request is ambiguous or large, when answering or reviewing in chat, spawning subagents, before a costly operation, for anything scheduled, headless or cloud-run, or when weighing adding a skill, rule or always-loaded instruction.",
+      "plugin": "session",
+      "kind": "skill",
+      "path": "plugins/session/skills/agent-behavior-rules/SKILL.md"
+    },
+    {
+      "name": "auq",
+      "description": "Use when the agent must put a pending decision or next step to the user through the AskUserQuestion tool instead of prose, so the person decides before any write.",
+      "plugin": "session",
+      "kind": "skill",
+      "path": "plugins/session/skills/auq/SKILL.md"
+    },
+    {
+      "name": "main",
+      "description": "Use when starting or resuming the main body of work in a session — confirm the base branch and the current main task, then name the single next action on it. Report-only.",
+      "plugin": "session",
+      "kind": "skill",
+      "path": "plugins/session/skills/main/SKILL.md"
+    },
+    {
+      "name": "preferences",
+      "description": "Use when about to ask the user for a confirmation, approval, decision or next step, when ending a reply, or when choosing how much to check in before acting. Holds the plugin owner's personal working preferences; they apply only where this plugin is installed.",
+      "plugin": "session",
+      "kind": "skill",
+      "path": "plugins/session/skills/preferences/SKILL.md"
+    },
+    {
+      "name": "progress-bar",
+      "description": "Use when asked for a progress bar or \"pb\": prints a 20-cell bar with percent, the step list and one next action for where the current work stands. Report-only.",
+      "plugin": "session",
+      "kind": "skill",
+      "path": "plugins/session/skills/progress-bar/SKILL.md"
+    },
+    {
+      "name": "whats-next",
+      "description": "Use when asked what is next, where things stand, or for a progress bar (\"pb\"), reporting open PRs, runs, worktrees and open items and ranking at most five next actions, or printing a 20-cell progress bar with percent and one next action. Report-only.",
+      "plugin": "session",
+      "kind": "skill",
+      "path": "plugins/session/skills/whats-next/SKILL.md"
+    },
+    {
+      "name": "auq",
+      "description": "Use when the agent must put a pending decision or next step to the user instead of prose — alias for the `auq` skill; see that skill for full rules, steps and output.",
+      "plugin": "session",
+      "kind": "command",
+      "path": "plugins/session/commands/auq/SKILL.md"
+    },
+    {
+      "name": "main",
+      "description": "Use when starting or resuming the main body of work in a session — alias for the `main` skill; see that skill for full rules, steps and output.",
+      "plugin": "session",
+      "kind": "command",
+      "path": "plugins/session/commands/main/SKILL.md"
+    },
+    {
+      "name": "whats-next",
+      "description": "Use when asked what is next, where things stand, or for a progress bar (\"pb\") — alias for the `whats-next` skill; see that skill for full rules, steps and output.",
+      "plugin": "session",
+      "kind": "command",
+      "path": "plugins/session/commands/whats-next/SKILL.md"
     },
     {
       "name": "copywriter-builder-agent-soul",

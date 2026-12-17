@@ -6,7 +6,7 @@ Agents (preloaded skills per agent are in each plugin's `agents/` folder): `mana
 
 | Skill | Plugin | Layer | Role |
 |---|---|---|---|
-| `use-case-idea-to-prd` | product-research | domain | ux-researcher |
+| `use-case-idea-to-prd` | application | domain | ux-researcher |
 | `init-product-context` | product-research | domain | ux-researcher |
 | `use-case-prd-to-tracker-work` | application | application | ux-researcher |
 | `create-tracker-issue` | product-research | domain | ux-researcher |
@@ -14,18 +14,18 @@ Agents (preloaded skills per agent are in each plugin's `agents/` folder): `mana
 | `email-practices` | product-research | domain | ui-designer |
 | `plg` | product-research | domain | ux-researcher |
 | `site-ui-refresh` | product-research | domain | ux-researcher |
-| `canvas-spec` | product | domain | ui-designer |
-| `ui-motion-rules` | product | domain | ui-designer |
-| `ui-prototype-design` | product | domain | ui-designer |
+| `canvas-spec` | ui-design | domain | ui-designer |
+| `ui-motion-rules` | ui-design | domain | ui-designer |
+| `ui-prototype-design` | ui-design | domain | ui-designer |
 | `foundations-rules` | visual | domain | library (visual foundations) |
 | `color-rules` | visual | domain | library (visual foundations) |
 | `typography-rules` | visual | domain | library (visual foundations) |
 | `web-design-rules` | visual | domain | library (web design) |
 | `slide-design-rules` | visual | domain | library (slide design) |
 | `visual-critique-review` | visual | domain | library (visual review) |
-| `user-journey-flow-design` | product | domain | ui-designer |
-| `ux-rules` | product | domain | ui-designer |
-|| `ui-critique-review` | product | domain | ui-designer-reviewer ||
+| `user-journey-flow-design` | ui-design | domain | ui-designer |
+| `ux-rules` | ui-design | domain | ui-designer |
+|| `ui-critique-review` | ui-design | domain | ui-designer-reviewer ||
 || `coder-spec-driven` | engineering | domain | eng ||
 || `ddd-cqrs-backend` | engineering | domain | eng ||
 || `auth` | engineering | domain | eng ||
@@ -42,10 +42,10 @@ Agents (preloaded skills per agent are in each plugin's `agents/` folder): `mana
 | `cut-text` | dev-ex | domain | DevEx |
 | `resume-e2e-audit` | dev-ex | domain | DevEx |
 | `extract-components` | engineering | domain | eng |
-| `satellite-app-linking` | product | domain | eng |
-| `ci-failure-fixing` | product | domain | eng |
-| `preflight-checks` | product | domain | eng |
-| `pr-hygiene-gate` | product | domain | eng |
+| `satellite-app-linking` | platform | domain | eng |
+| `ci-failure-fixing` | qa | domain | eng |
+| `preflight-checks` | platform | domain | eng |
+| `pr-hygiene-gate` | platform | domain | eng |
 | `reviewer-convention-audit` | engineering | domain | eng-reviewer |
 | `reviewer-frontend-load-speed` | engineering | domain | eng-reviewer |
 | `debug-bug-fix-verification` | qa | domain | QA |
@@ -59,18 +59,18 @@ Agents (preloaded skills per agent are in each plugin's `agents/` folder): `mana
 | `security-pre-launch-sweep` | security | domain | Security |
 | `security-sign-off` | security | domain | Security |
 | `analytics-tracking-audit` | dev-ex | domain | DevEx |
-| `use-case-nonprod-error-triage` | application | application | Product Ops |
-| `use-case-prod-error-triage` | application | application | Product Ops |
-| `use-case-prod-error-resolution` | application | application | Product Ops |
-| `use-case-triage-dependabot` | application | application | Product Ops |
-| `use-case-triage-inbox` | application | application | Product Ops |
+| `use-case-nonprod-error-triage` | triage | application | Product Ops |
+| `use-case-prod-error-triage` | triage | application | Product Ops |
+| `use-case-prod-error-resolution` | triage | application | Product Ops |
+| `use-case-triage-dependabot` | triage | application | Product Ops |
+| `use-case-triage-inbox` | triage | application | Product Ops |
 | `use-case-plan-my-cycle` | application | application | Product Ops |
-| `use-case-triage-pr-comments` | application | application | Product Ops |
+| `use-case-triage-pr-comments` | triage | application | Product Ops |
 | `use-case-write-support-articles` | application | application | Product Ops |
-| `ship` | platform | domain | platform |
-| `preferences` | management | infra | Personal |
-| `handoff` | management | domain | Communication |
-| `write-team-messages` | management | domain | Communication |
+| `ship` | release | domain | platform |
+| `preferences` | session | infra | Personal |
+| `handoff` | documentation | domain | Communication |
+| `write-team-messages` | documentation | domain | Communication |
 | `create-slides-artifact` | documentation | domain | Communication |
 | `decision-artifact` | documentation | domain | Communication |
 | `tracker-port` | integrations | domain | Adapters |
@@ -86,7 +86,7 @@ Agents (preloaded skills per agent are in each plugin's `agents/` folder): `mana
 | `chat-slack` | integrations | infra | Adapters |
 | `analytics-posthog` | integrations | infra | Adapters |
 | `vocabulary-adapters` | integrations | infra | Registry |
-|| `agent-behavior-rules` | management | domain | Soft skills ||
+|| `agent-behavior-rules` | session | domain | Soft skills ||
 || `routing` | management | domain | Soft skills ||
 || `dev-servers` | dev-ex | domain | Soft skills ||
 || `impersonate-role` | management | domain | Soft skills ||

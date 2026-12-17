@@ -3,18 +3,12 @@
   "name": "management",
   "displayName": "96 Management",
   "version": "1.0.0",
-  "description": "Management skills: issue assignment, role impersonation, routing, agent behaviour rules.",
+  "description": "Orchestration: sizing and routing a request, the composition root (alias table and modules map), issue assignment and role impersonation.",
   "author": {
     "name": "Leonardo Bonaventura"
   },
   "license": "MIT",
-  "extensions": {
-    "com.nousresearch.hermes": {
-      "skills": "skills"
-    }
-  },
   "skills": [
-    "./commands/",
     "./skills/"
   ]
 }

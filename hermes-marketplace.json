@@ -85,9 +85,16 @@
     {
       "name": "management",
       "source": "./plugins/management",
-      "description": "Management skills: issue assignment (assign-issue), role impersonation (impersonate-role), routing (routing), agent behavior rules (agent-behavior-rules).",
+      "description": "Orchestration: sizing and routing a request, the composition root (alias table and modules map), issue assignment and role impersonation.",
       "version": "1.0.0",
       "displayName": "96 Management"
+    },
+    {
+      "name": "session",
+      "source": "./plugins/session",
+      "description": "Session habits for working with the person: ask-user decisions, the main working loop, what is next, the progress bar, agent conduct rules and the owner's personal preferences. Includes the auq, main and whats-next commands.",
+      "version": "1.0.0",
+      "displayName": "96 Session"
     },
     {
       "name": "souls",

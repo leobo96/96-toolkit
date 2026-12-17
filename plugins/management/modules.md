@@ -67,11 +67,14 @@ Depends on: none (independent)
 
 Documentation skills: docs governance — every doc produced is saved in docs/raw_sources/ as the source of truth, and the curate-wiki process reads from raw_sources to keep the wiki updated. Builder/reviewer split: the builder drafts docs from raw sources, the reviewer audits them against governance rules.
 
-- skill `curate-wiki`
-- skill `docs-governance`
 - skill `create-slides-artifact`
-- skill `decision-artifact`
 - skill `curate-wiki`
+- skill `decision-artifact`
+- skill `docs-governance`
+- skill `handoff`
+- skill `rebuild-wiki`
+- skill `wiki-guidelines`
+- skill `write-team-messages`
 - command `curate-wiki`
 
 Depends on: none
@@ -183,6 +186,22 @@ Release commands for the plugin owner: ship, promote, backport, hotfix and retar
 
 Depends on: none
 
+## `session` (library)
+
+Session habits for working with the person: ask-user decisions, the main working loop, what is next, the progress bar, agent conduct rules and the owner's personal preferences. Includes the auq, main and whats-next commands.
+
+- skill `agent-behavior-rules`
+- skill `auq`
+- skill `main`
+- skill `preferences`
+- skill `progress-bar`
+- skill `whats-next`
+- command `auq`
+- command `main`
+- command `whats-next`
+
+Depends on: none
+
 ## `triage` (library)
 
 Triage slice: the unresolved prod and non-prod error-monitoring issues, Dependabot PRs, PR review comments and the combined inbox, each ending in a verdict or a tracker issue. Includes the user-invoked triage commands.
@@ -274,23 +293,12 @@ Depends on: none
 
 ## `management` (library)
 
-Management skills: issue assignment, role impersonation, routing, agent behavior rules, composition root (alias table and modules map).
+Orchestration: sizing and routing a request, the composition root (alias table and modules map), issue assignment and role impersonation.
 
 - skill `assign-issue`
-- skill `agent-behavior-rules`
 - skill `composition-root`
 - skill `impersonate-role`
 - skill `routing`
-- skill `auq`
-- skill `main`
-- skill `whats-next`
-- skill `handoff`
-- skill `write-team-messages`
-- skill `progress-bar`
-- skill `preferences`
-- command `auq`
-- command `main`
-- command `whats-next`
 
 Depends on: none
 

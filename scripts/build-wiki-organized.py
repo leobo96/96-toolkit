@@ -180,6 +180,7 @@ PAGE_MAP = [
     ("plugins/product-research.md", "plugins/product-research.md", "product-research", ["product-research"]),
     ("plugins/qa.md", "plugins/qa.md", "qa", ["qa"]),
     ("plugins/security.md", "plugins/security.md", "security", ["security"]),
+    ("plugins/session.md", "plugins/session.md", "session", ["session"]),
     ("plugins/ui-design.md", "plugins/ui-design.md", "ui-design", ["ui-design"]),
     ("plugins/visual.md", "plugins/visual.md", "visual", ["visual"]),
     ("plugins/integrations.md", "plugins/integrations.md", "integrations", ["integrations"]),
@@ -284,7 +285,7 @@ The wiki is curated from `docs/raw_sources/` and from the skills and agents of t
 
 | Layer | Plugins | Purpose |
 |---|---|---|
-| Domain | `copywriting`, `dev-ex`, `documentation`, `engineering`, `management`, `platform`, `integrations`, `product-research`, `qa`, `release`, `security`, `triage`, `ui-design`, `visual` | Core orchestratable skills — atomic capabilities that use cases compose |
+| Domain | `copywriting`, `dev-ex`, `documentation`, `engineering`, `management`, `platform`, `integrations`, `product-research`, `qa`, `release`, `security`, `session`, `triage`, `ui-design`, `visual` | Core orchestratable skills — atomic capabilities that use cases compose |
 | Application | `application` | Use-case workflows that orchestrate domain skills |
 | Infra | `guard`, `souls` | Cross-repo adaptation plumbing — guard, souls |
 
