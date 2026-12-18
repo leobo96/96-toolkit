@@ -61,66 +61,8 @@ components:
   input-default: "{colors.surface-page} + {typography.body}"
 ---
 
-# Visual direction
+# Design
 
-Source of truth: `leobo96.github.io` (`src/styles/marginalia.css` is the source of truth). Light is the base; dark is an optional full token remap.
+This site extends the shared Marginalia `@leobo96/design-system`, where core design tokens, rules, and logic reside. The source of truth for site-specific extensions is `src/styles/site.css` (or `marginalia.css` in the shared system where applicable).
 
-## 1. Surfaces
-
-Named surface types with elevation, background and border treatment:
-
-| Surface | Background | Border | Elevation | Notes |
-|---|---|---|---|---|
-| `surface-page` | `{colors.surface-page}` | none | base (none) | Default page canvas; light is base |
-| `surface-raised` | `{colors.surface-raised}` | `1px solid {colors.roles.border-subtle}` | one step above page | Cards, sheets, panels |
-| `surface-inverse` | `{colors.text-inverse}` | none | same as page | Footer dark slab variant |
-
-**The Elevation Rule.** Elevation is expressed only through background and border — never through invented shadow tokens. A surface that exists in code but is rendered nowhere is recorded as dormant in §Components.
-
-## 2. Color
-
-Palette, roles and dark-mode mapping (values verbatim from code):
-
-- Roles: `primary`, `surface`, `inverse`, `feedback` (`ok`, `warn`, `error` — absent), plus named accents per component.
-- Dark mode: light is the base state; dark remaps tokens by name, never by inventing new values.
-
-## 3. Typography
-
-Type scale, font family, line height, wrapping and heading hierarchy:
-
-- Families (verbatim): UI `Newsreader serif`, display `Newsreader serif`, mono `system mono`.
-- Wrapping: body text wraps at 760px.
-
-**The Type Voice Rule.** Serif is the book (name, job-title subtitle, titles, prose); mono is the annotation (nav, group labels, captions). No role is promoted because a mock looks better.
-
-## 4. Layout
-
-Grid, spacing scale, breakpoints and responsive behaviour:
-
-- Grid: Two columns on desktop: `{spacing.rail-width}` fixed rail + `{spacing.content-max}` reading column, `{spacing.page-gap}` gap, `{spacing.page-max}` page max, grid centred.
-- Spacing scale: `72px`, `64px`.
-- Breakpoints: `1100 / 1024 / 640 / 480 / 430 / 340px` + `max-height 850/760/640px rail`.
-
-**The Layout Grammar Rule.** Layout decisions come from the grid and spacing scale only. A component's position, size and gap values must resolve to named spacing tokens; arbitrary pixel values are not added.
-
-## 5. Hierarchy
-
-Visual weight, reading order and emphasis per surface:
-
-- Reading order: masthead/hero → section heading → body → caption, with `surface-page` weight reserved for the primary action only.
-- One signature per screen: hero/rail signature is exclusive (never co-visible).
-
-## 6. Edge cases
-
-- Empty state: unpublished notes carry no label or number — intro declares draft state once.
-- Loading: scroll reveal / skeleton / spinner token preference: website uses scroll reveal.
-- Disabled: controls render at disabled opacity.
-- Overflow: truncation or wrap rule: website uses wrap rule.
-
-## 7. Icons
-
-- Icon set: none for nav — text labels only (no icons, no numbers). Third-party tool logos: monochrome marks only.
-- Sizing: relative to cap height.
-- Accessible name: every icon-only control carries an alt/aria label.
-- Dark-mode override: grayscale inverted in dark.
-- Print override: monochrome rule for icons in print.
+See also: [PRODUCT.md](PRODUCT.md), [DESIGN-CHANGELOG.md](DESIGN-CHANGELOG.md), [DESIGN-ARCHIVE.md](DESIGN-ARCHIVE.md).
