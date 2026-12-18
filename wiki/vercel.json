@@ -12,8 +12,23 @@
       "permanent": false
     },
     {
+      "source": "/skills/accessibility-engineering",
+      "destination": "/en/plugins/qa/skills/accessibility-engineering/",
+      "permanent": true
+    },
+    {
+      "source": "/skills/add-catalog-cache",
+      "destination": "/en/plugins/engineering/skills/add-catalog-cache/",
+      "permanent": true
+    },
+    {
       "source": "/skills/add-skills-to-organization",
       "destination": "/en/plugins/dev-ex/skills/add-skills-to-organization/",
+      "permanent": true
+    },
+    {
+      "source": "/skills/adopt-skills-library",
+      "destination": "/en/plugins/dev-ex/skills/adopt-skills-library/",
       "permanent": true
     },
     {
@@ -52,6 +67,11 @@
       "permanent": true
     },
     {
+      "source": "/skills/artifact-opendesign",
+      "destination": "/en/plugins/integrations/skills/artifact-opendesign/",
+      "permanent": true
+    },
+    {
       "source": "/skills/artifact-port",
       "destination": "/en/plugins/integrations/skills/artifact-port/",
       "permanent": true
@@ -72,6 +92,11 @@
       "permanent": true
     },
     {
+      "source": "/skills/browser-testing-with-devtools",
+      "destination": "/en/plugins/qa/skills/browser-testing-with-devtools/",
+      "permanent": true
+    },
+    {
       "source": "/skills/canvas-spec",
       "destination": "/en/plugins/ui-design/skills/canvas-spec/",
       "permanent": true
@@ -84,6 +109,11 @@
     {
       "source": "/skills/ci-failure-fixing",
       "destination": "/en/plugins/qa/skills/ci-failure-fixing/",
+      "permanent": true
+    },
+    {
+      "source": "/skills/code-simplification",
+      "destination": "/en/plugins/dev-ex/skills/code-simplification/",
       "permanent": true
     },
     {
@@ -109,6 +139,16 @@
     {
       "source": "/skills/composition-root",
       "destination": "/en/plugins/management/skills/composition-root/",
+      "permanent": true
+    },
+    {
+      "source": "/skills/constraint-driven-development",
+      "destination": "/en/plugins/dev-ex/skills/constraint-driven-development/",
+      "permanent": true
+    },
+    {
+      "source": "/skills/context-engineering",
+      "destination": "/en/plugins/session/skills/context-engineering/",
       "permanent": true
     },
     {
@@ -219,6 +259,11 @@
     {
       "source": "/skills/dev-servers",
       "destination": "/en/plugins/dev-ex/skills/dev-servers/",
+      "permanent": true
+    },
+    {
+      "source": "/skills/diagram-design",
+      "destination": "/en/plugins/visual/skills/diagram-design/",
       "permanent": true
     },
     {
@@ -337,6 +382,11 @@
       "permanent": true
     },
     {
+      "source": "/skills/plan",
+      "destination": "/en/plugins/product-research/skills/plan/",
+      "permanent": true
+    },
+    {
       "source": "/skills/plg",
       "destination": "/en/plugins/product-research/skills/plg/",
       "permanent": true
@@ -367,6 +417,11 @@
       "permanent": true
     },
     {
+      "source": "/skills/prototype-before-plan",
+      "destination": "/en/plugins/ui-design/skills/prototype-before-plan/",
+      "permanent": true
+    },
+    {
       "source": "/skills/react-component-rules",
       "destination": "/en/plugins/engineering/skills/react-component-rules/",
       "permanent": true
@@ -374,6 +429,11 @@
     {
       "source": "/skills/rebuild-wiki",
       "destination": "/en/plugins/documentation/skills/rebuild-wiki/",
+      "permanent": true
+    },
+    {
+      "source": "/skills/receiving-code-review",
+      "destination": "/en/plugins/dev-ex/skills/receiving-code-review/",
       "permanent": true
     },
     {
@@ -404,6 +464,11 @@
     {
       "source": "/skills/satellite-app-linking",
       "destination": "/en/plugins/platform/skills/satellite-app-linking/",
+      "permanent": true
+    },
+    {
+      "source": "/skills/scaffold-exercises",
+      "destination": "/en/plugins/dev-ex/skills/scaffold-exercises/",
       "permanent": true
     },
     {
@@ -447,6 +512,11 @@
       "permanent": true
     },
     {
+      "source": "/skills/source-driven-development",
+      "destination": "/en/plugins/dev-ex/skills/source-driven-development/",
+      "permanent": true
+    },
+    {
       "source": "/skills/sst-stage-ops",
       "destination": "/en/plugins/platform/skills/sst-stage-ops/",
       "permanent": true
@@ -472,6 +542,11 @@
       "permanent": true
     },
     {
+      "source": "/skills/teach",
+      "destination": "/en/plugins/dev-ex/skills/teach/",
+      "permanent": true
+    },
+    {
       "source": "/skills/test-architecture-rules",
       "destination": "/en/plugins/qa/skills/test-architecture-rules/",
       "permanent": true
@@ -479,6 +554,11 @@
     {
       "source": "/skills/test-suite-audit",
       "destination": "/en/plugins/qa/skills/test-suite-audit/",
+      "permanent": true
+    },
+    {
+      "source": "/skills/to-questionnaire",
+      "destination": "/en/plugins/dev-ex/skills/to-questionnaire/",
       "permanent": true
     },
     {
@@ -632,8 +712,18 @@
       "permanent": true
     },
     {
+      "source": "/skills/using-git-worktrees",
+      "destination": "/en/plugins/dev-ex/skills/using-git-worktrees/",
+      "permanent": true
+    },
+    {
       "source": "/skills/ux-rules",
       "destination": "/en/plugins/ui-design/skills/ux-rules/",
+      "permanent": true
+    },
+    {
+      "source": "/skills/verification-before-completion",
+      "destination": "/en/plugins/dev-ex/skills/verification-before-completion/",
       "permanent": true
     },
     {
@@ -672,8 +762,18 @@
       "permanent": true
     },
     {
+      "source": "/skills/wizard",
+      "destination": "/en/plugins/dev-ex/skills/wizard/",
+      "permanent": true
+    },
+    {
       "source": "/skills/write-team-messages",
       "destination": "/en/plugins/documentation/skills/write-team-messages/",
+      "permanent": true
+    },
+    {
+      "source": "/skills/writing-skills",
+      "destination": "/en/plugins/dev-ex/skills/writing-skills/",
       "permanent": true
     },
     {

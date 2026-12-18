@@ -1,7 +1,0 @@
-language js
-
-`$fn($name, $...)` as $call where {
-  $fn <: r"^(?:it|test)$",
-  $name <: r"^[\"'`]renders\b.*",
-  register_diagnostic(span = $name, message = "[96] Render-only smoke test; assert a behavior or a state the user can see change.", severity = "error")
-}

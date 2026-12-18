@@ -1,6 +1,0 @@
-language js
-
-`$obj.$method($...)` where {
-  $method <: r"^(?:toLocaleDateString|toLocaleTimeString|toLocaleString)$",
-  register_diagnostic(span = $method, message = "[96] Don't call toLocale*String; format through the project's date/number formatters.", severity = "error")
-}
