@@ -78,6 +78,7 @@ Request conduct (proactivity, stated requirements, decisions, ambiguity, defects
 - **Ponytail-derived rules:** DietrichGebert/ponytail `ponytail-audit` iron laws — `references/ponytail-derived-rules.md`.
 - **Security-audit-skill-derived rules:** cloudflare/security-audit-skill iron laws — `references/security-audit-skill-derived-rules.md`.
 - **Hallmark-derived rules:** Nutlope/hallmark UI floor — `references/hallmark-derived-rules.md`.
+  - **Tool:** Hallmark's `sloplint.mjs` is vendored at `plugins/guard/scripts/sloplint.mjs`. Use it with `node plugins/guard/scripts/sloplint.mjs <target>`.
 - **i-have-adhd-derived rules:** ayghri/i-have-adhd output shaping — `references/i-have-adhd-derived-rules.md`.
 - **Taste-skill-derived rules:** Leonxlnx/taste-skill frontend design — `references/taste-skill-derived-rules.md`.
 - **Marketingskills-derived rules:** coreyhaines31/marketingskills experimentation — `references/marketingskills-derived-rules.md`.

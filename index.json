@@ -1675,7 +1675,7 @@
     },
     {
       "name": "use-case-plan-my-cycle",
-      "description": "Use when listing assigned cycle issues (Todo/In Progress, all teams) and proposing a ranked plan. Ends with a Plan/Decisions HTML page for approval. Never implements; an approved plan is implemented with one umbrella PR per day.",
+      "description": "Use when listing assigned cycle issues (Todo/In Progress, all teams) and proposing a ranked plan, optionally laid out by day of the week (--week). Ends with a Plan/Decisions HTML page for approval. Never implements; an approved plan is implemented with one umbrella PR per day.",
       "plugin": "product-research",
       "kind": "skill",
       "path": "plugins/product-research/skills/use-case-plan-my-cycle/SKILL.md"
