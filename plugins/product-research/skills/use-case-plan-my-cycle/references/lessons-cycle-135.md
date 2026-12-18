@@ -50,3 +50,7 @@ D1 approve the three DEV-4018 extractions; D2 PLA-577 to the next cycle; D3 PLA-
 ## Verification before saying "done"
 
 Render passes the coverage check, the artifact version bumps, the live page reads well in the browser, every "non verificato" is listed in the Unverified block, no repo file or tracker status was changed by the plan.
+
+## Week mode (`--week`), 18/12: decisions Leo took, do not reopen
+
+W1 one day section with sub-groups "✅ Fatte" and "⏳ Da fare" (emoji on "fatto"); W2 days and sub-groups collapsible, "✅ Fatte" folded at load; W3 the still-open closures sit on the Decisions tab as cards (verify and close); W4 a decision that already exists is confirmed from the repo with evidence before it is asked again (PLA-606: Jimmy's vote of 9/12, `.docs/decisions/ui/2026-12-09-tavolo-inbox-zero.md`, `t0912-quarto-numero` A, rule 3 of `LAYOUT-RULES.md`); W5 no issue goes to the next cycle unless Leo says so: all open issues are in the week plan; W6 a decision that starts work today (PLA-598) goes in today's row.

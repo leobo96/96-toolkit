@@ -68,13 +68,17 @@ Use when the user asks for the week plan. Same fetch, grouping, rows and decisio
 
 1. Run `scripts/week_days.py [--team KEY]`: it returns the Mon-Fri days of the active cycle, each `past`, `today` or `future`, and `mid_week`.
 2. Fetch the open issues (section 1) and also the ones already closed in the cycle: `scripts/cycle_issues.py --state completed --json`. Linear's CLI gives no completion date, so the day an issue was done is its `updated` date: say "about" and flag it in Unverified. Check `gh pr list --search KEY` and merge dates when the day matters.
-3. **Always plan from Monday**, also when today is later. Fill `days` and one section per day in the plan JSON:
-   - `future` and `today` days: what to do, in the section order of section 4 (test and CI first). A day's rows are open issues.
-   - `past` days: the same day section holds both lists, closed issues first (row `group` "✅ Fatte", proof in `next`: Linear state, PR), then open ones that belonged to that day (row `group` "⏳ Da fare, non fatto", `next` = the next step). The renderer draws each `group` change as a sub-header row. The open ones carry to today or later with a reason and keep exactly one row each.
-   - Group by day: ONE section per day (heading = the day, e.g. "Lun 14"; today marked "(oggi)"), never separate "fatto" and "da fare" sections. Closed rows are basis D (confirmed work).
+3. **Always plan from Monday**, also when today is later. Fill `days` and the sections in the plan JSON:
+   - **One section per day** (heading = the day, e.g. "Lun 14"; today marked "(oggi)"), never separate "fatto" and "da fare" sections. Every issue is in exactly one day.
+   - **Sub-group by completion status** inside each day with the row `group` field, closed first: "✅ Fatte" (emoji on every "fatto" label; proof in `next`: Linear state, PR), then "⏳ Da fare, non fatto" (today: "⏳ Da fare oggi"; `next` = the next step). The renderer draws each `group` change as a sub-header row. Closed rows are basis D (confirmed work).
+   - Past-day open issues keep exactly one row, in the day they should have been done, ordered as in section 4 (test and CI first); they carry to today with a reason when not done.
+   - **Everything stays in this cycle's plan** unless the user moves an issue: do not add a "moved to next cycle" section on your own. Say in the summary what cannot realistically close (taglia L, blocked).
+   - **Collapsible:** days and sub-groups fold on click (renderer). Set `"collapsed_groups": ["✅ Fatte"]` in the plan JSON so closed work starts folded and the open work shows first; days start open.
 4. Every issue (open or closed) is in exactly one day section: the coverage check counts both lists, so merge the two JSON files for `--issues`.
 5. Top summary: done so far, behind schedule (should have been done), remaining days and what fits. Never invent a past day's work: no evidence means "non verificato".
-6. Same rules as section 6: plan only, no tracker write, stop for approval.
+6. **Decisions tab, still open:** every closure or verification still pending (an issue that looks done but is not checked on staging and the PRs, an issue whose decision exists but is still open on the tracker) is a decision card with the recommended option "verifica e chiusura", the rows pointing to it with the decision id. Before writing a card that asks for a vote, search the repo and the issue comments for an existing decision (`.docs/decisions/`, rules files, comments): when it exists, write the evidence in the card body (file, commit, comment date) and turn the card into the closing step. A stale "needs a vote" row is the cycle-135 trap.
+7. **Publish with answers synced:** with `--publish` the plan gets `db: true`, the artifact is created, then `declare_capabilities` `{"db": {}}` (needs `read_declaration` for `base_version`). Read the saved answers with `db_list` (collection `decisions`) when the user says the decisions are made, apply them in a new plan version (bump `version` and `versions`), republish on the live version. Keep the decision ids stable so saved answers still match; free-text notes in an answer are the user's own words and are applied.
+8. Same rules as section 6: plan only, no tracker write (closing an issue included), stop for approval.
 
 ## Chat output
 

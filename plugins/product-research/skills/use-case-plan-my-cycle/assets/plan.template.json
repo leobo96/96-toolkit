@@ -15,12 +15,13 @@
     "<n> decisioni servono per sbloccare le issue: vedi la scheda Decisioni.",
     "Nulla è implementato e nulla è cambiato nel tracker. Il lavoro parte dopo la tua approvazione."
   ],
+  "collapsed_groups": ["✅ Fatte"],
   "days": [
     {"label": "<Giorno>", "items": ["<Cosa si fa quel giorno> (<n> issue)"]}
   ],
   "sections": [
     {"heading": "Giorno 1: suite rosse adesso", "basis": "C", "note": "<perché questo ordine>",
-     "rows": [{"id": "<KEY-1>", "size": "S", "next": "<prossimo passo concreto>"}]},
+     "rows": [{"id": "<KEY-1>", "size": "S", "group": "⏳ Da fare, non fatto", "next": "<prossimo passo concreto>"}]},
     {"heading": "Spostate al ciclo successivo", "basis": "D",
      "rows": [{"id": "<KEY-2>", "size": "M", "next": "<motivo e prossimo passo>", "decision": "D1"}]}
   ],
