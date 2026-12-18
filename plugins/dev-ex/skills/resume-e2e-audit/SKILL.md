@@ -62,6 +62,18 @@ Which group a test belongs in follows `references/grouping-rules.md` (core = the
 - **Unit conversion:** write the unit test first, confirm each new assertion fails when the behaviour is broken, then delete the e2e. About a quarter of the candidates had a unit seam; the rest have none and stay in e2e.
 - **High-value move:** re-rate "high" from scratch before moving (759 rated high, 301 confirmed); downgraded ones stay in extra. Forbid `git checkout`, `git stash` and `git add` in coder briefs (a `git checkout -- apps/web/e2e/ui` wiped other coders' edits) and verify with the title multiset diff.
 
+## Grouping
+
+Placement follows `references/grouping-rules.md`. Owner rule (18 Dec 2026, supersedes "every high test is core"): core = high value and not an edge case; extra = every edge case plus medium and low. `.t0` and `@critical` stay in place. Value is one grade; edge is a second flag.
+
+## Lessons from the 18 Dec rounds
+
+- **Edge flag is a keyword guess.** Hand-check titles before moving anything; the owner caught 428 high-edge tests sitting in core.
+- **Reaudit reuses grades.** Rescore only the ungraded or doubtful tests, by hand when the owner says no agents. One subagent is allowed for a staging diagnosis; it proposes 2 fix options and writes no code before the owner picks.
+- **Staging reds:** baseline the pre-regroup commit before blaming the regroup. Run 8 workers first, then re-run reds at 2 workers one file at a time, suspects twice at 1 worker (one pass = flake). Fixes for tests that exist only in the regroup layout go on the regroup PR.
+- **Regroup tool:** keep it in `.logs/tools/` until the PR is accepted (`/tmp` cleanups deleted it twice). Use fresh output folder names (a stale `/tmp/u3` file broke a run). oxlint offsets are UTF-8 bytes: convert to character offsets. Match unused declarations by position, not name. Dedupe overlapping edits. Refuse merging a same-name decl against an imported local. Prefer a value import over `type X`. Verify the title multiset from `playwright test --list` before and after (lost 0, gained 0), `check-e2e-contexts --strict`, oxlint `--deny-warnings`, `TURBO_FORCE=true pnpm check`.
+- **Progress bar** for any multi-step job: 20 cells and `n of N (percent)` at start and after each unit.
+
 ## Consent gates
 
 Any Playwright or dev-server run needs explicit consent naming mode, specs and workers. Any agent dispatch needs the budget answer. Both go through ask-user.

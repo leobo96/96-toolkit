@@ -6,21 +6,28 @@ Draft for approval (17 Dec 2026). The grouping audit reads each test against the
 
 What breaks if the test is removed? A person sees a broken result on screen: core or extra. Only a number, a style or an event is wrong: other.
 
-## Value decides the group (17 Dec 2026 owner rule)
+## Value and edge decide the group (owner rule, 18 Dec 2026; replaces the 17 Dec "every high test is core")
 
-Every test gets a value: `high` (unique, a real user goal, only e2e can catch it), `medium` (real but narrow or overlapping), `low` (redundant, trivial or repeated by another test). **Every high-value test is in core**, whether or not it is the happy path of its goal. Core is the high-value set, so a goal can have several core tests. Medium and low tests stay in extra (low ones are deletion candidates once a second reviewer confirms another test covers them). Ratings come from reading the spec, its sibling and its helpers; a second reader re-checks them before files move, because a second look disagreed on value for about one test in eight.
+Every test gets one grade for the user goal and one yes/no edge flag.
 
-## Core: the happy path of one goal, and every other high-value test
+- **Grade:** `high` (unique, a real user goal, only e2e can catch it), `medium` (real but narrow or overlapping), `low` (redundant, trivial or repeated by another test). An edge test is `high` only if a user can really hit the case.
+- **Edge flag:** yes when the test is an error, empty state, expired or locked state, limit, retry or double submit, back or navigation oddity, focus or accessibility variant, or slow read. It is a second axis, never folded into the grade.
+- **Placement:** core = `high` and not an edge case. Extra = every edge case, plus every `medium` and `low` test. Other as in the table below. `.t0` files and `@critical` tests stay where they are unless the owner says so.
+- Ratings come from reading the spec, its sibling and its helpers; a second reader re-checks them before files move (a second look disagreed on value for about one test in eight). Low ones are deletion candidates once a second reviewer confirms another test covers them.
+- **Never move on a keyword flag.** A keyword match on titles ("error", "back", "again") is only a first guess. Read every high-value title by hand (edge false positives and false negatives both), then move. On 18 Dec a keyword flag left 428 high-value edge tests in core and the owner caught it in the artifact.
+- **Size caps per file:** core max 8 tests, extra max 20, other (cosmetic, in `e2e/cosmetic/<journey>/`) max 20. Fixed `.t0` files, files with top-level directives and single oversized describe blocks may exceed them.
 
-- The goal's happy path is always core, and so is any other high-value test of the goal (see the value rule above). A goal is a spec file in `ui/<journey>/core/` or `extra/`, named for what the person does).
+## Core: the high-value happy paths (high value and not an edge case)
+
+- The goal's happy path is always core, and so is any other high-value test of the goal that is not an edge case (see the rule above). A goal is a spec file in `ui/<journey>/core/` or `extra/`, named for what the person does.
 - A person does the thing they came to do and the result is visible on screen.
 - Fits: «renaming a residential property shows the new name» (`edit-residential-real-estate`).
 - Not core: «after a failed save the code is not asked again» (`retry-the-checkup-save-after-the-code`): an edge case.
 - A goal with no core test is listed as a gap. The audit moves nothing for it: the owner decides goal by goal (write one, promote a `.main-flow` test, or confirm the goal is edge-only).
 
-## Extra: an edge case of a goal that needs the whole system
+## Extra: every edge case, and every medium or low test
 
-- A failure, a timing, a variant or a state change, where browser, router, network and server together are what the test protects.
+- A failure, a timing, a variant or a state change, where browser, router, network and server together are what the test protects. An edge case stays in extra even when it is high value (owner rule, 18 Dec 2026).
 - Fits: «Roadmap checkout link (check-up v4 off) stays on the checkout» (`land-where-the-link-points-after-signup`); «still links to the bank-transfer invoice when the Stripe read fails» (`see-payment-pages-links-history-and-skeletons`, in core today).
 - Common factor of core and extra: the claim is a result on screen that only e2e can see.
 
