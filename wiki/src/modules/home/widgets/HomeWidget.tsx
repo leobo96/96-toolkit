@@ -1,13 +1,13 @@
-import { Ast } from '../../shared/ui/ui'
+import { Ast } from '../../_shared/ui/ui'
 import { Typography } from '@leobo96/design-system/src/components/Typography'
 import { LinkRow } from '@leobo96/design-system/src/components/LinkRow'
 import { InstallCommand } from '@leobo96/design-system/src/components/InstallCommand'
 import { FallbackNote } from '@leobo96/design-system/src/components/FallbackNote'
-import { hrefFor } from '../docs/Sidebar'
-import { curated } from '../../shared/lib/curated'
-import { t, type Lang } from '../../shared/lib/i18n'
-import { MARKETPLACE_COMMAND, installCommand } from '../../shared/lib/model'
-import { basePath } from '../../shared/data/data'
+import { hrefFor } from '../../docs/widgets/Sidebar'
+import { curated } from '../../_shared/lib/curated'
+import { t, type Lang } from '../../_shared/lib/i18n'
+import { MARKETPLACE_COMMAND, installCommand } from '../../_shared/lib/model'
+import { basePath } from '../../_shared/data/data'
 
 export function HomeWidget({ lang, data, pluginByName }: { lang: Lang; data: any; pluginByName: any }) {
   const s = t(lang)
@@ -25,7 +25,7 @@ export function HomeWidget({ lang, data, pluginByName }: { lang: Lang; data: any
         <Typography preset="intro">{s.lede}</Typography>
         <Typography preset="intro">{s.sublede}</Typography>
         <InstallCommand command={`${MARKETPLACE_COMMAND} && ${installCommand('qa')}`} />
-        <FallbackNote text={s.fallback} />
+        {lang === 'it' ? <FallbackNote text={s.fallback} /> : null}
       </header>
       <section aria-labelledby="start-here" className="flex flex-col gap-16 scroll-mt-header">
         <Typography preset="metaLabel" as="h2" id="start-here">{s.homeStartHere}</Typography>

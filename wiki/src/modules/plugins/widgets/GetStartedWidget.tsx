@@ -2,8 +2,8 @@ import { DocsPage, H2 } from '../../docs/widgets/DocsPage'
 import { FallbackNote } from '@leobo96/design-system/src/components/FallbackNote'
 import { InstallCommand } from '@leobo96/design-system/src/components/InstallCommand'
 import { Typography } from '@leobo96/design-system/src/components/Typography'
-import { t, type Lang } from '../../shared/lib/i18n'
-import { MARKETPLACE_COMMAND, installCommand, pluginSidebar } from '../../shared/lib/model'
+import { t, type Lang } from '../../_shared/lib/i18n'
+import { MARKETPLACE_COMMAND, installCommand, pluginSidebar } from '../../_shared/lib/model'
 
 export function GetStartedWidget({
   lang,
@@ -36,7 +36,7 @@ export function GetStartedWidget({
       edit=".claude-plugin/marketplace.json"
       headings={[{ id: 'install', title: s.install }, { id: 'first', title: s.startHereCard }]}
     >
-      <FallbackNote text={s.fallback} />
+      {lang === 'it' ? <FallbackNote text={s.fallback} /> : null}
       <section className="flex flex-col gap-16">
         <H2 id="install">{s.install}</H2>
         {p.ownerOnly ? (

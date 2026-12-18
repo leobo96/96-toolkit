@@ -1,11 +1,12 @@
 import { useState, useMemo } from 'react'
 import { DocsPage } from '../../docs/widgets/DocsPage'
-import { SkillRow } from '../../shared/ui/ui'
+import { LinkRow } from '@leobo96/design-system/src/components/LinkRow'
+import { basePath } from '../../_shared/data/data'
 import { IndexSection } from '@leobo96/design-system/src/components/IndexSection'
 import { Typography } from '@leobo96/design-system/src/components/Typography'
-import { t, type Lang } from '../../shared/lib/i18n'
-import { toolkitSidebar } from '../../shared/lib/model'
-import { searchEntries } from '../../shared/lib/search.js'
+import { t, type Lang } from '../../_shared/lib/i18n'
+import { toolkitSidebar } from '../../_shared/lib/model'
+import { searchEntries } from '../../_shared/lib/search.js'
 
 export function SkillsListWidget({ lang, data, plugins: allPlugins }: { lang: Lang; data: any; plugins: any[] }) {
   const s = t(lang)
@@ -61,7 +62,17 @@ export function SkillsListWidget({ lang, data, plugins: allPlugins }: { lang: La
             {shown
               .filter((e: any) => e.plugin === p.name)
               .map((sk: any) => (
-                <SkillRow key={sk.name} lang={lang} skill={sk} />
+                <li key={sk.name}>
+                  <LinkRow
+                    href={`${basePath()}/${lang}/plugins/${sk.plugin}/skills/${sk.name}/`}
+                    title={sk.name}
+                    description={sk.description}
+                    meta={sk.plugin}
+                    titleClassName="font-mono text-14 break-words phone:w-sidebar"
+                    descriptionClassName="text-text-secondary"
+                    metaClassName="font-mono text-13 text-text-secondary"
+                  />
+                </li>
               ))}
           </ul>
         </IndexSection>

@@ -1,7 +1,7 @@
 import { createFileRoute, notFound } from '@tanstack/react-router'
 import { GetStartedWidget } from '../widgets/GetStartedWidget'
-import { pluginByName, skillByName } from '../../shared/data/data'
-import { isLang, t, type Lang } from '../../shared/lib/i18n'
+import { pluginByName, skillByName } from '../../_shared/data/data'
+import { isLang, t, type Lang } from '../../_shared/lib/i18n'
 
 export const Route = createFileRoute('/$lang/plugins/$plugin/get-started')({
   loader: ({ params }) => {

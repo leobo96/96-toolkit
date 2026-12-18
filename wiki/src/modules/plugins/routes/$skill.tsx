@@ -1,7 +1,7 @@
 import { createFileRoute, notFound } from '@tanstack/react-router'
-import { SkillDetailWidget } from '../widgets/SkillDetailWidget'
-import { agents, loadBody, pluginByName, skillByName } from '../../shared/data/data'
-import { isLang, t, type Lang } from '../../shared/lib/i18n'
+import { SkillDetailWidget } from '../../skills/widgets/SkillDetailWidget'
+import { agents, loadBody, pluginByName, skillByName } from '../../_shared/data/data'
+import { isLang, t, type Lang } from '../../_shared/lib/i18n'
 
 export const Route = createFileRoute('/$lang/plugins/$plugin/skills/$skill')({
   loader: async ({ params }) => {

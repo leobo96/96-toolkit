@@ -1,8 +1,8 @@
 import { useEffect, useRef, useState } from 'react'
-import { basePath } from '../../shared/data/data'
-import { t, type Lang } from '../../shared/lib/i18n'
+import { basePath } from '../../_shared/data/data'
+import { t, type Lang } from '../../_shared/lib/i18n'
 // @ts-ignore plain-JS module shared with scripts/verify.mjs
-import { searchEntries } from '../../shared/lib/search.js'
+import { searchEntries } from '../../_shared/lib/search.js'
 
 export const OPEN_EVENT = 'wiki:open-palette'
 const SUGGESTIONS = ['qa', 'use-case-bugfix', 'sign-off']

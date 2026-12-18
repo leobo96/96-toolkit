@@ -1,7 +1,7 @@
 import { DocsPage, H2 } from '../../docs/widgets/DocsPage'
 import { Typography } from '@leobo96/design-system/src/components/Typography'
-import { t, type Lang } from '../../shared/lib/i18n'
-import { pluginSidebar } from '../../shared/lib/model'
+import { t, type Lang } from '../../_shared/lib/i18n'
+import { pluginSidebar } from '../../_shared/lib/model'
 
 export function AgentDetailWidget({ lang, agent, soulHtml, plugin, s }: { lang: Lang; agent: any; soulHtml: any[]; plugin: any; s: ReturnType<typeof t> }) {
   const reports = agent.reportsTo === agent.name ? `${agent.reportsTo} ${s.orchestrator}` : agent.reportsTo || s.notDeclared

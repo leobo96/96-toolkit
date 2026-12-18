@@ -2,8 +2,8 @@ import { DocsPage, H2 } from '../../docs/widgets/DocsPage'
 import { FallbackNote } from '@leobo96/design-system/src/components/FallbackNote'
 import { InstallCommand } from '@leobo96/design-system/src/components/InstallCommand'
 import { Typography } from '@leobo96/design-system/src/components/Typography'
-import { t, type Lang } from '../../shared/lib/i18n'
-import { pluginSidebar, installCommand } from '../../shared/lib/model'
+import { t, type Lang } from '../../_shared/lib/i18n'
+import { pluginSidebar, installCommand } from '../../_shared/lib/model'
 
 export function SkillDetailWidget({ lang, skill, html, plugin, s }: { lang: Lang; skill: any; html: string; plugin: any; s: ReturnType<typeof t> }) {
   const isGuide = skill.type === 'how-to'
@@ -42,7 +42,7 @@ export function SkillDetailWidget({ lang, skill, html, plugin, s }: { lang: Lang
       edit={skill.edit}
       headings={headings}
     >
-      <FallbackNote text={s.fallback} />
+      {lang === 'it' ? <FallbackNote text={s.fallback} /> : null}
       <section className="flex flex-col gap-12">
         <H2 id="when-to-use">{s.whenToUse}</H2>
         <Typography preset="intro">{skill.description}</Typography>

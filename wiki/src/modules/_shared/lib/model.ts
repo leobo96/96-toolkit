@@ -1,4 +1,4 @@
-import { agentByName, concepts, conceptBySlug, skillByName } from './data'
+import { agentByName, concepts, conceptBySlug, skillByName } from '../data/data'
 // @ts-ignore plain-JS module shared with the Node tests
 import { buildPluginSidebar, buildToolkitSidebar } from './sidebar.js'
 

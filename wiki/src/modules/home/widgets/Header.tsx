@@ -1,7 +1,7 @@
 import { Link } from '@tanstack/react-router'
-import { basePath } from '../../shared/data/data'
-import { t, type Lang } from '../../shared/lib/i18n'
-import { Ast } from '../../shared/ui/ui'
+import { basePath } from '../../_shared/data/data'
+import { t, type Lang } from '../../_shared/lib/i18n'
+import { Ast } from '../../_shared/ui/ui'
 import { OPEN_EVENT } from './Palette'
 import { ThemeToggle } from '@leobo96/design-system/src/components/ThemeToggle'
 import { useEffect, useState } from 'react'
@@ -66,7 +66,7 @@ export function Header({ lang, seg }: { lang: Lang; seg: string[] }) {
     <header className="h-header sticky top-0 z-40 flex items-center gap-24 border-b border-border-subtle bg-surface-page px-16">
       <Link
         to="/$lang"
-        params={lang}
+        params={{ lang } as any}
         aria-label="96 Toolkit — wiki home"
         className="font-serif text-24 font-semibold tracking-neg-5 text-text-primary no-underline"
       >

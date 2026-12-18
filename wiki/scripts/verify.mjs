@@ -243,7 +243,7 @@ for (const [q, expected] of samples) {
     const html = read(`en/plugins/${sk.plugin}/skills/${sk.name}`)
     const how = html.includes('id="how-to-invoke"')
     const ident = html.includes('id="identifier"')
-    if (!html.includes('class="chip') || how === ident || how !== (sk.type === 'how-to')) badSkill.push(sk.name)
+    if (!html.includes('uppercase tracking-80') || how === ident || how !== (sk.type === 'how-to')) badSkill.push(sk.name)
     if (sk.type === 'reference' && html.includes('claude plugin install')) refInstall.push(sk.name)
   }
   check('skill pages: a type chip and exactly one of how-to-invoke / identifier', badSkill.length === 0, badSkill.slice(0, 5).join(', '))

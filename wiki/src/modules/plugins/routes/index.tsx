@@ -1,9 +1,9 @@
 import { createFileRoute, notFound } from '@tanstack/react-router'
 import { PluginDetailWidget } from '../widgets/PluginDetailWidget'
 import { Typography } from '@leobo96/design-system/src/components/Typography'
-import { basePath, data as wikiData, pluginByName } from '../../shared/data/data'
-import { isLang, t, type Lang } from '../../shared/lib/i18n'
-import { installCommand } from '../../shared/lib/model'
+import { basePath, data as wikiData, pluginByName } from '../../_shared/data/data'
+import { isLang, t, type Lang } from '../../_shared/lib/i18n'
+import { installCommand } from '../../_shared/lib/model'
 
 export const Route = createFileRoute('/$lang/plugins/$plugin/')({
   loader: ({ params }) => {

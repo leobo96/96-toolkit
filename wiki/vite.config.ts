@@ -5,6 +5,7 @@ import { defineConfig } from 'vite'
 import { tanstackStart } from '@tanstack/react-start/plugin/vite'
 import viteReact from '@vitejs/plugin-react'
 import tailwindcss from '@tailwindcss/vite'
+import { index, rootRoute, route } from '@tanstack/virtual-file-routes'
 
 // BASE_PATH is set by CI for a GitHub Pages project site (/<repo>/);
 // default '/' (custom domain / Vercel). Explicit prerender pages are
@@ -18,10 +19,41 @@ const pages: string[] = existsSync(pagesFile)
   ? JSON.parse(readFileSync(pagesFile, 'utf8'))
   : ['/']
 
+// Routes live in src/modules/<slice>/routes, outside the default src/routes
+// scan, so they are mapped explicitly (paths are relative to src/routes).
+const m = (slice: string, file: string) => `../modules/${slice}/routes/${file}.tsx`
+const routes = rootRoute('__root.tsx', [
+  index('index.tsx'),
+  route('/$lang', [
+    index(m('home', 'index')),
+    route('start', m('home', 'start')),
+    route('plugins', [
+      index(m('plugins', 'list')),
+      route('$plugin', [
+        index(m('plugins', 'index')),
+        route('get-started', m('plugins', 'get-started')),
+        route('skills/$skill', m('plugins', '$skill')),
+      ]),
+    ]),
+    route('skills', [index(m('skills', 'index')), route('$skill', m('skills', '$skill'))]),
+    route('agents', [index(m('agents', 'index')), route('$agent', m('agents', '$agent'))]),
+    route('concepts', [index(m('docs', 'index')), route('$concept', m('docs', '$concept'))]),
+    route('resources', [
+      route('changelog', m('resources', 'changelog')),
+      route('faq', m('resources', 'faq')),
+      route('troubleshooting', m('resources', 'troubleshooting')),
+    ]),
+  ]),
+])
+
 export default defineConfig({
   base: process.env.BASE_PATH || '/',
+  // The design-system dist uses extensionless ESM imports, which Node's SSR
+  // loader cannot resolve; bundle it instead of externalizing it.
+  ssr: { noExternal: ['@leobo96/design-system'] },
   plugins: [
     tanstackStart({
+      router: { virtualRouteConfig: routes },
       // Explicit page list (alias + old-id redirect pages are not linked
       // from anywhere, so crawlLinks alone would miss them).
       pages: pages.map((path) => ({ path })),

@@ -1,7 +1,7 @@
 import { createFileRoute, notFound } from '@tanstack/react-router'
 import { StartWidget } from '../widgets/StartWidget'
-import { loadBody } from '../../shared/data/data'
-import { isLang, t, type Lang } from '../../shared/lib/i18n'
+import { loadBody } from '../../_shared/data/data'
+import { isLang, t, type Lang } from '../../_shared/lib/i18n'
 
 export const Route = createFileRoute('/$lang/start')({
   loader: async ({ params }) => {

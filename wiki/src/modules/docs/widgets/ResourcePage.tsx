@@ -1,9 +1,9 @@
 import { DocsPage } from './DocsPage'
 import { FallbackNote } from '@leobo96/design-system/src/components/FallbackNote'
-import { basePath } from '../../shared/data/data'
-import { headingsOf, localize } from '../../shared/lib/headings'
-import { t, type Lang } from '../../shared/lib/i18n'
-import { toolkitSidebar } from '../../shared/lib/model'
+import { basePath } from '../../_shared/data/data'
+import { headingsOf, localize } from '../../_shared/lib/headings'
+import { t, type Lang } from '../../_shared/lib/i18n'
+import { toolkitSidebar } from '../../_shared/lib/model'
 
 // FAQ and Troubleshooting share one shape: curated markdown with one h2 per entry.
 export function ResourcePage({
@@ -23,7 +23,7 @@ export function ResourcePage({
       edit={edit}
       headings={headingsOf(html)}
     >
-      <FallbackNote text={s.fallback} />
+      {lang === 'it' ? <FallbackNote text={s.fallback} /> : null}
       <div className="prose-doc" dangerouslySetInnerHTML={{ __html: localize(html, lang, basePath()) }} />
     </DocsPage>
   )

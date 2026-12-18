@@ -1,7 +1,7 @@
 import { DocsPage } from '../../docs/widgets/DocsPage'
-import { FallbackNote } from '../../shared/ui/ui'
+import { FallbackNote } from '@leobo96/design-system/src/components/FallbackNote'
 import { Typography } from '@leobo96/design-system/src/components/Typography'
-import { t, type Lang } from '../../shared/lib/i18n'
+import { t, type Lang } from '../../_shared/lib/i18n'
 
 export function ChangelogWidget({ lang, changelog, s }: { lang: Lang; changelog: any[]; s: ReturnType<typeof t> }) {
   const taken = new Set<string>()
@@ -19,7 +19,7 @@ export function ChangelogWidget({ lang, changelog, s }: { lang: Lang; changelog:
       edit="CHANGELOG.md"
       headings={entries.map((e: any) => ({ id: e.id, title: e.title }))}
     >
-      <FallbackNote lang={lang} />
+      {lang === 'it' ? <FallbackNote text={s.fallback} /> : null}
       {entries.map((e: any) => (
         <section key={e.id} className="flex flex-col gap-12">
           <Typography preset="entryTitleCompact" as="h2" id={e.id}>

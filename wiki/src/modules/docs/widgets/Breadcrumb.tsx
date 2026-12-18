@@ -1,4 +1,4 @@
-import { t, type Lang } from '../../shared/lib/i18n'
+import { t, type Lang } from '../../_shared/lib/i18n'
 import { hrefFor } from './Sidebar'
 
 export type Crumb = { title: string; href?: string }

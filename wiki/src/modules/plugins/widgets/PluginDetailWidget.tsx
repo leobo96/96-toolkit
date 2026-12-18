@@ -2,8 +2,8 @@ import { DocsPage, H2 } from '../../docs/widgets/DocsPage'
 import { Typography } from '@leobo96/design-system/src/components/Typography'
 import { FallbackNote } from '@leobo96/design-system/src/components/FallbackNote'
 import { InstallCommand } from '@leobo96/design-system/src/components/InstallCommand'
-import { t, type Lang } from '../../shared/lib/i18n'
-import { pluginSidebar, installCommand } from '../../shared/lib/model'
+import { t, type Lang } from '../../_shared/lib/i18n'
+import { pluginSidebar, installCommand } from '../../_shared/lib/model'
 
 export function PluginDetailWidget({
   lang,
@@ -46,7 +46,7 @@ export function PluginDetailWidget({
       tracked={false}
       headings={headings}
     >
-      <FallbackNote text={s.fallback} />
+      {lang === 'it' ? <FallbackNote text={s.fallback} /> : null}
       <section className="flex flex-col gap-16">
         <H2 id="install">{s.install}</H2>
         {p.ownerOnly ? (
@@ -69,7 +69,7 @@ export function PluginDetailWidget({
           <ul className="flex flex-col">
             {contents.map(([label, href, n]) => (
               <li key={label}>
-                <a href={`/${basePath()}/${langCode}/plugins/${p.name}/${href.replace(/^plugins\//, '')}`} className="flex min-h-44 items-baseline justify-between gap-16 border-b border-border-subtle no-underline">
+                <a href={`${basePath()}/${langCode}/${href}`} className="flex min-h-44 items-baseline justify-between gap-16 border-b border-border-subtle no-underline">
                   <Typography preset="intro" as="span">{label}</Typography>
                   {n ? <Typography preset="controlLabel" as="span">{n}</Typography> : null}
                 </a>

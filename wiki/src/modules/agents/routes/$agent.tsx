@@ -1,7 +1,7 @@
 import { createFileRoute, notFound } from '@tanstack/react-router'
 import { AgentDetailWidget } from '../widgets/AgentDetailWidget'
-import { agentByName, loadBody, pluginByName } from '../../shared/data/data'
-import { isLang, t, type Lang } from '../../shared/lib/i18n'
+import { agentByName, loadBody, pluginByName } from '../../_shared/data/data'
+import { isLang, t, type Lang } from '../../_shared/lib/i18n'
 
 export const Route = createFileRoute('/$lang/agents/$agent')({
   loader: async ({ params }) => {

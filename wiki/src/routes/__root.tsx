@@ -8,8 +8,8 @@ import {
   useRouter,
 } from '@tanstack/react-router'
 import { useEffect, useRef } from 'react'
-import { Header } from '../home/widgets/Header'
-import { Palette } from '../home/widgets/Palette'
+import { Header } from '../modules/home/widgets/Header'
+import { Palette } from '../modules/home/widgets/Palette'
 import { SkipLink } from '@leobo96/design-system/src/components/SkipLink'
 import { Ast } from '../modules/_shared/ui/ui'
 import { basePath } from '../modules/_shared/data/data'

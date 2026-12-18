@@ -1,8 +1,9 @@
 import { DocsPage } from '../../docs/widgets/DocsPage'
-import { PluginRow } from '../../shared/ui/ui'
+import { LinkRow } from '@leobo96/design-system/src/components/LinkRow'
+import { basePath } from '../../_shared/data/data'
 import { Typography } from '@leobo96/design-system/src/components/Typography'
-import { t, type Lang } from '../../shared/lib/i18n'
-import { toolkitSidebar } from '../../shared/lib/model'
+import { t, type Lang } from '../../_shared/lib/i18n'
+import { toolkitSidebar } from '../../_shared/lib/model'
 
 export function PluginsListWidget({ lang, data, pluginByName }: { lang: Lang, data: any, pluginByName: any }) {
   const s = t(lang)
@@ -24,7 +25,21 @@ export function PluginsListWidget({ lang, data, pluginByName }: { lang: Lang, da
           <Typography preset="entryTitleCompact" as="h3">{g.title}</Typography>
           <ul>
             {g.plugins.map((name: string) => (
-              <PluginRow key={name} lang={lang} plugin={pluginByName[name]} />
+              <li key={name}>
+                <LinkRow
+                  href={`${basePath()}/${lang}/plugins/${name}/`}
+                  title={pluginByName[name].displayName}
+                  description={pluginByName[name].description}
+                  meta={
+                    pluginByName[name].ownerOnly
+                      ? `owner · ${s.listedNotOffered}`
+                      : `${pluginByName[name].skillCount} ${s.skillsCount}`
+                  }
+                  titleClassName="font-serif text-entryTitleCompact phone:w-sidebar"
+                  descriptionClassName="text-text-secondary"
+                  metaClassName="font-mono text-13 text-text-secondary"
+                />
+              </li>
             ))}
           </ul>
         </div>

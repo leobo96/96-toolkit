@@ -1,7 +1,7 @@
 import { createFileRoute, notFound } from '@tanstack/react-router'
 import { HomeWidget } from '../widgets/HomeWidget'
-import { data, pluginByName } from '../../shared/data/data'
-import { isLang, type Lang } from '../../shared/lib/i18n'
+import { data, pluginByName } from '../../_shared/data/data'
+import { isLang, type Lang } from '../../_shared/lib/i18n'
 
 export const Route = createFileRoute('/$lang/')({
   loader: ({ params }) => {
