@@ -114,7 +114,7 @@ function PluginPage() {
             ))}
           </ul>
           <p className="font-mono text-13 text-text-secondary">
-            + {p.gritCount} {s.gritRules} (<code>plugins/guard/biome-plugins</code>).
+            + {p.oxCount} {s.oxlintRules} (<code>plugins/guard/oxlint-plugins</code>).
           </p>
         </section>
       ) : null}

@@ -260,9 +260,9 @@ const guardHooks = existsSync(guardHooksDir)
       .map((f) => String(f).split('/').pop().replace(/\.sh$/, ''))
       .sort()
   : []
-const gritDir = join(repo, 'plugins/guard/biome-plugins')
-const gritCount = existsSync(gritDir)
-  ? readdirSync(gritDir).filter((f) => f.endsWith('.grit')).length
+const oxDir = join(repo, 'plugins/guard/oxlint-plugins')
+const oxCount = existsSync(oxDir)
+  ? readdirSync(oxDir).filter((f) => f.endsWith('.mjs') && f !== 'index.mjs').length
   : 0
 
 const releaseCommandsDir = join(repo, 'plugins/release/commands')
@@ -281,7 +281,7 @@ const plugins = marketplace.plugins
       skills: own.map((s) => s.name),
       note: notes[p.name]?.why || null,
       source: `plugins/${p.name}`,
-      ...(p.name === 'guard' ? { hooks: guardHooks, gritCount } : {}),
+      ...(p.name === 'guard' ? { hooks: guardHooks, oxCount } : {}),
       ...(p.name === 'release' ? { ownerPieceCount: ownerPieces } : {}),
       agentCount: agents.filter((a) => a.plugin === p.name).length,
     }
