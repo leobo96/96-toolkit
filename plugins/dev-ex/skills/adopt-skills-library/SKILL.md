@@ -85,6 +85,18 @@ Build this table:
 
 For each row, decide: is the target's stand-in actually equivalent (same trigger, same iron law, same gate), or just a loose reference?
 
+### Step 4b — Evaluate usefulness on 96-toolkit before proposing skills
+
+Before proposing any pocock capability as a rule or a new skill, evaluate whether it is genuinely useful to 96-toolkit. Score each gap row:
+
+- **Already covered?** If an existing 96-toolkit skill or rule already provides the same trigger + iron law + gate, skip (no action).
+- **Behavioral vs dispatchable?** If it's "how work is done" (iron law, gate function), it belongs as a rule — not a skill. Do not propose a skill for a behavioral law.
+- **Product-specific?** If it names a vendor/tool not in 96-toolkit's vocabulary (e.g. dependency-cruiser, shoehorn, Claude Code hooks), keep it out unless generalized to the repo's concept.
+- **Needs dispatchable I/O?** Only propose a new skill if the capability genuinely needs its own inputs, outputs, preconditions and eval — something the orchestrator would dispatch as a task.
+- **Adds net value?** Reject skills that duplicate a stand-in, restate an existing rule, or are too abstract to dispatch (e.g. shared language, design philosophy).
+
+Record the verdict per gap row before any rule or skill is proposed.
+
 ### Step 5 — Decide rules vs skills (yes by default)
 For each external capability:
 
