@@ -51,6 +51,10 @@ The run never spawns subagents (no Agent tool, no workflow, no fan-out). Every c
 
 Every deeper check that is read-only or runs on a non-prod stage is done by default, in the same run, without asking: customer records read with the read-only AWS profile (identity check first, ids only), catalog lookups by bare ISIN, CloudWatch logs, Sentry replays, a staging proof or Bruno request with the repo's test account. Never put "should I run these checks?" to the person, and never leave one as "Non verificato" for want of consent. Only a write, a prod apply or a missing credential is a stop (`blocked: <exact blocker>`).
 
+## "Not done" is a step of the process, not an end state
+
+The run keeps a working "Not done" list from step 1 (every check, reply draft, customer-record read, proof, page, publish or decision it has not finished). Before the report it empties that list: each item is done in the run when it is the agent's (any read-only or non-prod check, a draft reply written as a row comment, the decisions page published), or it becomes a row with `blocked: <exact blocker>` plus a tracker issue under the umbrella's relations. The final report never contains a "Not done" section: it lists only blocked rows with their issue. The completion gate fails while the list is not empty.
+
 ## CLI first
 
 Every read/write goes through a CLI when one covers it; MCP tool is fallback only. Linear through `linear`, support inbox through `intercom`, CI/PRs through `gh`, AWS through `aws`, error monitor through `sentry-cli` or API. Check the CLI is installed before falling back to MCP.
@@ -65,7 +69,9 @@ Pull the four inboxes in parallel and **completely**: every page of every source
 
 ## 2. Open the umbrella issue (first write)
 
-Load `tracker` dependency, follow its issue-authoring rules. Create umbrella issue (current cycle, urgent, assigned to me: see step 5) titled for outcome and date ("Triage inbox <name> <date>"). TL;DR of exactly 3 lines at top: what is broken and who is hit; what the run did; what needs a person. One section per inbox, each a collapsible block closed by default (`+++ heading` … `+++`) holding one table: status emoji, Original issue, Indagine, Linear issue. Status emojis, `Rimandati` and link rules: `references/triage-inbox-execution.md`, "Umbrella shape". Every source id (Intercom conversation, Sentry permalink, run, PR) in an `Original issue` cell is a link, all ids when a row lists several; a script counts the unlinked rows in the saved description before the report and the count must be 0.
+Load `tracker` dependency, follow its issue-authoring rules. Create umbrella issue titled for outcome and date ("Triage inbox <name> <date>"). TL;DR of exactly 3 lines at top: what is broken and who is hit; what the run did; what needs a person. One section per inbox, each a collapsible block closed by default (`+++ heading` … `+++`) holding one table: status emoji, Original issue, Indagine, Linear issue. Status emojis, `Rimandati` and link rules: `references/triage-inbox-execution.md`, "Umbrella shape". Every source id (Intercom conversation, Sentry permalink, run, PR) in an `Original issue` cell is a link, all ids when a row lists several; a script counts the unlinked rows in the saved description before the report and the count must be 0.
+
+**The umbrella is always assigned to the person and in the current cycle**, set at creation: `linear issue create --assignee @me --cycle active --priority urgent --team <Tracker key>`. After creating it, read it back (`linear issue view <key>`) and check `Assignee` is the person and `Cycle` is the active one; a miss is fixed in the same step with `linear issue update <key> --assignee @me --cycle active`. Spec issues created later (step 5) get the same assignee and cycle.
 
 ## 3. Investigate every item, one comment each
 

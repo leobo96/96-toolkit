@@ -187,7 +187,8 @@ The run may not say it is complete, close the umbrella's TL;DR or write the fina
 3. **Evidence per class:** a Sentry row names the latest event it opened (event id, release, url, browser) and the code or check behind the cause; a CI row names the failure block and the previous green run; a support row names the records or code read; a Linear inbox row names the thread read in full.
 4. **Fix-ready brief present** on every item whose outcome is fix, quarantine or defer, with its size tier and the now/later recommendation.
 5. **Row status matches:** a row is ⬜ with "da indagare" only when a blocker is named (`blocked: <x>`); the TL;DR never says rows "vanno chiuse in una nuova sessione".
-6. **Report wording:** the chat report says "completato" only when 1-5 hold. Otherwise it lists the blocked rows and why, first, and the run continues instead of reporting.
+6. **Not-done list empty:** the run's working "Not done" list (see `SKILL.md`) is empty: every item was done, or is a `blocked: <x>` row with its tracker issue. No comment, description or report line says "Non fatto", "Not done", "non eseguito" or "da fare in una sessione dedicata" for an agent-owned item; the script greps for them and the count must be 0. The "Decisions for you" page is published (or its local path given) whenever the run has any decision, and customer-reply drafts are in their own section, so none of them is a "not done".
+7. **Report wording:** the chat report says "completato" only when 1-5 hold. Otherwise it lists the blocked rows and why, first, and the run continues instead of reporting.
 
 ## Evidence rules learned on 17/12 (apply in every run)
 - **Never write "already fixed by <issue>" from a title or a guess.** Read that issue's title, state and the code or PR it names, and confirm it covers this exact case. On 17/12 two rows said "already fixed" with DEV-4462 and DEV-4465, which were unrelated.
