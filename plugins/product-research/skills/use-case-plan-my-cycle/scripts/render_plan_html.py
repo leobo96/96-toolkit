@@ -35,7 +35,7 @@ Plan JSON:
       "options": [{"label": "...", "detail": "...", "recommended": true}]}],
   "unverified": ["..."], "approval": "Do you approve this plan?"
 }
-`db`: true makes Save write each answer to the page database (`claude.use("db")`, collection `decisions`) so Claude can read it; the page declares that capability when published. `labels` overrides single page labels (e.g. {"plan": "Spec"} renames the first tab). `lang` (or --lang) picks the page language: en (default) or it. Plan text (title, rows, decisions)
+`collapsed_groups`: list of row `group` labels that start folded (e.g. ["✅ Fatte"]). `db`: true makes Save write each answer to the page database (`claude.use("db")`, collection `decisions`) so Claude can read it; the page declares that capability when published. `labels` overrides single page labels (e.g. {"plan": "Spec"} renames the first tab). `lang` (or --lang) picks the page language: en (default) or it. Plan text (title, rows, decisions)
 is written by the caller in that language; the page's own labels come from STRINGS.
 `basis` is C (confirmed by the user), D (derived from a rule or from confirmed work); a row
 with a `decision` is shown as A (open). Every field except `title` and `sections` is optional.
@@ -402,15 +402,21 @@ def row_html(row, section):
             f'<td>{basis_tag(row, section)}</td><td>{esc(row.get("next", ""))}{link_html(row)}</td></tr>')
 
 
+COLLAPSED_GROUPS = set()
+
+
 def rows_html(rows, section):
-    """Rows in order; a row's optional `group` label opens a sub-header row whenever it changes."""
+    """Rows in order; a row's optional `group` label opens a sub-header row whenever it changes.
+    A group named in the plan's `collapsed_groups` starts folded."""
     out, current = [], None
     for row in rows:
         group = row.get("group")
         if group and group != current:
-            out.append(f'<tr class="grp"><th colspan="5" role="button" tabindex="0" aria-expanded="true">{esc(group)}</th></tr>')
+            open_ = group not in COLLAPSED_GROUPS
+            out.append(f'<tr class="grp"><th colspan="5" role="button" tabindex="0" aria-expanded="{"true" if open_ else "false"}">{esc(group)}</th></tr>')
         current = group or current
-        out.append(row_html(row, section))
+        hidden = "" if not current or current not in COLLAPSED_GROUPS else " hidden"
+        out.append(row_html(row, section).replace("<tr>", f"<tr{hidden}>", 1))
     return "".join(out)
 
 
@@ -500,6 +506,8 @@ def build_js():
 def render(plan, theme, known):
     global L
     L = dict(STRINGS.get(plan.get("lang") or "en", STRINGS["en"]))
+    COLLAPSED_GROUPS.clear()
+    COLLAPSED_GROUPS.update(plan.get("collapsed_groups", []))
     L.update(plan.get("labels") or {})
     title = esc(plan.get("title", "Plan"))
     decisions = plan.get("decisions", [])

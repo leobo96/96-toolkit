@@ -1,6 +1,6 @@
 {
   "dependencies": {
-    "@leobo96/design-system": "github:leobo96/design-system#v0.2.0",
+    "@leobo96/design-system": "github:leobo96/design-system#v0.3.0",
     "@tanstack/react-router": "^1.171.0",
     "@tanstack/react-start": "^1.170.1",
     "react": "^19.3.1",
@@ -9,6 +9,7 @@
   "devDependencies": {
     "@tailwindcss/vite": "^4.3.5",
     "@vitejs/plugin-react": "^5.0.0",
+    "tailwind-variants": "^4.1.0",
     "tailwindcss": "^4.3.5",
     "typescript": "^5.9.0",
     "vite": "^8.4.4"
