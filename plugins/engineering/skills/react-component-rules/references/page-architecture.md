@@ -26,6 +26,11 @@
 - **Derived/scored business logic** (adequacy, attainment, thresholds) reading output data is an output/report-layer concern, living beside the renderer that displays it. A data-entry section only collects; it doesn't also score.
 - **Prefer importing a shared enum directly over a local narrowed re-export**, unless 2+ files consume the narrowed type; then one shared export beside the type it narrows, never the same `Exclude<...>` at each call site.
 
+## Module independence
+- **Modules never import from each other.** A module's files may only import from within their own module folder, from `_shared`, or from external packages. No `../../<other-module>/...` relative imports and no `#/modules/<other-module>/...` alias imports. When two modules need the same thing, move it to `_shared` and have both import from there.
+- **`_shared` is the only shared layer, and it is a leaf.** Components, libs, data and entities needed by more than one module live in `_shared`. `_shared` never imports from a module (no upward dependencies), so it cannot create cycles or couple modules together transitively.
+- **A module's own sub-components stay in the module** (e.g. `<feature>/_common/components/`), never in the module-root `_common/`, and never reach into a sibling module.
+
 ## Contexts
 - **State + actions consumed from several places in the tree are a Context**, not a bare hook re-derived per caller: `createContext` + `<Name>ContextProvider` + `use<Name>Context()` that throws outside the provider. This pairs state with actions in one value object and gives one seam to swap the source (URL, store, mock). A hook wrapping `useRouter()`/`useState()` with no cross-tree sharing stays a plain hook.
 - **No module-level mutable state.** Runtime-shared values live in a `useRef`/`useState` owned by a Provider, never a module-scope `let` with hand-rolled listeners: it leaks between tests, survives remounts and hides its owner. Prefer a context over `useSyncExternalStore` for the same reason.

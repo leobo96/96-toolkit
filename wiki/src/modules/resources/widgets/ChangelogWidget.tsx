@@ -1,4 +1,4 @@
-import { DocsPage } from '../../docs/widgets/DocsPage'
+import { DocsPage } from '../../_shared/ui/docs/DocsPage'
 import { FallbackNote } from '@leobo96/design-system/src/components/FallbackNote'
 import { Typography } from '@leobo96/design-system/src/components/Typography'
 import { t, type Lang } from '../../_shared/lib/i18n'

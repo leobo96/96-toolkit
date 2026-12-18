@@ -1,4 +1,4 @@
-import { DocsPage, H2 } from '../../docs/widgets/DocsPage'
+import { DocsPage, H2 } from '../../_shared/ui/docs/DocsPage'
 import { FallbackNote } from '@leobo96/design-system/src/components/FallbackNote'
 import { InstallCommand } from '@leobo96/design-system/src/components/InstallCommand'
 import { LinkList } from '@leobo96/design-system/src/components/LinkList'

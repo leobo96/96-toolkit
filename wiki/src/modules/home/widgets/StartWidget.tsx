@@ -1,4 +1,4 @@
-import { DocsPage } from '../../docs/widgets/DocsPage'
+import { DocsPage } from '../../_shared/ui/docs/DocsPage'
 import { t, type Lang } from '../../_shared/lib/i18n'
 
 export function StartWidget({ lang, html, s }: { lang: Lang; html: string; s: ReturnType<typeof t> }) {

@@ -1,5 +1,5 @@
 import { useState, useMemo } from 'react'
-import { DocsPage } from '../../docs/widgets/DocsPage'
+import { DocsPage } from '../../_shared/ui/docs/DocsPage'
 import { LinkRow } from '@leobo96/design-system/src/components/LinkRow'
 import { basePath } from '../../_shared/data/data'
 import { IndexSection } from '@leobo96/design-system/src/components/IndexSection'

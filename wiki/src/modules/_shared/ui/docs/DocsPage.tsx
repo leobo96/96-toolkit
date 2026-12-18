@@ -1,5 +1,5 @@
 import { useRef, type ReactNode } from 'react'
-import { t, type Lang } from '../../_shared/lib/i18n'
+import { t, type Lang } from '../../lib/i18n'
 import { Breadcrumb, type Crumb } from './Breadcrumb'
 import { OnThisPage, type Heading } from './OnThisPage'
 import { PageFoot } from './PageFoot'
@@ -8,7 +8,7 @@ import { Sidebar, type NavGroup } from './Sidebar'
 import { Chip } from '@leobo96/design-system/src/components/Chip'
 import { Typography } from '@leobo96/design-system/src/components/Typography'
 // @ts-ignore plain-JS module shared with the Node tests
-import { prevNext } from '../../_shared/lib/sidebar.js'
+import { prevNext } from '../../lib/sidebar.js'
 
 export function H2({ id, children }: { id: string; children: ReactNode }) {
   return (

@@ -1,4 +1,4 @@
-import { DocsPage } from '../../docs/widgets/DocsPage'
+import { DocsPage } from '../../_shared/ui/docs/DocsPage'
 import { LinkList } from '@leobo96/design-system/src/components/LinkList'
 import { Typography } from '@leobo96/design-system/src/components/Typography'
 import { basePath } from '../../_shared/data/data'

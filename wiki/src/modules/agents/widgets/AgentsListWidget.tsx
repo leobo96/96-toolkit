@@ -1,4 +1,4 @@
-import { DocsPage, H2 } from '../../docs/widgets/DocsPage'
+import { DocsPage, H2 } from '../../_shared/ui/docs/DocsPage'
 import { LinkList } from '@leobo96/design-system/src/components/LinkList'
 import { Typography } from '@leobo96/design-system/src/components/Typography'
 import { t, type Lang } from '../../_shared/lib/i18n'

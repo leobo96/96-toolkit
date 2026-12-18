@@ -1,9 +1,9 @@
 import { DocsPage } from './DocsPage'
 import { FallbackNote } from '@leobo96/design-system/src/components/FallbackNote'
-import { basePath } from '../../_shared/data/data'
-import { headingsOf, localize } from '../../_shared/lib/headings'
-import { t, type Lang } from '../../_shared/lib/i18n'
-import { toolkitSidebar } from '../../_shared/lib/model'
+import { basePath } from '../../data/data'
+import { headingsOf, localize } from '../../lib/headings'
+import { t, type Lang } from '../../lib/i18n'
+import { toolkitSidebar } from '../../lib/model'
 
 // FAQ and Troubleshooting share one shape: curated markdown with one h2 per entry.
 export function ResourcePage({

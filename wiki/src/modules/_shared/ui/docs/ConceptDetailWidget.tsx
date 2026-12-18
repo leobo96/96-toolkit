@@ -1,8 +1,8 @@
 import { DocsPage } from './DocsPage'
 import { FallbackNote } from '@leobo96/design-system/src/components/FallbackNote'
 import { Typography } from '@leobo96/design-system/src/components/Typography'
-import { t, type Lang } from '../../_shared/lib/i18n'
-import { toolkitSidebar } from '../../_shared/lib/model'
+import { t, type Lang } from '../../lib/i18n'
+import { toolkitSidebar } from '../../lib/model'
 
 export function ConceptDetailWidget({ lang, concept, plugin }: { lang: Lang; concept: any; plugin: any }) {
   const s = t(lang)

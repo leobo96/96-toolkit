@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import { t, type Lang } from '../../_shared/lib/i18n'
+import { t, type Lang } from '../../lib/i18n'
 
 export type Heading = { id: string; title: string }
 
