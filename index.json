@@ -960,6 +960,13 @@
       "path": "plugins/dev-ex/skills/add-skills-to-organization/SKILL.md"
     },
     {
+      "name": "adopt-skills-library",
+      "description": "Use when adopting capabilities from an external skills library into a target repo — inventory the target, fetch the external SKILL.md files, gap-analyze covered vs missing, fold behavioral iron laws into agent behavior rules, register any new skills, regenerate the index and run the test suite",
+      "plugin": "dev-ex",
+      "kind": "skill",
+      "path": "plugins/dev-ex/skills/adopt-skills-library/SKILL.md"
+    },
+    {
       "name": "analytics-tracking-audit",
       "description": "Use when auditing, planning or implementing product-analytics tracking for a feature, or when asked whether a flow's tracking works, scores or reconciles. Three modes (plan, implement, audit) with a scorecard; needs the repo's `Analytics` key.",
       "plugin": "dev-ex",
@@ -967,11 +974,25 @@
       "path": "plugins/dev-ex/skills/analytics-tracking-audit/SKILL.md"
     },
     {
+      "name": "code-simplification",
+      "description": "Use when simplifying code for clarity without changing behavior.",
+      "plugin": "dev-ex",
+      "kind": "skill",
+      "path": "plugins/dev-ex/skills/code-simplification/SKILL.md"
+    },
+    {
       "name": "command-to-skill-alias",
       "description": "Use when converting a user-invoked command into a skill with an alias command.",
       "plugin": "dev-ex",
       "kind": "skill",
       "path": "plugins/dev-ex/skills/command-to-skill-alias/SKILL.md"
+    },
+    {
+      "name": "constraint-driven-development",
+      "description": "Use when establishing a written quality bar with numbers and enforcing it mechanically.",
+      "plugin": "dev-ex",
+      "kind": "skill",
+      "path": "plugins/dev-ex/skills/constraint-driven-development/SKILL.md"
     },
     {
       "name": "cut-text",
@@ -1030,11 +1051,39 @@
       "path": "plugins/dev-ex/skills/resume-e2e-audit/SKILL.md"
     },
     {
+      "name": "scaffold-exercises",
+      "description": "Use when scaffolding exercise directory structures with sections, problems, solutions, and explainers that pass linting.",
+      "plugin": "dev-ex",
+      "kind": "skill",
+      "path": "plugins/dev-ex/skills/scaffold-exercises/SKILL.md"
+    },
+    {
       "name": "session-prompt-audit",
       "description": "Use when auditing session logs for prompts the user always answers the same way, or making the orchestrator ask less: finds options accepted every time, manual approvals, one-word replies and hook denials, delivers an HTML report with the findings and proposed edits. Applies nothing.",
       "plugin": "dev-ex",
       "kind": "skill",
       "path": "plugins/dev-ex/skills/session-prompt-audit/SKILL.md"
+    },
+    {
+      "name": "source-driven-development",
+      "description": "Use when verifying framework-specific implementation decisions against official documentation before coding.",
+      "plugin": "dev-ex",
+      "kind": "skill",
+      "path": "plugins/dev-ex/skills/source-driven-development/SKILL.md"
+    },
+    {
+      "name": "teach",
+      "description": "Use when teaching the user a new skill or concept within this workspace over multiple sessions.",
+      "plugin": "dev-ex",
+      "kind": "skill",
+      "path": "plugins/dev-ex/skills/teach/SKILL.md"
+    },
+    {
+      "name": "to-questionnaire",
+      "description": "Use when turning a decision you can't fully answer into a questionnaire for someone else to fill in.",
+      "plugin": "dev-ex",
+      "kind": "skill",
+      "path": "plugins/dev-ex/skills/to-questionnaire/SKILL.md"
     },
     {
       "name": "using-git-worktrees",
@@ -1049,6 +1098,13 @@
       "plugin": "dev-ex",
       "kind": "skill",
       "path": "plugins/dev-ex/skills/verification-before-completion/SKILL.md"
+    },
+    {
+      "name": "wizard",
+      "description": "Use when generating an interactive bash wizard that walks a human through steps only they can perform.",
+      "plugin": "dev-ex",
+      "kind": "skill",
+      "path": "plugins/dev-ex/skills/wizard/SKILL.md"
     },
     {
       "name": "writing-skills",
@@ -1070,6 +1126,13 @@
       "plugin": "dev-ex",
       "kind": "command",
       "path": "plugins/dev-ex/commands/add-skills-to-organization/SKILL.md"
+    },
+    {
+      "name": "adopt-skills-library",
+      "description": "Use when adopting capabilities from an external skills library into a target repo — alias for the adopt-skills-library skill; see that skill for full rules, steps and output",
+      "plugin": "dev-ex",
+      "kind": "command",
+      "path": "plugins/dev-ex/commands/adopt-skills-library/SKILL.md"
     },
     {
       "name": "find-enforcement-opportunities",
@@ -1660,6 +1723,20 @@
       "path": "plugins/product-research/commands/plan-my-cycle/SKILL.md"
     },
     {
+      "name": "accessibility-engineering",
+      "description": "Use when auditing an interface for WCAG 2.2 AA conformance and remediating the violations found.",
+      "plugin": "qa",
+      "kind": "skill",
+      "path": "plugins/qa/skills/accessibility-engineering/SKILL.md"
+    },
+    {
+      "name": "browser-testing-with-devtools",
+      "description": "Use when verifying UI behavior in a real browser using browser dev tools tooling.",
+      "plugin": "qa",
+      "kind": "skill",
+      "path": "plugins/qa/skills/browser-testing-with-devtools/SKILL.md"
+    },
+    {
       "name": "ci-failure-fixing",
       "description": "Use when CI is failing on a PR or branch, or when reading the advisory CI results of a pushed commit, diagnosing each failing shard in parallel, fixing only new failures and verifying on CI only. Argument `watch` only watches the running CI.",
       "plugin": "qa",
@@ -1791,6 +1868,13 @@
       "plugin": "session",
       "kind": "skill",
       "path": "plugins/session/skills/auq/SKILL.md"
+    },
+    {
+      "name": "context-engineering",
+      "description": "Use when curating agent context — rules first, then spec, then relevant source files — and managing the context budget.",
+      "plugin": "session",
+      "kind": "skill",
+      "path": "plugins/session/skills/context-engineering/SKILL.md"
     },
     {
       "name": "main",

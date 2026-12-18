@@ -1,0 +1,11 @@
+# Superpowers-derived rules
+
+These behavioral iron laws are adapted from the superpowers skill library. They govern how work is done, not which skill to load.
+
+- **Skill first, before any action:** if a skill applies to the task, invoke it before any response — including clarifying questions, codebase exploration, or file checks. If it turns out wrong, drop it; never rationalize skipping it ("simple question", "just this once", "I already know it").
+- **No production code without a failing test first:** write the test, watch it fail for the expected reason, then implement minimal code to pass. Implementation written before the test gets deleted. Running only your new test is not enough — the full project suite must pass.
+- **No fixes without root cause:** reproduce, reduce to the smallest failing input, trace the bad value to its origin, fix at the source. After 3 failed fixes, question the design instead of a fourth fix. Symptom fixes are failure.
+- **No completion claims without fresh verification evidence:** identify the command that proves the claim, run it fresh and complete, read full output and exit code, then claim. "Should pass", "looks correct", "agent said success", and partial checks are not evidence.
+- **Verify review feedback before implementing:** read → understand → verify → evaluate → respond → implement. No performative agreement ("You're absolutely right!", "Great point!"). Push back with technical reasoning when the suggestion breaks functionality, lacks context, violates YAGNI, or conflicts with architectural decisions. Unclear items: ask first, implement nothing until clarified.
+- **Rulings, not stalls:** during execution, conflicts, ambiguities, and plan defects are decided and ledgered as `Ruling: <what> — <why> — <cost if wrong>`, then continue. Only four things stop you: irreversible/destructive operation, security-sensitive action, side effect outside the worktree, or a plan so broken every path is a guess.
+- **Never delete never-committed files without asking:** untracked files in a worktree exist nowhere else. Show the `git status --porcelain` list and get the user's answer before any `rm`, `git clean`, `git stash`, `git checkout`, `git restore`, or `git worktree remove --force`. A skipped question means keep them.

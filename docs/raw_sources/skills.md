@@ -46,6 +46,11 @@ Agents (preloaded skills per agent are in each plugin's `agents/` folder): `mana
 | `using-git-worktrees` | dev-ex | domain | DevEx |
 | `verification-before-completion` | dev-ex | domain | DevEx |
 | `writing-skills` | dev-ex | domain | DevEx |
+| `adopt-skills-library` | dev-ex | domain | DevEx |
+| `scaffold-exercises` | dev-ex | domain | DevEx |
+| `teach` | dev-ex | domain | DevEx |
+| `to-questionnaire` | dev-ex | domain | DevEx |
+| `wizard` | dev-ex | domain | DevEx |
 | `extract-components` | engineering | domain | eng |
 | `satellite-app-linking` | platform | domain | eng |
 | `ci-failure-fixing` | qa | domain | eng |
@@ -59,11 +64,16 @@ Agents (preloaded skills per agent are in each plugin's `agents/` folder): `mana
 | `e2e-score-to-max` | qa | domain | QA |
 | `sign-off` | qa | domain | QA |
 | `pre-launch-sweep` | qa | domain | QA |
-| `journey-walk` | qa | domain | QA |
+|| `journey-walk` | qa | domain | QA ||
+|| `accessibility-engineering` | qa | domain | QA ||
+|| `browser-testing-with-devtools` | qa | domain | QA ||
 | `security-rules` | engineering | domain | eng |
 | `security-pre-launch-sweep` | security | domain | Security |
 | `security-sign-off` | security | domain | Security |
-| `analytics-tracking-audit` | dev-ex | domain | DevEx |
+|| `analytics-tracking-audit` | dev-ex | domain | DevEx ||
+|| `code-simplification` | dev-ex | domain | DevEx ||
+|| `constraint-driven-development` | dev-ex | domain | DevEx ||
+|| `source-driven-development` | dev-ex | domain | DevEx ||
 | `use-case-nonprod-error-triage` | triage | application | Product Ops |
 | `use-case-prod-error-triage` | triage | application | Product Ops |
 | `use-case-prod-error-resolution` | triage | application | Product Ops |
@@ -91,7 +101,8 @@ Agents (preloaded skills per agent are in each plugin's `agents/` folder): `mana
 | `chat-slack` | integrations | infra | Adapters |
 | `analytics-posthog` | integrations | infra | Adapters |
 | `vocabulary-adapters` | integrations | infra | Registry |
-|| `agent-behavior-rules` | session | domain | Soft skills ||
+||| `agent-behavior-rules` | session | domain | Soft skills ||
+||| `context-engineering` | session | domain | Soft skills ||
 || `routing` | management | domain | Soft skills ||
 || `dev-servers` | dev-ex | domain | Soft skills ||
 || `impersonate-role` | management | domain | Soft skills ||
@@ -222,7 +233,7 @@ The skill folders are flat (`skills/<name>/`); each skill's spec-driven developm
 - **5-ship:** `git-flow-release` (platform), `backport` (platform), `retarget-branch` (platform); `ship`, `promote` (platform — release manager); `sign-off` (QA — independent sign-off before ship)
 - **6-maintain:** `curate-wiki`, `hotfix` (prod-ops); `ci-failure-fixing`, `sst-stage-ops` (platform)
 - **7-analysis:** `extract-components`, `declutter-cleanup` (dev-ex), `monorepo-health-check` (dev-ex), `test-suite-audit`, `analytics-tracking-audit`, `docs-governance` (librarian)
-- **8-agent-improvement:** `add-skills-to-organization` (dev-ex), `agent-behavior-rules`, `session-prompt-audit` (dev-ex), `find-enforcement-opportunities` (dev-ex)
+- **8-agent-improvement:** `add-skills-to-organization` (dev-ex), `agent-behavior-rules`, `session-prompt-audit` (dev-ex), `find-enforcement-opportunities` (dev-ex), `scaffold-exercises` (dev-ex), `teach` (dev-ex), `to-questionnaire` (dev-ex), `wizard` (dev-ex)
 
 ## Deleted plugins
 
