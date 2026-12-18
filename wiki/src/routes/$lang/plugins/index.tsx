@@ -1,5 +1,6 @@
 import { createFileRoute, notFound } from '@tanstack/react-router'
 import { DocsPage } from '../../../components/docs/DocsPage'
+import { IndexSection } from '@leobo96/design-system/src/components/IndexSection'
 import { PluginRow } from '../../../components/ui'
 import { data, pluginByName } from '../../../lib/data'
 import { isLang, t, type Lang } from '../../../lib/i18n'
@@ -31,14 +32,13 @@ function PluginsIndex() {
     >
       <p className="font-mono text-13 text-text-secondary">{s.ownerLine}</p>
       {data.groups.map((g: any) => (
-        <section key={g.id} className="flex flex-col gap-8">
-          <h2 id={g.id} className="scroll-mt-header font-mono text-14 font-normal uppercase tracking-120 text-text-secondary">{g.title}</h2>
+        <IndexSection key={g.id} id={g.id} title={g.title}>
           <ul>
             {g.plugins.map((name: string) => (
               <PluginRow key={name} lang={lang} plugin={pluginByName[name]} />
             ))}
           </ul>
-        </section>
+        </IndexSection>
       ))}
     </DocsPage>
   )

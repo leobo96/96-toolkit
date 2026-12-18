@@ -49,6 +49,6 @@ test('palette announces the active result to screen readers', () => {
 test('phones get the primary nav and the theme control in a second header row', () => {
   const src = readFileSync(join(root, 'src/components/shell/Header.tsx'), 'utf8')
   assert.match(src, /phone:hidden/)
-  assert.equal((src.match(/<ThemeSelect/g) || []).length, 2)
+  assert.equal((src.match(/<ThemeToggle/g) || []).length, 2)
   assert.equal((src.match(/<NavLinks/g) || []).length, 2)
 })

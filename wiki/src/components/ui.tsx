@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { basePath } from '../lib/data'
 import { t, type Lang } from '../lib/i18n'
 import { Button } from '@leobo96/design-system/src/components/Button'
+import { LinkRow } from '@leobo96/design-system/src/components/LinkRow'
 
 export function Ast() {
   return <span className="text-vivid-once">*</span>
@@ -35,16 +36,15 @@ export function PluginRow({ lang, plugin }: { lang: Lang; plugin: any }) {
   const s = t(lang)
   return (
     <li>
-      <a
+      <LinkRow
         href={`${basePath()}/${lang}/plugins/${plugin.name}/`}
-        className="flex min-h-44 flex-col gap-4 border-b border-border-subtle py-12 text-text-primary no-underline phone:flex-row phone:items-baseline phone:gap-16"
-      >
-        <span className="shrink-0 font-serif text-entryTitleCompact phone:w-sidebar">{plugin.displayName}</span>
-        <span className="flex-1 text-text-secondary">{plugin.description}</span>
-        <span className="shrink-0 font-mono text-13 text-text-secondary">
-          {plugin.ownerOnly ? `owner · ${s.listedNotOffered}` : `${plugin.skillCount} ${s.skillsCount}`}
-        </span>
-      </a>
+        title={plugin.displayName}
+        description={plugin.description}
+        meta={plugin.ownerOnly ? `owner · ${s.listedNotOffered}` : `${plugin.skillCount} ${s.skillsCount}`}
+        titleClassName="font-serif text-entryTitleCompact phone:w-sidebar"
+        descriptionClassName="text-text-secondary"
+        metaClassName="font-mono text-13 text-text-secondary"
+      />
     </li>
   )
 }
@@ -52,14 +52,15 @@ export function PluginRow({ lang, plugin }: { lang: Lang; plugin: any }) {
 export function SkillRow({ lang, skill }: { lang: Lang; skill: any }) {
   return (
     <li>
-      <a
+      <LinkRow
         href={`${basePath()}/${lang}/plugins/${skill.plugin}/skills/${skill.name}/`}
-        className="flex min-h-44 flex-col gap-4 border-b border-border-subtle py-12 text-text-primary no-underline phone:flex-row phone:items-baseline phone:gap-16"
-      >
-        <span className="shrink-0 font-mono text-14 break-words phone:w-sidebar">{skill.name}</span>
-        <span className="flex-1 text-text-secondary">{skill.description}</span>
-        <span className="shrink-0 font-mono text-13 text-text-secondary">{skill.plugin}</span>
-      </a>
+        title={skill.name}
+        description={skill.description}
+        meta={skill.plugin}
+        titleClassName="font-mono text-14 break-words phone:w-sidebar"
+        descriptionClassName="text-text-secondary"
+        metaClassName="font-mono text-13 text-text-secondary"
+      />
     </li>
   )
 }
