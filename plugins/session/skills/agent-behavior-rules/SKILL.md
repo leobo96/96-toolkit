@@ -81,4 +81,6 @@ Request conduct (proactivity, stated requirements, decisions, ambiguity, defects
 - **i-have-adhd-derived rules:** ayghri/i-have-adhd output shaping — `references/i-have-adhd-derived-rules.md`.
 - **Taste-skill-derived rules:** Leonxlnx/taste-skill frontend design — `references/taste-skill-derived-rules.md`.
 - **Marketingskills-derived rules:** coreyhaines31/marketingskills experimentation — `references/marketingskills-derived-rules.md`.
+- **Archify-review-derived rules:** tt-a1i/archify triage/review — `references/archify-review-derived-rules.md`.
+- **Archify-tuning-derived rules:** tt-a1i/archify visual quality — `references/archify-tuning-derived-rules.md`.
 - **Emil Kowalski skills-derived rules:** emilkowalski/skills animation performance — `references/emilkowalski-derived-rules.md`.
