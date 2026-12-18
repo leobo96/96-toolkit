@@ -75,3 +75,7 @@ Request conduct (proactivity, stated requirements, decisions, ambiguity, defects
 - **impeccable.style-derived rules:** impeccable.style iron laws — `references/impeccable-style-derived-rules.md`.
 - **Anagty-skills-derived rules:** addyosmani/agent-skills iron laws — `references/agenty-skills-derived-rules.md`.
 - **pstack-derived rules:** pstack skill library (Lauren Tan, MIT) iron laws — `references/pstack-derived-rules.md`.
+- **Ponytail-derived rules:** DietrichGebert/ponytail `ponytail-audit` iron laws — `references/ponytail-derived-rules.md`.
+- **Security-audit-skill-derived rules:** cloudflare/security-audit-skill iron laws — `references/security-audit-skill-derived-rules.md`.
+- **Hallmark-derived rules:** Nutlope/hallmark UI floor — `references/hallmark-derived-rules.md`.
+- **i-have-adhd-derived rules:** ayghri/i-have-adhd output shaping — `references/i-have-adhd-derived-rules.md`.
