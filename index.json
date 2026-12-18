@@ -2193,7 +2193,7 @@
     },
     {
       "name": "diagram-design",
-      "description": "Use when creating branded architecture, flowcharts, sequence diagrams, state machines, data models, timelines, and other visual diagrams as self-contained HTML/SVG artifacts with an editorial design system.",
+      "description": "Use when creating charts and diagrams (architecture flows, flowcharts, sequence diagrams, state machines, data models, timelines, bar/line/pie/scatter charts) as self-contained HTML/SVG artifacts with an editorial design system.",
       "plugin": "visual",
       "kind": "skill",
       "path": "plugins/visual/skills/diagram-design/SKILL.md"
