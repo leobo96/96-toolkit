@@ -62,6 +62,19 @@ When the user asks to implement a plan (or a day of it), each plan day gets its 
 - Items already in an open PR (a quarantine draft, for instance) are retargeted to the day's umbrella or listed in its body, not duplicated.
 - The umbrella body is kept current: issue, sub-PR, status. Close the day by reporting it against the plan's row for that day.
 
+## 8. Week mode (`--week`): the cycle as Monday to Friday
+
+Use when the user asks for the week plan. Same fetch, grouping, rows and decisions as sections 1-6; the plan is laid out by day.
+
+1. Run `scripts/week_days.py [--team KEY]`: it returns the Mon-Fri days of the active cycle, each `past`, `today` or `future`, and `mid_week`.
+2. Fetch the open issues (section 1) and also the ones already closed in the cycle: `scripts/cycle_issues.py --state completed --json`. Linear's CLI gives no completion date, so the day an issue was done is its `updated` date: say "about" and flag it in Unverified. Check `gh pr list --search KEY` and merge dates when the day matters.
+3. **Always plan from Monday**, also when today is later. Fill `days` and one section per day in the plan JSON:
+   - `future` and `today` days: what to do, in the section order of section 4 (test and CI first). A day's rows are open issues.
+   - `past` days: write the section heading "<Day>: fatto" for issues closed that day (state the proof: Linear state, PR) and "<Day>: da fare, non fatto" for work that belonged to that day and is still open. The open ones are carried to today or later with a reason, and keep exactly one row each.
+4. Every issue (open or closed) is in exactly one day section: the coverage check counts both lists, so merge the two JSON files for `--issues`.
+5. Top summary: done so far, behind schedule (should have been done), remaining days and what fits. Never invent a past day's work: no evidence means "non verificato".
+6. Same rules as section 6: plan only, no tracker write, stop for approval.
+
 ## Chat output
 
 Result first: 🌐 the plan page (local path, and the artifact link when published), 📋 how many issues across how many teams (Todo vs In Progress, and how many are test and CI), 🔥 what to do now (test and CI first), ➡️ what moves to the next cycle, ⛔ blocked or needing a decision, ⚠️ unverified, then one approval question.

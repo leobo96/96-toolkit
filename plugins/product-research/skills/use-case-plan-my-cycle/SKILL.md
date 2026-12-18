@@ -1,7 +1,7 @@
 ---
 name: use-case-plan-my-cycle
-description: Use when listing assigned cycle issues (Todo/In Progress, all teams) and proposing a ranked plan. Ends with a Plan/Decisions HTML page for approval. Never implements; an approved plan is implemented with one umbrella PR per day.
-argument-hint: "[--team KEY] [--cycle active|next] [--lang it|en] [--publish]"
+description: Use when listing assigned cycle issues (Todo/In Progress, all teams) and proposing a ranked plan, optionally laid out by day of the week (--week). Ends with a Plan/Decisions HTML page for approval. Never implements; an approved plan is implemented with one umbrella PR per day.
+argument-hint: "[--team KEY] [--cycle active|next] [--lang it|en] [--week] [--publish]"
 allowed-tools: ''
 user-invocable: false
 capabilities:
@@ -14,6 +14,10 @@ capabilities:
       type: string
       required: false
       description: active (default) or next
+    - name: --week
+      type: string
+      required: false
+      description: Lay the plan out Monday to Friday, past days as done / should have been done (mechanics section 8)
     - name: --lang
       type: string
       required: false
