@@ -1,0 +1,95 @@
+import { DocsPage, H2 } from '../../docs/widgets/DocsPage'
+import { Typography } from '@leobo96/design-system/src/components/Typography'
+import { Install, FallbackNote } from '../../modules/shared/ui/ui'
+import { t, type Lang } from '../../modules/shared/lib/i18n'
+import { pluginSidebar, installCommand } from '../../modules/shared/lib/model'
+
+export function PluginDetailWidget({
+  lang,
+  p,
+  s,
+  basePath,
+  langCode,
+}: {
+  lang: Lang
+  p: any
+  s: ReturnType<typeof t>
+  basePath: () => string
+  langCode: string
+}) {
+  const sec = p.sections
+  const contents: Array<[string, string, number | null]> = []
+  if (sec.startHere) contents.push([s.groupGetStarted, `plugins/${p.name}/get-started/`, null])
+  if (sec.guides.length) contents.push([s.groupGuides, `plugins/${p.name}/skills/${sec.guides[0]}/`, sec.guides.length])
+  if (sec.concepts.length) contents.push([s.groupConcepts, `concepts/${sec.concepts[0]}/`, sec.concepts.length])
+  if (sec.reference.length) contents.push([s.groupReference, `plugins/${p.name}/skills/${[...sec.reference].sort()[0]}/`, sec.reference.length])
+  if (sec.agents.length) contents.push([s.groupAgents, `agents/${sec.agents[0]}/`, sec.agents.length])
+  const headings = [
+    { id: 'install', title: s.install },
+    { id: 'purpose', title: s.purpose },
+    ...(contents.length ? [{ id: 'contents', title: s.contentsTitle }] : []),
+    ...(p.name === 'guard' ? [{ id: 'hooks', title: s.hooks }] : []),
+  ]
+
+  return (
+    <DocsPage
+      lang={langCode as Lang}
+      sidebar={pluginSidebar(p)}
+      href={`plugins/${p.name}/`}
+      crumbs={[{ title: s.navPlugins, href: 'plugins/' }, { title: p.displayName }]}
+      type={s.typeOverview}
+      where={[[s.whereLabelPlugin, `${p.name}@96-toolkit`], [s.whereLabelType, p.ownerOnly ? 'owner' : p.kind]]}
+      title={p.displayName}
+      updated={null}
+      edit=".claude-plugin/marketplace.json"
+      tracked={false}
+      headings={headings}
+    >
+      <FallbackNote lang={langCode as Lang} />
+      <section className="flex flex-col gap-16">
+        <H2 id="install">{s.install}</H2>
+        {p.ownerOnly ? (
+          <Typography preset="intro" as="p">{s.noInstallOwner} ({p.ownerPieceCount} {s.ownerPieces}.)</Typography>
+        ) : (
+          <Install lang={langCode as Lang} command={installCommand(p.name)} />
+        )}
+      </section>
+      <section className="flex flex-col gap-16">
+        <H2 id="purpose">{s.purpose}</H2>
+        <Typography preset="intro" as="p">{p.description}</Typography>
+        {p.note ? <p>{p.note}</p> : null}
+        <Typography preset="controlLabel" as="p">
+          {p.skillCount} {s.skillsCount} · {sec.agents.length} {s.groupAgents.toLowerCase()} · {s.version} {p.version}
+        </Typography>
+      </section>
+      {contents.length ? (
+        <section className="flex flex-col gap-16">
+          <H2 id="contents">{s.contentsTitle}</H2>
+          <ul className="flex flex-col">
+            {contents.map(([label, href, n]) => (
+              <li key={label}>
+                <a href={`/${basePath()}/${langCode}/plugins/${p.name}/${href.replace(/^plugins\//, '')}`} className="flex min-h-44 items-baseline justify-between gap-16 border-b border-border-subtle no-underline">
+                  <Typography preset="intro" as="span">{label}</Typography>
+                  {n ? <Typography preset="controlLabel" as="span">{n}</Typography> : null}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </section>
+      ) : null}
+      {p.name === 'guard' ? (
+        <section className="flex flex-col gap-16">
+          <H2 id="hooks">{s.hooks}</H2>
+          <ul className="flex flex-col font-mono text-14">
+            {p.hooks.map((h: string) => (
+              <li key={h} className="border-b border-border-subtle py-8">{h}</li>
+            ))}
+          </ul>
+          <Typography preset="controlLabel" as="p">
+            + {p.oxCount} {s.oxlintRules} (<code>plugins/guard/oxlint-plugins</code>).
+          </Typography>
+        </section>
+      ) : null}
+    </DocsPage>
+  )
+}

@@ -1,6 +1,6 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
-import { buildPluginSidebar, buildToolkitSidebar, prevNext } from '../src/shared/lib/sidebar.js'
+import { buildPluginSidebar, buildToolkitSidebar, prevNext } from '../src/modules/shared/lib/sidebar.js'
 
 const CORE = ['overview', 'get-started', 'guides', 'concepts', 'reference', 'agents']
 const skillByName = {

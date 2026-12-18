@@ -3,7 +3,7 @@ import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
 
 // i18n.ts is TypeScript; read the two object literals instead of importing it.
-const src = readFileSync(new URL('../src/shared/lib/i18n.ts', import.meta.url), 'utf8')
+const src = readFileSync(new URL('../src/modules/shared/lib/i18n.ts', import.meta.url), 'utf8')
 const keysOf = (start, end) => {
   const body = src.slice(src.indexOf(start), src.indexOf(end))
   return [...body.matchAll(/^\s{2}([a-zA-Z0-9]+):/gm)].map((m) => m[1])
