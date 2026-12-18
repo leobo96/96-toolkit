@@ -43,6 +43,14 @@ Dispatcher over four inboxes (support shows as bugs/questions and feature reques
 
 Values: repo vocabulary keys `Error monitoring`, `Support inbox`, `Tracker`, `Tracker key`, `Base branch`, `Release branch`, `Issue language`. Commands in `references/triage-inbox-execution.md`.
 
+## No subagents
+
+The run never spawns subagents (no Agent tool, no workflow, no fan-out). Every collection, investigation, comment and write is done by the session itself, one item after another. Only the pulls (step 1) run in parallel, as background shell commands.
+
+## Deeper checks are default-accepted
+
+Every deeper check that is read-only or runs on a non-prod stage is done by default, in the same run, without asking: customer records read with the read-only AWS profile (identity check first, ids only), catalog lookups by bare ISIN, CloudWatch logs, Sentry replays, a staging proof or Bruno request with the repo's test account. Never put "should I run these checks?" to the person, and never leave one as "Non verificato" for want of consent. Only a write, a prod apply or a missing credential is a stop (`blocked: <exact blocker>`).
+
 ## CLI first
 
 Every read/write goes through a CLI when one covers it; MCP tool is fallback only. Linear through `linear`, support inbox through `intercom`, CI/PRs through `gh`, AWS through `aws`, error monitor through `sentry-cli` or API. Check the CLI is installed before falling back to MCP.

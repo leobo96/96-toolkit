@@ -1016,6 +1016,13 @@
       "path": "plugins/dev-ex/skills/monorepo-health-check/SKILL.md"
     },
     {
+      "name": "receiving-code-review",
+      "description": "Use when receiving code review feedback, before implementing suggestions, especially if feedback seems unclear or technically questionable - requires technical rigor and verification, not performative agreement or blind implementation",
+      "plugin": "dev-ex",
+      "kind": "skill",
+      "path": "plugins/dev-ex/skills/receiving-code-review/SKILL.md"
+    },
+    {
       "name": "resume-e2e-audit",
       "description": "Use when starting or resuming the E2E spec audit project: rebuild state from the artifact votes, logs and branch, apply the votes, then rescore.",
       "plugin": "dev-ex",
@@ -1024,10 +1031,31 @@
     },
     {
       "name": "session-prompt-audit",
-      "description": "Use when auditing session logs for prompts the user always answers the same way, or making the orchestrator ask less: finds options accepted every time, manual approvals, one-word replies and hook denials, proposes silent defaults and applies the approved ones.",
+      "description": "Use when auditing session logs for prompts the user always answers the same way, or making the orchestrator ask less: finds options accepted every time, manual approvals, one-word replies and hook denials, delivers an HTML report with the findings and proposed edits. Applies nothing.",
       "plugin": "dev-ex",
       "kind": "skill",
       "path": "plugins/dev-ex/skills/session-prompt-audit/SKILL.md"
+    },
+    {
+      "name": "using-git-worktrees",
+      "description": "Use when starting feature work that needs isolation from current workspace or before executing implementation plans - ensures an isolated workspace exists via native tools or git worktree fallback",
+      "plugin": "dev-ex",
+      "kind": "skill",
+      "path": "plugins/dev-ex/skills/using-git-worktrees/SKILL.md"
+    },
+    {
+      "name": "verification-before-completion",
+      "description": "Use when about to claim work is complete, fixed, or passing, before committing or creating PRs — requires running verification commands and confirming output before making any success claims; evidence before assertions always",
+      "plugin": "dev-ex",
+      "kind": "skill",
+      "path": "plugins/dev-ex/skills/verification-before-completion/SKILL.md"
+    },
+    {
+      "name": "writing-skills",
+      "description": "Use when creating new skills, editing existing skills, or verifying skills work before deployment",
+      "plugin": "dev-ex",
+      "kind": "skill",
+      "path": "plugins/dev-ex/skills/writing-skills/SKILL.md"
     },
     {
       "name": "add-rule",

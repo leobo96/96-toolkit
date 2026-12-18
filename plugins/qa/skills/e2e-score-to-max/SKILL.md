@@ -1,6 +1,7 @@
 ---
 name: e2e-score-to-max
 description: Use when raising a large Playwright e2e corpus to the top score on the five-criteria rubric, or rescoring it and publishing the audit. Covers checking edits before a test run, what worked, and when agents pay off.
+user-invocable: false
 ---
 
 # E2E score to max (personal)

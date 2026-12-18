@@ -41,4 +41,29 @@ for f in "$SRC"/plugins/*/skills/*/SKILL.md; do
     bad "skill $plugin/$dir has disable-model-invocation: true outside a command"
   fi
 done
+# 4. Every skill must declare user-invocable: false (model-invokable, not user-invokable)
+for f in "$SRC"/plugins/*/skills/*/SKILL.md; do
+  [[ -f "$f" ]] || continue
+  dir="$(basename "$(dirname "$f")")"
+  plugin="$(basename "$(dirname "$(dirname "$(dirname "$f")")")")"
+  in_frontmatter=false
+  found=false
+  while IFS= read -r line; do
+    if [[ "$line" == "---" ]]; then
+      if $in_frontmatter; then
+        break
+      else
+        in_frontmatter=true
+        continue
+      fi
+    fi
+    if $in_frontmatter && [[ "$line" == "user-invocable: false" ]]; then
+      found=true
+      break
+    fi
+  done < "$f"
+  if ! $found; then
+    bad "skill $plugin/$dir missing user-invocable: false"
+  fi
+done
 ok

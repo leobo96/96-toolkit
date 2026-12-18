@@ -42,6 +42,10 @@ Agents (preloaded skills per agent are in each plugin's `agents/` folder): `mana
 | `command-to-skill-alias` | dev-ex | domain | DevEx |
 | `cut-text` | dev-ex | domain | DevEx |
 | `resume-e2e-audit` | dev-ex | domain | DevEx |
+| `receiving-code-review` | dev-ex | domain | DevEx |
+| `using-git-worktrees` | dev-ex | domain | DevEx |
+| `verification-before-completion` | dev-ex | domain | DevEx |
+| `writing-skills` | dev-ex | domain | DevEx |
 | `extract-components` | engineering | domain | eng |
 | `satellite-app-linking` | platform | domain | eng |
 | `ci-failure-fixing` | qa | domain | eng |
