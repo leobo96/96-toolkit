@@ -1,5 +1,6 @@
 import { DocsPage } from './DocsPage'
 import { IndexSection } from '@leobo96/design-system/src/components/IndexSection'
+import { LinkList } from '@leobo96/design-system/src/components/LinkList'
 import { Typography } from '@leobo96/design-system/src/components/Typography'
 import { t, type Lang } from '../../_shared/lib/i18n'
 import { toolkitSidebar } from '../../_shared/lib/model'
@@ -20,16 +21,15 @@ export function ConceptsListWidget({ lang, concepts }: { lang: Lang; concepts: a
     >
       <Typography preset="intro">{s.conceptsLede}</Typography>
       <IndexSection id="concepts" title={s.navConcepts}>
-        <ul>
-          {concepts.map((c: any) => (
-            <li key={c.slug}>
-              <a href={`/${lang}/concepts/${c.slug}/`} className="flex min-h-44 flex-col gap-4 border-b border-border-subtle py-12 text-text-primary no-underline">
-                <Typography preset="entryTitleCompact" as="span">{c.title}</Typography>
-                <Typography preset="intro" as="span">{c.lede}</Typography>
-              </a>
-            </li>
-          ))}
-        </ul>
+        <LinkList
+          items={concepts.map((c: any) => ({
+            href: `/${lang}/concepts/${c.slug}/`,
+            label: c.title,
+            description: c.lede,
+            titleClassName: "font-serif text-entryTitleCompact",
+            descriptionClassName: "text-text-secondary",
+          }))}
+        />
       </IndexSection>
     </DocsPage>
   )

@@ -1,10 +1,20 @@
-import { DocsPage } from '../../docs/widgets/DocsPage'
-import { IndexSection } from '@leobo96/design-system/src/components/IndexSection'
+import { DocsPage, H2 } from '../../docs/widgets/DocsPage'
+import { LinkList } from '@leobo96/design-system/src/components/LinkList'
 import { Typography } from '@leobo96/design-system/src/components/Typography'
 import { t, type Lang } from '../../_shared/lib/i18n'
 import { toolkitSidebar } from '../../_shared/lib/model'
 
-export function AgentsListWidget({ lang, agents }: { lang: Lang; agents: any[] }) {
+export const Route = createFileRoute('/$lang/agents/')({
+  loader: ({ params }) => {
+    if (!isLang(params.lang)) throw notFound()
+    return { lang: params.lang as Lang }
+  },
+  head: () => ({ meta: [{ title: 'Agents — 96 Toolkit*' }] }),
+  component: AgentsIndex,
+})
+
+function AgentsIndex() {
+  const { lang } = Route.useLoaderData()
   const s = t(lang)
   return (
     <DocsPage
@@ -20,23 +30,17 @@ export function AgentsListWidget({ lang, agents }: { lang: Lang; agents: any[] }
     >
       {lang === 'it' ? <Typography preset="controlLabel" as="p">{s.dataInEnglish}</Typography> : null}
       <IndexSection id="agents" title={s.allAgents}>
-        <ul>
-          {agents.map((a: any) => (
-            <li key={a.name}>
-              <a href={`/${lang}/agents/${a.name}/`} className="flex min-h-44 flex-col gap-4 border-b border-border-subtle py-12 text-text-primary no-underline">
-                <span className="shrink-0 break-words">
-                  <Typography preset="entryTitleCompact" as="span">{a.name}</Typography>
-                </span>
-                <span className="flex-1">
-                  <Typography preset="intro" as="span">{a.description}</Typography>
-                </span>
-                <span className="shrink-0">
-                  <Typography preset="controlLabel" as="span">{a.plugin}</Typography>
-                </span>
-              </a>
-            </li>
-          ))}
-        </ul>
+        <LinkList
+          items={agents.map((a: any) => ({
+            href: `/${lang}/agents/${a.name}/`,
+            label: a.name,
+            description: a.description,
+            meta: a.plugin,
+            titleClassName: "font-mono text-14 break-words phone:w-sidebar",
+            descriptionClassName: "text-text-secondary",
+            metaClassName: "font-mono text-13 text-text-secondary",
+          }))}
+        />
       </IndexSection>
     </DocsPage>
   )

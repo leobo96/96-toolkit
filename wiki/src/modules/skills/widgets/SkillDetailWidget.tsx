@@ -1,6 +1,8 @@
 import { DocsPage, H2 } from '../../docs/widgets/DocsPage'
 import { FallbackNote } from '@leobo96/design-system/src/components/FallbackNote'
 import { InstallCommand } from '@leobo96/design-system/src/components/InstallCommand'
+import { LinkList } from '@leobo96/design-system/src/components/LinkList'
+import { DataList } from '@leobo96/design-system/src/components/DataList'
 import { Typography } from '@leobo96/design-system/src/components/Typography'
 import { t, type Lang } from '../../_shared/lib/i18n'
 import { pluginSidebar, installCommand } from '../../_shared/lib/model'
@@ -86,53 +88,43 @@ export function SkillDetailWidget({ lang, skill, html, plugin, s }: { lang: Lang
       )}
       <section className="flex flex-col gap-12">
         <H2 id="inputs">{s.inputsTitle}</H2>
-        <ul className="flex flex-col gap-8">
-          {skill.inputs.map((i: any) => (
-            <li key={i.name} className="flex flex-col">
-              <Typography preset="entryTitleCompact" as="span">{i.name}</Typography>
-              {i.description ? <Typography preset="intro" as="span">{i.description}</Typography> : null}
-            </li>
-          ))}
-        </ul>
+        <DataList
+          items={skill.inputs.map((i: any) => ({
+            label: i.name,
+            value: i.description ?? '',
+          }))}
+        />
       </section>
       <section className="flex flex-col gap-12">
         <H2 id="outputs">{s.outputsTitle}</H2>
-        <ul className="flex flex-col gap-8">
-          {skill.outputs.map((o: any) => (
-            <li key={o.name} className="flex flex-col">
-              <Typography preset="entryTitleCompact" as="span">{o.name}</Typography>
-              {o.description ? <Typography preset="intro" as="span">{o.description}</Typography> : null}
-            </li>
-          ))}
-        </ul>
+        <DataList
+          items={skill.outputs.map((o: any) => ({
+            label: o.name,
+            value: o.description ?? '',
+          }))}
+        />
       </section>
       {related.length ? (
         <section className="flex flex-col gap-12">
           <H2 id="related">{s.relatedTitle}</H2>
-          <ul className="flex flex-col">
-            {related.map((n: string) => (
-              <li key={n}>
-                <a className="flex min-h-44 flex-col justify-center border-b border-border-subtle no-underline" href={`/${lang}/plugins/${skill.plugin}/skills/${n}/`}>
-                  <Typography preset="entryTitleCompact" as="span">{n}</Typography>
-                </a>
-              </li>
-            ))}
-          </ul>
+          <LinkList
+            items={related.map((n: string) => ({
+              href: `/${lang}/plugins/${skill.plugin}/skills/${n}/`,
+              label: n,
+            }))}
+          />
         </section>
       ) : null}
       <section className="flex flex-col gap-12">
         <H2 id="used-by">{s.usedBy}</H2>
         {usedBy.length ? (
-          <ul className="flex flex-wrap gap-x-16">
-            {usedBy.map((a: any) => (
-              <li key={a.name}>
-                <a className="inline-flex min-h-44 items-center justify-between gap-16 border-b border-border-subtle no-underline" href={`/${lang}/agents/${a.name}/`}>
-                  <Typography preset="entryTitleCompact" as="span">{a.name}</Typography>
-                  <Typography preset="controlLabel" as="span">{a.plugin}</Typography>
-                </a>
-              </li>
-            ))}
-          </ul>
+          <LinkList
+            items={usedBy.map((a: any) => ({
+              href: `/${lang}/agents/${a.name}/`,
+              label: a.name,
+              meta: a.plugin,
+            }))}
+          />
         ) : (
           <Typography preset="intro">{s.noAgentPreloads}</Typography>
         )}
