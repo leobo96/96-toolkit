@@ -1,10 +1,11 @@
 import { useRef, type ReactNode } from 'react'
 import { t, type Lang } from '../../lib/i18n'
-import { Breadcrumb, type Crumb } from './Breadcrumb'
-import { OnThisPage, type Heading } from './OnThisPage'
 import { PageFoot } from './PageFoot'
-import { PrevNext } from './PrevNext'
-import { Sidebar, type NavGroup } from './Sidebar'
+import { hrefFor, labelOf, type NavGroup, type NavItem } from './Sidebar'
+import { Breadcrumb, type Crumb } from '@leobo96/design-system/src/components/Breadcrumb/Breadcrumb'
+import { OnThisPage, type Heading } from '@leobo96/design-system/src/components/OnThisPage/OnThisPage'
+import { PrevNext } from '@leobo96/design-system/src/components/PrevNext/PrevNext'
+import { Sidebar } from '@leobo96/design-system/src/components/Sidebar/Sidebar'
 import { Chip } from '@leobo96/design-system/src/components/Chip'
 import { Typography } from '@leobo96/design-system/src/components/Typography'
 // @ts-ignore plain-JS module shared with the Node tests
@@ -35,15 +36,34 @@ type Props = {
   children: ReactNode
 }
 
+const GROUP_LABEL: Record<string, keyof ReturnType<typeof t>> = {
+  overview: 'groupOverview',
+  'get-started': 'groupGetStarted',
+  guides: 'groupGuides',
+  concepts: 'groupConcepts',
+  reference: 'groupReference',
+  agents: 'groupAgents',
+  toolkit: 'groupToolkit',
+  resources: 'groupResources',
+}
+
 export function DocsPage(p: Props) {
   const s = t(p.lang)
+  const groups = p.sidebar.groups.map((g) => ({
+    id: g.id,
+    title: s[GROUP_LABEL[g.id]] as string,
+    items: g.items.map((i) => ({ label: labelOf(p.lang, i), href: hrefFor(p.lang, i.href), mono: i.mono })),
+  }))
+  const current = hrefFor(p.lang, p.href)
+  const link = (i: NavItem | null) => (i ? { label: labelOf(p.lang, i), href: hrefFor(p.lang, i.href), mono: i.mono } : null)
+  const crumbs = p.crumbs.map((c) => ({ ...c, href: c.href ? hrefFor(p.lang, c.href) : undefined }))
   const drawer = useRef<HTMLDialogElement>(null)
   const { prev, next } = prevNext(p.sidebar.groups, p.href)
   return (
     <div className="mx-auto flex w-full max-w-page gap-32 px-16">
       <aside className="hidden w-sidebar shrink-0 wide:block">
         <div className="sticky top-header max-h-screen overflow-y-auto py-24">
-          <Sidebar lang={p.lang} groups={p.sidebar.groups} current={p.href} />
+          <Sidebar label={s.sections} groups={groups} current={current} />
         </div>
       </aside>
       <div className="flex min-w-0 flex-1 flex-col gap-24 py-24">
@@ -71,9 +91,9 @@ export function DocsPage(p: Props) {
           >
             {s.closeSections}
           </button>
-          <Sidebar lang={p.lang} groups={p.sidebar.groups} current={p.href} />
+          <Sidebar label={s.sections} groups={groups} current={current} />
         </dialog>
-        <Breadcrumb lang={p.lang} crumbs={p.crumbs} />
+        <Breadcrumb label={s.breadcrumb} crumbs={crumbs} />
         <header className="flex flex-col gap-12">
           <p className="where">{p.where.map(([k, v]) => `${k}: ${v}`).join(' · ')}</p>
           <span className={`flex items-center gap-8`}>
@@ -83,12 +103,20 @@ export function DocsPage(p: Props) {
             {p.title}
           </Typography>
         </header>
-        <OnThisPage lang={p.lang} headings={p.headings} variant="dropdown" />
+        <div className="wide:hidden">
+          <OnThisPage label={s.onThisPage} headings={p.headings} variant="dropdown" />
+        </div>
         <article className="flex min-w-0 flex-col gap-32">{p.children}</article>
         <PageFoot lang={p.lang} updated={p.updated} edit={p.edit} tracked={p.tracked} />
-        <PrevNext lang={p.lang} prev={prev} next={next} />
+        <PrevNext label={`${s.previous} / ${s.next}`} previousText={s.previous} nextText={s.next} prev={link(prev)} next={link(next)} />
       </div>
-      <OnThisPage lang={p.lang} headings={p.headings} variant="rail" />
+      {p.headings.length > 1 ? (
+        <div className="hidden w-toc shrink-0 wide:block">
+          <div className="sticky top-header py-24">
+            <OnThisPage label={s.onThisPage} headings={p.headings} variant="rail" />
+          </div>
+        </div>
+      ) : null}
     </div>
   )
 }
