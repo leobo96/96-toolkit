@@ -131,7 +131,9 @@ th{text-align:left;color:var(--ink-tertiary);@t-label-sm@;padding:10px 16px;bord
 td{padding:8px 16px;border-bottom:1px solid var(--line);vertical-align:top}
 tr:last-child td{border-bottom:0}
 td.id{white-space:nowrap}
-tr.grp th{background:var(--inset);color:var(--ink-secondary);border-bottom:1px solid var(--line)}
+.tog{cursor:pointer}.tog::before,tr.grp th::before{content:"\\25BE";font-size:12px;margin-right:8px;color:var(--ink-tertiary);font-weight:400}
+.tog[aria-expanded=false]::before,tr.grp th[aria-expanded=false]::before{content:"\\25B8"}
+tr[hidden]{display:none}tr.grp th{cursor:pointer;background:var(--inset);color:var(--ink-secondary);border-bottom:1px solid var(--line)}
 .tag{display:inline-block;border:1px solid var(--line-strong);border-radius:@r-badge@;padding:0 6px;margin:0 4px 2px 0;background:var(--paper);color:var(--ink-secondary);@t-tag@;white-space:nowrap}
 .tag.info{background:var(--info-tint);border-color:transparent;color:var(--accent-ink)}
 .tag.warn{background:var(--warning-tint);border-color:transparent;color:var(--warning)}
@@ -172,7 +174,7 @@ pre#answers[hidden]{display:none}
 .empty{color:var(--ink-tertiary);padding:24px 0}
 .foot{color:var(--ink-tertiary);@t-caption@}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
-@media print{body{background:#fff;color:#000}.tabs,.rail,.actions,#answers,.subtabs,form{display:none!important}.view[hidden]{display:grid!important}.view+.view{break-before:page}.card,tr{break-inside:avoid}}
+@media print{.sbody[hidden]{display:block!important}tr[hidden]{display:table-row!important}body{background:#fff;color:#000}.tabs,.rail,.actions,#answers,.subtabs,form{display:none!important}.view[hidden]{display:grid!important}.view+.view{break-before:page}.card,tr{break-inside:avoid}}
 """
 
 JS = """
@@ -197,6 +199,16 @@ JS = """
     });
   }
   window.addEventListener('hashchange',show);show();
+  function fold(el,open){
+    el.setAttribute('aria-expanded',open?'true':'false');
+    if(el.classList.contains('tog')){el.nextElementSibling.hidden=!open;return;}
+    var tr=el.parentNode.nextElementSibling;
+    while(tr&&!tr.classList.contains('grp')){tr.hidden=!open;tr=tr.nextElementSibling;}
+  }
+  document.querySelectorAll('.tog,tr.grp th').forEach(function(el){
+    el.addEventListener('click',function(){fold(el,el.getAttribute('aria-expanded')!=='true');});
+    el.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();fold(el,el.getAttribute('aria-expanded')!=='true');}});
+  });
   var cards=Array.prototype.slice.call(document.querySelectorAll('.dec'));
   function paint(){
     var open=0,done=0;
@@ -396,7 +408,7 @@ def rows_html(rows, section):
     for row in rows:
         group = row.get("group")
         if group and group != current:
-            out.append(f'<tr class="grp"><th colspan="5">{esc(group)}</th></tr>')
+            out.append(f'<tr class="grp"><th colspan="5" role="button" tabindex="0" aria-expanded="true">{esc(group)}</th></tr>')
         current = group or current
         out.append(row_html(row, section))
     return "".join(out)
@@ -411,7 +423,7 @@ def section_id(index, section):
 
 
 def section_html(section, index):
-    out = [f'<section id="{section_id(index, section)}"><h2><span class="n">{index + 1}</span>{esc(section.get("heading"))}</h2>']
+    out = [f'<section id="{section_id(index, section)}"><h2 class="tog" role="button" tabindex="0" aria-expanded="true"><span class="n">{index + 1}</span>{esc(section.get("heading"))}</h2><div class="sbody">']
     if section.get("note"):
         out.append(f'<p class="note" style="margin-top:8px">{esc(section["note"])}</p>')
     rows = section.get("rows", [])
@@ -419,7 +431,7 @@ def section_html(section, index):
         out.append('<div class="card scroll" style="margin-top:16px"><table><thead><tr>'
                    f'<th>{L["issue"]}</th><th>{L["title"]}</th><th>{L["status"]}</th><th>{L["basis"]}</th><th>{L["next"]}</th></tr></thead><tbody>'
                    + rows_html(rows, section) + "</tbody></table></div>")
-    out.append("</section>")
+    out.append("</div></section>")
     return "".join(out)
 
 
