@@ -5,6 +5,7 @@ import { OnThisPage, type Heading } from './OnThisPage'
 import { PageFoot } from './PageFoot'
 import { PrevNext } from './PrevNext'
 import { Sidebar, type NavGroup } from './Sidebar'
+import { Chip } from '@leobo96/design-system/src/components/Chip'
 // @ts-ignore plain-JS module shared with the Node tests
 import { prevNext } from '../../lib/sidebar.js'
 
@@ -74,9 +75,9 @@ export function DocsPage(p: Props) {
         <Breadcrumb lang={p.lang} crumbs={p.crumbs} />
         <header className="flex flex-col gap-12">
           <p className="where">{p.where.map(([k, v]) => `${k}: ${v}`).join(' · ')}</p>
-          <div>
-            <span className={`chip ${p.guide ? 'chip-guide' : ''}`}>{p.type}</span>
-          </div>
+          <span className={`flex items-center gap-8`}>
+            <Chip variant={p.guide ? 'guide' : 'default'}>{p.type}</Chip>
+          </span>
           <h1 id="page-title" tabIndex={-1} className={`text-sectionHeading outline-none ${p.mono ? 'font-mono break-words' : 'font-serif'}`}>
             {p.title}
           </h1>

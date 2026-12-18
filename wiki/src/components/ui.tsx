@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { basePath } from '../lib/data'
 import { t, type Lang } from '../lib/i18n'
+import { Button } from '@leobo96/design-system/src/components/Button'
 
 export function Ast() {
   return <span className="text-vivid-once">*</span>
@@ -13,10 +14,9 @@ export function Install({ command, lang }: { command: string; lang: Lang }) {
     <div className="flex items-center gap-12 overflow-x-auto border border-border-subtle bg-surface-card px-16 py-12">
       <span className="font-mono text-text-secondary" aria-hidden="true">$</span>
       <code className="font-mono text-14 whitespace-nowrap text-text-primary">{command}</code>
-      <button
-        type="button"
+      <Button
         aria-live="polite"
-        className="ml-auto min-h-44 shrink-0 rounded-2 border border-border-subtle px-12 font-mono text-13 text-text-primary"
+        className="ml-auto shrink-0"
         onClick={async () => {
           try {
             await navigator.clipboard.writeText(command)
@@ -26,7 +26,7 @@ export function Install({ command, lang }: { command: string; lang: Lang }) {
         }}
       >
         {copied ? s.copied : s.copy}
-      </button>
+      </Button>
     </div>
   )
 }
