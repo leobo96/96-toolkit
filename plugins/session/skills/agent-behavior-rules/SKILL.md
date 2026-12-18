@@ -79,3 +79,6 @@ Request conduct (proactivity, stated requirements, decisions, ambiguity, defects
 - **Security-audit-skill-derived rules:** cloudflare/security-audit-skill iron laws — `references/security-audit-skill-derived-rules.md`.
 - **Hallmark-derived rules:** Nutlope/hallmark UI floor — `references/hallmark-derived-rules.md`.
 - **i-have-adhd-derived rules:** ayghri/i-have-adhd output shaping — `references/i-have-adhd-derived-rules.md`.
+- **Taste-skill-derived rules:** Leonxlnx/taste-skill frontend design — `references/taste-skill-derived-rules.md`.
+- **Marketingskills-derived rules:** coreyhaines31/marketingskills experimentation — `references/marketingskills-derived-rules.md`.
+- **Emil Kowalski skills-derived rules:** emilkowalski/skills animation performance — `references/emilkowalski-derived-rules.md`.

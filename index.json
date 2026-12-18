@@ -2192,6 +2192,13 @@
       "path": "plugins/visual/skills/design-md-model/SKILL.md"
     },
     {
+      "name": "diagram-design",
+      "description": "Use when creating branded architecture, flowcharts, sequence diagrams, state machines, data models, timelines, and other visual diagrams as self-contained HTML/SVG artifacts with an editorial design system.",
+      "plugin": "visual",
+      "kind": "skill",
+      "path": "plugins/visual/skills/diagram-design/SKILL.md"
+    },
+    {
       "name": "foundations-rules",
       "description": "Use when designing or auditing how a surface looks - hierarchy, spacing, icons, shadows and borders, nested radii, dark-mode depth, finishing details - or when a screen or page looks off and needs a visual audit. The foundations shared by UI, web and slide design.",
       "plugin": "visual",
