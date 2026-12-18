@@ -1,11 +1,7 @@
 import { createFileRoute, notFound } from '@tanstack/react-router'
-import { Ast, FallbackNote, Install, PluginRow } from '../../shared/ui/ui'
-import { Typography } from '@leobo96/design-system/src/components/Typography'
-import { hrefFor } from '../../features/docs/components/Sidebar'
+import { HomeWidget } from '../../widgets/home/HomeWidget'
 import { data, pluginByName } from '../../shared/data/data'
-import { curated } from '../../shared/lib/curated'
-import { isLang, t, type Lang } from '../../shared/lib/i18n'
-import { MARKETPLACE_COMMAND, installCommand } from '../../shared/lib/model'
+import { isLang, type Lang } from '../../shared/lib/i18n'
 
 export const Route = createFileRoute('/$lang/')({
   loader: ({ params }) => {
@@ -13,80 +9,8 @@ export const Route = createFileRoute('/$lang/')({
     return { lang: params.lang as Lang }
   },
   head: () => ({ meta: [{ title: '96 Toolkit* — wiki' }] }),
-  component: Home,
+  component: () => {
+    const { lang } = Route.useLoaderData()
+    return <HomeWidget lang={lang} data={data} pluginByName={pluginByName} />
+  },
 })
-
-function Home() {
-  const { lang } = Route.useLoaderData()
-  const s = t(lang)
-  const paths: Array<[string, string, string]> = [
-    [s.start, s.pathStart, 'start/'],
-    [s.browseByJob, '', '#jobs'],
-    [s.navPlugins, s.pathPlugins, 'plugins/'],
-  ]
-  return (
-    <div className="mx-auto flex max-w-page flex-col gap-48 px-16 py-48">
-      <header className="flex max-w-measure flex-col gap-16">
-        <Typography preset="sectionHeading" as="h1" id="page-title" tabIndex={-1}>
-          96 Toolkit<Ast />
-        </Typography>
-        <Typography preset="intro">{s.lede}</Typography>
-        <Typography preset="intro">{s.sublede}</Typography>
-        <Install lang={lang} command={`${MARKETPLACE_COMMAND} && ${installCommand('qa')}`} />
-        <FallbackNote lang={lang} />
-      </header>
-      <section aria-labelledby="start-here" className="flex flex-col gap-16 scroll-mt-header">
-        <Typography preset="metaLabel" as="h2" id="start-here">{s.homeStartHere}</Typography>
-        <ul className="grid grid-cols-thirds gap-16">
-          {paths.map(([title, sub, href]) => (
-            <li key={href}>
-              <a
-                href={href.startsWith('#') ? href : hrefFor(lang, href)}
-                className="flex min-h-44 flex-col gap-4 border border-border-subtle bg-surface-card p-16 text-text-primary no-underline"
-              >
-                <Typography preset="entryTitleCompact" as="span">{title}</Typography>
-                {sub ? <Typography preset="intro" as="span">{sub}</Typography> : null}
-              </a>
-            </li>
-          ))}
-        </ul>
-      </section>
-      <section id="jobs" aria-labelledby="jobs-title" className="flex max-w-measure flex-col gap-16 scroll-mt-header">
-        <Typography preset="metaLabel" as="h2" id="jobs-title">{s.browseByJob}</Typography>
-        <ul className="flex flex-col">
-          {data.jobs.map(([label, plugin, skill]: [string, string, string | null]) => (
-            <li key={label}>
-              <a
-                href={hrefFor(lang, skill ? `plugins/${plugin}/skills/${skill}/` : `plugins/${plugin}/`)}
-                className="flex min-h-44 items-baseline justify-between gap-16 border-b border-border-subtle py-12 text-text-primary no-underline"
-              >
-                <span>{curated(lang, label, label)}</span>
-                <span className="shrink-0">
-                  <Typography preset="controlLabel" as="span">
-                    {skill ? plugin : `${plugin} · ${s.noGuideYet}`}
-                  </Typography>
-                </span>
-              </a>
-            </li>
-          ))}
-        </ul>
-      </section>
-      <section id="by-purpose" aria-labelledby="by-purpose-title" className="flex flex-col gap-24">
-        <Typography preset="metaLabel" as="h2" id="by-purpose-title">{s.pluginsByPurpose}</Typography>
-        {data.groups.map((g: any) => (
-          <div key={g.id} className="flex flex-col gap-8">
-            <Typography preset="entryTitleCompact" as="h3">{curated(lang, g.id, g.title)}</Typography>
-            <ul>
-              {g.plugins.map((name: string) => (
-                <PluginRow key={name} lang={lang} plugin={pluginByName[name]} />
-              ))}
-            </ul>
-          </div>
-        ))}
-        <Typography preset="intro" as="p">{s.ownerLine}</Typography>
-        {lang === 'it' ? <Typography preset="intro" as="p">{s.dataInEnglish}</Typography> : null}
-        <Typography preset="intro" as="p">{s.history}</Typography>
-      </section>
-    </div>
-  )
-}

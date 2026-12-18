@@ -1,6 +1,6 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
-import { sectionOf, startHereFor, typeOf } from '../src/lib/sections.js'
+import { sectionOf, startHereFor, typeOf } from '../src/shared/lib/sections.js'
 
 test('use-case skills are guides, the rest reference', () => {
   assert.equal(sectionOf('use-case-bugfix'), 'guides')

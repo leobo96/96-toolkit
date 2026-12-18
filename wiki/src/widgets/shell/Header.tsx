@@ -1,13 +1,21 @@
 import { Link } from '@tanstack/react-router'
-import { basePath } from '../../shared/data/data'
-import { t, type Lang } from '../../shared/lib/i18n'
-import { Ast } from '../../shared/ui/ui'
+import { basePath } from '../../../shared/data/data'
+import { t, type Lang } from '../../../shared/lib/i18n'
+import { Ast } from '../../../shared/ui/ui'
 import { OPEN_EVENT } from './Palette'
-import { applyChoice } from './ThemeSelect'
 import { ThemeToggle } from '@leobo96/design-system/src/components/ThemeToggle'
 import { useEffect, useState } from 'react'
 
 export type Theme = 'light' | 'dark'
+
+// The shared theme's dark: variant follows [data-theme="dark"] only, so Auto is
+// resolved here (and in the early script in __root.tsx) from the OS preference.
+function applyChoice(choice: 'light' | 'dark' | 'auto') {
+  const dark = window.matchMedia('(prefers-color-scheme: dark)').matches
+  document.documentElement.dataset.theme = choice === 'auto' ? (dark ? 'dark' : 'light') : choice
+}
+
+const KEY = 'wiki-theme'
 
 const NAV = [
   ['start', 'navStart'],
@@ -47,7 +55,7 @@ export function Header({ lang, seg }: { lang: Lang; seg: string[] }) {
   const [theme, setTheme] = useState<Theme>('light')
   useEffect(() => {
     try {
-      const v = localStorage.getItem('wiki-theme')
+      const v = localStorage.getItem(KEY)
       if (v === 'light' || v === 'dark') setTheme(v)
     } catch {}
     applyChoice(theme)
@@ -58,7 +66,7 @@ export function Header({ lang, seg }: { lang: Lang; seg: string[] }) {
     <header className="h-header sticky top-0 z-40 flex items-center gap-24 border-b border-border-subtle bg-surface-page px-16">
       <Link
         to="/$lang"
-        params={{ lang }}
+        params={lang}
         aria-label="96 Toolkit — wiki home"
         className="font-serif text-24 font-semibold tracking-neg-5 text-text-primary no-underline"
       >

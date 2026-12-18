@@ -2,7 +2,6 @@ import { useState } from 'react'
 import { basePath } from '../data/data'
 import { t, type Lang } from '../lib/i18n'
 import { Button } from '@leobo96/design-system/src/components/Button'
-import { LinkRow } from '@leobo96/design-system/src/components/LinkRow'
 import { Typography } from '@leobo96/design-system/src/components/Typography'
 
 export function Ast() {
@@ -32,39 +31,6 @@ export function Install({ command, lang }: { command: string; lang: Lang }) {
         {copied ? s.copied : s.copy}
       </Button>
     </div>
-  )
-}
-
-export function PluginRow({ lang, plugin }: { lang: Lang; plugin: any }) {
-  const s = t(lang)
-  return (
-    <li>
-      <LinkRow
-        href={`${basePath()}/${lang}/plugins/${plugin.name}/`}
-        title={plugin.displayName}
-        description={plugin.description}
-        meta={plugin.ownerOnly ? `owner · ${s.listedNotOffered}` : `${plugin.skillCount} ${s.skillsCount}`}
-        titleClassName="font-serif text-entryTitleCompact phone:w-sidebar"
-        descriptionClassName="text-text-secondary"
-        metaClassName="font-mono text-13 text-text-secondary"
-      />
-    </li>
-  )
-}
-
-export function SkillRow({ lang, skill }: { lang: Lang; skill: any }) {
-  return (
-    <li>
-      <LinkRow
-        href={`${basePath()}/${lang}/plugins/${skill.plugin}/skills/${skill.name}/`}
-        title={skill.name}
-        description={skill.description}
-        meta={skill.plugin}
-        titleClassName="font-mono text-14 break-words phone:w-sidebar"
-        descriptionClassName="text-text-secondary"
-        metaClassName="font-mono text-13 text-text-secondary"
-      />
-    </li>
   )
 }
 
