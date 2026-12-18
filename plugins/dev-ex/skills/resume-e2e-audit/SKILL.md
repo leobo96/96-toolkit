@@ -68,6 +68,8 @@ Placement follows `references/grouping-rules.md`. Owner rule (18 Dec 2026, super
 
 ## Lessons from the 18 Dec rounds
 
+- **Critical is high.** A test in a `.t0` file or tagged `@critical` is scored high automatically (owner rule, 18 Dec); it stays in core.
+- **Loop-generated tests share one source node.** A `for` loop that makes several tests (per plan, per viewport) cannot be split by title, so the node goes with its majority grade; split the loop by hand if one variant must move.
 - **Edge flag is a keyword guess.** Hand-check titles before moving anything; the owner caught 428 high-edge tests sitting in core.
 - **Reaudit reuses grades.** Rescore only the ungraded or doubtful tests, by hand when the owner says no agents. One subagent is allowed for a staging diagnosis; it proposes 2 fix options and writes no code before the owner picks.
 - **Staging reds:** baseline the pre-regroup commit before blaming the regroup. Run 8 workers first, then re-run reds at 2 workers one file at a time, suspects twice at 1 worker (one pass = flake). Fixes for tests that exist only in the regroup layout go on the regroup PR.
