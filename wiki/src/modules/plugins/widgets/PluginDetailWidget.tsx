@@ -1,5 +1,5 @@
 import { DocsPage, H2 } from '../../_shared/ui/docs/DocsPage'
-import { GroupedLinkList } from '../../_shared/ui/GroupedLinkList'
+import { GroupedLinkList } from '@leobo96/design-system/src/components/GroupedLinkList'
 import { InstallCommand } from '@leobo96/design-system/src/components/InstallCommand'
 import { FallbackNote } from '@leobo96/design-system/src/components/FallbackNote'
 import { Typography } from '@leobo96/design-system/src/components/Typography'

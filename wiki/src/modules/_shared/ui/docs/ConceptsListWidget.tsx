@@ -1,6 +1,7 @@
 import { DocsPage } from './DocsPage'
-import { GroupedLinkList } from '../GroupedLinkList'
+import { GroupedLinkList } from '@leobo96/design-system/src/components/GroupedLinkList'
 import { Typography } from '@leobo96/design-system/src/components/Typography'
+import { basePath } from '../../data/data'
 import { t, type Lang } from '../../lib/i18n'
 import { toolkitSidebar } from '../../lib/model'
 

@@ -1,17 +1,8 @@
-import { DocsPage, H2 } from '../../_shared/ui/docs/DocsPage'
-import { GroupedLinkList } from '../../_shared/ui/GroupedLinkList'
+import { DocsPage } from '../../_shared/ui/docs/DocsPage'
+import { GroupedLinkList } from '@leobo96/design-system/src/components/GroupedLinkList'
 import { Typography } from '@leobo96/design-system/src/components/Typography'
 import { t, type Lang } from '../../_shared/lib/i18n'
 import { toolkitSidebar } from '../../_shared/lib/model'
-
-export const Route = createFileRoute('/$lang/agents/')({
-  loader: ({ params }) => {
-    if (!isLang(params.lang)) throw notFound()
-    return { lang: params.lang as Lang }
-  },
-  head: () => ({ meta: [{ title: 'Agents — 96 Toolkit*' }] }),
-  component: AgentsIndex,
-})
 
 function AgentsIndex() {
   const { lang } = Route.useLoaderData()

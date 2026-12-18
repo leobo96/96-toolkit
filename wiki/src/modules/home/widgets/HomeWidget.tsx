@@ -1,5 +1,5 @@
 import { Ast } from '../../_shared/ui/ui'
-import { GroupedLinkList } from '../../_shared/ui/GroupedLinkList'
+import { GroupedLinkList } from '@leobo96/design-system/src/components/GroupedLinkList'
 import { Typography } from '@leobo96/design-system/src/components/Typography'
 import { InstallCommand } from '@leobo96/design-system/src/components/InstallCommand'
 import { FallbackNote } from '@leobo96/design-system/src/components/FallbackNote'
