@@ -19,9 +19,9 @@ const pages: string[] = existsSync(pagesFile)
   ? JSON.parse(readFileSync(pagesFile, 'utf8'))
   : ['/']
 
-// Routes live in src/modules/<slice>/routes, outside the default src/routes
+// Routes live in src/routes/<slice>, outside the default src/routes
 // scan, so they are mapped explicitly (paths are relative to src/routes).
-const m = (slice: string, file: string) => `../modules/${slice}/routes/${file}.tsx`
+const m = (slice: string, file: string) => `../routes/${slice}/${file}.tsx`
 const routes = rootRoute('__root.tsx', [
   index('index.tsx'),
   route('/$lang', [

@@ -1,7 +1,7 @@
 import { createFileRoute, notFound } from '@tanstack/react-router'
-import { SkillsListWidget } from '../widgets/SkillsListWidget'
-import { data } from '../../_shared/data/data'
-import { isLang, type Lang } from '../../_shared/lib/i18n'
+import { SkillsListWidget } from '../../modules/skills/widgets/SkillsListWidget'
+import { data } from '../../modules/_shared/data/data'
+import { isLang, type Lang } from '../../modules/_shared/lib/i18n'
 
 export const Route = createFileRoute('/$lang/skills/')({
   loader: ({ params }) => {

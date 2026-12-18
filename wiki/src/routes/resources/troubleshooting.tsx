@@ -1,7 +1,7 @@
 import { createFileRoute, notFound } from '@tanstack/react-router'
-import { TroubleshootingWidget } from '../widgets/TroubleshootingWidget'
-import { data, loadBody } from '../../_shared/data/data'
-import { isLang, t, type Lang } from '../../_shared/lib/i18n'
+import { TroubleshootingWidget } from '../../modules/resources/widgets/TroubleshootingWidget'
+import { data, loadBody } from '../../modules/_shared/data/data'
+import { isLang, t, type Lang } from '../../modules/_shared/lib/i18n'
 
 export const Route = createFileRoute('/$lang/resources/troubleshooting')({
   loader: async ({ params }) => {

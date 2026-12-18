@@ -1,7 +1,7 @@
 import { createFileRoute, notFound } from '@tanstack/react-router'
-import { ConceptsListWidget } from '../widgets/ConceptsListWidget'
-import { concepts } from '../../_shared/data/data'
-import { isLang, type Lang } from '../../_shared/lib/i18n'
+import { ConceptsListWidget } from '../../modules/docs/widgets/ConceptsListWidget'
+import { concepts } from '../../modules/_shared/data/data'
+import { isLang, type Lang } from '../../modules/_shared/lib/i18n'
 
 export const Route = createFileRoute('/$lang/concepts/')({
   loader: ({ params }) => {

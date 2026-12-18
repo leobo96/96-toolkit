@@ -1,7 +1,7 @@
 import { createFileRoute, notFound } from '@tanstack/react-router'
-import { FaqWidget } from '../widgets/FaqWidget'
-import { data, loadBody } from '../../_shared/data/data'
-import { isLang, t, type Lang } from '../../_shared/lib/i18n'
+import { FaqWidget } from '../../modules/resources/widgets/FaqWidget'
+import { data, loadBody } from '../../modules/_shared/data/data'
+import { isLang, t, type Lang } from '../../modules/_shared/lib/i18n'
 
 export const Route = createFileRoute('/$lang/resources/faq')({
   loader: async ({ params }) => {

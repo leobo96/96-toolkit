@@ -1,7 +1,7 @@
 import { createFileRoute, notFound } from '@tanstack/react-router'
-import { PluginsListWidget } from '../widgets/PluginsListWidget'
-import { data, pluginByName } from '../../_shared/data/data'
-import { isLang, type Lang } from '../../_shared/lib/i18n'
+import { PluginsListWidget } from '../../modules/plugins/widgets/PluginsListWidget'
+import { data, pluginByName } from '../../modules/_shared/data/data'
+import { isLang, type Lang } from '../../modules/_shared/lib/i18n'
 
 export const Route = createFileRoute('/$lang/plugins/')({
   loader: ({ params }) => {

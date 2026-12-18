@@ -1,6 +1,6 @@
 # Hono routes
 
-- **Routers live in the serving app** (`apps/<app>/routes/<context>.routes.ts`), not in the module. The module exposes methods and stays HTTP-free. Cross-domain middlewares live in a shared `middlewares/` folder.
+- **Routes are an application concern.** Route definitions, mounts and HTTP wiring live in `apps/<app>/routes/<context>.routes.ts` — never in a module. If a module defines a route, extract it into the routes folder; the module exposes methods and stays HTTP-free. Cross-domain middlewares live in a shared `middlewares/` folder.
 - **Authorization is a route concern.** Scope the permission middleware by path:
 ```ts
 router.use("/x", requirePermission("x.read"));

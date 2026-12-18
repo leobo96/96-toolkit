@@ -1,8 +1,8 @@
 import { createFileRoute, notFound } from '@tanstack/react-router'
-import { ChangelogWidget } from '../widgets/ChangelogWidget'
-import { loadBody } from '../../_shared/data/data'
-import { slugify } from '../../_shared/lib/headings'
-import { isLang, t, type Lang } from '../../_shared/lib/i18n'
+import { ChangelogWidget } from '../../modules/resources/widgets/ChangelogWidget'
+import { loadBody } from '../../modules/_shared/data/data'
+import { slugify } from '../../modules/_shared/lib/headings'
+import { isLang, t, type Lang } from '../../modules/_shared/lib/i18n'
 
 export const Route = createFileRoute('/$lang/resources/changelog')({
   loader: async ({ params }) => {

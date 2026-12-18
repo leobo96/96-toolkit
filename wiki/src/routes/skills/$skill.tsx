@@ -1,6 +1,6 @@
 import { createFileRoute, notFound } from '@tanstack/react-router'
-import { basePath, skillByName } from '../../_shared/data/data'
-import { isLang, t, type Lang } from '../../_shared/lib/i18n'
+import { basePath, skillByName } from '../../modules/_shared/data/data'
+import { isLang, t, type Lang } from '../../modules/_shared/lib/i18n'
 
 // Flat alias /<lang>/skills/<skill>/ -> canonical nested
 // /<lang>/plugins/<plugin>/skills/<skill>/ (ownership stays visible in the canonical URL). Static redirect page: GitHub

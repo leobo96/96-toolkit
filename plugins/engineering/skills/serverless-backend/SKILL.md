@@ -48,7 +48,7 @@ Details in `references/`; read the one matching the file you touch.
 - **Factories take collaborators, not static config** (`ddd-cqrs-backend` → `di-and-module-interfaces.md`).
 
 ## Hono routes (`references/hono-routes.md`)
-- **Routers live in the app that serves them**, not in the domain module. The module is HTTP-free; the router is thin glue.
+- **Routes are an application concern** (`apps/<app>/routes/<context>.routes.ts`), not a domain-module concern. If a module defines a route, extract it into the routes folder; the module stays HTTP-free and the router is thin glue.
 - **Ownership is checked on the loaded record, not only by the route middleware** (`security-rules`).
 - **Authorization is a route concern**: gate with a permission middleware scoped by path (`.use("/x", ...)` + `.use("/x/*", ...)`), never a bare `.use(...)`. Commands and queries never decide access.
 - **Instantiate handlers per request**, no singletons.
