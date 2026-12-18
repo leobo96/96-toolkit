@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { t, type Lang } from '../../lib/i18n'
+import { t, type Lang } from '../../shared/lib/i18n'
 
 type Choice = 'light' | 'dark' | 'auto'
 const KEY = 'wiki-theme'

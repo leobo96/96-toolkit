@@ -1,10 +1,11 @@
 import { createFileRoute, notFound } from '@tanstack/react-router'
-import { DocsPage } from '../../../components/docs/DocsPage'
-import { FallbackNote } from '../../../components/ui'
-import { loadBody } from '../../../lib/data'
-import { slugify } from '../../../lib/headings'
-import { isLang, t, type Lang } from '../../../lib/i18n'
-import { toolkitSidebar } from '../../../lib/model'
+import { DocsPage } from '../../../features/docs/components/DocsPage'
+import { FallbackNote } from '../../../shared/ui/ui'
+import { Typography } from '@leobo96/design-system/src/components/Typography'
+import { loadBody } from '../../../shared/data/data'
+import { slugify } from '../../../shared/lib/headings'
+import { isLang, t, type Lang } from '../../../shared/lib/i18n'
+import { toolkitSidebar } from '../../../shared/lib/model'
 
 export const Route = createFileRoute('/$lang/resources/changelog')({
   loader: async ({ params }) => {
@@ -36,7 +37,9 @@ function Page() {
       <FallbackNote lang={lang} />
       {entries.map((e) => (
         <section key={e.id} className="flex flex-col gap-12">
-          <h2 id={e.id} className="scroll-mt-header font-serif text-entryTitleCompact">{e.title}</h2>
+          <Typography preset="entryTitleCompact" as="h2" id={e.id}>
+            {e.title}
+          </Typography>
           <div className="prose-doc" dangerouslySetInnerHTML={{ __html: e.html }} />
         </section>
       ))}

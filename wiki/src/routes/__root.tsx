@@ -11,9 +11,9 @@ import { useEffect, useRef } from 'react'
 import { Header } from '../components/shell/Header'
 import { Palette } from '../components/shell/Palette'
 import { SkipLink } from '@leobo96/design-system/src/components/SkipLink'
-import { Ast } from '../components/ui'
-import { basePath } from '../lib/data'
-import { isLang, t, type Lang } from '../lib/i18n'
+import { Ast } from '../shared/ui/ui'
+import { basePath } from '../shared/data/data'
+import { isLang, t, type Lang } from '../shared/lib/i18n'
 import '../styles.css'
 
 // Old public wiki URLs are hash-based (/en/#/skills/leo-....md): the

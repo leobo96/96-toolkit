@@ -1,10 +1,11 @@
 import { createFileRoute, notFound } from '@tanstack/react-router'
-import { DocsPage, H2 } from '../../../../../components/docs/DocsPage'
-import { hrefFor } from '../../../../../components/docs/Sidebar'
-import { FallbackNote, Install } from '../../../../../components/ui'
-import { agents, loadBody, pluginByName, skillByName } from '../../../../../lib/data'
-import { isLang, t, type Lang } from '../../../../../lib/i18n'
-import { installCommand, pluginSidebar } from '../../../../../lib/model'
+import { DocsPage, H2 } from '../../../../../features/docs/components/DocsPage'
+import { hrefFor } from '../../../../../features/docs/components/Sidebar'
+import { Typography } from '@leobo96/design-system/src/components/Typography'
+import { FallbackNote, Install } from '../../../../../shared/ui/ui'
+import { agents, loadBody, pluginByName, skillByName } from '../../../../../shared/data/data'
+import { isLang, t, type Lang } from '../../../../../shared/lib/i18n'
+import { installCommand, pluginSidebar } from '../../../../../shared/lib/model'
 
 export const Route = createFileRoute('/$lang/plugins/$plugin/skills/$skill')({
   loader: async ({ params }) => {
@@ -24,14 +25,18 @@ export const Route = createFileRoute('/$lang/plugins/$plugin/skills/$skill')({
 })
 
 function IoList({ items, empty, typeLabel }: { items: any[]; empty: string; typeLabel: string }) {
-  if (!items.length) return <p className="text-text-secondary">{empty}</p>
+  if (!items.length) return <Typography preset="intro">{empty}</Typography>
   return (
     <ul className="flex flex-col gap-8">
       {items.map((i) => (
         <li key={i.name} className="flex flex-col">
-          <span className="font-mono text-14 break-words">{i.name}</span>
-          {i.description ? <span className="text-text-secondary">{i.description}</span> : null}
-          {i.type && i.type !== 'string' ? <span className="font-mono text-13 text-text-secondary">{typeLabel}: {i.type}</span> : null}
+          <Typography preset="entryTitleCompact" as="span">{i.name}</Typography>
+          {i.description ? <Typography preset="intro" as="span">{i.description}</Typography> : null}
+          {i.type && i.type !== 'string' ? (
+            <Typography preset="controlLabel" as="span">
+              {typeLabel}: {i.type}
+            </Typography>
+          ) : null}
         </li>
       ))}
     </ul>
@@ -80,9 +85,11 @@ function SkillPage() {
       <FallbackNote lang={lang} />
       <section className="flex flex-col gap-12">
         <H2 id="when-to-use">{s.whenToUse}</H2>
-        <p className="text-intro">{skill.description}</p>
+        <Typography preset="intro">{skill.description}</Typography>
         {skill.intents.length ? (
-          <p className="font-mono text-13 text-text-secondary">{s.intents}: {skill.intents.slice(0, 6).join(' · ')}</p>
+          <Typography preset="controlLabel" as="p">
+            {s.intents}: {skill.intents.slice(0, 6).join(' · ')}
+          </Typography>
         ) : null}
       </section>
       {isGuide ? (
@@ -91,10 +98,14 @@ function SkillPage() {
           {plugin.ownerOnly ? null : <Install lang={lang} command={installCommand(skill.plugin)} />}
           <p>
             <code className="font-mono text-14">{skill.plugin}:{skill.name}</code>{' '}
-            <span className="text-text-secondary">({skill.invocable === 'user' ? s.byUser : s.byAgent})</span>
+            <Typography preset="controlLabel" as="span">
+              ({skill.invocable === 'user' ? s.byUser : s.byAgent})
+            </Typography>
           </p>
           {skill.argumentHint ? (
-            <p className="font-mono text-13 text-text-secondary">{s.argument}: {skill.argumentHint}</p>
+            <Typography preset="controlLabel" as="p">
+              {s.argument}: {skill.argumentHint}
+            </Typography>
           ) : null}
         </section>
       ) : (
@@ -102,7 +113,9 @@ function SkillPage() {
           <H2 id="identifier">{s.identifier}</H2>
           <p><code className="font-mono text-14">{skill.plugin}:{skill.name}</code></p>
           {skill.argumentHint ? (
-            <p className="font-mono text-13 text-text-secondary">{s.argument}: {skill.argumentHint}</p>
+            <Typography preset="controlLabel" as="p">
+              {s.argument}: {skill.argumentHint}
+            </Typography>
           ) : null}
           <p>
             <a href={hrefFor(lang, plugin.sections.startHere ? `plugins/${skill.plugin}/get-started/` : `plugins/${skill.plugin}/`)}>
@@ -126,7 +139,7 @@ function SkillPage() {
             {related.map((n) => (
               <li key={n}>
                 <a className="flex min-h-44 flex-col justify-center border-b border-border-subtle no-underline" href={hrefFor(lang, `plugins/${skill.plugin}/skills/${n}/`)}>
-                  <span className="font-mono text-14">{n}</span>
+                  <Typography preset="entryTitleCompact" as="span">{n}</Typography>
                 </a>
               </li>
             ))}
@@ -139,12 +152,15 @@ function SkillPage() {
           <ul className="flex flex-wrap gap-x-16">
             {usedBy.map((a: any) => (
               <li key={a.name}>
-                <a className="inline-flex min-h-44 items-center font-mono text-14" href={hrefFor(lang, `agents/${a.name}/`)}>{a.name}</a>
+                <a className="inline-flex min-h-44 items-center justify-between gap-16 border-b border-border-subtle no-underline" href={hrefFor(lang, `agents/${a.name}/`)}>
+                  <Typography preset="entryTitleCompact" as="span">{a.name}</Typography>
+                  <Typography preset="controlLabel" as="span">{a.plugin}</Typography>
+                </a>
               </li>
             ))}
           </ul>
         ) : (
-          <p className="text-text-secondary">{s.noAgentPreloads}</p>
+          <Typography preset="intro">{s.noAgentPreloads}</Typography>
         )}
       </section>
       <section className="flex flex-col gap-12">

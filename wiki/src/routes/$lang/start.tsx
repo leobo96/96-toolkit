@@ -1,9 +1,9 @@
 import { createFileRoute, notFound } from '@tanstack/react-router'
-import { DocsPage } from '../../components/docs/DocsPage'
-import { loadBody } from '../../lib/data'
-import { headingsOf } from '../../lib/headings'
-import { isLang, t, type Lang } from '../../lib/i18n'
-import { toolkitSidebar } from '../../lib/model'
+import { DocsPage } from '../../features/docs/components/DocsPage'
+import { loadBody } from '../../shared/data/data'
+import { headingsOf } from '../../shared/lib/headings'
+import { isLang, t, type Lang } from '../../shared/lib/i18n'
+import { toolkitSidebar } from '../../shared/lib/model'
 
 export const Route = createFileRoute('/$lang/start')({
   loader: async ({ params }) => {

@@ -1,7 +1,7 @@
 import { createFileRoute, notFound } from '@tanstack/react-router'
-import { ResourcePage } from '../../../components/docs/ResourcePage'
-import { data, loadBody } from '../../../lib/data'
-import { isLang, t, type Lang } from '../../../lib/i18n'
+import { ResourcePage } from '../../../features/docs/components/ResourcePage'
+import { data, loadBody } from '../../../shared/data/data'
+import { isLang, t, type Lang } from '../../../shared/lib/i18n'
 
 export const Route = createFileRoute('/$lang/resources/faq')({
   loader: async ({ params }) => {

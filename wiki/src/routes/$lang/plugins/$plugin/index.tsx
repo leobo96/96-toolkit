@@ -1,18 +1,17 @@
 import { createFileRoute, notFound } from '@tanstack/react-router'
-import { DocsPage, H2 } from '../../../../components/docs/DocsPage'
-import { hrefFor } from '../../../../components/docs/Sidebar'
-import { FallbackNote, Install } from '../../../../components/ui'
-import { basePath, data as wikiData, pluginByName } from '../../../../lib/data'
-import { isLang, t, type Lang } from '../../../../lib/i18n'
-import { installCommand, pluginSidebar } from '../../../../lib/model'
+import { DocsPage, H2 } from '../../../../features/docs/components/DocsPage'
+import { Typography } from '@leobo96/design-system/src/components/Typography'
+import { hrefFor } from '../../../../features/docs/components/Sidebar'
+import { FallbackNote, Install } from '../../../../shared/ui/ui'
+import { basePath, data as wikiData, pluginByName } from '../../../../shared/data/data'
+import { isLang, t, type Lang } from '../../../../shared/lib/i18n'
+import { installCommand, pluginSidebar } from '../../../../shared/lib/model'
 
 export const Route = createFileRoute('/$lang/plugins/$plugin/')({
   loader: ({ params }) => {
     if (!isLang(params.lang)) throw notFound()
     const plugin = pluginByName[params.plugin]
     if (!plugin) {
-      // Old leo-* plugin ids get a static redirect page (Pages has no
-      // server redirects); the map is generated into the loader data.
       const renames: Record<string, string> = wikiData.oldPluginRenames || {}
       const target = renames[params.plugin]
       if (!target) throw notFound()
@@ -23,9 +22,7 @@ export const Route = createFileRoute('/$lang/plugins/$plugin/')({
   head: ({ loaderData }: any) => ({
     meta: [
       { title: loaderData?.plugin ? `${loaderData.plugin.displayName} — 96 Toolkit*` : '96 Toolkit*' },
-      ...(loaderData?.redirectTo
-        ? [{ httpEquiv: 'refresh', content: `0; url=${basePath()}/${loaderData.lang}/plugins/${loaderData.redirectTo}/` }]
-        : []),
+      ...(loaderData?.redirectTo ? [{ httpEquiv: 'refresh', content: `0; url=${basePath()}/${loaderData.lang}/plugins/${loaderData.redirectTo}/` }] : []),
     ],
   }),
   component: PluginPage,
@@ -39,9 +36,9 @@ function PluginPage() {
     const href = `${basePath()}/${lang}/plugins/${data.redirectTo}/`
     return (
       <section className="mx-auto max-w-measure px-16 py-48">
-        <p className="font-mono text-13 text-text-secondary">
+        <Typography preset="controlLabel" as="p">
           {s.redirecting} <a href={href}>{data.redirectTo}@96-toolkit</a>
-        </p>
+        </Typography>
       </section>
     )
   }
@@ -77,18 +74,18 @@ function PluginPage() {
       <section className="flex flex-col gap-16">
         <H2 id="install">{s.install}</H2>
         {p.ownerOnly ? (
-          <p className="text-text-secondary">{s.noInstallOwner} ({p.ownerPieceCount} {s.ownerPieces}.)</p>
+          <Typography preset="intro" as="p">{s.noInstallOwner} ({p.ownerPieceCount} {s.ownerPieces}.)</Typography>
         ) : (
           <Install lang={lang} command={installCommand(p.name)} />
         )}
       </section>
       <section className="flex flex-col gap-16">
         <H2 id="purpose">{s.purpose}</H2>
-        <p className="text-intro">{p.description}</p>
+        <Typography preset="intro" as="p">{p.description}</Typography>
         {p.note ? <p>{p.note}</p> : null}
-        <p className="font-mono text-13 text-text-secondary">
+        <Typography preset="controlLabel" as="p">
           {p.skillCount} {s.skillsCount} · {sec.agents.length} {s.groupAgents.toLowerCase()} · {s.version} {p.version}
-        </p>
+        </Typography>
       </section>
       {contents.length ? (
         <section className="flex flex-col gap-16">
@@ -97,8 +94,8 @@ function PluginPage() {
             {contents.map(([label, href, n]) => (
               <li key={label}>
                 <a href={hrefFor(lang, href)} className="flex min-h-44 items-baseline justify-between gap-16 border-b border-border-subtle no-underline">
-                  <span>{label}</span>
-                  {n ? <span className="font-mono text-13 text-text-secondary">{n}</span> : null}
+                  <Typography preset="intro" as="span">{label}</Typography>
+                  {n ? <Typography preset="controlLabel" as="span">{n}</Typography> : null}
                 </a>
               </li>
             ))}
@@ -113,9 +110,9 @@ function PluginPage() {
               <li key={h} className="border-b border-border-subtle py-8">{h}</li>
             ))}
           </ul>
-          <p className="font-mono text-13 text-text-secondary">
+          <Typography preset="controlLabel" as="p">
             + {p.oxCount} {s.oxlintRules} (<code>plugins/guard/oxlint-plugins</code>).
-          </p>
+          </Typography>
         </section>
       ) : null}
     </DocsPage>

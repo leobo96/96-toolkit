@@ -1,10 +1,11 @@
 import { createFileRoute, notFound } from '@tanstack/react-router'
-import { DocsPage } from '../../../components/docs/DocsPage'
+import { DocsPage } from '../../../features/docs/components/DocsPage'
 import { IndexSection } from '@leobo96/design-system/src/components/IndexSection'
-import { hrefFor } from '../../../components/docs/Sidebar'
-import { agents } from '../../../lib/data'
-import { isLang, t, type Lang } from '../../../lib/i18n'
-import { toolkitSidebar } from '../../../lib/model'
+import { Typography } from '@leobo96/design-system/src/components/Typography'
+import { hrefFor } from '../../../features/docs/components/Sidebar'
+import { agents } from '../../../shared/data/data'
+import { isLang, t, type Lang } from '../../../shared/lib/i18n'
+import { toolkitSidebar } from '../../../shared/lib/model'
 
 export const Route = createFileRoute('/$lang/agents/')({
   loader: ({ params }) => {
@@ -30,15 +31,21 @@ function AgentsIndex() {
       tracked={false}
       headings={[]}
     >
-      {lang === 'it' ? <p className="font-mono text-13 text-text-secondary">{s.dataInEnglish}</p> : null}
+      {lang === 'it' ? <Typography preset="controlLabel" as="p">{s.dataInEnglish}</Typography> : null}
       <IndexSection id="agents" title={s.allAgents}>
         <ul>
           {agents.map((a: any) => (
             <li key={a.name}>
               <a href={hrefFor(lang, `agents/${a.name}/`)} className="flex min-h-44 flex-col gap-4 border-b border-border-subtle py-12 text-text-primary no-underline phone:flex-row phone:items-baseline phone:gap-16">
-                <span className="shrink-0 font-mono text-14 break-words phone:w-sidebar">{a.name}</span>
-                <span className="flex-1 text-text-secondary">{a.description}</span>
-                <span className="shrink-0 font-mono text-13 text-text-secondary">{a.plugin}</span>
+                <span className="shrink-0 break-words phone:w-sidebar">
+                  <Typography preset="entryTitleCompact" as="span">{a.name}</Typography>
+                </span>
+                <span className="flex-1">
+                  <Typography preset="intro" as="span">{a.description}</Typography>
+                </span>
+                <span className="shrink-0">
+                  <Typography preset="controlLabel" as="span">{a.plugin}</Typography>
+                </span>
               </a>
             </li>
           ))}

@@ -1,10 +1,11 @@
 import { createFileRoute, notFound } from '@tanstack/react-router'
-import { DocsPage } from '../../../components/docs/DocsPage'
+import { DocsPage } from '../../../features/docs/components/DocsPage'
 import { IndexSection } from '@leobo96/design-system/src/components/IndexSection'
-import { hrefFor } from '../../../components/docs/Sidebar'
-import { concepts } from '../../../lib/data'
-import { isLang, t, type Lang } from '../../../lib/i18n'
-import { toolkitSidebar } from '../../../lib/model'
+import { Typography } from '@leobo96/design-system/src/components/Typography'
+import { hrefFor } from '../../../features/docs/components/Sidebar'
+import { concepts } from '../../../shared/data/data'
+import { isLang, t, type Lang } from '../../../shared/lib/i18n'
+import { toolkitSidebar } from '../../../shared/lib/model'
 
 export const Route = createFileRoute('/$lang/concepts/')({
   loader: ({ params }) => {
@@ -30,14 +31,14 @@ function ConceptsIndex() {
       tracked={false}
       headings={[]}
     >
-      <p className="text-intro">{s.conceptsLede}</p>
+      <Typography preset="intro">{s.conceptsLede}</Typography>
       <IndexSection id="concepts" title={s.navConcepts}>
         <ul>
           {concepts.map((c: any) => (
             <li key={c.slug}>
               <a href={hrefFor(lang, `concepts/${c.slug}/`)} className="flex min-h-44 flex-col gap-4 border-b border-border-subtle py-12 text-text-primary no-underline">
-                <span className="font-serif text-entryTitleCompact">{c.title}</span>
-                <span className="text-text-secondary">{c.lede}</span>
+                <Typography preset="entryTitleCompact" as="span">{c.title}</Typography>
+                <Typography preset="intro" as="span">{c.lede}</Typography>
               </a>
             </li>
           ))}

@@ -1,13 +1,13 @@
 import { createFileRoute, notFound } from '@tanstack/react-router'
-import { useMemo, useState } from 'react'
-import { DocsPage } from '../../../components/docs/DocsPage'
+import { DocsPage } from '../../../features/docs/components/DocsPage'
 import { IndexSection } from '@leobo96/design-system/src/components/IndexSection'
-import { SkillRow } from '../../../components/ui'
-import { counts, plugins, skills } from '../../../lib/data'
-import { isLang, t, type Lang } from '../../../lib/i18n'
-import { toolkitSidebar } from '../../../lib/model'
+import { SkillRow } from '../../../shared/ui/ui'
+import { Typography } from '@leobo96/design-system/src/components/Typography'
+import { counts, plugins, skills } from '../../../shared/data/data'
+import { isLang, t, type Lang } from '../../../shared/lib/i18n'
+import { toolkitSidebar } from '../../../shared/lib/model'
 // @ts-ignore plain-JS module shared with scripts/verify.mjs
-import { searchEntries } from '../../../lib/search.js'
+import { searchEntries } from '../../../shared/lib/search.js'
 
 export const Route = createFileRoute('/$lang/skills/')({
   loader: ({ params }) => {
@@ -40,10 +40,12 @@ function SkillsIndex() {
       tracked={false}
       headings={plugins.filter((p) => p.skillCount > 0).map((p) => ({ id: p.name, title: p.displayName }))}
     >
-      <p className="font-mono text-13 text-text-secondary">{counts.publicSkills} {s.publicSkills}</p>
-      {lang === 'it' ? <p className="font-mono text-13 text-text-secondary">{s.dataInEnglish}</p> : null}
+      <Typography preset="controlLabel" as="p">{counts.publicSkills} {s.publicSkills}</Typography>
+      {lang === 'it' ? <Typography preset="controlLabel" as="p">{s.dataInEnglish}</Typography> : null}
       <label className="flex flex-col gap-8">
-        <span className="font-mono text-13 text-text-secondary">{s.filterSkills}</span>
+        <span>
+          <Typography preset="controlLabel" as="span">{s.filterSkills}</Typography>
+        </span>
         <input
           type="search"
           value={q}
@@ -52,8 +54,10 @@ function SkillsIndex() {
           className="min-h-44 w-full max-w-measure rounded-2 border border-border-subtle bg-surface-page px-12 font-mono text-16 text-text-primary"
         />
       </label>
-      <p aria-live="polite" className="font-mono text-13 text-text-secondary">{shown.length} {s.results}</p>
-      {shown.length === 0 ? <p className="text-text-secondary">{s.noMatches}</p> : null}
+      <Typography preset="controlLabel" as="p" aria-live="polite">
+        {shown.length} {s.results}
+      </Typography>
+      {shown.length === 0 ? <Typography preset="intro" as="p">{s.noMatches}</Typography> : null}
       {withSkills.map((p) => (
         <IndexSection key={p.name} id={p.name} title={p.displayName}>
           <ul>

@@ -1,8 +1,9 @@
 import { useState } from 'react'
-import { basePath } from '../lib/data'
+import { basePath } from '../data/data'
 import { t, type Lang } from '../lib/i18n'
 import { Button } from '@leobo96/design-system/src/components/Button'
 import { LinkRow } from '@leobo96/design-system/src/components/LinkRow'
+import { Typography } from '@leobo96/design-system/src/components/Typography'
 
 export function Ast() {
   return <span className="text-vivid-once">*</span>
@@ -13,7 +14,9 @@ export function Install({ command, lang }: { command: string; lang: Lang }) {
   const s = t(lang)
   return (
     <div className="flex items-center gap-12 overflow-x-auto border border-border-subtle bg-surface-card px-16 py-12">
-      <span className="font-mono text-text-secondary" aria-hidden="true">$</span>
+      <Typography preset="controlLabel" as="span" aria-hidden="true">
+        $
+      </Typography>
       <code className="font-mono text-14 whitespace-nowrap text-text-primary">{command}</code>
       <Button
         aria-live="polite"
@@ -67,5 +70,9 @@ export function SkillRow({ lang, skill }: { lang: Lang; skill: any }) {
 
 export function FallbackNote({ lang }: { lang: Lang }) {
   if (lang !== 'it') return null
-  return <p className="border-l-2 border-accent-text-small px-12 py-8 font-mono text-13 text-text-secondary">{t(lang).fallback}</p>
+  return (
+    <div className="border-l-2 border-accent-text-small px-12 py-8">
+      <Typography preset="controlLabel">{t(lang).fallback}</Typography>
+    </div>
+  )
 }

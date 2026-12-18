@@ -1,10 +1,11 @@
 import { createFileRoute, notFound } from '@tanstack/react-router'
-import { DocsPage, H2 } from '../../../../components/docs/DocsPage'
-import { hrefFor } from '../../../../components/docs/Sidebar'
-import { FallbackNote, Install } from '../../../../components/ui'
-import { pluginByName, skillByName } from '../../../../lib/data'
-import { isLang, t, type Lang } from '../../../../lib/i18n'
-import { MARKETPLACE_COMMAND, installCommand, pluginSidebar } from '../../../../lib/model'
+import { DocsPage, H2 } from '../../../../features/docs/components/DocsPage'
+import { hrefFor } from '../../../../features/docs/components/Sidebar'
+import { FallbackNote, Install } from '../../../../shared/ui/ui'
+import { Typography } from '@leobo96/design-system/src/components/Typography'
+import { pluginByName, skillByName } from '../../../../shared/data/data'
+import { isLang, t, type Lang } from '../../../../shared/lib/i18n'
+import { MARKETPLACE_COMMAND, installCommand, pluginSidebar } from '../../../../shared/lib/model'
 
 export const Route = createFileRoute('/$lang/plugins/$plugin/get-started')({
   loader: ({ params }) => {
@@ -37,7 +38,7 @@ function GetStartedPage() {
       <section className="flex flex-col gap-16">
         <H2 id="install">{s.install}</H2>
         {p.ownerOnly ? (
-          <p className="text-text-secondary">{s.noInstallOwner}</p>
+          <Typography preset="intro" as="p">{s.noInstallOwner}</Typography>
         ) : (
           <>
             <Install lang={lang} command={MARKETPLACE_COMMAND} />
@@ -51,8 +52,8 @@ function GetStartedPage() {
           href={hrefFor(lang, `plugins/${p.name}/skills/${skill.name}/`)}
           className="flex flex-col gap-8 border border-border-subtle bg-surface-card p-16 text-text-primary no-underline"
         >
-          <span className="font-mono text-16">{skill.name}</span>
-          <span className="text-text-secondary">{skill.description}</span>
+          <Typography preset="entryTitleCompact" as="span">{skill.name}</Typography>
+          <Typography preset="intro" as="span">{skill.description}</Typography>
         </a>
       </section>
     </DocsPage>

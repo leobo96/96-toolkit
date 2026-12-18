@@ -1,6 +1,7 @@
 import { createFileRoute, notFound } from '@tanstack/react-router'
 import { DocsPage, H2 } from '../../../components/docs/DocsPage'
 import { hrefFor } from '../../../components/docs/Sidebar'
+import { Typography } from '@leobo96/design-system/src/components/Typography'
 import { FallbackNote } from '../../../components/ui'
 import { agentByName, loadBody, pluginByName } from '../../../lib/data'
 import { isLang, t, type Lang } from '../../../lib/i18n'
@@ -28,7 +29,6 @@ function AgentPage() {
   const s = t(lang)
   const plugin = pluginByName[agent.plugin]
   const htmlBySoul = Object.fromEntries(soulHtml.map((x: any) => [x.name, x.html]))
-  // The orchestrator reports to the person, not to another agent.
   const reports = agent.reportsTo === agent.name ? `${agent.reportsTo} ${s.orchestrator}` : agent.reportsTo || s.notDeclared
   const headings = [
     { id: 'role', title: s.agentRole },
@@ -58,16 +58,22 @@ function AgentPage() {
       <FallbackNote lang={lang} />
       <section className="flex flex-col gap-12">
         <H2 id="role">{s.agentRole}</H2>
-        <p className="text-intro">{agent.description}</p>
+        <Typography preset="intro">{agent.description}</Typography>
       </section>
       <section className="flex flex-col gap-12">
         <H2 id="contract">{s.reportsTo}</H2>
         <dl className="grid grid-cols-halves gap-x-16 gap-y-8 font-mono text-14">
-          <dt className="text-text-secondary">{s.reportsTo}</dt>
+          <dt>
+            <Typography preset="controlLabel" as="span">{s.reportsTo}</Typography>
+          </dt>
           <dd>{reports}</dd>
-          <dt className="text-text-secondary">{s.canSpawn}</dt>
+          <dt>
+            <Typography preset="controlLabel" as="span">{s.canSpawn}</Typography>
+          </dt>
           <dd>{agent.canSpawn ? s.yes : s.no}</dd>
-          <dt className="text-text-secondary">{s.pair}</dt>
+          <dt>
+            <Typography preset="controlLabel" as="span">{s.pair}</Typography>
+          </dt>
           <dd>{agent.pair ? <a href={hrefFor(lang, `agents/${agent.pair}/`)}>{agent.pair}</a> : s.noPair}</dd>
         </dl>
       </section>
@@ -78,11 +84,11 @@ function AgentPage() {
             <li key={x.name}>
               {x.plugin ? (
                 <a className="flex min-h-44 items-center justify-between gap-16 border-b border-border-subtle no-underline" href={hrefFor(lang, `plugins/${x.plugin}/skills/${x.name}/`)}>
-                  <span className="font-mono text-14">{x.name}</span>
-                  <span className="font-mono text-13 text-text-secondary">{x.plugin}</span>
+                  <Typography preset="entryTitleCompact" as="span">{x.name}</Typography>
+                  <Typography preset="controlLabel" as="span">{x.plugin}</Typography>
                 </a>
               ) : (
-                <span className="flex min-h-44 items-center font-mono text-14">{x.name}</span>
+                <Typography preset="entryTitleCompact" as="span">{x.name}</Typography>
               )}
             </li>
           ))}
@@ -93,8 +99,10 @@ function AgentPage() {
           <H2 id="souls">{s.soul}</H2>
           {agent.souls.map((soul: any) => (
             <div key={soul.name} className="flex flex-col gap-12">
-              <h3 className="font-mono text-16">{soul.name}</h3>
-              <p className="font-mono text-13 text-text-secondary">{soul.description} · {s.source} <code>{soul.source}</code></p>
+              <Typography preset="entryTitleCompact" as="h3">{soul.name}</Typography>
+              <Typography preset="controlLabel" as="p">
+                {soul.description} · {s.source} <code>{soul.source}</code>
+              </Typography>
               <div className="prose-doc" dangerouslySetInnerHTML={{ __html: htmlBySoul[soul.name] || '' }} />
             </div>
           ))}

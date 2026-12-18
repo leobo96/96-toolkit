@@ -1,10 +1,10 @@
 import { createFileRoute, notFound } from '@tanstack/react-router'
-import { DocsPage } from '../../../components/docs/DocsPage'
+import { DocsPage } from '../../../features/docs/components/DocsPage'
 import { IndexSection } from '@leobo96/design-system/src/components/IndexSection'
-import { PluginRow } from '../../../components/ui'
-import { data, pluginByName } from '../../../lib/data'
-import { isLang, t, type Lang } from '../../../lib/i18n'
-import { toolkitSidebar } from '../../../lib/model'
+import { PluginRow } from '../../../shared/ui/ui'
+import { data, pluginByName } from '../../../shared/data/data'
+import { isLang, t, type Lang } from '../../../shared/lib/i18n'
+import { toolkitSidebar } from '../../../shared/lib/model'
 
 export const Route = createFileRoute('/$lang/plugins/')({
   loader: ({ params }) => {
