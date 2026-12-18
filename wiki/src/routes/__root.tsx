@@ -10,7 +10,7 @@ import {
 import { useEffect, useRef } from 'react'
 import { Header } from '../components/shell/Header'
 import { Palette } from '../components/shell/Palette'
-import { SkipLink } from '../components/shell/SkipLink'
+import { SkipLink } from '@leobo96/design-system/src/components/SkipLink'
 import { Ast } from '../components/ui'
 import { basePath } from '../lib/data'
 import { isLang, t, type Lang } from '../lib/i18n'
@@ -111,7 +111,12 @@ function Root() {
         <script dangerouslySetInnerHTML={{ __html: SHIM }} />
       </head>
       <body className="bg-surface-page text-text-primary">
-        <SkipLink lang={lang} />
+        <SkipLink
+          to="page-title"
+          className="sr-only focus:not-sr-only focus:fixed focus:left-16 focus:top-8 focus:z-50 focus:bg-surface-page focus:px-16 focus:py-12 focus:text-text-primary focus:border focus:border-text-primary"
+        >
+          {t(lang).skipToContent}
+        </SkipLink>
         <Header lang={lang} seg={seg} />
         <Palette lang={lang} />
         <main id="main" tabIndex={-1} className="min-h-screen outline-none">
