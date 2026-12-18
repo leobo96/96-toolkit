@@ -11,6 +11,7 @@ import { useEffect, useRef } from 'react'
 import { Header } from '../modules/home/widgets/Header'
 import { Palette } from '../modules/home/widgets/Palette'
 import { SkipLink } from '@leobo96/design-system/src/components/SkipLink'
+import { Typography } from '@leobo96/design-system/src/components/Typography'
 import { Ast } from '../modules/_shared/ui/ui'
 import { basePath } from '../modules/_shared/data/data'
 import { isLang, t, type Lang } from '../modules/_shared/lib/i18n'
@@ -58,9 +59,9 @@ export const Route = createRootRoute({
   component: Root,
   notFoundComponent: () => (
     <section className="mx-auto flex max-w-measure flex-col gap-16 px-16 py-48">
-      <h1 id="page-title" tabIndex={-1} className="font-serif text-sectionHeading">
+      <Typography preset="sectionHeading" as="h1" id="page-title" tabIndex={-1}>
         96 Toolkit<Ast />
-      </h1>
+      </Typography>
       <p className="text-text-secondary">
         Not in the index. <a href={`${basePath()}/en/`}>home</a>
       </p>

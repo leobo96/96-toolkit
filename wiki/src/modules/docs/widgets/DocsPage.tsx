@@ -6,6 +6,7 @@ import { PageFoot } from './PageFoot'
 import { PrevNext } from './PrevNext'
 import { Sidebar, type NavGroup } from './Sidebar'
 import { Chip } from '@leobo96/design-system/src/components/Chip'
+import { Typography } from '@leobo96/design-system/src/components/Typography'
 // @ts-ignore plain-JS module shared with the Node tests
 import { prevNext } from '../../_shared/lib/sidebar.js'
 
@@ -78,9 +79,9 @@ export function DocsPage(p: Props) {
           <span className={`flex items-center gap-8`}>
             <Chip variant={p.guide ? 'guide' : 'default'}>{p.type}</Chip>
           </span>
-          <h1 id="page-title" tabIndex={-1} className={`text-sectionHeading outline-none ${p.mono ? 'font-mono break-words' : 'font-serif'}`}>
+          <Typography preset="sectionHeading" as="h1" id="page-title" tabIndex={-1}>
             {p.title}
-          </h1>
+          </Typography>
         </header>
         <OnThisPage lang={p.lang} headings={p.headings} variant="dropdown" />
         <article className="flex min-w-0 flex-col gap-32">{p.children}</article>
