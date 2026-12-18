@@ -10,9 +10,13 @@ python3 scripts/audit-prompts.py [projects-dir]
 
 Pass `~/.claude/projects/<cwd-slug>` to audit a repo; the default slug comes from the shell's cwd. It scans `~/.claude/projects/<cwd-slug>/*.jsonl` and prints the report; run it in the background, it takes about 2 minutes on 200 sessions.
 
-## Step 4 — Apply approved edits
+## Step 2 — Build the HTML report (the deliverable)
 
-Apply approved edits: playbook and agent text of the `router` and `agent-conduct` dependencies, user-level allowlist and env in `~/.claude/settings.json`, never the repo's `.claude/settings.json`. Commit explicit paths and push; the plugin repo takes direct pushes, no PR.
+Create one HTML report page (artifact) from the script output: KPIs, the accepted-rows table with rates, manual approvals with a reading per pattern, hook messages by sessions, interrupts by preceding tool, the user corrections, and the proposals (A, B, C…) each marked recommended or optional. Mark anything touching prod, tokens or writes as never allowlisted, and leave tokens and secrets out of the page. Give the link and stop: no question about which edits to apply, no edits.
+
+## Step 4 — Apply approved edits (only on a later, separate request)
+
+Run this step only when the user, in a new request, names the proposals to apply. Edits: playbook and agent text of the `router` and `agent-conduct` dependencies, user-level allowlist and env in `~/.claude/settings.json`, never the repo's `.claude/settings.json`. Edits to the 96-toolkit plugin repo go through a PR: branch off the base branch (a temp worktree, never the dirty primary checkout), commit explicit paths, push the branch, open a PR, never push directly to the base. The user-level `~/.claude/settings.json` is not in the repo, so it is edited in place.
 
 ## Ranking criteria
 

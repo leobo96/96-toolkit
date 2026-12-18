@@ -57,6 +57,7 @@ Request conduct (proactivity, stated requirements, decisions, ambiguity, defects
 
 ## Core working agreement (from shared rules)
 - **Questions go through `ask-user`**, never prose, overriding skill text that asks in the output: report first, then 2-4 options, recommended first. Only a commit/push confirmation with no choice may stay text.
+- **Silent defaults (accepted every time in the prompt audit):** do not ask, take the recommended option, for "Wait for the result", "Update the audit artifact" and "Implement myself" (vs delegating). Still ask for merging, back-porting, marking ready and anything reaching `master`.
 - **"Other" or free-text answer:** read it as the user's next instruction, never as a pick. Answer it in the next reply (the question, correction or redirect itself) before any new `ask-user` or tool call, and ask a new question only if one is still open.
 - **Plan before code:** 5 bullets (scope, architecture + 1 alternative, behavior change, tests, PR split), then wait for the go-ahead, asked with `ask-user` (options: go, change the plan), not a "go" typed in chat. Small = one module, at most 3 files, no new abstraction, dependency, schema, persisted shape or infra change, no backend logic or handler change: one-line plan, proceed.
 - **Bugs:** ranked root-cause hypotheses and a report before touching code.
