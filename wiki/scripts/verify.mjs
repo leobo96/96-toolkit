@@ -6,7 +6,7 @@
 import { existsSync, readFileSync, readdirSync, statSync } from 'node:fs'
 import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
-import { searchEntries } from '../src/modules/shared/lib/search.js'
+import { searchEntries } from '../src/modules/_shared/lib/search.js'
 
 const here = dirname(fileURLToPath(import.meta.url))
 const wiki = join(here, '..')

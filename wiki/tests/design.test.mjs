@@ -41,13 +41,13 @@ test('no colour or px literal in src outside styles.css', () => {
 })
 
 test('palette announces the active result to screen readers', () => {
-  const src = readFileSync(join(root, 'src/home/widgets/Palette.tsx'), 'utf8')
+  const src = readFileSync(join(root, 'src/modules/home/widgets/Palette.tsx'), 'utf8')
   assert.match(src, /aria-activedescendant/)
   assert.match(src, /id=\{`palette-opt-\$\{i\}`\}\s+role="option"/)
 })
 
 test('phones get the primary nav and the theme control in a second header row', () => {
-  const src = readFileSync(join(root, 'src/home/widgets/Header.tsx'), 'utf8')
+  const src = readFileSync(join(root, 'src/modules/home/widgets/Header.tsx'), 'utf8')
   assert.match(src, /phone:hidden/)
   assert.equal((src.match(/<ThemeToggle/g) || []).length, 2)
   assert.equal((src.match(/<NavLinks/g) || []).length, 2)

@@ -1,6 +1,6 @@
 import { createFileRoute } from '@tanstack/react-router'
-import { basePath } from '../modules/shared/data/data'
-import { isLang, type Lang } from '../modules/shared/lib/i18n'
+import { basePath } from '../modules/_shared/data/data'
+import { isLang, type Lang } from '../modules/_shared/lib/i18n'
 import { HomeWidget } from '../home/widgets/HomeWidget'
 
 // English is the canonical default: / -> /en/ (meta refresh for the static

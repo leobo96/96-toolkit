@@ -1,0 +1,41 @@
+import { DocsPage } from '../../docs/widgets/DocsPage'
+import { FallbackNote } from '../../shared/ui/ui'
+import { Typography } from '@leobo96/design-system/src/components/Typography'
+import { t, type Lang } from '../../shared/lib/i18n'
+
+export function ChangelogWidget({ lang, changelog, s }: { lang: Lang; changelog: any[]; s: ReturnType<typeof t> }) {
+  const taken = new Set<string>()
+  const entries = changelog.map((e) => ({ ...e, id: slugify(e.title, taken) }))
+  return (
+    <DocsPage
+      lang={lang}
+      sidebar={{ groups: [] }}
+      href="resources/changelog/"
+      crumbs={[{ title: s.navResources }, { title: s.changelog }]}
+      type={s.typeChangelog}
+      where={[[s.whereLabelSection, s.navResources], [s.whereLabelType, s.typeChangelog]]}
+      title={s.changelog}
+      tracked={false}
+      edit="CHANGELOG.md"
+      headings={entries.map((e: any) => ({ id: e.id, title: e.title }))}
+    >
+      <FallbackNote lang={lang} />
+      {entries.map((e: any) => (
+        <section key={e.id} className="flex flex-col gap-12">
+          <Typography preset="entryTitleCompact" as="h2" id={e.id}>
+            {e.title}
+          </Typography>
+          <div className="prose-doc" dangerouslySetInnerHTML={{ __html: e.html }} />
+        </section>
+      ))}
+    </DocsPage>
+  )
+}
+
+function slugify(title: string, taken: Set<string>): string {
+  let id = title.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/, '')
+  let n = 2
+  while (taken.has(id)) id = `${id}-${n++}`
+  taken.add(id)
+  return id
+}
