@@ -66,6 +66,10 @@ Which group a test belongs in follows `references/grouping-rules.md` (core = the
 
 Any Playwright or dev-server run needs explicit consent naming mode, specs and workers. Any agent dispatch needs the budget answer. Both go through ask-user.
 
+## Running contexts: progress bar
+
+When running more than one context (a "run all contexts" request), show a 20-cell progress bar at the start and again after every context completes, never only at the end. Each bar carries `n of N contexts done (percent)`, the running context, and the pass and fail counts so far (from the context's output file). Read the counts from the logs, not from memory. Stop the run and report if a context shows repeated load timeouts (the network is slow, not the specs).
+
 ## Report
 
 Result first: votes applied (n of 27), decisions still open, rows at 10 versus rows with max below 10 (list any such row still in core or extra: a cap-rule violation), what is unverified.
