@@ -6,7 +6,21 @@ Draft for approval (17 Dec 2026). The grouping audit reads each test against the
 
 What breaks if the test is removed? A person sees a broken result on screen: core or extra. Only a number, a style or an event is wrong: other.
 
-## Value decides the group (owner rule, 18 Dec 2026, final)
+## Standard classification (owner rule, 18 Dec 2026)
+
+Each test gets three grades, `ux`, `goal` and `biz`, each high / medium / low, plus a one-line reason.
+
+| Axis | High | Medium | Low |
+|---|---|---|---|
+| ux | a break visibly hurts many people's experience | noticeable but narrow | cosmetic nuance, invisible |
+| goal | unique, a real goal or an outcome the person cannot recover from, only e2e can catch it | real but narrow or overlapping | redundant, trivial, repeated by another test |
+| biz | direct money, legal or core-funnel impact | indirect | none |
+
+- `@critical` and `.t0` tests are `goal` high automatically.
+- `goal` is the old single value and decides placement (next section). `ux` and `biz` are shown and filterable; they move nothing until the owner picks a combined rule.
+- Scorer brief for a full reaudit: shard by whole spec file (about 800 tests per scorer, at most 5), input rows `{file,line,title,journey,group,value,critical}`, output `{i,ux,goal,biz,why}` per row in input order, JSON under `.logs/reaudit3/`. Scorers are read-only; the main session merges and spot-checks. Cosmetic specs lean on `ux`, analytics specs on `biz`.
+
+## Value decides the group (the `goal` grade; owner rule, 18 Dec 2026, final)
 
 Every test gets one grade for the user goal. The edge flag is a badge only; it never decides placement.
 

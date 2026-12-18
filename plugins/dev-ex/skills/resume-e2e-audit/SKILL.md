@@ -45,15 +45,21 @@ Static gates only (`pnpm run check`, oxlint). One commit per change set, explici
 
 ## Rescore
 
-Full rescore after the votes are applied: independent read-only scorers (at most 35 specs each), durable JSON under `.logs/rescore/`, then republish the same artifact URL with the new score, max and provisional columns. Spawning scorers needs the agent-budget question first.
+Full rescore after the votes are applied (all three grades of the standard classification below): independent read-only scorers (at most 35 specs each; for a full three-axis reaudit use shards of about 150 tests made of whole spec files, at most 5 scorers per batch), durable JSON under `.logs/rescore/`, then republish the same artifact URL with the new score, max and provisional columns. Spawning scorers needs the agent-budget question first.
 
 **Traps:** the row list goes stale — `.logs/reclassify/classify.json` is not regenerated when specs change, so new tests have no row and renamed tests keep their old title. Before every rescore, list the tests Playwright sees now: `pnpm exec playwright test --list > /tmp/pw-list.out` (a listing, no consent needed). Save unique `(file, line, title)` triples to `.logs/rescore2/listed.json`. `build.py` reconciles: a listed test with no row gets one, a row whose title is no longer listed is reused or dropped. Pair scorer rows to list rows by exact spec path, never by basename. After the build, `still unmatched` must read 0 and rows per spec must equal listed tests per spec.
 
 **Overrides outlive the text:** old `FIXED`, `EDITED` and rescore-override maps raise a row to 10 by title. For a spec touched since the last rescore the fresh score wins (`build.py` skips those overrides through `TOUCHED`, `.logs/rescore2/touched.json`).
 
-## Grouping
+## Standard classification: three grades per test (owner rule, 18 Dec 2026)
 
-Which group a test belongs in follows `references/grouping-rules.md` (core = the goal's happy path, extra = an edge case needing the whole system, other = the claim does not need e2e). Read it before any regroup or grouping audit.
+Every test carries three independent grades, each `high`, `medium` or `low`, with a one-line reason:
+
+- **ux:** does it protect the quality of the experience (feedback, errors, recovery, no dead ends, readable layout, perceived speed, accessibility)?
+- **goal:** does it protect something the person is really trying to do? This is the grade the old single "value" was, and it still decides core or extra.
+- **biz:** does it protect revenue, conversion, retention, legal or consent duties, the integrity of money figures, or the tracking the business relies on?
+
+`@critical` and `.t0` tests are `goal` high automatically. Judge from what the test asserts, not its title. Expect about a quarter to a third high per axis. The scorecard artifact shows the three grades as columns and filters (`DATA` rows end with `ux`, `goal`, `biz`, `why`). Details and the scorer brief are in `references/grouping-rules.md`. A combined placement rule over the three axes is a decision for the owner; until it is made, placement follows `goal` only.
 
 ## Lessons from the DEV-4019 rounds (17 Dec)
 
@@ -64,7 +70,7 @@ Which group a test belongs in follows `references/grouping-rules.md` (core = the
 
 ## Grouping
 
-Placement follows `references/grouping-rules.md`. Owner rule (18 Dec 2026, final): core = every high-value test, edge cases included; extra = medium and low. (Earlier that day the owner tried "high and not edge", then reverted it.) `.t0` and `@critical` stay in place. Value is one grade; edge is a second flag.
+Placement follows `references/grouping-rules.md`. Owner rule (18 Dec 2026, final): core = every high-value test, edge cases included; extra = medium and low. (Earlier that day the owner tried "high and not edge", then reverted it.) `.t0` and `@critical` stay in place. Placement uses the `goal` grade only; the edge flag is a badge.
 
 ## Lessons from the 18 Dec rounds
 
@@ -74,6 +80,7 @@ Placement follows `references/grouping-rules.md`. Owner rule (18 Dec 2026, final
 - **Reaudit reuses grades.** Rescore only the ungraded or doubtful tests, by hand when the owner says no agents. One subagent is allowed for a staging diagnosis; it proposes 2 fix options and writes no code before the owner picks.
 - **Staging reds:** baseline the pre-regroup commit before blaming the regroup. Run 8 workers first, then re-run reds at 2 workers one file at a time, suspects twice at 1 worker (one pass = flake). Fixes for tests that exist only in the regroup layout go on the regroup PR.
 - **Regroup tool:** keep it in `.logs/tools/` until the PR is accepted (`/tmp` cleanups deleted it twice). Use fresh output folder names (a stale `/tmp/u3` file broke a run). oxlint offsets are UTF-8 bytes: convert to character offsets. Match unused declarations by position, not name. Dedupe overlapping edits. Refuse merging a same-name decl against an imported local. Prefer a value import over `type X`. Verify the title multiset from `playwright test --list` before and after (lost 0, gained 0), `check-e2e-contexts --strict`, oxlint `--deny-warnings`, `TURBO_FORCE=true pnpm check`.
+- **Three-axis reaudit lessons (18 Dec):** scorers given 800 tests graded by title keywords and admitted it, so all 5 were rejected. Use shards of about 150 tests by whole spec file, and make each row carry `ev`, an exact 15-90 character quote from the test body. A validator (`validate.py`) checks length, the three grade words, that `ev` occurs in the spec, critical rows are goal=high, and that a generic `why` is not repeated (count repeats across distinct `(file, line)`: loop variants share one source line). Tell scorers to read each spec in full, grade each row from its own body and not to bulk-adjust grades by row index; a scorer that read only the head of each test is redone. Loop-generated rows share one body, so grade them by loop parameter. Batches of 5 scorers cost about 800k tokens each; validate, then continue.
 - **Progress bar** for any multi-step job: 20 cells and `n of N (percent)` at start and after each unit.
 
 ## Consent gates
