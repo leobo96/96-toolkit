@@ -1,6 +1,5 @@
 import { DocsPage } from './DocsPage'
-import { IndexSection } from '@leobo96/design-system/src/components/IndexSection'
-import { LinkList } from '@leobo96/design-system/src/components/LinkList'
+import { GroupedLinkList } from '../GroupedLinkList'
 import { Typography } from '@leobo96/design-system/src/components/Typography'
 import { t, type Lang } from '../../lib/i18n'
 import { toolkitSidebar } from '../../lib/model'
@@ -20,17 +19,14 @@ export function ConceptsListWidget({ lang, concepts }: { lang: Lang; concepts: a
       headings={[]}
     >
       <Typography preset="intro">{s.conceptsLede}</Typography>
-      <IndexSection id="concepts" title={s.navConcepts}>
-        <LinkList
-          items={concepts.map((c: any) => ({
-            href: `/${lang}/concepts/${c.slug}/`,
-            label: c.title,
-            description: c.lede,
-            titlePreset: "entryTitleCompact",
-            descriptionClassName: "text-text-secondary",
-          }))}
-        />
-      </IndexSection>
+      <GroupedLinkList
+        items={concepts.map((c: any) => ({
+          href: `/${lang}/concepts/${c.slug}/`,
+          label: c.title,
+          description: c.lede,
+          titlePreset: "entryTitleCompact",
+        }))}
+      />
     </DocsPage>
   )
 }

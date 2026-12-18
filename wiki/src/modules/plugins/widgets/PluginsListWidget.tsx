@@ -1,6 +1,5 @@
 import { DocsPage } from '../../_shared/ui/docs/DocsPage'
-import { IndexSection } from '@leobo96/design-system/src/components/IndexSection'
-import { LinkList } from '@leobo96/design-system/src/components/LinkList'
+import { GroupedLinkList } from '../../_shared/ui/GroupedLinkList'
 import { Typography } from '@leobo96/design-system/src/components/Typography'
 import { basePath } from '../../_shared/data/data'
 import { data, pluginByName } from '../../_shared/data/data'
@@ -32,22 +31,25 @@ function PluginsIndex() {
       headings={data.groups.map((g: any) => ({ id: g.id, title: g.title }))}
     >
       <Typography preset="controlLabel" as="p">{s.ownerLine}</Typography>
-      {data.groups.map((g: any) => (
-        <IndexSection key={g.id} id={g.id} title={g.title}>
-          <LinkList
-            items={g.plugins.map((name: string) => ({
-              href: `${basePath()}/${lang}/plugins/${name}/`,
-              label: pluginByName[name].displayName,
-              description: pluginByName[name].description,
-              meta: pluginByName[name].ownerOnly ? `owner · ${s.listedNotOffered}` : `${pluginByName[name].skillCount} ${s.skillsCount}`,
-              titlePreset: "entryTitleCompact",
-              titleClassName: "phone:w-sidebar",
-              descriptionClassName: "text-text-secondary",
-              metaClassName: "font-mono text-13 text-text-secondary",
-            }))}
-          />
-        </IndexSection>
-      ))}
+      {/*
+        Grouped by purpose: one IndexSection per group, each a LinkList of
+        plugins. GroupedLinkList owns the row classes; call sites pass fully
+        formed hrefs.
+      */}
+      <GroupedLinkList
+        groups={data.groups.map((g: any) => ({
+          id: g.id,
+          title: g.title,
+          items: g.plugins.map((name: string) => ({
+            href: `${basePath()}/${lang}/plugins/${name}/`,
+            label: pluginByName[name].displayName,
+            description: pluginByName[name].description,
+            meta: pluginByName[name].ownerOnly
+              ? `owner · ${s.listedNotOffered}`
+              : `${pluginByName[name].skillCount} ${s.skillsCount}`,
+          }))
+        }))}
+      />
     </DocsPage>
   )
 }

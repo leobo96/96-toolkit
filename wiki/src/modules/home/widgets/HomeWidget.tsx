@@ -1,6 +1,6 @@
 import { Ast } from '../../_shared/ui/ui'
+import { GroupedLinkList } from '../../_shared/ui/GroupedLinkList'
 import { Typography } from '@leobo96/design-system/src/components/Typography'
-import { LinkRow } from '@leobo96/design-system/src/components/LinkRow'
 import { InstallCommand } from '@leobo96/design-system/src/components/InstallCommand'
 import { FallbackNote } from '@leobo96/design-system/src/components/FallbackNote'
 import { hrefFor } from '../../_shared/ui/docs/Sidebar'
@@ -68,22 +68,14 @@ export function HomeWidget({ lang, data, pluginByName }: { lang: Lang; data: any
         {data.groups.map((g: any) => (
           <div key={g.id} className="flex flex-col gap-8">
             <Typography preset="entryTitleCompact" as="h3">{curated(lang, g.id, g.title)}</Typography>
-            <ul>
-              {g.plugins.map((name: string) => (
-                <li key={name}>
-                  <LinkRow
-                    href={`${basePath()}/${lang}/plugins/${name}/`}
-                    title={pluginByName[name].displayName}
-                    description={pluginByName[name].description}
-                    meta={pluginByName[name].ownerOnly ? `owner · ${s.listedNotOffered}` : `${pluginByName[name].skillCount} ${s.skillsCount}`}
-                    titlePreset="entryTitleCompact"
-                    titleClassName="phone:w-sidebar"
-                    descriptionClassName="text-text-secondary"
-                    metaClassName="font-mono text-13 text-text-secondary"
-                  />
-                </li>
-              ))}
-            </ul>
+            <GroupedLinkList
+              items={g.plugins.map((name: string) => ({
+                href: `${basePath()}/${lang}/plugins/${name}/`,
+                label: pluginByName[name].displayName,
+                description: pluginByName[name].description,
+                meta: pluginByName[name].ownerOnly ? `owner · ${s.listedNotOffered}` : `${pluginByName[name].skillCount} ${s.skillsCount}`,
+              }))}
+            />
           </div>
         ))}
         <Typography preset="intro" as="p">{s.ownerLine}</Typography>

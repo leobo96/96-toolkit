@@ -1,47 +1,13 @@
-import { DocsPage } from '../../_shared/ui/docs/DocsPage'
-import { LinkList } from '@leobo96/design-system/src/components/LinkList'
+import { DocsPage, H2 } from '../../_shared/ui/docs/DocsPage'
+import { GroupedLinkList } from '../../_shared/ui/GroupedLinkList'
+import { InstallCommand } from '@leobo96/design-system/src/components/InstallCommand'
+import { FallbackNote } from '@leobo96/design-system/src/components/FallbackNote'
 import { Typography } from '@leobo96/design-system/src/components/Typography'
 import { basePath } from '../../_shared/data/data'
-import { data, pluginByName } from '../../_shared/data/data'
-import { isLang, t, type Lang } from '../../_shared/lib/i18n'
-import { toolkitSidebar } from '../../_shared/lib/model'
+import { t, type Lang } from '../../_shared/lib/i18n'
+import { pluginSidebar, installCommand } from '../../_shared/lib/model'
 
-export const Route = createFileRoute('/$lang/plugins/$plugin/')({
-  loader: ({ params }) => {
-    if (!isLang(params.lang)) throw notFound()
-    const plugin = pluginByName[params.plugin]
-    if (!plugin) {
-      const renames: Record<string, string> = data.oldPluginRenames || {}
-      const target = renames[params.plugin]
-      if (!target) throw notFound()
-      return { lang: params.lang as Lang, redirectTo: target }
-    }
-    return { lang: params.lang as Lang, plugin }
-  },
-  head: ({ loaderData }: any) => ({
-    meta: [
-      { title: loaderData?.plugin ? `${loaderData.plugin.displayName} — 96 Toolkit*` : '96 Toolkit*' },
-      ...(loaderData?.redirectTo ? [{ httpEquiv: 'refresh', content: `0; url=${basePath()}/${loaderData.lang}/plugins/${loaderData.redirectTo}/` }] : []),
-    ],
-  }),
-  component: PluginPage,
-})
-
-function PluginPage() {
-  const data: any = Route.useLoaderData()
-  const lang: Lang = data.lang
-  const s = t(lang)
-  if (data.redirectTo) {
-    const href = `${basePath()}/${lang}/plugins/${data.redirectTo}/`
-    return (
-      <section className="mx-auto max-w-measure px-16 py-48">
-        <Typography preset="controlLabel" as="p">
-          {s.redirecting} <a href={href}>{data.redirectTo}@96-toolkit</a>
-        </Typography>
-      </section>
-    )
-  }
-  const p = data.plugin
+export function PluginDetailWidget({ lang, p, s }: { lang: Lang; p: any; s: ReturnType<typeof t> }) {
   const sec = p.sections
   const contents: Array<[string, string, number | null]> = []
   if (sec.startHere) contents.push([s.groupGetStarted, `plugins/${p.name}/get-started/`, null])
@@ -69,7 +35,7 @@ function PluginPage() {
       tracked={false}
       headings={headings}
     >
-      <FallbackNote lang={langCode as Lang} />
+      {lang === 'it' ? <FallbackNote text={s.fallback} /> : null}
       <section className="flex flex-col gap-16">
         <H2 id="install">{s.install}</H2>
         {p.ownerOnly ? (
@@ -89,9 +55,9 @@ function PluginPage() {
       {contents.length ? (
         <section className="flex flex-col gap-16">
           <H2 id="contents">{s.contentsTitle}</H2>
-          <LinkList
+          <GroupedLinkList
             items={contents.map(([label, href, n]) => ({
-              href: `${basePath()}/${langCode}/${href}`,
+              href: `${basePath()}/${lang}/${href}`,
               label: label,
               meta: n,
               titleClassName: "font-mono text-13 text-text-secondary",

@@ -1,8 +1,7 @@
 import { useState, useMemo } from 'react'
 import { DocsPage } from '../../_shared/ui/docs/DocsPage'
-import { LinkRow } from '@leobo96/design-system/src/components/LinkRow'
+import { GroupedLinkList } from '../../_shared/ui/GroupedLinkList'
 import { basePath } from '../../_shared/data/data'
-import { IndexSection } from '@leobo96/design-system/src/components/IndexSection'
 import { Typography } from '@leobo96/design-system/src/components/Typography'
 import { t, type Lang } from '../../_shared/lib/i18n'
 import { toolkitSidebar } from '../../_shared/lib/model'
@@ -56,27 +55,23 @@ export function SkillsListWidget({ lang, data, plugins: allPlugins }: { lang: La
         {shown.length} {s.results}
       </Typography>
       {shown.length === 0 ? <Typography preset="intro" as="p">{s.noMatches}</Typography> : null}
-      {withSkills.map((p: any) => (
-        <IndexSection key={p.name} id={p.name} title={p.displayName}>
-          <ul>
-            {shown
-              .filter((e: any) => e.plugin === p.name)
-              .map((sk: any) => (
-                <li key={sk.name}>
-                  <LinkRow
-                    href={`${basePath()}/${lang}/plugins/${sk.plugin}/skills/${sk.name}/`}
-                    title={sk.name}
-                    description={sk.description}
-                    meta={sk.plugin}
-                    titleClassName="font-mono text-14 break-words phone:w-sidebar"
-                    descriptionClassName="text-text-secondary"
-                    metaClassName="font-mono text-13 text-text-secondary"
-                  />
-                </li>
-              ))}
-          </ul>
-        </IndexSection>
-      ))}
+      <GroupedLinkList
+        groups={withSkills.map((p: any) => ({
+          id: p.name,
+          title: p.displayName,
+          items: shown
+            .filter((e: any) => e.plugin === p.name)
+            .map((sk: any) => ({
+              href: `${basePath()}/${lang}/plugins/${sk.plugin}/skills/${sk.name}/`,
+              label: sk.name,
+              description: sk.description,
+              meta: sk.plugin,
+              titleClassName: "font-mono text-14 break-words phone:w-sidebar",
+              descriptionClassName: "text-text-secondary",
+              metaClassName: "font-mono text-13 text-text-secondary",
+            }))
+        }))}
+      />
     </DocsPage>
   )
 }
