@@ -76,7 +76,8 @@ export function HomeWidget({ lang, data, pluginByName }: { lang: Lang; data: any
                     title={pluginByName[name].displayName}
                     description={pluginByName[name].description}
                     meta={pluginByName[name].ownerOnly ? `owner · ${s.listedNotOffered}` : `${pluginByName[name].skillCount} ${s.skillsCount}`}
-                    titleClassName="font-serif text-entryTitleCompact phone:w-sidebar"
+                    titlePreset="entryTitleCompact"
+                    titleClassName="phone:w-sidebar"
                     descriptionClassName="text-text-secondary"
                     metaClassName="font-mono text-13 text-text-secondary"
                   />

@@ -26,7 +26,7 @@ export function ConceptsListWidget({ lang, concepts }: { lang: Lang; concepts: a
             href: `/${lang}/concepts/${c.slug}/`,
             label: c.title,
             description: c.lede,
-            titleClassName: "font-serif text-entryTitleCompact",
+            titlePreset: "entryTitleCompact",
             descriptionClassName: "text-text-secondary",
           }))}
         />
