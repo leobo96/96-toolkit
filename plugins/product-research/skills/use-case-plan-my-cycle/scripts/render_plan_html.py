@@ -29,7 +29,8 @@ Plan JSON:
   "summary": ["line", "line"],
   "days": [{"label": "Wed 16", "items": ["Day 1: suites red now"]}],
   "sections": [{"heading": "Day 1", "basis": "C", "note": "optional", "rows": [
-      {"id": "DEV-4596", "size": "S", "next": "...", "decision": "D2", "link": "optional URL"}]}],
+      {"id": "DEV-4596", "size": "S", "next": "...", "decision": "D2", "link": "optional URL",
+      "group": "optional sub-heading, e.g. completion status; a row starts a new sub-group when it changes"}]}],
   "decisions": [{"id": "D1", "title": "...", "owner": "Leo", "body": "...", "unblocks": ["PLA-577"],
       "options": [{"label": "...", "detail": "...", "recommended": true}]}],
   "unverified": ["..."], "approval": "Do you approve this plan?"
@@ -130,6 +131,7 @@ th{text-align:left;color:var(--ink-tertiary);@t-label-sm@;padding:10px 16px;bord
 td{padding:8px 16px;border-bottom:1px solid var(--line);vertical-align:top}
 tr:last-child td{border-bottom:0}
 td.id{white-space:nowrap}
+tr.grp th{background:var(--inset);color:var(--ink-secondary);border-bottom:1px solid var(--line)}
 .tag{display:inline-block;border:1px solid var(--line-strong);border-radius:@r-badge@;padding:0 6px;margin:0 4px 2px 0;background:var(--paper);color:var(--ink-secondary);@t-tag@;white-space:nowrap}
 .tag.info{background:var(--info-tint);border-color:transparent;color:var(--accent-ink)}
 .tag.warn{background:var(--warning-tint);border-color:transparent;color:var(--warning)}
@@ -388,6 +390,18 @@ def row_html(row, section):
             f'<td>{basis_tag(row, section)}</td><td>{esc(row.get("next", ""))}{link_html(row)}</td></tr>')
 
 
+def rows_html(rows, section):
+    """Rows in order; a row's optional `group` label opens a sub-header row whenever it changes."""
+    out, current = [], None
+    for row in rows:
+        group = row.get("group")
+        if group and group != current:
+            out.append(f'<tr class="grp"><th colspan="5">{esc(group)}</th></tr>')
+        current = group or current
+        out.append(row_html(row, section))
+    return "".join(out)
+
+
 def slug(text):
     return re.sub(r"[^a-z0-9]+", "-", text.lower()).strip("-") or "section"
 
@@ -404,7 +418,7 @@ def section_html(section, index):
     if rows:
         out.append('<div class="card scroll" style="margin-top:16px"><table><thead><tr>'
                    f'<th>{L["issue"]}</th><th>{L["title"]}</th><th>{L["status"]}</th><th>{L["basis"]}</th><th>{L["next"]}</th></tr></thead><tbody>'
-                   + "".join(row_html(r, section) for r in rows) + "</tbody></table></div>")
+                   + rows_html(rows, section) + "</tbody></table></div>")
     out.append("</section>")
     return "".join(out)
 
