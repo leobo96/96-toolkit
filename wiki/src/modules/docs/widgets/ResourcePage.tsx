@@ -1,5 +1,5 @@
 import { DocsPage } from './DocsPage'
-import { FallbackNote } from '../../shared/ui/ui'
+import { FallbackNote } from '@leobo96/design-system/src/components/FallbackNote'
 import { basePath } from '../../shared/data/data'
 import { headingsOf, localize } from '../../shared/lib/headings'
 import { t, type Lang } from '../../shared/lib/i18n'
@@ -23,7 +23,7 @@ export function ResourcePage({
       edit={edit}
       headings={headingsOf(html)}
     >
-      <FallbackNote lang={lang} />
+      <FallbackNote text={s.fallback} />
       <div className="prose-doc" dangerouslySetInnerHTML={{ __html: localize(html, lang, basePath()) }} />
     </DocsPage>
   )

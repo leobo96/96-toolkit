@@ -1,6 +1,8 @@
-import { Ast, FallbackNote, Install } from '../../shared/ui/ui'
+import { Ast } from '../../shared/ui/ui'
 import { Typography } from '@leobo96/design-system/src/components/Typography'
 import { LinkRow } from '@leobo96/design-system/src/components/LinkRow'
+import { InstallCommand } from '@leobo96/design-system/src/components/InstallCommand'
+import { FallbackNote } from '@leobo96/design-system/src/components/FallbackNote'
 import { hrefFor } from '../docs/Sidebar'
 import { curated } from '../../shared/lib/curated'
 import { t, type Lang } from '../../shared/lib/i18n'
@@ -22,8 +24,8 @@ export function HomeWidget({ lang, data, pluginByName }: { lang: Lang; data: any
         </Typography>
         <Typography preset="intro">{s.lede}</Typography>
         <Typography preset="intro">{s.sublede}</Typography>
-        <Install lang={lang} command={`${MARKETPLACE_COMMAND} && ${installCommand('qa')}`} />
-        <FallbackNote lang={lang} />
+        <InstallCommand command={`${MARKETPLACE_COMMAND} && ${installCommand('qa')}`} />
+        <FallbackNote text={s.fallback} />
       </header>
       <section aria-labelledby="start-here" className="flex flex-col gap-16 scroll-mt-header">
         <Typography preset="metaLabel" as="h2" id="start-here">{s.homeStartHere}</Typography>

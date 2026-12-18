@@ -1,6 +1,7 @@
 import { DocsPage, H2 } from '../../docs/widgets/DocsPage'
 import { Typography } from '@leobo96/design-system/src/components/Typography'
-import { Install, FallbackNote } from '../../shared/ui/ui'
+import { FallbackNote } from '@leobo96/design-system/src/components/FallbackNote'
+import { InstallCommand } from '@leobo96/design-system/src/components/InstallCommand'
 import { t, type Lang } from '../../shared/lib/i18n'
 import { pluginSidebar, installCommand } from '../../shared/lib/model'
 
@@ -45,13 +46,13 @@ export function PluginDetailWidget({
       tracked={false}
       headings={headings}
     >
-      <FallbackNote lang={langCode as Lang} />
+      <FallbackNote text={s.fallback} />
       <section className="flex flex-col gap-16">
         <H2 id="install">{s.install}</H2>
         {p.ownerOnly ? (
           <Typography preset="intro" as="p">{s.noInstallOwner} ({p.ownerPieceCount} {s.ownerPieces}.)</Typography>
         ) : (
-          <Install lang={langCode as Lang} command={installCommand(p.name)} />
+          <InstallCommand command={installCommand(p.name)} />
         )}
       </section>
       <section className="flex flex-col gap-16">

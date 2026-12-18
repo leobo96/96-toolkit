@@ -1,5 +1,6 @@
 import { DocsPage, H2 } from '../../docs/widgets/DocsPage'
-import { FallbackNote, Install } from '../../shared/ui/ui'
+import { FallbackNote } from '@leobo96/design-system/src/components/FallbackNote'
+import { InstallCommand } from '@leobo96/design-system/src/components/InstallCommand'
 import { Typography } from '@leobo96/design-system/src/components/Typography'
 import { t, type Lang } from '../../shared/lib/i18n'
 import { pluginSidebar, installCommand } from '../../shared/lib/model'
@@ -41,7 +42,7 @@ export function SkillDetailWidget({ lang, skill, html, plugin, s }: { lang: Lang
       edit={skill.edit}
       headings={headings}
     >
-      <FallbackNote lang={lang} />
+      <FallbackNote text={s.fallback} />
       <section className="flex flex-col gap-12">
         <H2 id="when-to-use">{s.whenToUse}</H2>
         <Typography preset="intro">{skill.description}</Typography>
@@ -54,7 +55,7 @@ export function SkillDetailWidget({ lang, skill, html, plugin, s }: { lang: Lang
       {isGuide ? (
         <section className="flex flex-col gap-12">
           <H2 id="how-to-invoke">{s.howToInvoke}</H2>
-          {plugin.ownerOnly ? null : <Install lang={lang} command={installCommand(skill.plugin)} />}
+          {plugin.ownerOnly ? null : <InstallCommand command={installCommand(skill.plugin)} />}
           <p>
             <code className="font-mono text-14">{skill.plugin}:{skill.name}</code>{' '}
             <Typography preset="controlLabel" as="span">
