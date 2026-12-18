@@ -99,6 +99,7 @@ When every group spec'd, write plan in umbrella's agent block replacing draft: f
 
 ## 7. Stop and report
 
+**Last step, always:** create or update the planning decision artifact (`references/triage-inbox-execution.md`, "Decisions for you") after the completion gate; the chat report ends with its link.
 **Completion gate first:** run the checks of `references/triage-inbox-execution.md`, "Completion gate" (comment per row, no placeholder comment, evidence and fix-ready brief per item); fix what fails, then report.
 **Write only to the tracker issues this run created/edits (umbrella, comments, sub-issues).** Every other system read-only: no resolve/ignore/assign/note in error monitor, no support-inbox reply/note, no PR comment, no repo write. Log-only/already-fixed/vendor-transient item gets proposed outcome in umbrella comment/table; person resolves it. Do not implement. Do not open worktree/branch/PR: plan only describes them. Do not reply to customers. Implementation starts only from new instruction naming umbrella issue.
 
