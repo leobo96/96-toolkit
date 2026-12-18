@@ -26,7 +26,7 @@ import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { frontmatter } from './lib/frontmatter.mjs'
 import { gitDate, isShallow } from './lib/gitdate.mjs'
-import { sectionOf, startHereFor, typeOf } from '../src/lib/sections.js'
+import { sectionOf, startHereFor, typeOf } from '../src/shared/lib/sections.js'
 
 const here = dirname(fileURLToPath(import.meta.url))
 const wiki = join(here, '..')

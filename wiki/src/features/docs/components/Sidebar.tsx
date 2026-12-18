@@ -1,5 +1,5 @@
-import { basePath } from '../../shared/data/data'
-import { t, type Lang } from '../../shared/lib/i18n'
+import { basePath } from '../../../shared/data/data'
+import { t, type Lang } from '../../../shared/lib/i18n'
 
 export type NavItem = { title: string; key?: string; href: string; mono?: boolean }
 export type NavGroup = { id: string; title: string; items: NavItem[] }

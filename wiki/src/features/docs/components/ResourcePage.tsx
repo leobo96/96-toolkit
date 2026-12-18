@@ -1,9 +1,9 @@
 import { DocsPage } from './DocsPage'
-import { FallbackNote } from '../ui'
-import { basePath } from '../../shared/data/data'
-import { headingsOf, localize } from '../../shared/lib/headings'
-import { t, type Lang } from '../../shared/lib/i18n'
-import { toolkitSidebar } from '../../shared/lib/model'
+import { FallbackNote } from '../../../shared/ui/ui'
+import { basePath } from '../../../shared/data/data'
+import { headingsOf, localize } from '../../../shared/lib/headings'
+import { t, type Lang } from '../../../shared/lib/i18n'
+import { toolkitSidebar } from '../../../shared/lib/model'
 
 // FAQ and Troubleshooting share one shape: curated markdown with one h2 per entry.
 export function ResourcePage({

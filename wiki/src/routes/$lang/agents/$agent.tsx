@@ -1,11 +1,11 @@
 import { createFileRoute, notFound } from '@tanstack/react-router'
-import { DocsPage, H2 } from '../../../components/docs/DocsPage'
-import { hrefFor } from '../../../components/docs/Sidebar'
+import { DocsPage, H2 } from '../../../features/docs/components/DocsPage'
+import { hrefFor } from '../../../features/docs/components/Sidebar'
 import { Typography } from '@leobo96/design-system/src/components/Typography'
-import { FallbackNote } from '../../../components/ui'
-import { agentByName, loadBody, pluginByName } from '../../../lib/data'
-import { isLang, t, type Lang } from '../../../lib/i18n'
-import { pluginSidebar } from '../../../lib/model'
+import { FallbackNote } from '../../../shared/ui/ui'
+import { agentByName, loadBody, pluginByName } from '../../../shared/data/data'
+import { isLang, t, type Lang } from '../../../shared/lib/i18n'
+import { pluginSidebar } from '../../../shared/lib/model'
 
 export const Route = createFileRoute('/$lang/agents/$agent')({
   loader: async ({ params }) => {
