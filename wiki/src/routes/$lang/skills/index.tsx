@@ -1,6 +1,7 @@
 import { createFileRoute, notFound } from '@tanstack/react-router'
 import { useMemo, useState } from 'react'
 import { DocsPage } from '../../../components/docs/DocsPage'
+import { IndexSection } from '@leobo96/design-system/src/components/IndexSection'
 import { SkillRow } from '../../../components/ui'
 import { counts, plugins, skills } from '../../../lib/data'
 import { isLang, t, type Lang } from '../../../lib/i18n'
@@ -54,14 +55,13 @@ function SkillsIndex() {
       <p aria-live="polite" className="font-mono text-13 text-text-secondary">{shown.length} {s.results}</p>
       {shown.length === 0 ? <p className="text-text-secondary">{s.noMatches}</p> : null}
       {withSkills.map((p) => (
-        <section key={p.name} className="flex flex-col gap-8">
-          <h2 id={p.name} className="scroll-mt-header font-mono text-14 font-normal uppercase tracking-120 text-text-secondary">{p.displayName}</h2>
+        <IndexSection key={p.name} id={p.name} title={p.displayName}>
           <ul>
             {shown.filter((e) => e.plugin === p.name).map((sk) => (
               <SkillRow key={sk.name} lang={lang} skill={sk} />
             ))}
           </ul>
-        </section>
+        </IndexSection>
       ))}
     </DocsPage>
   )

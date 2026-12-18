@@ -3,7 +3,11 @@ import { basePath } from '../../lib/data'
 import { t, type Lang } from '../../lib/i18n'
 import { Ast } from '../ui'
 import { OPEN_EVENT } from './Palette'
-import { ThemeSelect } from './ThemeSelect'
+import { applyChoice } from './ThemeSelect'
+import { ThemeToggle } from '@leobo96/design-system/src/components/ThemeToggle'
+import { useEffect, useState } from 'react'
+
+export type Theme = 'light' | 'dark'
 
 const NAV = [
   ['start', 'navStart'],
@@ -39,6 +43,16 @@ export function Header({ lang, seg }: { lang: Lang; seg: string[] }) {
   const rest = seg.slice(1).join('/')
   const otherHref = `${basePath()}/${otherLang}/${rest}${rest ? '/' : ''}`
   const current = (key: string) => section === key.split('/')[0] || (key === 'skills' && section === 'agents')
+
+  const [theme, setTheme] = useState<Theme>('light')
+  useEffect(() => {
+    try {
+      const v = localStorage.getItem('wiki-theme')
+      if (v === 'light' || v === 'dark') setTheme(v)
+    } catch {}
+    applyChoice(theme)
+  }, [theme])
+  const toggleTheme = () => setTheme((t) => (t === 'light' ? 'dark' : 'light'))
   return (
     <>
     <header className="h-header sticky top-0 z-40 flex items-center gap-24 border-b border-border-subtle bg-surface-page px-16">
@@ -63,7 +77,7 @@ export function Header({ lang, seg }: { lang: Lang; seg: string[] }) {
           <kbd className="font-mono text-13">{s.searchHint}</kbd>
         </button>
         <span className="hidden phone:inline">
-          <ThemeSelect lang={lang} />
+          <ThemeToggle theme={theme} onToggleTheme={toggleTheme} placement="bar" />
         </span>
         <a
           href={otherHref}
@@ -80,7 +94,7 @@ export function Header({ lang, seg }: { lang: Lang; seg: string[] }) {
         <nav aria-label={s.primaryNav} className="flex items-center gap-4">
           <NavLinks lang={lang} current={current} s={s} />
         </nav>
-        <ThemeSelect lang={lang} />
+        <ThemeToggle theme={theme} onToggleTheme={toggleTheme} placement="bar" />
       </div>
     </>
   )
