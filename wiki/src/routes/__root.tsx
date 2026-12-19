@@ -5,7 +5,7 @@ import {
   Scripts,
 } from '@tanstack/react-router'
 import { Typography } from '@leobo96/design-system/src/components/Typography'
-import { WikiLayout } from '../modules/_shared/ui/layout/WikiLayout'
+import { WikiLayout } from '@leobo96/design-system/src/components/WikiLayout/WikiLayout'
 import { Ast } from '../modules/_shared/ui/ui'
 import { basePath } from '../modules/_shared/data/data'
 import { isLang, t } from '../modules/_shared/lib/i18n'
@@ -20,6 +20,19 @@ const Wiki = () => (
     t={t}
     Ast={Ast}
     searchEntries={searchEntries}
+    shim={SHIM}
+    themeScript={THEME}
+    navItems={[
+      ['start', 'navStart'],
+      ['plugins', 'navPlugins'],
+      ['concepts', 'navConcepts'],
+      ['skills', 'navReference'],
+      ['resources/faq', 'navResources'],
+    ]}
+    siteName="96 Toolkit"
+    openEvent="wiki:open-palette"
+    suggestions={['qa', 'use-case-bugfix', 'sign-off']}
+    sourceUrl="https://github.com/leobo96/96-toolkit/edit/main/"
   />
 )
 
