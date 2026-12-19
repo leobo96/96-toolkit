@@ -34,7 +34,10 @@ test('no colour or px literal in src outside styles.css', () => {
   for (const f of walk(join(root, 'src'))) {
     if (f.endsWith('styles.css') || f.includes('/generated/') || f.endsWith('routeTree.gen.ts') || !/\.(tsx?|jsx?|css)$/.test(f)) continue
     // theme-color meta tags are browser chrome and need a literal colour.
-    const text = readFileSync(f, 'utf8').split('\n').filter((l) => !l.includes('theme-color')).join('\n')
+    // Drop the whole element (attributes can span lines) before scanning.
+    const text = readFileSync(f, 'utf8')
+      .replace(/<meta[\s\S]*?theme-color[\s\S]*?\/?>/g, '')
+      .split('\n')
     if (/rgba?\(|#[0-9a-fA-F]{6}\b|\b\d+px\b/.test(text)) bad.push(f.replace(root, ''))
   }
   assert.deepEqual(bad, [])
