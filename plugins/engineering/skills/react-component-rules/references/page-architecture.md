@@ -25,6 +25,7 @@
 - **Picker/option constants** consumed by one section's form or sheet get their own file (`<section>-options.tsx`), not folded into the form schema file.
 - **Derived/scored business logic** (adequacy, attainment, thresholds) reading output data is an output/report-layer concern, living beside the renderer that displays it. A data-entry section only collects; it doesn't also score.
 - **Prefer importing a shared enum directly over a local narrowed re-export**, unless 2+ files consume the narrowed type; then one shared export beside the type it narrows, never the same `Exclude<...>` at each call site.
+- **`layout/` and `components/` are sibling folders under a feature.** Layout shells (no domain data, no query hooks) go in `layout/`; content components go in `components/`. Never mix page chrome and domain content in one folder.
 
 ## Module independence
 - **Modules never import from each other.** A module's files may only import from within their own module folder, from `_shared`, or from external packages. No `../../<other-module>/...` relative imports and no `#/modules/<other-module>/...` alias imports. When two modules need the same thing, move it to `_shared` and have both import from there.

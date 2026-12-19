@@ -38,6 +38,8 @@ capabilities:
 - **The zod schema and its `Get<Name>Output` type live in the hook file**, never in the `.mock`. Consumers and the mock `import type` from the hook. Type the mock as `Get<Name>Output` so schema drift is a compile error.
 - **A mock of a fetched shape sits beside the hook that declares it**, named `get-x.mock.ts`, never in a module-level `mocks/` folder. Tell that you broke it: a mock used across modules with no `useQuery` next to it. Mocks that aren't fetch shapes (context, SDK client, story fixtures) sit beside whatever they stand in for.
 - **Consumers index the output type for nested shapes** (`GetXOutput["scores"][number]`); don't export a standalone element type.
+- **One custom query hook per data concern.** Each fetched shape has exactly one hook (`useGetX` in `<name>.tsx`, beside `get-x.mock.ts`). The hook owns the `useQuery` call, its cache key and any select/transform; it never renders UI. A route or container calls the hook and passes the resolved data to a presentational component as props. Data fetching never lives inside a presentational component body.
+- **Extract a shared hook when two hooks share a concern.** Two `useQuery`/`useMutation` calls with the same cache-key shape, transform or invalidation pattern are one concern: extract a single custom hook and call it from each consumer. Never duplicate query logic per component.
 - **Commands: the schema only types the payload.** Infer the command type from a mirror of the backend schema and send the value as-is. Client-side `.parse()` before POST re-runs the server's job and turns contract drift into a thrown error instead of the 4xx that names it.
 
 ## Response shape

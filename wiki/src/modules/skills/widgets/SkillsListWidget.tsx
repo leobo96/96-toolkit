@@ -1,4 +1,4 @@
-import { useState, useMemo } from 'react'
+import { useState } from 'react'
 import { DocsPageLayout } from '@leobo96/design-system/src/components/DocsPageLayout/DocsPageLayout'
 import { GroupedLinkList } from '@leobo96/design-system/src/components/GroupedLinkList'
 import { basePath } from '../../_shared/data/data'
@@ -8,23 +8,11 @@ import { toolkitSidebar } from '../../_shared/lib/model'
 import { searchEntries } from '../../_shared/lib/search.js'
 import { prevNext } from '../../_shared/lib/sidebar.js'
 
-export function SkillsListWidget({ lang, data, plugins: allPlugins }: { lang: Lang; data: any; plugins: any[] }) {
+export function SkillsListWidget({ lang, entries, plugins, counts }: { lang: Lang; entries: any[]; plugins: any[]; counts: any }) {
   const s = t(lang)
   const [q, setQ] = useState('')
-  const entries = useMemo(
-    () =>
-      allPlugins.flatMap((p) =>
-        (data.skills || []).filter((sk: any) => sk.plugin === p.name).map((sk: any) => ({
-          ...sk,
-          type: 'skill',
-          title: sk.name,
-          text: `${sk.description} ${sk.intents.join(' ')}`,
-        }))
-      ),
-    [allPlugins, data.skills]
-  )
   const shown = q.trim() ? searchEntries(entries, q, entries.length) : entries
-  const withSkills = allPlugins.filter((p: any) => shown.some((e: any) => e.plugin === p.name))
+  const withSkills = plugins.filter((p: any) => shown.some((e: any) => e.plugin === p.name))
 
   return (
     <DocsPageLayout
@@ -39,9 +27,9 @@ export function SkillsListWidget({ lang, data, plugins: allPlugins }: { lang: La
       t={t}
       basePath={basePath}
       prevNext={prevNext}
-      headings={allPlugins.filter((p: any) => p.skillCount > 0).map((p: any) => ({ id: p.name, title: p.displayName }))}
+      headings={plugins.filter((p: any) => p.skillCount > 0).map((p: any) => ({ id: p.name, title: p.displayName }))}
     >
-      <Typography preset="controlLabel" as="p">{data.counts?.publicSkills ?? ''} {s.publicSkills}</Typography>
+      <Typography preset="controlLabel" as="p">{counts?.publicSkills ?? ''} {s.publicSkills}</Typography>
       {lang === 'it' ? <Typography preset="controlLabel" as="p">{s.dataInEnglish}</Typography> : null}
       <label className="flex flex-col gap-8">
         <span>
