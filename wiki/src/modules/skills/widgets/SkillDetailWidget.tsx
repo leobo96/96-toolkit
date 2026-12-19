@@ -1,4 +1,4 @@
-import { DocsPage, H2 } from '../../_shared/ui/docs/DocsPage'
+import { DocsPage } from '../../_shared/ui/docs/DocsPage'
 import { FallbackNote } from '@leobo96/design-system/src/components/FallbackNote'
 import { InstallCommand } from '@leobo96/design-system/src/components/InstallCommand'
 import { LinkList } from '@leobo96/design-system/src/components/LinkList'
@@ -48,7 +48,7 @@ export function SkillDetailWidget({ lang, skill, html, plugin, s }: { lang: Lang
     >
       {lang === 'it' ? <FallbackNote text={s.fallback} /> : null}
       <section className="flex flex-col gap-12">
-        <H2 id="when-to-use">{s.whenToUse}</H2>
+        <Typography preset="sectionHeading" as="h2" id="when-to-use">{s.whenToUse}</Typography>
         <Typography preset="intro">{skill.description}</Typography>
         {skill.intents.length ? (
           <Typography preset="controlLabel" as="p">
@@ -58,7 +58,7 @@ export function SkillDetailWidget({ lang, skill, html, plugin, s }: { lang: Lang
       </section>
       {isGuide ? (
         <section className="flex flex-col gap-12">
-          <H2 id="how-to-invoke">{s.howToInvoke}</H2>
+          <Typography preset="sectionHeading" as="h2" id="how-to-invoke">{s.howToInvoke}</Typography>
           {plugin.ownerOnly ? null : <InstallCommand command={installCommand(skill.plugin)} />}
           <p>
             <code className="font-mono text-14">{skill.plugin}:{skill.name}</code>{' '}
@@ -74,7 +74,7 @@ export function SkillDetailWidget({ lang, skill, html, plugin, s }: { lang: Lang
         </section>
       ) : (
         <section className="flex flex-col gap-12">
-          <H2 id="identifier">{s.identifier}</H2>
+          <Typography preset="sectionHeading" as="h2" id="identifier">{s.identifier}</Typography>
           <p><code className="font-mono text-14">{skill.plugin}:{skill.name}</code></p>
           {skill.argumentHint ? (
             <Typography preset="controlLabel" as="p">
@@ -89,7 +89,7 @@ export function SkillDetailWidget({ lang, skill, html, plugin, s }: { lang: Lang
         </section>
       )}
       <section className="flex flex-col gap-12">
-        <H2 id="inputs">{s.inputsTitle}</H2>
+        <Typography preset="sectionHeading" as="h2" id="inputs">{s.inputsTitle}</Typography>
         <DataList
           items={skill.inputs.map((i: any) => ({
             label: i.name,
@@ -98,7 +98,7 @@ export function SkillDetailWidget({ lang, skill, html, plugin, s }: { lang: Lang
         />
       </section>
       <section className="flex flex-col gap-12">
-        <H2 id="outputs">{s.outputsTitle}</H2>
+        <Typography preset="sectionHeading" as="h2" id="outputs">{s.outputsTitle}</Typography>
         <DataList
           items={skill.outputs.map((o: any) => ({
             label: o.name,
@@ -108,7 +108,7 @@ export function SkillDetailWidget({ lang, skill, html, plugin, s }: { lang: Lang
       </section>
       {related.length ? (
         <section className="flex flex-col gap-12">
-          <H2 id="related">{s.relatedTitle}</H2>
+          <Typography preset="sectionHeading" as="h2" id="related">{s.relatedTitle}</Typography>
           <LinkList
             items={related.map((n: string) => ({
               href: `${basePath()}/${lang}/plugins/${skill.plugin}/skills/${n}/`,
@@ -118,7 +118,7 @@ export function SkillDetailWidget({ lang, skill, html, plugin, s }: { lang: Lang
         </section>
       ) : null}
       <section className="flex flex-col gap-12">
-        <H2 id="used-by">{s.usedBy}</H2>
+        <Typography preset="sectionHeading" as="h2" id="used-by">{s.usedBy}</Typography>
         {usedBy.length ? (
           <LinkList
             items={usedBy.map((a: any) => ({
@@ -132,7 +132,7 @@ export function SkillDetailWidget({ lang, skill, html, plugin, s }: { lang: Lang
         )}
       </section>
       <section className="flex flex-col gap-12">
-        <H2 id="details">{s.detailsTitle}</H2>
+        <Typography preset="sectionHeading" as="h2" id="details">{s.detailsTitle}</Typography>
         <div className="prose-doc" dangerouslySetInnerHTML={{ __html: sanitizeHtml(html) }} />
       </section>
     </DocsPage>

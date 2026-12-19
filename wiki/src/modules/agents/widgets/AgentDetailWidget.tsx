@@ -1,4 +1,4 @@
-import { DocsPage, H2 } from '../../_shared/ui/docs/DocsPage'
+import { DocsPage } from '../../_shared/ui/docs/DocsPage'
 import { Typography } from '@leobo96/design-system/src/components/Typography'
 import { basePath } from '../../_shared/data/data'
 import { t, type Lang } from '../../_shared/lib/i18n'
@@ -34,11 +34,11 @@ export function AgentDetailWidget({ lang, agent, soulHtml, plugin, s }: { lang: 
       headings={headings}
     >
       <section className="flex flex-col gap-12">
-        <H2 id="role">{s.agentRole}</H2>
+        <Typography preset="sectionHeading" as="h2" id="role">{s.agentRole}</Typography>
         <Typography preset="intro">{agent.description}</Typography>
       </section>
       <section className="flex flex-col gap-12">
-        <H2 id="contract">{s.reportsTo}</H2>
+        <Typography preset="sectionHeading" as="h2" id="contract">{s.reportsTo}</Typography>
         <dl className="grid grid-cols-halves gap-x-16 gap-y-8 font-mono text-14">
           <dt><Typography preset="controlLabel" as="span">{s.reportsTo}</Typography></dt>
           <dd>{reports}</dd>
@@ -49,7 +49,7 @@ export function AgentDetailWidget({ lang, agent, soulHtml, plugin, s }: { lang: 
         </dl>
       </section>
       <section className="flex flex-col gap-12">
-        <H2 id="preloaded">{s.preloaded}</H2>
+        <Typography preset="sectionHeading" as="h2" id="preloaded">{s.preloaded}</Typography>
         <ul className="flex flex-col">
           {agent.preloaded.map((x: any) => (
             <li key={x.name}>
@@ -67,7 +67,7 @@ export function AgentDetailWidget({ lang, agent, soulHtml, plugin, s }: { lang: 
       </section>
       {agent.souls.length ? (
         <section className="flex flex-col gap-24">
-          <H2 id="souls">{s.soul}</H2>
+          <Typography preset="sectionHeading" as="h2" id="souls">{s.soul}</Typography>
           {agent.souls.map((soul: any) => (
             <div key={soul.name} className="flex flex-col gap-12">
               <Typography preset="entryTitleCompact" as="h3">{soul.name}</Typography>

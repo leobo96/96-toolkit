@@ -1,4 +1,4 @@
-import { DocsPage, H2 } from '../../_shared/ui/docs/DocsPage'
+import { DocsPage } from '../../_shared/ui/docs/DocsPage'
 import { GroupedLinkList } from '@leobo96/design-system/src/components/GroupedLinkList'
 import { InstallCommand } from '@leobo96/design-system/src/components/InstallCommand'
 import { FallbackNote } from '@leobo96/design-system/src/components/FallbackNote'
@@ -37,7 +37,7 @@ export function PluginDetailWidget({ lang, p, s }: { lang: Lang; p: any; s: Retu
     >
       {lang === 'it' ? <FallbackNote text={s.fallback} /> : null}
       <section className="flex flex-col gap-16">
-        <H2 id="install">{s.install}</H2>
+        <Typography preset="sectionHeading" as="h2" id="install">{s.install}</Typography>
         {p.ownerOnly ? (
           <Typography preset="intro" as="p">{s.noInstallOwner} ({p.ownerPieceCount} {s.ownerPieces}.)</Typography>
         ) : (
@@ -45,7 +45,7 @@ export function PluginDetailWidget({ lang, p, s }: { lang: Lang; p: any; s: Retu
         )}
       </section>
       <section className="flex flex-col gap-16">
-        <H2 id="purpose">{s.purpose}</H2>
+        <Typography preset="sectionHeading" as="h2" id="purpose">{s.purpose}</Typography>
         <Typography preset="intro" as="p">{p.description}</Typography>
         {p.note ? <p>{p.note}</p> : null}
         <Typography preset="controlLabel" as="p">
@@ -54,7 +54,7 @@ export function PluginDetailWidget({ lang, p, s }: { lang: Lang; p: any; s: Retu
       </section>
       {contents.length ? (
         <section className="flex flex-col gap-16">
-          <H2 id="contents">{s.contentsTitle}</H2>
+          <Typography preset="sectionHeading" as="h2" id="contents">{s.contentsTitle}</Typography>
           <GroupedLinkList
             items={contents.map(([label, href, n]) => ({
               href: `${basePath()}/${lang}/${href}`,
@@ -68,7 +68,7 @@ export function PluginDetailWidget({ lang, p, s }: { lang: Lang; p: any; s: Retu
       ) : null}
       {p.name === 'guard' ? (
         <section className="flex flex-col gap-16">
-          <H2 id="hooks">{s.hooks}</H2>
+          <Typography preset="sectionHeading" as="h2" id="hooks">{s.hooks}</Typography>
           <ul className="flex flex-col font-mono text-14">
             {p.hooks.map((h: string) => (
               <li key={h} className="border-b border-border-subtle py-8">{h}</li>

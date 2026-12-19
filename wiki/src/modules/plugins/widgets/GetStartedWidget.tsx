@@ -1,4 +1,4 @@
-import { DocsPage, H2 } from '../../_shared/ui/docs/DocsPage'
+import { DocsPage } from '../../_shared/ui/docs/DocsPage'
 import { FallbackNote } from '@leobo96/design-system/src/components/FallbackNote'
 import { InstallCommand } from '@leobo96/design-system/src/components/InstallCommand'
 import { Typography } from '@leobo96/design-system/src/components/Typography'
@@ -39,7 +39,7 @@ export function GetStartedWidget({
     >
       {lang === 'it' ? <FallbackNote text={s.fallback} /> : null}
       <section className="flex flex-col gap-16">
-        <H2 id="install">{s.install}</H2>
+        <Typography preset="sectionHeading" as="h2" id="install">{s.install}</Typography>
         {p.ownerOnly ? (
           <Typography preset="intro" as="p">{s.noInstallOwner}</Typography>
         ) : (
@@ -50,7 +50,7 @@ export function GetStartedWidget({
         )}
       </section>
       <section className="flex flex-col gap-16">
-        <H2 id="first">{s.startHereCard}</H2>
+        <Typography preset="sectionHeading" as="h2" id="first">{s.startHereCard}</Typography>
         <a
           href={`${basePath()}/${lang}/plugins/${p.name}/skills/${skill.name}/`}
           className="flex flex-col gap-8 border border-border-subtle bg-surface-card p-16 text-text-primary no-underline"

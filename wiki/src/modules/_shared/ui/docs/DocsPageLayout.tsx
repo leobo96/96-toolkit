@@ -30,14 +30,6 @@ export type DocsPageLayoutProps = {
   children: ReactNode
 }
 
-export function H2({ id, children }: { id: string; children: ReactNode }) {
-  return (
-    <h2 id={id} className="scroll-mt-header font-mono text-14 font-normal uppercase tracking-120 text-text-secondary">
-      {children}
-    </h2>
-  )
-}
-
 const GROUP_LABEL: Record<string, string> = {
   overview: 'groupOverview',
   'get-started': 'groupGetStarted',
