@@ -3,6 +3,7 @@ import {
   HeadContent,
   Outlet,
   Scripts,
+  useLocation,
 } from '@tanstack/react-router'
 import { Typography } from '@leobo96/design-system/src/components/Typography'
 import { WikiLayout } from '@leobo96/design-system/src/components/WikiLayout/WikiLayout'
@@ -10,11 +11,15 @@ import { Ast } from '../modules/_shared/ui/ui'
 import { basePath } from '../modules/_shared/data/data'
 import { isLang, t } from '../modules/_shared/lib/i18n'
 import { searchEntries } from '../modules/_shared/lib/search.js'
+import '../styles.css'
 
 // WikiLayout is abstract: its wiki-specific dependencies are injected here at
 // the route boundary, keeping the layout folder independent.
-const Wiki = () => (
+const Wiki = () => {
+  const location = useLocation()
+  return (
   <WikiLayout
+    pathname={location.pathname}
     basePath={basePath}
     isLang={isLang}
     t={t}
@@ -35,16 +40,8 @@ const Wiki = () => (
     sourceUrl="https://github.com/leobo96/96-toolkit/edit/main/"
     headExtra={
       <>
-        <meta
-          name="theme-color"
-          media="(prefers-color-scheme: light)"
-          content="#EDE6DA"
-        />
-        <meta
-          name="theme-color"
-          media="(prefers-color-scheme: dark)"
-          content="#2D292E"
-        />
+        <meta name="theme-color" media="(prefers-color-scheme: light)" content="#EDE6DA" />
+        <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#2D292E" />
         <meta name="color-scheme" content="light dark" />
         <HeadContent />
       </>
@@ -53,7 +50,8 @@ const Wiki = () => (
   >
     <Outlet />
   </WikiLayout>
-)
+  )
+}
 
 // Old public wiki URLs are hash-based (/en/#/skills/leo-....md): the
 // fragment never reaches a server, so no host can redirect them. This shim

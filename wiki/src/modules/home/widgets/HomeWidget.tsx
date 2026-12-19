@@ -4,11 +4,12 @@ import { RevealList } from '@leobo96/design-system/src/components/RevealList'
 import { Typography } from '@leobo96/design-system/src/components/Typography'
 import { InstallCommand } from '@leobo96/design-system/src/components/InstallCommand'
 import { FallbackNote } from '@leobo96/design-system/src/components/FallbackNote'
-import { hrefFor } from '../../_shared/ui/docs/Sidebar'
 import { curated } from '../../_shared/lib/curated'
 import { t, type Lang } from '../../_shared/lib/i18n'
 import { MARKETPLACE_COMMAND, installCommand } from '../../_shared/lib/model'
 import { basePath } from '../../_shared/data/data'
+
+const hrefFor = (lang: Lang, href: string) => `${basePath()}/${lang}/${href}`
 
 export function HomeWidget({ lang, data, pluginByName }: { lang: Lang; data: any; pluginByName: any }) {
   const s = t(lang)

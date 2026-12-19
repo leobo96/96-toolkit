@@ -1,6 +1,6 @@
 {
   "dependencies": {
-    "@leobo96/design-system": "github:leobo96/design-system#v0.3.16",
+    "@leobo96/design-system": "github:leobo96/design-system#948bb62a0059915d3f3867c171e1f856ed78e22d",
     "@tanstack/react-router": "^1.171.0",
     "@tanstack/react-start": "^1.170.1",
     "react": "^19.3.1",

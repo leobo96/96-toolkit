@@ -1,15 +1,20 @@
-import { DocsPage } from '../../_shared/ui/docs/DocsPage'
+import { DocsPageLayout } from '@leobo96/design-system/src/components/DocsPageLayout/DocsPageLayout'
 import { FallbackNote } from '@leobo96/design-system/src/components/FallbackNote'
 import { Typography } from '@leobo96/design-system/src/components/Typography'
+import { basePath } from '../../_shared/data/data'
 import { t, type Lang } from '../../_shared/lib/i18n'
 import { sanitizeHtml } from '../../_shared/lib/sanitize'
+import { prevNext } from '../../_shared/lib/sidebar.js'
 
 export function ChangelogWidget({ lang, changelog, s }: { lang: Lang; changelog: any[]; s: ReturnType<typeof t> }) {
   const taken = new Set<string>()
   const entries = changelog.map((e) => ({ ...e, id: slugify(e.title, taken) }))
   return (
-    <DocsPage
+    <DocsPageLayout
       lang={lang}
+      t={t}
+      basePath={basePath}
+      prevNext={prevNext}
       sidebar={{ groups: [] }}
       href="resources/changelog/"
       crumbs={[{ title: s.navResources }, { title: s.changelog }]}
@@ -29,7 +34,7 @@ export function ChangelogWidget({ lang, changelog, s }: { lang: Lang; changelog:
           <div className="prose-doc" dangerouslySetInnerHTML={{ __html: sanitizeHtml(e.html) }} />
         </section>
       ))}
-    </DocsPage>
+    </DocsPageLayout>
   )
 }
 
