@@ -51,6 +51,16 @@ export default defineConfig({
   // The design-system dist uses extensionless ESM imports, which Node's SSR
   // loader cannot resolve; bundle it instead of externalizing it.
   ssr: { noExternal: ['@leobo96/design-system'] },
+  // The `motion` package (a design-system dependency) re-exports
+  // framer-motion from its react entry, but nothing in the wiki's import
+  // graph actually imports the `motion` package. Keep both external so
+  // rolldown never tries (and fails) to resolve framer-motion, which is
+  // not a wiki dependency.
+  build: {
+    rolldownOptions: {
+      external: ['motion', 'framer-motion'],
+    },
+  },
   plugins: [
     tanstackStart({
       router: { virtualRouteConfig: routes },
