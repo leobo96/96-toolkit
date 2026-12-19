@@ -186,8 +186,8 @@ importers:
   .:
     dependencies:
       '@leobo96/design-system':
-        specifier: github:leobo96/design-system#v0.3.16
-        version: https://codeload.github.com/leobo96/design-system/tar.gz/a7f678620c33a65c072873d00d0b686ab6dd51b5(react@19.3.1)(tailwind-variants@4.1.0)(tailwindcss@4.3.5)
+        specifier: github:leobo96/design-system#948bb62a0059915d3f3867c171e1f856ed78e22d
+        version: https://codeload.github.com/leobo96/design-system/tar.gz/948bb62a0059915d3f3867c171e1f856ed78e22d(react@19.3.1)(tailwind-variants@4.1.0)(tailwindcss@4.3.5)
       '@tanstack/react-router':
         specifier: ^1.171.0
         version: 1.171.0(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
@@ -328,9 +328,9 @@ packages:
   '@jridgewell/trace-mapping@0.3.31':
     resolution: {integrity: sha512-zzNR+SdQSDJzc8joaeP8QQoCQr8NuYx2dIIytl1QeBEZHJ9uW6hebsrYgbz8hJwUQao3TWCMtmfV8Nu1twOLAw==}
 
-  '@leobo96/design-system@https://codeload.github.com/leobo96/design-system/tar.gz/a7f678620c33a65c072873d00d0b686ab6dd51b5':
-    resolution: {tarball: https://codeload.github.com/leobo96/design-system/tar.gz/a7f678620c33a65c072873d00d0b686ab6dd51b5}
-    version: 0.3.16
+  '@leobo96/design-system@https://codeload.github.com/leobo96/design-system/tar.gz/948bb62a0059915d3f3867c171e1f856ed78e22d':
+    resolution: {tarball: https://codeload.github.com/leobo96/design-system/tar.gz/948bb62a0059915d3f3867c171e1f856ed78e22d}
+    version: 0.3.17
     hasBin: true
     peerDependencies:
       react: ^19
@@ -1269,7 +1269,7 @@ snapshots:
       '@jridgewell/resolve-uri': 3.1.3
       '@jridgewell/sourcemap-codec': 1.6.0
 
-  '@leobo96/design-system@https://codeload.github.com/leobo96/design-system/tar.gz/a7f678620c33a65c072873d00d0b686ab6dd51b5(react@19.3.1)(tailwind-variants@4.1.0)(tailwindcss@4.3.5)':
+  '@leobo96/design-system@https://codeload.github.com/leobo96/design-system/tar.gz/948bb62a0059915d3f3867c171e1f856ed78e22d(react@19.3.1)(tailwind-variants@4.1.0)(tailwindcss@4.3.5)':
     dependencies:
       react: 19.3.1
       tailwind-variants: 4.1.0
