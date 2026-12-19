@@ -186,7 +186,7 @@ importers:
   .:
     dependencies:
       '@leobo96/design-system':
-        specifier: github:leobo96/design-system#948bb62a0059915d3f3867c171e1f856ed78e22d
+        specifier: github:leobo96/design-system#948bb62
         version: https://codeload.github.com/leobo96/design-system/tar.gz/948bb62a0059915d3f3867c171e1f856ed78e22d(react@19.3.1)(tailwind-variants@4.1.0)(tailwindcss@4.3.5)
       '@tanstack/react-router':
         specifier: ^1.171.0
