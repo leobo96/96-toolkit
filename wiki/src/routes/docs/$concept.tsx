@@ -1,5 +1,5 @@
 import { createFileRoute, notFound } from '@tanstack/react-router'
-import { ConceptDetailWidget } from '../../modules/docs/widgets/ConceptDetailWidget'
+import { ConceptDetailWidget } from '../../modules/_shared/ui/docs/ConceptDetailWidget'
 import { conceptBySlug, pluginByName } from '../../modules/_shared/data/data'
 import { isLang, type Lang } from '../../modules/_shared/lib/i18n'
 

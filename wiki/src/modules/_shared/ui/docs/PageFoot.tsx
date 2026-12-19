@@ -1,4 +1,4 @@
-import { t, type Lang } from '../../_shared/lib/i18n'
+import { t, type Lang } from '../../lib/i18n'
 import { ExternalLink } from '@leobo96/design-system/src/components/ExternalLink'
 import { Icon } from '@leobo96/design-system/src/components/Icon'
 import { PageFooter } from '@leobo96/design-system/src/components/PageFooter'
