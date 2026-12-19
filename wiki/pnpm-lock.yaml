@@ -9,8 +9,8 @@ importers:
   .:
     dependencies:
       '@leobo96/design-system':
-        specifier: github:leobo96/design-system#v0.3.11
-        version: https://codeload.github.com/leobo96/design-system/tar.gz/544bb950650f10a7ed18a8aac05ba6a2dca544ac(react@19.3.1)(tailwind-variants@4.1.0)(tailwindcss@4.3.5)
+        specifier: github:leobo96/design-system#v0.3.12
+        version: https://codeload.github.com/leobo96/design-system/tar.gz/254b6baa679f44589aee2f4710592add6ae5c69a(react@19.3.1)(tailwind-variants@4.1.0)(tailwindcss@4.3.5)
       '@tanstack/react-router':
         specifier: ^1.171.0
         version: 1.171.0(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
@@ -151,9 +151,9 @@ packages:
   '@jridgewell/trace-mapping@0.3.31':
     resolution: {integrity: sha512-zzNR+SdQSDJzc8joaeP8QQoCQr8NuYx2dIIytl1QeBEZHJ9uW6hebsrYgbz8hJwUQao3TWCMtmfV8Nu1twOLAw==}
 
-  '@leobo96/design-system@https://codeload.github.com/leobo96/design-system/tar.gz/544bb950650f10a7ed18a8aac05ba6a2dca544ac':
-    resolution: {tarball: https://codeload.github.com/leobo96/design-system/tar.gz/544bb950650f10a7ed18a8aac05ba6a2dca544ac}
-    version: 0.3.11
+  '@leobo96/design-system@https://codeload.github.com/leobo96/design-system/tar.gz/254b6baa679f44589aee2f4710592add6ae5c69a':
+    resolution: {tarball: https://codeload.github.com/leobo96/design-system/tar.gz/254b6baa679f44589aee2f4710592add6ae5c69a}
+    version: 0.3.12
     hasBin: true
     peerDependencies:
       react: ^19
@@ -1092,7 +1092,7 @@ snapshots:
       '@jridgewell/resolve-uri': 3.1.3
       '@jridgewell/sourcemap-codec': 1.6.0
 
-  '@leobo96/design-system@https://codeload.github.com/leobo96/design-system/tar.gz/544bb950650f10a7ed18a8aac05ba6a2dca544ac(react@19.3.1)(tailwind-variants@4.1.0)(tailwindcss@4.3.5)':
+  '@leobo96/design-system@https://codeload.github.com/leobo96/design-system/tar.gz/254b6baa679f44589aee2f4710592add6ae5c69a(react@19.3.1)(tailwind-variants@4.1.0)(tailwindcss@4.3.5)':
     dependencies:
       react: 19.3.1
       tailwind-variants: 4.1.0
