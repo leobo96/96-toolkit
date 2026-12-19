@@ -108,7 +108,7 @@ export function WikiLayout({ children }: WikiLayoutProps) {
       bodyScripts={<Scripts />}
     >
       <main id="main" tabIndex={-1} className="min-h-screen outline-none">
-        {children}
+        <Outlet />
       </main>
       <footer className="flex flex-wrap gap-x-32 gap-y-8 border-t border-border-subtle px-16 py-24 font-mono text-13 text-text-secondary">
         <span>
