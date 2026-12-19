@@ -33,7 +33,26 @@ const Wiki = () => (
     openEvent="wiki:open-palette"
     suggestions={['qa', 'use-case-bugfix', 'sign-off']}
     sourceUrl="https://github.com/leobo96/96-toolkit/edit/main/"
-  />
+    headExtra={
+      <>
+        <meta
+          name="theme-color"
+          media="(prefers-color-scheme: light)"
+          content="#EDE6DA"
+        />
+        <meta
+          name="theme-color"
+          media="(prefers-color-scheme: dark)"
+          content="#2D292E"
+        />
+        <meta name="color-scheme" content="light dark" />
+        <HeadContent />
+      </>
+    }
+    bodyScripts={<Scripts />}
+  >
+    <Outlet />
+  </WikiLayout>
 )
 
 // Old public wiki URLs are hash-based (/en/#/skills/leo-....md): the
