@@ -24,5 +24,6 @@
     "verify": "node scripts/verify.mjs dist/client",
     "test": "node scripts/generate.mjs && node --test \"tests/*.test.mjs\" && design-check-arbitrary src --skip routeTree.gen.ts"
   },
-  "type": "module"
+  "type": "module",
+  "packageManager": "pnpm@12.30.1"
 }
