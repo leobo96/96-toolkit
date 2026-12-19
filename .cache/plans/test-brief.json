@@ -1,1 +1,0 @@
-{"agent":"eng","task":"add a greet function","acceptance_criteria":["returns a greeting string","is testable"],"context":{"plan":".cache/plans/test-valid-plan.md","tier":"M"}}

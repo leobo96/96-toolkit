@@ -1,1 +1,0 @@
-{"status":"done","outcome":"built feature","changed":["src/a.ts"],"checks":[{"name":"spec run","result":"pass","details":"all green"}],"outside_requests":[{"port":"tracker","operation":"create-issue","payload":{},"reason":"log feature work"}]}
