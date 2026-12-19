@@ -1,5 +1,5 @@
 import { createFileRoute, notFound } from '@tanstack/react-router'
-import { ConceptsListWidget } from '../../modules/_shared/ui/docs/ConceptsListWidget'
+import { ConceptsListWidget } from '../../modules/concepts/widgets/ConceptsListWidget'
 import { concepts } from '../../modules/_shared/data/data'
 import { isLang, type Lang } from '../../modules/_shared/lib/i18n'
 

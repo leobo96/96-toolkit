@@ -1,10 +1,10 @@
 import { DocsPageLayout } from '@leobo96/design-system/src/components/DocsPageLayout/DocsPageLayout'
 import { GroupedLinkList } from '@leobo96/design-system/src/components/GroupedLinkList'
 import { Typography } from '@leobo96/design-system/src/components/Typography'
-import { basePath } from '../../data/data'
-import { t, type Lang } from '../../lib/i18n'
-import { toolkitSidebar } from '../../lib/model'
-import { prevNext } from '../../lib/sidebar.js'
+import { basePath } from '../../_shared/data/data';
+import { t, type Lang } from '../../_shared/lib/i18n';
+import { toolkitSidebar } from '../../_shared/lib/model';
+import { prevNext } from '../../_shared/lib/sidebar.js';
 
 export function ConceptsListWidget({ lang, concepts }: { lang: Lang; concepts: any[] }) {
   const s = t(lang)

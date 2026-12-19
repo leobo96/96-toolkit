@@ -1,11 +1,11 @@
 import { DocsPageLayout } from '@leobo96/design-system/src/components/DocsPageLayout/DocsPageLayout'
 import { FallbackNote } from '@leobo96/design-system/src/components/FallbackNote'
 import { Typography } from '@leobo96/design-system/src/components/Typography'
-import { t, type Lang } from '../../lib/i18n'
-import { toolkitSidebar } from '../../lib/model'
-import { sanitizeHtml } from '../../lib/sanitize'
-import { basePath } from '../../data/data'
-import { prevNext } from '../../lib/sidebar.js'
+import { basePath } from '../../_shared/data/data';
+import { t, type Lang } from '../../_shared/lib/i18n';
+import { toolkitSidebar } from '../../_shared/lib/model';
+import { sanitizeHtml } from '../../_shared/lib/sanitize';
+import { prevNext } from '../../_shared/lib/sidebar.js';
 
 export function ConceptDetailWidget({ lang, concept, plugin }: { lang: Lang; concept: any; plugin: any }) {
   const s = t(lang)
