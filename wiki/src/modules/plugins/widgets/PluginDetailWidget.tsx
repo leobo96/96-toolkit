@@ -1,4 +1,4 @@
-import { DocsPage } from '../../_shared/ui/docs/DocsPage'
+import { DocsPageLayout } from '@leobo96/design-system/src/components/DocsPageLayout/DocsPageLayout'
 import { GroupedLinkList } from '@leobo96/design-system/src/components/GroupedLinkList'
 import { InstallCommand } from '@leobo96/design-system/src/components/InstallCommand'
 import { FallbackNote } from '@leobo96/design-system/src/components/FallbackNote'
@@ -6,6 +6,7 @@ import { Typography } from '@leobo96/design-system/src/components/Typography'
 import { basePath } from '../../_shared/data/data'
 import { t, type Lang } from '../../_shared/lib/i18n'
 import { pluginSidebar, installCommand } from '../../_shared/lib/model'
+import { prevNext } from '../../_shared/lib/sidebar.js'
 
 export function PluginDetailWidget({ lang, p, s }: { lang: Lang; p: any; s: ReturnType<typeof t> }) {
   const sec = p.sections
@@ -22,7 +23,7 @@ export function PluginDetailWidget({ lang, p, s }: { lang: Lang; p: any; s: Retu
     ...(p.name === 'guard' ? [{ id: 'hooks', title: s.hooks }] : []),
   ]
   return (
-    <DocsPage
+    <DocsPageLayout
       lang={lang}
       sidebar={pluginSidebar(p)}
       href={`plugins/${p.name}/`}
@@ -32,7 +33,11 @@ export function PluginDetailWidget({ lang, p, s }: { lang: Lang; p: any; s: Retu
       title={p.displayName}
       updated={null}
       edit=".claude-plugin/marketplace.json"
+      editBase="https://github.com/leobo96/96-toolkit/edit/main/"
       tracked={false}
+      t={t}
+      basePath={basePath}
+      prevNext={prevNext}
       headings={headings}
     >
       {lang === 'it' ? <FallbackNote text={s.fallback} /> : null}
@@ -79,6 +84,6 @@ export function PluginDetailWidget({ lang, p, s }: { lang: Lang; p: any; s: Retu
           </Typography>
         </section>
       ) : null}
-    </DocsPage>
+    </DocsPageLayout>
   )
 }

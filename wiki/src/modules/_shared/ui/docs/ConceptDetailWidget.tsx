@@ -1,14 +1,16 @@
-import { DocsPage } from './DocsPage'
+import { DocsPageLayout } from '@leobo96/design-system/src/components/DocsPageLayout/DocsPageLayout'
 import { FallbackNote } from '@leobo96/design-system/src/components/FallbackNote'
 import { Typography } from '@leobo96/design-system/src/components/Typography'
 import { t, type Lang } from '../../lib/i18n'
 import { toolkitSidebar } from '../../lib/model'
 import { sanitizeHtml } from '../../lib/sanitize'
+import { basePath } from '../../data/data'
+import { prevNext } from '../../lib/sidebar.js'
 
 export function ConceptDetailWidget({ lang, concept, plugin }: { lang: Lang; concept: any; plugin: any }) {
   const s = t(lang)
   return (
-    <DocsPage
+    <DocsPageLayout
       lang={lang}
       sidebar={toolkitSidebar()}
       href={`concepts/${concept.slug}/`}
@@ -18,10 +20,14 @@ export function ConceptDetailWidget({ lang, concept, plugin }: { lang: Lang; con
       title={concept.title}
       updated={concept.updated}
       edit={concept.edit}
+      editBase="https://github.com/leobo96/96-toolkit/edit/main/"
+      t={t}
+      basePath={basePath}
+      prevNext={prevNext}
       headings={[]}
     >
       {lang === 'it' ? <FallbackNote text={s.fallback} /> : null}
       <div className="prose-doc" dangerouslySetInnerHTML={{ __html: sanitizeHtml(concept.html) }} />
-    </DocsPage>
+    </DocsPageLayout>
   )
 }

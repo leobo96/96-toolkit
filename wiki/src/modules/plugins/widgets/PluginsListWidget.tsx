@@ -1,15 +1,16 @@
-import { DocsPage } from '../../_shared/ui/docs/DocsPage'
+import { DocsPageLayout } from '@leobo96/design-system/src/components/DocsPageLayout/DocsPageLayout'
 import { GroupedLinkList } from '@leobo96/design-system/src/components/GroupedLinkList'
 import { Typography } from '@leobo96/design-system/src/components/Typography'
 import { basePath } from '../../_shared/data/data'
 import { data, pluginByName } from '../../_shared/data/data'
 import { t, type Lang } from '../../_shared/lib/i18n'
 import { toolkitSidebar } from '../../_shared/lib/model'
+import { prevNext } from '../../_shared/lib/sidebar.js'
 
 export function PluginsListWidget({ lang, data, pluginByName }: { lang: Lang; data: any; pluginByName: any }) {
   const s = t(lang)
   return (
-    <DocsPage
+    <DocsPageLayout
       lang={lang}
       sidebar={toolkitSidebar()}
       href="plugins/"
@@ -18,6 +19,9 @@ export function PluginsListWidget({ lang, data, pluginByName }: { lang: Lang; da
       where={[[s.whereLabelSection, s.groupToolkit], [s.whereLabelType, s.typeNavigation]]}
       title={s.navPlugins}
       tracked={false}
+      t={t}
+      basePath={basePath}
+      prevNext={prevNext}
       headings={data.groups.map((g: any) => ({ id: g.id, title: g.title }))}
     >
       <Typography preset="controlLabel" as="p">{s.ownerLine}</Typography>
@@ -40,6 +44,6 @@ export function PluginsListWidget({ lang, data, pluginByName }: { lang: Lang; da
           }))
         }))}
       />
-    </DocsPage>
+    </DocsPageLayout>
   )
 }

@@ -1,13 +1,15 @@
-import { DocsPage } from '../../_shared/ui/docs/DocsPage'
+import { DocsPageLayout } from '@leobo96/design-system/src/components/DocsPageLayout/DocsPageLayout'
 import { GroupedLinkList } from '@leobo96/design-system/src/components/GroupedLinkList'
 import { Typography } from '@leobo96/design-system/src/components/Typography'
 import { t, type Lang } from '../../_shared/lib/i18n'
 import { toolkitSidebar } from '../../_shared/lib/model'
+import { basePath } from '../../_shared/data/data'
+import { prevNext } from '../../_shared/lib/sidebar.js'
 
 export function AgentsListWidget({ lang, agents }: { lang: Lang; agents: any[] }) {
   const s = t(lang)
   return (
-    <DocsPage
+    <DocsPageLayout
       lang={lang}
       sidebar={toolkitSidebar()}
       href="agents/"
@@ -16,6 +18,9 @@ export function AgentsListWidget({ lang, agents }: { lang: Lang; agents: any[] }
       where={[[s.whereLabelSection, s.navReference], [s.whereLabelType, s.typeReference]]}
       title={s.allAgents}
       tracked={false}
+      t={t}
+      basePath={basePath}
+      prevNext={prevNext}
       headings={[]}
     >
       {lang === 'it' ? <Typography preset="controlLabel" as="p">{s.dataInEnglish}</Typography> : null}
@@ -30,6 +35,6 @@ export function AgentsListWidget({ lang, agents }: { lang: Lang; agents: any[] }
           metaClassName: "font-mono text-13 text-text-secondary",
         }))}
       />
-    </DocsPage>
+    </DocsPageLayout>
   )
 }

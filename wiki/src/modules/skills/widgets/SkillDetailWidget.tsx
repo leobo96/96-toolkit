@@ -1,4 +1,4 @@
-import { DocsPage } from '../../_shared/ui/docs/DocsPage'
+import { DocsPageLayout } from '@leobo96/design-system/src/components/DocsPageLayout/DocsPageLayout'
 import { FallbackNote } from '@leobo96/design-system/src/components/FallbackNote'
 import { InstallCommand } from '@leobo96/design-system/src/components/InstallCommand'
 import { LinkList } from '@leobo96/design-system/src/components/LinkList'
@@ -8,6 +8,7 @@ import { basePath } from '../../_shared/data/data'
 import { t, type Lang } from '../../_shared/lib/i18n'
 import { sanitizeHtml } from '../../_shared/lib/sanitize'
 import { pluginSidebar, installCommand } from '../../_shared/lib/model'
+import { prevNext } from '../../_shared/lib/sidebar.js'
 
 export function SkillDetailWidget({ lang, skill, html, plugin, s }: { lang: Lang; skill: any; html: string; plugin: any; s: ReturnType<typeof t> }) {
   const isGuide = skill.type === 'how-to'
@@ -27,7 +28,7 @@ export function SkillDetailWidget({ lang, skill, html, plugin, s }: { lang: Lang
   const sectionLabel = skill.section === 'guides' ? s.groupGuides : s.groupReference
 
   return (
-    <DocsPage
+    <DocsPageLayout
       lang={lang}
       sidebar={pluginSidebar(plugin)}
       href={`plugins/${skill.plugin}/skills/${skill.name}/`}
@@ -44,6 +45,10 @@ export function SkillDetailWidget({ lang, skill, html, plugin, s }: { lang: Lang
       mono
       updated={skill.updated}
       edit={skill.edit}
+      editBase="https://github.com/leobo96/96-toolkit/edit/main/"
+      t={t}
+      basePath={basePath}
+      prevNext={prevNext}
       headings={headings}
     >
       {lang === 'it' ? <FallbackNote text={s.fallback} /> : null}
@@ -135,6 +140,6 @@ export function SkillDetailWidget({ lang, skill, html, plugin, s }: { lang: Lang
         <Typography preset="sectionHeading" as="h2" id="details">{s.detailsTitle}</Typography>
         <div className="prose-doc" dangerouslySetInnerHTML={{ __html: sanitizeHtml(html) }} />
       </section>
-    </DocsPage>
+    </DocsPageLayout>
   )
 }

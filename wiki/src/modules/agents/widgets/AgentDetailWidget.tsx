@@ -1,8 +1,9 @@
-import { DocsPage } from '../../_shared/ui/docs/DocsPage'
+import { DocsPageLayout } from '@leobo96/design-system/src/components/DocsPageLayout/DocsPageLayout'
 import { Typography } from '@leobo96/design-system/src/components/Typography'
 import { basePath } from '../../_shared/data/data'
 import { t, type Lang } from '../../_shared/lib/i18n'
 import { pluginSidebar } from '../../_shared/lib/model'
+import { prevNext } from '../../_shared/lib/sidebar.js'
 
 export function AgentDetailWidget({ lang, agent, soulHtml, plugin, s }: { lang: Lang; agent: any; soulHtml: any[]; plugin: any; s: ReturnType<typeof t> }) {
   const reports = agent.reportsTo === agent.name ? `${agent.reportsTo} ${s.orchestrator}` : agent.reportsTo || s.notDeclared
@@ -15,7 +16,7 @@ export function AgentDetailWidget({ lang, agent, soulHtml, plugin, s }: { lang: 
   ]
 
   return (
-    <DocsPage
+    <DocsPageLayout
       lang={lang}
       sidebar={pluginSidebar(plugin)}
       href={`agents/${agent.name}/`}
@@ -31,6 +32,10 @@ export function AgentDetailWidget({ lang, agent, soulHtml, plugin, s }: { lang: 
       mono
       updated={agent.updated}
       edit={agent.edit}
+      editBase="https://github.com/leobo96/96-toolkit/edit/main/"
+      t={t}
+      basePath={basePath}
+      prevNext={prevNext}
       headings={headings}
     >
       <section className="flex flex-col gap-12">
@@ -79,6 +84,6 @@ export function AgentDetailWidget({ lang, agent, soulHtml, plugin, s }: { lang: 
           ))}
         </section>
       ) : null}
-    </DocsPage>
+    </DocsPageLayout>
   )
 }

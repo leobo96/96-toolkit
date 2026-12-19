@@ -1,10 +1,11 @@
-import { DocsPage } from '../../_shared/ui/docs/DocsPage'
+import { DocsPageLayout } from '@leobo96/design-system/src/components/DocsPageLayout/DocsPageLayout'
 import { FallbackNote } from '@leobo96/design-system/src/components/FallbackNote'
 import { InstallCommand } from '@leobo96/design-system/src/components/InstallCommand'
 import { Typography } from '@leobo96/design-system/src/components/Typography'
 import { basePath } from '../../_shared/data/data'
 import { t, type Lang } from '../../_shared/lib/i18n'
 import { MARKETPLACE_COMMAND, installCommand, pluginSidebar } from '../../_shared/lib/model'
+import { prevNext } from '../../_shared/lib/sidebar.js'
 
 export function GetStartedWidget({
   lang,
@@ -18,7 +19,7 @@ export function GetStartedWidget({
   s: ReturnType<typeof t>
 }) {
   return (
-    <DocsPage
+    <DocsPageLayout
       lang={lang}
       sidebar={pluginSidebar(p)}
       href={`plugins/${p.name}/get-started/`}
@@ -35,6 +36,10 @@ export function GetStartedWidget({
       title={`${s.typeGetStarted}: ${p.displayName}`}
       tracked={false}
       edit=".claude-plugin/marketplace.json"
+      editBase="https://github.com/leobo96/96-toolkit/edit/main/"
+      t={t}
+      basePath={basePath}
+      prevNext={prevNext}
       headings={[{ id: 'install', title: s.install }, { id: 'first', title: s.startHereCard }]}
     >
       {lang === 'it' ? <FallbackNote text={s.fallback} /> : null}
@@ -59,6 +64,6 @@ export function GetStartedWidget({
           <Typography preset="intro" as="span">{skill.description}</Typography>
         </a>
       </section>
-    </DocsPage>
+    </DocsPageLayout>
   )
 }

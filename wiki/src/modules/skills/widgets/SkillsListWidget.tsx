@@ -1,11 +1,12 @@
 import { useState, useMemo } from 'react'
-import { DocsPage } from '../../_shared/ui/docs/DocsPage'
+import { DocsPageLayout } from '@leobo96/design-system/src/components/DocsPageLayout/DocsPageLayout'
 import { GroupedLinkList } from '@leobo96/design-system/src/components/GroupedLinkList'
 import { basePath } from '../../_shared/data/data'
 import { Typography } from '@leobo96/design-system/src/components/Typography'
 import { t, type Lang } from '../../_shared/lib/i18n'
 import { toolkitSidebar } from '../../_shared/lib/model'
 import { searchEntries } from '../../_shared/lib/search.js'
+import { prevNext } from '../../_shared/lib/sidebar.js'
 
 export function SkillsListWidget({ lang, data, plugins: allPlugins }: { lang: Lang; data: any; plugins: any[] }) {
   const s = t(lang)
@@ -26,7 +27,7 @@ export function SkillsListWidget({ lang, data, plugins: allPlugins }: { lang: La
   const withSkills = allPlugins.filter((p: any) => shown.some((e: any) => e.plugin === p.name))
 
   return (
-    <DocsPage
+    <DocsPageLayout
       lang={lang}
       sidebar={toolkitSidebar()}
       href="skills/"
@@ -35,6 +36,9 @@ export function SkillsListWidget({ lang, data, plugins: allPlugins }: { lang: La
       where={[[s.whereLabelSection, s.navReference], [s.whereLabelType, s.typeReference]]}
       title={s.allSkills}
       tracked={false}
+      t={t}
+      basePath={basePath}
+      prevNext={prevNext}
       headings={allPlugins.filter((p: any) => p.skillCount > 0).map((p: any) => ({ id: p.name, title: p.displayName }))}
     >
       <Typography preset="controlLabel" as="p">{data.counts?.publicSkills ?? ''} {s.publicSkills}</Typography>
@@ -72,6 +76,6 @@ export function SkillsListWidget({ lang, data, plugins: allPlugins }: { lang: La
             }))
         }))}
       />
-    </DocsPage>
+    </DocsPageLayout>
   )
 }

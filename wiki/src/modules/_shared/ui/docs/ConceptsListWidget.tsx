@@ -1,14 +1,15 @@
-import { DocsPage } from './DocsPage'
+import { DocsPageLayout } from '@leobo96/design-system/src/components/DocsPageLayout/DocsPageLayout'
 import { GroupedLinkList } from '@leobo96/design-system/src/components/GroupedLinkList'
 import { Typography } from '@leobo96/design-system/src/components/Typography'
 import { basePath } from '../../data/data'
 import { t, type Lang } from '../../lib/i18n'
 import { toolkitSidebar } from '../../lib/model'
+import { prevNext } from '../../lib/sidebar.js'
 
 export function ConceptsListWidget({ lang, concepts }: { lang: Lang; concepts: any[] }) {
   const s = t(lang)
   return (
-    <DocsPage
+    <DocsPageLayout
       lang={lang}
       sidebar={toolkitSidebar()}
       href="concepts/"
@@ -17,6 +18,9 @@ export function ConceptsListWidget({ lang, concepts }: { lang: Lang; concepts: a
       where={[[s.whereLabelSection, s.groupToolkit], [s.whereLabelType, s.typeNavigation]]}
       title={s.navConcepts}
       tracked={false}
+      t={t}
+      basePath={basePath}
+      prevNext={prevNext}
       headings={[]}
     >
       <Typography preset="intro">{s.conceptsLede}</Typography>
@@ -28,6 +32,6 @@ export function ConceptsListWidget({ lang, concepts }: { lang: Lang; concepts: a
           titlePreset: "entryTitleCompact",
         }))}
       />
-    </DocsPage>
+    </DocsPageLayout>
   )
 }
