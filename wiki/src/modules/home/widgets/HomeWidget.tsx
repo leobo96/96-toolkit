@@ -1,5 +1,6 @@
 import { Ast } from '../../_shared/ui/ui'
 import { GroupedLinkList } from '@leobo96/design-system/src/components/GroupedLinkList'
+import { RevealList } from '@leobo96/design-system/src/components/RevealList'
 import { Typography } from '@leobo96/design-system/src/components/Typography'
 import { InstallCommand } from '@leobo96/design-system/src/components/InstallCommand'
 import { FallbackNote } from '@leobo96/design-system/src/components/FallbackNote'
@@ -29,9 +30,9 @@ export function HomeWidget({ lang, data, pluginByName }: { lang: Lang; data: any
       </header>
       <section aria-labelledby="start-here" className="flex flex-col gap-16 scroll-mt-header">
         <Typography preset="metaLabel" as="h2" id="start-here">{s.homeStartHere}</Typography>
-        <ul className="grid grid-cols-thirds gap-16">
+        <RevealList className="grid grid-cols-thirds gap-16">
           {paths.map(([title, sub, href]) => (
-            <li key={href}>
+            <RevealList.Item key={href}>
               <a
                 href={href.startsWith('#') ? href : hrefFor(lang, href)}
                 className="flex min-h-44 flex-col gap-4 border border-border-subtle bg-surface-card p-16 text-text-primary no-underline"
@@ -39,15 +40,15 @@ export function HomeWidget({ lang, data, pluginByName }: { lang: Lang; data: any
                 <Typography preset="entryTitleCompact" as="span">{title}</Typography>
                 {sub ? <Typography preset="intro" as="span">{sub}</Typography> : null}
               </a>
-            </li>
+            </RevealList.Item>
           ))}
-        </ul>
+        </RevealList>
       </section>
       <section id="jobs" aria-labelledby="jobs-title" className="flex max-w-measure flex-col gap-16 scroll-mt-header">
         <Typography preset="metaLabel" as="h2" id="jobs-title">{s.browseByJob}</Typography>
-        <ul className="flex flex-col">
+        <RevealList className="flex flex-col">
           {data.jobs.map(([label, plugin, skill]: [string, string, string | null]) => (
-            <li key={label}>
+            <RevealList.Item key={label}>
               <a
                 href={hrefFor(lang, skill ? `plugins/${plugin}/skills/${skill}/` : `plugins/${plugin}/`)}
                 className="flex min-h-44 items-baseline justify-between gap-16 border-b border-border-subtle py-12 text-text-primary no-underline"
@@ -59,9 +60,9 @@ export function HomeWidget({ lang, data, pluginByName }: { lang: Lang; data: any
                   </Typography>
                 </span>
               </a>
-            </li>
+            </RevealList.Item>
           ))}
-        </ul>
+        </RevealList>
       </section>
       <section id="by-purpose" aria-labelledby="by-purpose-title" className="flex flex-col gap-24">
         <Typography preset="metaLabel" as="h2" id="by-purpose-title">{s.pluginsByPurpose}</Typography>
