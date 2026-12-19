@@ -8,6 +8,20 @@ import { Typography } from '@leobo96/design-system/src/components/Typography'
 import { WikiLayout } from '../modules/_shared/ui/layout/WikiLayout'
 import { Ast } from '../modules/_shared/ui/ui'
 import { basePath } from '../modules/_shared/data/data'
+import { isLang, t } from '../modules/_shared/lib/i18n'
+import { searchEntries } from '../modules/_shared/lib/search.js'
+
+// WikiLayout is abstract: its wiki-specific dependencies are injected here at
+// the route boundary, keeping the layout folder independent.
+const Wiki = () => (
+  <WikiLayout
+    basePath={basePath}
+    isLang={isLang}
+    t={t}
+    Ast={Ast}
+    searchEntries={searchEntries}
+  />
+)
 
 // Old public wiki URLs are hash-based (/en/#/skills/leo-....md): the
 // fragment never reaches a server, so no host can redirect them. This shim
@@ -15,7 +29,7 @@ import { basePath } from '../modules/_shared/data/data'
 // hash, maps it through the generated redirects.json (from
 // scripts/renames.tsv) and replaces the location. Works identically on
 // GitHub Pages and Vercel.
-const SHIM = `(function(){var h=location.hash;if(!h||h.length<3||h[1]!=='/')return;var m=location.pathname.match(/^(.*?)\\\\/(en|it)\\\\/?$/);var base=m?m[1]:location.pathname.replace(/\\\\/$/,'');var lang=m?m[2]:'en';fetch(base+'/redirects.json').then(function(r){return r.json()}).then(function(map){var p=h.slice(2).replace(/\\\\.md$/,'');var parts=p.split('/');var target=null;if(parts[0]==='skills')target=map.skills[parts[1]];else if(parts[0]==='agents')target=map.agents[parts[1]];else if(parts[0]==='plugins')target=(parts[2]==='skills'&&parts[3])?map.skills[parts[3]]:map.plugins[parts[1]];else target=map.pages[p];if(target!==null&&target!==undefined)location.replace(base+'/'+lang+'/'+target)}).catch(function(){})})()`;
+const SHIM = `(function(){var h=location.hash;if(!h||h.length<3||h[1]!=='/')return;var m=location.pathname.match(/^(.*?)\\\\\\\\/(en|it)\\\\\\\\/?$/);var base=m?m[1]:location.pathname.replace(/\\\\\\\\/$/,'');var lang=m?m[2]:'en';fetch(base+'/redirects.json').then(function(r){return r.json()}).then(function(map){var p=h.slice(2).replace(/\\\\\\\\.md$/,'');var parts=p.split('/');var target=null;if(parts[0]==='skills')target=map.skills[parts[1]];else if(parts[0]==='agents')target=map.agents[parts[1]];else if(parts[0]==='plugins')target=(parts[2]==='skills'&&parts[3])?map.skills[parts[3]]:map.plugins[parts[1]];else target=map.pages[p];if(target!==null&&target!==undefined)location.replace(base+'/'+lang+'/'+target)}).catch(function(){})})()`;
 // Resolves the saved choice (light | dark | auto) into data-theme before first paint.
 // The shared theme's dark: variant follows [data-theme="dark"] only, so Auto is
 // resolved here from the OS preference, and re-resolved when it changes.
@@ -49,7 +63,7 @@ export const Route = createRootRoute({
     ],
     links: [{ rel: 'icon', href: `${basePath()}/favicon.svg`, type: 'image/svg+xml' }],
   }),
-  component: WikiLayout,
+  component: Wiki,
   notFoundComponent: () => (
     <section className="mx-auto flex max-w-measure flex-col gap-16 px-16 py-48">
       <Typography preset="sectionHeading" as="h1" id="page-title" tabIndex={-1}>
@@ -61,5 +75,3 @@ export const Route = createRootRoute({
     </section>
   ),
 });
-
-

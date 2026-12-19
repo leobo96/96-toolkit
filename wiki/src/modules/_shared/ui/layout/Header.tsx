@@ -1,21 +1,18 @@
 import { Link } from '@tanstack/react-router'
-import { basePath } from '../../_shared/data/data'
-import { t, type Lang } from '../../_shared/lib/i18n'
-import { Ast } from '../../_shared/ui/ui'
-import { OPEN_EVENT } from './Palette'
 import { ThemeToggle } from '@leobo96/design-system/src/components/ThemeToggle'
-import { useEffect, useState } from 'react'
+import { useTheme } from './useTheme'
+import { OPEN_EVENT } from './Palette'
+import { useEffect, useState, type ReactNode } from 'react'
 
-export type Theme = 'light' | 'dark'
+export type Lang = 'en' | 'it'
 
-// The shared theme's dark: variant follows [data-theme="dark"] only, so Auto is
-// resolved here (and in the early script in __root.tsx) from the OS preference.
-function applyChoice(choice: 'light' | 'dark' | 'auto') {
-  const dark = window.matchMedia('(prefers-color-scheme: dark)').matches
-  document.documentElement.dataset.theme = choice === 'auto' ? (dark ? 'dark' : 'light') : choice
+export type HeaderProps = {
+  lang: Lang
+  seg: string[]
+  basePath: () => string
+  t: (lang: Lang) => Record<string, string>
+  Ast: () => ReactNode
 }
-
-const KEY = 'wiki-theme'
 
 const NAV = [
   ['start', 'navStart'],
@@ -25,7 +22,7 @@ const NAV = [
   ['resources/faq', 'navResources'],
 ] as const
 
-function NavLinks({ lang, current, s }: { lang: Lang; current: (key: string) => boolean; s: ReturnType<typeof t> }) {
+function NavLinks({ lang, current, s }: { lang: Lang; current: (key: string) => boolean; s: Record<string, string> }) {
   return (
     <>
       {NAV.map(([key, label]) => (
@@ -44,7 +41,9 @@ function NavLinks({ lang, current, s }: { lang: Lang; current: (key: string) => 
 }
 
 // seg: the current path split on "/", language first.
-export function Header({ lang, seg }: { lang: Lang; seg: string[] }) {
+// All wiki-specific data (basePath, translations, Ast logo) is injected via
+// props so this file imports nothing from outside the layout folder.
+export function Header({ lang, seg, basePath, t, Ast }: HeaderProps) {
   const s = t(lang)
   const section = seg[1] || ''
   const otherLang: Lang = lang === 'en' ? 'it' : 'en'
@@ -52,15 +51,7 @@ export function Header({ lang, seg }: { lang: Lang; seg: string[] }) {
   const otherHref = `${basePath()}/${otherLang}/${rest}${rest ? '/' : ''}`
   const current = (key: string) => section === key.split('/')[0] || (key === 'skills' && section === 'agents')
 
-  const [theme, setTheme] = useState<Theme>('light')
-  useEffect(() => {
-    try {
-      const v = localStorage.getItem(KEY)
-      if (v === 'light' || v === 'dark') setTheme(v)
-    } catch {}
-    applyChoice(theme)
-  }, [theme])
-  const toggleTheme = () => setTheme((t) => (t === 'light' ? 'dark' : 'light'))
+  const { theme, toggleTheme } = useTheme()
   return (
     <>
     <header className="h-header sticky top-0 z-40 flex items-center gap-24 border-b border-border-subtle bg-surface-page px-16">

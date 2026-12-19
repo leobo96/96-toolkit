@@ -1,16 +1,24 @@
 import { useEffect, useRef, useState } from 'react'
 import { useRouter } from '@tanstack/react-router'
-import { basePath } from '../../_shared/data/data'
-import { t, type Lang } from '../../_shared/lib/i18n'
-// @ts-ignore plain-JS module shared with scripts/verify.mjs
-import { searchEntries } from '../../_shared/lib/search.js'
 
 export const OPEN_EVENT = 'wiki:open-palette'
+
+export type Lang = 'en' | 'it'
+
+export type PaletteProps = {
+  lang: Lang
+  basePath: () => string
+  t: (lang: Lang) => Record<string, string>
+  searchEntries: (entries: any[], query: string, limit?: number) => any[]
+}
+
 const SUGGESTIONS = ['qa', 'use-case-bugfix', 'sign-off']
 
 // Search palette on a native <dialog>: Ctrl/Cmd+K or "/" opens it, arrows move,
 // Enter opens, Escape closes. Results are links with tabindex -1: the input owns focus.
-export function Palette({ lang }: { lang: Lang }) {
+// All wiki-specific data is injected via props so this file imports nothing from
+// outside the layout folder.
+export function Palette({ lang, basePath, t, searchEntries }: PaletteProps) {
   const s = t(lang)
   const dialog = useRef<HTMLDialogElement>(null)
   const input = useRef<HTMLInputElement>(null)

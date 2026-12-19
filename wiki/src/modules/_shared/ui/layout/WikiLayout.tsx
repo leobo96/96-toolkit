@@ -3,16 +3,13 @@
 // supplies site-specific head (theme-color, theme boot script, SHIM) and
 // body chrome (SkipLink, Header, Palette) plus the footer. Children render
 // inside <main> with an Outlet.
-import type { ReactNode } from "react";
-import { useEffect, useRef, useLocation } from "react";
+import { useEffect, useRef, useLocation, type ReactNode } from "react";
 import { Layout } from "@leobo96/design-system";
 import { HeadContent, Outlet, Scripts, useRouter } from "@tanstack/react-router";
 import { SkipLink } from "@leobo96/design-system/src/components/SkipLink";
-import { Header } from "../modules/home/widgets/Header";
-import { Palette } from "../modules/home/widgets/Palette";
-import { basePath } from "../modules/_shared/data/data";
-import { isLang, t, type Lang } from "../modules/_shared/lib/i18n";
-import { Ast } from "../modules/_shared/ui/ui";
+import { Header } from "./Header";
+import { Palette } from "./Palette";
+import { Footer } from "./Footer";
 
 // Old public wiki URLs are hash-based (/en/#/skills/leo-....md): the
 // fragment never reaches a server, so no host can redirect them. This shim
@@ -26,8 +23,14 @@ const SHIM = `(function(){var h=location.hash;if(!h||h.length<3||h[1]!=='/')retu
 // resolved here from the OS preference, and re-resolved when it changes.
 const THEME = `(function(){var d=document.documentElement,m=matchMedia('(prefers-color-scheme: dark)');function c(){try{var v=localStorage.getItem('wiki-theme');return v==='light'||v==='dark'?v:'auto'}catch(e){return'auto'}}function a(){var v=c();d.dataset.theme=v==='auto'?(m.matches?'dark':'light'):v}a();m.addEventListener('change',function(){if(c()==='auto')a()})})()`;
 
+export type Lang = 'en' | 'it';
+
 export type WikiLayoutProps = {
-  children: ReactNode;
+  basePath: () => string;
+  isLang: (v: string) => v is Lang;
+  t: (lang: Lang) => Record<string, string>;
+  Ast: () => ReactNode;
+  searchEntries: (entries: any[], query: string, limit?: number) => any[];
 };
 
 /**
@@ -37,7 +40,7 @@ export type WikiLayoutProps = {
  * and body scripts. Page content renders inside <main> with children; the
  * footer follows.
  */
-export function WikiLayout({ children }: WikiLayoutProps) {
+export function WikiLayout({ basePath, isLang, t, Ast, searchEntries }: WikiLayoutProps) {
   const location = useLocation()
   const router = useRouter()
   // Internal <a href> links navigate client-side (no full reload). Modified
@@ -101,8 +104,8 @@ export function WikiLayout({ children }: WikiLayoutProps) {
           >
             {t(lang).skipToContent}
           </SkipLink>
-          <Header lang={lang} seg={seg} />
-          <Palette lang={lang} />
+          <Header lang={lang} seg={seg} basePath={basePath} t={t} Ast={Ast} />
+          <Palette lang={lang} basePath={basePath} t={t} searchEntries={searchEntries} />
         </>
       }
       bodyScripts={<Scripts />}
@@ -110,18 +113,7 @@ export function WikiLayout({ children }: WikiLayoutProps) {
       <main id="main" tabIndex={-1} className="min-h-screen outline-none">
         <Outlet />
       </main>
-      <footer className="flex flex-wrap gap-x-32 gap-y-8 border-t border-border-subtle px-16 py-24 font-mono text-13 text-text-secondary">
-        <span>
-          96 Toolkit<Ast /> — {s.by}
-        </span>
-        <span>
-          <a href="https://github.com/leobo96/96-toolkit" target="_blank" rel="noreferrer">
-            source
-          </a>{' '}
-          · MIT
-        </span>
-        <span>{s.container}</span>
-      </footer>
+      <Footer lang={lang} t={t} Ast={Ast} />
     </Layout>
   );
 }
