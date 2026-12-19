@@ -30,7 +30,8 @@ export function HomeWidget({ lang, data, pluginByName }: { lang: Lang; data: any
       </header>
       <section aria-labelledby="start-here" className="flex flex-col gap-16 scroll-mt-header">
         <Typography preset="metaLabel" as="h2" id="start-here">{s.homeStartHere}</Typography>
-        <RevealList className="grid grid-cols-thirds gap-16">
+        <div className="grid grid-cols-thirds gap-16">
+          <RevealList>
           {paths.map(([title, sub, href]) => (
             <RevealList.Item key={href}>
               <a
@@ -43,10 +44,12 @@ export function HomeWidget({ lang, data, pluginByName }: { lang: Lang; data: any
             </RevealList.Item>
           ))}
         </RevealList>
-      </section>
-      <section id="jobs" aria-labelledby="jobs-title" className="flex max-w-measure flex-col gap-16 scroll-mt-header">
+        </div>
+        </section>
+        <section id="jobs" aria-labelledby="jobs-title" className="flex max-w-measure flex-col gap-16 scroll-mt-header">
         <Typography preset="metaLabel" as="h2" id="jobs-title">{s.browseByJob}</Typography>
-        <RevealList className="flex flex-col">
+        <div className="flex flex-col">
+          <RevealList>
           {data.jobs.map(([label, plugin, skill]: [string, string, string | null]) => (
             <RevealList.Item key={label}>
               <a
@@ -63,8 +66,9 @@ export function HomeWidget({ lang, data, pluginByName }: { lang: Lang; data: any
             </RevealList.Item>
           ))}
         </RevealList>
-      </section>
-      <section id="by-purpose" aria-labelledby="by-purpose-title" className="flex flex-col gap-24">
+        </div>
+        </section>
+        <section id="by-purpose" aria-labelledby="by-purpose-title" className="flex flex-col gap-24">
         <Typography preset="metaLabel" as="h2" id="by-purpose-title">{s.pluginsByPurpose}</Typography>
         {data.groups.map((g: any) => (
           <div key={g.id} className="flex flex-col gap-8">
