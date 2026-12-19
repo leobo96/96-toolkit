@@ -6,7 +6,10 @@ import { isLang, t, type Lang } from '../../modules/_shared/lib/i18n'
 export const Route = createFileRoute('/$lang/resources/faq')({
   loader: async ({ params }) => {
     if (!isLang(params.lang)) throw notFound()
-    return { lang: params.lang as Lang, html: ((await loadBody('page--faq'))?.html || '') as string }
+    const body = await loadBody('page--faq')
+    const html = body?.html || ''
+    if (typeof html !== 'string') throw new Error('page--faq body has unexpected shape')
+    return { lang: params.lang as Lang, html }
   },
   head: ({ loaderData }: any) => ({ meta: [{ title: `${t(loaderData?.lang ?? 'en').faq} — 96 Toolkit*` }] }),
   component: () => {

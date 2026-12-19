@@ -3,6 +3,11 @@
    utilities. Everything else is theme utilities in the markup. */
 @import "@leobo96/design-system/theme.css";
 
+/* Kill the double-tap zoom delay on interactive controls (mobile-native rule). */
+button, a, input, [role="button"] {
+  touch-action: manipulation;
+}
+
 /* Desktop layout: sidebar, content and the on-this-page rail side by side. */
 @custom-variant wide (@media (min-width: 1025px));
 

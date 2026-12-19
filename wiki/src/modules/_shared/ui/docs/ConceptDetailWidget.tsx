@@ -3,6 +3,7 @@ import { FallbackNote } from '@leobo96/design-system/src/components/FallbackNote
 import { Typography } from '@leobo96/design-system/src/components/Typography'
 import { t, type Lang } from '../../lib/i18n'
 import { toolkitSidebar } from '../../lib/model'
+import { sanitizeHtml } from '../../lib/sanitize'
 
 export function ConceptDetailWidget({ lang, concept, plugin }: { lang: Lang; concept: any; plugin: any }) {
   const s = t(lang)
@@ -20,7 +21,7 @@ export function ConceptDetailWidget({ lang, concept, plugin }: { lang: Lang; con
       headings={[]}
     >
       {lang === 'it' ? <FallbackNote text={s.fallback} /> : null}
-      <div className="prose-doc" dangerouslySetInnerHTML={{ __html: concept.html }} />
+      <div className="prose-doc" dangerouslySetInnerHTML={{ __html: sanitizeHtml(concept.html) }} />
     </DocsPage>
   )
 }

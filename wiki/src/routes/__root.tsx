@@ -33,7 +33,7 @@ export const Route = createRootRoute({
   head: () => ({
     meta: [
       { charSet: 'utf-8' },
-      { name: 'viewport', content: 'width=device-width, initial-scale=1' },
+      { name: 'viewport', content: 'width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content' },
       { title: '96 Toolkit* — wiki' },
       {
         name: 'description',
@@ -52,6 +52,7 @@ export const Route = createRootRoute({
       { property: 'og:image', content: 'https://leobo96.github.io/96-toolkit/logo.svg' },
       { name: 'theme-color', media: '(prefers-color-scheme: light)', content: '#EDE6DA' },
       { name: 'theme-color', media: '(prefers-color-scheme: dark)', content: '#2D292E' },
+      { name: 'color-scheme', content: 'light dark' },
       { name: 'twitter:card', content: 'summary' },
     ],
     links: [{ rel: 'icon', href: `${basePath()}/favicon.svg`, type: 'image/svg+xml' }],

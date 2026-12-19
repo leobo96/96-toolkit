@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
+import { useRouter } from '@tanstack/react-router'
 import { basePath } from '../../_shared/data/data'
 import { t, type Lang } from '../../_shared/lib/i18n'
 // @ts-ignore plain-JS module shared with scripts/verify.mjs
@@ -16,6 +17,7 @@ export function Palette({ lang }: { lang: Lang }) {
   const [entries, setEntries] = useState<any[] | null>(null)
   const [q, setQ] = useState('')
   const [active, setActive] = useState(0)
+  const router = useRouter()
 
   const open = () => {
     if (!dialog.current?.open) dialog.current?.showModal()
@@ -51,7 +53,7 @@ export function Palette({ lang }: { lang: Lang }) {
   const href = (h: any) => `${basePath()}/${lang}/${h.path}`
   const go = (h: any) => {
     dialog.current?.close()
-    window.location.assign(href(h))
+    router.navigate({ to: href(h) })
   }
 
   return (

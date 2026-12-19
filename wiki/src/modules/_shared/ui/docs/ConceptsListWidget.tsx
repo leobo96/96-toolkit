@@ -22,7 +22,7 @@ export function ConceptsListWidget({ lang, concepts }: { lang: Lang; concepts: a
       <Typography preset="intro">{s.conceptsLede}</Typography>
       <GroupedLinkList
         items={concepts.map((c: any) => ({
-          href: `/${lang}/concepts/${c.slug}/`,
+          href: `${basePath()}/${lang}/concepts/${c.slug}/`,
           label: c.title,
           description: c.lede,
           titlePreset: "entryTitleCompact",

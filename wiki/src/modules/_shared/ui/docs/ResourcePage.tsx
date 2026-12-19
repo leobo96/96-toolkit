@@ -4,6 +4,7 @@ import { basePath } from '../../data/data'
 import { headingsOf, localize } from '../../lib/headings'
 import { t, type Lang } from '../../lib/i18n'
 import { toolkitSidebar } from '../../lib/model'
+import { sanitizeHtml } from '../../lib/sanitize'
 
 // FAQ and Troubleshooting share one shape: curated markdown with one h2 per entry.
 export function ResourcePage({
@@ -24,7 +25,7 @@ export function ResourcePage({
       headings={headingsOf(html)}
     >
       {lang === 'it' ? <FallbackNote text={s.fallback} /> : null}
-      <div className="prose-doc" dangerouslySetInnerHTML={{ __html: localize(html, lang, basePath()) }} />
+      <div className="prose-doc" dangerouslySetInnerHTML={{ __html: sanitizeHtml(localize(html, lang, basePath())) }} />
     </DocsPage>
   )
 }

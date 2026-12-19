@@ -1,5 +1,6 @@
 import { DocsPage, H2 } from '../../_shared/ui/docs/DocsPage'
 import { Typography } from '@leobo96/design-system/src/components/Typography'
+import { basePath } from '../../_shared/data/data'
 import { t, type Lang } from '../../_shared/lib/i18n'
 import { pluginSidebar } from '../../_shared/lib/model'
 
@@ -44,7 +45,7 @@ export function AgentDetailWidget({ lang, agent, soulHtml, plugin, s }: { lang: 
           <dt><Typography preset="controlLabel" as="span">{s.canSpawn}</Typography></dt>
           <dd>{agent.canSpawn ? s.yes : s.no}</dd>
           <dt><Typography preset="controlLabel" as="span">{s.pair}</Typography></dt>
-          <dd>{agent.pair ? <a href={`/${lang}/agents/${agent.pair}/`}>{agent.pair}</a> : s.noPair}</dd>
+          <dd>{agent.pair ? <a href={`${basePath()}/${lang}/agents/${agent.pair}/`}>{agent.pair}</a> : s.noPair}</dd>
         </dl>
       </section>
       <section className="flex flex-col gap-12">
@@ -53,7 +54,7 @@ export function AgentDetailWidget({ lang, agent, soulHtml, plugin, s }: { lang: 
           {agent.preloaded.map((x: any) => (
             <li key={x.name}>
               {x.plugin ? (
-                <a className="flex min-h-44 items-center justify-between gap-16 border-b border-border-subtle no-underline" href={`/${lang}/plugins/${x.plugin}/skills/${x.name}/`}>
+                <a className="flex min-h-44 items-center justify-between gap-16 border-b border-border-subtle no-underline" href={`${basePath()}/${lang}/plugins/${x.plugin}/skills/${x.name}/`}>
                   <Typography preset="entryTitleCompact" as="span">{x.name}</Typography>
                   <Typography preset="controlLabel" as="span">{x.plugin}</Typography>
                 </a>

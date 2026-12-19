@@ -4,7 +4,9 @@ import { InstallCommand } from '@leobo96/design-system/src/components/InstallCom
 import { LinkList } from '@leobo96/design-system/src/components/LinkList'
 import { DataList } from '@leobo96/design-system/src/components/DataList'
 import { Typography } from '@leobo96/design-system/src/components/Typography'
+import { basePath } from '../../_shared/data/data'
 import { t, type Lang } from '../../_shared/lib/i18n'
+import { sanitizeHtml } from '../../_shared/lib/sanitize'
 import { pluginSidebar, installCommand } from '../../_shared/lib/model'
 
 export function SkillDetailWidget({ lang, skill, html, plugin, s }: { lang: Lang; skill: any; html: string; plugin: any; s: ReturnType<typeof t> }) {
@@ -80,7 +82,7 @@ export function SkillDetailWidget({ lang, skill, html, plugin, s }: { lang: Lang
             </Typography>
           ) : null}
           <p>
-            <a href={`/${lang}/plugins/${skill.plugin}/get-started/`}>
+            <a href={`${basePath()}/${lang}/plugins/${skill.plugin}/get-started/`}>
               {s.seeGetStarted}
             </a>
           </p>
@@ -109,7 +111,7 @@ export function SkillDetailWidget({ lang, skill, html, plugin, s }: { lang: Lang
           <H2 id="related">{s.relatedTitle}</H2>
           <LinkList
             items={related.map((n: string) => ({
-              href: `/${lang}/plugins/${skill.plugin}/skills/${n}/`,
+              href: `${basePath()}/${lang}/plugins/${skill.plugin}/skills/${n}/`,
               label: n,
             }))}
           />
@@ -120,7 +122,7 @@ export function SkillDetailWidget({ lang, skill, html, plugin, s }: { lang: Lang
         {usedBy.length ? (
           <LinkList
             items={usedBy.map((a: any) => ({
-              href: `/${lang}/agents/${a.name}/`,
+              href: `${basePath()}/${lang}/agents/${a.name}/`,
               label: a.name,
               meta: a.plugin,
             }))}
@@ -131,7 +133,7 @@ export function SkillDetailWidget({ lang, skill, html, plugin, s }: { lang: Lang
       </section>
       <section className="flex flex-col gap-12">
         <H2 id="details">{s.detailsTitle}</H2>
-        <div className="prose-doc" dangerouslySetInnerHTML={{ __html: html }} />
+        <div className="prose-doc" dangerouslySetInnerHTML={{ __html: sanitizeHtml(html) }} />
       </section>
     </DocsPage>
   )

@@ -2,6 +2,7 @@ import { DocsPage } from '../../_shared/ui/docs/DocsPage'
 import { FallbackNote } from '@leobo96/design-system/src/components/FallbackNote'
 import { Typography } from '@leobo96/design-system/src/components/Typography'
 import { t, type Lang } from '../../_shared/lib/i18n'
+import { sanitizeHtml } from '../../_shared/lib/sanitize'
 
 export function ChangelogWidget({ lang, changelog, s }: { lang: Lang; changelog: any[]; s: ReturnType<typeof t> }) {
   const taken = new Set<string>()
@@ -25,7 +26,7 @@ export function ChangelogWidget({ lang, changelog, s }: { lang: Lang; changelog:
           <Typography preset="entryTitleCompact" as="h2" id={e.id}>
             {e.title}
           </Typography>
-          <div className="prose-doc" dangerouslySetInnerHTML={{ __html: e.html }} />
+          <div className="prose-doc" dangerouslySetInnerHTML={{ __html: sanitizeHtml(e.html) }} />
         </section>
       ))}
     </DocsPage>

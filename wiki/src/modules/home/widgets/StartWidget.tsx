@@ -1,5 +1,6 @@
 import { DocsPage } from '../../_shared/ui/docs/DocsPage'
 import { t, type Lang } from '../../_shared/lib/i18n'
+import { sanitizeHtml } from '../../_shared/lib/sanitize'
 
 export function StartWidget({ lang, html, s }: { lang: Lang; html: string; s: ReturnType<typeof t> }) {
   return (
@@ -14,7 +15,7 @@ export function StartWidget({ lang, html, s }: { lang: Lang; html: string; s: Re
       edit="wiki/content/en/start.md"
       headings={[]}
     >
-      <div className="prose-doc" dangerouslySetInnerHTML={{ __html: html }} />
+      <div className="prose-doc" dangerouslySetInnerHTML={{ __html: sanitizeHtml(html) }} />
     </DocsPage>
   )
 }

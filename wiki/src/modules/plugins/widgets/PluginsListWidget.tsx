@@ -3,11 +3,10 @@ import { GroupedLinkList } from '@leobo96/design-system/src/components/GroupedLi
 import { Typography } from '@leobo96/design-system/src/components/Typography'
 import { basePath } from '../../_shared/data/data'
 import { data, pluginByName } from '../../_shared/data/data'
-import { isLang, t, type Lang } from '../../_shared/lib/i18n'
+import { t, type Lang } from '../../_shared/lib/i18n'
 import { toolkitSidebar } from '../../_shared/lib/model'
 
-function PluginsIndex() {
-  const { lang } = Route.useLoaderData()
+export function PluginsListWidget({ lang, data, pluginByName }: { lang: Lang; data: any; pluginByName: any }) {
   const s = t(lang)
   return (
     <DocsPage

@@ -3,7 +3,6 @@ import { PluginDetailWidget } from '../../modules/plugins/widgets/PluginDetailWi
 import { Typography } from '@leobo96/design-system/src/components/Typography'
 import { basePath, data as wikiData, pluginByName } from '../../modules/_shared/data/data'
 import { isLang, t, type Lang } from '../../modules/_shared/lib/i18n'
-import { installCommand } from '../../modules/_shared/lib/model'
 
 export const Route = createFileRoute('/$lang/plugins/$plugin/')({
   loader: ({ params }) => {
@@ -38,6 +37,6 @@ export const Route = createFileRoute('/$lang/plugins/$plugin/')({
       )
     }
     const p = data.plugin
-    return <PluginDetailWidget lang={lang} p={p} s={s} basePath={basePath} langCode={lang} />
+    return <PluginDetailWidget lang={lang} p={p} s={s} />
   },
 })

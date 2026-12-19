@@ -1,11 +1,10 @@
 import { DocsPage } from '../../_shared/ui/docs/DocsPage'
-import { GroupedLinkList } from '@leobo96/design-system/src/components/GroupedLinkList'
+import { GroupedLinkList } from '../../_shared/ui/GroupedLinkList'
 import { Typography } from '@leobo96/design-system/src/components/Typography'
 import { t, type Lang } from '../../_shared/lib/i18n'
 import { toolkitSidebar } from '../../_shared/lib/model'
 
-function AgentsIndex() {
-  const { lang } = Route.useLoaderData()
+export function AgentsListWidget({ lang, agents }: { lang: Lang; agents: any[] }) {
   const s = t(lang)
   return (
     <DocsPage
