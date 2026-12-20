@@ -8,7 +8,7 @@ depends_on:
     reason: "Implements the fix following spec-driven rules"
 steps:
   - id: reproduce-bug
-    skill: use-case-bugfix
+    skill: run-bugfix
     inputs:
       symptom: "{{ inputs.symptom }}"
       steps_to_reproduce: "{{ inputs.steps_to_reproduce }}"
@@ -17,7 +17,7 @@ steps:
       - failing_input
     depends_on: []
   - id: find-root-cause
-    skill: use-case-bugfix
+    skill: run-bugfix
     inputs:
       failing_input: "{{ steps.reproduce-bug.outputs.failing_input }}"
     outputs:
@@ -37,7 +37,7 @@ steps:
     depends_on:
       - find-root-cause
   - id: verify-fix
-    skill: use-case-bugfix
+    skill: run-bugfix
     inputs:
       fix: "{{ steps.implement-fix.outputs.files_changed }}"
       original_symptom: "{{ inputs.symptom }}"

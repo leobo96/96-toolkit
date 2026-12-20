@@ -6,7 +6,7 @@ depends_on:
     reason: "Creates tracker milestones and issues"
 steps:
   - id: read-prd
-    skill: use-case-prd-to-tracker-work
+    skill: run-prd-to-tracker-work
     inputs:
       prd_page: "{{ inputs.prd_page }}"
     outputs:
@@ -15,7 +15,7 @@ steps:
       - milestones
     depends_on: []
   - id: create-tracker-issues
-    skill: use-case-prd-to-tracker-work
+    skill: run-prd-to-tracker-work
     inputs:
       features: "{{ steps.read-prd.outputs.features }}"
       acceptance_criteria: "{{ steps.read-prd.outputs.acceptance_criteria }}"

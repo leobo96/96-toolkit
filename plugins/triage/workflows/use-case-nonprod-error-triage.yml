@@ -8,7 +8,7 @@ depends_on:
     reason: "Creates tracker items for triage results"
 steps:
   - id: pull-errors
-    skill: use-case-nonprod-error-triage
+    skill: run-nonprod-error-triage
     inputs:
       stages: "{{ inputs.stages }}"
       time_window: "{{ inputs.time_window }}"
@@ -17,7 +17,7 @@ steps:
       - grouped_by_stage
     depends_on: []
   - id: categorize
-    skill: use-case-nonprod-error-triage
+    skill: run-nonprod-error-triage
     inputs:
       error_issues: "{{ steps.pull-errors.outputs.error_issues }}"
     outputs:

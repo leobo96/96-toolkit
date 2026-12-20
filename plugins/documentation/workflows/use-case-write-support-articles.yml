@@ -6,7 +6,7 @@ depends_on:
     reason: "Reads support inbox conversations for recurring themes"
 steps:
   - id: mine-tickets
-    skill: use-case-write-support-articles
+    skill: run-write-support-articles
     inputs:
       team: "{{ inputs.team }}"
       themes: "{{ inputs.themes }}"
@@ -15,7 +15,7 @@ steps:
       - resolved_conversations
     depends_on: []
   - id: draft-articles
-    skill: use-case-write-support-articles
+    skill: run-write-support-articles
     inputs:
       themes: "{{ steps.mine-tickets.outputs.recurring_themes }}"
       conversations: "{{ steps.mine-tickets.outputs.resolved_conversations }}"
@@ -24,7 +24,7 @@ steps:
     depends_on:
       - mine-tickets
   - id: publish-articles
-    skill: use-case-write-support-articles
+    skill: run-write-support-articles
     inputs:
       draft_articles: "{{ steps.draft-articles.outputs.draft_articles }}"
     outputs:

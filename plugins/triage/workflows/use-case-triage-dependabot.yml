@@ -6,14 +6,14 @@ depends_on:
     reason: "Reads tracker for Dependabot PR records"
 steps:
   - id: pull-dependabot-prs
-    skill: use-case-triage-dependabot
+    skill: run-triage-dependabot
     inputs:
       pr_numbers: "{{ inputs.pr_numbers }}"
     outputs:
       - dependabot_prs
     depends_on: []
   - id: assess-prs
-    skill: use-case-triage-dependabot
+    skill: run-triage-dependabot
     inputs:
       dependabot_prs: "{{ steps.pull-dependabot-prs.outputs.dependabot_prs }}"
     outputs:

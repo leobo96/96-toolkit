@@ -4,15 +4,15 @@ description: "Coordinate the product flow across roles: specs, reviews, canvas, 
 depends_on:
   - skill: tracker-port
     reason: "Creates and updates tracker issues for flow steps"
-  - skill: use-case-idea-to-prd
+  - skill: run-idea-to-prd
     reason: "Spec step of product flow"
-  - skill: use-case-designer-quality-review
+  - skill: run-designer-quality-review
     reason: "Design review step of product flow"
   - skill: coder-spec-driven
     reason: "Code implementation step of product flow"
 steps:
   - id: spec-step
-    skill: use-case-idea-to-prd
+    skill: run-idea-to-prd
     inputs:
       idea_description: "{{ inputs.idea_description }}"
       target_audience: "{{ inputs.target_audience }}"
@@ -21,7 +21,7 @@ steps:
       - decisions_tab
     depends_on: []
   - id: design-review-step
-    skill: use-case-designer-quality-review
+    skill: run-designer-quality-review
     inputs:
       prd_page: "{{ steps.spec-step.outputs.prd_page }}"
     outputs:
@@ -40,7 +40,7 @@ steps:
     depends_on:
       - design-review-step
   - id: ship-step
-    skill: use-case-umbrella-pr-ship
+    skill: run-umbrella-pr-ship
     inputs:
       pr_url: "{{ steps.implement-step.outputs.pr_url }}"
     outputs:
