@@ -11,6 +11,7 @@ import { Ast } from '../modules/_shared/ui/ui'
 import { basePath } from '../modules/_shared/data/data'
 import { isLang, t } from '../modules/_shared/lib/i18n'
 import { searchEntries } from '../modules/_shared/lib/search.js'
+import { UmamiScript } from '../modules/_shared/lib/tracking'
 import '../styles.css'
 
 // WikiLayout is abstract: its wiki-specific dependencies are injected here at
@@ -44,6 +45,7 @@ const Wiki = () => {
         <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#2D292E" />
         <meta name="color-scheme" content="light dark" />
         <HeadContent />
+        <UmamiScript />
       </>
     }
     bodyScripts={<Scripts />}
