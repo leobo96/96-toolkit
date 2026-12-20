@@ -325,6 +325,9 @@ const conceptDefs = [
   { slug: 'repo-vocabulary', title: 'Repo vocabulary', file: 'repo-vocabulary.md' },
   { slug: 'how-skills-work', title: 'How skills work', file: 'how-skills-work.md' },
   { slug: 'visual-design', title: 'Visual design', file: 'visual-design.md' },
+  { slug: 'visual-direction-agent', title: 'Visual direction agent', file: 'visual-direction-agent.md' },
+  { slug: 'design-flow-agent', title: 'Design-flow agent', file: 'design-flow-agent.md' },
+  { slug: 'component-library-agent', title: 'Component-library agent', file: 'component-library-agent.md' },
 ]
 const concepts = conceptDefs.map((c, i) => {
   const md = read(join(wiki, 'content/en/concepts', c.file))

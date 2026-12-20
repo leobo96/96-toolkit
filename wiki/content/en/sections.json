@@ -15,7 +15,10 @@
   "conceptPlugin": {
     "repo-vocabulary": "integrations",
     "visual-design": "visual",
-    "how-skills-work": "management"
+    "how-skills-work": "management",
+    "design-flow-agent": "ui-design",
+    "component-library-agent": "ui-design",
+    "visual-direction-agent": "visual"
   },
   "groups": [
     {

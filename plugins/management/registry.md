@@ -27,11 +27,14 @@ The only place an alias is bound to a plugin. A plugin's text says "the `<alias>
 | `design-model` | knowledge | `visual` | `design-md-model` | optional |
 | `design-critique` | knowledge | `ui-design` | `ui-critique-review` | optional |
 | `design-reviewer` | capability | `ui-design` | `ui-design-reviewer` | optional |
+| `design-repository` | knowledge | `integrations` | `design-repository-port` | optional |
+| `design-repository-refero` | capability | `integrations` | `design-repository-refero` | optional |
+| `design-repository-mobbin` | capability | `integrations` | `design-repository-mobbin` | optional |
 | `docs-policy` | knowledge | `documentation` | `docs-governance` | optional |
 | `error-monitor` | capability | `integrations` | `error-monitor-port` | optional |
 | `handoff` | knowledge | `documentation` | `handoff` | optional |
 | `interface-copy` | knowledge | `ui-design` | `ui-copy-rules` | optional |
-| `issue-creation` | capability | `product-research` | `ux-researcher` | optional |
+| `issue-creation` | capability | `product-research` | `product-researcher` | optional |
 | `launch-readiness` | capability | `qa` | `qa` | optional |
 | `library-docs` | capability | `integrations` | `library-docs-port` | optional |
 | `opendesign-artifact` | capability | `integrations` | `artifact-opendesign` | optional |
@@ -43,7 +46,7 @@ The only place an alias is bound to a plugin. A plugin's text says "the `<alias>
 | `pr-readiness` | capability | `platform` | `platform` | optional |
 | `pre-work-checks` | capability | `platform` | `platform` | optional |
 | `prototype-gate` | capability | `ui-design` | `prototype-before-plan` | optional |
-| `product-manager` | capability | `product-research` | `ux-researcher` | optional |
+| `product-manager` | capability | `product-research` | `product-researcher` | optional |
 | `product-flow` | knowledge | `product-research` | `use-case-product-flow-coordination` | optional |
 | `product-context` | knowledge | `product-research` | `init-product-context` | optional |
 | `maintainer` | capability | `management` | `manager-entry` | optional |

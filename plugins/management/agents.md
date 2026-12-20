@@ -7,7 +7,7 @@ Machine-readable index of all agents in the repository. Each agent is defined by
 | `manager-entry` | management | manager-entry-agent-soul | (orchestrator) | true | manager-entry-agent-soul |
 | `eng` | engineering | eng-agent-soul | manager-entry | false | coder-spec-driven, coding-principles |
 | `eng-reviewer` | engineering | eng-reviewer-agent-soul | manager-entry | false | reviewer-convention-audit |
-| `ux-researcher` | product-research | ux-researcher-agent-soul | manager-entry | false | use-case-idea-to-prd, use-case-prd-to-tracker-work |
+| `product-researcher` | product-research | product-researcher-agent-soul | manager-entry | false | use-case-idea-to-prd, use-case-prd-to-tracker-work |
 | `pm-reviewer` | product-research | pm-reviewer-agent-soul | manager-entry | false | reviewer-convention-audit |
 | `ui-designer` | souls | ui-designer-agent-soul | manager-entry | false | agentic-manager-product-design-canvas-spec |
 | `ui-designer-reviewer` | souls | ui-designer-reviewer-agent-soul | manager-entry | false | agentic-manager-product-design-reviewer-critique-review |
@@ -26,6 +26,10 @@ Machine-readable index of all agents in the repository. Each agent is defined by
 | `ui-design-reviewer` | ui-design | ui-design-reviewer-agent-soul | manager-entry | false | agentic-manager-product-design-reviewer-critique-review |
 | `prototype-builder` | ui-design | prototype-builder-agent-soul | manager-entry | false | agentic-manager-product-design-ui-prototype-design |
 | `prototype-reviewer` | ui-design | prototype-reviewer-agent-soul | manager-entry | false | agentic-manager-product-design-reviewer-critique-review |
+| `design-flow` | ui-design | design-flow-agent-soul | manager-entry | false | ui-prototype-design, design-system-tokens, design-system-components, design-system-contracts, design-system-harness, ux-rules |
+| `component-library` | ui-design | component-library-agent-soul | manager-entry | false | design-system-tokens, design-system-components, design-system-contracts, design-system-harness, ui-prototype-design, ux-rules |
+| `ux-researcher` | ui-design | ux-researcher-agent-soul | manager-entry | false | design-repository-port, ui-prototype-design, ux-rules |
+| `visual-direction` | visual | visual-direction-agent-soul | manager-entry | false | visual-design, foundations-rules, color-rules, typography-rules, design-md-model, visual-critique-review |
 
 ## Dispatch rules
 
