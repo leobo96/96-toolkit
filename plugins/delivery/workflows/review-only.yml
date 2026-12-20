@@ -1,0 +1,59 @@
+name: use-case-review-only
+kind: workflow
+description: "Design, visual or prototype review on an existing artifact. No designing workflow: spawn the matching adversarial reviewer and score the artifact against industry standards, best-practice rules, the common rules in the builder's own skills, and the project brief (DESIGN.md / PRODUCT.md)."
+depends_on:
+  - skill: ui-designer-reviewer
+    reason: "UI and prototype adversarial critique, scored with U/V and a design score"
+  - skill: visual-design-reviewer
+    reason: "Visual adversarial critique with the seven-dimension visual score V"
+  - skill: design-model
+    reason: "DESIGN.md existence and compliance gate before scoring"
+  - skill: artifact-port
+    reason: "Locates and reads the artifact under review"
+steps:
+  - id: identify-artifact
+    skill: use-case-review-only
+    inputs:
+      artifact_path: "{{ inputs.artifact_path }}"
+      artifact_kind: "{{ inputs.artifact_kind }}"
+    outputs:
+      - artifact_resolved
+      - target_or_url
+    depends_on: []
+  - id: brief_gate
+    skill: use-case-review-only
+    inputs:
+      artifact_resolved: "{{ steps.identify-artifact.outputs.artifact_resolved }}"
+    outputs:
+      - design_md_state
+      - product_md_state
+      - gate_result
+    depends_on:
+      - identify-artifact
+  - id: spawn-reviewer
+    skill: use-case-review-only
+    inputs:
+      target_or_url: "{{ steps.identify-artifact.outputs.target_or_url }}"
+      artifact_kind: "{{ inputs.artifact_kind }}"
+      gate_result: "{{ steps.brief_gate.outputs.gate_result }}"
+    outputs:
+      - reviewer_verdict
+      - review_report
+    depends_on:
+      - brief_gate
+  - id: route_verdict
+    skill: use-case-review-only
+    inputs:
+      reviewer_verdict: "{{ steps.spawn-reviewer.outputs.reviewer_verdict }}"
+      review_report: "{{ steps.spawn-reviewer.outputs.review_report }}"
+    outputs:
+      - verdict
+      - findings_summary
+      - open_items
+      - recommended_next_step
+    depends_on:
+      - spawn-reviewer
+timeout: 1800
+retries: 1
+on_failure: escalate_to_user
+idempotency_key: "{{ workflow_id }}:review-only"

@@ -38,6 +38,7 @@ The orchestrator keeps its role-specific rules in its own file. The long steps l
 ## References
 
 - `references/flow.md`: sizing (tiers S, M, L, bugs, e2e plan), the 5-bullet plan, routing and briefing, the one reviewer pass, the agent budget, repo values and heavy checks.
+- `references/review-only.md`: reviewing an existing artifact without a designing workflow.
 - `references/tier-l.md`: tier L implementation through the superpowers skill, worktrees, umbrella sub-PRs, model choice.
 - `references/checks.md`: when and how to propose an e2e run, CI (advisory), git preconditions.
 - `references/outside-requests.md`: outside data in the brief, outside requests in the report, who applies them and who is asked.

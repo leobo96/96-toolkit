@@ -18,6 +18,12 @@ Agent persona for `manager-entry`. Full rules, preloaded skills (lane load), and
 
 Soul: skills/manager-entry-agent-soul/SKILL.md
 
+## Reviewer gating on design artifacts
+
+When manager-entry receives an artifact from a designer builder (`ui-design-builder`, `visual-design-builder`, `prototype-builder`), it must spawn the matching adversarial reviewer (`ui-design-reviewer`, `visual-design-reviewer`, `prototype-reviewer`) in parallel. The reviewer scores the artifact against industry standards, best-practice rules, and the common rules in the skills the builder also loads.
+
+For visual artifacts (`visual-design-builder` → `visual-design-reviewer`): the review must score the artifact with the visual score V (seven dimensions, weighted, with the P0/P1 cap and the band), report the verdict (Blocked / Approve with changes / Ship it), and additionally check that the review makes sense against the project's `PRODUCT.md` (audience, job, proof ledger, anti-goals). A design that scores well but contradicts a stated anti-goal or misses the job in `PRODUCT.md` is a finding, not a pass. Only a `Ship it` verdict advances the artifact to the next step.
+
 ## Outside requests
 
 Only the entry shell reads or changes outside systems (tracker, support inbox, error monitor). Roles below it get outside data in their brief and hand up outside requests in their report. The outside-requests rule lives in `plugins/management/skills/routing/references/outside-requests.md`.

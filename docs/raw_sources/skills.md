@@ -120,6 +120,7 @@ Agents (preloaded skills per agent are in each plugin's `agents/` folder): `mana
 | `use-case-docs-consistency-audit` | documentation | application | Tech Lead / EM |
 | `use-case-umbrella-pr-ship` | delivery | application | Tech Lead / EM |
 | `use-case-designer-quality-review` | delivery | application | Tech Lead / EM |
+| `use-case-review-only` | delivery | application | Tech Lead / EM |
 | `assign-issue` | management | domain | Tech Lead / EM |
 | `docs-governance` | documentation | domain | Librarian (docs governance) |
 | `copy-building` | copywriting | domain | Personal copy |
@@ -182,6 +183,7 @@ All use-case skills are named `use-case-*` and live in `plugins/application/skil
 | `use-case-write-docs` | Write documentation for a change or feature | `workflows/write-docs.yml` |
 | `use-case-refactor` | Restructure code without adding capability | `workflows/refactor.yml` |
 | `use-case-refresh-ui` | UI refresh / visual polish of a surface | `workflows/refresh-ui.yml` |
+| `use-case-review-only` | Review an existing artifact without a designing workflow | `workflows/review-only.yml` |
 | `use-case-designer-quality-review` | Review design quality before implementation | — |
 
 ## Workflow skills (no separate skill, invoked via workflow)

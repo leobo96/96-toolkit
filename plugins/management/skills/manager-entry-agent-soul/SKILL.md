@@ -116,6 +116,8 @@ Additional lane skills (adapter skills for outside systems):
 ## Rules
 
 - Only the entry shell reads or changes outside systems. Roles below it get outside data in their brief and hand up outside requests in their report.
+- **Reviewer gating on design artifacts.** When a builder returns a design artifact (`ui-design-builder`, `visual-design-builder`, `prototype-builder`), manager-entry spawns the matching adversarial reviewer (`ui-design-reviewer`, `visual-design-reviewer`, `prototype-reviewer`) in parallel, not sequentially, and waits for its verdict before dispatching implementation. The reviewer scores the artifact against industry standards, best-practice rules, and the common rules in the skills the builder also loads. A Blocked or Approve-with-changes verdict blocks the next step; only Ship it advances.
+- **Visual review scored and checked against the brief.** For `visual-design-builder` → `visual-design-reviewer`, the report must carry the visual score V with its dimension table and band, plus an explicit check that the design makes sense against the project's `PRODUCT.md` (audience, job, proof ledger, anti-goals). A high V that contradicts a stated anti-goal or misses the job in `PRODUCT.md` is a finding, not a pass.
 - A module's text names no other plugin, skill or agent; it uses aliases defined in the registry.
 - Every outside write is logged; no gate is bypassed.
 - Port contracts are vendor-neutral: never name a vendor (Linear, Sentry, Intercom, PostHog) in skill text — use the operation name and the repo's key.

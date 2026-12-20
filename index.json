@@ -284,6 +284,36 @@
       "need": "optional"
     },
     {
+      "alias": "design-repository",
+      "type": "knowledge",
+      "plugin": "integrations",
+      "module_kind": "library",
+      "target": "design-repository-port",
+      "target_kind": "skill",
+      "target_path": "plugins/integrations/skills/design-repository-port/SKILL.md",
+      "need": "optional"
+    },
+    {
+      "alias": "design-repository-refero",
+      "type": "capability",
+      "plugin": "integrations",
+      "module_kind": "library",
+      "target": "design-repository-refero",
+      "target_kind": "skill",
+      "target_path": "plugins/integrations/skills/design-repository-refero/SKILL.md",
+      "need": "optional"
+    },
+    {
+      "alias": "design-repository-mobbin",
+      "type": "capability",
+      "plugin": "integrations",
+      "module_kind": "library",
+      "target": "design-repository-mobbin",
+      "target_kind": "skill",
+      "target_path": "plugins/integrations/skills/design-repository-mobbin/SKILL.md",
+      "need": "optional"
+    },
+    {
       "alias": "docs-policy",
       "type": "knowledge",
       "plugin": "documentation",
@@ -328,9 +358,9 @@
       "type": "capability",
       "plugin": "product-research",
       "module_kind": "role",
-      "target": "ux-researcher",
+      "target": "product-researcher",
       "target_kind": "agent",
-      "target_path": "plugins/product-research/agents/ux-researcher.md",
+      "target_path": "plugins/product-research/agents/product-researcher.md",
       "need": "optional"
     },
     {
@@ -448,9 +478,9 @@
       "type": "capability",
       "plugin": "product-research",
       "module_kind": "role",
-      "target": "ux-researcher",
+      "target": "product-researcher",
       "target_kind": "agent",
-      "target_path": "plugins/product-research/agents/ux-researcher.md",
+      "target_path": "plugins/product-research/agents/product-researcher.md",
       "need": "optional"
     },
     {
@@ -944,6 +974,13 @@
       "plugin": "delivery",
       "kind": "skill",
       "path": "plugins/delivery/skills/use-case-refresh-ui/SKILL.md"
+    },
+    {
+      "name": "use-case-review-only",
+      "description": "Use when reviewing an existing design, visual or prototype artifact without a designing workflow — \"review this design\", \"audit this page\", \"is this good?\".",
+      "plugin": "delivery",
+      "kind": "skill",
+      "path": "plugins/delivery/skills/use-case-review-only/SKILL.md"
     },
     {
       "name": "use-case-umbrella-pr-ship",
@@ -1443,11 +1480,53 @@
       "path": "plugins/integrations/skills/artifact-port/SKILL.md"
     },
     {
+      "name": "browser-claude-in-chrome",
+      "description": "Use when the repo's `Browser` is claude-in-chrome and a browser operation is needed: which `mcp__claude-in-chrome__*` tool serves each port operation, the permissions, and the consent boundary.",
+      "plugin": "integrations",
+      "kind": "skill",
+      "path": "plugins/integrations/skills/browser-claude-in-chrome/SKILL.md"
+    },
+    {
+      "name": "browser-os-neo",
+      "description": "Use when the repo's `Browser` is browser-os-neo and a browser operation is needed: which BrowserOS neo MCP `run` tool call serves each port operation, the endpoint, and the consent boundary.",
+      "plugin": "integrations",
+      "kind": "skill",
+      "path": "plugins/integrations/skills/browser-os-neo/SKILL.md"
+    },
+    {
+      "name": "browser-port",
+      "description": "Use when a skill needs to drive a browser (navigate, screenshot, inspect page state) and must not name a vendor: this is the browser port, it defines the operations and picks the adapter by the repo's `Browser` key.",
+      "plugin": "integrations",
+      "kind": "skill",
+      "path": "plugins/integrations/skills/browser-port/SKILL.md"
+    },
+    {
       "name": "chat-slack",
       "description": "Use when a skill needs to read Slack channels or threads, search messages or post one, with the Slack Web API through `curl` and no Slack MCP: the token, the method per operation, and the permissions.",
       "plugin": "integrations",
       "kind": "skill",
       "path": "plugins/integrations/skills/chat-slack/SKILL.md"
+    },
+    {
+      "name": "design-repository-mobbin",
+      "description": "Use when the repo's `DesignRepository` is Mobbin and a design-inspiration search is needed: which Mobbin search query serves each port operation, and the permissions.",
+      "plugin": "integrations",
+      "kind": "skill",
+      "path": "plugins/integrations/skills/design-repository-mobbin/SKILL.md"
+    },
+    {
+      "name": "design-repository-port",
+      "description": "Use when a skill needs to search design inspiration repositories (Refero, Mobbin) and must not name a vendor: this is the design-repository port, it defines the operations and picks the adapter by the repo's `DesignRepository` key.",
+      "plugin": "integrations",
+      "kind": "skill",
+      "path": "plugins/integrations/skills/design-repository-port/SKILL.md"
+    },
+    {
+      "name": "design-repository-refero",
+      "description": "Use when the repo's `DesignRepository` is Refero and a design-inspiration search is needed: which Refero search query serves each port operation, and the permissions.",
+      "plugin": "integrations",
+      "kind": "skill",
+      "path": "plugins/integrations/skills/design-repository-refero/SKILL.md"
     },
     {
       "name": "error-monitor-port",
@@ -1618,6 +1697,13 @@
       "path": "plugins/platform/skills/sst-stage-ops/SKILL.md"
     },
     {
+      "name": "brainstorm",
+      "description": "Use when a request needs a plan before implementation — the toolkit parallel of the superpowers plugin `brainstorm` skill. Alias for the `plan` skill in `product-research`; see that skill for full rules, steps and output.",
+      "plugin": "product-research",
+      "kind": "skill",
+      "path": "plugins/product-research/skills/brainstorm/SKILL.md"
+    },
+    {
       "name": "create-tracker-issue",
       "description": "Use when authoring a tracker issue in two parts (engineer view, then agent context); tracker, key and language come from the parent issue or the repo's vocabulary, with the tracker's tools reached through the `tracker` dependency.",
       "plugin": "product-research",
@@ -1660,6 +1746,13 @@
       "path": "plugins/product-research/skills/pm-reviewer-agent-soul/SKILL.md"
     },
     {
+      "name": "product-researcher-agent-soul",
+      "description": "Use when product scope or user-research insight is needed — decides scope, priorities and trade-offs, gathers user evidence, and hands implementation and design work to the lead that dispatched it.",
+      "plugin": "product-research",
+      "kind": "skill",
+      "path": "plugins/product-research/skills/product-researcher-agent-soul/SKILL.md"
+    },
+    {
       "name": "reviewing",
       "description": "Use when reviewing PM output — auditing a PRD page written by ux-researcher (problem statement, success metrics, acceptance criteria, tracker linkage, edge cases) and scoring each finding P0 to P3. Sidecar review of ux-researcher work; reports to the dispatching lead when complete.",
       "plugin": "product-research",
@@ -1700,13 +1793,6 @@
       "plugin": "product-research",
       "kind": "skill",
       "path": "plugins/product-research/skills/use-case-product-flow-coordination/SKILL.md"
-    },
-    {
-      "name": "ux-researcher-agent-soul",
-      "description": "Use when product scope or user-research insight is needed — decides scope, priorities and trade-offs, gathers user evidence, and hands implementation and design work to the lead that dispatched it.",
-      "plugin": "product-research",
-      "kind": "skill",
-      "path": "plugins/product-research/skills/ux-researcher-agent-soul/SKILL.md"
     },
     {
       "name": "brainstorm",
@@ -2024,6 +2110,20 @@
       "path": "plugins/ui-design/skills/canvas-spec/SKILL.md"
     },
     {
+      "name": "component-library-agent-soul",
+      "description": "Use when building a base design-system component library (tokens, components, contracts, harness) after the DESIGN.md gate finds it missing, then restarting UX research scoped to the library and building a library prototype.",
+      "plugin": "ui-design",
+      "kind": "skill",
+      "path": "plugins/ui-design/skills/component-library-agent-soul/SKILL.md"
+    },
+    {
+      "name": "design-flow-agent-soul",
+      "description": "Use when running the predictable design flow: research references, build a decision page, gate on the design system, then prototype or build a component library.",
+      "plugin": "ui-design",
+      "kind": "skill",
+      "path": "plugins/ui-design/skills/design-flow-agent-soul/SKILL.md"
+    },
+    {
       "name": "design-system-agents-md",
       "description": "Use when writing AGENTS.md — the ordered read list for AI coding tools: rules, decision map, then relevant contracts.",
       "plugin": "ui-design",
@@ -2185,6 +2285,13 @@
       "path": "plugins/ui-design/skills/user-journey-flow-design/SKILL.md"
     },
     {
+      "name": "ux-researcher-agent-soul",
+      "description": "Use when gathering design inspiration through design repositories (Refero, Mobbin) via the design-repository port — returns curated references feeding the design-flow decision page.",
+      "plugin": "ui-design",
+      "kind": "skill",
+      "path": "plugins/ui-design/skills/ux-researcher-agent-soul/SKILL.md"
+    },
+    {
       "name": "ux-rules",
       "description": "Use when defining user-facing forms, entity add/edit/remove flows, empty states, destructive actions, info callouts, validation and submit buttons.",
       "plugin": "ui-design",
@@ -2262,6 +2369,13 @@
       "path": "plugins/visual/skills/visual-design-reviewer-agent-soul/SKILL.md"
     },
     {
+      "name": "visual-direction-agent-soul",
+      "description": "Use when establishing visual foundations (color, typography, spacing, rounded, motion, borders, depth, rules) as a precondition gate for component-library and design-flow agents.",
+      "plugin": "visual",
+      "kind": "skill",
+      "path": "plugins/visual/skills/visual-direction-agent-soul/SKILL.md"
+    },
+    {
       "name": "web-design-rules",
       "description": "Use when designing, redesigning or auditing a web surface a visitor reads or acts on - landing, pricing, docs, blog, portfolio, personal site. Not for app UI, dashboards or forms, which are product design.",
       "plugin": "visual",
@@ -2334,11 +2448,11 @@
       "path": "plugins/product-research/agents/pm-reviewer.md"
     },
     {
-      "name": "ux-researcher",
-      "description": "Product lead: decides PRDs from ideas, turns PRDs into tracker work, creates tracker issues, and hands design and implementation needs to the lead that dispatched it. Never writes production code and never dispatches another product role directly.",
+      "name": "product-researcher",
+      "description": "Product researcher: decides PRDs from ideas, turns PRDs into tracker work, creates tracker issues, and hands design and implementation needs to the lead that dispatched it. Never writes production code and never dispatches another product role directly.",
       "plugin": "product-research",
       "kind": "agent",
-      "path": "plugins/product-research/agents/ux-researcher.md"
+      "path": "plugins/product-research/agents/product-researcher.md"
     },
     {
       "name": "qa",
@@ -2353,6 +2467,20 @@
       "plugin": "security",
       "kind": "agent",
       "path": "plugins/security/agents/security.md"
+    },
+    {
+      "name": "component-library",
+      "description": "Component-library agent: builds a base design-system component library (tokens, components, contracts, harness) when the DESIGN.md gate finds it missing, then restarts UX research scoped to the library and builds a library prototype. Dispatched by manager-entry; never invoked directly by the user.",
+      "plugin": "ui-design",
+      "kind": "agent",
+      "path": "plugins/ui-design/agents/component-library.md"
+    },
+    {
+      "name": "design-flow",
+      "description": "Design-flow agent: UX research reference (Mobbin/Refero), single-page HTML decision artifact, DESIGN.md gate, prototype / component-library build per budget-gated execution mode. Dispatched by manager-entry; never invoked directly by the user.",
+      "plugin": "ui-design",
+      "kind": "agent",
+      "path": "plugins/ui-design/agents/design-flow.md"
     },
     {
       "name": "prototype-builder",
@@ -2383,6 +2511,13 @@
       "path": "plugins/ui-design/agents/ui-design-reviewer.md"
     },
     {
+      "name": "ux-researcher",
+      "description": "UX researcher: gathers design inspiration through design repositories (Refero, Mobbin) via the design-repository port, returning curated references that feed the design-flow decision page. Design research, not product research — PRDs stay with product-researcher in product-research.",
+      "plugin": "ui-design",
+      "kind": "agent",
+      "path": "plugins/ui-design/agents/ux-researcher.md"
+    },
+    {
       "name": "visual-design-builder",
       "description": "Visual-design builder: produces visual designs — surfaces, color, typography, layout and hierarchy — from a brief. Verifies the design system is initialized before designing; closes gaps in DESIGN.md, tokens, components, contracts and rules when missing. Outputs visual-design documents, never production code.",
       "plugin": "visual",
@@ -2395,6 +2530,13 @@
       "plugin": "visual",
       "kind": "agent",
       "path": "plugins/visual/agents/visual-design-reviewer.md"
+    },
+    {
+      "name": "visual-direction",
+      "description": "Visual direction agent: establishes visual foundations (color, typography, spacing, rounded, motion, borders, depth, rules) as a precondition gate for component-library and design-flow. Produces a visual-direction document, never production code. Dispatched by manager-entry; never invoked directly by the user.",
+      "plugin": "visual",
+      "kind": "agent",
+      "path": "plugins/visual/agents/visual-direction.md"
     }
   ]
 }

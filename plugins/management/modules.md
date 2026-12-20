@@ -16,8 +16,7 @@ Copywriting skill catalogue: builder/reviewer split for personal-site copy and w
 Depends on: none
 
 ## `delivery` (library)
-
-Delivery use cases: fix a bug, build a feature, refactor, ship work under one umbrella PR, refresh the UI, run a designer quality review and add content. Each is a workflow that routes the request to the right role and ends in a verified change.
+Delivery use cases: fix a bug, build a feature, refactor, ship work under one umbrella PR, refresh the UI, run a designer quality review, add content, and review an existing artifact on its own without a designing workflow. Each is a workflow that routes the request to the right role and ends in a verified change or a verdict.
 
 - skill `use-case-add-content`
 - skill `use-case-bugfix`
@@ -25,6 +24,7 @@ Delivery use cases: fix a bug, build a feature, refactor, ship work under one um
 - skill `use-case-designer-quality-review`
 - skill `use-case-refactor`
 - skill `use-case-refresh-ui`
+- skill `use-case-review-only`
 - skill `use-case-umbrella-pr-ship`
 
 Depends on: none
