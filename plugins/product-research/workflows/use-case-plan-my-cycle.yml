@@ -1,0 +1,35 @@
+name: use-case-plan-my-cycle
+kind: workflow
+description: Plan the current cycle, page in the user's language.
+inputs:
+  - name: team
+    type: string
+    description: Limit to one team key
+  - name: cycle
+    type: string
+    description: active|next
+  - name: lang
+    type: string
+    description: it|en
+  - name: week
+    type: boolean
+    description: Plan by day, Monday to Friday
+  - name: publish
+    type: boolean
+    description: Publish the plan page
+depends_on:
+  - skill: plan-my-cycle
+steps:
+  - id: plan
+    skill: plan-my-cycle
+    inputs:
+      team: "{{ inputs.team }}"
+      cycle: "{{ inputs.cycle }}"
+      lang: "{{ inputs.lang }}"
+      week: "{{ inputs.week }}"
+      publish: "{{ inputs.publish }}"
+    depends_on: []
+timeout: 600
+retries: 1
+on_failure: escalate_to_user
+idempotency_key: "{{ workflow_id }}:plan-my-cycle"

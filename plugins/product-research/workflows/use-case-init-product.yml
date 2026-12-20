@@ -1,0 +1,19 @@
+name: use-case-init-product
+kind: workflow
+description: Initialize or update a project's PRODUCT.md context layer.
+inputs:
+  - name: project
+    type: string
+    description: Project path
+depends_on:
+  - skill: init-product-context
+steps:
+  - id: init
+    skill: init-product-context
+    inputs:
+      project: "{{ inputs.project }}"
+    depends_on: []
+timeout: 600
+retries: 1
+on_failure: escalate_to_user
+idempotency_key: "{{ workflow_id }}:init-product"
