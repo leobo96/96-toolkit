@@ -1,6 +1,6 @@
 {
   "dependencies": {
-    "@leobo96/design-system": "github:leobo96/design-system#v0.3.18",
+    "@leobo96/design-system": "github:leobo96/design-system#948bb62",
     "@tanstack/react-router": "^1.171.0",
     "@tanstack/react-start": "^1.170.1",
     "framer-motion": "15.0.3",
@@ -27,5 +27,9 @@
     "test": "node scripts/generate.mjs && node --test \"tests/*.test.mjs\" && design-check-arbitrary src --skip routeTree.gen.ts"
   },
   "type": "module",
-  "packageManager": "pnpm@12.30.1"
+  "packageManager": "pnpm@10.x",
+  "engines": {
+    "node": "26.x",
+    "pnpm": "10.x"
+  }
 }
