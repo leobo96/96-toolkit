@@ -1,0 +1,54 @@
+name: use-case-pre-launch-sweep
+kind: workflow
+description: "Sweep a web app against a ship bar across accessibility, performance, mobile, forms, states, motion, theming, content and marketing."
+inputs:
+  - name: routes
+    type: array
+    description: "Routes to sweep"
+    required: true
+depends_on:
+  - skill: sign-off
+    reason: "References sign-off in skill body"
+  - skill: design-reviewer
+    reason: "Requires design-reviewer dependency port"
+  - skill: designer
+    reason: "Requires designer dependency port"
+  - skill: code-reviewer
+    reason: "Requires code-reviewer dependency port"
+steps:
+  - id: recon
+    skill: code-reviewer
+    inputs:
+      routes: "{{ inputs.routes }}"
+    outputs:
+      - recon_result
+    depends_on: []
+  - id: sweep-lanes
+    skill: design-reviewer
+    inputs:
+      routes: "{{ inputs.routes }}"
+      recon: "{{ steps.recon.outputs.recon_result }}"
+    outputs:
+      - findings
+    depends_on:
+      - recon
+  - id: vet-and-fix
+    skill: designer
+    inputs:
+      findings: "{{ steps.sweep-lanes.outputs.findings }}"
+    outputs:
+      - fixed_items
+    depends_on:
+      - sweep-lanes
+  - id: report
+    skill: sign-off
+    inputs:
+      fixed_items: "{{ steps.vet-and-fix.outputs.fixed_items }}"
+    outputs:
+      - verdict
+    depends_on:
+      - vet-and-fix
+timeout: 900
+retries: 1
+on_failure: escalate_to_user
+idempotency_key: "{{ workflow_id }}:pre-launch-sweep"

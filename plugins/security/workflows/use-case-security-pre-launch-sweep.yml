@@ -1,0 +1,48 @@
+name: use-case-security-pre-launch-sweep
+kind: workflow
+description: "Sweep a change or release against a security ship bar: ownership, headers/CORS, personal data, dependencies/secrets, integration spot-checks."
+inputs:
+  - name: diff_range
+    type: string
+    description: "The diff or release range to sweep"
+    required: true
+depends_on:
+  - skill: security-sign-off
+    reason: "References security-sign-off in skill body"
+  - skill: repo-vocabulary
+    reason: "Requires repo-vocabulary dependency port"
+steps:
+  - id: recon
+    skill: repo-vocabulary
+    inputs:
+      diff_range: "{{ inputs.diff_range }}"
+    outputs:
+      - entry_points
+    depends_on: []
+  - id: sweep-lanes
+    skill: security-sign-off
+    inputs:
+      entry_points: "{{ steps.recon.outputs.entry_points }}"
+    outputs:
+      - findings
+    depends_on:
+      - recon
+  - id: fix-mechanical
+    inputs:
+      findings: "{{ steps.sweep-lanes.outputs.findings }}"
+    outputs:
+      - fixed_defects
+    depends_on:
+      - sweep-lanes
+  - id: report
+    skill: security-sign-off
+    inputs:
+      fixed_defects: "{{ steps.fix-mechanical.outputs.fixed_defects }}"
+    outputs:
+      - verdict
+    depends_on:
+      - fix-mechanical
+timeout: 900
+retries: 1
+on_failure: escalate_to_user
+idempotency_key: "{{ workflow_id }}:security-pre-launch-sweep"

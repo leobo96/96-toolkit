@@ -1,0 +1,41 @@
+name: use-case-wizard
+kind: workflow
+description: "Generate an interactive bash wizard that walks a human through steps only they can perform."
+inputs:
+  - name: procedure
+    type: string
+    required: true
+    description: "The manual procedure to turn into an interactive wizard."
+depends_on: []
+steps:
+  - id: scope-procedure
+    inputs:
+      procedure: "{{ inputs.procedure }}"
+    outputs:
+      - stages
+    depends_on: []
+  - id: map-journey
+    inputs:
+      stages: "{{ steps.scope-procedure.outputs.stages }}"
+    outputs:
+      - journey_map
+    depends_on:
+      - scope-procedure
+  - id: author-wizard
+    inputs:
+      journey_map: "{{ steps.map-journey.outputs.journey_map }}"
+    outputs:
+      - wizard_script
+    depends_on:
+      - map-journey
+  - id: verify-and-handoff
+    inputs:
+      wizard_script: "{{ steps.author-wizard.outputs.wizard_script }}"
+    outputs:
+      - handoff_instructions
+    depends_on:
+      - author-wizard
+timeout: 600
+retries: 1
+on_failure: escalate_to_user
+idempotency_key: "{{ workflow_id }}:wizard"

@@ -1,0 +1,39 @@
+name: use-case-monorepo-health-check
+kind: workflow
+description: "Audit monorepo health — typechecking, dependency resolution, lockfile conflicts, workspace exports, Biome/Grit plugin cost."
+inputs: []
+depends_on: []
+steps:
+  - id: typecheck-audit
+    inputs:
+      type: "typechecking"
+    outputs:
+      - typecheck_result
+    depends_on: []
+  - id: dependency-audit
+    inputs:
+      type: "dependencies"
+    outputs:
+      - dependency_result
+    depends_on: []
+  - id: biome-grit-audit
+    inputs:
+      type: "plugins"
+    outputs:
+      - plugin_result
+    depends_on: []
+  - id: compute-score
+    inputs:
+      typecheck: "{{ steps.typecheck-audit.outputs.typecheck_result }}"
+      dependency: "{{ steps.dependency-audit.outputs.dependency_result }}"
+      plugin: "{{ steps.biome-grit-audit.outputs.plugin_result }}"
+    outputs:
+      - weighted_score
+    depends_on:
+      - typecheck-audit
+      - dependency-audit
+      - biome-grit-audit
+timeout: 600
+retries: 1
+on_failure: escalate_to_user
+idempotency_key: "{{ workflow_id }}:monorepo-health-check"

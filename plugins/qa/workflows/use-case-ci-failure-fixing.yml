@@ -1,0 +1,40 @@
+name: use-case-ci-failure-fixing
+kind: workflow
+description: "Diagnose and fix red CI on a PR or branch: root-cause each failing shard in parallel, fix only new failures, verify on CI."
+inputs:
+  - name: watch
+    type: boolean
+    description: "Only watch running CI, do not diagnose or fix"
+    default: false
+depends_on:
+  - skill: test-architecture-rules
+    reason: "References test-architecture-rules in skill body"
+  - skill: owner-preferences
+    reason: "Requires owner-preferences dependency port"
+steps:
+  - id: diagnose-shards
+    skill: test-architecture-rules
+    inputs:
+      watch: "{{ inputs.watch }}"
+    outputs:
+      - failing_shards
+    depends_on: []
+  - id: fix-failures
+    skill: owner-preferences
+    inputs:
+      shards: "{{ steps.diagnose-shards.outputs.failing_shards }}"
+    outputs:
+      - fix_result
+    depends_on:
+      - diagnose-shards
+  - id: verify-on-ci
+    inputs:
+      fix_result: "{{ steps.fix-failures.outputs.fix_result }}"
+    outputs:
+      - ci_status
+    depends_on:
+      - fix-failures
+timeout: 900
+retries: 1
+on_failure: escalate_to_user
+idempotency_key: "{{ workflow_id }}:ci-failure-fixing"

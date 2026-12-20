@@ -1,0 +1,30 @@
+name: use-case-plan
+kind: workflow
+description: "Plan before implementation. Dispatches by task size: small → one-line plan, medium → 5-bullet plan with go-ahead, large → spec first then parallel plans with go-ahead."
+inputs:
+  - name: goal
+    type: string
+    required: true
+    description: "The problem or goal to plan for"
+  - name: size
+    type: string
+    description: "Task size — small, medium, or large"
+    default: "medium"
+  - name: constraints
+    type: string
+    description: "Known constraints (budget, timeline, tech, users)"
+    required: false
+depends_on: []
+steps:
+  - id: read-size-and-goal
+    inputs:
+      goal: "{{ inputs.goal }}"
+      size: "{{ inputs.size }}"
+      constraints: "{{ inputs.constraints }}"
+    outputs:
+      - plan_result
+    depends_on: []
+timeout: 600
+retries: 1
+on_failure: escalate_to_user
+idempotency_key: "{{ workflow_id }}:plan"

@@ -1,0 +1,34 @@
+name: use-case-declutter-cleanup
+kind: workflow
+description: "Audit repo-plus-setup hygiene — scouts find, the developer picks, edits land in small verified batches."
+inputs:
+  - name: areas
+    type: array
+    description: "Areas to clean up (branches, dead-code, stale-comments, claude-setup)"
+    required: true
+depends_on: []
+steps:
+  - id: scope-first
+    inputs:
+      areas: "{{ inputs.areas }}"
+    outputs:
+      - scope_estimate
+    depends_on: []
+  - id: dry-run-scout
+    inputs:
+      scope: "{{ steps.scope-first.outputs.scope_estimate }}"
+    outputs:
+      - deletion_list
+    depends_on:
+      - scope-first
+  - id: apply-cleanup
+    inputs:
+      deletion_list: "{{ steps.dry-run-scout.outputs.deletion_list }}"
+    outputs:
+      - cleanup_result
+    depends_on:
+      - dry-run-scout
+timeout: 600
+retries: 1
+on_failure: escalate_to_user
+idempotency_key: "{{ workflow_id }}:declutter-cleanup"

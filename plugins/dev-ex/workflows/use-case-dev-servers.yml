@@ -1,0 +1,40 @@
+name: use-case-dev-servers
+kind: workflow
+description: "Start dev servers or Storybook for the current worktree after checking gitignored env files and local auth database."
+inputs:
+  - name: worktree_path
+    type: string
+    description: "Path to the worktree"
+    required: true
+depends_on:
+  - skill: repo-vocabulary
+    reason: "Requires repo-vocabulary dependency port"
+steps:
+  - id: copy-env-files
+    skill: repo-vocabulary
+    inputs:
+      worktree_path: "{{ inputs.worktree_path }}"
+    outputs:
+      - env_copied
+    depends_on: []
+  - id: preflight
+    skill: repo-vocabulary
+    inputs:
+      worktree_path: "{{ inputs.worktree_path }}"
+      env_copied: "{{ steps.copy-env-files.outputs.env_copied }}"
+    outputs:
+      - preflight_result
+    depends_on:
+      - copy-env-files
+  - id: start-servers
+    inputs:
+      worktree_path: "{{ inputs.worktree_path }}"
+      preflight: "{{ steps.preflight.outputs.preflight_result }}"
+    outputs:
+      - server_urls
+    depends_on:
+      - preflight
+timeout: 600
+retries: 1
+on_failure: escalate_to_user
+idempotency_key: "{{ workflow_id }}:dev-servers"

@@ -1,0 +1,37 @@
+name: use-case-run-prod-error-resolution
+kind: workflow
+description: "Resolve prod error-monitoring findings: plan, umbrella PR, resolve. Investigation is use-case-prod-error-triage."
+inputs:
+  - name: error_issue_ids
+    type: string
+    description: "Error-monitoring issue IDs, or empty to use findings in conversation"
+    required: false
+depends_on:
+  - skill: use-case-prod-error-triage
+    reason: "References use-case-prod-error-triage in skill body"
+steps:
+  - id: plan-fixes
+    skill: use-case-prod-error-triage
+    inputs:
+      error_issue_ids: "{{ inputs.error_issue_ids }}"
+    outputs:
+      - umbrella_plan
+    depends_on: []
+  - id: build-sub-prs
+    inputs:
+      umbrella_plan: "{{ steps.plan-fixes.outputs.umbrella_plan }}"
+    outputs:
+      - sub_pr_rows
+    depends_on:
+      - plan-fixes
+  - id: resolve-issues
+    inputs:
+      sub_pr_rows: "{{ steps.build-sub-prs.outputs.sub_pr_rows }}"
+    outputs:
+      - resolution_report
+    depends_on:
+      - build-sub-prs
+timeout: 600
+retries: 1
+on_failure: escalate_to_user
+idempotency_key: "{{ workflow_id }}:run-prod-error-resolution"

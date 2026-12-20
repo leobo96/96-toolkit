@@ -1,0 +1,53 @@
+name: use-case-run-idea-to-prd
+kind: workflow
+description: "Turn a marketing or product idea into a spec and a PRD page with a decisions tab. Product thinking only, never the tracker."
+inputs:
+  - name: page_link
+    type: string
+    description: "The PRD page link, or 'new'"
+    required: false
+  - name: new_input
+    type: string
+    description: "New input for an existing feature"
+    required: false
+depends_on:
+  - skill: repo-vocabulary
+    reason: "Requires repo-vocabulary dependency port"
+  - skill: team-messaging
+    reason: "Requires team-messaging dependency port"
+steps:
+  - id: find-state
+    skill: repo-vocabulary
+    inputs:
+      page_link: "{{ inputs.page_link }}"
+    outputs:
+      - current_state
+    depends_on: []
+  - id: fill-stage-table
+    skill: team-messaging
+    inputs:
+      state: "{{ steps.find-state.outputs.current_state }}"
+      new_input: "{{ inputs.new_input }}"
+    outputs:
+      - stage_table
+    depends_on:
+      - find-state
+  - id: build-or-update-page
+    inputs:
+      stage_table: "{{ steps.fill-stage-table.outputs.stage_table }}"
+    outputs:
+      - page_version
+    depends_on:
+      - fill-stage-table
+  - id: decide-and-communicate
+    skill: team-messaging
+    inputs:
+      page_version: "{{ steps.build-or-update-page.outputs.page_version }}"
+    outputs:
+      - handoff_note
+    depends_on:
+      - build-or-update-page
+timeout: 600
+retries: 1
+on_failure: escalate_to_user
+idempotency_key: "{{ workflow_id }}:run-idea-to-prd"

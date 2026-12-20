@@ -1,0 +1,39 @@
+name: use-case-run-umbrella-pr-ship
+kind: workflow
+description: "Coordinate multiple sub-PRs under one umbrella, merge them autonomously, and ship to staging."
+inputs:
+  - name: pr_number
+    type: string
+    description: PR number or empty to infer from current branch
+    required: false
+depends_on:
+  - skill: agentic-platform
+    reason: "References agentic-platform in skill body"
+steps:
+  - id: decide-strategy
+    skill: agentic-platform
+    inputs:
+      pr_number: "{{ inputs.pr_number }}"
+    outputs:
+      - umbrella_plan
+    depends_on: []
+  - id: merge-sub-prs
+    skill: agentic-platform
+    inputs:
+      umbrella_plan: "{{ steps.decide-strategy.outputs.umbrella_plan }}"
+    outputs:
+      - merge_result
+    depends_on:
+      - decide-strategy
+  - id: ship-to-staging
+    skill: agentic-platform
+    inputs:
+      merge_result: "{{ steps.merge-sub-prs.outputs.merge_result }}"
+    outputs:
+      - ship_status
+    depends_on:
+      - merge-sub-prs
+timeout: 1200
+retries: 1
+on_failure: escalate_to_user
+idempotency_key: "{{ workflow_id }}:run-umbrella-pr-ship"

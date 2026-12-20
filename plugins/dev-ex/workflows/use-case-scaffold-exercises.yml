@@ -1,0 +1,41 @@
+name: use-case-scaffold-exercises
+kind: workflow
+description: "Scaffold exercise directory structures with sections, problems, solutions, and explainers that pass linting."
+inputs:
+  - name: plan
+    type: string
+    required: true
+    description: "The exercise plan (sections, exercises, variants) to scaffold."
+depends_on: []
+steps:
+  - id: parse-plan
+    inputs:
+      plan: "{{ inputs.plan }}"
+    outputs:
+      - sections
+    depends_on: []
+  - id: create-directories
+    inputs:
+      sections: "{{ steps.parse-plan.outputs.sections }}"
+    outputs:
+      - created_paths
+    depends_on:
+      - parse-plan
+  - id: create-stub-readmes
+    inputs:
+      created_paths: "{{ steps.create-directories.outputs.created_paths }}"
+    outputs:
+      - readme_paths
+    depends_on:
+      - create-directories
+  - id: run-lint
+    inputs:
+      readmes: "{{ steps.create-stub-readmes.outputs.readme_paths }}"
+    outputs:
+      - lint_result
+    depends_on:
+      - create-stub-readmes
+timeout: 600
+retries: 1
+on_failure: escalate_to_user
+idempotency_key: "{{ workflow_id }}:scaffold-exercises"

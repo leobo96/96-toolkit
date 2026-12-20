@@ -1,0 +1,36 @@
+name: use-case-feature-map
+kind: workflow
+description: "Map each user-facing feature to its routes, backend modules, data, events, specs, owner and domain terms."
+inputs:
+  - name: brief
+    type: string
+    required: true
+    description: "The user's brief or request"
+  - name: pr_number
+    type: string
+    description: "PR number or empty to infer from current branch"
+    required: false
+depends_on:
+  - skill: agent-conduct
+    reason: "Requires agent-conduct dependency port"
+steps:
+  - id: read-map
+    skill: agent-conduct
+    inputs:
+      pr_number: "{{ inputs.pr_number }}"
+    outputs:
+      - current_map
+    depends_on: []
+  - id: build-or-update
+    skill: agent-conduct
+    inputs:
+      brief: "{{ inputs.brief }}"
+      current_map: "{{ steps.read-map.outputs.current_map }}"
+    outputs:
+      - updated_map_path
+    depends_on:
+      - read-map
+timeout: 600
+retries: 1
+on_failure: escalate_to_user
+idempotency_key: "{{ workflow_id }}:feature-map"

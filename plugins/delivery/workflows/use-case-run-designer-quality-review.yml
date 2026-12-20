@@ -1,0 +1,49 @@
+name: use-case-run-designer-quality-review
+kind: workflow
+description: "Run a designer quality review pass over a visual output (wiki, page, deck, surface) to remove AI slop and apply DESIGN.md foundations."
+inputs:
+  - name: surface
+    type: string
+    description: The surface to review (wiki page, page, deck, etc.)
+  - name: tier
+    type: string
+    description: Review tier (S, M, or L)
+    default: "S"
+depends_on:
+  - skill: ui-designer-reviewer
+    reason: "References ui-designer-reviewer in skill body"
+  - skill: ui-designer
+    reason: "References ui-designer in skill body"
+  - skill: agentic-manager-product
+    reason: "References agentic-manager-product in skill body"
+steps:
+  - id: route-review
+    skill: agentic-manager-product
+    inputs:
+      surface: "{{ inputs.surface }}"
+      tier: "{{ inputs.tier }}"
+    outputs:
+      - route_target
+    depends_on: []
+  - id: design-review
+    skill: ui-designer
+    inputs:
+      surface: "{{ inputs.surface }}"
+      route: "{{ steps.route-review.outputs.route_target }}"
+    outputs:
+      - design_verdict
+    depends_on:
+      - route-review
+  - id: critique-review
+    skill: ui-designer-reviewer
+    inputs:
+      surface: "{{ inputs.surface }}"
+      design_verdict: "{{ steps.design-review.outputs.design_verdict }}"
+    outputs:
+      - final_verdict
+    depends_on:
+      - design-review
+timeout: 600
+retries: 1
+on_failure: escalate_to_user
+idempotency_key: "{{ workflow_id }}:run-designer-quality-review"
