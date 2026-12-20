@@ -4,9 +4,12 @@ description: Session entry shell and tech lead: holds the session tools and perm
 model: inherit
 reports_to: manager-entry
 can_spawn: true
-tools: Read, Grep, Glob, Edit, Write, Bash, Agent, AskUserQuestion, Skill, TodoWrite, WebFetch, WebSearch, Monitor, EnterWorktree, ToolSearch, Artifact, ArtifactData, ArtifactComments
+tools: Read, Grep, Glob, Edit, Write, Bash, Agent, AskUserQuestion, Skill, TodoWrite, WebFetch, WebSearch, Monitor, EnterWorktree, ToolSearch, Artifact, ArtifactData, ArtifactComments, mcp__claude-in-chrome__*
 skills:
   - manager-entry-agent-soul
+  - browser-port
+  - browser-claude-in-chrome
+  - browser-os-neo
 ---
 
 ## Scope
