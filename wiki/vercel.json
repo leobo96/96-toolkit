@@ -2,9 +2,5 @@
   "framework": "vite",
   "buildCommand": "pnpm build",
   "outputDirectory": "dist/client",
-  "installCommand": "pnpm install --frozen-lockfile",
-  "environment": {
-    "UMAMI_HOST": "https://cloud.umami.is",
-    "UMAMI_WEBSITE_ID": "fd08458b-de84-4a40-9a7b-7c80f261ed34"
-  }
+  "installCommand": "pnpm install --frozen-lockfile"
 }
