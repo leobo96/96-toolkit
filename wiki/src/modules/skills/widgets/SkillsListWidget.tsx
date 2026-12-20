@@ -58,7 +58,7 @@ export function SkillsListWidget({ lang, entries, plugins, counts }: { lang: Lan
               label: sk.name,
               description: sk.description,
               meta: sk.plugin,
-              titleClassName: "font-mono text-14 break-words phone:w-sidebar",
+              titleClassName: "font-mono text-14 break-words phone:w-[256px]",
               descriptionClassName: "text-text-secondary",
               metaClassName: "font-mono text-13 text-text-secondary",
             }))

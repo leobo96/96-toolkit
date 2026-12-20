@@ -8,7 +8,11 @@ capabilities:
     - name: repo
       type: string
       required: false
-      description: repo (default: current)] [--since 14d
+      description: repo (default: current)
+    - name: --since
+      type: string
+      required: false
+      description: --since 14d
   outputs:
     - name: result
       type: string
