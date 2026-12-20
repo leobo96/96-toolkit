@@ -4,6 +4,10 @@ description: Use when writing or reviewing any wiki page: charts are the main wa
 user-invocable: false
 capabilities:
   inputs:
+    - name: action
+      type: string
+      description: "Operation to perform (e.g., 'read')"
+      default: "read"
   outputs:
     - name: result
       type: string

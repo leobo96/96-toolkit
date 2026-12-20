@@ -1,0 +1,23 @@
+name: use-case-retarget-branch
+kind: workflow
+description: "Rebase a conflicting PR onto its base and/or retarget the feature branch to another base."
+inputs:
+  - name: pr_number
+    type: string
+  - name: new_base
+    type: string
+    description: "The new base branch (optional if only rebasing)"
+depends_on:
+  - skill: git-flow-release
+steps:
+  - id: rebase
+    skill: git-flow-release
+    inputs:
+      action: "retarget"
+      pr_number: "{{ inputs.pr_number }}"
+      new_base: "{{ inputs.new_base }}"
+    depends_on: []
+timeout: 1200
+retries: 1
+on_failure: escalate_to_user
+idempotency_key: "{{ workflow_id }}:retarget-{{ inputs.pr_number }}"

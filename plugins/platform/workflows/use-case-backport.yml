@@ -1,0 +1,24 @@
+name: use-case-backport
+kind: workflow
+description: "Back-port a merged change from the base branch into the integration branch."
+inputs:
+  - name: target_branch
+    type: string
+    description: "The integration branch to merge into"
+  - name: source_branch
+    type: string
+    description: "The base branch to merge from"
+depends_on:
+  - skill: git-flow-release
+steps:
+  - id: backport
+    skill: git-flow-release
+    inputs:
+      action: "backport"
+      source: "{{ inputs.source_branch }}"
+      target: "{{ inputs.target_branch }}"
+    depends_on: []
+timeout: 1200
+retries: 1
+on_failure: escalate_to_user
+idempotency_key: "{{ workflow_id }}:backport-{{ inputs.source_branch }}-{{ inputs.target_branch }}"

@@ -1,0 +1,22 @@
+name: use-case-promote
+kind: workflow
+description: "Promote a change by opening/updating a draft PR between long-lived branches (e.g., integration to release)."
+inputs:
+  - name: source_branch
+    type: string
+  - name: target_branch
+    type: string
+depends_on:
+  - skill: git-flow-release
+steps:
+  - id: open-promote-pr
+    skill: git-flow-release
+    inputs:
+      action: "promote"
+      source: "{{ inputs.source_branch }}"
+      target: "{{ inputs.target_branch }}"
+    depends_on: []
+timeout: 1200
+retries: 1
+on_failure: escalate_to_user
+idempotency_key: "{{ workflow_id }}:promote-{{ inputs.source_branch }}-{{ inputs.target_branch }}"

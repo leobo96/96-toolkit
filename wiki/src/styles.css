@@ -1,13 +1,6 @@
 /* The wiki's look extends the shared Marginalia theme. This file adds only
-   a custom variant and global overrides. All layout utilities (max-w-page,
-   w-sidebar, w-toc, h-header, top-header, scroll-mt-header) and named
-   utilities (where, chip, prose-doc) are now in @leobo96/design-system/theme.css. */
+   a custom variant for layout overrides. */
 @import "@leobo96/design-system/theme.css";
-
-/* Kill the double-tap zoom delay on interactive controls (mobile-native rule). */
-button, a, input, [role="button"] {
-  touch-action: manipulation;
-}
 
 /* Desktop layout: sidebar, content and the on-this-page rail side by side. */
 @custom-variant wide (@media (min-width: 1025px));

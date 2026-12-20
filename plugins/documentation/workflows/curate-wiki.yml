@@ -1,0 +1,43 @@
+name: use-case-curate-wiki
+kind: workflow
+description: "Curate a repo's LLM wiki from raw sources, organizing markdown into structured pages with plugin navigation sections."
+inputs:
+  - name: source_dir
+    type: string
+    description: "Directory containing raw source markdown files"
+    default: "docs/raw_sources"
+  - name: target_langs
+    type: array
+    description: "Target language codes for wiki output"
+    default: ["en", "it"]
+  - name: mode
+    type: string
+    description: "Operation mode: 'refresh' to update existing, 'rebuild' to regenerate from scratch"
+    default: "refresh"
+depends_on:
+  - skill: wiki-guidelines
+    reason: "Ensures wiki follows industry standards and governance rules"
+steps:
+  - id: read-guidelines
+    skill: wiki-guidelines
+    inputs:
+      action: "read"
+    outputs:
+      - guidelines
+    depends_on: []
+  - id: curate-wiki
+    skill: curate-wiki
+    inputs:
+      source_dir: "{{ inputs.source_dir }}"
+      target_langs: "{{ inputs.target_langs }}"
+      mode: "{{ inputs.mode }}"
+    outputs:
+      - pages_written
+      - structure_preserved
+      - checks_passed
+    depends_on:
+      - read-guidelines
+timeout: 600
+retries: 2
+on_failure: escalate_to_user
+idempotency_key: "{{ workflow_id }}:curate-wiki"

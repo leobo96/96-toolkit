@@ -1,0 +1,40 @@
+name: use-case-ship
+kind: workflow
+description: "Ship a feature PR end to end: run local gates, squash-merge, clean up, back-port, and document in the tracker."
+inputs:
+  - name: pr_number
+    type: string
+    description: "The PR number to ship"
+  - name: base_branch
+    type: string
+    description: "The base branch to target"
+depends_on:
+  - skill: preflight-checks
+    reason: "Verifies repository state before shipping"
+  - skill: merge-gate
+    reason: "Validates merge readiness"
+  - skill: git-flow-release
+    reason: "Performs git operations"
+steps:
+  - id: preflight
+    skill: preflight-checks
+    inputs:
+      action: "check"
+    depends_on: []
+  - id: merge-gate
+    skill: merge-gate
+    inputs:
+      pr_number: "{{ inputs.pr_number }}"
+    depends_on:
+      - preflight
+  - id: ship-pr
+    skill: git-flow-release
+    inputs:
+      action: "ship"
+      pr_number: "{{ inputs.pr_number }}"
+    depends_on:
+      - merge-gate
+timeout: 1800
+retries: 1
+on_failure: escalate_to_user
+idempotency_key: "{{ workflow_id }}:ship-{{ inputs.pr_number }}"
