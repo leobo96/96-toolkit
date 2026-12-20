@@ -10,7 +10,8 @@
   "license": "MIT",
   "extensions": {
     "com.nousresearch.hermes": {
-      "skills": "skills"
+      "skills": "skills",
+      "portable": true
     }
   }
 }

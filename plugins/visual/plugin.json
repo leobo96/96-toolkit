@@ -11,7 +11,8 @@
   "extensions": {
     "com.nousresearch.hermes": {
       "skills": "skills",
-      "agents": "agents"
+      "agents": "agents",
+      "portable": true
     }
   }
 }
