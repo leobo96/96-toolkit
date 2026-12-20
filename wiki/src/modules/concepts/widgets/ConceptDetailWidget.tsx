@@ -1,4 +1,5 @@
 import { DocsPageLayout } from '@leobo96/design-system/src/components/DocsPageLayout/DocsPageLayout'
+import { Prose } from '@leobo96/design-system/src/components/Prose/Prose'
 import { FallbackNote } from '@leobo96/design-system/src/components/FallbackNote'
 import { Typography } from '@leobo96/design-system/src/components/Typography'
 import { basePath } from '../../_shared/data/data';
@@ -27,7 +28,7 @@ export function ConceptDetailWidget({ lang, concept, plugin }: { lang: Lang; con
       headings={[]}
     >
       {lang === 'it' ? <FallbackNote text={s.fallback} /> : null}
-      <div className="prose-doc" dangerouslySetInnerHTML={{ __html: sanitizeHtml(concept.html) }} />
+      <Prose dangerouslySetInnerHTML={{ __html: sanitizeHtml(concept.html) }} />
     </DocsPageLayout>
   )
 }

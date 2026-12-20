@@ -1,4 +1,5 @@
 import { DocsPageLayout } from '@leobo96/design-system/src/components/DocsPageLayout/DocsPageLayout'
+import { Prose } from '@leobo96/design-system/src/components/Prose/Prose'
 import { FallbackNote } from '@leobo96/design-system/src/components/FallbackNote'
 import { InstallCommand } from '@leobo96/design-system/src/components/InstallCommand'
 import { LinkList } from '@leobo96/design-system/src/components/LinkList'
@@ -138,7 +139,7 @@ export function SkillDetailWidget({ lang, skill, html, plugin, s }: { lang: Lang
       </section>
       <section className="flex flex-col gap-12">
         <Typography preset="sectionHeading" as="h2" id="details">{s.detailsTitle}</Typography>
-        <div className="prose-doc" dangerouslySetInnerHTML={{ __html: sanitizeHtml(html) }} />
+        <Prose dangerouslySetInnerHTML={{ __html: sanitizeHtml(html) }} />
       </section>
     </DocsPageLayout>
   )

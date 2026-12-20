@@ -1,4 +1,5 @@
 import { DocsPageLayout } from '@leobo96/design-system/src/components/DocsPageLayout/DocsPageLayout'
+import { Prose } from '@leobo96/design-system/src/components/Prose/Prose'
 import { Typography } from '@leobo96/design-system/src/components/Typography'
 import { basePath } from '../../_shared/data/data'
 import { t, type Lang } from '../../_shared/lib/i18n'
@@ -79,7 +80,7 @@ export function AgentDetailWidget({ lang, agent, soulHtml, plugin, s }: { lang: 
               <Typography preset="controlLabel" as="p">
                 {soul.description} · {s.source} <code>{soul.source}</code>
               </Typography>
-              <div className="prose-doc" dangerouslySetInnerHTML={{ __html: htmlBySoul[soul.name] || '' }} />
+              <Prose dangerouslySetInnerHTML={{ __html: htmlBySoul[soul.name] || '' }} />
             </div>
           ))}
         </section>
