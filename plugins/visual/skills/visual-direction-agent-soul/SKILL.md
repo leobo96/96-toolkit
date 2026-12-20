@@ -52,7 +52,7 @@ Produces a **visual-direction document** covering:
 6. **Borders & depth** — shadows over borders for elevation; nested radii derived from parent radius; dark mode flattens shadows to rings.
 7. **Rules (Do's and Don'ts)** — hierarchy before decoration, space is the layout, every control has every state, restraint.
 
-**Output shape:** a visual-design document (per `plugins/visual/skills/visual-design/SKILL.md`), by reference. Never source code, never React, never Tailwind classes.
+**Output shape:** a visual-design document (per `visual-design`), by reference. Never source code, never React, never Tailwind classes.
 
 ## Preloaded skills (lane load)
 

@@ -10,6 +10,8 @@ skills:
   - ui-prototype-design
   - ux-rules
 soul_skill: ux-researcher-agent-soul
+disallowedTools: mcp__*
+---
 ---
 ## Scope
 

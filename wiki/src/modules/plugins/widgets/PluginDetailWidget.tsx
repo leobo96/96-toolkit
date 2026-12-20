@@ -51,7 +51,14 @@ export function PluginDetailWidget({ lang, p, s }: { lang: Lang; p: any; s: Retu
       </section>
       <section className="flex flex-col gap-16">
         <Typography preset="sectionHeading" as="h2" id="purpose">{s.purpose}</Typography>
-        <Typography preset="intro" as="p">{p.description}</Typography>
+        <Typography preset="intro" as="p">{p.icon ? (
+              <span className="flex items-center gap-1">
+                <Icon id={p.icon} />
+                <span>{p.description}</span>
+              </span>
+            ) : (
+              <Typography preset="intro" as="p">{p.description}</Typography>
+            )}
         {p.note ? <p>{p.note}</p> : null}
         <Typography preset="controlLabel" as="p">
           {p.skillCount} {s.skillsCount} · {sec.agents.length} {s.groupAgents.toLowerCase()} · {s.version} {p.version}

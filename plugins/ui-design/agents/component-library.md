@@ -13,6 +13,8 @@ skills:
   - ui-prototype-design
   - ux-rules
 soul_skill: component-library-agent-soul
+disallowedTools: mcp__*
+---
 ---
 
 ## Scope

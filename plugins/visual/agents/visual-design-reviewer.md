@@ -7,6 +7,8 @@ can_spawn: false
 tools: Read, Grep, Glob, Write, Artifact, ArtifactData, ArtifactComments, ToolSearch
 skills:
   - visual-design
+disallowedTools: mcp__*
+---
 ---
 
 ## Scope

@@ -8,6 +8,8 @@ tools: Read, Grep, Glob, Edit, Write, Bash, Skill, TodoWrite, WebFetch, WebSearc
 skills:
   - security-pre-launch-sweep
   - security-sign-off
+disallowedTools: mcp__*
+---
 ---
 
 ## Scope

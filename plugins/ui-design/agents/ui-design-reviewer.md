@@ -7,6 +7,8 @@ can_spawn: false
 tools: Read, Grep, Glob, Write, Artifact, ArtifactData, ArtifactComments, ToolSearch
 skills:
   - ui-design-reviewer-agent-soul
+disallowedTools: mcp__*
+---
 ---
 
 ## Scope

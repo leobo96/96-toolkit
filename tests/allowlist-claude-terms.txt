@@ -10,3 +10,6 @@ plugins/dev-ex/skills/session-prompt-audit/scripts/audit-prompts.py
 scripts/setup/settings/settings.template.json
 plugins/session/skills/auq/SKILL.md
 plugins/integrations/skills/artifact-claude/SKILL.md
+plugins/integrations/skills/browser-claude-in-chrome/SKILL.md
+plugins/integrations/skills/browser-port/SKILL.md
+plugins/management/skills/assign-issue/SKILL.md

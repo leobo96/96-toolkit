@@ -281,6 +281,7 @@ const plugins = marketplace.plugins
       skills: own.map((s) => s.name),
       note: notes[p.name]?.why || null,
       source: `plugins/${p.name}`,
+      icon: p.icon,
       ...(p.name === 'guard' ? { hooks: guardHooks, oxCount } : {}),
       ...(p.name === 'release' ? { ownerPieceCount: ownerPieces } : {}),
       agentCount: agents.filter((a) => a.plugin === p.name).length,

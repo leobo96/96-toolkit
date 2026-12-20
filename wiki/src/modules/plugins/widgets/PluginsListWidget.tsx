@@ -36,7 +36,12 @@ export function PluginsListWidget({ lang, data, pluginByName }: { lang: Lang; da
           title: g.title,
           items: g.plugins.map((name: string) => ({
             href: `${basePath()}/${lang}/plugins/${name}/`,
-            label: pluginByName[name].displayName,
+            label: (
+              <span className="flex items-center gap-1">
+                <Icon id={pluginByName[name].icon} />
+                {pluginByName[name].displayName}
+              </span>
+            ),
             description: pluginByName[name].description,
             meta: pluginByName[name].ownerOnly
               ? `owner · ${s.listedNotOffered}`

@@ -13,6 +13,8 @@ skills:
   - design-md-model
   - visual-critique-review
 soul_skill: visual-direction-agent-soul
+disallowedTools: mcp__*
+---
 ---
 
 ## Scope

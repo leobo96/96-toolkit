@@ -9,6 +9,8 @@ skills:
   - reviewer-convention-audit
   - reviewer-frontend-load-speed
   - frontend-craft-rules
+disallowedTools: mcp__*
+---
 ---
 
 ## Scope

@@ -13,6 +13,7 @@ The only place an alias is bound to a plugin. A plugin's text says "the `<alias>
 | `branch-retargeting` | capability | `platform` | `platform` | optional |
 | `branch-workflow` | capability | `platform` | `platform` | optional |
 | `bug-diagnosis` | knowledge | `qa` | `debug-bug-fix-verification` | optional |
+| `browser` | capability | `integrations` | `browser-port` | optional |
 | `change-propagation` | capability | `platform` | `platform` | optional |
 | `claude-artifact` | capability | `integrations` | `artifact-claude` | optional |
 | `code-reviewer` | capability | `engineering` | `eng-reviewer` | optional |

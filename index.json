@@ -144,6 +144,16 @@
       "need": "optional"
     },
     {
+      "alias": "browser",
+      "type": "capability",
+      "plugin": "integrations",
+      "module_kind": "library",
+      "target": "browser-port",
+      "target_kind": "skill",
+      "target_path": "plugins/integrations/skills/browser-port/SKILL.md",
+      "need": "optional"
+    },
+    {
       "alias": "change-propagation",
       "type": "capability",
       "plugin": "platform",

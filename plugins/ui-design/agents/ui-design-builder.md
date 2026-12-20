@@ -15,3 +15,5 @@ skills:
 Agent persona for `ui-design-builder`. Full rules, preloaded skills (lane load), and report contract live in `skills/ui-design-builder-agent-soul/SKILL.md`.
 
 Soul: skills/ui-design-builder-agent-soul/SKILL.md
+
+disallowedTools: mcp__*

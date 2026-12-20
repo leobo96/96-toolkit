@@ -15,3 +15,5 @@ skills:
 Agent persona for `visual-design-builder`. Full rules, preloaded skills (lane load), and report contract live in `skills/visual-design-builder-agent-soul/SKILL.md`.
 
 Soul: skills/visual-design-builder-agent-soul/SKILL.md
+
+disallowedTools: mcp__*

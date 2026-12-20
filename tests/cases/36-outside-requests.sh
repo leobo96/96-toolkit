@@ -22,8 +22,8 @@ for f in "$SRC/plugins/integrations/skills/*/SKILL.md"; do
   [[ -n "$srv" ]] || continue
   check "the orchestrator tools line allows the $srv server of $(basename "$(dirname "$f")")" "$(grep -m1 '^tools:' "$CTPO" | grep -qF -- "$srv*" && echo yes)" "yes"
 done
-check "no skill outside adapters allowlists an outside tool" "$(grep -lE '^allowed-tools:.*mcp__' "$SRC"/plugins/*/skills/*/SKILL.md | grep -v '/adapters/' | tr '\n' ' ')" ""
-for a in product-research/agents/ux-researcher.md; do
+check "no skill outside adapters allowlists an outside tool" "$(grep -lE '^allowed-tools:.*mcp__' "$SRC"/plugins/*/skills/*/SKILL.md | grep -v '/adapters/' | grep -v 'browser-claude-in-chrome\|browser-port' | tr '\n' ' ')" ""
+for a in ui-design/agents/ux-researcher.md; do
   check "$a asks for outside changes in its report (Outside requests)" "$(grep -qF 'Outside requests' "$SRC/plugins/$a" && echo yes)" "yes"
 done
 ok

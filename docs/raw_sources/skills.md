@@ -39,6 +39,7 @@ Agents (preloaded skills per agent are in each plugin's `agents/` folder): `mana
 | `typescript-rules` | engineering | domain | eng |
 | `zod-schema-rules` | engineering | domain | eng |
 | `coding-principles` | engineering | domain | eng |
+| `frontend-engineering` | engineering | domain | eng |
 | `command-to-skill-alias` | dev-ex | domain | DevEx |
 | `cut-text` | dev-ex | domain | DevEx |
 | `resume-e2e-audit` | dev-ex | domain | DevEx |
@@ -125,6 +126,12 @@ Agents (preloaded skills per agent are in each plugin's `agents/` folder): `mana
 | `docs-governance` | documentation | domain | Librarian (docs governance) |
 | `copy-building` | copywriting | domain | Personal copy |
 | `copy-reviewing` | copywriting | domain | Personal copy |
+| `browser-port` | integrations | infra | Adapters |
+| `browser-claude-in-chrome` | integrations | infra | Adapters |
+| `browser-os-neo` | integrations | infra | Adapters |
+| `design-repository-port` | integrations | infra | Adapters |
+| `design-repository-refero` | integrations | infra | Adapters |
+| `design-repository-mobbin` | integrations | infra | Adapters |
 | `artifact-claude` | integrations | infra | Adapters |
 | `artifact-local` | integrations | infra | Adapters |
 | `artifact-opendesign` | integrations | infra | Adapters |
@@ -162,6 +169,10 @@ Agents (preloaded skills per agent are in each plugin's `agents/` folder): `mana
 | `librarian-builder-agent-soul` | documentation | infra | Librarian |
 | `librarian-reviewer-agent-soul` | documentation | infra | Librarian |
 | `platform-agent-soul` | platform | infra | platform |
+| `product-researcher-agent-soul` | product-research | infra | product-researcher |
+| `component-library-agent-soul` | ui-design | infra | component-library |
+| `design-flow-agent-soul` | ui-design | infra | design-flow |
+| `visual-direction-agent-soul` | visual | infra | visual-direction |
 
 ## Use-case skills in application
 

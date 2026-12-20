@@ -14,6 +14,8 @@ skills:
   - pre-launch-sweep
   - ci-failure-fixing
   - browser-port
+disallowedTools: mcp__*
+---
 ---
 
 ## Scope

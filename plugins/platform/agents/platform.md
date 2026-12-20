@@ -18,6 +18,8 @@ skills:
   - preflight-checks
   - pr-hygiene-gate
   - satellite-app-linking
+disallowedTools: mcp__*
+---
 ---
 
 ## Scope

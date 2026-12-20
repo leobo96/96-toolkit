@@ -19,3 +19,5 @@ skills:
 Agent persona for `prototype-builder`. Full rules, preloaded skills (lane load), and report contract live in `skills/prototype-builder-agent-soul/SKILL.md`.
 
 Soul: skills/prototype-builder-agent-soul/SKILL.md
+
+disallowedTools: mcp__*

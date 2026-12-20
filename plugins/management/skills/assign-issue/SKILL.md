@@ -24,6 +24,7 @@ capabilities:
   effects:
     - asks_user: false
       writes_outside: false
+    - disallowedTools: mcp__
   eval:
     pass_criteria:
       - Skill produces expected output format

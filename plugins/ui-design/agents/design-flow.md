@@ -13,6 +13,8 @@ skills:
   - design-system-harness
   - ux-rules
 soul_skill: design-flow-agent-soul
+disallowedTools: mcp__*
+---
 ---
 
 ## Scope

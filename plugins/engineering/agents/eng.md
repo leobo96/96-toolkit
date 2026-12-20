@@ -16,3 +16,5 @@ skills:
 Agent persona for `eng`. Full rules, preloaded skills (lane load), and report contract live in `skills/eng-agent-soul/SKILL.md`.
 
 Soul: skills/eng-agent-soul/SKILL.md
+
+disallowedTools: mcp__*

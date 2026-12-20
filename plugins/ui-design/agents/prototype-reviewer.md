@@ -10,6 +10,8 @@ skills:
   - ux-rules
   - user-journey-flow-design
   - ui-motion-rules
+disallowedTools: mcp__*
+---
 ---
 
 ## Scope
