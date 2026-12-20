@@ -1,5 +1,6 @@
 ---
 name: extract-components
+  user-invocable: true
 description: Use when extracting reusable components or ui-designer tokens from an app codebase — alias for the `extract-components` skill; see that skill for full rules, steps and output.
 disable-model-invocation: true
 capabilities:

@@ -1,5 +1,6 @@
 ---
 name: create-tracker-issue
+  user-invocable: true
 description: Use when authoring a tracker issue in two parts (engineer view, then agent context) — the `create-tracker-issue` skill in `product-research`; see that skill for full rules, steps and output.
 disable-model-invocation: true
 capabilities:

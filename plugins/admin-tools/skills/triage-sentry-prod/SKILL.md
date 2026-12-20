@@ -1,5 +1,6 @@
 ---
 name: triage-sentry-prod
+  user-invocable: true
 description: Use when triaging unresolved PROD error-monitoring issues. Alias for the `use-case-prod-error-triage` skill — see that skill for full rules, steps and output.
 argument-hint: "[error-monitoring issue ids, or empty = the findings in this conversation]"
 disable-model-invocation: true

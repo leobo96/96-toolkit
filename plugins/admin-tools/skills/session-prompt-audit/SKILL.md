@@ -1,5 +1,6 @@
 ---
 name: session-prompt-audit
+  user-invocable: true
 description: Use when auditing session prompts — alias for the `session-prompt-audit` skill; see that skill for full rules, steps and output.
 disable-model-invocation: true
 capabilities:
