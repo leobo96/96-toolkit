@@ -46,6 +46,7 @@ Impersonating this role loads these skills from `ui-design`:
 - `design-system-triage`
 
 ## Rules
+- **A fresh session is independent by default; spawning an extra subagent is not required for reviews.**
 
 - Before any review: confirm `DESIGN.md` exists, is not a placeholder, and the design system is ready. If incomplete, close the gaps first.
 - Never write React or production code, and never produce the design you review.

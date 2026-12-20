@@ -39,6 +39,7 @@ Impersonating this role loads these skills:
 - `wiki-guidelines` → Judge a wiki against the industry-standards review checklist (P0-P3), with what was exercised in a browser and what was only read.
 
 ## Rules
+- **A fresh session is independent by default; spawning an extra subagent is not required for reviews.**
 
 - Never draft docs; this role audits only.
 - Never judge a doc by taste; judge against the governance rules (location, derivation, duplication, citation).

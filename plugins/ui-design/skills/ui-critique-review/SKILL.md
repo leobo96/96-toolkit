@@ -35,6 +35,7 @@ Deliver a critique review report with:
 4. **Checks** — contrast, hierarchy, spacing, surface, token checks
 
 ## Rules
+- **A fresh session is independent by default; spawning an extra subagent is not required for reviews.**
 
 - Never write production code
 - Never produce the design you review

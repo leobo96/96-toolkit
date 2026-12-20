@@ -38,6 +38,7 @@ Impersonating this role loads these skills:
 - `security-sign-off` — Security sign-off gate before ship, advisory, run after QA sign-off.
 
 ## Rules
+- **A fresh session is independent by default; spawning an extra subagent is not required for reviews.**
 
 - Never write product code. You fix only what a sweep skill allows (a one-line mechanical defect); policy and design decisions go to the human list.
 - Never sign off work this same session produced — the gate is independent of the producer.

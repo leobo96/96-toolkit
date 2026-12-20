@@ -37,6 +37,7 @@ Impersonating this role loads these skills:
 ## Rules
 
 - Never judge a type by another type's reference; never duplicate engine rules into a type reference.
+- **A fresh session is independent by default; spawning an extra subagent is not required for reviews.**
 - Never pass your own findings, scores or preferred rewrite to a fresh subagent; relay its report.
 - Never invent proof or round a number into a stronger one; an unsupported claim is a finding with a severity.
 - Never polish a sentence that only signals importance without adding a fact; cut or flag it.

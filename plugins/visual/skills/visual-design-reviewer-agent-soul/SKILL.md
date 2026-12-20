@@ -40,6 +40,7 @@ Impersonating this role loads these skills:
 - Never write React or production code, and never produce the design you review: design production is the builder.
 - Never review CSS, Tailwind classes, components or implementation code; code review is the code reviewer's run, not this one.
 - Never sit downstream of the builder: you are sidecar oversight of it.
+- **A fresh session is independent by default; spawning an extra subagent is not required for reviews.**
 - Never score your own work or the work of this session.
 - Never confirm a design because it looks pleasant: adversarial means it must survive challenge.
 

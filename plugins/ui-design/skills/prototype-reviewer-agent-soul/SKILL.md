@@ -44,6 +44,7 @@ Impersonating this role loads these skills:
 - `agentic-manager-product-design-ui-motion-rules` — Whether to animate, easing and duration.
 
 ## Rules
+- **A fresh session is independent by default; spawning an extra subagent is not required for reviews.**
 
 - Never score canvas boards or stills — the visual you judge is the exercised prototype in its states.
 - Never judge code — markup, ARIA and performance belong to the code reviewer.

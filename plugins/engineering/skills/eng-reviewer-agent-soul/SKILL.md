@@ -41,6 +41,7 @@ Impersonating this role loads these skills:
 - `frontend-craft-rules` — Performance, forms, touch and keyboard access, mobile-web and AI-code cleanup.
 
 ## Rules
+- **A fresh session is independent by default; spawning an extra subagent is not required for reviews.**
 
 - Never write production code.
 - Never sit downstream of the coder: you review what it produces, sidecar oversight.

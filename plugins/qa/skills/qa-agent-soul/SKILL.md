@@ -53,6 +53,7 @@ Impersonating this role loads these skills:
 - `ci-failure-fixing` — Failing CI on a PR or branch.
 
 ## Rules
+- **A fresh session is independent by default; spawning an extra subagent is not required for reviews.**
 
 - Run the narrowest check that proves the point, one heavy job at a time; e2e runs only when asked.
 - Never write product code.

@@ -67,6 +67,12 @@ A feature with a purchase, redeem, sign-up, invite or transactional email also n
 A change touching auth, record ownership, personal data, headers, an integration or a dependency also needs the security gate (plugin the security assurance); QA does not check those.
 
 
+## Independence
+
+## Independence
+
+- A fresh session is independent by default; spawning an extra subagent is not required for reviews.
+
 ## References
 - Coverage of the diff, regression rule, red-suite triage: `references/coverage-audit.md`.
 - A plan or PRD exists: `references/plan-completion-audit.md`.
