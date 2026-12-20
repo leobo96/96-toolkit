@@ -12,12 +12,15 @@ import { basePath } from '../modules/_shared/data/data'
 import { isLang, t } from '../modules/_shared/lib/i18n'
 import { searchEntries } from '../modules/_shared/lib/search.js'
 import { UmamiScript } from '../modules/_shared/lib/tracking'
+import { useCookieConsent } from '../modules/_shared/lib/cookie-consent'
+import { CookieBanner } from '../modules/_shared/ui/CookieBanner'
 import '../styles.css'
 
 // WikiLayout is abstract: its wiki-specific dependencies are injected here at
 // the route boundary, keeping the layout folder independent.
 const Wiki = () => {
   const location = useLocation()
+  const { consent } = useCookieConsent()
   return (
   <WikiLayout
     pathname={location.pathname}
@@ -45,11 +48,12 @@ const Wiki = () => {
         <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#2D292E" />
         <meta name="color-scheme" content="light dark" />
         <HeadContent />
-        <UmamiScript />
+        {consent === true && <UmamiScript />}
       </>
     }
     bodyScripts={<Scripts />}
   >
+    <CookieBanner />
     <Outlet />
   </WikiLayout>
   )
