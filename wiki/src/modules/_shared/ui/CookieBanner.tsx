@@ -6,16 +6,16 @@ export function CookieBanner() {
   if (consent !== null) return null
 
   return (
-    <div className="fixed inset-x-0 bottom-0 z-50 border-t border-border-subtle bg-surface-page p-16 text-center text-text-secondary">
-      <p className="text-13 leading-150">
-        We use cookie-free analytics to understand page traffic.
+    <div className="fixed bottom-16 right-16 z-50 border border-border-subtle bg-surface-page px-12 py-8 text-text-secondary">
+      <div className="flex items-center gap-4 text-13 leading-150">
+        <p>We use cookie-free analytics to understand page traffic.</p>
         <button
           onClick={accept}
-          className="ml-12 rounded border border-border-subtle bg-surface-card px-12 py-4 text-13 text-text-primary hover:bg-surface-hover"
+          className="rounded border border-border-subtle bg-surface-card px-8 py-2 text-13 text-text-primary hover:bg-surface-hover"
         >
           Accept
         </button>
-      </p>
+      </div>
     </div>
   )
 }
