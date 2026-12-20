@@ -8,8 +8,8 @@
 // website from leobo96.github.io, so use its own website ID here.
 
 export const UMAMI = {
-  host: '',      // your Umami tracker host, no trailing slash (e.g. 'https://gateway.umami.is')
-  websiteId: '', // the Website ID (UUID) shown on the Umami dashboard
+  host: 'https://cloud.umami.is',
+  websiteId: 'fd08458b-de84-4a40-9a7b-7c80f261ed34',
 }
 
 export function UmamiScript() {
