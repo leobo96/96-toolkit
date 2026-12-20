@@ -4,13 +4,14 @@ description: Prototype-builder agent: builds interactive prototype artifacts fro
 model: inherit
 reports_to: manager-entry
 can_spawn: false
-tools: Read, Grep, Glob, Write, Artifact, ArtifactData, ArtifactComments, ToolSearch, mcp__claude-in-chrome__*
+tools: Read, Grep, Glob, Write, Artifact, ArtifactData, ArtifactComments, ToolSearch, Skill
 skills:
   - ui-prototype-design
   - user-journey-flow-design
   - ux-rules
   - canvas-spec
   - ui-motion-rules
+  - browser-port
 ---
 
 ## Scope

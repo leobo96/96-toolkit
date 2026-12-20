@@ -4,7 +4,7 @@ description: Platform / DevOps agent (release manager). Owns pipeline infrastruc
 model: inherit
 reports_to: manager-entry
 can_spawn: false
-tools: Read, Grep, Glob, Edit, Write, Bash, Agent, AskUserQuestion, Skill, TodoWrite, WebFetch, WebSearch, Monitor, EnterWorktree, ToolSearch, Artifact, ArtifactData, ArtifactComments, mcp__claude-in-chrome__*
+tools: Read, Grep, Glob, Edit, Write, Bash, Agent, AskUserQuestion, Skill, TodoWrite, WebFetch, WebSearch, Monitor, EnterWorktree, ToolSearch, Artifact, ArtifactData, ArtifactComments
 skills:
   - ship
   - merge-gate

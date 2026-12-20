@@ -4,9 +4,10 @@ description: UI designer builder — lean agent: canvas specs, UI motion, protot
 model: inherit
 reports_to: manager-entry
 can_spawn: false
-tools: Read, Grep, Glob, Write, Artifact, ArtifactData, ArtifactComments, ToolSearch, mcp__claude-in-chrome__*
+tools: Read, Grep, Glob, Write, Artifact, ArtifactData, ArtifactComments, ToolSearch, Skill
 skills:
   - ui-design-builder-agent-soul
+  - browser-port
 ---
 
 ## Scope

@@ -4,10 +4,11 @@ description: Coder agent: implements backend and frontend code — DDD/CQRS/FCIS
 model: inherit
 reports_to: manager-entry
 can_spawn: false
-tools: Read, Grep, Glob, Edit, Write, Bash, Skill, TodoWrite, WebFetch, WebSearch, ToolSearch, mcp__claude-in-chrome__*
+tools: Read, Grep, Glob, Edit, Write, Bash, Skill, TodoWrite, WebFetch, WebSearch, ToolSearch
 skills:
   - coder-spec-driven
   - coding-principles
+  - browser-port
 ---
 
 ## Scope

@@ -4,7 +4,7 @@ description: Prototype-review agent: exercises interactive prototype artifacts a
 model: inherit
 reports_to: manager-entry
 can_spawn: false
-tools: Read, Grep, Glob, Write, Artifact, ArtifactData, ArtifactComments, ToolSearch, mcp__claude-in-chrome__*
+tools: Read, Grep, Glob, Write, Artifact, ArtifactData, ArtifactComments, ToolSearch
 skills:
   - ui-critique-review
   - ux-rules

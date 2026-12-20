@@ -4,7 +4,7 @@ description: Security agent: independent security sweep and the security sign-of
 model: inherit
 reports_to: manager-entry
 can_spawn: false
-tools: Read, Grep, Glob, Edit, Write, Bash, Skill, TodoWrite, WebFetch, WebSearch, ToolSearch, mcp__claude-in-chrome__*
+tools: Read, Grep, Glob, Edit, Write, Bash, Skill, TodoWrite, WebFetch, WebSearch, ToolSearch
 skills:
   - security-pre-launch-sweep
   - security-sign-off

@@ -4,7 +4,7 @@ description: QA agent: independent verification before completion, test architec
 model: inherit
 reports_to: manager-entry
 can_spawn: false
-tools: Read, Grep, Glob, Edit, Write, Bash, Skill, TodoWrite, WebFetch, WebSearch, Monitor, ToolSearch, mcp__claude-in-chrome__*
+tools: Read, Grep, Glob, Edit, Write, Bash, Skill, TodoWrite, WebFetch, WebSearch, Monitor, ToolSearch
 skills:
   - sign-off
   - debug-bug-fix-verification
@@ -13,6 +13,7 @@ skills:
   - journey-walk
   - pre-launch-sweep
   - ci-failure-fixing
+  - browser-port
 ---
 
 ## Scope

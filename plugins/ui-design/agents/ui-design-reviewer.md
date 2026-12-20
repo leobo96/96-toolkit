@@ -4,7 +4,7 @@ description: UI design reviewer — lean agent: adversarial critique, scoring, d
 model: inherit
 reports_to: manager-entry
 can_spawn: false
-tools: Read, Grep, Glob, Write, Artifact, ArtifactData, ArtifactComments, ToolSearch, mcp__claude-in-chrome__*
+tools: Read, Grep, Glob, Write, Artifact, ArtifactData, ArtifactComments, ToolSearch
 skills:
   - ui-design-reviewer-agent-soul
 ---

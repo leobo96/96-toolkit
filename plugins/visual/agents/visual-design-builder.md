@@ -4,9 +4,10 @@ description: Visual-design builder: produces visual designs — surfaces, color,
 model: inherit
 reports_to: manager-entry
 can_spawn: false
-tools: Read, Grep, Glob, Write, Artifact, ArtifactData, ArtifactComments, ToolSearch, mcp__claude-in-chrome__*
+tools: Read, Grep, Glob, Write, Artifact, ArtifactData, ArtifactComments, ToolSearch, Skill
 skills:
   - visual-design
+  - browser-port
 ---
 
 ## Scope
