@@ -212,7 +212,7 @@ Every command in `plugins/admin/commands/` is a thin alias of a skill, except `a
 - **Test corpus and strategy:** `test-suite-audit` (QA; strategy, layer placement, corpus and import-time modes; also e2e spec drift after merges).
 - **Setup:** `scripts/setup/setup.py` (vocabulary keys, prerequisites and plugins; a tool, not a plugin skill).
 - **Coders:** `coder-spec-driven` (research, scope, test-first, verify and report rules shared by every coder agent).
-- **Planning:** `plan` (one plan skill for every task size: small one-line plan and proceed, medium 5-bullet plan then go-ahead, large spec first then writing plans parallel then go-ahead).
+- **Planning:** `plan` (one plan skill for every task size: small one-line plan and proceed, medium 5-bullet plan then go-ahead, large spec first then writing plans parallel then go-ahead), `brainstorm` (command alias for `plan` — the toolkit parallel of the superpowers plugin `brainstorm` skill).
 - **Craft rules:** `frontend-craft-rules` (performance, forms, touch and keyboard, mobile-web, AI-code cleanup, UI review standards), `foundations-rules` (hierarchy, spacing, states, surfaces, polish), `color-rules`, `typography-rules`, `pre-launch-sweep` (QA).
 - **Design references:** `agentic-manager-product-design-ui-prototype-design` carries the Mobbin and Refero reference search and the reference-first method in its references.
 - **Wiki curation:** `curate-wiki` (propose and approve wiki updates from raw sources, user-invoked) reads the repo's `Wiki ...` keys via its alias command `curate-wiki`; governed by `docs-governance` which enforces that all docs live in `docs/raw_sources/` first.

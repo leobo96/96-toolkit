@@ -1331,6 +1331,13 @@
       "path": "plugins/engineering/skills/frontend-craft-rules/SKILL.md"
     },
     {
+      "name": "frontend-engineering",
+      "description": "Use when setting frontend component/data architecture rules.",
+      "plugin": "engineering",
+      "kind": "skill",
+      "path": "plugins/engineering/skills/frontend-engineering/SKILL.md"
+    },
+    {
       "name": "react-component-rules",
       "description": "Use when writing or reviewing React 19 + TypeScript + Tailwind UI code - components, pages, containers/presentational splits, forms, contexts, module layout, ui-designer tokens, layout or motion. Component, page-architecture and styling conventions.",
       "plugin": "engineering",
@@ -1700,6 +1707,13 @@
       "plugin": "product-research",
       "kind": "skill",
       "path": "plugins/product-research/skills/ux-researcher-agent-soul/SKILL.md"
+    },
+    {
+      "name": "brainstorm",
+      "description": "Use when a request needs a plan before implementation — the toolkit parallel of the superpowers plugin `brainstorm` skill. Alias for the `plan` skill in `product-research`; see that skill for full rules, steps and output.",
+      "plugin": "product-research",
+      "kind": "command",
+      "path": "plugins/product-research/commands/brainstorm/SKILL.md"
     },
     {
       "name": "create-tracker-issue",
