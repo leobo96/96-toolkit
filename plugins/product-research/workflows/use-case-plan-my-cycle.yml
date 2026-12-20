@@ -18,10 +18,17 @@ inputs:
     type: boolean
     description: Publish the plan page
 depends_on:
+<<<<<<< Updated upstream
   - skill: plan-my-cycle
 steps:
   - id: plan
     skill: plan-my-cycle
+=======
+  - skill: use-case-plan-my-cycle
+steps:
+  - id: plan
+    skill: use-case-plan-my-cycle
+>>>>>>> Stashed changes
     inputs:
       team: "{{ inputs.team }}"
       cycle: "{{ inputs.cycle }}"

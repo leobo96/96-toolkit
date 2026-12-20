@@ -12,7 +12,11 @@ depends_on:
   - skill: tracker
 steps:
   - id: create
+<<<<<<< Updated upstream
     skill: tracker
+=======
+    skill: create-tracker-issue
+>>>>>>> Stashed changes
     inputs:
       title: "{{ inputs.title }}"
       type: "{{ inputs.type }}"
