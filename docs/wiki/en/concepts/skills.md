@@ -18,18 +18,18 @@ Agents (preloaded skills per agent are in each plugin's `agents/` folder): `mana
 | `practices-emailing` | product-research | domain | ui-designer |
 | `generating-plg` | product-research | domain | ux-researcher |
 | `refresh-site-ui` | product-research | domain | ux-researcher |
-| `spec-canvas` | designing-ui | domain | ui-designer |
-| `ui-motion-rules` | designing-ui | domain | ui-designer |
-| `designing-prototype` | designing-ui | domain | ui-designer |
+| `spec-canvas` | ui-design | domain | ui-designer |
+| `ui-motion-rules` | ui-design | domain | ui-designer |
+| `designing-prototype` | ui-design | domain | ui-designer |
 | `foundations-rules` | visual | domain | library (visual foundations) |
 | `color-rules` | visual | domain | library (visual foundations) |
 | `typography-rules` | visual | domain | library (visual foundations) |
 | `web-design-rules` | visual | domain | library (web design) |
 | `slide-design-rules` | visual | domain | library (slide design) |
 | `reviewing-critique-visual` | visual | domain | library (visual review) |
-| `designing-journey-flow` | designing-ui | domain | ui-designer |
-| `ux-rules` | designing-ui | domain | ui-designer |
-|| `reviewing-critique-ui` | designing-ui | domain | ui-designer-reviewer ||
+| `designing-journey-flow` | ui-design | domain | ui-designer |
+| `ux-rules` | ui-design | domain | ui-designer |
+|| `reviewing-critique-ui` | ui-design | domain | ui-designer-reviewer ||
 || `spec-driven-coding` | engineering | domain | eng ||
 || `ddd-cqrs-backend` | engineering | domain | eng ||
 || `auth` | engineering | domain | eng ||
@@ -114,30 +114,30 @@ Agents (preloaded skills per agent are in each plugin's `agents/` folder): `mana
 | `copy-reviewing` | copywriting | domain | Personal copy |
 | `artifact-claude-generating` | integrations | infra | Adapters |
 | `artifact-local-serving` | integrations | infra | Adapters |
-| `ui-design-reviewer-template` | designing-ui | infra | Souls |
-| `template-building-ui` | designing-ui | infra | Souls |
-| `ui-design-builder-agent-soul` | designing-ui | infra | Souls |
-| `ui-design-reviewer-agent-soul` | designing-ui | infra | Souls |
+| `ui-design-reviewer-template` | ui-design | infra | Souls |
+| `template-building-ui` | ui-design | infra | Souls |
+| `ui-design-builder-agent-soul` | ui-design | infra | Souls |
+| `ui-design-reviewer-agent-soul` | ui-design | infra | Souls |
 | `ux-researcher-agent-soul` | product-research | infra | Souls |
-| `agents-md-designing` | designing-ui | domain | Designer |
-| `checks-components-designing` | designing-ui | domain | Designer |
-| `components-designing` | designing-ui | domain | Designer |
-| `contracts-designing` | designing-ui | domain | Designer |
-| `decision-map-deciding` | designing-ui | domain | Designer |
-| `harness-designing` | designing-ui | domain | Designer |
-| `design-system-rules` | designing-ui | domain | Designer |
-| `templates-designing` | designing-ui | domain | Designer |
-| `tokens-designing` | designing-ui | domain | Designer |
-| `triage-designing` | designing-ui | domain | Designer |
-| `ui-copy-rules` | designing-ui | domain | Designer |
-| `reviewing-critique-ui` | designing-ui | domain | Designer |
+| `agents-md-designing` | ui-design | domain | Designer |
+| `checks-components-designing` | ui-design | domain | Designer |
+| `components-designing` | ui-design | domain | Designer |
+| `contracts-designing` | ui-design | domain | Designer |
+| `decision-map-deciding` | ui-design | domain | Designer |
+| `harness-designing` | ui-design | domain | Designer |
+| `design-system-rules` | ui-design | domain | Designer |
+| `templates-designing` | ui-design | domain | Designer |
+| `tokens-designing` | ui-design | domain | Designer |
+| `triage-designing` | ui-design | domain | Designer |
+| `ui-copy-rules` | ui-design | domain | Designer |
+| `reviewing-critique-ui` | ui-design | domain | Designer |
 | `designing-visual` | visual | domain | visual-designer-builder / visual-designer-reviewer |
 | `model-designing` | visual | domain | library (DESIGN.md model and compliance gate) |
 | `eng-agent-soul` | engineering | infra | eng |
 | `eng-reviewer-agent-soul` | engineering | infra | eng-reviewer |
 | `pm-reviewer-agent-soul` | product-research | infra | pm-reviewer |
-| `prototype-builder-agent-soul` | designing-ui | infra | ui-designer |
-| `prototype-reviewer-agent-soul` | designing-ui | infra | ui-designer |
+| `prototype-builder-agent-soul` | ui-design | infra | ui-designer |
+| `prototype-reviewer-agent-soul` | ui-design | infra | ui-designer |
 | `qa-agent-soul` | qa | infra | QA |
 | `security-agent-soul` | security | infra | Security |
 | `visual-design-builder-agent-soul` | visual | infra | visual-designer-builder |

@@ -162,7 +162,7 @@ The wiki is curated from `docs/raw_sources/` and from the skills and agents of t
 - [`use-case-triage-inbox`](skills/use-case-triage-inbox.md)
 - [`use-case-triage-pr-comments`](skills/use-case-triage-pr-comments.md)
 
-### `designing-ui` (24 skills)
+### `ui-design` (24 skills)
 - [`spec-canvas`](skills/spec-canvas.md)
 - [`agents-md-designing`](skills/agents-md-designing.md)
 - [`checks-components-designing`](skills/checks-components-designing.md)
@@ -178,7 +178,7 @@ The wiki is curated from `docs/raw_sources/` and from the skills and agents of t
 - [`prototype-reviewer-agent-soul`](skills/prototype-reviewer-agent-soul.md)
 - [`ui-copy-rules`](skills/ui-copy-rules.md)
 - [`reviewing-critique-ui`](skills/reviewing-critique-ui.md)
-- [`designing-ui`](skills/designing-ui.md)
+- [`ui-design`](skills/ui-design.md)
 - [`ui-design-builder-agent-soul`](skills/ui-design-builder-agent-soul.md)
 - [`template-building-ui`](skills/template-building-ui.md)
 - [`ui-design-reviewer-agent-soul`](skills/ui-design-reviewer-agent-soul.md)
@@ -205,7 +205,7 @@ The wiki is curated from `docs/raw_sources/` and from the skills and agents of t
 
 | Layer | Plugins | Purpose |
 |---|---|---|
-| Domain | `copywriting`, `delivery`, `dev-ex`, `documentation`, `engineering`, `management`, `platform`, `integrations`, `product-research`, `qa`, `release`, `security`, `session`, `triage`, `designing-ui`, `visual` | Core orchestratable skills — atomic capabilities that use cases compose |
+| Domain | `copywriting`, `delivery`, `dev-ex`, `documentation`, `engineering`, `management`, `platform`, `integrations`, `product-research`, `qa`, `release`, `security`, `session`, `triage`, `ui-design`, `visual` | Core orchestratable skills — atomic capabilities that use cases compose |
 | Infra | `guard` | Cross-repo adaptation plumbing — hooks and lint rules |
 
 ## Concepts
@@ -252,7 +252,7 @@ The wiki is curated from `docs/raw_sources/` and from the skills and agents of t
 - [`security`](plugins/security.md) (3 skills)
 - [`session`](plugins/session.md) (6 skills)
 - [`triage`](plugins/triage.md) (6 skills)
-- [`designing-ui`](plugins/designing-ui.md) (24 skills)
+- [`ui-design`](plugins/ui-design.md) (24 skills)
 - [`visual`](plugins/visual.md) (10 skills)
 
 ## Skills

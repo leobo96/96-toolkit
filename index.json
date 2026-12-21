@@ -22,10 +22,6 @@
       "kind": "library"
     },
     {
-      "name": "designing-ui",
-      "kind": "role"
-    },
-    {
       "name": "dev-ex",
       "kind": "library"
     },
@@ -76,6 +72,10 @@
     {
       "name": "triage",
       "kind": "library"
+    },
+    {
+      "name": "ui-design",
+      "kind": "role"
     },
     {
       "name": "visual",
@@ -246,11 +246,11 @@
     {
       "alias": "designer",
       "type": "capability",
-      "plugin": "designing-ui",
+      "plugin": "ui-design",
       "module_kind": "role",
       "target": "ui-design-builder",
       "target_kind": "agent",
-      "target_path": "plugins/designing-ui/agents/ui-design-builder.md",
+      "target_path": "plugins/ui-design/agents/ui-design-builder.md",
       "need": "optional"
     },
     {
@@ -276,21 +276,21 @@
     {
       "alias": "design-critique",
       "type": "knowledge",
-      "plugin": "designing-ui",
+      "plugin": "ui-design",
       "module_kind": "role",
       "target": "reviewing-critique-ui",
       "target_kind": "skill",
-      "target_path": "plugins/designing-ui/skills/reviewing-critique-ui/SKILL.md",
+      "target_path": "plugins/ui-design/skills/reviewing-critique-ui/SKILL.md",
       "need": "optional"
     },
     {
       "alias": "design-reviewer",
       "type": "capability",
-      "plugin": "designing-ui",
+      "plugin": "ui-design",
       "module_kind": "role",
       "target": "ui-design-reviewer",
       "target_kind": "agent",
-      "target_path": "plugins/designing-ui/agents/ui-design-reviewer.md",
+      "target_path": "plugins/ui-design/agents/ui-design-reviewer.md",
       "need": "optional"
     },
     {
@@ -356,11 +356,11 @@
     {
       "alias": "interface-copy",
       "type": "knowledge",
-      "plugin": "designing-ui",
+      "plugin": "ui-design",
       "module_kind": "role",
       "target": "ui-copy-rules",
       "target_kind": "skill",
-      "target_path": "plugins/designing-ui/skills/ui-copy-rules/SKILL.md",
+      "target_path": "plugins/ui-design/skills/ui-copy-rules/SKILL.md",
       "need": "optional"
     },
     {
@@ -476,11 +476,11 @@
     {
       "alias": "prototype-gate",
       "type": "capability",
-      "plugin": "designing-ui",
+      "plugin": "ui-design",
       "module_kind": "role",
       "target": "planning-prototype",
       "target_kind": "skill",
-      "target_path": "plugins/designing-ui/skills/planning-prototype/SKILL.md",
+      "target_path": "plugins/ui-design/skills/planning-prototype/SKILL.md",
       "need": "optional"
     },
     {
@@ -942,195 +942,6 @@
       "plugin": "copywriting",
       "kind": "skill",
       "path": "plugins/copywriting/skills/copywriter-reviewer-agent-soul/SKILL.md"
-    },
-    {
-      "name": "agents-md-designing",
-      "description": "Use when writing AGENTS.md — the ordered read list for AI coding tools: rules, decision map, then relevant contracts.",
-      "plugin": "designing-ui",
-      "kind": "skill",
-      "path": "plugins/designing-ui/skills/agents-md-designing/SKILL.md"
-    },
-    {
-      "name": "checks-components-designing",
-      "description": "Use when enforcing CMP-01 to CMP-04 — build only from contracted components, no new variants, no restyling, labelled new parts only.",
-      "plugin": "designing-ui",
-      "kind": "skill",
-      "path": "plugins/designing-ui/skills/checks-components-designing/SKILL.md"
-    },
-    {
-      "name": "component-library-agent-soul",
-      "description": "Use when building a base design-system component library (tokens, components, contracts, harness) after the DESIGN.md gate finds it missing, then restarting UX research scoped to the library and building a library prototype.",
-      "plugin": "designing-ui",
-      "kind": "skill",
-      "path": "plugins/designing-ui/skills/component-library-agent-soul/SKILL.md"
-    },
-    {
-      "name": "components-designing",
-      "description": "Use when defining React/TypeScript components — each built only from tokens, typed props limited to contract variants, no className or style prop.",
-      "plugin": "designing-ui",
-      "kind": "skill",
-      "path": "plugins/designing-ui/skills/components-designing/SKILL.md"
-    },
-    {
-      "name": "contracts-designing",
-      "description": "Use when writing per-component contracts — what it is, markup, variants, use for, never, where it lives, checked-by.",
-      "plugin": "designing-ui",
-      "kind": "skill",
-      "path": "plugins/designing-ui/skills/contracts-designing/SKILL.md"
-    },
-    {
-      "name": "decision-map-deciding",
-      "description": "Use when building the decision map — contracts indexed by job (\"Use | Instead\"), regenerated from contracts, never hand-edited.",
-      "plugin": "designing-ui",
-      "kind": "skill",
-      "path": "plugins/designing-ui/skills/decision-map-deciding/SKILL.md"
-    },
-    {
-      "name": "design-flow-agent-soul",
-      "description": "Use when running the predictable design flow: research references, build a decision page, gate on the design system, then prototype or build a component library.",
-      "plugin": "designing-ui",
-      "kind": "skill",
-      "path": "plugins/designing-ui/skills/design-flow-agent-soul/SKILL.md"
-    },
-    {
-      "name": "design-system-rules",
-      "description": "Use when writing screen-level rules — surfaces, titles, type, geometry, spacing, colour, elevation, states, motion, layout.",
-      "plugin": "designing-ui",
-      "kind": "skill",
-      "path": "plugins/designing-ui/skills/design-system-rules/SKILL.md"
-    },
-    {
-      "name": "designing-journey-flow",
-      "description": "Use when designing interaction flows — states, transitions, edge cases before implementation.",
-      "plugin": "designing-ui",
-      "kind": "skill",
-      "path": "plugins/designing-ui/skills/designing-journey-flow/SKILL.md"
-    },
-    {
-      "name": "designing-prototype",
-      "description": "Use when prototyping a page or feature from meeting notes or requirements as a decision aid.",
-      "plugin": "designing-ui",
-      "kind": "skill",
-      "path": "plugins/designing-ui/skills/designing-prototype/SKILL.md"
-    },
-    {
-      "name": "designing-ui",
-      "description": "Use when starting UI design or design-system work and you need the map of every skill in the plugin: canvas spec, motion, prototypes, journeys, UX rules, copy, critique review, and design system (tokens, components, templates, contracts, rules, harness, CMP checks, triage).",
-      "plugin": "designing-ui",
-      "kind": "skill",
-      "path": "plugins/designing-ui/skills/designing-ui/SKILL.md"
-    },
-    {
-      "name": "harness-designing",
-      "description": "Use when running the design-system harness — headless browser checks at desktop and phone widths, scoring, failure output naming rule and file.",
-      "plugin": "designing-ui",
-      "kind": "skill",
-      "path": "plugins/designing-ui/skills/harness-designing/SKILL.md"
-    },
-    {
-      "name": "planning-prototype",
-      "description": "Use when a task changes what a person sees or how information is organised (UI, redesign, site or wiki structure) at tier L: a reviewed prototype artifact and the person's pick come before the implementation plan.",
-      "plugin": "designing-ui",
-      "kind": "skill",
-      "path": "plugins/designing-ui/skills/planning-prototype/SKILL.md"
-    },
-    {
-      "name": "prototype-builder-agent-soul",
-      "description": "Use when building interactive prototype artifacts from canvas specs",
-      "plugin": "designing-ui",
-      "kind": "skill",
-      "path": "plugins/designing-ui/skills/prototype-builder-agent-soul/SKILL.md"
-    },
-    {
-      "name": "prototype-reviewer-agent-soul",
-      "description": "Use when reviewing prototype artifacts — usability scoring",
-      "plugin": "designing-ui",
-      "kind": "skill",
-      "path": "plugins/designing-ui/skills/prototype-reviewer-agent-soul/SKILL.md"
-    },
-    {
-      "name": "reviewing-critique-ui",
-      "description": "Use when running adversarial design reviews and critiques — scores screens, flows and prototypes with an adversarial stance.",
-      "plugin": "designing-ui",
-      "kind": "skill",
-      "path": "plugins/designing-ui/skills/reviewing-critique-ui/SKILL.md"
-    },
-    {
-      "name": "spec-canvas",
-      "description": "Use when creating canvas component specs — slots, props, responsive behavior, variants and edge cases as a consumable document.",
-      "plugin": "designing-ui",
-      "kind": "skill",
-      "path": "plugins/designing-ui/skills/spec-canvas/SKILL.md"
-    },
-    {
-      "name": "template-building-ui",
-      "description": "Use when designing canvas specs, UI motion, prototypes, journeys and UX rules (template entry). Designer hand: owns UI design work end to end. Designs in canvas first. Outputs template-agentic-design documents for the coder to implement; every output is audited by the design reviewer.",
-      "plugin": "designing-ui",
-      "kind": "skill",
-      "path": "plugins/designing-ui/skills/template-building-ui/SKILL.md"
-    },
-    {
-      "name": "templates-designing",
-      "description": "Use when defining whole-screen templates — list, detail, form — each built from components and carrying its own contract.",
-      "plugin": "designing-ui",
-      "kind": "skill",
-      "path": "plugins/designing-ui/skills/templates-designing/SKILL.md"
-    },
-    {
-      "name": "tokens-designing",
-      "description": "Use when defining semantic design tokens — the only place raw values live. Each name says what the value is for, not how it looks.",
-      "plugin": "designing-ui",
-      "kind": "skill",
-      "path": "plugins/designing-ui/skills/tokens-designing/SKILL.md"
-    },
-    {
-      "name": "triage-designing",
-      "description": "Use when routing-doing labelled new parts to triage — each labelled part reaches the design-system owner, who decides whether a component changes.",
-      "plugin": "designing-ui",
-      "kind": "skill",
-      "path": "plugins/designing-ui/skills/triage-designing/SKILL.md"
-    },
-    {
-      "name": "ui-copy-rules",
-      "description": "Use when writing or reviewing user-facing copy, translation/glossary content, and Italian copy: voice, tone and language conventions.",
-      "plugin": "designing-ui",
-      "kind": "skill",
-      "path": "plugins/designing-ui/skills/ui-copy-rules/SKILL.md"
-    },
-    {
-      "name": "ui-design-builder-agent-soul",
-      "description": "Use when designing UIs — visual design, canvas specs, motion, prototypes, journeys, UX, copy.",
-      "plugin": "designing-ui",
-      "kind": "skill",
-      "path": "plugins/designing-ui/skills/ui-design-builder-agent-soul/SKILL.md"
-    },
-    {
-      "name": "ui-design-reviewer-agent-soul",
-      "description": "Use when reviewing UI designs — adversarial critique, scoring, design-system completeness.",
-      "plugin": "designing-ui",
-      "kind": "skill",
-      "path": "plugins/designing-ui/skills/ui-design-reviewer-agent-soul/SKILL.md"
-    },
-    {
-      "name": "ui-motion-rules",
-      "description": "Use when defining UI animation and motion — whether to animate, easing, duration, springs, press feedback, popovers, drawers, reduced motion.",
-      "plugin": "designing-ui",
-      "kind": "skill",
-      "path": "plugins/designing-ui/skills/ui-motion-rules/SKILL.md"
-    },
-    {
-      "name": "ux-researcher-agent-soul",
-      "description": "Use when gathering design inspiration through design repositories (Refero, Mobbin) via the design-repository port — returns curated references feeding the design-flow decision page.",
-      "plugin": "designing-ui",
-      "kind": "skill",
-      "path": "plugins/designing-ui/skills/ux-researcher-agent-soul/SKILL.md"
-    },
-    {
-      "name": "ux-rules",
-      "description": "Use when defining user-facing forms, entity add/edit/remove flows, empty states, destructive actions, info callouts, validation and submit buttons.",
-      "plugin": "designing-ui",
-      "kind": "skill",
-      "path": "plugins/designing-ui/skills/ux-rules/SKILL.md"
     },
     {
       "name": "adapt-skills-library",
@@ -2008,6 +1819,195 @@
       "path": "plugins/triage/skills/triage-sentry-prod/SKILL.md"
     },
     {
+      "name": "agents-md-designing",
+      "description": "Use when writing AGENTS.md — the ordered read list for AI coding tools: rules, decision map, then relevant contracts.",
+      "plugin": "ui-design",
+      "kind": "skill",
+      "path": "plugins/ui-design/skills/agents-md-designing/SKILL.md"
+    },
+    {
+      "name": "checks-components-designing",
+      "description": "Use when enforcing CMP-01 to CMP-04 — build only from contracted components, no new variants, no restyling, labelled new parts only.",
+      "plugin": "ui-design",
+      "kind": "skill",
+      "path": "plugins/ui-design/skills/checks-components-designing/SKILL.md"
+    },
+    {
+      "name": "component-library-agent-soul",
+      "description": "Use when building a base design-system component library (tokens, components, contracts, harness) after the DESIGN.md gate finds it missing, then restarting UX research scoped to the library and building a library prototype.",
+      "plugin": "ui-design",
+      "kind": "skill",
+      "path": "plugins/ui-design/skills/component-library-agent-soul/SKILL.md"
+    },
+    {
+      "name": "components-designing",
+      "description": "Use when defining React/TypeScript components — each built only from tokens, typed props limited to contract variants, no className or style prop.",
+      "plugin": "ui-design",
+      "kind": "skill",
+      "path": "plugins/ui-design/skills/components-designing/SKILL.md"
+    },
+    {
+      "name": "contracts-designing",
+      "description": "Use when writing per-component contracts — what it is, markup, variants, use for, never, where it lives, checked-by.",
+      "plugin": "ui-design",
+      "kind": "skill",
+      "path": "plugins/ui-design/skills/contracts-designing/SKILL.md"
+    },
+    {
+      "name": "decision-map-deciding",
+      "description": "Use when building the decision map — contracts indexed by job (\"Use | Instead\"), regenerated from contracts, never hand-edited.",
+      "plugin": "ui-design",
+      "kind": "skill",
+      "path": "plugins/ui-design/skills/decision-map-deciding/SKILL.md"
+    },
+    {
+      "name": "design-flow-agent-soul",
+      "description": "Use when running the predictable design flow: research references, build a decision page, gate on the design system, then prototype or build a component library.",
+      "plugin": "ui-design",
+      "kind": "skill",
+      "path": "plugins/ui-design/skills/design-flow-agent-soul/SKILL.md"
+    },
+    {
+      "name": "design-system-rules",
+      "description": "Use when writing screen-level rules — surfaces, titles, type, geometry, spacing, colour, elevation, states, motion, layout.",
+      "plugin": "ui-design",
+      "kind": "skill",
+      "path": "plugins/ui-design/skills/design-system-rules/SKILL.md"
+    },
+    {
+      "name": "designing-journey-flow",
+      "description": "Use when designing interaction flows — states, transitions, edge cases before implementation.",
+      "plugin": "ui-design",
+      "kind": "skill",
+      "path": "plugins/ui-design/skills/designing-journey-flow/SKILL.md"
+    },
+    {
+      "name": "designing-prototype",
+      "description": "Use when prototyping a page or feature from meeting notes or requirements as a decision aid.",
+      "plugin": "ui-design",
+      "kind": "skill",
+      "path": "plugins/ui-design/skills/designing-prototype/SKILL.md"
+    },
+    {
+      "name": "harness-designing",
+      "description": "Use when running the design-system harness — headless browser checks at desktop and phone widths, scoring, failure output naming rule and file.",
+      "plugin": "ui-design",
+      "kind": "skill",
+      "path": "plugins/ui-design/skills/harness-designing/SKILL.md"
+    },
+    {
+      "name": "planning-prototype",
+      "description": "Use when a task changes what a person sees or how information is organised (UI, redesign, site or wiki structure) at tier L: a reviewed prototype artifact and the person's pick come before the implementation plan.",
+      "plugin": "ui-design",
+      "kind": "skill",
+      "path": "plugins/ui-design/skills/planning-prototype/SKILL.md"
+    },
+    {
+      "name": "prototype-builder-agent-soul",
+      "description": "Use when building interactive prototype artifacts from canvas specs",
+      "plugin": "ui-design",
+      "kind": "skill",
+      "path": "plugins/ui-design/skills/prototype-builder-agent-soul/SKILL.md"
+    },
+    {
+      "name": "prototype-reviewer-agent-soul",
+      "description": "Use when reviewing prototype artifacts — usability scoring",
+      "plugin": "ui-design",
+      "kind": "skill",
+      "path": "plugins/ui-design/skills/prototype-reviewer-agent-soul/SKILL.md"
+    },
+    {
+      "name": "reviewing-critique-ui",
+      "description": "Use when running adversarial design reviews and critiques — scores screens, flows and prototypes with an adversarial stance.",
+      "plugin": "ui-design",
+      "kind": "skill",
+      "path": "plugins/ui-design/skills/reviewing-critique-ui/SKILL.md"
+    },
+    {
+      "name": "spec-canvas",
+      "description": "Use when creating canvas component specs — slots, props, responsive behavior, variants and edge cases as a consumable document.",
+      "plugin": "ui-design",
+      "kind": "skill",
+      "path": "plugins/ui-design/skills/spec-canvas/SKILL.md"
+    },
+    {
+      "name": "template-building-ui",
+      "description": "Use when designing canvas specs, UI motion, prototypes, journeys and UX rules (template entry). Designer hand: owns UI design work end to end. Designs in canvas first. Outputs template-agentic-design documents for the coder to implement; every output is audited by the design reviewer.",
+      "plugin": "ui-design",
+      "kind": "skill",
+      "path": "plugins/ui-design/skills/template-building-ui/SKILL.md"
+    },
+    {
+      "name": "templates-designing",
+      "description": "Use when defining whole-screen templates — list, detail, form — each built from components and carrying its own contract.",
+      "plugin": "ui-design",
+      "kind": "skill",
+      "path": "plugins/ui-design/skills/templates-designing/SKILL.md"
+    },
+    {
+      "name": "tokens-designing",
+      "description": "Use when defining semantic design tokens — the only place raw values live. Each name says what the value is for, not how it looks.",
+      "plugin": "ui-design",
+      "kind": "skill",
+      "path": "plugins/ui-design/skills/tokens-designing/SKILL.md"
+    },
+    {
+      "name": "triage-designing",
+      "description": "Use when routing-doing labelled new parts to triage — each labelled part reaches the design-system owner, who decides whether a component changes.",
+      "plugin": "ui-design",
+      "kind": "skill",
+      "path": "plugins/ui-design/skills/triage-designing/SKILL.md"
+    },
+    {
+      "name": "ui-copy-rules",
+      "description": "Use when writing or reviewing user-facing copy, translation/glossary content, and Italian copy: voice, tone and language conventions.",
+      "plugin": "ui-design",
+      "kind": "skill",
+      "path": "plugins/ui-design/skills/ui-copy-rules/SKILL.md"
+    },
+    {
+      "name": "ui-design",
+      "description": "Use when starting UI design or design-system work and you need the map of every skill in the plugin: canvas spec, motion, prototypes, journeys, UX rules, copy, critique review, and design system (tokens, components, templates, contracts, rules, harness, CMP checks, triage).",
+      "plugin": "ui-design",
+      "kind": "skill",
+      "path": "plugins/ui-design/skills/ui-design/SKILL.md"
+    },
+    {
+      "name": "ui-design-builder-agent-soul",
+      "description": "Use when designing UIs — visual design, canvas specs, motion, prototypes, journeys, UX, copy.",
+      "plugin": "ui-design",
+      "kind": "skill",
+      "path": "plugins/ui-design/skills/ui-design-builder-agent-soul/SKILL.md"
+    },
+    {
+      "name": "ui-design-reviewer-agent-soul",
+      "description": "Use when reviewing UI designs — adversarial critique, scoring, design-system completeness.",
+      "plugin": "ui-design",
+      "kind": "skill",
+      "path": "plugins/ui-design/skills/ui-design-reviewer-agent-soul/SKILL.md"
+    },
+    {
+      "name": "ui-motion-rules",
+      "description": "Use when defining UI animation and motion — whether to animate, easing, duration, springs, press feedback, popovers, drawers, reduced motion.",
+      "plugin": "ui-design",
+      "kind": "skill",
+      "path": "plugins/ui-design/skills/ui-motion-rules/SKILL.md"
+    },
+    {
+      "name": "ux-researcher-agent-soul",
+      "description": "Use when gathering design inspiration through design repositories (Refero, Mobbin) via the design-repository port — returns curated references feeding the design-flow decision page.",
+      "plugin": "ui-design",
+      "kind": "skill",
+      "path": "plugins/ui-design/skills/ux-researcher-agent-soul/SKILL.md"
+    },
+    {
+      "name": "ux-rules",
+      "description": "Use when defining user-facing forms, entity add/edit/remove flows, empty states, destructive actions, info callouts, validation and submit buttons.",
+      "plugin": "ui-design",
+      "kind": "skill",
+      "path": "plugins/ui-design/skills/ux-rules/SKILL.md"
+    },
+    {
       "name": "color-rules",
       "description": "Use when picking, converting or auditing CSS colors in OKLCH - hex or HSL migration, tonal scales and palettes, dark mode, APCA and WCAG contrast, sRGB or Display P3 gamut, Tailwind v4 theme tokens.",
       "plugin": "visual",
@@ -2108,55 +2108,6 @@
       "path": "plugins/copywriting/agents/copywriter-reviewer.md"
     },
     {
-      "name": "component-library",
-      "description": "Component-library agent: builds a base design-system component library (tokens, components, contracts, harness) when the DESIGN.md gate finds it missing, then restarts UX research scoped to the library and builds a library prototype. Dispatched by manager-entry; never invoked directly by the user.",
-      "plugin": "designing-ui",
-      "kind": "agent",
-      "path": "plugins/designing-ui/agents/component-library.md"
-    },
-    {
-      "name": "design-flow",
-      "description": "Design-flow agent: UX research reference (Mobbin/Refero), single-page HTML decision artifact, DESIGN.md gate, prototype / component-library build per budget-gated execution mode. Dispatched by manager-entry; never invoked directly by the user.",
-      "plugin": "designing-ui",
-      "kind": "agent",
-      "path": "plugins/designing-ui/agents/design-flow.md"
-    },
-    {
-      "name": "prototype-builder",
-      "description": "Prototype-builder agent: builds interactive prototype artifacts from a canvas spec or requirements, scripted for heuristic review — the flows and states that make Nielsen's behavioural heuristics judgeable. Throwaway artifact code, never production code.",
-      "plugin": "designing-ui",
-      "kind": "agent",
-      "path": "plugins/designing-ui/agents/prototype-builder.md"
-    },
-    {
-      "name": "prototype-reviewer",
-      "description": "Prototype-review agent: exercises interactive prototype artifacts and owns the whole usability score when a prototype exists — the rendered lens judged through the real states, plus Nielsen's behavioural heuristics and observable interaction behaviour. Judges the exercised prototype, never canvas boards; never judges code.",
-      "plugin": "designing-ui",
-      "kind": "agent",
-      "path": "plugins/designing-ui/agents/prototype-reviewer.md"
-    },
-    {
-      "name": "ui-design-builder",
-      "description": "UI designer builder — lean agent: canvas specs, UI motion, prototypes, journeys, UX rules, copy. Delegates to tool adapter (claude-code, open-code).",
-      "plugin": "designing-ui",
-      "kind": "agent",
-      "path": "plugins/designing-ui/agents/ui-design-builder.md"
-    },
-    {
-      "name": "ui-design-reviewer",
-      "description": "UI design reviewer — lean agent: adversarial critique, scoring, design-system completeness, CMP-01 to CMP-04, triage routing-doing. Delegates to tool adapter (claude-code, open-code).",
-      "plugin": "designing-ui",
-      "kind": "agent",
-      "path": "plugins/designing-ui/agents/ui-design-reviewer.md"
-    },
-    {
-      "name": "ux-researcher",
-      "description": "UX researcher: gathers design inspiration through design repositories (Refero, Mobbin) via the design-repository port, returning curated references that feed the design-flow decision page. Design research, not product research — PRDs stay with product-researcher in product-research.",
-      "plugin": "designing-ui",
-      "kind": "agent",
-      "path": "plugins/designing-ui/agents/ux-researcher.md"
-    },
-    {
       "name": "librarian-builder",
       "description": "Librarian builder agent: drafts docs, wiki pages and skill docs from raw sources, and hands the draft to the reviewer. Never audits its own output.",
       "plugin": "documentation",
@@ -2225,6 +2176,55 @@
       "plugin": "security",
       "kind": "agent",
       "path": "plugins/security/agents/security.md"
+    },
+    {
+      "name": "component-library",
+      "description": "Component-library agent: builds a base design-system component library (tokens, components, contracts, harness) when the DESIGN.md gate finds it missing, then restarts UX research scoped to the library and builds a library prototype. Dispatched by manager-entry; never invoked directly by the user.",
+      "plugin": "ui-design",
+      "kind": "agent",
+      "path": "plugins/ui-design/agents/component-library.md"
+    },
+    {
+      "name": "design-flow",
+      "description": "Design-flow agent: UX research reference (Mobbin/Refero), single-page HTML decision artifact, DESIGN.md gate, prototype / component-library build per budget-gated execution mode. Dispatched by manager-entry; never invoked directly by the user.",
+      "plugin": "ui-design",
+      "kind": "agent",
+      "path": "plugins/ui-design/agents/design-flow.md"
+    },
+    {
+      "name": "prototype-builder",
+      "description": "Prototype-builder agent: builds interactive prototype artifacts from a canvas spec or requirements, scripted for heuristic review — the flows and states that make Nielsen's behavioural heuristics judgeable. Throwaway artifact code, never production code.",
+      "plugin": "ui-design",
+      "kind": "agent",
+      "path": "plugins/ui-design/agents/prototype-builder.md"
+    },
+    {
+      "name": "prototype-reviewer",
+      "description": "Prototype-review agent: exercises interactive prototype artifacts and owns the whole usability score when a prototype exists — the rendered lens judged through the real states, plus Nielsen's behavioural heuristics and observable interaction behaviour. Judges the exercised prototype, never canvas boards; never judges code.",
+      "plugin": "ui-design",
+      "kind": "agent",
+      "path": "plugins/ui-design/agents/prototype-reviewer.md"
+    },
+    {
+      "name": "ui-design-builder",
+      "description": "UI designer builder — lean agent: canvas specs, UI motion, prototypes, journeys, UX rules, copy. Delegates to tool adapter (claude-code, open-code).",
+      "plugin": "ui-design",
+      "kind": "agent",
+      "path": "plugins/ui-design/agents/ui-design-builder.md"
+    },
+    {
+      "name": "ui-design-reviewer",
+      "description": "UI design reviewer — lean agent: adversarial critique, scoring, design-system completeness, CMP-01 to CMP-04, triage routing-doing. Delegates to tool adapter (claude-code, open-code).",
+      "plugin": "ui-design",
+      "kind": "agent",
+      "path": "plugins/ui-design/agents/ui-design-reviewer.md"
+    },
+    {
+      "name": "ux-researcher",
+      "description": "UX researcher: gathers design inspiration through design repositories (Refero, Mobbin) via the design-repository port, returning curated references that feed the design-flow decision page. Design research, not product research — PRDs stay with product-researcher in product-research.",
+      "plugin": "ui-design",
+      "kind": "agent",
+      "path": "plugins/ui-design/agents/ux-researcher.md"
     },
     {
       "name": "visual-design-builder",

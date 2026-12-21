@@ -181,7 +181,7 @@ PAGE_MAP = [
     ("plugins/qa.md", "plugins/qa.md", "qa", ["qa"]),
     ("plugins/security.md", "plugins/security.md", "security", ["security"]),
     ("plugins/session.md", "plugins/session.md", "session", ["session"]),
-    ("plugins/designing-ui.md", "plugins/designing-ui.md", "designing-ui", ["designing-ui"]),
+    ("plugins/ui-design.md", "plugins/ui-design.md", "ui-design", ["ui-design"]),
     ("plugins/visual.md", "plugins/visual.md", "visual", ["visual"]),
     ("plugins/integrations.md", "plugins/integrations.md", "integrations", ["integrations"]),
     ("plugins/guard.md", "plugins/guard.md", "guard", ["guard"]),
@@ -284,7 +284,7 @@ The wiki is curated from `docs/raw_sources/` and from the skills and agents of t
 
 | Layer | Plugins | Purpose |
 |---|---|---|
-| Domain | `copywriting`, `delivery`, `dev-ex`, `documentation`, `engineering`, `management`, `platform`, `integrations`, `product-research`, `qa`, `release`, `security`, `session`, `triage`, `designing-ui`, `visual` | Core orchestratable skills — atomic capabilities that use cases compose |
+| Domain | `copywriting`, `delivery`, `dev-ex`, `documentation`, `engineering`, `management`, `platform`, `integrations`, `product-research`, `qa`, `release`, `security`, `session`, `triage`, `ui-design`, `visual` | Core orchestratable skills — atomic capabilities that use cases compose |
 | Infra | `guard` | Cross-repo adaptation plumbing — hooks and lint rules |
 
 ## Concepts

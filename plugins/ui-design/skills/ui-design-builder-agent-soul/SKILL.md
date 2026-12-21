@@ -10,8 +10,8 @@ capabilities:
       type: string
       description: Result of the skill execution
   preconditions:
-    - skill: designing-ui
-      reason: References designing-ui in skill body
+    - skill: ui-design
+      reason: References ui-design in skill body
     - skill: designing-prototype
       reason: References designing-prototype in skill body
     - skill: ui-copy-rules
@@ -42,7 +42,7 @@ Owns UI design work end to end: visual designs (surfaces, color, typography, lay
 
 ## Preloaded skills (lane load)
 
-Impersonating this role loads these skills from `designing-ui`:
+Impersonating this role loads these skills from `ui-design`:
 
 - `spec-canvas`
 - `ui-motion-rules`

@@ -2,16 +2,16 @@
 
 Use when writing screen-level rules — surfaces, titles, type, geometry, spacing, colour, elevation, states, motion, layout.
 
-Plugin: `designing-ui`
+Plugin: `ui-design`
 User-invocable: false
 Allowed tools: 
 
 ## Source
-Location: `plugins/designing-ui/skills/design-system-rules`
+Location: `plugins/ui-design/skills/design-system-rules`
 
 ## Capabilities
 
 See `SKILL.md` frontmatter `capabilities` block for inputs, outputs, preconditions, effects, and eval.
 
 ## References
-- [SKILL.md](plugins/designing-ui/skills/design-system-rules/SKILL.md)
+- [SKILL.md](plugins/ui-design/skills/design-system-rules/SKILL.md)

@@ -35,4 +35,4 @@ manager-entry asks for the budget and the user picks an execution mode:
 
 ## Where it sits
 
-The component-library agent is a leaf in the designing-ui plugin (`plugins/designing-ui/agents/component-library.md`). Its soul skill is `component-library-agent-soul`. manager-entry dispatches it; it never invokes itself and never dispatches another agent directly.
+The component-library agent is a leaf in the ui-design plugin (`plugins/ui-design/agents/component-library.md`). Its soul skill is `component-library-agent-soul`. manager-entry dispatches it; it never invokes itself and never dispatches another agent directly.

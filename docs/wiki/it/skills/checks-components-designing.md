@@ -6,23 +6,23 @@
 
 Use when enforcing CMP-01 to CMP-04 — build only from contracted components, no new variants, no restyling, labelled new parts only.
 
-Plugin: `designing-ui`
+Plugin: `ui-design`
 User-invocable: false
 Allowed tools: 
 
 ## Source
-Location: `plugins/designing-ui/skills/checks-components-designing`
+Location: `plugins/ui-design/skills/checks-components-designing`
 
 ## Capabilities
 
 See `SKILL.md` frontmatter `capabilities` block for inputs, outputs, preconditions, effects, and eval.
 
 ## References
-- [SKILL.md](../../../plugins/designing-ui/skills/checks-components-designing/SKILL.md)
+- [SKILL.md](../../../plugins/ui-design/skills/checks-components-designing/SKILL.md)
 
 ---
 
-## Plugin: `designing-ui`
+## Plugin: `ui-design`
 
 **24 skill(s):**
 
@@ -41,7 +41,7 @@ See `SKILL.md` frontmatter `capabilities` block for inputs, outputs, preconditio
 - [`prototype-reviewer-agent-soul`](skills/prototype-reviewer-agent-soul.md)
 - [`ui-copy-rules`](skills/ui-copy-rules.md)
 - [`reviewing-critique-ui`](skills/reviewing-critique-ui.md)
-- [`designing-ui`](skills/designing-ui.md)
+- [`ui-design`](skills/ui-design.md)
 - [`ui-design-builder-agent-soul`](skills/ui-design-builder-agent-soul.md)
 - [`template-building-ui`](skills/template-building-ui.md)
 - [`ui-design-reviewer-agent-soul`](skills/ui-design-reviewer-agent-soul.md)

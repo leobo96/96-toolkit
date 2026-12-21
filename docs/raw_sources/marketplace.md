@@ -24,7 +24,7 @@ Core business capabilities that can be orchestrated in use-cases.
 | `product-research` | 0.1.0 | 6 | Product research skills catalogue: idea to PRD, PRD to tracker work, tracker issues, PRODUCT.md context, product email practices, PLG, site UI refresh, PRD review. |
 | `qa` | 0.1.0 | 7 | Quality assurance skills catalogue: independent verification, test architecture, QA sign-off gate. |
 | `security` | 0.1.0 | 2 | Security verification skills catalogue: pre-launch sweep, sign-off gate. |
-| `designing-ui` | 0.1.0 | 18 | Repo UI design skills: reusable UI/UX and design-system capabilities for building and reviewing designs. |
+| `ui-design` | 0.1.0 | 18 | Repo UI design skills: reusable UI/UX and design-system capabilities for building and reviewing designs. |
 | `visual` | 0.6.0 | 8 | Visual design foundations shared by every surface: visual foundations, color rules, typography rules, web design rules, slide design rules, visual reviewer, DESIGN.md init. |
 
 ## Application Plugin (1)
@@ -51,6 +51,6 @@ Cross-repo adaptation plumbing.
 
 See individual plugin pages for skill details:
 
-- **Domain:** [copywriting](plugins/copywriting.md), [dev-ex](plugins/dev-ex.md), [documentation](plugins/documentation.md), [engineering](plugins/engineering.md), [management](plugins/management.md), [platform](plugins/platform.md), [product](plugins/product.md), [product-research](plugins/product-research.md), [qa](plugins/qa.md), [security](plugins/security.md), [designing-ui](plugins/designing-ui.md), [visual](plugins/visual.md)
+- **Domain:** [copywriting](plugins/copywriting.md), [dev-ex](plugins/dev-ex.md), [documentation](plugins/documentation.md), [engineering](plugins/engineering.md), [management](plugins/management.md), [platform](plugins/platform.md), [product](plugins/product.md), [product-research](plugins/product-research.md), [qa](plugins/qa.md), [security](plugins/security.md), [ui-design](plugins/ui-design.md), [visual](plugins/visual.md)
 - **Application:** [application](plugins/application.md)
 - **Infra:** [adapters](plugins/adapters.md), [administration](plugins/admin.md), [guard](plugins/guard.md), [ports](plugins/ports.md), [souls](plugins/souls.md)

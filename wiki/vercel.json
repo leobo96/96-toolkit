@@ -118,7 +118,7 @@
     },
     {
       "source": "/skills/spec-canvas",
-      "destination": "/en/plugins/designing-ui/skills/spec-canvas/",
+      "destination": "/en/plugins/ui-design/skills/spec-canvas/",
       "permanent": true
     },
     {
@@ -243,52 +243,52 @@
     },
     {
       "source": "/skills/agents-md-designing",
-      "destination": "/en/plugins/designing-ui/skills/agents-md-designing/",
+      "destination": "/en/plugins/ui-design/skills/agents-md-designing/",
       "permanent": true
     },
     {
       "source": "/skills/checks-components-designing",
-      "destination": "/en/plugins/designing-ui/skills/checks-components-designing/",
+      "destination": "/en/plugins/ui-design/skills/checks-components-designing/",
       "permanent": true
     },
     {
       "source": "/skills/components-designing",
-      "destination": "/en/plugins/designing-ui/skills/components-designing/",
+      "destination": "/en/plugins/ui-design/skills/components-designing/",
       "permanent": true
     },
     {
       "source": "/skills/contracts-designing",
-      "destination": "/en/plugins/designing-ui/skills/contracts-designing/",
+      "destination": "/en/plugins/ui-design/skills/contracts-designing/",
       "permanent": true
     },
     {
       "source": "/skills/decision-map-deciding",
-      "destination": "/en/plugins/designing-ui/skills/decision-map-deciding/",
+      "destination": "/en/plugins/ui-design/skills/decision-map-deciding/",
       "permanent": true
     },
     {
       "source": "/skills/harness-designing",
-      "destination": "/en/plugins/designing-ui/skills/harness-designing/",
+      "destination": "/en/plugins/ui-design/skills/harness-designing/",
       "permanent": true
     },
     {
       "source": "/skills/design-system-rules",
-      "destination": "/en/plugins/designing-ui/skills/design-system-rules/",
+      "destination": "/en/plugins/ui-design/skills/design-system-rules/",
       "permanent": true
     },
     {
       "source": "/skills/templates-designing",
-      "destination": "/en/plugins/designing-ui/skills/templates-designing/",
+      "destination": "/en/plugins/ui-design/skills/templates-designing/",
       "permanent": true
     },
     {
       "source": "/skills/tokens-designing",
-      "destination": "/en/plugins/designing-ui/skills/tokens-designing/",
+      "destination": "/en/plugins/ui-design/skills/tokens-designing/",
       "permanent": true
     },
     {
       "source": "/skills/triage-designing",
-      "destination": "/en/plugins/designing-ui/skills/triage-designing/",
+      "destination": "/en/plugins/ui-design/skills/triage-designing/",
       "permanent": true
     },
     {
@@ -458,7 +458,7 @@
     },
     {
       "source": "/skills/planning-prototype",
-      "destination": "/en/plugins/designing-ui/skills/planning-prototype/",
+      "destination": "/en/plugins/ui-design/skills/planning-prototype/",
       "permanent": true
     },
     {
@@ -623,27 +623,27 @@
     },
     {
       "source": "/skills/ui-copy-rules",
-      "destination": "/en/plugins/designing-ui/skills/ui-copy-rules/",
+      "destination": "/en/plugins/ui-design/skills/ui-copy-rules/",
       "permanent": true
     },
     {
       "source": "/skills/reviewing-critique-ui",
-      "destination": "/en/plugins/designing-ui/skills/reviewing-critique-ui/",
+      "destination": "/en/plugins/ui-design/skills/reviewing-critique-ui/",
       "permanent": true
     },
     {
-      "source": "/skills/designing-ui",
-      "destination": "/en/plugins/designing-ui/skills/designing-ui/",
+      "source": "/skills/ui-design",
+      "destination": "/en/plugins/ui-design/skills/ui-design/",
       "permanent": true
     },
     {
       "source": "/skills/ui-motion-rules",
-      "destination": "/en/plugins/designing-ui/skills/ui-motion-rules/",
+      "destination": "/en/plugins/ui-design/skills/ui-motion-rules/",
       "permanent": true
     },
     {
       "source": "/skills/designing-prototype",
-      "destination": "/en/plugins/designing-ui/skills/designing-prototype/",
+      "destination": "/en/plugins/ui-design/skills/designing-prototype/",
       "permanent": true
     },
     {
@@ -753,7 +753,7 @@
     },
     {
       "source": "/skills/designing-journey-flow",
-      "destination": "/en/plugins/designing-ui/skills/designing-journey-flow/",
+      "destination": "/en/plugins/ui-design/skills/designing-journey-flow/",
       "permanent": true
     },
     {
@@ -763,7 +763,7 @@
     },
     {
       "source": "/skills/ux-rules",
-      "destination": "/en/plugins/designing-ui/skills/ux-rules/",
+      "destination": "/en/plugins/ui-design/skills/ux-rules/",
       "permanent": true
     },
     {
@@ -1017,13 +1017,13 @@
       "permanent": true
     },
     {
-      "source": "/en/plugins/designing-ui",
-      "destination": "/en/plugins/designing-ui/",
+      "source": "/en/plugins/ui-design",
+      "destination": "/en/plugins/ui-design/",
       "permanent": true
     },
     {
-      "source": "/it/plugins/designing-ui",
-      "destination": "/it/plugins/designing-ui/",
+      "source": "/it/plugins/ui-design",
+      "destination": "/it/plugins/ui-design/",
       "permanent": true
     },
     {

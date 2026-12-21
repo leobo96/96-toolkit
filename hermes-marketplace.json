@@ -69,8 +69,8 @@
       "displayName": "96 Visual"
     },
     {
-      "name": "designing-ui",
-      "source": "./plugins/designing-ui",
+      "name": "ui-design",
+      "source": "./plugins/ui-design",
       "description": "Repo UI design skills: reusable UI/UX and design-system capabilities for building and reviewing designs \u2014 canvas specs, UI motion, prototypes, user journeys, UX rules, copy rules, design-system tokens, components, templates, contracts, rules, decision map, AGENTS.md, harness, CMP checks, triage.",
       "version": "1.0.0",
       "displayName": "96 UI Design"

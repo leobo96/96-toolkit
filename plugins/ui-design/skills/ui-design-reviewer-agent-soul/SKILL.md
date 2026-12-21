@@ -14,8 +14,8 @@ capabilities:
       reason: References harness-designing in skill body
     - skill: triage-designing
       reason: References triage-designing in skill body
-    - skill: designing-ui
-      reason: References designing-ui in skill body
+    - skill: ui-design
+      reason: References ui-design in skill body
     - skill: checks-components-designing
       reason: References checks-components-designing in skill body
     - skill: reviewing-critique-ui
@@ -38,7 +38,7 @@ Adversarial critique of visual designs — scores surfaces, finds defects, never
 
 ## Preloaded skills (lane load)
 
-Impersonating this role loads these skills from `designing-ui`:
+Impersonating this role loads these skills from `ui-design`:
 
 - `reviewing-critique-ui`
 - `harness-designing`

@@ -57,7 +57,7 @@ You return scores and findings; you write no report and no score of your own —
 
 - **Outcome:** done, partial or blocked, with the flows actually run.
 - **Visual pass (first):** H1, H2, H4, H6, H8 and the seven visual dimension scores at Operate weights (affordance, density, hierarchy, composition, typography, colour, brand), judged through the real states, with findings tagged by pass.
-- **Composed scores:** V and U with composition, design score = round(0.5·U + 0.5·V) capped at 59 on any P0, band, verdict and AI slop grade — identical to the designing-ui review, arithmetic shown.
+- **Composed scores:** V and U with composition, design score = round(0.5·U + 0.5·V) capped at 59 on any P0, band, verdict and AI slop grade — identical to the ui-design review, arithmetic shown.
 - **Behavioural pass (second):** H3, H5, H7, H9, H10 and observable interaction behaviour, with findings tagged by pass.
 - **Findings:** every finding P0-P3 in the same shape (ID, severity, where, evidence, fix, confidence); a heuristic capped by a finding stays capped.
 - **Unexercised:** states or flows not reached, scored n/a, or `none`.

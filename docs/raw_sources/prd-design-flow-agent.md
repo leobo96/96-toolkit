@@ -12,7 +12,7 @@
 
 A predictable design flow that takes a design brief, researches UI references on Mobbin and Refero, produces a single-page HTML decision artifact where the user picks among design options, then builds an HTML prototype from the recorded decisions — or pivots to building a base component library when the theme/design-system/component library is missing.
 
-Product research (user interviews → PRD) is a separate agent (`product-researcher` in `product-research`) and out of scope here. This agent owns UX research reference gathering only via `ux-researcher` in `designing-ui`.
+Product research (user interviews → PRD) is a separate agent (`product-researcher` in `product-research`) and out of scope here. This agent owns UX research reference gathering only via `ux-researcher` in `ui-design`.
 
 ---
 
@@ -56,7 +56,7 @@ No research or decision page is produced without visual direction.
 
 **Input:** a design brief (screen/feature to design, platform, pattern categories).
 
-**What happens:** manager-entry dispatches the `ux-researcher` agent (in `plugins/designing-ui/`) with the brief. That agent researches design repositories (Refero, Mobbin) through the `design-repository` port and returns a curated, tagged reference list:
+**What happens:** manager-entry dispatches the `ux-researcher` agent (in `plugins/ui-design/`) with the brief. That agent researches design repositories (Refero, Mobbin) through the `design-repository` port and returns a curated, tagged reference list:
 
 - Each entry = source (Mobbin/Refero), platform, pattern category, short summary, link/screenshot reference.
 - **Tags each entry by the design decision it informs** (e.g. navigation, layout, form pattern, component variant, color, typography).
@@ -65,7 +65,7 @@ No research or decision page is produced without visual direction.
 
 **Why curated + tagged (not raw):** keeps research and decision-making as separate phases. The research agent gathers; the design-flow agent (and user) decides. Tags make the list feed the decision page without presumptively picking winners.
 
-**Separation of concerns:** UX research reference (design repository patterns) lives in `ux-researcher` in the `designing-ui` plugin. Product research (user interviews → PRD → tracker) stays with `product-researcher` in `product-research`. They are different agents.
+**Separation of concerns:** UX research reference (design repository patterns) lives in `ux-researcher` in the `ui-design` plugin. Product research (user interviews → PRD → tracker) stays with `product-researcher` in `product-research`. They are different agents.
 
 ---
 
@@ -151,7 +151,7 @@ To be finalized against the registry. Likely:
 - [ ] In delegation mode, manager-entry dispatches and coordinates 1+ agents.
 - [ ] Prototype is HTML only, uses token names, scripted flows/states, throwaway.
 - [ ] Component-library pivot restarts UX research and builds a base component-library prototype.
-- [ ] `ux-researcher` (designing-ui) and `product-researcher` (product-research) are separate agents: design-inspiration gathering vs PRD/tracker work.
+- [ ] `ux-researcher` (ui-design) and `product-researcher` (product-research) are separate agents: design-inspiration gathering vs PRD/tracker work.
 
 ---
 

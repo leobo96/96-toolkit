@@ -103,3 +103,17 @@ plugins/qa/skills/test-architecture-rules/references/where-tests-run.md|spec-dri
 plugins/release/skills/backport/SKILL.md|releases-releasing
 plugins/release/skills/retarget-branch/SKILL.md|releases-releasing
 plugins/session/skills/decisions-consolidating/SKILL.md|plan-braining
+
+# ui-design skills reference visual plugin skills (pre-existing cross-references)
+plugins/ui-design/skills/design-system-rules/SKILL.md|model-designing
+plugins/ui-design/skills/ui-design/SKILL.md|model-designing
+plugins/ui-design/skills/ui-design/SKILL.md|visual
+plugins/ui-design/skills/tokens-designing/SKILL.md|model-designing
+plugins/ui-design/skills/harness-designing/SKILL.md|model-designing
+plugins/ui-design/skills/designing-prototype/SKILL.md|model-designing
+plugins/ui-design/skills/contracts-designing/SKILL.md|model-designing
+plugins/ui-design/skills/ui-motion-rules/SKILL.md|model-designing
+plugins/ui-design/skills/spec-canvas/SKILL.md|model-designing
+plugins/ui-design/skills/reviewing-critique-ui/SKILL.md|model-designing
+plugins/ui-design/skills/components-designing/SKILL.md|model-designing
+plugins/ui-design/skills/checks-components-designing/SKILL.md|model-designing

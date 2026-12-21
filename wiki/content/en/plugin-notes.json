@@ -44,7 +44,7 @@
   "triage": {
     "why": "The inbox triage slice: CI, error monitoring, support and the tracker inbox, one umbrella issue, every item investigated, then stop. Never implements."
   },
-  "designing-ui": {
+  "ui-design": {
     "why": "Repo UI design capabilities: design-system work, interaction flows, prototypes and their reviews, inside a product codebase."
   },
   "visual": {

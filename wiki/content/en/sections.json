@@ -9,15 +9,15 @@
     "qa": "sign-off",
     "security": "sign-off-securing",
     "session": "main",
-    "designing-ui": "designing-ui",
+    "ui-design": "ui-design",
     "visual": "foundations-rules"
   },
   "conceptPlugin": {
     "repo-vocabulary": "integrations",
     "designing-visual": "visual",
     "how-skills-work": "management",
-    "design-flow-agent": "designing-ui",
-    "component-library-agent": "designing-ui",
+    "design-flow-agent": "ui-design",
+    "component-library-agent": "ui-design",
     "visual-direction-agent": "visual"
   },
   "groups": [
@@ -51,7 +51,7 @@
       "id": "design",
       "title": "Design",
       "plugins": [
-        "designing-ui",
+        "ui-design",
         "visual"
       ]
     },

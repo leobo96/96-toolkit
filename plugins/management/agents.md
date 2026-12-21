@@ -22,13 +22,13 @@ Machine-readable index of all agents in the repository. Each agent is defined by
 | `librarian-reviewer` | documentation | librarian-reviewer-agent-soul | manager-entry | false | docs-governance, wiki-guidelines |
 | `visual-design-builder` | visual | visual-design-builder-agent-soul | manager-entry | false | designing-visual |
 | `visual-design-reviewer` | visual | visual-design-reviewer-agent-soul | manager-entry | false | reviewing-critique-visual |
-| `ui-design-builder` | designing-ui | ui-design-builder-agent-soul | manager-entry | false | agentic-manager-product-design-ui-prototype-design |
-| `ui-design-reviewer` | designing-ui | ui-design-reviewer-agent-soul | manager-entry | false | agentic-manager-product-design-reviewer-critique-review |
-| `prototype-builder` | designing-ui | prototype-builder-agent-soul | manager-entry | false | agentic-manager-product-design-ui-prototype-design |
-| `prototype-reviewer` | designing-ui | prototype-reviewer-agent-soul | manager-entry | false | agentic-manager-product-design-reviewer-critique-review |
-| `design-flow` | designing-ui | design-flow-agent-soul | manager-entry | false | designing-prototype, tokens-designing, components-designing, contracts-designing, harness-designing, ux-rules |
-| `component-library` | designing-ui | component-library-agent-soul | manager-entry | false | tokens-designing, components-designing, contracts-designing, harness-designing, designing-prototype, ux-rules |
-| `ux-researcher` | designing-ui | ux-researcher-agent-soul | manager-entry | false | design-repository-port, designing-prototype, ux-rules |
+| `ui-design-builder` | ui-design | ui-design-builder-agent-soul | manager-entry | false | agentic-manager-product-design-ui-prototype-design |
+| `ui-design-reviewer` | ui-design | ui-design-reviewer-agent-soul | manager-entry | false | agentic-manager-product-design-reviewer-critique-review |
+| `prototype-builder` | ui-design | prototype-builder-agent-soul | manager-entry | false | agentic-manager-product-design-ui-prototype-design |
+| `prototype-reviewer` | ui-design | prototype-reviewer-agent-soul | manager-entry | false | agentic-manager-product-design-reviewer-critique-review |
+| `design-flow` | ui-design | design-flow-agent-soul | manager-entry | false | designing-prototype, tokens-designing, components-designing, contracts-designing, harness-designing, ux-rules |
+| `component-library` | ui-design | component-library-agent-soul | manager-entry | false | tokens-designing, components-designing, contracts-designing, harness-designing, designing-prototype, ux-rules |
+| `ux-researcher` | ui-design | ux-researcher-agent-soul | manager-entry | false | design-repository-port, designing-prototype, ux-rules |
 | `visual-direction` | visual | visual-direction-agent-soul | manager-entry | false | designing-visual, foundations-rules, color-rules, typography-rules, model-designing, reviewing-critique-visual |
 
 ## Dispatch rules

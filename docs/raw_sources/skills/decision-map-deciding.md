@@ -2,16 +2,16 @@
 
 Use when building the decision map — contracts indexed by job ("Use | Instead"), regenerated from contracts, never hand-edited.
 
-Plugin: `designing-ui`
+Plugin: `ui-design`
 User-invocable: false
 Allowed tools: 
 
 ## Source
-Location: `plugins/designing-ui/skills/decision-map-deciding`
+Location: `plugins/ui-design/skills/decision-map-deciding`
 
 ## Capabilities
 
 See `SKILL.md` frontmatter `capabilities` block for inputs, outputs, preconditions, effects, and eval.
 
 ## References
-- [SKILL.md](plugins/designing-ui/skills/decision-map-deciding/SKILL.md)
+- [SKILL.md](plugins/ui-design/skills/decision-map-deciding/SKILL.md)

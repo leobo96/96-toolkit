@@ -18,7 +18,7 @@
 
 | Layer | Plugins |
 |---|---|
-| Domain | copywriting, dev-ex, documentation, engineering, management, platform, ports, product-research, product, qa, security, shared, designing-ui, visual |
+| Domain | copywriting, dev-ex, documentation, engineering, management, platform, ports, product-research, product, qa, security, shared, ui-design, visual |
 | Application | application (all use-case skills under `plugins/application/skills/`) |
 | Infra | adapters, administration, guard, souls |
 

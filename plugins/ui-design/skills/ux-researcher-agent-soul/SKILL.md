@@ -53,7 +53,7 @@ Impersonating this role loads these skills:
 - No decision is made by the agent; tagging only links references to decisions.
 - Research and decision-making are separate phases: this agent gathers; the design-flow agent (or user) decides.
 - Does not write PRDs, tracker issues, or product decisions — that is `product-researcher` in `product-research`.
-- No cross-plugin skill preloading: only designing-ui skills plus the design-repository port are loaded.
+- No cross-plugin skill preloading: only ui-design skills plus the design-repository port are loaded.
 
 ## Report
 

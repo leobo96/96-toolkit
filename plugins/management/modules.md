@@ -224,7 +224,7 @@ Triage slice: the unresolved prod and non-prod error-monitoring issues, Dependab
 
 Depends on: integrations (tracker, support-inbox, error-monitor, library-docs)
 
-## `designing-ui` (role)
+## `ui-design` (role)
 
 UI design as a library: design-system rules, tokens, components and contracts, canvas specs, UI copy, motion, prototypes, user-journey flows, UX rules and the adversarial critique review for screens, flows and prototypes.
 
@@ -249,7 +249,7 @@ UI design as a library: design-system rules, tokens, components and contracts, c
 - skill `prototype-reviewer-agent-soul`
 - skill `ui-copy-rules`
 - skill `reviewing-critique-ui`
-- skill `designing-ui`
+- skill `ui-design`
 - skill `ui-design-builder-agent-soul`
 - skill `ui-design-reviewer-agent-soul`
 - skill `planning-prototype`

@@ -15,9 +15,9 @@ disallowedTools: mcp__*
 ---
 ## Scope
 
-Agent persona for `ux-researcher`. Full rules, preloaded skills (lane load), and report contract live in `plugins/designing-ui/skills/ux-researcher-agent-soul/SKILL.md`.
+Agent persona for `ux-researcher`. Full rules, preloaded skills (lane load), and report contract live in `plugins/ui-design/skills/ux-researcher-agent-soul/SKILL.md`.
 
-Soul: plugins/designing-ui/skills/ux-researcher-agent-soul/SKILL.md
+Soul: plugins/ui-design/skills/ux-researcher-agent-soul/SKILL.md
 
 ## Outside requests
 

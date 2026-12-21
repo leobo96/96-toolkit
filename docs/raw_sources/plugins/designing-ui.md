@@ -1,8 +1,8 @@
-# designing-ui (1.0.0)
+# ui-design (1.0.0)
 
 Repo UI design skills: reusable UI/UX and design-system capabilities for building and reviewing designs.
 
-Source: `./plugins/designing-ui`
+Source: `./plugins/ui-design`
 
 ## Skills (24)
 
@@ -23,7 +23,7 @@ Source: `./plugins/designing-ui`
 - [`prototype-reviewer-agent-soul`](skills/prototype-reviewer-agent-soul/) — Use when reviewing prototype artifacts — usability scoring
 - [`ui-copy-rules`](skills/ui-copy-rules/) — Use when writing or reviewing user-facing copy, translation/glossary content, and Italian copy: voice, tone and language conventions.
 - [`reviewing-critique-ui`](skills/reviewing-critique-ui/) — Use when running adversarial design reviews and critiques — scores screens, flows and prototypes with an adversarial stance.
-- [`designing-ui`](skills/designing-ui/) — Common knowledge for UI design and design-system work — references every skill in the plugin: canvas spec, motion, prototypes, journeys, UX rules, copy, critique review, and design system (tokens, components, templates, contracts, rules, harness, CMP checks, triage).
+- [`ui-design`](skills/ui-design/) — Common knowledge for UI design and design-system work — references every skill in the plugin: canvas spec, motion, prototypes, journeys, UX rules, copy, critique review, and design system (tokens, components, templates, contracts, rules, harness, CMP checks, triage).
 - [`ui-design-builder-agent-soul`](skills/ui-design-builder-agent-soul/) — Use when designing UIs — visual design, canvas specs, motion, prototypes, journeys, UX, copy.
 - [`ui-design-reviewer-agent-soul`](skills/ui-design-reviewer-agent-soul/) — Use when reviewing UI designs — adversarial critique, scoring, design-system completeness.
 - [`ui-motion-rules`](skills/ui-motion-rules/) — Use when defining UI animation and motion — whether to animate, easing, duration, springs, press feedback, popovers, drawers, reduced motion.

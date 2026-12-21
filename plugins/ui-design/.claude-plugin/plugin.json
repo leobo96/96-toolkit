@@ -1,6 +1,6 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
-  "name": "designing-ui",
+  "name": "ui-design",
   "displayName": "96 UI Design",
   "version": "1.0.0",
   "description": "Repo UI design skills: reusable UI/UX and design-system capabilities for building and reviewing designs.",
