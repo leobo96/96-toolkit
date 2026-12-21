@@ -92,7 +92,7 @@
 
 +++
 
-+++ Rimandati
++++ Rimandate
 
 | Stato | Inbox | Original issue | Indagine | Linear issue |
 |---|---|---|---|---|
@@ -108,7 +108,7 @@
 
 +++
 ```
-**Sentry rows are never postponed:** a monitor issue (prod or non-prod, noise or log-only included) gets ⬜ with its outcome (propose-resolve, fix, quarantine), never ⏸️, so it stays in the Sentry table with its permalink. **Postponed rows live in their own collapsible section, `Rimandati`:** every row whose status is ⏸️ leaves its inbox table and goes to `Rimandati` (one table, one extra column `Inbox` naming the source; the other cells are copied unchanged, links included). The only ⏸️ rows that stay out of it are the ones in `Intercom, in attesa del fornitore`, which is its own section by ticket state. An inbox table therefore holds only ⬜, 🔄 and ✅ rows. A row moves in and out when its status changes (a postponed row picked up goes back to its inbox table). Headings count their own rows; `Rimandati` is left out when empty. **Self-check before the report:** a script over the saved description finds no ⏸️ row in any inbox table (outside the provider-pending section) and no ⬜/🔄/✅ row in `Rimandati`.
+**Every deferred row is ⏸️:** a row whose outcome is `defer` (from any inbox, Sentry included) gets ⏸️, with the reason in its `indagine` comment; a monitor row with outcome propose-resolve, fix or quarantine stays ⬜. **Deferred rows live in their own collapsible section, `Rimandate`:** every row whose status is ⏸️ leaves its inbox table and goes to `Rimandate` (one table, one extra column `Inbox` naming the source; the other cells are copied unchanged, links included). The only ⏸️ rows that stay out of it are the ones in `Intercom, in attesa del fornitore`, which is its own section by ticket state. An inbox table therefore holds only ⬜, 🔄 and ✅ rows. A row moves in and out when its status changes (a postponed row picked up goes back to its inbox table). Headings count their own rows; `Rimandate` is left out when empty. **Self-check before the report:** a script over the saved description finds no ⏸️ row in any inbox table (outside the provider-pending section) and no ⬜/🔄/✅ row in `Rimandate`.
 **Each inbox section is a collapsible block, closed by default:** `+++ <heading>` on its own line, a blank line, the table, a blank line, `+++` on its own line (Linear's collapsible syntax; the block is closed until opened). The TL;DR and the legend stay outside, open. Count rows in the heading when useful, e.g. `+++ Sentry (9)`. Link `#comment-` anchors still work inside a closed block.
 In the `Linear issue` column every key is a link to its issue, never a bare key (also for several keys in one cell).
 **Every source id is a link, in every table, comment and sub-issue:** an Intercom ticket or conversation is `[<id>](<https://app.intercom.com/a/apps/<workspace id>/conversations/<id>>)` (the workspace id is read from the adapter or an existing link, never guessed), a Sentry issue its permalink, a run or PR its URL. This holds for every id in an `Original issue` cell, also when one row lists several (`[A](…) e [B](…)`), in the Provider Pending and feature-request sections, and in the Intercom comment's lists. **Self-check before the final report:** read the saved description back and count the rows of every inbox table whose `Original issue` cell has no link to its source; the count must be 0 (a script over the rows, not a skim). A row with a bare id is fixed in the same run, never reported as done.
@@ -216,7 +216,7 @@ Rewrite description to final state (3-line tl;dr, six inbox tables and the `rima
 
 ## Status emojis and rows (moved from SKILL.md)
 
-Status emoji: ⬜ todo, 🔄 in progress, ✅ done, ⏸️ postponed. Every ⏸️ row goes to its own collapsible section `Rimandati` (extra column `Inbox`), out of its inbox table; only the provider-pending section keeps its own ⏸️ rows. A Linear inbox item that needs an answer is ✅ once the reply is given.
+Status emoji: ⬜ todo, 🔄 in progress, ✅ done, ⏸️ postponed. Every ⏸️ row goes to its own collapsible section `Rimandate` (extra column `Inbox`), out of its inbox table; only the provider-pending section keeps its own ⏸️ rows. A Linear inbox item that needs an answer is ✅ once the reply is given.
 
 ## Classes and outcomes
 
