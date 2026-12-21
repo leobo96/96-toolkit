@@ -6,12 +6,12 @@ reports_to: manager-entry
 can_spawn: false
 tools: Read, Grep, Glob, Write, Bash, Agent, AskUserQuestion, Skill, TodoWrite, WebFetch, WebSearch, Artifact, ArtifactData, ArtifactComments
 skills:
-  - visual-design
+  - designing-visual
   - foundations-rules
   - color-rules
   - typography-rules
-  - design-md-model
-  - visual-critique-review
+  - model-designing
+  - reviewing-critique-visual
 soul_skill: visual-direction-agent-soul
 disallowedTools: mcp__*
 ---

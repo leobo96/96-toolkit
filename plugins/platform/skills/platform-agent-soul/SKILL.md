@@ -10,30 +10,30 @@ capabilities:
       type: string
       description: Result of the skill execution
   preconditions:
-    - skill: git-flow-release
-      reason: References git-flow-release in skill body
+    - skill: releases-releasing
+      reason: References releases-releasing in skill body
     - skill: retarget-branch
       reason: References retarget-branch in skill body
-    - skill: sst-stage-ops
-      reason: References sst-stage-ops in skill body
+    - skill: sst-stage-operating
+      reason: References sst-stage-operating in skill body
     - skill: hotfix
       reason: References hotfix in skill body
     - skill: promote
       reason: References promote in skill body
     - skill: ship
       reason: References ship in skill body
-    - skill: persisted-schema-migration
-      reason: References persisted-schema-migration in skill body
+    - skill: migration-schema-persisting
+      reason: References migration-schema-persisting in skill body
     - skill: satellite-app-linking
       reason: References satellite-app-linking in skill body
-    - skill: merge-gate
-      reason: References merge-gate in skill body
+    - skill: merge-gating
+      reason: References merge-gating in skill body
     - skill: backport
       reason: References backport in skill body
-    - skill: pr-hygiene-gate
-      reason: References pr-hygiene-gate in skill body
-    - skill: preflight-checks
-      reason: References preflight-checks in skill body
+    - skill: pr-hygiene-gating
+      reason: References pr-hygiene-gating in skill body
+    - skill: checks-preflight
+      reason: References checks-preflight in skill body
   effects:
     - asks_user: false
       writes_outside: false
@@ -55,16 +55,16 @@ Release manager for prod deployments. Owns pipeline infrastructure and release t
 Impersonating this role loads these skills:
 
 - `ship` — Ship a feature PR end to end — open the PR, run local gates, squash-merge, clean up branch and worktree, back-port, open the draft promotion PR, document in the tracker.
-- `merge-gate` — One verdict per PR (AUTO-MERGE, HUMAN-REVIEW, STOP) before any merge; `ship` asks it first.
+- `merge-gating` — One verdict per PR (AUTO-MERGE, HUMAN-REVIEW, STOP) before any merge; `ship` asks it first.
 - `promote` — Open/update promotion draft PRs between long-lived branches (changelog by tracker issue), verify release deploys.
 - `hotfix` — Straight to the base branch from the repo's `Base branch`, draft PR, then back-port.
-- `git-flow-release` — Committing, branching, rebasing, force-pushing, worktrees, destructive git commands.
+- `releases-releasing` — Committing, branching, rebasing, force-pushing, worktrees, destructive git commands.
 - `backport` — Merge the base back into the integration branch after a squash, hotfix or release.
 - `retarget-branch` — Rebase conflicting PRs and move feature branches to another base.
-- `persisted-schema-migration` — Multi-PR migration with deploy-safe gates when a persisted row's stored shape changes.
-- `sst-stage-ops` — CloudFormation export removal, secret fixes, full stage wipes.
-- `preflight-checks` — Before a branch or hotfix: overlapping work, stale base, cloud account, ownership.
-- `pr-hygiene-gate` — Pre-PR gate and PR body lint, report only.
+- `migration-schema-persisting` — Multi-PR migration with deploy-safe gates when a persisted row's stored shape changes.
+- `sst-stage-operating` — CloudFormation export removal, secret fixes, full stage wipes.
+- `checks-preflight` — Before a branch or hotfix: overlapping work, stale base, cloud account, ownership.
+- `pr-hygiene-gating` — Pre-PR gate and PR body lint, report only.
 - `satellite-app-linking` — A new web app the main app sends users to: per-stage address, env, sign-in redirect, backend origin.
 
 ## Rules

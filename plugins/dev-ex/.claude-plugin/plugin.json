@@ -3,7 +3,7 @@
   "name": "dev-ex",
   "displayName": "96 DevEx",
   "version": "1.0.0",
-  "description": "DevEx skills: codebase health (monorepo, declutter), enforcement discovery, adding skills to the organisation, command-to-skill aliases, analytics tracking audits, session prompt audits and cut-text. A library — no agent; other roles load it when the codebase itself is the problem.",
+  "description": "DevEx skills: codebase health (monorepo, declutter), enforcement discovery, adding skills to the organisation, command-to-skill aliases, analytics tracking audits, session prompt audits and text-cutting. A library — no agent; other roles load it when the codebase itself is the problem.",
   "author": {
     "name": "Leonardo Bonaventura"
   },

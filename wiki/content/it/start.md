@@ -26,7 +26,7 @@ Il plugin `superpowers` è un compagno consigliato, non un requisito. Installalo
 claude plugin install superpowers@claude-plugins-official
 ```
 
-Con lui, routing, debugging e verifica invocano le sue skill. Senza, le skill che si sovrappongono hanno il proprio processo di fallback — debugging e coding spec-driven inclusi — quindi niente si ferma; il workflow è solo meno guidato.
+Con lui, routing-doing, debugging e verifica invocano le sue skill. Senza, le skill che si sovrappongono hanno il proprio processo di fallback — debugging e coding spec-driven inclusi — quindi niente si ferma; il workflow è solo meno guidato.
 
 ## Owner-only
 

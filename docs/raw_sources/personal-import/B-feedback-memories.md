@@ -84,7 +84,7 @@ NEW themes: `NEW:change-safety`, `NEW:safe-operations`, `NEW:dependencies`, `NEW
 | never_pipe_interactive_command | Never pipe a possibly-prompting command through tail/head; exit 0 can mean declined | GENERAL | NEW:safe-operations | **Redirect to a log file instead of piping a command that may prompt**; exit 0 can be a declined prompt. Diagnose hangs by CPU delta and cross-check the provider side. |
 | never_sst_synth_v2 | `sst synth` doesn't exist in v2; `sst build`/`diff` templates are an offline gate | PLANNIX-SPECIFIC | - | - (generalizable: synthesize templates offline to check export names/policies before spending a deploy; deploy only for service-side behavior) |
 | never_workers_2 | Never run Playwright with multiple workers locally | GENERAL | testing | **Run local Playwright with `--workers=1`**; CI may default higher. |
-| new_event_type_routing_gates | A new event type must be admitted at every hardcoded routing allowlist | GENERAL | aws-lambda-hono-sst | **Adding an event type: walk the delivery chain and confirm each hardcoded `detail.type` allowlist names it** (publisher, map/schema, per-stage rule, cross-bus forwarder, consumer switch). tsc sees none of them. |
+| new_event_type_routing_gates | A new event type must be admitted at every hardcoded routing-doing allowlist | GENERAL | aws-lambda-hono-sst | **Adding an event type: walk the delivery chain and confirm each hardcoded `detail.type` allowlist names it** (publisher, map/schema, per-stage rule, cross-bus forwarder, consumer switch). tsc sees none of them. |
 | next_head_vs_pagewithheader_placement | `<Head>` in the page export; page chrome in the presentational | GENERAL | nextjs | **Framework document concerns (`<Head>`, `useRouter`) stay in the page export**; layout chrome wraps all presentational states (loading and loaded) so the header doesn't flash in. |
 | no_auto_colorscheme_current | Never codemod typography/color overrides; inspect each site | GENERAL | react-components | **Don't codemod design-token overrides.** Bulk-replace only provably identical defaults; every site that needs an override or new preset is opened and inspected visually. |
 | no_background_full_builds | Never run full builds in the background | GENERAL | NEW:safe-operations | **Run builds in the foreground.** Backgrounded builds orphan workers; after any kill verify no worker children survive (`ps aux`). |
@@ -130,7 +130,7 @@ Against Leo's other config (worth resolving before porting):
 14. derived_form_schema_omit_trap: widening a command schema silently kills derived forms; grep `.shape.data.omit`.
 15. hidden_fields_need_footer_audit: hiding form fields means re-auditing the footer buttons in the same change.
 
-## Project/reference memories that are really working preferences (titles only; bodies not read, verify before porting)
+## Project/reference memories that are really working preferences-reading (titles only; bodies not read, verify before porting)
 - project_typography_presets_fg_default (tone/role rules per text use; PLANNIX tokens, may keep a general "decide tone by the ui-designer role table" rule)
 - project_roadmap_footer_submit_contract (submit-gating contract; pairs with the ux "submit never gated on validity" rule)
 - project_null_vs_required_number_read_class (read-schema null vs required class; may duplicate zod-schemas "read schemas are nullable")
@@ -138,5 +138,5 @@ Against Leo's other config (worth resolving before porting):
 - project_wealth_es_swap_is_writes_only (migration ordering: writes first, reads via composed view; could be a general migration-order rule)
 - project_radiogroup_dom_id_namespace (DOM id namespacing trap in forms)
 - project_web_storybook_import_nextjs_vite (Storybook import source; belongs in storybook-and-i18n if not already there)
-- project_workflow_dispatch_default_branch_trap, project_aws_sdk_bundling_trap, project_types_aws_lambda_ts2883 (tooling traps; trap lists, not preferences)
+- project_workflow_dispatch_default_branch_trap, project_aws_sdk_bundling_trap, project_types_aws_lambda_ts2883 (tooling traps; trap lists, not preferences-reading)
 - reference_portfolio_read_port_layer_ownership (layer ownership of read ports; check against ddd-fcis)

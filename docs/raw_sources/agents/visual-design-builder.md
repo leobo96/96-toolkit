@@ -1,6 +1,6 @@
 # visual-design-builder
 
-Visual-design builder: produces visual designs — surfaces, color, typography, layout and hierarchy — from a brief. Verifies the design system is initialized before designing; closes gaps in DESIGN.md, tokens, components, contracts and rules when missing. Outputs visual-design documents, never production code.
+Visual-design builder: produces visual designs — surfaces, color, typography, layout and hierarchy — from a brief. Verifies the design system is initialized before designing; closes gaps in DESIGN.md, tokens, components, contracts and rules when missing. Outputs designing-visual documents, never production code.
 
 Plugin: `souls`
 Model: inherit

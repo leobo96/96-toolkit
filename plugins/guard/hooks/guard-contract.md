@@ -27,5 +27,5 @@ Each guard reads one JSON object on stdin. Parsing is isolated in `lib.sh`: `leo
 | `guard-lockfiles.sh` | PreToolUse | Edit, Write | `tool_input.file_path` | ask before lockfile or migration edits |
 | `guard-new-suppression.sh` | PostToolUse | Write, Edit | `tool_input.file_path` | context: warn on a new lint, type or test suppression |
 | `report-push-sha.sh` | PostToolUse | Bash | `tool_input.command`, `cwd`, `tool_response` | context: report the pushed SHA |
-| `session-preferences.sh` | SessionStart | none | none | context: the owner's personal preferences from `preferences` |
+| `session-preferences.sh` | SessionStart | none | none | context: the owner's personal preferences-reading from `preferences-reading` |
 | `require-ask-user-question.sh` | Stop | none | `stop_hook_active`, `transcript_path` | block once when the turn ends on a prose question; Claude Code transcript format only |

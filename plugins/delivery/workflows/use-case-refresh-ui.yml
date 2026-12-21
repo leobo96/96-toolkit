@@ -2,7 +2,7 @@ name: use-case-refresh-ui
 kind: workflow
 description: "UI refresh, redesign pass or visual polish of a surface."
 depends_on:
-  - skill: ui-critique-review
+  - skill: reviewing-critique-ui
     reason: "Scores current surface before refresh"
   - skill: react-component-rules
     reason: "Implements React component changes"
@@ -17,7 +17,7 @@ steps:
       - improvement_areas
     depends_on: []
   - id: refresh-design
-    skill: ui-critique-review
+    skill: reviewing-critique-ui
     inputs:
       surface_path: "{{ inputs.surface_path }}"
       current_state: "{{ steps.assess-ui.outputs.current_state }}"

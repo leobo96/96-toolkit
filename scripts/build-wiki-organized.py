@@ -146,7 +146,7 @@ PAGE_MAP = [
     ("ORGANOGRAM_TARGET_STATE.md", "concepts/org-model.md", "Organigram — target state", []),
     ("layout.md", "concepts/policy-and-mechanism.md", "Policy and mechanism", []),
     ("enforcement.md", "concepts/policy-and-mechanism.md", "Rule to enforcer map", ["dev-ex"]),
-    ("visual-design.md", "concepts/visual-design.md", "Visual design", ["visual"]),
+    ("designing-visual.md", "concepts/designing-visual.md", "Visual design", ["visual"]),
     ("skills.md", "concepts/skills.md", "Skills", []),
     ("skills-by-intent.md", "concepts/skills-by-intent.md", "Skills by intent", []),
     ("harness-mapping.md", "concepts/repo-vocabulary.md", "Repo vocabulary", ["dev-ex"]),
@@ -158,7 +158,7 @@ PAGE_MAP = [
     ("plugin-reorganization-plan.md", "domains/product-ops.md", "Plugin reorganization plan", ["product-research"]),
     ("REORGANIZATION_PROPOSAL.md", "domains/product-ops.md", "Reorganization proposal", ["product-research"]),
     ("role-mismatch-audit-plan.md", "domains/quality-and-security.md", "Quality & security", ["qa", "security"]),
-    ("communication.md", "domains/tech-lead-and-routing.md", "Tech lead & routing", ["management"]),
+    ("communication.md", "domains/tech-lead-and-routing.md", "Tech lead & routing-doing", ["management"]),
     
     # Infrastructure
     ("adapters.md", "infrastructure/guard-hooks.md", "Guard hooks", ["guard"]),
@@ -181,7 +181,7 @@ PAGE_MAP = [
     ("plugins/qa.md", "plugins/qa.md", "qa", ["qa"]),
     ("plugins/security.md", "plugins/security.md", "security", ["security"]),
     ("plugins/session.md", "plugins/session.md", "session", ["session"]),
-    ("plugins/ui-design.md", "plugins/ui-design.md", "ui-design", ["ui-design"]),
+    ("plugins/designing-ui.md", "plugins/designing-ui.md", "designing-ui", ["designing-ui"]),
     ("plugins/visual.md", "plugins/visual.md", "visual", ["visual"]),
     ("plugins/integrations.md", "plugins/integrations.md", "integrations", ["integrations"]),
     ("plugins/guard.md", "plugins/guard.md", "guard", ["guard"]),
@@ -284,7 +284,7 @@ The wiki is curated from `docs/raw_sources/` and from the skills and agents of t
 
 | Layer | Plugins | Purpose |
 |---|---|---|
-| Domain | `copywriting`, `delivery`, `dev-ex`, `documentation`, `engineering`, `management`, `platform`, `integrations`, `product-research`, `qa`, `release`, `security`, `session`, `triage`, `ui-design`, `visual` | Core orchestratable skills — atomic capabilities that use cases compose |
+| Domain | `copywriting`, `delivery`, `dev-ex`, `documentation`, `engineering`, `management`, `platform`, `integrations`, `product-research`, `qa`, `release`, `security`, `session`, `triage`, `designing-ui`, `visual` | Core orchestratable skills — atomic capabilities that use cases compose |
 | Infra | `guard` | Cross-repo adaptation plumbing — hooks and lint rules |
 
 ## Concepts
@@ -293,7 +293,7 @@ The wiki is curated from `docs/raw_sources/` and from the skills and agents of t
 - [Org model](concepts/org-model.md)
 - [Policy and mechanism](concepts/policy-and-mechanism.md)
 - [Repo vocabulary](concepts/repo-vocabulary.md)
-- [Visual design](concepts/visual-design.md)
+- [Visual design](concepts/designing-visual.md)
 - [Skills](concepts/skills.md)
 - [Skills by intent](concepts/skills-by-intent.md)
 
@@ -305,7 +305,7 @@ The wiki is curated from `docs/raw_sources/` and from the skills and agents of t
 - [Product ops](domains/product-ops.md)
 - [Product team](domains/product-team.md)
 - [Quality & security](domains/quality-and-security.md)
-- [Tech lead & routing](domains/tech-lead-and-routing.md)
+- [Tech lead & routing-doing](domains/tech-lead-and-routing.md)
 
 ## Infrastructure
 

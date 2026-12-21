@@ -14,6 +14,6 @@ sed -i "" 's/use-case-triage-inbox/run-triage-inbox/g' plugins/admin-tools/skill
 sed -i "" 's/use-case-nonprod-error-triage/run-nonprod-error-triage/g' plugins/admin-tools/skills/triage-sentry-nonprod/SKILL.md
 
 # Update plan-my-cycle
-sed -i "" 's/use-case-plan-my-cycle/run-plan-my-cycle/g' plugins/product-research/commands/plan-my-cycle/SKILL.md
+sed -i "" 's/use-case-plan-my-cycle/cycle-planning/g' plugins/product-research/commands/plan-my-cycle/SKILL.md
 
 echo "Done"

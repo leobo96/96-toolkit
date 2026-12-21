@@ -83,8 +83,8 @@ install command. Search is client-side over the generated index
 (19 plugins + 129 skills + 18 agents + 4 concepts), shortcut `/`, in the
 header of every page. `domains/` and `infrastructure/` are merged per the
 IA (guard hooks on the guard page, setup as Start, lint as an appendix of
-Policy and mechanism, routing on the management page; the superseded and
-internal pages are out). Concepts are the 4 living ones; routing is not a
+Policy and mechanism, routing-doing on the management page; the superseded and
+internal pages are out). Concepts are the 4 living ones; routing-doing is not a
 fifth concept by default.
 
 English is canonical and the default (`/` → `/en/`). Italian covers the
@@ -125,4 +125,4 @@ root directory = `wiki/`), no account or project exists yet.
 3. Paid pieces: none promised or marked (decision A, 2026-12-17).
 4. `admin`: visible in the index, owner-only, no install command.
 5. Plugin numbering: stable alphabetical by id.
-6. Concepts: 4, routing excluded (explained on the management page).
+6. Concepts: 4, routing-doing excluded (explained on the management page).

@@ -76,9 +76,9 @@ OXLINT = {
 }
 # hook script -> (source skill or "core", key phrase)
 HOOKS = {
-    'guard-git-footguns.sh': ('git-flow-release', 'git add -A'),
-    'guard-force-push.sh': ('git-flow-release', 'Never force-push a shared long-lived branch'),
-    'merge-ci-gate.sh': ('git-flow-release', 'Wait for CI to finish before merging'),
+    'guard-git-footguns.sh': ('releases-releasing', 'git add -A'),
+    'guard-force-push.sh': ('releases-releasing', 'Never force-push a shared long-lived branch'),
+    'merge-ci-gate.sh': ('releases-releasing', 'Wait for CI to finish before merging'),
     'require-ask-user-question.sh': ('agent-behavior-rules', 'ask-user'),
 }
 # not stated in any skill on purpose; shown as lint-only or hook-only

@@ -4,7 +4,7 @@
 
 **Symptom.** A plugin you installed before the rename is missing, or `...@96-toolkit` cannot find the plugin you expect.
 
-**Cause.** Existing installs do not migrate across the marketplace rename. The marketplace was `leo-agent-plugins`; it is now `96-toolkit`.
+**Cause.** Existing installs do not migrate across the marketplace rename. The marketplace was `96-toolkit`; it is now `96-toolkit`.
 
 **Fix.** Remove the old marketplace, add this repo again, and reinstall the plugins you use.
 
@@ -40,6 +40,6 @@ Source: Concept: How skills work; CHANGELOG.md (commands moved)
 **Fix.**
 
 - Run the settings installer so `env.CLAUDE_CODE_ARTIFACT` is `"1"` for new sessions: `setup.py apply --global-settings` or `install-settings.py`.
-- Or accept the fallback: [artifact-port](/plugins/integrations/skills/artifact-port/) writes the page through [artifact-local](/plugins/integrations/skills/artifact-local/) and reports the absolute path.
+- Or accept the fallback: [artifact-port](/plugins/integrations/skills/artifact-port/) writes the page through [artifact-local-serving](/plugins/integrations/skills/artifact-local-serving/) and reports the absolute path.
 
 Source: CHANGELOG.md (setup turns on the artifact tools; artifact port with a hosted and a local adapter)

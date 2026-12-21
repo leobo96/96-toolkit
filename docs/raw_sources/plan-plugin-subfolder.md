@@ -32,11 +32,11 @@ About 1 hour per sub-PR; items 1 to 3 are tier S/M, item 4 depends on what the g
 
 **7 skill(s):**
 
-- [`git-flow-release`](skills/git-flow-release/)
-- [`merge-gate`](skills/merge-gate/)
-- [`persisted-schema-migration`](skills/persisted-schema-migration/)
-- [`pr-hygiene-gate`](skills/pr-hygiene-gate/)
-- [`preflight-checks`](skills/preflight-checks/)
+- [`releases-releasing`](skills/releases-releasing/)
+- [`merge-gating`](skills/merge-gating/)
+- [`migration-schema-persisting`](skills/migration-schema-persisting/)
+- [`pr-hygiene-gating`](skills/pr-hygiene-gating/)
+- [`checks-preflight`](skills/checks-preflight/)
 - [`satellite-app-linking`](skills/satellite-app-linking/)
-- [`sst-stage-ops`](skills/sst-stage-ops/)
+- [`sst-stage-operating`](skills/sst-stage-operating/)
 

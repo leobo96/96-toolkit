@@ -28,7 +28,7 @@ See `SKILL.md` frontmatter `capabilities` block for inputs, outputs, preconditio
 **5 skill(s):**
 
 - [`assign-issue`](skills/assign-issue.md)
-- [`composition-root`](skills/composition-root.md)
-- [`impersonate-role`](skills/impersonate-role.md)
+- [`roots-composing`](skills/roots-composing.md)
+- [`role-impersonating`](skills/role-impersonating.md)
 - [`manager-entry-agent-soul`](skills/manager-entry-agent-soul.md)
-- [`routing`](skills/routing.md)
+- [`routing-doing`](skills/routing-doing.md)

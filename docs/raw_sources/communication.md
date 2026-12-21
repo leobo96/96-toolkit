@@ -78,7 +78,7 @@ sequenceDiagram
     Q-->>M: PASS
     M->>S: brief: security sign-off (it touches auth)
     S-->>M: PASS
-    M->>P: brief: ship. Quality gate is sign-off, security gate is security-sign-off
+    M->>P: brief: ship. Quality gate is sign-off, security gate is sign-off-securing
     P-->>M: merged, promotion PR opened
     M-->>U: outcome first, then what changed
 ```
@@ -122,7 +122,7 @@ Every worker's own `<plugin>-dependencies` skill states what happens when someth
 
 - [`agent-behavior-rules`](skills/agent-behavior-rules/)
 - [`assign-issue`](skills/assign-issue/)
-- [`composition-root`](skills/composition-root/)
-- [`impersonate-role`](skills/impersonate-role/)
-- [`routing`](skills/routing/)
+- [`roots-composing`](skills/roots-composing/)
+- [`role-impersonating`](skills/role-impersonating/)
+- [`routing-doing`](skills/routing-doing/)
 

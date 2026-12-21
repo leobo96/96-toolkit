@@ -31,7 +31,7 @@
 - FE-010, FE-043, FE-055: UI/i18n/table scope, outside the skills I own for this pass (storybook-and-i18n, react-components SKILL).
 - FE-233, FE-253: surgical-change/confirm-first rules belong to engineering-principles / agent-working-style (other agents).
 - FE-236: low value carve-out, would bloat typescript-core past budget.
-- FE-250, FE-251: composition-root rationale; low frequency, needs ddd-fcis di file budget (di-and-module-interfaces.md already 6.7KB).
+- FE-250, FE-251: roots-composing rationale; low frequency, needs ddd-fcis di file budget (di-and-module-interfaces.md already 6.7KB).
 - FE-319: plugin-maintenance fact for README/bootstrap, not my files.
 - BE-004, 018, 030, 036, 042, 047, 052, 054, 060, 075, 083, 118, 120, 196: low value or source conflict (BE-042/083/196 are open questions in backend.md).
 - BE-191..222 (prototype fake-backend cluster), BE-205, BE-207, BE-209, BE-234, BE-236, BE-246, BE-249: not in this pass's job list.

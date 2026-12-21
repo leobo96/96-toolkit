@@ -28,4 +28,4 @@ See `SKILL.md` frontmatter `capabilities` block for inputs, outputs, preconditio
 
 - [`security-agent-soul`](skills/security-agent-soul.md)
 - [`security-pre-launch-sweep`](skills/security-pre-launch-sweep.md)
-- [`security-sign-off`](skills/security-sign-off.md)
+- [`sign-off-securing`](skills/sign-off-securing.md)

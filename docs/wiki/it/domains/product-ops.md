@@ -44,14 +44,14 @@ Deleted or emptied: `orchestrator-review`, `orchestrator-plan` (replaced by `ctp
 |---|---|
 | product-idea-to-prd | product-ux-research-idea-to-prd |
 | use-case-prd-to-tracker-work | product-ux-research-prd-to-tracker-work |
-| create-tracker-issue | product-ux-research-create-tracker-issue |
+| issue-tracker-creating | product-ux-research-create-tracker-issue |
 | design-canvas-spec | agentic-manager-product-design-canvas-spec |
 | ui-motion-rules | agentic-manager-product-design-ui-motion-rules |
-| ui-prototype-design | agentic-manager-product-design-ui-prototype-design |
-| user-journey-flow-design | agentic-manager-product-design-user-journey-flow-design |
+| designing-prototype | agentic-manager-product-design-ui-prototype-design |
+| designing-journey-flow | agentic-manager-product-design-user-journey-flow-design |
 | ux-rules | agentic-manager-product-design-ux-rules |
 | design-critique-review | agentic-manager-product-design-reviewer-critique-review |
-| coder-spec-driven | coder-spec-driven |
+| spec-driven-coding | spec-driven-coding |
 | ddd-cqrs-backend | ddd-cqrs-backend |
 | serverless-backend | serverless-backend |
 | frontend-api-layer | frontend-api-layer |
@@ -59,32 +59,32 @@ Deleted or emptied: `orchestrator-review`, `orchestrator-plan` (replaced by `ctp
 | app-routing-rules | app-routing-rules |
 | typescript-rules | typescript-rules |
 | zod-schema-rules | zod-schema-rules |
-| coding-principles | coding-principles |
+| principles-coding | principles-coding |
 | scaffold-backend-module | product-eng-scaffold-backend-module |
 | extract-components | extract-components |
 | satellite-app-handoff | satellite-app-linking |
 | ci-failure-fixing | ci-failure-fixing |
-| preflight-checks | preflight-checks |
-| pr-hygiene-gate | pr-hygiene-gate |
-| convention-audit | reviewer-convention-audit |
-| frontend-load-speed | reviewer-frontend-load-speed |
-| debug-bug-fix-verification | debug-bug-fix-verification |
+| checks-preflight | checks-preflight |
+| pr-hygiene-gating | pr-hygiene-gating |
+| convention-audit | convention-auditing |
+| frontend-load-speed | load-speed-reviewing |
+| verification-bug-fixing | verification-bug-fixing |
 | test-architecture-rules | test-architecture-rules |
-| test-suite-audit | test-suite-audit |
+| auditing-test-suite | auditing-test-suite |
 | ship | ship |
 | promote | promote |
-| git-flow-release | git-flow-release |
+| releases-releasing | releases-releasing |
 | backport | backport |
 | retarget-branch | retarget-branch |
-| persisted-schema-migration | persisted-schema-migration |
-| sst-stage-ops | sst-stage-ops |
-| add-rule | add-skills-to-organization |
-| find-enforcement-opportunities | find-enforcement-opportunities |
-| add-skills-to-organization | add-skills-to-organization |
-| session-prompt-audit | session-prompt-audit |
+| migration-schema-persisting | migration-schema-persisting |
+| sst-stage-operating | sst-stage-operating |
+| add-rule | skills-organization-adding |
+| enforcement-opportunities-finding | enforcement-opportunities-finding |
+| skills-organization-adding | skills-organization-adding |
+| prompt-auditing | prompt-auditing |
 | monorepo-health-check | monorepo-health-check |
 | declutter-cleanup | declutter-cleanup |
-| analytics-tracking-audit | analytics-tracking-audit |
+| analytics-tracking-auditing | analytics-tracking-auditing |
 | hotfix | hotfix |
 | use-case-prod-error-triage | use-case-prod-error-triage |
 | use-case-nonprod-error-triage | use-case-nonprod-error-triage |
@@ -98,7 +98,7 @@ Deleted or emptied: `orchestrator-review`, `orchestrator-plan` (replaced by `ctp
 | engineer-roles | constitution-engineer-roles |
 | superpowers-stand-ins | constitution-superpowers-stand-ins |
 
-`command-to-skill-alias` stays in `dev-ex` (not renamed).
+`command-skill-aliasing` stays in `dev-ex` (not renamed).
 
 ## What to touch per skill rename
 
@@ -170,18 +170,18 @@ Role: commands. Lives at `plugins/admin-commands/commands/`
 
 | SKILL.md name | Folder name | What it does |
 |--------------|-------------|--------------|
-| `add-skills-to-organization` | `add-skills-to-organization` | Add a coding rule as one bullet to a skill; dry-run, edit plugin + repo copy, never commits. |
+| `skills-organization-adding` | `skills-organization-adding` | Add a coding rule as one bullet to a skill; dry-run, edit plugin + repo copy, never commits. |
 | `backport` | `backport` | Back-port base branch into integration branch (real merge commit, temp worktree). |
 | `curate-wiki` | `curate-wiki` | Curate LLM wiki from raw sources; propose changes for human approval, never auto-write. |
-| `find-enforcement-opportunities` | `find-enforcement-opportunities` | Find skill rules a Grit lint rule or hook could enforce; report-only, writes nothing. |
+| `enforcement-opportunities-finding` | `enforcement-opportunities-finding` | Find skill rules a Grit lint rule or hook could enforce; report-only, writes nothing. |
 | `handoff` | `handoff` | Write handoff note for human teammate taking over work; TL;DR, done, risks, open items, verify, gotchas. |
 | `hotfix` | `hotfix` | Hotfix straight to base branch; branch from base, open draft PR, back-port. |
 | `product-eng-scaffold-backend-module` | `product-eng-scaffold-backend-module` | Scaffold new backend module (gen:module) or event-sourced subdomain (gen:es-module). |
-| `pr-hygiene-gate` | `pr-hygiene-gate` | Pre-PR hygiene gate: typecheck, lint, dead-code, git state, reviewer pass, PR body checks; report-only. |
+| `pr-hygiene-gating` | `pr-hygiene-gating` | Pre-PR hygiene gate: typecheck, lint, dead-code, git state, reviewer pass, PR body checks; report-only. |
 | `branch-promotion-pr` | `branch-promotion-pr` | Open promotion draft PR between long-lived branches; changelog by tracker issue; verify release deploy. |
 | `ship-feature-pr-feature-pr` | `ship-feature-pr-feature-pr` | Ship feature PR end to end: open PR, local gates, squash-merge, cleanup, back-port, promotion PR, tracker docs. |
-| `sst-stage-ops` | `sst-stage-ops` | SST ops: remove CloudFormation export, fix missing/unbound secret, wipe SST stage. |
-|| `whats-next` | `whats-next` | Report what's next: open PRs, runs, worktrees, rank at most 5 next actions, or print progress bar. |
+| `sst-stage-operating` | `sst-stage-operating` | SST ops: remove CloudFormation export, fix missing/unbound secret, wipe SST stage. |
+|| `next-optimizing` | `next-optimizing` | Report what's next: open PRs, runs, worktrees, rank at most 5 next actions, or print progress bar. |
 
 ---
 
@@ -195,8 +195,8 @@ Role: coder. Lives at `plugins/coder-skills/skills/`
 |--------------|-------------|--------------|
 | `serverless-backend` | `serverless-backend` | AWS Lambda entry points, SST stacks/env, Hono routes, DynamoDB repos. Backend glue rules. |
 | `ddd-cqrs-backend` | `ddd-cqrs-backend` | DDD/CQRS/FCIS backend: module boundaries, aggregates, repos, DI, command/query handlers, engines. |
-| `debug-bug-fix-verification` | `debug-bug-fix-verification` | Find root cause of bugs/failing tests, prove fix before claiming done. Falls back to systematic debugging. |
-| `persisted-schema-migration` | `persisted-schema-migration` | Change persisted row shape, multi-PR safe deploy with heal/classify/close-out steps. |
+| `verification-bug-fixing` | `verification-bug-fixing` | Find root cause of bugs/failing tests, prove fix before claiming done. Falls back to systematic debugging. |
+| `migration-schema-persisting` | `migration-schema-persisting` | Change persisted row shape, multi-PR safe deploy with heal/classify/close-out steps. |
 
 ### Frontend coding
 
@@ -217,11 +217,11 @@ Role: coder. Lives at `plugins/coder-skills/skills/`
 | `extract-components` | `extract-components` | Extract reusable components/ui-designer tokens from app; setup new library or audit existing. |
 | `product-ux-research-create-tracker-issue` | `product-ux-research-create-tracker-issue` | Author tracker issue in two parts (engineer + agent context); Linear MCP support. |
 | `start-dev-servers` | `start-dev-servers` | Start dev servers and Storybook for a worktree; env files, preflight, port management. |
-| `coding-principles` | `coding-principles` | OOP, architecture, simplicity, surgical-change rules. Design classes/layers, abstraction decisions. |
-| `git-flow-release` | `git-flow-release` | Git branching, rebasing, force-push, PRs, releases, worktrees, consent for shared branches. |
+| `principles-coding` | `principles-coding` | OOP, architecture, simplicity, surgical-change rules. Design classes/layers, abstraction decisions. |
+| `releases-releasing` | `releases-releasing` | Git branching, rebasing, force-push, PRs, releases, worktrees, consent for shared branches. |
 | `preflight-checks-checks` | `preflight-checks-checks` | Report-only checks before tickets/hotfixes: overlap, base freshness, cloud account, ownership, tracker. |
 | `retarget-branch` | `retarget-branch` | Rebase PR with other PRs stacked on it; retarget branch to another base; safe order, recovery. |
-|| `shared-superpowers-stand-ins` | `shared-superpowers-stand-ins` | Stand-ins when superpowers skills absent: brainstorm, plans, implement, review, receive review, finish, write skills. |
+|| `shared-superpowers-stand-ins` | `shared-superpowers-stand-ins` | Stand-ins when superpowers skills absent: plan-braining, plans, implement, review, receive review, finish, write skills. |
 | `use-case-write-support-articles` | `use-case-write-support-articles` | Write support-center articles for AI inbox deflection; evidence-based, one use case per article. |
 | `write-team-messages` | `write-team-messages` | Draft team channel messages and email copy; no intro line, thread title format, no closing pleasantry. |
 | `zod-schema-rules` | `zod-schema-rules` | Zod schema conventions: Base/Read pair, optional vs nullable, Required/Clearable/Stated split, command derivation. |
@@ -249,14 +249,14 @@ Role: reviewer. Lives at `plugins/reviewer-skills/skills/`
 
 | SKILL.md name | Folder name | What it does |
 |--------------|-------------|--------------|
-| `reviewer-convention-audit` | `reviewer-convention-audit` | Audit git diff against committed conventions; report violations as file:line with suggested fix. |
+| `convention-auditing` | `convention-auditing` | Audit git diff against committed conventions; report violations as file:line with suggested fix. |
 | `declutter-cleanup` | `declutter-cleanup` | Repo hygiene: branches/worktrees, dead code/deps, stale comments, Claude setup + memory. |
 | `ci-failure-fixing` | `ci-failure-fixing` | Diagnose and fix red CI in parallel; root-cause every failure, fix only new failures, verify on CI only. |
-| `reviewer-frontend-load-speed` | `reviewer-frontend-load-speed` | Frontend perceived speed: loading states, prefetching, optimistic updates, server data flow. |
+| `load-speed-reviewing` | `load-speed-reviewing` | Frontend perceived speed: loading states, prefetching, optimistic updates, server data flow. |
 | `monorepo-health-check` | `monorepo-health-check` | Monorepo health: typechecking, dependency resolution, lockfile conflicts, workspace exports, Biome/Grit cost. |
-| `test-suite-audit` | `test-suite-audit` | Audit test suite: strategy, CI speed, flaky tests, import-time slowness, UI/e2e corpus scoring. |
+| `auditing-test-suite` | `auditing-test-suite` | Audit test suite: strategy, CI speed, flaky tests, import-time slowness, UI/e2e corpus scoring. |
 | `test-architecture-rules` | `test-architecture-rules` | Write/review tests: layer rules (static→unit→UI), e2e run policy, result-over-interaction, mocks/seams. |
-| `analytics-tracking-audit` | `analytics-tracking-audit` | Product analytics tracking: plan (questions→events), implement (fire through hook), audit (scorecard 0-10). |
+| `analytics-tracking-auditing` | `analytics-tracking-auditing` | Product analytics tracking: plan (questions→events), implement (fire through hook), audit (scorecard 0-10). |
 
 ---
 
@@ -271,7 +271,7 @@ Role: orchestrator. Lives at `plugins/orchestrator-skills/skills/`
 | `orchestrator-playbook-steps-steps` | `orchestrator-playbook-steps-steps` | Long steps the orchestrator agent points to: tier L, e2e, CI, git, agent budget, review, tiers, plan-route-brief. |
 | `orchestrator-sync-personal-personal` | `orchestrator-sync-personal-personal` | Layer personal orchestrator on a repo's orchestrator; find conflicts, ask resolution, save answers. |
 | `dev-ex-skill-policy-exec-refactor` | `dev-ex-skill-policy-exec-refactor` | Refactor skills into policy/exec pattern: SKILL.md = policy, references/scripts = mechanics. Corpus audit, script extraction plan, refactor execution. |
-| `coder-spec-driven` | `coder-spec-driven` | Spec-driven development process for coder agents: brief, research, scope, red-first, verification, git, report. |
+| `spec-driven-coding` | `spec-driven-coding` | Spec-driven development process for coder agents: brief, research, scope, red-first, verification, git, report. |
 
 ---
 
@@ -308,13 +308,13 @@ Role: maintainer. Lives at `plugins/maintainer-skills/skills/`
 
 **12 skill(s):**
 
-- [`create-tracker-issue`](skills/create-tracker-issue.md)
-- [`email-practices`](skills/email-practices.md)
+- [`issue-tracker-creating`](skills/issue-tracker-creating.md)
+- [`practices-emailing`](skills/practices-emailing.md)
 - [`init-product-context`](skills/init-product-context.md)
-- [`plg`](skills/plg.md)
+- [`generating-plg`](skills/generating-plg.md)
 - [`pm-reviewer-agent-soul`](skills/pm-reviewer-agent-soul.md)
 - [`reviewing`](skills/reviewing.md)
-- [`site-ui-refresh`](skills/site-ui-refresh.md)
+- [`refresh-site-ui`](skills/refresh-site-ui.md)
 - [`use-case-idea-to-prd`](skills/use-case-idea-to-prd.md)
 - [`use-case-plan-my-cycle`](skills/use-case-plan-my-cycle.md)
 - [`use-case-prd-to-tracker-work`](skills/use-case-prd-to-tracker-work.md)

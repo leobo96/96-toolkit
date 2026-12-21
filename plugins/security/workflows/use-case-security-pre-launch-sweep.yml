@@ -7,8 +7,8 @@ inputs:
     description: "The diff or release range to sweep"
     required: true
 depends_on:
-  - skill: security-sign-off
-    reason: "References security-sign-off in skill body"
+  - skill: sign-off-securing
+    reason: "References sign-off-securing in skill body"
   - skill: repo-vocabulary
     reason: "Requires repo-vocabulary dependency port"
 steps:
@@ -20,7 +20,7 @@ steps:
       - entry_points
     depends_on: []
   - id: sweep-lanes
-    skill: security-sign-off
+    skill: sign-off-securing
     inputs:
       entry_points: "{{ steps.recon.outputs.entry_points }}"
     outputs:
@@ -35,7 +35,7 @@ steps:
     depends_on:
       - sweep-lanes
   - id: report
-    skill: security-sign-off
+    skill: sign-off-securing
     inputs:
       fixed_defects: "{{ steps.fix-mechanical.outputs.fixed_defects }}"
     outputs:

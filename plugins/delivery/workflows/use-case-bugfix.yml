@@ -4,7 +4,7 @@ description: "Fix or investigate a bug. Reproduces, finds root cause, fixes at r
 depends_on:
   - skill: tracker-port
     reason: "Reads/writes tracker issues for bug records"
-  - skill: coder-spec-driven
+  - skill: spec-driven-coding
     reason: "Implements the fix following spec-driven rules"
 steps:
   - id: reproduce-bug
@@ -27,7 +27,7 @@ steps:
     depends_on:
       - reproduce-bug
   - id: implement-fix
-    skill: coder-spec-driven
+    skill: spec-driven-coding
     inputs:
       root_cause: "{{ steps.find-root-cause.outputs.root_cause }}"
       files_to_change: "{{ steps.find-root-cause.outputs.files_to_change }}"

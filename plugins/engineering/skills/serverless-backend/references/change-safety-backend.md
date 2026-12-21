@@ -1,7 +1,7 @@
 # Adding, removing and auditing backend surface
 
 ## Events and queues
-- **A new event type must be admitted at every hardcoded routing allowlist.** Event-bus rules match `detail.type` against string lists the type-checker cannot see, so a type that compiles and publishes is silently dropped at the gate you forgot. Walk the delivery chain and confirm each gate names it:
+- **A new event type must be admitted at every hardcoded routing-doing allowlist.** Event-bus rules match `detail.type` against string lists the type-checker cannot see, so a type that compiles and publishes is silently dropped at the gate you forgot. Walk the delivery chain and confirm each gate names it:
   - publisher (source + detail type)
   - the event map, internal event schema and discriminator
   - the per-stage ingress rule pattern
@@ -10,7 +10,7 @@
 - Grep each stack file's type list yourself; a green root check verifies none of them. Removal is the twin rule (gate on the producer: `zod-schema-rules`).
 - **Triaging a DLQ flood: compare the queue's `maxReceiveCount` with the consumer's retry assumption.** A `1` in front of idempotent, retry-assuming code dead-letters every transient throttle. Raise it only if every side effect is idempotent across redeliveries, blame the line first (a deliberate fail-fast value is not silently raised), and state the trade-off: visibility timeout gates retry latency, so N retries can be many minutes.
 - **Rule-to-queue deliveries carry the event envelope verbatim as the body**, with no sender metadata or message attributes, so body/attribute-based attribution falls to "Unknown". Attribute by detail type and never synthesize a queue name (one type can match several rules). When a deployed fix does not stop a flood, pull a fresh event body before re-theorizing.
-- **Before escalating a sync-to-async gate to a product decision, read how the immediate consumer behaves:** `coding-principles`.
+- **Before escalating a sync-to-async gate to a product decision, read how the immediate consumer behaves:** `principles-coding`.
 
 ## Routes and API-client tests
 - **Removing or relocating a route deletes or repoints its API-client request in the same PR.** Grep the URL fragment in the client collection; the nightly run against the live gateway otherwise fails on a 404. Same for retiring a Lambda.

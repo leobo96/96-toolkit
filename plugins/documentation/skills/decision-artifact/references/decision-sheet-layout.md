@@ -1,6 +1,6 @@
 # Decision sheet layout (a plan artifact with a decisions tab)
 
-The page is the plan and its decisions in one private artifact, in the repo's design system. For Plannix the source of truth is `DESIGN.md` § Documents (read it in full first) with § Colors, § Typography and § Components; the page declares those tokens once in `:root` and in the dark block. The older PRD artifact (`PRD Regala Roadmap Natale 2026`, slug `2da0c55d-4dfb-4e9a-a9d2-722e1cf7c7ac`) is a behaviour reference only (sub-tabs, hash routing, snapshots); do not copy its colours or fonts.
+The page is the plan and its decisions in one private artifact, in the repo's design system. For Plannix the source of truth is `DESIGN.md` § Documents (read it in full first) with § Colors, § Typography and § Components; the page declares those tokens once in `:root` and in the dark block. The older PRD artifact (`PRD Regala Roadmap Natale 2026`, slug `2da0c55d-4dfb-4e9a-a9d2-722e1cf7c7ac`) is a behaviour reference only (sub-tabs, hash routing-doing, snapshots); do not copy its colours or fonts.
 
 ## Page structure
 1. Masthead: one `overline` eyebrow (12/16, uppercase at normal tracking, `ink-tertiary`), `h1` at `title-1` (32/36), a one-line subtitle, then the metadata list (Versione as `mono`, date, source issue, status) and the C / D / A legend once.
@@ -20,4 +20,4 @@ Light: `page-ground` oklch(0.98 0.002 260), `paper` #fff, `surface-inset` = the 
 - Build once. On each snapshot update: pill, `Riapri` visibility, saved text, form values (only when the form is not dirty), card visibility by the active sub-tab, the counts and the badge.
 
 ## Data
-The page resolves the database with `openDb()` (hosted `claude.use("db")`, else the local server's shim, else `null`): the local twin is the shim shipped by the artifact-local skill, inlined in the page. `db.doc("<collection>/<id>").set({choice, note, at})`; reopen with `set({..., reopened: true})`. Decided means a `choice` and `reopened !== true`. Read with `onSnapshot`, show «Caricamento lento» after 10 s, never seed data.
+The page resolves the database with `openDb()` (hosted `claude.use("db")`, else the local server's shim, else `null`): the local twin is the shim shipped by the artifact-local-serving skill, inlined in the page. `db.doc("<collection>/<id>").set({choice, note, at})`; reopen with `set({..., reopened: true})`. Decided means a `choice` and `reopened !== true`. Read with `onSnapshot`, show «Caricamento lento» after 10 s, never seed data.

@@ -1,0 +1,85 @@
+---
+name: releases-releasing
+description: Use when committing, branching, rebasing, force-pushing, opening or merging a PR, working with git worktrees, or running destructive git commands (promotion, back-port and CI triage have their own skills).
+user-invocable: false
+capabilities:
+  inputs:
+  outputs:
+    - name: result
+      type: string
+      description: Result of the skill execution
+  preconditions:
+    - skill: promote
+      reason: References promote in skill body
+    - skill: ship
+      reason: References ship in skill body
+    - skill: backport
+      reason: References backport in skill body
+    - skill: checks-preflight
+      reason: References checks-preflight in skill body
+    - skill: repo-vocabulary
+      reason: Requires repo-vocabulary dependency port
+    - skill: owner-preferences
+      reason: Requires owner-preferences dependency port
+  effects:
+    - asks_user: true
+      writes_outside: false
+  eval:
+    pass_criteria:
+      - Skill completes without error
+      - Output matches expected format
+    timeout: 60
+---
+
+
+# Git and release workflow
+
+## Fallback flow (by roles)
+This flow applies unless the repo's CLAUDE.md specifies its own flow, or the user has a personal preference for the base (saved memory or personal CLAUDE.md), which wins. It is described by three roles, named by the repo's vocabulary (`- **Key:** value` lines):
+- **Base branch:** where feature PRs land (the PR target).
+- **Integration branch (optional):** a long-lived branch that must receive every base-branch merge.
+- **Release branch (optional):** where production ships from.
+
+The concepts and keys the git-flow skills read (`promote`, `backport`, the hotfix skill, `ship`, `checks-preflight`) are defined in the `repo-vocabulary` dependency.
+
+If `Base branch` has no value, ask the user once via ask-user and suggest saving the answer under that key. Flows that need an Integration or Release branch (promotion PRs, back-port) apply only when the repo's vocabulary sets it, and are skipped otherwise.
+
+## Branch and release flow
+Read `references/branches-and-merges.md` before working on this topic.
+
+## Consent and pushing
+- **Consent is for shared branches only** (the base branch and, when set, the integration and release branches): merging a PR into one, or pushing to one directly. Exceptions: the CI-fix fast-forward and the back-port after a base-branch merge (both in `references/branches-and-merges.md`) and a consent-free repo (below). Merging a PR into a shared branch, and a promotion, always need a yes. Feature branches never need it: create, push, open, mark ready, and merge a stacked PR into another feature branch without asking.
+- **One consent = one merge into a shared branch, in the current turn.** On consent wait for green, then squash. Consent from an earlier ship invocation expires once other turns intervene: stop at "CI green, ready to merge" and ask. Never auto-merge from a background CI notification.
+- **A promotion PR (only when a Release branch is set) is the user's to merge.** Open it as a draft with a ships / risk / what-to-watch body and hand it over; never mark it ready or merge it, even after "safe enough". After the user reports the merge, verify the production deploy.
+- **On a feature branch, "done" means pushed**, not committed; push follow-up commits without asking, new branches and PRs included.
+- **Pushing `main` of the plugin repo itself asks by default**: commit only your own edits (stage by explicit path or hunk, leave others' uncommitted changes), then ask via ask-user before the push. A user whose saved preferences-reading waive it (the `owner-preferences` dependency, auto-push) gets the push straight away, never asked.
+
+## Rebase and force-push
+Read `references/rebase-and-force-push.md` before rebasing, force-pushing or resolving a conflicting PR. Force-push only on your own feature branch, never on a shared or stacked branch.
+
+## Git safety
+Worktree/cwd drift and blanket `git add` have caused real accidents (a 206-file mis-push, deleted untracked files).
+- **Absolute paths everywhere.** Bash cwd silently reverts between calls; prefer `git -C /abs/path <cmd>`. Background commands run from the primary repo, so use the package manager's directory flag with the absolute path (e.g. `pnpm -C /abs/worktree`). Lead long/background commands with `pwd`, but verify the tree from the tool's own banner path (e.g. the pnpm workspace line), not `pwd`.
+- **Never `git add -A` / `-u` for scoped work**; stage explicit paths. After committing, eyeball `git show --stat HEAD`; `git add a b c` stages NOTHING if one pathspec doesn't match (e.g. a `git mv`-renamed path).
+- **Force-push only as `--force-with-lease`** (scripted: `=<branch>:<expected-sha>`), never bare `--force`.
+- **Before destructive git** (`rm`, `branch -D`, `worktree remove`, push): verify `pwd` and `git worktree list`, confirm merge status (including squash-merges), and eyeball the `To ... <branch>` line after push.
+- **No `git stash` for "does this fail clean?" checks**: pop can restore an unrelated stash and cleanup then deletes untracked files. Use a temp `git worktree add`. The same ban applies under lint-staged, whose stash cycles silently revert in-progress edits.
+- **A fresh worktree needs the repo's offline frozen install** (the `Install command`, plus any untracked local config the repo's hooks need, copied from the primary repo) in the same command that creates it, before any commit or push: the repo's pre-commit and pre-push hooks (when `Typecheck policy` is `pre-push hook`) run the lint and the root `Typecheck command`, and a bare worktree fails them with TS2307 "Cannot find module". This covers back-port, vendor-sync and hotfix temp worktrees too; never answer with `--no-verify`. The same-command rule covers every worktree you create, including a coder's feature worktree and a one-line rule edit: install before applying a patch or committing, and on a hook failure install and retry instead of bypassing (the one exception: an umbrella sub-PR coder's detached worktree, and the detached worktrees of the umbrella sub-PR rebase, commit and push with hooks off, `references/branches-and-merges.md`, `ship` step 6b).
+
+## Worktree hygiene
+- **Dirty worktrees are a precondition, not a blocker:** before a back-port or merge, check every worktree for uncommitted changes. Never auto-stash (see Git safety). If a dirty tree blocks a back-port or merge, report the exact blocking files and stop.
+- **Local base branch behind remote:** if the local `Base branch` is behind `origin/<base>` (as of the last fetch, no network needed), branch from and diff against `origin/<base>`, never the stale local branch.
+- **Merge preconditions (warn only):** merging a PR, deleting a branch, or removing a worktree from a dirty tree or from inside a worktree — verify first. A PR labelled HOLD means its deploy gate must be met before merging. A worktree with running dev servers holds its ports — kill them by PID before removing the worktree.
+
+## Polling and background jobs
+Read `references/polling-and-ci-waits.md` before waiting on CI or a background job. The rule that matters most: block on one command (`gh run watch <id> --exit-status`), never poll.
+
+## PR keys and parent links
+
+- **One tracker key per PR:** a PR title, body or branch must not name 2+ distinct `<TEAM>-NNNN` keys, or a "part of/parent" + key. A bare key links the PR and can cascade the status to all sub-issues. Name only the issue this PR closes; refer to the parent by URL in a code span.
+
+## Deeper references
+- `references/branches-and-merges.md`: merge shape per branch type, hotfix flow, back-port by merge, landed-branch checks, divergent bases, umbrella PRs, direct pushes of test/CI fixes.
+- `references/rebase-and-force-push.md`: rebase autonomy, lease pushes, rerere, Dependabot, rule changes.
+- `references/polling-and-ci-waits.md`: one watch, runs by SHA, using the CI wait.
+- `references/worktrees-and-ci.md`: worktree setup and env files, `gh pr merge` and lint-staged quirks, CI triage (no runs, run rollups, workflow_dispatch), pre-flight, PR screenshots.

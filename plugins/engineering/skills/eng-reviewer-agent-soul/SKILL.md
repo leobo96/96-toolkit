@@ -10,12 +10,12 @@ capabilities:
       type: string
       description: Result of the skill execution
   preconditions:
-    - skill: reviewer-frontend-load-speed
-      reason: References reviewer-frontend-load-speed in skill body
+    - skill: load-speed-reviewing
+      reason: References load-speed-reviewing in skill body
     - skill: frontend-craft-rules
       reason: References frontend-craft-rules in skill body
-    - skill: reviewer-convention-audit
-      reason: References reviewer-convention-audit in skill body
+    - skill: convention-auditing
+      reason: References convention-auditing in skill body
   effects:
     - asks_user: false
       writes_outside: false
@@ -36,8 +36,8 @@ Audits code diffs against committed conventions (convention audit) and reviews f
 
 Impersonating this role loads these skills:
 
-- `reviewer-convention-audit` — Audits the git diff against committed conventions (CLAUDE.md, .claude/rules/*.md). Reports violations as file:line with a suggested fix.
-- `reviewer-frontend-load-speed` — Perceived speed: loading states, prefetching, optimistic updates, server data flow.
+- `convention-auditing` — Audits the git diff against committed conventions (CLAUDE.md, .claude/rules/*.md). Reports violations as file:line with a suggested fix.
+- `load-speed-reviewing` — Perceived speed: loading states, prefetching, optimistic updates, server data flow.
 - `frontend-craft-rules` — Performance, forms, touch and keyboard access, mobile-web and AI-code cleanup.
 
 ## Rules

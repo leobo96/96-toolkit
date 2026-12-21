@@ -13,24 +13,24 @@ Agents (preloaded skills per agent are in each plugin's `agents/` folder): `mana
 | `use-case-idea-to-prd` | product-research | domain | ux-researcher |
 | `init-product-context` | product-research | domain | ux-researcher |
 | `use-case-prd-to-tracker-work` | product-research | application | ux-researcher |
-| `create-tracker-issue` | product-research | domain | ux-researcher |
+| `issue-tracker-creating` | product-research | domain | ux-researcher |
 | `reviewing` | product-research | domain | ux-researcher |
-| `email-practices` | product-research | domain | ui-designer |
-| `plg` | product-research | domain | ux-researcher |
-| `site-ui-refresh` | product-research | domain | ux-researcher |
-| `canvas-spec` | ui-design | domain | ui-designer |
-| `ui-motion-rules` | ui-design | domain | ui-designer |
-| `ui-prototype-design` | ui-design | domain | ui-designer |
+| `practices-emailing` | product-research | domain | ui-designer |
+| `generating-plg` | product-research | domain | ux-researcher |
+| `refresh-site-ui` | product-research | domain | ux-researcher |
+| `spec-canvas` | designing-ui | domain | ui-designer |
+| `ui-motion-rules` | designing-ui | domain | ui-designer |
+| `designing-prototype` | designing-ui | domain | ui-designer |
 | `foundations-rules` | visual | domain | library (visual foundations) |
 | `color-rules` | visual | domain | library (visual foundations) |
 | `typography-rules` | visual | domain | library (visual foundations) |
 | `web-design-rules` | visual | domain | library (web design) |
 | `slide-design-rules` | visual | domain | library (slide design) |
-| `visual-critique-review` | visual | domain | library (visual review) |
-| `user-journey-flow-design` | ui-design | domain | ui-designer |
-| `ux-rules` | ui-design | domain | ui-designer |
-|| `ui-critique-review` | ui-design | domain | ui-designer-reviewer ||
-|| `coder-spec-driven` | engineering | domain | eng ||
+| `reviewing-critique-visual` | visual | domain | library (visual review) |
+| `designing-journey-flow` | designing-ui | domain | ui-designer |
+| `ux-rules` | designing-ui | domain | ui-designer |
+|| `reviewing-critique-ui` | designing-ui | domain | ui-designer-reviewer ||
+|| `spec-driven-coding` | engineering | domain | eng ||
 || `ddd-cqrs-backend` | engineering | domain | eng ||
 || `auth` | engineering | domain | eng ||
 || `email` | engineering | domain | eng ||
@@ -41,28 +41,28 @@ Agents (preloaded skills per agent are in each plugin's `agents/` folder): `mana
 | `app-routing-rules` | engineering | domain | eng |
 | `typescript-rules` | engineering | domain | eng |
 | `zod-schema-rules` | engineering | domain | eng |
-| `coding-principles` | engineering | domain | eng |
-| `command-to-skill-alias` | dev-ex | domain | DevEx |
-| `cut-text` | dev-ex | domain | DevEx |
+| `principles-coding` | engineering | domain | eng |
+| `command-skill-aliasing` | dev-ex | domain | DevEx |
+| `text-cutting` | dev-ex | domain | DevEx |
 | `resume-e2e-audit` | dev-ex | domain | DevEx |
 | `extract-components` | engineering | domain | eng |
 | `satellite-app-linking` | platform | domain | eng |
 | `ci-failure-fixing` | qa | domain | eng |
-| `preflight-checks` | platform | domain | eng |
-| `pr-hygiene-gate` | platform | domain | eng |
-| `reviewer-convention-audit` | engineering | domain | eng-reviewer |
-| `reviewer-frontend-load-speed` | engineering | domain | eng-reviewer |
-| `debug-bug-fix-verification` | qa | domain | QA |
+| `checks-preflight` | platform | domain | eng |
+| `pr-hygiene-gating` | platform | domain | eng |
+| `convention-auditing` | engineering | domain | eng-reviewer |
+| `load-speed-reviewing` | engineering | domain | eng-reviewer |
+| `verification-bug-fixing` | qa | domain | QA |
 | `test-architecture-rules` | qa | domain | QA |
-| `test-suite-audit` | qa | domain | QA |
+| `auditing-test-suite` | qa | domain | QA |
 | `e2e-score-to-max` | qa | domain | QA |
 | `sign-off` | qa | domain | QA |
-| `pre-launch-sweep` | qa | domain | QA |
-| `journey-walk` | qa | domain | QA |
+| `sweep-pre-launch` | qa | domain | QA |
+| `walking-journey` | qa | domain | QA |
 | `security-rules` | engineering | domain | eng |
 | `security-pre-launch-sweep` | security | domain | Security |
-| `security-sign-off` | security | domain | Security |
-| `analytics-tracking-audit` | dev-ex | domain | DevEx |
+| `sign-off-securing` | security | domain | Security |
+| `analytics-tracking-auditing` | dev-ex | domain | DevEx |
 | `use-case-nonprod-error-triage` | triage | application | Product Ops |
 | `use-case-prod-error-triage` | triage | application | Product Ops |
 | `use-case-prod-error-resolution` | triage | application | Product Ops |
@@ -72,7 +72,7 @@ Agents (preloaded skills per agent are in each plugin's `agents/` folder): `mana
 | `use-case-triage-pr-comments` | triage | application | Product Ops |
 | `use-case-write-support-articles` | documentation | application | Product Ops |
 | `ship` | release | domain | platform |
-| `preferences` | session | infra | Personal |
+| `preferences-reading` | session | infra | Personal |
 | `handoff` | documentation | domain | Communication |
 | `write-team-messages` | documentation | domain | Communication |
 | `create-slides-artifact` | documentation | domain | Communication |
@@ -82,21 +82,21 @@ Agents (preloaded skills per agent are in each plugin's `agents/` folder): `mana
 | `support-inbox-port` | integrations | domain | Adapters |
 | `error-monitor-port` | integrations | domain | Adapters |
 | `library-docs-port` | integrations | domain | Adapters |
-| `tables-airtable` | integrations | infra | Adapters |
-| `support-inbox-intercom` | integrations | infra | Adapters |
-| `feature-flags-launchdarkly` | integrations | infra | Adapters |
-| `tracker-linear` | integrations | infra | Adapters |
-| `error-monitor-sentry` | integrations | infra | Adapters |
-| `chat-slack` | integrations | infra | Adapters |
-| `analytics-posthog` | integrations | infra | Adapters |
-| `vocabulary-adapters` | integrations | infra | Registry |
+| `airtable-tables` | integrations | infra | Adapters |
+| `intercom-support` | integrations | infra | Adapters |
+| `launchdarkly-flags` | integrations | infra | Adapters |
+| `linear-tracker` | integrations | infra | Adapters |
+| `sentry-monitoring` | integrations | infra | Adapters |
+| `slack-chatting` | integrations | infra | Adapters |
+| `posthog-analytics` | integrations | infra | Adapters |
+| `adapters-vocabulary` | integrations | infra | Registry |
 || `agent-behavior-rules` | session | domain | Soft skills ||
-|| `routing` | management | domain | Soft skills ||
+|| `routing-doing` | management | domain | Soft skills ||
 || `dev-servers` | dev-ex | domain | Soft skills ||
-|| `impersonate-role` | management | domain | Soft skills ||
+|| `role-impersonating` | management | domain | Soft skills ||
 || `rebuild-wiki` | documentation | domain | Librarian (wiki rebuild) ||
 || `wiki-guidelines` | documentation | domain | Librarian (wiki guidelines) ||
-|| `merge-gate` | platform | domain | platform ||
+|| `merge-gating` | platform | domain | platform ||
 || `analytics-port` | integrations | domain | Registry ||
 | `vocabulary-port` | integrations | domain | Registry |
 | `use-case-refresh-ui` | delivery | application | Tech Lead / EM |
@@ -112,32 +112,32 @@ Agents (preloaded skills per agent are in each plugin's `agents/` folder): `mana
 | `docs-governance` | documentation | domain | Librarian (docs governance) |
 | `copy-building` | copywriting | domain | Personal copy |
 | `copy-reviewing` | copywriting | domain | Personal copy |
-| `artifact-claude` | integrations | infra | Adapters |
-| `artifact-local` | integrations | infra | Adapters |
-| `ui-design-reviewer-template` | ui-design | infra | Souls |
-| `ui-design-builder-template` | ui-design | infra | Souls |
-| `ui-design-builder-agent-soul` | ui-design | infra | Souls |
-| `ui-design-reviewer-agent-soul` | ui-design | infra | Souls |
+| `artifact-claude-generating` | integrations | infra | Adapters |
+| `artifact-local-serving` | integrations | infra | Adapters |
+| `ui-design-reviewer-template` | designing-ui | infra | Souls |
+| `template-building-ui` | designing-ui | infra | Souls |
+| `ui-design-builder-agent-soul` | designing-ui | infra | Souls |
+| `ui-design-reviewer-agent-soul` | designing-ui | infra | Souls |
 | `ux-researcher-agent-soul` | product-research | infra | Souls |
-| `design-system-agents-md` | ui-design | domain | Designer |
-| `design-system-cmp-checks` | ui-design | domain | Designer |
-| `design-system-components` | ui-design | domain | Designer |
-| `design-system-contracts` | ui-design | domain | Designer |
-| `design-system-decision-map` | ui-design | domain | Designer |
-| `design-system-harness` | ui-design | domain | Designer |
-| `design-system-rules` | ui-design | domain | Designer |
-| `design-system-templates` | ui-design | domain | Designer |
-| `design-system-tokens` | ui-design | domain | Designer |
-| `design-system-triage` | ui-design | domain | Designer |
-| `ui-copy-rules` | ui-design | domain | Designer |
-| `ui-critique-review` | ui-design | domain | Designer |
-| `visual-design` | visual | domain | visual-designer-builder / visual-designer-reviewer |
-| `design-md-model` | visual | domain | library (DESIGN.md model and compliance gate) |
+| `agents-md-designing` | designing-ui | domain | Designer |
+| `checks-components-designing` | designing-ui | domain | Designer |
+| `components-designing` | designing-ui | domain | Designer |
+| `contracts-designing` | designing-ui | domain | Designer |
+| `decision-map-deciding` | designing-ui | domain | Designer |
+| `harness-designing` | designing-ui | domain | Designer |
+| `design-system-rules` | designing-ui | domain | Designer |
+| `templates-designing` | designing-ui | domain | Designer |
+| `tokens-designing` | designing-ui | domain | Designer |
+| `triage-designing` | designing-ui | domain | Designer |
+| `ui-copy-rules` | designing-ui | domain | Designer |
+| `reviewing-critique-ui` | designing-ui | domain | Designer |
+| `designing-visual` | visual | domain | visual-designer-builder / visual-designer-reviewer |
+| `model-designing` | visual | domain | library (DESIGN.md model and compliance gate) |
 | `eng-agent-soul` | engineering | infra | eng |
 | `eng-reviewer-agent-soul` | engineering | infra | eng-reviewer |
 | `pm-reviewer-agent-soul` | product-research | infra | pm-reviewer |
-| `prototype-builder-agent-soul` | ui-design | infra | ui-designer |
-| `prototype-reviewer-agent-soul` | ui-design | infra | ui-designer |
+| `prototype-builder-agent-soul` | designing-ui | infra | ui-designer |
+| `prototype-reviewer-agent-soul` | designing-ui | infra | ui-designer |
 | `qa-agent-soul` | qa | infra | QA |
 | `security-agent-soul` | security | infra | Security |
 | `visual-design-builder-agent-soul` | visual | infra | visual-designer-builder |
@@ -178,32 +178,32 @@ All use-case skills are named `use-case-*` and live in `plugins/application/skil
 | `use-case-prd-to-tracker-work` | product-research | application | ux-researcher |
 | `use-case-product-flow-coordination` | product-research | application | Product flow coordination |
 
-Every command in `plugins/admin/commands/` is a thin alias of a skill, except `auq`, a standalone command that calls `ask-user` on the pending decision ("auq" means ask-user). `triage-sentry-nonprod` and `triage-sentry-prod` alias `use-case-nonprod-error-triage` and `use-case-prod-error-triage`, `add-skills-to-organization` and `add-rule` alias `add-skills-to-organization` (the latter its add-one-rule mode). `init-product` and `init-design` alias `init-product-context` and `domain-visual-init-design-context`. `triage-inbox` and `triage-pr-comments` alias `use-case-triage-inbox` and `use-case-triage-pr-comments`. `plan-my-cycle` aliases `use-case-plan-my-cycle`. `whats-next` aliases `whats-next` ("what is next"); `pb` aliases `whats-next` (the progress bar). Commands that share their skill's name: `curate-wiki`, `hotfix`, `ship`, `promote`, `backport`, `retarget-branch`, `create-tracker-issue`, `extract-components`, `session-prompt-audit`, `triage-dependabot`, `find-enforcement-opportunities`.
+Every command in `plugins/admin/commands/` is a thin alias of a skill, except `asking-questions`, a standalone command that calls `ask-user` on the pending decision ("asking-questions" means ask-user). `triage-sentry-nonprod` and `triage-sentry-prod` alias `use-case-nonprod-error-triage` and `use-case-prod-error-triage`, `skills-organization-adding` and `add-rule` alias `skills-organization-adding` (the latter its add-one-rule mode). `init-product` and `init-design` alias `init-product-context` and `domain-visual-init-design-context`. `triage-inbox` and `triage-pr-comments` alias `use-case-triage-inbox` and `use-case-triage-pr-comments`. `plan-my-cycle` aliases `use-case-plan-my-cycle`. `next-optimizing` aliases `next-optimizing` ("what is next"); `pb` aliases `next-optimizing` (the progress bar). Commands that share their skill's name: `curate-wiki`, `hotfix`, `ship`, `promote`, `backport`, `retarget-branch`, `issue-tracker-creating`, `extract-components`, `prompt-auditing`, `triage-dependabot`, `enforcement-opportunities-finding`.
 
 ## Skill notes
 
 - **Vocabulary:** `vocabulary-port` (every concept a skill may name, its vocabulary key, and the stop-ask-save protocol for an undefined key).
 - **Language and schemas:** `typescript-rules`, `zod-schema-rules`.
-- **Frontend:** `react-component-rules`, `frontend-api-layer`, `storybook-rules`, `app-routing-rules`, `reviewer-frontend-load-speed` (eng-reviewer), `test-architecture-rules` (QA).
+- **Frontend:** `react-component-rules`, `frontend-api-layer`, `storybook-rules`, `app-routing-rules`, `load-speed-reviewing` (eng-reviewer), `test-architecture-rules` (QA).
 - **Backend:** `ddd-cqrs-backend`, `serverless-backend`.
 - **Context and CI:** `agent-behavior-rules` (weigh per-session token cost; also scheduled, headless and cloud-run work), `ci-failure-fixing` (parallel CI diagnose-and-fix).
-- **Git flow by repo roles:** `preflight-checks` (report-only checks before a ticket), `hotfix`, `backport` (merges the base into the integration branch); they read the base, integration and release branches and the tool keys from the repo's vocabulary (concepts in `vocabulary-port`).
-- **Generalized:** `ship` (ship a PR end to end by repo roles), `use-case-prod-error-triage`, `use-case-nonprod-error-triage`, `use-case-triage-dependabot`, `analytics-tracking-audit`, `use-case-idea-to-prd`, `use-case-prd-to-tracker-work`, `use-case-write-support-articles`, `test-suite-audit`, `persisted-schema-migration` (also PR split and release sequencing), `sst-stage-ops` (CloudFormation export removal, secret fixes, full stage wipe); each reads its tools and paths from the repo's vocabulary keys.
+- **Git flow by repo roles:** `checks-preflight` (report-only checks before a ticket), `hotfix`, `backport` (merges the base into the integration branch); they read the base, integration and release branches and the tool keys from the repo's vocabulary (concepts in `vocabulary-port`).
+- **Generalized:** `ship` (ship a PR end to end by repo roles), `use-case-prod-error-triage`, `use-case-nonprod-error-triage`, `use-case-triage-dependabot`, `analytics-tracking-auditing`, `use-case-idea-to-prd`, `use-case-prd-to-tracker-work`, `use-case-write-support-articles`, `auditing-test-suite`, `migration-schema-persisting` (also PR split and release sequencing), `sst-stage-operating` (CloudFormation export removal, secret fixes, full stage wipe); each reads its tools and paths from the repo's vocabulary keys.
 - **New apps:** `satellite-app-linking`.
 - **Shell and environment:** `plugins/guard/hooks/guards/` (`guard-prod-curl-pkill.sh`, `guard-aws-stripe-destructive.sh`, `guard-lockfiles.sh`, `guard-worktree-rm.sh`, `guard-test-invocation.sh`).
-- **Working style:** `coding-principles`, `debug-bug-fix-verification` (QA), `agent-behavior-rules`, `monorepo-health-check` (dev-ex), `shared-engineer-roles`.
+- **Working style:** `principles-coding`, `verification-bug-fixing` (QA), `agent-behavior-rules`, `monorepo-health-check` (dev-ex), `shared-engineer-roles`.
 - **Session:** capture learnings (see `agent-behavior-rules` for session reflection).
 - **Feature work:** `agentic-manager-product-design-ui-prototype-design` (after `use-case-idea-to-prd`, before `use-case-prd-to-tracker-work`).
-- **Orchestration and review:** `routing` (long-form steps of the orchestrator agent), `add-skills-to-organization` (the knowledge-entry skill: place skills, fold corpora, extract external packages, add one rule).
-- **Test corpus and strategy:** `test-suite-audit` (QA; strategy, layer placement, corpus and import-time modes; also e2e spec drift after merges).
+- **Orchestration and review:** `routing-doing` (long-form steps of the orchestrator agent), `skills-organization-adding` (the knowledge-entry skill: place skills, fold corpora, extract external packages, add one rule).
+- **Test corpus and strategy:** `auditing-test-suite` (QA; strategy, layer placement, corpus and import-time modes; also e2e spec drift after merges).
 - **Setup:** `scripts/setup/setup.py` (vocabulary keys, prerequisites and plugins; a tool, not a plugin skill).
 - **Superpowers fallback:** `shared-superpowers-stand-ins` (coverage map and stand-ins when `superpowers` is absent).
-- **Coders:** `coder-spec-driven` (research, scope, test-first, verify and report rules shared by every coder agent).
-- **Craft rules:** `frontend-craft-rules` (performance, forms, touch and keyboard, mobile-web, AI-code cleanup, UI review standards), `foundations-rules` (hierarchy, spacing, states, surfaces, polish), `color-rules`, `typography-rules`, `pre-launch-sweep` (QA).
+- **Coders:** `spec-driven-coding` (research, scope, test-first, verify and report rules shared by every coder agent).
+- **Craft rules:** `frontend-craft-rules` (performance, forms, touch and keyboard, mobile-web, AI-code cleanup, UI review standards), `foundations-rules` (hierarchy, spacing, states, surfaces, polish), `color-rules`, `typography-rules`, `sweep-pre-launch` (QA).
 - **Design references:** `agentic-manager-product-design-ui-prototype-design` carries the Mobbin and Refero reference search and the reference-first method in its references.
 - **Wiki curation:** `curate-wiki` (propose and approve wiki updates from raw sources, user-invoked) reads the repo's `Wiki ...` keys via its alias command `curate-wiki`; governed by `docs-governance` which enforces that all docs live in `docs/raw_sources/` first.
 - **Ported from `~/.claude`:** `extract-components` (extract, set up and audit a component library; long detail in references); the `manager-entry-manager-onboard` skill (in `management`) layers a personal entry shell on a repo's own one.
-- **Typed skills and utilities:** `handoff` (note for a teammate taking over), `pr-hygiene-gate` (pre-PR hygiene gate and PR body lint), `persisted-schema-migration` (platform; when a change must split into separate PRs), `sst-stage-ops` (missing or unbound secret), `declutter-cleanup` (dev-ex; delete landed branches and worktrees); the long steps live in each skill's `references/`.
+- **Typed skills and utilities:** `handoff` (note for a teammate taking over), `pr-hygiene-gating` (pre-PR hygiene gate and PR body lint), `migration-schema-persisting` (platform; when a change must split into separate PRs), `sst-stage-operating` (missing or unbound secret), `declutter-cleanup` (dev-ex; delete landed branches and worktrees); the long steps live in each skill's `references/`.
 - **Personal copy:** `copy-building` (drafts personal-site copy and work notes from a brief and claim ledger; only ledger claims may appear) and `copy-reviewing` (hard copy review; one engine, one reference per content type). Builder/reviewer split: the reviewer runs in a fresh context, max two rounds. The `copywriter` plugin is housed in this repo for now and is intended to move to its own repository later.
 - **Moved out:** the resume/cover-letter skills live in the separate `leo-personal-life-plugin` repository.
 
@@ -211,15 +211,15 @@ Every command in `plugins/admin/commands/` is a thin alias of a skill, except `a
 
 The skill folders are flat (`skills/<name>/`); each skill's spec-driven development phase is listed here.
 
-- **0-core:** `create-slides-artifact`, `handoff`, `shared-superpowers-stand-ins`, `write-team-messages`, `vocabulary-port`, `infra-adapters-vocabulary`, `whats-next`, `main`, `auq`, `manager-entry-agent-soul`, `progress-bar`, `composition-root`
+- **0-core:** `create-slides-artifact`, `handoff`, `shared-superpowers-stand-ins`, `write-team-messages`, `vocabulary-port`, `infra-adapters-vocabulary`, `next-optimizing`, `main`, `asking-questions`, `manager-entry-agent-soul`, `progress-showing`, `roots-composing`
 - **1-specify:** `use-case-idea-to-prd`, `agentic-manager-product-design-ui-prototype-design`, `use-case-write-support-articles`, `agentic-manager-product-design-ux-rules`
-- **2-plan:** `create-tracker-issue`, `coding-principles`, `use-case-prd-to-tracker-work`, `use-case-prod-error-triage`, `use-case-nonprod-error-triage`, `preflight-checks`, `persisted-schema-migration` (platform)
-- **3-implement:** `serverless-backend`, `coder-spec-driven`, `ddd-cqrs-backend`, `agentic-manager-product-design-ui-motion-rules`, `reviewer-frontend-load-speed`, `product-eng-scaffold-backend-module`, `react-component-rules`, `frontend-api-layer`, `app-routing-rules`, `storybook-rules`, `typescript-rules`, `zod-schema-rules`
-- **4-verify:** `reviewer-convention-audit` (eng-reviewer), `debug-bug-fix-verification` (QA), `agentic-manager-product-design-reviewer-critique-review` (ui-designer-reviewer), `pr-hygiene-gate`, `test-architecture-rules` (QA) `pre-launch-sweep` (QA; whole-app ship check before a launch), `frontend-craft-rules` (eng-reviewer; UI diff standards).
-- **5-ship:** `git-flow-release` (platform), `backport` (platform), `retarget-branch` (platform); `ship`, `promote` (platform — release manager); `sign-off` (QA — independent sign-off before ship)
-- **6-maintain:** `curate-wiki`, `hotfix` (prod-ops); `ci-failure-fixing`, `sst-stage-ops` (platform)
-- **7-analysis:** `extract-components`, `declutter-cleanup` (dev-ex), `monorepo-health-check` (dev-ex), `test-suite-audit`, `analytics-tracking-audit`, `docs-governance` (librarian)
-- **8-agent-improvement:** `add-skills-to-organization` (dev-ex), `agent-behavior-rules`, `session-prompt-audit` (dev-ex), `find-enforcement-opportunities` (dev-ex)
+- **2-plan:** `issue-tracker-creating`, `principles-coding`, `use-case-prd-to-tracker-work`, `use-case-prod-error-triage`, `use-case-nonprod-error-triage`, `checks-preflight`, `migration-schema-persisting` (platform)
+- **3-implement:** `serverless-backend`, `spec-driven-coding`, `ddd-cqrs-backend`, `agentic-manager-product-design-ui-motion-rules`, `load-speed-reviewing`, `product-eng-scaffold-backend-module`, `react-component-rules`, `frontend-api-layer`, `app-routing-rules`, `storybook-rules`, `typescript-rules`, `zod-schema-rules`
+- **4-verify:** `convention-auditing` (eng-reviewer), `verification-bug-fixing` (QA), `agentic-manager-product-design-reviewer-critique-review` (ui-designer-reviewer), `pr-hygiene-gating`, `test-architecture-rules` (QA) `sweep-pre-launch` (QA; whole-app ship check before a launch), `frontend-craft-rules` (eng-reviewer; UI diff standards).
+- **5-ship:** `releases-releasing` (platform), `backport` (platform), `retarget-branch` (platform); `ship`, `promote` (platform — release manager); `sign-off` (QA — independent sign-off before ship)
+- **6-maintain:** `curate-wiki`, `hotfix` (prod-ops); `ci-failure-fixing`, `sst-stage-operating` (platform)
+- **7-analysis:** `extract-components`, `declutter-cleanup` (dev-ex), `monorepo-health-check` (dev-ex), `auditing-test-suite`, `analytics-tracking-auditing`, `docs-governance` (librarian)
+- **8-agent-improvement:** `skills-organization-adding` (dev-ex), `agent-behavior-rules`, `prompt-auditing` (dev-ex), `enforcement-opportunities-finding` (dev-ex)
 
 ## Deleted plugins
 

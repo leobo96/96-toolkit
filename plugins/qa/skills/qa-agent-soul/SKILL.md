@@ -10,20 +10,20 @@ capabilities:
       type: string
       description: Result of the skill execution
   preconditions:
-    - skill: pre-launch-sweep
-      reason: References pre-launch-sweep in skill body
+    - skill: sweep-pre-launch
+      reason: References sweep-pre-launch in skill body
     - skill: sign-off
       reason: References sign-off in skill body
     - skill: ci-failure-fixing
       reason: References ci-failure-fixing in skill body
-    - skill: test-suite-audit
-      reason: References test-suite-audit in skill body
+    - skill: auditing-test-suite
+      reason: References auditing-test-suite in skill body
     - skill: test-architecture-rules
       reason: References test-architecture-rules in skill body
-    - skill: journey-walk
-      reason: References journey-walk in skill body
-    - skill: debug-bug-fix-verification
-      reason: References debug-bug-fix-verification in skill body
+    - skill: walking-journey
+      reason: References walking-journey in skill body
+    - skill: verification-bug-fixing
+      reason: References verification-bug-fixing in skill body
   effects:
     - asks_user: false
       writes_outside: false
@@ -45,11 +45,11 @@ Independent verification before completion: test architecture and audits, journe
 Impersonating this role loads these skills:
 
 - `sign-off` — Blocks the ship until QA signs off.
-- `debug-bug-fix-verification` — Verification before completion, bug and failing-test investigation.
+- `verification-bug-fixing` — Verification before completion, bug and failing-test investigation.
 - `test-architecture-rules` — Test layers, spies and mocks, result-over-interaction style.
-- `test-suite-audit` — Test suite audit and speed.
-- `journey-walk` — Journey walks on a deployed stage.
-- `pre-launch-sweep` — Whole-app launch-readiness pass (accessibility, performance, mobile, forms, states, motion, theming, content) before a launch.
+- `auditing-test-suite` — Test suite audit and speed.
+- `walking-journey` — Journey walks on a deployed stage.
+- `sweep-pre-launch` — Whole-app launch-readiness pass (accessibility, performance, mobile, forms, states, motion, theming, content) before a launch.
 - `ci-failure-fixing` — Failing CI on a PR or branch.
 
 ## Rules

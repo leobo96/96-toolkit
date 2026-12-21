@@ -11,7 +11,7 @@ Use when asked to rebuild the core, extra and other groups from scratch (the fol
    3. *other/to-unit or to-component:* a pure rule through the browser (a sum, a formatter, a per-100 total) or a single-component behaviour; list it, do not delete it.
    4. *other/harness:* the unmocked-request reporter tests.
    5. *core:* exactly one test per user goal: the happy path to a visible outcome. Pick it per goal (the goal = the spec's `User goal` header or its journey and file), prefer the test whose title is the goal's own outcome, tags `.t0` or `@critical` win.
-   6. *extra:* everything else of a goal (variants, validation, errors, in-flight, routing around it).
+   6. *extra:* everything else of a goal (variants, validation, errors, in-flight, routing-doing around it).
 3. **Read only the unclear ones.** A test that two rules claim, or a goal with no obvious core pick, goes to a read-only scorer or to me; ask before any agent (agent budget). Record the call and why.
 4. **Keep scores, do not reset them.** Join the new classes to the audit rows by spec key and title; rows with no match are new and unscored (`†`).
 5. **Build the rows and publish through the port** (`references/scorecard-artifact-port.md`): html file first, then the Claude artifact adapter when the model is Claude. The page follows the repo's DESIGN.md and opens on a Decisions tab (see the reference's "Page design and the decisions tab").

@@ -1,4 +1,4 @@
-# Planning after a rescore, owner preferences, artifacts
+# Planning after a rescore, owner preferences-reading, artifacts
 
 ## Planning the fixes after a rescore (decided 15 Dec 2026, apply as is)
 
@@ -10,7 +10,7 @@
 6. **Tests run only after my explicit consent,** stating mode, specs and workers. Revert reds that are proven yours.
 7. **Publish** the scorecard to the audit artifact with a provisional column and clear caveats ("unverified"), and update the Linear issue (DEV-4019) with the `linear` CLI, in Italian. Every decision goes through ask-user.
 
-## My preferences in this work (apply without asking again)
+## My preferences-reading in this work (apply without asking again)
 
 - **Raise the max before the score** (section above). Report both numbers, with a progress bar in every report.
 - **Implement myself.** No subagents unless I say so; a scorer pass over unscored rows needs my explicit go-ahead.

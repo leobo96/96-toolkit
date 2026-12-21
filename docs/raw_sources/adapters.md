@@ -61,13 +61,13 @@ If no adapter is bound (key unset, vendor not listed, plugin not installed), the
 
 **9 skill(s):**
 
-- [`tables-airtable`](skills/tables-airtable/)
-- [`artifact-claude`](skills/artifact-claude/)
-- [`support-inbox-intercom`](skills/support-inbox-intercom/)
-- [`feature-flags-launchdarkly`](skills/feature-flags-launchdarkly/)
-- [`tracker-linear`](skills/tracker-linear/)
-- [`analytics-posthog`](skills/analytics-posthog/)
-- [`error-monitor-sentry`](skills/error-monitor-sentry/)
-- [`chat-slack`](skills/chat-slack/)
-- [`vocabulary-adapters`](skills/vocabulary-adapters/)
+- [`airtable-tables`](skills/airtable-tables/)
+- [`artifact-claude-generating`](skills/artifact-claude-generating/)
+- [`intercom-support`](skills/intercom-support/)
+- [`launchdarkly-flags`](skills/launchdarkly-flags/)
+- [`linear-tracker`](skills/linear-tracker/)
+- [`posthog-analytics`](skills/posthog-analytics/)
+- [`sentry-monitoring`](skills/sentry-monitoring/)
+- [`slack-chatting`](skills/slack-chatting/)
+- [`adapters-vocabulary`](skills/adapters-vocabulary/)
 

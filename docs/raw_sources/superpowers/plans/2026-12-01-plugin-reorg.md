@@ -64,9 +64,9 @@
 - [ ] `bash tests/run.sh && bash tests/eval-plannix.sh` Expected: PASS.
 
 ### Task 7: Skill merges (item 5)
-**Files:** Create `design/`, `test-suite-audit/`, extend `git-flow-release/` with `references/`; delete merged dirs; Modify agents' `skills:` lists, `constitution-superpowers-stand-ins`, `docs/enforcement.md`
+**Files:** Create `design/`, `auditing-test-suite/`, extend `releases-releasing/` with `references/`; delete merged dirs; Modify agents' `skills:` lists, `constitution-superpowers-stand-ins`, `docs/enforcement.md`
 - [ ] Design: merge `agentic-manager-product-design-reviewer-critique-review`, `agentic-manager-product-design-reviewer-critique-review`, `agentic-manager-product-design-reviewer-critique-review`; description must keep every old trigger phrase.
-- [ ] Test audit: merge `test-suite-audit`, `test-suite-audit`, `test-suite-audit`.
+- [ ] Test audit: merge `auditing-test-suite`, `auditing-test-suite`, `auditing-test-suite`.
 - [ ] Git: fold `retarget-branch`, `retarget-branch`, `declutter-cleanup` as `references/` procedures. Keep user-invoked slash names working through thin stubs if needed.
 - [ ] Add rename rows; run `python3 plugins/leo/bin/apply-renames.py <repo> --dry-run`.
 - [ ] `bash tests/run.sh` Expected: PASS; frontmatter size limits from `docs/contributing/skill-skeletons.md` hold.

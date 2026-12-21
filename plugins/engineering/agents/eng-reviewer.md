@@ -6,8 +6,8 @@ reports_to: manager-entry
 can_spawn: false
 tools: Read, Grep, Glob, Edit, Write, Bash, Agent, AskUserQuestion, Skill, TodoWrite, WebFetch, WebSearch, Monitor, EnterWorktree, ToolSearch, Artifact, ArtifactData, ArtifactComments
 skills:
-  - reviewer-convention-audit
-  - reviewer-frontend-load-speed
+  - convention-auditing
+  - load-speed-reviewing
   - frontend-craft-rules
 disallowedTools: mcp__*
 ---

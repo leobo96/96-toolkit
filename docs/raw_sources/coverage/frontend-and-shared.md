@@ -67,7 +67,7 @@ Plugin path abbreviations: RC = skills/react-components/references; other skill 
 | FE-059 | fg:65 | Table-cell NumberField hosts per-cell useForm, watch, debounced persist | PORTED | RC/components.md §Shared primitives |  |
 | FE-060 | fg:66 | Integer placeholders use string placeholder, not placeholderNumber | DROPPED-PLANNIX | - | fe-common NumberInput quirk |
 | FE-061 | fg:67 | Text-link CTA recipe; Alert has no cta prop, put CTA inline in content | DROPPED-PLANNIX | - | fe-common Button/Alert API |
-| FE-062 | fg:71 | Routing layer owns routing, query params, auth; modules own UI+logic | PORTED | react-components/SKILL.md §Core rules; nextjs/SKILL.md |  |
+| FE-062 | fg:71 | Routing layer owns routing-doing, query params, auth; modules own UI+logic | PORTED | react-components/SKILL.md §Core rules; nextjs/SKILL.md |  |
 | FE-063 | fg:71 | A module never imports a router hook; takes resolved value as prop | PORTED | react-components/SKILL.md §Core rules |  |
 | FE-064 | fg:72 | Navigation via onBack-style callback props; no hardcoded URLs in modules | PORTED | RC/page-architecture.md §Routing split |  |
 | FE-065 | fg:73 | Prop seeding state goes in useState initializer/defaultValues, no useEffect copy | PORTED | react-components/SKILL.md §Core rules |  |
@@ -368,13 +368,13 @@ Plugin path abbreviations: RC = skills/react-components/references; other skill 
 | FE-360 | ux:133 | Scroll-spy geometry not drivable in CT; cover click contract, verify manually | PORTED | ux-principles/references/scroll-spy.md |  |
 | FE-361 | ux:139 | Consistency test: diff new surface interactions against reference; divergence needs written exception | PORTED | ux-principles/SKILL.md §Consistency test |  |
 | FE-362 | ux:11 | Reference implementation is liability-overlay-container | DROPPED-PLANNIX | - | Names Plannix files |
-| FE-363 | nx:12 | pages/*.tsx is the routing layer; owns routing, query params, auth | PORTED | nextjs/SKILL.md |  |
+| FE-363 | nx:12 | pages/*.tsx is the routing-doing layer; owns routing-doing, query params, auth | PORTED | nextjs/SKILL.md |  |
 | FE-364 | nx:12 | Framework-coupled hooks (useRouter, useSearchParams, URL-derived) live in pages only | PORTED | nextjs/SKILL.md |  |
 | FE-365 | nx:15 | Module exposes onBack; page wires it to router.back()/push | PORTED | nextjs/SKILL.md |  |
 | FE-366 | nx:17 | Nav/list links use next/link with aria-current="page" | PORTED | nextjs/SKILL.md |  |
 | FE-367 | nx:17 | Other-router app uses its own Link wrapper | PORTED | nextjs/SKILL.md |  |
 | FE-368 | tr:11-16 | tracking.md: Mixpanel useTracking hook, event schemas, non-prod project check | DROPPED-PLANNIX | - | Nothing portable beyond "inject a port", already in logger rule |
-| FE-369 | em:8-15 | email-templates.md: absolute image URLs, no SVG/WebP, Font component, legal footer | DROPPED-PLANNIX | - | Email-client facts portable but not preferences; legal/brand Plannix-only |
+| FE-369 | em:8-15 | email-templates.md: absolute image URLs, no SVG/WebP, Font component, legal footer | DROPPED-PLANNIX | - | Email-client facts portable but not preferences-reading; legal/brand Plannix-only |
 | FE-370 | sb:10-49 | sandbox.md: two tiers, prototype glossary holds literal copy, no locale keys | DROPPED-PLANNIX | - | Sandbox paths; "waives ceremony only, codestyle applies" is portable idea but Plannix-only workflow |
 | FE-371 | si:3-13 | skill-installation.md: weigh context cost; prefer on-demand over always-loaded | DROPPED-PLANNIX | - | Embodied by plugin ui-designer (1KB core + on-demand skills, README); no rule text |
 
@@ -463,7 +463,7 @@ Rules checkable by grep or Biome that no default hook or Grit rule implements. "
 | fg:236 every page/container has a story | file-existence check: `*.page.tsx` or `*-container.tsx` without sibling `*.stories.tsx` |
 | tg:36 no render-only smoke tests | regex `it\(["']renders` in *.ct.test.tsx |
 | tg:38 timeout without WHY | regex `timeout:\s*[0-9]+` where the previous line is not a `//` comment |
-| tg:42 spec file named for mechanism/ticket | filename regex `(matrix\|hydration\|layout\|routing)\.spec\|DEV-[0-9]+` |
+| tg:42 spec file named for mechanism/ticket | filename regex `(matrix\|hydration\|layout\|routing-doing)\.spec\|DEV-[0-9]+` |
 | ta:9 interaction assertions | grit warn: `expect($x).toHaveBeenCalledWith($...)` (severity warn, reviewer judges the two exceptions) |
 | tg:39 silent-pass guard breadth | widen regex to any locator method followed by `.catch\(\s*\(\)\s*=>\s*(false\|true\|undefined)` |
 | cs:10 block/JSDoc comments over 2 lines | awk: `/*` to `*/` spanning 4+ lines (3+ lines of body) |

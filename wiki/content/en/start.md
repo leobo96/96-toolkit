@@ -26,11 +26,11 @@ The `superpowers` plugin is a recommended companion, not a requirement. Install 
 claude plugin install superpowers@claude-plugins-official
 ```
 
-With it, routing, debugging and verification steps invoke its skills. Without it, the overlapping skills carry their own fallback process — debugging and spec-driven coding included — so nothing stops; the workflow is just less guided.
+With it, routing-doing, debugging and verification steps invoke its skills. Without it, the overlapping skills carry their own fallback process — debugging and spec-driven coding included — so nothing stops; the workflow is just less guided.
 
 ## Owner-only
 
-- `release` is owner — listed, not offered: the owner's commands and preferences, in the public marketplace and in the index, with an `owner` note instead of an install command. This wiki hides the command, not the access.
+- `release` is owner — listed, not offered: the owner's commands and preferences-reading, in the public marketplace and in the index, with an `owner` note instead of an install command. This wiki hides the command, not the access.
 - Everything else in the index installs as shown.
 
 ## Coming from the old names

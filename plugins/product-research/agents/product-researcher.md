@@ -9,7 +9,7 @@ disallowedTools: mcp__*
 skills:
   - use-case-idea-to-prd
   - use-case-prd-to-tracker-work
-  - create-tracker-issue
+  - issue-tracker-creating
 soul_skill: product-researcher-agent-soul
 ---
 ## Scope

@@ -64,7 +64,7 @@ Request conduct (proactivity, stated requirements, decisions, ambiguity, defects
 - **Command form (avoids permission prompts and hook denials):** one plain command per Bash call, never `cd <path> && …` (use `git -C <path>`, `pnpm -C <path>` or absolute paths; the shell cwd resets anyway) and never a leading `VAR=… cmd` (inline the value or write a script file); `gh pr create` always with `--draft`; `git add` only explicit paths; local Playwright with `--workers=1`; every subagent with an explicit `model`; no `pkill` (kill by PID).
 - **Surgical changes;** no feature flags or speculative abstractions unless asked.
 - **Personal config stays out of team repos** (skills, hooks, scripts) unless asked; the team's own plugin is fine.
-- **Worktrees** under `<repo root>/.claude/worktrees/<name>`, never a sibling folder. "auq" means ask-user.
+- **Worktrees** under `<repo root>/.claude/worktrees/<name>`, never a sibling folder. "asking-questions" means ask-user.
 - **Concepts, not products:** skills name repo concepts (`Base branch`, `Tracker`...). One the repo's CLAUDE.md does not define goes through the `repo-vocabulary` dependency; never guess a tool.
 
 - **Work ethos** (complete the requirement, honest work, attack the premise): `references/work-ethos.md`.

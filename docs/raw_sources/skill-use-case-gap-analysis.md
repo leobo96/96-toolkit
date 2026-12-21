@@ -28,9 +28,9 @@ Mapping each flowchart use-case step to the skill that covers it, and identifyin
 
 | Step | Flowchart node | Skill | Status | Notes |
 |---|---|---|---|---|
-| Build | Build → Test conventions | `coder-spec-driven` | COVERED | Research, scope, test-first, verify and report rules shared by every coder agent |
+| Build | Build → Test conventions | `spec-driven-coding` | COVERED | Research, scope, test-first, verify and report rules shared by every coder agent |
 | Test conventions | Build → Test conventions | `test-architecture-rules` | COVERED | Layer rules, result assertions (static → unit → UI) |
-| Hygiene gate | Hygiene gate → Ship | `pr-hygiene-gate` | COVERED | Pre-PR hygiene gate and PR body lint (report-only) |
+| Hygiene gate | Hygiene gate → Ship | `pr-hygiene-gating` | COVERED | Pre-PR hygiene gate and PR body lint (report-only) |
 | Ship PR | Ship PR | `ship` | COVERED | Ship a PR end to end (open → merge → tracker) |
 | Promote | Promote | `branch-promotion-pr` | COVERED | Open draft PR between branches, verify deploy |
 
@@ -42,7 +42,7 @@ Mapping each flowchart use-case step to the skill that covers it, and identifyin
 
 | Step | Flowchart node | Skill | Status | Notes |
 |---|---|---|---|---|
-| Analytics | `analytics-tracking-audit` | `analytics-tracking-audit` | COVERED | Analytics plan, implement, audit; scorecard 0-10, gaps |
+| Analytics | `analytics-tracking-auditing` | `analytics-tracking-auditing` | COVERED | Analytics plan, implement, audit; scorecard 0-10, gaps |
 | Support | `use-case-write-support-articles` | `use-case-write-support-articles` | COVERED | Support-center articles for the inbox AI agent |
 
 **Gap:** None in Operate & Support.
@@ -53,7 +53,7 @@ Mapping each flowchart use-case step to the skill that covers it, and identifyin
 
 | Step | Flowchart node | Skill | Status | Notes |
 |---|---|---|---|---|
-| Improve skills | Upgrade agent capabilities | — | GAP | No skill dedicated to upgrading/improving agent capabilities. `add-skills-to-organization` touches this partially (add a rule bullet to a skill) but is not about improving agent capabilities broadly. |
+| Improve skills | Upgrade agent capabilities | — | GAP | No skill dedicated to upgrading/improving agent capabilities. `skills-organization-adding` touches this partially (add a rule bullet to a skill) but is not about improving agent capabilities broadly. |
 | Set context | Shape what agents know | `agent-behavior-rules` | PARTIAL | Defines agent working style and token discipline. Covers "what agents know" partially but not broadly about setting context for the platform. |
 | Change model mix | Adjust model selection | — | GAP | No skill for adjusting the model mix used by agents in the platform. |
 
@@ -77,7 +77,7 @@ Mapping each flowchart use-case step to the skill that covers it, and identifyin
 
 | Step | Flowchart node | Skill | Status | Notes |
 |---|---|---|---|---|
-| Agent PRs | Propose changes | `add-skills-to-organization` | PARTIAL | Adds a coding rule as a bullet to a skill. Related to agent-proposed changes but not framed as platform self-improvement PRs specifically. |
+| Agent PRs | Propose changes | `skills-organization-adding` | PARTIAL | Adds a coding rule as a bullet to a skill. Related to agent-proposed changes but not framed as platform self-improvement PRs specifically. |
 | Platform definition | Stored in code | — | GAP | No skill for managing the platform definition stored in code (self-improvement loop target). |
 
 **Gaps:** 1 (Factory definition); 1 partial (Agent PRs)
@@ -88,7 +88,7 @@ Mapping each flowchart use-case step to the skill that covers it, and identifyin
 
 | Step | Flowchart node | Skill | Status | Notes |
 |---|---|---|---|---|
-| AI infrastructure mgmt | Unrelated to product | `sst-stage-ops` | PARTIAL | CloudFormation export removal, secret fixes, full stage wipe. Covers ops but not full AI infrastructure management. |
+| AI infrastructure mgmt | Unrelated to product | `sst-stage-operating` | PARTIAL | CloudFormation export removal, secret fixes, full stage wipe. Covers ops but not full AI infrastructure management. |
 
 **Gaps:** 1 partial (AI infrastructure mgmt); no full-coverage skill
 
@@ -98,10 +98,10 @@ Mapping each flowchart use-case step to the skill that covers it, and identifyin
 
 | Step | Flowchart node | Skill | Status | Notes |
 |---|---|---|---|---|
-| Preflight checks | Report-only | `preflight-checks` | COVERED | Report-only checks before a ticket |
-| Spec-driven build | Brief → research → red | `coder-spec-driven` | COVERED | Research, scope, test-first, verify and report rules |
+| Preflight checks | Report-only | `checks-preflight` | COVERED | Report-only checks before a ticket |
+| Spec-driven build | Brief → research → red | `spec-driven-coding` | COVERED | Research, scope, test-first, verify and report rules |
 | Write tests | Layer rules, asserts | `test-architecture-rules` | COVERED | Static → unit → UI layer placement |
-| Pre-PR gate | Typecheck, lint, review | `pr-hygiene-gate` | COVERED | Report-only pre-PR gate |
+| Pre-PR gate | Typecheck, lint, review | `pr-hygiene-gating` | COVERED | Report-only pre-PR gate |
 | Ship PR | Squash, cleanup, tracker | `ship` | COVERED | Ship a PR end to end |
 | Promote | Draft PR, verify deploy | `branch-promotion-pr` | COVERED | Open draft PR between branches |
 
@@ -137,8 +137,8 @@ Mapping each flowchart use-case step to the skill that covers it, and identifyin
 
 1. **Set context** (Factory · Improve Factory) — `agent-behavior-rules` partially covers
 2. **DORA cycle time** (Factory · Watch Productivity) — `ci-failure-fixing` partially covers
-3. **Agent PRs** (Factory · Self-Improvement) — `add-skills-to-organization` partially covers
-4. **AI infrastructure mgmt** (Factory · AI Infrastructure) — `sst-stage-ops` partially covers
+3. **Agent PRs** (Factory · Self-Improvement) — `skills-organization-adding` partially covers
+4. **AI infrastructure mgmt** (Factory · AI Infrastructure) — `sst-stage-operating` partially covers
 
 ---
 
@@ -158,8 +158,8 @@ Mapping each flowchart use-case step to the skill that covers it, and identifyin
 |---|---|---|
 | `agent-behavior-rules` | Set context | Add context-shaping section for factory agents |
 | `ci-failure-fixing` | DORA cycle time | Add DORA metric tracking, not just failure fixing |
-| `add-skills-to-organization` | Agent PRs | Frame as factory self-improvement PR generation |
-| `sst-stage-ops` | AI infrastructure mgmt | Broaden from stage ops to full AI infra management |
+| `skills-organization-adding` | Agent PRs | Frame as factory self-improvement PR generation |
+| `sst-stage-operating` | AI infrastructure mgmt | Broaden from stage ops to full AI infra management |
 
 ---
 
@@ -173,12 +173,12 @@ Mapping each flowchart use-case step to the skill that covers it, and identifyin
 
 **8 skill(s):**
 
-- [`analytics-tracking-audit`](skills/analytics-tracking-audit/)
-- [`command-to-skill-alias`](skills/command-to-skill-alias/)
-- [`cut-text`](skills/cut-text/)
-- [`add-skills-to-organization`](skills/add-skills-to-organization/)
+- [`analytics-tracking-auditing`](skills/analytics-tracking-auditing/)
+- [`command-skill-aliasing`](skills/command-skill-aliasing/)
+- [`text-cutting`](skills/text-cutting/)
+- [`skills-organization-adding`](skills/skills-organization-adding/)
 - [`declutter-cleanup`](skills/declutter-cleanup/)
-- [`find-enforcement-opportunities`](skills/find-enforcement-opportunities/)
-- [`session-prompt-audit`](skills/session-prompt-audit/)
+- [`enforcement-opportunities-finding`](skills/enforcement-opportunities-finding/)
+- [`prompt-auditing`](skills/prompt-auditing/)
 - [`monorepo-health-check`](skills/monorepo-health-check/)
 

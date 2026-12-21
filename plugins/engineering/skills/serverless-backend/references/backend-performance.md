@@ -1,6 +1,6 @@
 # Backend performance (DynamoDB and Lambda)
 
-Adapted from addyosmani/agent-skills `performance-optimization` (MIT); his backend half is SQL-centric, so the database rules are rewritten for DynamoDB. Frontend load speed is `reviewer-frontend-load-speed`.
+Adapted from addyosmani/agent-skills `performance-optimization` (MIT); his backend half is SQL-centric, so the database rules are rewritten for DynamoDB. Frontend load speed is `load-speed-reviewing`.
 
 ## Loop
 Measure, find the bottleneck, fix one thing, re-measure the same way, guard. A guess is not a measurement: "add an index" and "raise the concurrency" are guesses until a number says so.
@@ -25,5 +25,5 @@ Measure, find the bottleneck, fix one thing, re-measure the same way, guard. A g
 - **Fan-out cost:** an event that triggers N invocations that each read the same data is N reads; read once and pass it, or batch.
 
 ## Guard
-Guard the number the user feels or the bill moves on, not every number: a latency percentile on the endpoint, the DLQ age, a duration or cost line per function. Where the repo has no such check, say so in the PR; do not add a new script for it (`coding-principles`).
+Guard the number the user feels or the bill moves on, not every number: a latency percentile on the endpoint, the DLQ age, a duration or cost line per function. Where the repo has no such check, say so in the PR; do not add a new script for it (`principles-coding`).
 

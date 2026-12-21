@@ -73,7 +73,7 @@ d=json.load(sys.stdin)
 assert d.get('transport')=='impersonate', d
 assert d.get('target')=='eng', d
 assert d.get('plugin')=='engineering', d
-assert d.get('lane_skills')==['coder-spec-driven','coding-principles'], d
+assert d.get('lane_skills')==['spec-driven-coding','principles-coding'], d
 assert d.get('brief',{}).get('agent')=='eng', d
 assert d.get('brief',{}).get('task')=='build a feature', d
 " >/dev/null 2>&1 && ok "coder dispatch with budget plan produces valid impersonate brief" || bad "dispatch with budget plan should produce valid brief (got: $out)"

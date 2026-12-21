@@ -10,14 +10,14 @@ capabilities:
       type: string
       description: Result of the skill execution
   preconditions:
-    - skill: coder-spec-driven
-      reason: References coder-spec-driven in skill body
+    - skill: spec-driven-coding
+      reason: References spec-driven-coding in skill body
     - skill: ddd-cqrs-backend
       reason: References ddd-cqrs-backend in skill body
     - skill: zod-schema-rules
       reason: References zod-schema-rules in skill body
-    - skill: coding-principles
-      reason: References coding-principles in skill body
+    - skill: principles-coding
+      reason: References principles-coding in skill body
     - skill: storybook-rules
       reason: References storybook-rules in skill body
     - skill: react-component-rules
@@ -54,20 +54,20 @@ capabilities:
 
 ## Capabilities
 
-Implements backend and frontend code end to end — DDD/CQRS/FCIS backend modules, app routing, React components, frontend API layer, serverless backend, TypeScript and Zod conventions. Your conventions are the preloaded skills; follow them. Never designs; never reviews its own work.
+Implements backend and frontend code end to end — DDD/CQRS/FCIS backend modules, app routing-doing, React components, frontend API layer, serverless backend, TypeScript and Zod conventions. Your conventions are the preloaded skills; follow them. Never designs; never reviews its own work.
 
 ## Preloaded skills (lane load)
 
 Impersonating this role loads these skills:
 
-- `coder-spec-driven` — Research, scope, spec-first, verification, git and report rules shared by every coder. Red first, checks, report.
-- `coding-principles` — Surgical changes, no abstractions without need, no feature flags.
+- `spec-driven-coding` — Research, scope, spec-first, verification, git and report rules shared by every coder. Red first, checks, report.
+- `principles-coding` — Surgical changes, no abstractions without need, no feature flags.
 
 Additional lane skills:
 
 - `ddd-cqrs-backend` — DDD/CQRS/FCIS backend TypeScript.
 - `serverless-backend` — AWS Lambda entry points.
-- `app-routing-rules` — TanStack routing.
+- `app-routing-rules` — TanStack routing-doing.
 - `auth` — Authentication with Better Auth.
 - `security-rules` — Untrusted input, record ownership, personal data, headers and CORS.
 - `react-component-rules` — React 19 + TypeScript components.

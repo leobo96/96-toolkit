@@ -2,25 +2,25 @@ shared	agent-behavior-rules	i need a big refactor of the whole auth module, just
 shared	shared-engineer-roles	what is the difference between a product engineer and a platform engineer here?	write a bash one-liner that counts lines in all .ts files
 registry	registry-repo-concepts	what does the Base branch key mean in this repo's orchestrator section and where is it defined?	convert 72 Fahrenheit to Celsius
 manager-entry	assign-issue	there are 5 issues from the tracker, size them and decide which role owns each	what does HTTP 418 mean?
-dev-ex	add-skills-to-organization	i wrote a new skill, which plugin and role agent should own it?	write a haiku about the sea
-dev-ex	analytics-tracking-audit	audit whether the tracking events for our signup flow actually work and reconcile	what is the boiling point of water at altitude?
-dev-ex	command-to-skill-alias	convert the /ship user command into a skill with an alias command	explain what a closure is in JavaScript
-dev-ex	find-enforcement-opportunities	which of our skill rules could be enforced by a Grit lint rule or a post-edit hook?	translate good morning into Italian
+dev-ex	skills-organization-adding	i wrote a new skill, which plugin and role agent should own it?	write a haiku about the sea
+dev-ex	analytics-tracking-auditing	audit whether the tracking events for our signup flow actually work and reconcile	what is the boiling point of water at altitude?
+dev-ex	command-skill-aliasing	convert the /ship user command into a skill with an alias command	explain what a closure is in JavaScript
+dev-ex	enforcement-opportunities-finding	which of our skill rules could be enforced by a Grit lint rule or a post-edit hook?	translate good morning into Italian
 dev-ex	monorepo-health-check	run a monorepo health check: typecheck, lockfile conflicts, workspace exports	give me a recipe for pancakes
 dev-ex	declutter-cleanup	audit this repo for clutter and hygiene problems and propose cleanup batches	what year did the Berlin Wall fall?
-dev-ex	session-prompt-audit	audit my session logs for prompts I always answer the same way	sort the list [3,1,2] in Python
+dev-ex	prompt-auditing	audit my session logs for prompts I always answer the same way	sort the list [3,1,2] in Python
 librarian	curate-wiki	curate and refresh the repo's LLM wiki from its raw sources	who wrote Hamlet?
 librarian	docs-governance	audit that every doc we produced is saved in docs/raw_sources or .docs	how many days are in a leap year?
 platform	backport	merge the base branch back into the integration branch after the squash release	what is 15 percent of 240?
-platform	git-flow-release	rebase my feature branch and force-push it, then open a PR	name three primary colors
-platform	merge-gate	this PR is about to be merged, give me a verdict: auto-merge, human review or stop?	what is the tallest mountain on earth?
-platform	persisted-schema-migration	i need to rename a persisted key that the web app reads from DynamoDB rows, how do we ship it safely?	explain the difference between let and const
-platform	pr-hygiene-gate	run the pre-PR hygiene gate before I open this PR	what rhymes with orange?
-platform	preflight-checks	i am starting ticket ENG-123, run the preflight checks for overlapping work and stale base	how many ounces are in a pound?
+platform	releases-releasing	rebase my feature branch and force-push it, then open a PR	name three primary colors
+platform	merge-gating	this PR is about to be merged, give me a verdict: auto-merge, human review or stop?	what is the tallest mountain on earth?
+platform	migration-schema-persisting	i need to rename a persisted key that the web app reads from DynamoDB rows, how do we ship it safely?	explain the difference between let and const
+platform	pr-hygiene-gating	run the pre-PR hygiene gate before I open this PR	what rhymes with orange?
+platform	checks-preflight	i am starting ticket ENG-123, run the preflight checks for overlapping work and stale base	how many ounces are in a pound?
 platform	promote	open the promotion draft PR from the integration branch to main with a changelog	what is the plural of cactus?
 platform	retarget-branch	my PR is CONFLICTING and needs rebasing, it is the upper PR of a stack	what is the speed of light?
 platform	satellite-app-linking	we are creating a new internal admin web app that the main app sends users to, set up addresses per stage	what is a palindrome?
-platform	sst-stage-ops	this change removes a CloudFormation export, plan the two-wave removal	what is the square root of 144?
+platform	sst-stage-operating	this change removes a CloudFormation export, plan the two-wave removal	what is the square root of 144?
 prod-ops	hotfix	prod is broken, I need a hotfix reaching production without waiting for the next promotion	tell me a joke about cats
 prod-ops	use-case-nonprod-error-triage	triage the unresolved staging and dev error-monitoring issues before promotion	what is the largest planet?
 prod-ops	use-case-prod-error-triage	triage the unresolved production Sentry issues ranked by user impact	spell necessary backwards
@@ -38,49 +38,49 @@ product	agentic-manager-product-design-ux-rules	review this add/edit/remove enti
 visual	foundations-rules	this screen looks off, audit hierarchy, spacing and radii	how many continents are there?
 visual	web-design-rules	design a landing page and pricing page for our product, plus the docs and blog index	redesign the settings dashboard form and its empty states
 visual	slide-design-rules	design a slide deck for the quarterly review and restyle the handoff presentation	build a landing page with pricing and a blog index
-visual	visual-critique-review	critique our landing page, audit this slide deck, and score the visual layer of this settings dashboard	give the full product verdict on this dashboard: task completion, empty states and PRD completeness
+visual	reviewing-critique-visual	critique our landing page, audit this slide deck, and score the visual layer of this settings dashboard	give the full product verdict on this dashboard: task completion, empty states and PRD completeness
 product	app-routing-rules	add a new route with a layout guard in our TanStack Router code-based route tree	what is the opposite of hot?
 product	auth	implement email and password sign-in with two-factor using Better Auth	what is the currency of Canada?
-product	coder-spec-driven	implement a new endpoint that returns a customer's invoices; research first, write a spec, then implement and verify	how many legs does a spider have?
-product	coding-principles	should I add a new abstraction and a config flag for this? review the scope of my change	what is the smallest prime number?
+product	spec-driven-coding	implement a new endpoint that returns a customer's invoices; research first, write a spec, then implement and verify	how many legs does a spider have?
+product	principles-coding	should I add a new abstraction and a config flag for this? review the scope of my change	what is the smallest prime number?
 product	ddd-cqrs-backend	add a command handler and repository to our DDD/CQRS invoices module	what is the longest river in Africa?
 product	email	build a React email template and send it with Resend with webhook retries	what is a synonym for happy?
 product	extract-components	extract the duplicated UI into reusable components and design tokens	what color do you get mixing blue and yellow?
 product	frontend-api-layer	write a TanStack Query hook with cache keys and an optimistic mutation toast	what is the first letter of the Greek alphabet?
 product	frontend-craft-rules	review this long list component for speed, layout shift and touch access	what is 100 divided by 4?
 product	react-component-rules	write a React 19 TypeScript Tailwind component with a container/presentational split	what is the plural of mouse?
-product	reviewer-convention-audit	audit the current git diff against our committed conventions and report violations	name an animal that lives in the Arctic
-product	reviewer-frontend-load-speed	review this screen for perceived speed: loading states, prefetching, optimistic updates	what is the largest ocean?
+product	convention-auditing	audit the current git diff against our committed conventions and report violations	name an animal that lives in the Arctic
+product	load-speed-reviewing	review this screen for perceived speed: loading states, prefetching, optimistic updates	what is the largest ocean?
 product	security-rules	review this endpoint that loads a record for a caller for ownership checks and CORS headers	which planet is called the red planet?
 product	serverless-backend	write a Lambda entry point with a Hono route and a DynamoDB repository using query not scan	what is the opposite of up?
 product	storybook-rules	write Storybook stories for this component with a shadcn wrapper and test providers	what is a verb?
 product	typescript-rules	review this TypeScript for comment style, money fields and enum-like unions	how many seconds in an hour?
-product-research	create-tracker-issue	author a tracker issue in two parts, engineer view then agent context, for adding CSV export	what is the capital of Egypt?
-product-research	email-practices	decide our product email strategy: transactional catalog, lifecycle emails and compliance	what is the chemical formula for water?
+product-research	issue-tracker-creating	author a tracker issue in two parts, engineer view then agent context, for adding CSV export	what is the capital of Egypt?
+product-research	practices-emailing	decide our product email strategy: transactional catalog, lifecycle emails and compliance	what is the chemical formula for water?
 application	use-case-idea-to-prd	turn this pricing idea into a spec and a PRD page with a decisions tab	what is the opposite of fast?
-product-research	plg	design a product-led growth strategy for our new invite feature	what is a triangle with equal sides called?
+product-research	generating-plg	design a product-led growth strategy for our new invite feature	what is a triangle with equal sides called?
 application	use-case-prd-to-tracker-work	turn this PRD page into milestones, macro issues and sub-issues in the tracker	what is the past tense of run?
 product-research	reviewing	review this PRD for quality and acceptance criteria clarity	what is 9 plus 10?
 qa	ci-failure-fixing	CI is failing on my PR, diagnose each failing shard and fix the new failures	what is the capital of Kenya?
-qa	debug-bug-fix-verification	fix this bug: the total shows NaN when the cart is empty, and prove it is fixed	what color is the sky?
-qa	journey-walk	walk every persona through the purchase and redeem flow on the deployed stage	what is 3 cubed?
-qa	pre-launch-sweep	we launch next week, do a pre-launch sweep: accessibility, performance, mobile, forms	name a mammal that flies
+qa	verification-bug-fixing	fix this bug: the total shows NaN when the cart is empty, and prove it is fixed	what color is the sky?
+qa	walking-journey	walk every persona through the purchase and redeem flow on the deployed stage	what is 3 cubed?
+qa	sweep-pre-launch	we launch next week, do a pre-launch sweep: accessibility, performance, mobile, forms	name a mammal that flies
 qa	sign-off	sign off this PR before shipping to prod: is it tested and safe to release?	what is the largest country by area?
 qa	test-architecture-rules	restructure these vitest tests: choose the right layer and fix the mocks and spies	what is the plural of child?
-qa	test-suite-audit	our test suite is slow and flaky, audit it and speed up CI	what is the capital of Peru?
+qa	auditing-test-suite	our test suite is slow and flaky, audit it and speed up CI	what is the capital of Peru?
 security	security-pre-launch-sweep	do a security sweep before ship: ownership checks, headers, personal data in logs, dependencies	what is the opposite of big?
-security	security-sign-off	sign off this release for security before shipping to prod	how many sides does a hexagon have?
+security	sign-off-securing	sign off this release for security before shipping to prod	how many sides does a hexagon have?
 comms	create-slides-artifact	make a slide deck about our Q3 results as a Claude artifact	what is the capital of Chile?
 shared	dev-servers	start the dev servers and Storybook for this worktree	what is 12 times 12?
 shared	feature-map	we are starting work in this repo, is there a feature map? map the codebase	what is the plural of leaf?
 comms	handoff	write a handoff note for a teammate taking over this work	what is the opposite of early?
 manager-entry	manager-entry-manager-onboard	the manager-entry is stale, layer my personal orchestrator on this repo's	what is a rectangle with equal sides called?
-shared	routing	size this change as tier S, M or L and brief the coders for it	what is the capital of Norway?
-shared	whats-next	what is next? where do things stand?	what is 20 percent of 50?
+shared	routing-doing	size this change as tier S, M or L and brief the coders for it	what is the capital of Norway?
+shared	next-optimizing	what is next? where do things stand?	what is 20 percent of 50?
 comms	write-team-messages	draft a team-channel message announcing the release, for my approval before sending	what is the plural of foot?
-admin	preferences	check my personal preferences on whether to ask me for confirmation before this local command	what is the capital of Norway?
+admin	preferences-reading	check my personal preferences-reading on whether to ask me for confirmation before this local command	what is the capital of Norway?
 registry	registry	which agent or skill implements the engineering reviewer role here, and which plugin provides it?	what is the capital of Norway?
-shared	impersonate-role	should I impersonate the coder role myself or spawn it as a subagent for this step?	what is the capital of Norway?
+shared	role-impersonating	should I impersonate the coder role myself or spawn it as a subagent for this step?	what is the capital of Norway?
 adapters	tracker-port	I need to read an issue and add a comment to it in our tracker without naming a vendor, which operations exist?	write a haiku about autumn
 adapters	support-inbox-port	which operations can a skill use to search support conversations and read help-center articles?	convert 30 Celsius to Fahrenheit
 adapters	error-monitor-port	which operations exist to search grouped errors and read one event from the error monitor?	what is the tallest mountain in Europe?

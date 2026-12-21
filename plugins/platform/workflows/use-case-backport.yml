@@ -9,10 +9,10 @@ inputs:
     type: string
     description: "The base branch to merge from"
 depends_on:
-  - skill: git-flow-release
+  - skill: releases-releasing
 steps:
   - id: backport
-    skill: git-flow-release
+    skill: releases-releasing
     inputs:
       action: "backport"
       source: "{{ inputs.source_branch }}"

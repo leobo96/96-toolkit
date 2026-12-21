@@ -25,14 +25,14 @@ See `SKILL.md` frontmatter `capabilities` block for inputs, outputs, preconditio
 
 **11 skill(s):**
 
-- [`add-skills-to-organization`](skills/add-skills-to-organization.md)
-- [`analytics-tracking-audit`](skills/analytics-tracking-audit.md)
-- [`command-to-skill-alias`](skills/command-to-skill-alias.md)
-- [`cut-text`](skills/cut-text.md)
+- [`skills-organization-adding`](skills/skills-organization-adding.md)
+- [`analytics-tracking-auditing`](skills/analytics-tracking-auditing.md)
+- [`command-skill-aliasing`](skills/command-skill-aliasing.md)
+- [`text-cutting`](skills/text-cutting.md)
 - [`declutter-cleanup`](skills/declutter-cleanup.md)
 - [`dev-servers`](skills/dev-servers.md)
 - [`feature-map`](skills/feature-map.md)
-- [`find-enforcement-opportunities`](skills/find-enforcement-opportunities.md)
+- [`enforcement-opportunities-finding`](skills/enforcement-opportunities-finding.md)
 - [`monorepo-health-check`](skills/monorepo-health-check.md)
 - [`resume-e2e-audit`](skills/resume-e2e-audit.md)
-- [`session-prompt-audit`](skills/session-prompt-audit.md)
+- [`prompt-auditing`](skills/prompt-auditing.md)

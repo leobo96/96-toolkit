@@ -23,11 +23,11 @@ design system) stays with the product team.
   legibility, pacing, speaker notes, facts-only lint. Absorbed the slide
   design references formerly vendored in the comms slides skill.
 
-- `design-md-model` — the DESIGN.md model (frontmatter tokens and rules,
+- `model-designing` — the DESIGN.md model (frontmatter tokens and rules,
   table-first body, generated tables) and the existence and compliance gate
   every visual and UI skill runs for its own part.
 
-- `visual-critique-review` — the shared visual critique base
+- `reviewing-critique-visual` — the shared visual critique base
   for every surface: modes (Persuade, Read, Experience, Operate) declared
   before scoring, cold passes, concept veto, detector taxonomy with
   reasoned ignores, seven-dimension critique, floor-gated visual score V.

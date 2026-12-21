@@ -6,7 +6,7 @@ const CORE = ['overview', 'get-started', 'guides', 'concepts', 'reference', 'age
 const skillByName = {
   'use-case-bugfix': { name: 'use-case-bugfix', plugin: 'delivery' },
   'use-case-add-content': { name: 'use-case-add-content', plugin: 'delivery' },
-  'coding-principles': { name: 'coding-principles', plugin: 'delivery' },
+  'principles-coding': { name: 'principles-coding', plugin: 'delivery' },
   'auth': { name: 'auth', plugin: 'delivery' },
 }
 const conceptBySlug = { 'how-skills-work': { slug: 'how-skills-work', title: 'How skills work' } }
@@ -15,7 +15,7 @@ const full = {
   name: 'delivery',
   sections: {
     guides: ['use-case-bugfix', 'use-case-add-content'],
-    reference: ['coding-principles', 'auth'],
+    reference: ['principles-coding', 'auth'],
     startHere: 'use-case-add-content',
     concepts: ['how-skills-work'],
     agents: ['eng'],
@@ -31,7 +31,7 @@ test('plugin sidebar groups follow the core order', () => {
 test('guides and reference are alphabetical, agents and concepts link their pages', () => {
   const g = Object.fromEntries(buildPluginSidebar(full, skillByName, conceptBySlug, agentByName).groups.map((x) => [x.id, x.items]))
   assert.deepEqual(g.guides.map((i) => i.title), ['use-case-add-content', 'use-case-bugfix'])
-  assert.deepEqual(g.reference.map((i) => i.title), ['auth', 'coding-principles'])
+  assert.deepEqual(g.reference.map((i) => i.title), ['auth', 'principles-coding'])
   assert.equal(g.agents[0].href, 'agents/eng/')
   assert.equal(g.concepts[0].href, 'concepts/how-skills-work/')
   assert.equal(g.overview[0].href, 'plugins/delivery/')

@@ -7,16 +7,16 @@ can_spawn: false
 tools: Read, Grep, Glob, Edit, Write, Bash, Agent, AskUserQuestion, Skill, TodoWrite, WebFetch, WebSearch, Monitor, EnterWorktree, ToolSearch, Artifact, ArtifactData, ArtifactComments
 skills:
   - ship
-  - merge-gate
+  - merge-gating
   - promote
   - hotfix
-  - git-flow-release
+  - releases-releasing
   - backport
   - retarget-branch
-  - persisted-schema-migration
-  - sst-stage-ops
-  - preflight-checks
-  - pr-hygiene-gate
+  - migration-schema-persisting
+  - sst-stage-operating
+  - checks-preflight
+  - pr-hygiene-gating
   - satellite-app-linking
 disallowedTools: mcp__*
 ---

@@ -7,7 +7,7 @@ can_spawn: false
 tools: Read, Grep, Glob, Edit, Write, Bash, Skill, TodoWrite, WebFetch, WebSearch, ToolSearch
 skills:
   - security-pre-launch-sweep
-  - security-sign-off
+  - sign-off-securing
 disallowedTools: mcp__*
 ---
 ---

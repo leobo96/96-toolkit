@@ -18,7 +18,7 @@
     "model": {
       "type": "string",
       "enum": ["inherit"],
-      "description": "Model routing: inherit means the orchestrator's model is used"
+      "description": "Model routing-doing: inherit means the orchestrator's model is used"
     },
     "tools": {
       "type": "array",

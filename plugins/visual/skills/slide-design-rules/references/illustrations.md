@@ -6,7 +6,7 @@ Recipe for the one-illustration-per-role rule in the slide-design skill.
 - One 280 by 280 tile, rounded 24, flat fill from the design system (a tint on light slides, a raised night tone on dark ones). No gradients, no shadows.
 - Shapes only: rectangles, circles, lines, paths. Stroke width 6, round caps and joins, ink colour from the system.
 - One accent colour for the single thing that matters (the hub, the check, the pen). Everything else is ink on the tile.
-- Draw the job, not a mascot: routing hub for an orchestrator, checklist for a product lead, canvas and pen for a designer, magnifier for a design reviewer, code window for a coder, code window with a check badge for a code reviewer, one person with role tiles for an impersonator, pipeline for a release manager, alert triangle for triage, gear for developer experience, shield with check for a sign-off gate.
+- Draw the job, not a mascot: routing-doing hub for an orchestrator, checklist for a product lead, canvas and pen for a designer, magnifier for a design reviewer, code window for a coder, code window with a check badge for a code reviewer, one person with role tiles for an impersonator, pipeline for a release manager, alert triangle for triage, gear for developer experience, shield with check for a sign-off gate.
 - Do not mix in an icon library the design system does not allow. Hand-drawn shapes in the palette are fine.
 
 ## Limits from the slide format

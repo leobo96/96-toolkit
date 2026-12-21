@@ -10,10 +10,10 @@ Plugins should be independent. Today a plugin's own `*-dependencies` skill names
 Dependency (what a plugin needs) is a separate question from control (who directs or invokes whom). This change touches dependency only. Control stays as in `ARCHITECTURE.md`.
 
 ## Goals
-- One machine-readable table in `composition-root` maps every alias to a plugin and a skill or agent.
+- One machine-readable table in `roots-composing` maps every alias to a plugin and a skill or agent.
 - Each plugin's dependencies skill has one required row, `registry`, and no other module.
 - Outside the registry, plugin text names no other plugin, skill or agent; it uses alias words.
-- The repo vocabulary (the concept keys such as `Base branch`) moves into `composition-root`, so the one required alias, `repo-vocabulary`, resolves inside the registry plugin itself.
+- The repo vocabulary (the concept keys such as `Base branch`) moves into `roots-composing`, so the one required alias, `repo-vocabulary`, resolves inside the registry plugin itself.
 - A test enforces both rules.
 
 ## Non-goals
@@ -33,27 +33,27 @@ Dependency (what a plugin needs) is a separate question from control (who direct
 - Test 33 and the star-layout tests assert the current shape and are rewritten, not deleted.
 
 ## Approaches
-- **A. Central registry table (chosen).** One table in `composition-root`, one `registry` row per plugin, a test that bans plugin names outside the registry. One place to maintain; one large edit; the registry becomes required everywhere.
+- **A. Central registry table (chosen).** One table in `roots-composing`, one `registry` row per plugin, a test that bans plugin names outside the registry. One place to maintain; one large edit; the registry becomes required everywhere.
 - **B. Per-plugin tables pointing at registry roles.** Smaller edit, about 45 rows stay duplicated, and nothing says what a role resolves to without also listing it centrally.
 - **C. Roles in words, the tech lead's brief supplies skills.** Workers fully standalone, but cannot deliver rules that must apply with no brief, such as the repo vocabulary.
 
 Chosen: A, because it is the only one with a single place to maintain and a test that can enforce the rule.
 
 ## Design
-0. **Vocabulary moves.** `git mv` the skill to `composition-root` as `composition-root-repo-concepts` (my call: skills carry their plugin's prefix). Its content is unchanged. The `repo-vocabulary` registry row targets it, required. The constitution loses the skill and keeps agent behavior rules, engineer roles and the stand-ins; it gets the same single `registry` row as every plugin.
-1. **Registry table.** `plugins/composition-root/skills/composition-root/references/registry.md`, columns `Alias | Kind | Target plugin | Target name | Need`. It holds the 27 aliases above plus a section for the `admin` command exception. `modules.md` stays as the prose map.
-2. **Plugin dependencies skill.** Each of the 13 plugins keeps `<plugin>-dependencies` with one row: `registry | composition-root | skill composition-root | required`. The skill says: to resolve "the `<alias>` dependency", look it up in the registry. Need (optional or required) is read from the registry row.
+0. **Vocabulary moves.** `git mv` the skill to `roots-composing` as `composition-root-repo-concepts` (my call: skills carry their plugin's prefix). Its content is unchanged. The `repo-vocabulary` registry row targets it, required. The constitution loses the skill and keeps agent behavior rules, engineer roles and the stand-ins; it gets the same single `registry` row as every plugin.
+1. **Registry table.** `plugins/roots-composing/skills/roots-composing/references/registry.md`, columns `Alias | Kind | Target plugin | Target name | Need`. It holds the 27 aliases above plus a section for the `admin` command exception. `modules.md` stays as the prose map.
+2. **Plugin dependencies skill.** Each of the 13 plugins keeps `<plugin>-dependencies` with one row: `registry | roots-composing | skill roots-composing | required`. The skill says: to resolve "the `<alias>` dependency", look it up in the registry. Need (optional or required) is read from the registry row.
 3. **Plugin text.** Replace direct plugin, skill and agent names with alias words ("the `coder` dependency"). Exact names stay only where the harness needs them (an agent's `skills:` preload, hooks, templates) and in the registry.
 4. **Composition root rules.** Update its `SKILL.md`: resolution goes through `registry.md`; it still holds no rule about any module.
-5. **Tests.** Rewrite test 33: every plugin except the registry depends only on `composition-root`; the registry depends on nothing; every alias used in text exists in `registry.md`; every registry target exists; no plugin outside the registry names another plugin or skill (allowlist: harness-required names and `admin` commands).
+5. **Tests.** Rewrite test 33: every plugin except the registry depends only on `roots-composing`; the registry depends on nothing; every alias used in text exists in `registry.md`; every registry target exists; no plugin outside the registry names another plugin or skill (allowlist: harness-required names and `admin` commands).
 
 ## Behavior change
-- Installing any plugin without `composition-root` now fails the "required" rule for the whole alias mechanism. Optional aliases still degrade by skipping the step.
+- Installing any plugin without `roots-composing` now fails the "required" rule for the whole alias mechanism. Optional aliases still degrade by skipping the step.
 - Required aliases now resolve through the registry, one hop further.
 
 ## PR split
 1. Land #160 first.
-2. Registry table and composition-root changes, with the new test in report-only mode.
+2. Registry table and roots-composing changes, with the new test in report-only mode.
 3. Per-plugin migration, one PR per plugin or small batch: dependencies skill plus text, in the order soft-skills, constitution, roles, ctpo, dev-ex, admin.
 4. Turn the test on as a hard failure and remove the old star-layout assertions.
 

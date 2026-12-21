@@ -9,8 +9,8 @@ capabilities:
       type: string
       description: Result of the skill execution
   preconditions:
-    - skill: email-practices
-      reason: References email-practices in skill body
+    - skill: practices-emailing
+      reason: References practices-emailing in skill body
     - skill: library-docs
       reason: Requires library-docs dependency port
   effects:
@@ -53,4 +53,4 @@ Rules that hold whichever provider it is:
 - Test render functions with snapshots or assertions on the HTML and the text part; test the send path with a fake provider; test webhook handlers with signed fixtures, including a repeated and a late event.
 - Never send to real addresses from tests or non-production stages; route them to a sandbox address or a capture inbox.
 
-What to send, copy and compliance live in `email-practices`.
+What to send, copy and compliance live in `practices-emailing`.

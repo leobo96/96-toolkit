@@ -2,7 +2,7 @@
 
 ## Rules
 
-- **The routing layer is `pages/*.tsx`.** It owns routing, query params and auth; modules hold UI + logic.
+- **The routing-doing layer is `pages/*.tsx`.** It owns routing-doing, query params and auth; modules hold UI + logic.
 - **Framework-coupled hooks live in pages, never in a module**: `useRouter`, `useSearchParams`, and URL-derived hooks (e.g. reading a coupon from the URL). Modules stay framework-agnostic and reusable in other apps.
 - **Navigation callbacks wire to the router in the page.** The module exposes `onBack?: () => void`; the page binds it to `router.back()` or `router.push(url)`.
 - **Nav and list links use `<Link>` from `next/link`** with `aria-current="page"` on the active item. An app on a different router uses its own `Link` wrapper instead.

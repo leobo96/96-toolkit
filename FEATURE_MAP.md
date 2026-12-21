@@ -13,7 +13,7 @@ Each entry is verified at its own commit. An entry whose paths changed since the
 - Default owner: Leo.
 
 ## Contents
-- [Core behavior rules](#core-behavior-rules) · [Guard hooks](#guard-hooks) · [Lint rules](#lint-rules) · [Admin commands](#admin-commands) · [Manager and routing](#manager-and-routing) · [Product team](#product-team) · [Platform and release](#platform-and-release) · [Product operations](#product-operations) · [QA and security sign-off](#qa-and-security-sign-off) · [DevEx](#devex) · [Docs governance](#docs-governance) · [Soft skills](#soft-skills) · [Composition root and personal preferences](#composition-root-and-personal-preferences) · [Personal copy](#personal-copy)
+- [Core behavior rules](#core-behavior-rules) · [Guard hooks](#guard-hooks) · [Lint rules](#lint-rules) · [Admin commands](#admin-commands) · [Manager and routing-doing](#manager-and-routing) · [Product team](#product-team) · [Platform and release](#platform-and-release) · [Product operations](#product-operations) · [QA and security sign-off](#qa-and-security-sign-off) · [DevEx](#devex) · [Docs governance](#docs-governance) · [Soft skills](#soft-skills) · [Composition root and personal preferences-reading](#composition-root-and-personal-preferences) · [Personal copy](#personal-copy)
 
 ## Core behavior rules
 
@@ -21,7 +21,7 @@ Each entry is verified at its own commit. An entry whose paths changed since the
 - **Backend:** `plugins/management/skills/*` (4 skills).
 - **Specs:** `tests/cases/21-one-home-per-core-rule.sh`, `tests/cases/26-vocabulary.sh`.
 - **Terms:** vocabulary key: a named repo value such as Base branch.
-- **Entry points:** `plugins/integrations/skills/vocabulary-port/SKILL.md`, `plugins/integrations/skills/vocabulary-adapters/SKILL.md`, `plugins/management/skills/agent-behavior-rules/SKILL.md`.
+- **Entry points:** `plugins/integrations/skills/vocabulary-port/SKILL.md`, `plugins/integrations/skills/adapters-vocabulary/SKILL.md`, `plugins/management/skills/agent-behavior-rules/SKILL.md`.
 - **Verified:** 61ff795d · 2026-12-08 · confidence medium
 
 ## Guard hooks
@@ -54,13 +54,13 @@ Each entry is verified at its own commit. An entry whose paths changed since the
 - **Entry points:** `plugins/release/commands/ship/SKILL.md`, `plugins/release/commands/hotfix/SKILL.md`.
 - **Verified:** 61ff795d · 2026-12-08 · confidence medium
 
-## Manager and routing
+## Manager and routing-doing
 
 - **What:** the Tech Lead agent sizes a change (tier S, M, L), briefs coders, coordinates review and QA.
-- **Backend:** `plugins/manager-entry/agents/manager-entry.md`, `plugins/management/skills/assign-issue`, `plugins/management/skills/routing`, `plugins/management/skills/manager-entry-manager-onboard`.
+- **Backend:** `plugins/manager-entry/agents/manager-entry.md`, `plugins/management/skills/assign-issue`, `plugins/management/skills/routing-doing`, `plugins/management/skills/manager-entry-manager-onboard`.
 - **Specs:** `plugins/management/skills/assign-issue/eval`, `plugins/management/skills/manager-entry-manager-onboard/eval`.
 - **Terms:** tier S/M/L: change size that decides how much planning and review it gets.
-- **Entry points:** `plugins/manager-entry/agents/manager-entry.md`, `plugins/management/skills/routing/SKILL.md`.
+- **Entry points:** `plugins/manager-entry/agents/manager-entry.md`, `plugins/management/skills/routing-doing/SKILL.md`.
 - **Verified:** 5103afb8 (uncommitted changes on top) · 2026-12-08 · confidence medium
 
 ## Product team
@@ -69,7 +69,7 @@ Each entry is verified at its own commit. An entry whose paths changed since the
 - **Backend:** `plugins/agentic-manager-product/agents/*` (ux-researcher, pm-reviewer, ui-designer, ui-designer-reviewer, prototype-builder, prototype-reviewer, eng, eng-reviewer), `plugins/agentic-manager-product/skills/*` (31 skills: `product-pm-*`, `product-design-*`, `product-eng-*`).
 - **Specs:** `plugins/agentic-manager-product/evals`.
 - **Terms:** hand: a role bot; sidecar review: review that oversees work without being downstream of it.
-- **Entry points:** `plugins/agentic-manager-product/agents/ux-researcher.md`, `plugins/agentic-manager-product/skills/coder-spec-driven/SKILL.md`.
+- **Entry points:** `plugins/agentic-manager-product/agents/ux-researcher.md`, `plugins/agentic-manager-product/skills/spec-driven-coding/SKILL.md`.
 - **Verified:** 5103afb8 (uncommitted changes on top) · 2026-12-08 · confidence medium
 
 ## Platform and release
@@ -94,7 +94,7 @@ Each entry is verified at its own commit. An entry whose paths changed since the
 - **What:** independent verification, journey walks, test audits, pre-launch sweeps and sign-off gates before shipping.
 - **Backend:** `plugins/agentic-qa/agents/qa.md` and `plugins/agentic-qa/skills/*` (7 skills), `plugins/agentic-security/agents/security.md` and `plugins/agentic-security/skills/*` (2 skills).
 - **Terms:** sign-off gate: a user-invoked check before shipping; QA sign-off blocks the ship, security sign-off is advisory and runs after QA.
-- **Entry points:** `plugins/agentic-qa/skills/sign-off/SKILL.md`, `plugins/agentic-security/skills/security-sign-off/SKILL.md`.
+- **Entry points:** `plugins/agentic-qa/skills/sign-off/SKILL.md`, `plugins/agentic-security/skills/sign-off-securing/SKILL.md`.
 - **Verified:** 61ff795d · 2026-12-08 · confidence high
 
 ## DevEx
@@ -102,7 +102,7 @@ Each entry is verified at its own commit. An entry whose paths changed since the
 - **What:** improves agent capabilities and codebase health: rules, enforcement discovery, declutter, session prompt audit.
 - **Backend:** `plugins/dev-ex/agents/*` (dev-ex, dev-ex-reviewer), `plugins/dev-ex/skills/*` (8 skills).
 - **Specs:** `plugins/dev-ex/evals`.
-- **Entry points:** `plugins/dev-ex/agents/dev-ex.md`, `plugins/dev-ex/skills/find-enforcement-opportunities/SKILL.md`.
+- **Entry points:** `plugins/dev-ex/agents/dev-ex.md`, `plugins/dev-ex/skills/enforcement-opportunities-finding/SKILL.md`.
 - **Verified:** 61ff795d · 2026-12-08 · confidence medium
 
 ## Docs governance
@@ -134,15 +134,15 @@ Each entry is verified at its own commit. An entry whose paths changed since the
 ## Visual design (foundations, web, slides and review)
 
 - **What:** the visual foundations every surface shares (hierarchy, spacing, surfaces, color, typography) plus web design rules for landing, pricing, docs, blog and portfolio (surface modes, macrostructure, material inventory, tiered gates, anti-defaults; principles rewritten from Hallmark, Taste, Anthropic frontend-design and Impeccable with NOTICE attribution) and slide design rules for decks (sequence, action titles, diagrams, pacing, facts-only lint; baseline references moved from comms, mechanisms rewritten from huashu-design), as a library extracted from product; UI design stays in product and comms keeps audience, message and artifact mechanics. The parallel visual reviewer judges web and slide output in a fresh context (modes before scoring, concept veto, detector taxonomy, seven-dimension critique); web and slide output is never self-scored.
-- **Backend:** `plugins/visual/skills/*` (7 skills: `foundations-rules`, `color-rules`, `typography-rules`, `web-design-rules`, `slide-design-rules`, `visual-critique-review`, `domain-visual-init-design-context`).
+- **Backend:** `plugins/visual/skills/*` (7 skills: `foundations-rules`, `color-rules`, `typography-rules`, `web-design-rules`, `slide-design-rules`, `reviewing-critique-visual`, `domain-visual-init-design-context`).
 - **Specs:** `plugins/visual/evals`.
-- **Entry points:** `plugins/visual/README.md`, `plugins/visual/skills/foundations-rules/SKILL.md`, `plugins/visual/skills/web-design-rules/SKILL.md`, `plugins/visual/skills/slide-design-rules/SKILL.md`, `plugins/visual/skills/visual-critique-review/SKILL.md`, `plugins/visual/skills/domain-visual-init-design-context/SKILL.md`.
+- **Entry points:** `plugins/visual/README.md`, `plugins/visual/skills/foundations-rules/SKILL.md`, `plugins/visual/skills/web-design-rules/SKILL.md`, `plugins/visual/skills/slide-design-rules/SKILL.md`, `plugins/visual/skills/reviewing-critique-visual/SKILL.md`, `plugins/visual/skills/domain-visual-init-design-context/SKILL.md`.
 - **Verified:** 2026-12-12 · confidence medium
 
-## Router, registry and personal preferences
+## Router, registry and personal preferences-reading
 
-- **What:** how the plugins compose: a module is a plugin that refers only to itself; every plugin depends only on the router, whose registry table defines each dependency alias and which holds the repo vocabulary; and the owner's personal working preferences.
-- **Backend:** `plugins/manager-entry/skills/manager-entry/SKILL.md`, `plugins/management/skills/preferences/SKILL.md`.
+- **What:** how the plugins compose: a module is a plugin that refers only to itself; every plugin depends only on the router, whose registry table defines each dependency alias and which holds the repo vocabulary; and the owner's personal working preferences-reading.
+- **Backend:** `plugins/manager-entry/skills/manager-entry/SKILL.md`, `plugins/management/skills/preferences-reading/SKILL.md`.
 - **Terms:** module: a plugin; dependency alias: a name for something in another module, defined only in the entry's registry table (`references/registry.md`); entry: what each module provides and depends on (the `manager-entry` plugin); direct report: a role the tech lead delegates to (the product roles, QA, Security, the platform manager, the product maintainer, DevEx, the Librarian).
 - **Entry points:** `plugins/manager-entry/skills/manager-entry/SKILL.md`, `ARCHITECTURE.md` (Entry and registry).
 - **Verified:** not yet verified

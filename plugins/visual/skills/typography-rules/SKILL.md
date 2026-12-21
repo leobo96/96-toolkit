@@ -50,8 +50,8 @@ Prescriptive rules for text on the web. This skill is a router: load the full gu
 
 The project's own type tokens come first; these references fill the gaps they leave.
 
-- **Roles, not overrides:** give each text style a named role (`--text-<role>` token plus utilities) and pass only the role at call sites, never size, weight, colour or `className`. Details: the Tailwind migration reference of the `design-md-model` skill.
+- **Roles, not overrides:** give each text style a named role (`--text-<role>` token plus utilities) and pass only the role at call sites, never size, weight, colour or `className`. Details: the Tailwind migration reference of the `model-designing` skill.
 
 ## DESIGN.md gate
 
-Before work, run the `design-md-model` gate: P0 means stop, never design on a guess. Your part: `typography` and the type rules (voice, size floors). Sizes, families and weights come from the scale. A deviation from a token or rule is a finding or a recorded decision, never a quiet change.
+Before work, run the `model-designing` gate: P0 means stop, never design on a guess. Your part: `typography` and the type rules (voice, size floors). Sizes, families and weights come from the scale. A deviation from a token or rule is a finding or a recorded decision, never a quiet change.

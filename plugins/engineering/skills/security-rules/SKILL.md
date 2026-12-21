@@ -13,10 +13,10 @@ capabilities:
       reason: References ddd-cqrs-backend in skill body
     - skill: zod-schema-rules
       reason: References zod-schema-rules in skill body
-    - skill: coding-principles
-      reason: References coding-principles in skill body
-    - skill: reviewer-convention-audit
-      reason: References reviewer-convention-audit in skill body
+    - skill: principles-coding
+      reason: References principles-coding in skill body
+    - skill: convention-auditing
+      reason: References convention-auditing in skill body
     - skill: serverless-backend
       reason: References serverless-backend in skill body
     - skill: auth
@@ -37,7 +37,7 @@ capabilities:
 Adapted from addyosmani/agent-skills `security-and-hardening` (MIT), cut to what this repo does not already enforce. Project rules override these wherever they conflict.
 
 ## Already owned elsewhere (do not restate)
-Vendor webhooks, retries, idempotency, secrets and PII in logs: `INTEGRATIONS_GUIDE.md` and `INTEGRATIONS_REVIEW_CHECKLIST.md` (`ddd-cqrs-backend`). Sessions, CSRF, trusted origins, auth rate limits: `auth`. Secrets at runtime: `serverless-backend`. Plan-time threat lens: `coding-principles` (this skill is the same thinking at code time). Schema parsing at the boundary: `zod-schema-rules`.
+Vendor webhooks, retries, idempotency, secrets and PII in logs: `INTEGRATIONS_GUIDE.md` and `INTEGRATIONS_REVIEW_CHECKLIST.md` (`ddd-cqrs-backend`). Sessions, CSRF, trusted origins, auth rate limits: `auth`. Secrets at runtime: `serverless-backend`. Plan-time threat lens: `principles-coding` (this skill is the same thinking at code time). Schema parsing at the boundary: `zod-schema-rules`.
 
 ## Threat model before the code
 Read `references/threat-and-ownership.md` when a change adds an endpoint, handler, listener, import or any path that takes data you did not produce.
@@ -69,7 +69,7 @@ Read `references/data-and-headers.md` when a change stores, exports, deletes or 
 - **Run the package manager's audit against the committed lockfile before a release;** triage by reachability, never apply forced fixes automatically.
 
 ## Model output
-Model-generated text is untrusted input: never into a query, shell, path or HTML without validation. Model-output trust boundary and prompt-injection review: `reviewer-convention-audit`.
+Model-generated text is untrusted input: never into a query, shell, path or HTML without validation. Model-output trust boundary and prompt-injection review: `convention-auditing`.
 
 ## Review and sign-off
-Before ship, security verifies these rules independently. The reviewer applies the ownership category in `reviewer-convention-audit`; a missing denied test is a finding.
+Before ship, security verifies these rules independently. The reviewer applies the ownership category in `convention-auditing`; a missing denied test is a finding.

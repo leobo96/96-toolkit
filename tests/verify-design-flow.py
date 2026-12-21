@@ -57,9 +57,9 @@ def parse_frontmatter(content):
 # The new agents we created:
 new_agents = {
     "visual-direction": "plugins/visual/agents/visual-direction.md",
-    "ux-researcher": "plugins/ui-design/agents/ux-researcher.md",
-    "component-library": "plugins/ui-design/agents/component-library.md",
-    "design-flow": "plugins/ui-design/agents/design-flow.md",
+    "ux-researcher": "plugins/designing-ui/agents/ux-researcher.md",
+    "component-library": "plugins/designing-ui/agents/component-library.md",
+    "design-flow": "plugins/designing-ui/agents/design-flow.md",
     "product-researcher": "plugins/product-research/agents/product-researcher.md",
 }
 
@@ -112,7 +112,7 @@ for name, mf in manifests:
         else:
             ok.append(f"{name}: skill '{s}' found")
 
-# ── 4. No ui-design agent preloads a visual-plugin skill ─────────────
+# ── 4. No designing-ui agent preloads a visual-plugin skill ─────────────
 ui_design_agents = ["design-flow", "component-library", "ux-researcher"]
 for name in ui_design_agents:
     mf_path = ROOT / new_agents[name]
@@ -145,13 +145,13 @@ for prd in prds:
 
 # ── 7. Port + adapters exist ────────────────────────────────────────
 integrations_skills = ROOT / "plugins" / "integrations" / "skills"
-for s in ["design-repository-port", "design-repository-refero", "design-repository-mobbin"]:
+for s in ["design-repository-port", "refero-design-repo", "mobbin-design-repo"]:
     check((integrations_skills / s / "SKILL.md").exists(), f"Integration skill: {s}/SKILL.md exists")
 
 # ── 8. registry.md has port + adapter aliases ───────────────────────
 registry_md = ROOT / "plugins" / "management" / "registry.md"
 reg_md_content = registry_md.read_text()
-for alias in ["design-repository", "design-repository-refero", "design-repository-mobbin"]:
+for alias in ["design-repository", "refero-design-repo", "mobbin-design-repo"]:
     check(f"`{alias}`" in reg_md_content, f"registry.md: alias '{alias}' present")
 
 # ── 9. PRD acceptance criteria vs implementation ─────────────────────

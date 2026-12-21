@@ -51,7 +51,7 @@ Read the repo's `DesignRepository` key straight from its vocabulary (the `Repo v
 
 | `DesignRepository` value | Adapter |
 |---|---|
-| Refero | `design-repository-refero` |
-| Mobbin | `design-repository-mobbin` |
+| Refero | `refero-design-repo` |
+| Mobbin | `mobbin-design-repo` |
 
 Unset or not listed: ask once (ask-user) and suggest saving the answer under `DesignRepository`. With no adapter, say this access is unavailable and work from the data the user pastes.

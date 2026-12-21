@@ -116,7 +116,7 @@
       "lane": "product-operate",
       "col": 0,
       "type": "backend",
-      "label": "analytics-tracking-audit",
+      "label": "analytics-tracking-auditing",
       "sublabel": "Scorecard 0-10, gaps",
       "width": 185
     },

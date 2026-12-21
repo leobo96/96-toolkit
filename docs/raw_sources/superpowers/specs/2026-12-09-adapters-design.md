@@ -3,7 +3,7 @@
 # Ports and adapters: `adapters`
 
 ## Intent
-The router listed 22 MCP tools (Linear, Sentry, ActiveCampaign, Chrome) in its `tools:` line, and three role skills hardcode MCP tool names in `allowed-tools` (Linear in `create-tracker-issue` and `prd-to-tracker-work`, Intercom in `write-support-articles`). The user wants the router free of MCP and the vendor knowledge in one new plugin, `adapters`.
+The router listed 22 MCP tools (Linear, Sentry, ActiveCampaign, Chrome) in its `tools:` line, and three role skills hardcode MCP tool names in `allowed-tools` (Linear in `issue-tracker-creating` and `prd-to-tracker-work`, Intercom in `write-support-articles`). The user wants the router free of MCP and the vendor knowledge in one new plugin, `adapters`.
 
 ## Goals
 - The router names no MCP tool (done in the working tree: 22 tools removed, router 0.6.1).
@@ -36,9 +36,9 @@ The router listed 22 MCP tools (Linear, Sentry, ActiveCampaign, Chrome) in its `
   - `tracker`: get-issue, list-issues, list-comments, save-issue, save-comment, list-statuses, list-labels (what the Linear-using skills call today).
   - `support-inbox`: search-conversations, get-conversation (what `write-support-articles` calls).
   - `error-monitor`: search-issues, get-issue-or-event, update-issue.
-- **Adapter skills**: `tracker-linear`, `support-inbox-intercom`, `error-monitor-sentry`. Frontmatter `allowed-tools` lists the MCP tools; the body maps each port operation to a tool and its arguments. Selected by the repo's `Tracker`, `Support inbox`, `Error monitoring` values (already in the vocabulary).
+- **Adapter skills**: `linear-tracker`, `intercom-support`, `sentry-monitoring`. Frontmatter `allowed-tools` lists the MCP tools; the body maps each port operation to a tool and its arguments. Selected by the repo's `Tracker`, `Support inbox`, `Error monitoring` values (already in the vocabulary).
 - Registry: three new capability rows (`tracker`, `support-inbox`, `error-monitor`, optional), owner `adapters`, with Provides rows to the port skills.
-- Role skills: `create-tracker-issue`, `prd-to-tracker-work`, `write-support-articles` lose their `mcp__` `allowed-tools` and say "the `tracker` dependency" (resp. `support-inbox`); not installed means the optional rule (say so, skip).
+- Role skills: `issue-tracker-creating`, `prd-to-tracker-work`, `write-support-articles` lose their `mcp__` `allowed-tools` and say "the `tracker` dependency" (resp. `support-inbox`); not installed means the optional rule (say so, skip).
 - Router: already free of MCP; its triage text asks the `error-monitor` and `tracker` dependencies where it reads them.
 - Tests: case 34 sees the new capability rows and Provides; a new check "no `mcp__` outside `adapters`" (replaces the case 29 allowlist entries); each adapter's tools cover every operation its port lists.
 - Docs: README (twelve plugins), FEATURE_MAP, ARCHITECTURE, CHANGELOG, chart.

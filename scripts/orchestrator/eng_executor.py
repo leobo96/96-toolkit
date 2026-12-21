@@ -3,7 +3,7 @@
 Eng impersonation executor.
 
 When impersonating eng (default transport), the entry agent lane-loads
-`coder-spec-driven` + `coding-principles` and executes the brief as eng would:
+`spec-driven-coding` + `principles-coding` and executes the brief as eng would:
 - research before editing (read existing code and siblings)
 - write tests first (red), then implement
 - run checks (spec-driven)
@@ -22,7 +22,7 @@ from pathlib import Path
 
 def lane_skills():
     """Lane skills loaded when impersonating eng."""
-    return ["coder-spec-driven", "coding-principles"]
+    return ["spec-driven-coding", "principles-coding"]
 
 
 def execute_eng(brief, work_dir):
@@ -59,7 +59,7 @@ def execute_eng(brief, work_dir):
         existing.append(str(module_path))
     if test_path.exists():
         existing.append(str(test_path))
-    # Siblings in the work area (coder-spec-driven: read code you will change).
+    # Siblings in the work area (spec-driven-coding: read code you will change).
     siblings = [str(p) for p in work.glob("*.py") if p.name != test_path.name]
 
     # --- 2. Red: write a failing test for the requested behavior ---

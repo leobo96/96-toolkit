@@ -27,7 +27,7 @@ Every skill named `[role]-*` should live in the plugin matching `[role]`. Except
 A skill's description and body should concern its plugin's role. E.g., an i18n/glossary skill belongs with design (copy voice/tone), not eng; Storybook mechanics belong with eng, not design. Shell safety rules are cross-cutting (soft skills), not dev-ex.
 
 ### 3. Agent → skill reference mismatch
-An agent should primarily reference skills from its own role (plus soft skills). A PM agent referencing platform git-flow skills, or a QA agent referencing eng routing rules, suggests a misplaced skill.
+An agent should primarily reference skills from its own role (plus soft skills). A PM agent referencing platform git-flow skills, or a QA agent referencing eng routing-doing rules, suggests a misplaced skill.
 
 ### 4. Command → skill alias mismatch
 Alias commands under `plugins/admin-commands/commands/` are thin wrappers for skills. Check each wraps the right skill (e.g., `backport` command wraps `backport` skill).
@@ -58,17 +58,17 @@ Run `bash tests/run.sh` — only pre-existing failures allowed. No new failures.
 **7 skill(s):**
 
 - [`ci-failure-fixing`](skills/ci-failure-fixing/)
-- [`debug-bug-fix-verification`](skills/debug-bug-fix-verification/)
-- [`journey-walk`](skills/journey-walk/)
-- [`pre-launch-sweep`](skills/pre-launch-sweep/)
+- [`verification-bug-fixing`](skills/verification-bug-fixing/)
+- [`walking-journey`](skills/walking-journey/)
+- [`sweep-pre-launch`](skills/sweep-pre-launch/)
 - [`sign-off`](skills/sign-off/)
 - [`test-architecture-rules`](skills/test-architecture-rules/)
-- [`test-suite-audit`](skills/test-suite-audit/)
+- [`auditing-test-suite`](skills/auditing-test-suite/)
 
 ## Plugin: `security`
 
 **2 skill(s):**
 
 - [`security-pre-launch-sweep`](skills/security-pre-launch-sweep/)
-- [`security-sign-off`](skills/security-sign-off/)
+- [`sign-off-securing`](skills/sign-off-securing/)
 

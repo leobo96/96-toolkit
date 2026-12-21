@@ -34,7 +34,7 @@ What the role owns end to end, in a few lines. The boundary against the neighbou
 roles, named by role word, never by another plugin's name.
 
 ## Lanes
-The internal routing: intent -> the skill that serves it. One lane per intent a caller
+The internal routing-doing: intent -> the skill that serves it. One lane per intent a caller
 can bring; the caller declares the intent, the role picks the lane. Lane-load line:
 impersonating this role loads only the lane's skill, plus the always-on skills named
 here (or "none"); the skills: preload is for a spawned session.
@@ -70,7 +70,7 @@ reviewer who audits the work, the lead who routes the next step. When work stops
 items open, the handoff note for the next owner.
 ```
 
-Extra sections are allowed between the mandatory ones (a mechanics ledger, routing
+Extra sections are allowed between the mandatory ones (a mechanics ledger, routing-doing
 rules, testing notes) when the role needs them; the six above — Scope, Lanes, Brief,
 Never, Report, Handoff — are always present, in this order.
 

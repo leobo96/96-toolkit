@@ -1,5 +1,5 @@
 # sourced by tests/run.sh; uses its helpers and variables
-echo "== add-skills-to-organization"
+echo "== skills-organization-adding"
 ARPLUGIN="$WORK/arplugin"; ARREPO="$WORK/arrepo"
 mkdir -p "$ARPLUGIN/.claude-plugin" "$ARPLUGIN/skills/demo" "$ARREPO/.agent-catalog/plugins/core-plugin/skills/demo" "$ARREPO/.agent-catalog/skills/repo-only"
 echo '{"name":"core-plugin"}' > "$ARPLUGIN/.claude-plugin/plugin.json"
@@ -7,19 +7,19 @@ printf -- '---\nname: demo\ndescription: Use when demo\n---\n\n## Alpha\n- **One
 cp "$ARPLUGIN/skills/demo/SKILL.md" "$ARREPO/.agent-catalog/plugins/core-plugin/skills/demo/SKILL.md"
 sed 's/demo/repo-only/' "$ARPLUGIN/skills/demo/SKILL.md" > "$ARREPO/.agent-catalog/skills/repo-only/SKILL.md"
 git -C "$ARREPO" init -q -b main
-addrule() { env -u CLAUDE_PLUGIN_ROOT -u LEO_PLUGIN_DIR python3 "$(sk add-skills-to-organization)/scripts/add-rule.py" "$@" 2>&1; }
+addrule() { env -u CLAUDE_PLUGIN_ROOT -u LEO_PLUGIN_DIR python3 "$(sk skills-organization-adding)/scripts/add-rule.py" "$@" 2>&1; }
 addrule demo Alpha "**Two.** second" --plugin "$ARPLUGIN" --repo "$ARREPO" --dry-run | grep -q "WOULD ADD" && ok || bad "dry-run should report WOULD ADD"
 grep -q Two "$ARPLUGIN/skills/demo/SKILL.md" && bad "dry-run must not write" || ok
-addrule demo Alpha "**Two.** second" --plugin "$ARPLUGIN" --repo "$ARREPO" | grep -q "ADDED \[repo\]" && ok || bad "add-skills-to-organization should edit the vendored mirror"
+addrule demo Alpha "**Two.** second" --plugin "$ARPLUGIN" --repo "$ARREPO" | grep -q "ADDED \[repo\]" && ok || bad "skills-organization-adding should edit the vendored mirror"
 check "plugin and mirror stay identical" "$(cmp -s "$ARPLUGIN/skills/demo/SKILL.md" "$ARREPO/.agent-catalog/plugins/core-plugin/skills/demo/SKILL.md" && echo same)" "same"
 check "bullet lands under its section" "$(sed -n 7,8p "$ARPLUGIN/skills/demo/SKILL.md" | tr '\n' '|')" "- **One.** first|- **Two.** second|"
 addrule demo Alpha "**Two.** second" --plugin "$ARPLUGIN" --repo "$ARREPO" | grep -q "already present" && ok || bad "re-run must be a no-op"
 addrule demo Missing "x" --plugin "$ARPLUGIN" --repo "$ARREPO" | grep -q "Sections: Alpha, References" && ok || bad "unknown section should list sections"
 addrule demo References "x" --plugin "$ARPLUGIN" --repo "$ARREPO" | grep -q "bullet list" && ok || bad "non-list section must be refused"
 addrule demo Alpha "**Three.** third" --plugin "$ARPLUGIN" --repo "$ARREPO" --plugin-only | grep -q "\[repo\]" && bad "--plugin-only must not touch the repo" || ok
-mkdir -p "$ARREPO/.agent-catalog/plugins/admin/commands/add-skills-to-organization/scripts"; cp "$(sk add-skills-to-organization)/scripts/add-rule.py" "$ARREPO/.agent-catalog/plugins/admin/commands/add-skills-to-organization/scripts/add-rule.py"
-(cd "$ARREPO" && env -u CLAUDE_PLUGIN_ROOT -u LEO_PLUGIN_DIR python3 .agent-catalog/plugins/admin/commands/add-skills-to-organization/scripts/add-rule.py demo Alpha "**Four.** fourth" --repo "$ARREPO" 2>&1 | grep -q "plugin source not found") && ok || bad "a vendored script without a plugin source should fail clearly"
-(cd "$ARREPO" && env -u CLAUDE_PLUGIN_ROOT LEO_PLUGIN_DIR="$ARPLUGIN" python3 .agent-catalog/plugins/admin/commands/add-skills-to-organization/scripts/add-rule.py demo Alpha "**Four.** fourth" --repo "$ARREPO" 2>&1 | grep -q "ADDED \[plugin\]") && ok || bad "a vendored script should reach the plugin through LEO_PLUGIN_DIR"
+mkdir -p "$ARREPO/.agent-catalog/plugins/admin/commands/skills-organization-adding/scripts"; cp "$(sk skills-organization-adding)/scripts/add-rule.py" "$ARREPO/.agent-catalog/plugins/admin/commands/skills-organization-adding/scripts/add-rule.py"
+(cd "$ARREPO" && env -u CLAUDE_PLUGIN_ROOT -u LEO_PLUGIN_DIR python3 .agent-catalog/plugins/admin/commands/skills-organization-adding/scripts/add-rule.py demo Alpha "**Four.** fourth" --repo "$ARREPO" 2>&1 | grep -q "plugin source not found") && ok || bad "a vendored script without a plugin source should fail clearly"
+(cd "$ARREPO" && env -u CLAUDE_PLUGIN_ROOT LEO_PLUGIN_DIR="$ARPLUGIN" python3 .agent-catalog/plugins/admin/commands/skills-organization-adding/scripts/add-rule.py demo Alpha "**Four.** fourth" --repo "$ARREPO" 2>&1 | grep -q "ADDED \[plugin\]") && ok || bad "a vendored script should reach the plugin through LEO_PLUGIN_DIR"
 addrule repo-only Alpha "**Five.** fifth" --repo "$ARREPO" | grep -q "ADDED \[repo\].*skills/repo-only" && ok || bad "a non-toolkit skill should edit only the repo skill"
 addrule repo-only Alpha "**Six.** sixth" --repo "$ARREPO" | grep -q "\[plugin\]" && bad "a non-toolkit skill must not touch the plugin" || ok
-git -C "$ARREPO" status --porcelain | grep -q '^A ' && bad "add-skills-to-organization must not stage" || ok
+git -C "$ARREPO" status --porcelain | grep -q '^A ' && bad "skills-organization-adding must not stage" || ok

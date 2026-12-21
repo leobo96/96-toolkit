@@ -5,7 +5,7 @@
 - `rem` — relative to the root font size; the default choice for font sizes because it honors the reader's browser settings.
 - `em` — relative to the current element's font size; handy for things that should ride along with the text, like icon sizing or underline offsets.
 - `%` on `font-size` — behaves like `em`, relative to the parent.
-- `px` — frozen; ignores user font-size preferences. Acceptable for hairlines and borders, suspicious on text.
+- `px` — frozen; ignores user font-size preferences-reading. Acceptable for hairlines and borders, suspicious on text.
 
 ## Build a scale, then obey it
 

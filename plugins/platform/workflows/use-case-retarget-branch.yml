@@ -8,10 +8,10 @@ inputs:
     type: string
     description: "The new base branch (optional if only rebasing)"
 depends_on:
-  - skill: git-flow-release
+  - skill: releases-releasing
 steps:
   - id: rebase
-    skill: git-flow-release
+    skill: releases-releasing
     inputs:
       action: "retarget"
       pr_number: "{{ inputs.pr_number }}"

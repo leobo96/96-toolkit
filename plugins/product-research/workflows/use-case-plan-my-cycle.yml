@@ -18,10 +18,10 @@ inputs:
     type: boolean
     description: Publish the plan page
 depends_on:
-  - skill: run-plan-my-cycle
+  - skill: cycle-planning
 steps:
   - id: plan
-    skill: run-plan-my-cycle
+    skill: cycle-planning
     inputs:
       team: "{{ inputs.team }}"
       cycle: "{{ inputs.cycle }}"

@@ -117,7 +117,7 @@ Still reflects old Layer 2/3/4 structure. Update to the tiered model with head-o
 - [ ] All 6 sub-tier 2 members are labeled sub-tier 2
 - [ ] product-pm-reviewer node added with edges (reports when done + directs)
 - [ ] Three sub-regions added for PM, Design, Eng sub-teams
-- [ ] use-case-flowchart.html updated with head-of-product routing
+- [ ] use-case-flowchart.html updated with head-of-product routing-doing
 - [ ] ARCHITECTURE.md updated
 - [ ] `bash tests/run.sh` passes with no new failures vs clean-main baseline
 

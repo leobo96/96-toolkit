@@ -3,7 +3,7 @@
   "name": "management",
   "displayName": "96 Management",
   "version": "1.0.0",
-  "description": "Orchestration: sizing and routing a request, the composition root (alias table and modules map), issue assignment and role impersonation.",
+  "description": "Orchestration: sizing and routing-doing a request, the composition root (alias table and modules map), issue assignment and role impersonation.",
   "author": {
     "name": "Leonardo Bonaventura"
   },

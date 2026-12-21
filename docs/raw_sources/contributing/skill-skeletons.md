@@ -37,4 +37,4 @@ Scope and inputs.
 ## Checks   (numbered, each with its evidence)
 ## Report   (format, severities)
 ```
-An audit says "report only" in its body and never edits. Examples: `reviewer-convention-audit`, `test-suite-audit`.
+An audit says "report only" in its body and never edits. Examples: `convention-auditing`, `auditing-test-suite`.

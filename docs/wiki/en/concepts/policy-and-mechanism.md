@@ -18,7 +18,7 @@
 
 | Layer | Plugins |
 |---|---|
-| Domain | copywriting, dev-ex, documentation, engineering, management, platform, ports, product-research, product, qa, security, shared, ui-design, visual |
+| Domain | copywriting, dev-ex, documentation, engineering, management, platform, ports, product-research, product, qa, security, shared, designing-ui, visual |
 | Application | application (all use-case skills under `plugins/application/skills/`) |
 | Infra | adapters, administration, guard, souls |
 
@@ -36,8 +36,8 @@
 | Lint | Biome GritQL plugins with bad/good fixtures | `plugins/guard/biome-plugins/` |
 | Prerequisites | Utils, guard tests, test doubles and configs the rules assume exist | `scripts/setup/prereqs/` |
 | Agents | `ux-researcher`, `ui-designer`, `ui-designer-reviewer`, `eng`, `eng-reviewer` (read-only convention audit), `manager-entry`, `platform` (release manager), `dev-ex`, `dev-ex-reviewer` (read-only leftovers and scope check after a bulk rewrite); each preloads the matching `*` skills | `plugins/<name>/agents/` |
-| Commands | A command is a thin alias of a skill (the one exception is `auq`, which has no skill and triggers `ask-user`): `plugins/admin/commands/<name>/SKILL.md` sets `disable-model-invocation: true`, points at the skill that holds the rules, and keeps its own `eval/`. There are 16 commands (plus the `admin-dependencies` stub), for example `ship` (`ship`), `promote`, `hotfix`, `backport`, `retarget-branch`, `find-enforcement-opportunities` and `triage-sentry-prod`. Skill evals are `<skill>/eval/*-eval.sh`, run by `tests/cases/27` | `plugins/admin/commands/` |
-| Regression suite | Frontmatter, manifest, hook checks, scan + gate, add-skills-to-organization, Grit | `tests/run.sh [biome-binary]` (helpers in `tests/lib.sh`, one file per section in `tests/cases/`) |
+| Commands | A command is a thin alias of a skill (the one exception is `asking-questions`, which has no skill and triggers `ask-user`): `plugins/admin/commands/<name>/SKILL.md` sets `disable-model-invocation: true`, points at the skill that holds the rules, and keeps its own `eval/`. There are 16 commands (plus the `admin-dependencies` stub), for example `ship` (`ship`), `promote`, `hotfix`, `backport`, `retarget-branch`, `enforcement-opportunities-finding` and `triage-sentry-prod`. Skill evals are `<skill>/eval/*-eval.sh`, run by `tests/cases/27` | `plugins/admin/commands/` |
+| Regression suite | Frontmatter, manifest, hook checks, scan + gate, skills-organization-adding, Grit | `tests/run.sh [biome-binary]` (helpers in `tests/lib.sh`, one file per section in `tests/cases/`) |
 
 **Repo-neutral hooks.** Branch names, tracker keys, hosts and languages come from the vocabulary keys below or from env (`LEO_PROD_HOST_PATTERN`); a repo that sets none gets the static fallbacks (long-lived branches `main|master|staging|dev|develop`) or an inert hook.
 
@@ -135,14 +135,14 @@ A rule is **stated** when a skill carries the same rule in prose, **lint-only** 
 | Event | Matcher | Script | What it does | Stated in |
 |---|---|---|---|---|
 | SessionStart | `-` | `prereqs.py` |  | hook-only |
-| SessionStart | `-` | `session-preferences.sh` | SessionStart: inject the owner's personal preferences (preferences) as context, | hook-only |
+| SessionStart | `-` | `session-preferences.sh` | SessionStart: inject the owner's personal preferences-reading (preferences-reading) as context, | hook-only |
 | PreToolUse | `Bash` | `guard-worktree-rm.sh` | Worktrees hold huge node_modules; a foreground recursive delete times out. Require the background form (a segment ending in &). | hook-only |
-| PreToolUse | `Bash` | `guard-git-footguns.sh` | Blocks blanket staging and git stash (206-file mis-push, lost untracked files). Quoted strings (commit messages) are ignored. | `../platform/skills/git-flow-release/SKILL.md` |
+| PreToolUse | `Bash` | `guard-git-footguns.sh` | Blocks blanket staging and git stash (206-file mis-push, lost untracked files). Quoted strings (commit messages) are ignored. | `../platform/skills/releases-releasing/SKILL.md` |
 | PreToolUse | `Bash` | `guard-prod-curl-pkill.sh` | Asks before curl writes to prod hosts (regex in $LEO_PROD_HOST_PATTERN; unset = skip); denies (no prompt) pkill/killall by process name, sin | hook-only |
 | PreToolUse | `Bash` | `guard-test-invocation.sh` | Blocks watch-mode `pnpm test-ct`, which never exits. | hook-only |
-| PreToolUse | `Bash` | `guard-force-push.sh` | Blocks force-push, mirror-push or deletion of the repo's long-lived branches (Base/Integration/Release branch keys, plus main/master) and -- | `../platform/skills/git-flow-release/references/branches-and-merges.md` |
+| PreToolUse | `Bash` | `guard-force-push.sh` | Blocks force-push, mirror-push or deletion of the repo's long-lived branches (Base/Integration/Release branch keys, plus main/master) and -- | `../platform/skills/releases-releasing/references/branches-and-merges.md` |
 | PreToolUse | `Bash` | `guard-aws-stripe-destructive.sh` | Asks before destructive or mutating aws verbs (delete, terminate, put, update, attach, publish...) and Stripe live-mode/write calls (setting | hook-only |
-| PreToolUse | `Bash` | `merge-ci-gate.sh` | Blocks `gh pr merge` while the PR's CI checks are pending or failing. | `../platform/skills/git-flow-release/references/branches-and-merges.md` |
+| PreToolUse | `Bash` | `merge-ci-gate.sh` | Blocks `gh pr merge` while the PR's CI checks are pending or failing. | `../platform/skills/releases-releasing/references/branches-and-merges.md` |
 | PreToolUse | `Edit\|Write` | `guard-lockfiles.sh` | Asks before Write/Edit touches a lockfile (regenerate via the package manager) or a tracked migration file. | hook-only |
 | PostToolUse | `Write\|Edit` | `prereqs.py` |  | hook-only |
 | PostToolUse | `Write\|Edit` | `guard-new-suppression.sh` | Warns (never blocks) when a Write/Edit adds a lint or type suppression or a skipped test. | hook-only |
@@ -156,14 +156,14 @@ A rule is **stated** when a skill carries the same rule in prose, **lint-only** 
 
 **11 skill(s):**
 
-- [`add-skills-to-organization`](skills/add-skills-to-organization.md)
-- [`analytics-tracking-audit`](skills/analytics-tracking-audit.md)
-- [`command-to-skill-alias`](skills/command-to-skill-alias.md)
-- [`cut-text`](skills/cut-text.md)
+- [`skills-organization-adding`](skills/skills-organization-adding.md)
+- [`analytics-tracking-auditing`](skills/analytics-tracking-auditing.md)
+- [`command-skill-aliasing`](skills/command-skill-aliasing.md)
+- [`text-cutting`](skills/text-cutting.md)
 - [`declutter-cleanup`](skills/declutter-cleanup.md)
 - [`dev-servers`](skills/dev-servers.md)
 - [`feature-map`](skills/feature-map.md)
-- [`find-enforcement-opportunities`](skills/find-enforcement-opportunities.md)
+- [`enforcement-opportunities-finding`](skills/enforcement-opportunities-finding.md)
 - [`monorepo-health-check`](skills/monorepo-health-check.md)
 - [`resume-e2e-audit`](skills/resume-e2e-audit.md)
-- [`session-prompt-audit`](skills/session-prompt-audit.md)
+- [`prompt-auditing`](skills/prompt-auditing.md)

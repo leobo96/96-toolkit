@@ -15,7 +15,7 @@
     {
       "name": "integrations",
       "source": "./plugins/integrations",
-      "description": "Integrations slice: how the entry shell reaches outside systems. Each capability is a vendor-neutral contract (tracker-port, error-monitor-port, support-inbox-port, analytics-port, artifact-port, library-docs-port, vocabulary-port) with its adapters beside it (tracker-linear, error-monitor-sentry, support-inbox-intercom, analytics-posthog, artifact-claude, artifact-local, feature-flags-launchdarkly, tables-airtable, chat-slack). Roles return outside_requests; only the entry shell calls these.",
+      "description": "Integrations slice: how the entry shell reaches outside systems. Each capability is a vendor-neutral contract (tracker-port, error-monitor-port, support-inbox-port, analytics-port, artifact-port, library-docs-port, vocabulary-port) with its adapters beside it (linear-tracker, sentry-monitoring, intercom-support, posthog-analytics, artifact-claude-generating, artifact-local-serving, launchdarkly-flags, airtable-tables, slack-chatting). Roles return outside_requests; only the entry shell calls these.",
       "version": "1.0.0",
       "displayName": "96 Integrations"
     },
@@ -43,14 +43,14 @@
     {
       "name": "dev-ex",
       "source": "./plugins/dev-ex",
-      "description": "DevEx skill packet: codebase health (monorepo, declutter), enforcement discovery, add-skills-to-organization, command-to-skill-alias. (Library \u2014 no agent.)",
+      "description": "DevEx skill packet: codebase health (monorepo, declutter), enforcement discovery, skills-organization-adding, command-skill-aliasing. (Library \u2014 no agent.)",
       "version": "1.0.0",
       "displayName": "96 DevEx"
     },
     {
       "name": "engineering",
       "source": "./plugins/engineering",
-      "description": "Engineering skills catalogue: product-engineering rules for backend (serverless, DDD/CQRS), frontend (React, routing, API layer, craft, Storybook), TypeScript and Zod conventions, security rules, coding principles, component extraction, coder spec-driven workflow, and eng reviewer audits.",
+      "description": "Engineering skills catalogue: product-engineering rules for backend (serverless, DDD/CQRS), frontend (React, routing-doing, API layer, craft, Storybook), TypeScript and Zod conventions, security rules, coding principles, component extraction, coder spec-driven workflow, and eng reviewer audits.",
       "version": "1.0.0",
       "displayName": "96 Engineering"
     },
@@ -69,8 +69,8 @@
       "displayName": "96 Visual"
     },
     {
-      "name": "ui-design",
-      "source": "./plugins/ui-design",
+      "name": "designing-ui",
+      "source": "./plugins/designing-ui",
       "description": "Repo UI design skills: reusable UI/UX and design-system capabilities for building and reviewing designs \u2014 canvas specs, UI motion, prototypes, user journeys, UX rules, copy rules, design-system tokens, components, templates, contracts, rules, decision map, AGENTS.md, harness, CMP checks, triage.",
       "version": "1.0.0",
       "displayName": "96 UI Design"
@@ -85,14 +85,14 @@
     {
       "name": "management",
       "source": "./plugins/management",
-      "description": "Orchestration: sizing and routing a request, the composition root (alias table and modules map), issue assignment and role impersonation.",
+      "description": "Orchestration: sizing and routing-doing a request, the composition root (alias table and modules map), issue assignment and role impersonation.",
       "version": "1.0.0",
       "displayName": "96 Management"
     },
     {
       "name": "session",
       "source": "./plugins/session",
-      "description": "Session habits for working with the person: ask-user decisions, the main working loop, what is next, the progress bar, agent conduct rules and the owner's personal preferences. Includes the auq, main and whats-next commands.",
+      "description": "Session habits for working with the person: ask-user decisions, the main working loop, what is next, the progress bar, agent conduct rules and the owner's personal preferences-reading. Includes the asking-questions, main and next-optimizing commands.",
       "version": "1.0.0",
       "displayName": "96 Session"
     },

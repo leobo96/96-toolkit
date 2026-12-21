@@ -1,7 +1,7 @@
 ---
-name: adopt-skills-library
+name: adapt-skills-library
   user-invocable: true
-description: Use when adopting capabilities from an external skills library into a target repo — alias for the adopt-skills-library skill; see that skill for full rules, steps and output.
+description: Use when adopting capabilities from an external skills library into a target repo — alias for the library-skills-adopting skill; see that skill for full rules, steps and output.
 disable-model-invocation: true
 capabilities:
   inputs:
@@ -18,8 +18,8 @@ capabilities:
       type: string
       description: Result of the skill execution
   preconditions:
-    - skill: adopt-skills-library
-      reason: References adopt-skills-library in skill body
+    - skill: library-skills-adopting
+      reason: References library-skills-adopting in skill body
   effects:
     - asks_user: false
       writes_outside: false
@@ -31,4 +31,4 @@ capabilities:
 
 ---
 
-Alias for `adopt-skills-library`.
+Alias for `library-skills-adopting`.

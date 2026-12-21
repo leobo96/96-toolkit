@@ -40,14 +40,14 @@ Deleted or emptied: `orchestrator-review`, `orchestrator-plan` (replaced by `ctp
 |---|---|
 | product-idea-to-prd | product-ux-research-idea-to-prd |
 | use-case-prd-to-tracker-work | product-ux-research-prd-to-tracker-work |
-| create-tracker-issue | product-ux-research-create-tracker-issue |
+| issue-tracker-creating | product-ux-research-create-tracker-issue |
 | design-canvas-spec | agentic-manager-product-design-canvas-spec |
 | ui-motion-rules | agentic-manager-product-design-ui-motion-rules |
-| ui-prototype-design | agentic-manager-product-design-ui-prototype-design |
-| user-journey-flow-design | agentic-manager-product-design-user-journey-flow-design |
+| designing-prototype | agentic-manager-product-design-ui-prototype-design |
+| designing-journey-flow | agentic-manager-product-design-user-journey-flow-design |
 | ux-rules | agentic-manager-product-design-ux-rules |
 | design-critique-review | agentic-manager-product-design-reviewer-critique-review |
-| coder-spec-driven | coder-spec-driven |
+| spec-driven-coding | spec-driven-coding |
 | ddd-cqrs-backend | ddd-cqrs-backend |
 | serverless-backend | serverless-backend |
 | frontend-api-layer | frontend-api-layer |
@@ -55,32 +55,32 @@ Deleted or emptied: `orchestrator-review`, `orchestrator-plan` (replaced by `ctp
 | app-routing-rules | app-routing-rules |
 | typescript-rules | typescript-rules |
 | zod-schema-rules | zod-schema-rules |
-| coding-principles | coding-principles |
+| principles-coding | principles-coding |
 | scaffold-backend-module | product-eng-scaffold-backend-module |
 | extract-components | extract-components |
 | satellite-app-handoff | satellite-app-linking |
 | ci-failure-fixing | ci-failure-fixing |
-| preflight-checks | preflight-checks |
-| pr-hygiene-gate | pr-hygiene-gate |
-| convention-audit | reviewer-convention-audit |
-| frontend-load-speed | reviewer-frontend-load-speed |
-| debug-bug-fix-verification | debug-bug-fix-verification |
+| checks-preflight | checks-preflight |
+| pr-hygiene-gating | pr-hygiene-gating |
+| convention-audit | convention-auditing |
+| frontend-load-speed | load-speed-reviewing |
+| verification-bug-fixing | verification-bug-fixing |
 | test-architecture-rules | test-architecture-rules |
-| test-suite-audit | test-suite-audit |
+| auditing-test-suite | auditing-test-suite |
 | ship | ship |
 | promote | promote |
-| git-flow-release | git-flow-release |
+| releases-releasing | releases-releasing |
 | backport | backport |
 | retarget-branch | retarget-branch |
-| persisted-schema-migration | persisted-schema-migration |
-| sst-stage-ops | sst-stage-ops |
-| add-rule | add-skills-to-organization |
-| find-enforcement-opportunities | find-enforcement-opportunities |
-| add-skills-to-organization | add-skills-to-organization |
-| session-prompt-audit | session-prompt-audit |
+| migration-schema-persisting | migration-schema-persisting |
+| sst-stage-operating | sst-stage-operating |
+| add-rule | skills-organization-adding |
+| enforcement-opportunities-finding | enforcement-opportunities-finding |
+| skills-organization-adding | skills-organization-adding |
+| prompt-auditing | prompt-auditing |
 | monorepo-health-check | monorepo-health-check |
 | declutter-cleanup | declutter-cleanup |
-| analytics-tracking-audit | analytics-tracking-audit |
+| analytics-tracking-auditing | analytics-tracking-auditing |
 | hotfix | hotfix |
 | use-case-prod-error-triage | use-case-prod-error-triage |
 | use-case-nonprod-error-triage | use-case-nonprod-error-triage |
@@ -94,7 +94,7 @@ Deleted or emptied: `orchestrator-review`, `orchestrator-plan` (replaced by `ctp
 | engineer-roles | constitution-engineer-roles |
 | superpowers-stand-ins | constitution-superpowers-stand-ins |
 
-`command-to-skill-alias` stays in `dev-ex` (not renamed).
+`command-skill-aliasing` stays in `dev-ex` (not renamed).
 
 ## What to touch per skill rename
 
@@ -132,10 +132,10 @@ Run `bash tests/run.sh` — only pre-existing failures allowed (`coder-build` na
 
 **6 skill(s):**
 
-- [`create-tracker-issue`](skills/create-tracker-issue/)
-- [`email-practices`](skills/email-practices/)
+- [`issue-tracker-creating`](skills/issue-tracker-creating/)
+- [`practices-emailing`](skills/practices-emailing/)
 - [`init-product-context`](skills/init-product-context/)
-- [`plg`](skills/plg/)
+- [`generating-plg`](skills/generating-plg/)
 - [`reviewing`](skills/reviewing/)
-- [`site-ui-refresh`](skills/site-ui-refresh/)
+- [`refresh-site-ui`](skills/refresh-site-ui/)
 

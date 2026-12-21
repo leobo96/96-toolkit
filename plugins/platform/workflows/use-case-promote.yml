@@ -7,10 +7,10 @@ inputs:
   - name: target_branch
     type: string
 depends_on:
-  - skill: git-flow-release
+  - skill: releases-releasing
 steps:
   - id: open-promote-pr
-    skill: git-flow-release
+    skill: releases-releasing
     inputs:
       action: "promote"
       source: "{{ inputs.source_branch }}"

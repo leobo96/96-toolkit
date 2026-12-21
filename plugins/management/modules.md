@@ -33,33 +33,33 @@ Depends on: none
 
 DevEx skills: improve agent capabilities, set context, change model mix, codebase health (monorepo, declutter), enforcement discovery.
 
-- skill `add-skills-to-organization`
-- skill `analytics-tracking-audit`
-- skill `command-to-skill-alias`
-- skill `cut-text`
-- skill `find-enforcement-opportunities`
+- skill `skills-organization-adding`
+- skill `analytics-tracking-auditing`
+- skill `command-skill-aliasing`
+- skill `text-cutting`
+- skill `enforcement-opportunities-finding`
 - skill `monorepo-health-check`
 - skill `declutter-cleanup`
-- skill `session-prompt-audit`
+- skill `prompt-auditing`
 - skill `dev-servers`
 - skill `feature-map`
 - command `add-rule`
-- command `add-skills-to-organization`
-- command `find-enforcement-opportunities`
-- command `session-prompt-audit`
+- command `skills-organization-adding`
+- command `enforcement-opportunities-finding`
+- command `prompt-auditing`
 
 Depends on: none
 
 ## `engineering` (role)
 
-Engineering skills catalogue: product-engineering rules for backend (serverless, DDD/CQRS), frontend (React, routing, API layer, craft, Storybook), TypeScript and Zod conventions, security rules, coding principles, component extraction, coder spec-driven workflow, and eng reviewer audits.
+Engineering skills catalogue: product-engineering rules for backend (serverless, DDD/CQRS), frontend (React, routing-doing, API layer, craft, Storybook), TypeScript and Zod conventions, security rules, coding principles, component extraction, coder spec-driven workflow, and eng reviewer audits.
 
 - agent `eng-reviewer`
 - agent `eng`
 - skill `app-routing-rules`
 - skill `auth`
-- skill `coder-spec-driven`
-- skill `coding-principles`
+- skill `spec-driven-coding`
+- skill `principles-coding`
 - skill `ddd-cqrs-backend`
 - skill `email`
 - skill `eng-agent-soul`
@@ -68,8 +68,8 @@ Engineering skills catalogue: product-engineering rules for backend (serverless,
 - skill `frontend-api-layer`
 - skill `frontend-craft-rules`
 - skill `react-component-rules`
-- skill `reviewer-convention-audit`
-- skill `reviewer-frontend-load-speed`
+- skill `convention-auditing`
+- skill `load-speed-reviewing`
 - skill `security-rules`
 - skill `serverless-backend`
 - skill `storybook-rules`
@@ -113,22 +113,22 @@ Depends on: none
 Integrations slice: how the entry shell reaches outside systems. Each capability is a vendor-neutral contract (`<capability>-port`) with its adapters beside it (`<capability>-<host>`). Roles return outside_requests; only the entry shell calls these.
 
 - skill `analytics-port`
-- skill `analytics-posthog`
-- skill `artifact-claude`
-- skill `artifact-local`
-- skill `artifact-opendesign`
+- skill `posthog-analytics`
+- skill `artifact-claude-generating`
+- skill `artifact-local-serving`
+- skill `opendesign-artifact`
 - skill `artifact-port`
-- skill `chat-slack`
+- skill `slack-chatting`
 - skill `error-monitor-port`
-- skill `error-monitor-sentry`
-- skill `feature-flags-launchdarkly`
+- skill `sentry-monitoring`
+- skill `launchdarkly-flags`
 - skill `library-docs-port`
-- skill `support-inbox-intercom`
+- skill `intercom-support`
 - skill `support-inbox-port`
-- skill `tables-airtable`
-- skill `tracker-linear`
+- skill `airtable-tables`
+- skill `linear-tracker`
 - skill `tracker-port`
-- skill `vocabulary-adapters`
+- skill `adapters-vocabulary`
 - skill `vocabulary-port`
 
 Depends on: none
@@ -138,33 +138,33 @@ Depends on: none
 Platform and release skills: SST stage ops, cloud infrastructure management, ship PRs, promotion PRs, git flow release, back-port, retarget branch, persisted schema migration — platform/release manager for prod deployments.
 
 - agent `platform`
-- skill `git-flow-release`
-- skill `merge-gate`
-- skill `persisted-schema-migration`
+- skill `releases-releasing`
+- skill `merge-gating`
+- skill `migration-schema-persisting`
 - skill `platform-agent-soul`
-- skill `pr-hygiene-gate`
-- skill `preflight-checks`
+- skill `pr-hygiene-gating`
+- skill `checks-preflight`
 - skill `satellite-app-linking`
-- skill `sst-stage-ops`
+- skill `sst-stage-operating`
 
 Depends on: none
 
 ## `product` (library)
 
-Product platform and product-feature skills: code review conventions, frontend load speed, coder spec-driven workflow, DDD/CQRS backend, serverless backend, frontend API layer, React components, routing, TypeScript/Zod, Storybook, security rules, coding principles, component extraction, scaffold, CI failure fixing, preflight checks, PR hygiene gate.
+Product platform and product-feature skills: code review conventions, frontend load speed, coder spec-driven workflow, DDD/CQRS backend, serverless backend, frontend API layer, React components, routing-doing, TypeScript/Zod, Storybook, security rules, coding principles, component extraction, scaffold, CI failure fixing, preflight checks, PR hygiene gate.
 
 - skill `app-routing-rules`
 - skill `auth`
-- skill `coder-spec-driven`
-- skill `coding-principles`
+- skill `spec-driven-coding`
+- skill `principles-coding`
 - skill `ddd-cqrs-backend`
 - skill `email`
 - skill `extract-components`
 - skill `frontend-api-layer`
 - skill `frontend-craft-rules`
 - skill `react-component-rules`
-- skill `reviewer-convention-audit`
-- skill `reviewer-frontend-load-speed`
+- skill `convention-auditing`
+- skill `load-speed-reviewing`
 - skill `security-rules`
 - skill `serverless-backend`
 - skill `storybook-rules`
@@ -172,8 +172,8 @@ Product platform and product-feature skills: code review conventions, frontend l
 - skill `zod-schema-rules`
 - skill `product-eng-scaffold-backend-module`
 - skill `ci-failure-fixing`
-- skill `preflight-checks`
-- skill `pr-hygiene-gate`
+- skill `checks-preflight`
+- skill `pr-hygiene-gating`
 - skill `satellite-app-linking`
 
 Depends on: none
@@ -192,17 +192,17 @@ Depends on: none
 
 ## `session` (library)
 
-Session habits for working with the person: ask-user decisions, the main working loop, what is next, the progress bar, agent conduct rules and the owner's personal preferences. Includes the auq, main and whats-next commands.
+Session habits for working with the person: ask-user decisions, the main working loop, what is next, the progress bar, agent conduct rules and the owner's personal preferences-reading. Includes the asking-questions, main and next-optimizing commands.
 
 - skill `agent-behavior-rules`
-- skill `auq`
+- skill `asking-questions`
 - skill `main`
-- skill `preferences`
-- skill `progress-bar`
-- skill `whats-next`
-- command `auq`
+- skill `preferences-reading`
+- skill `progress-showing`
+- skill `next-optimizing`
+- command `asking-questions`
 - command `main`
-- command `whats-next`
+- command `next-optimizing`
 
 Depends on: none
 
@@ -224,7 +224,7 @@ Triage slice: the unresolved prod and non-prod error-monitoring issues, Dependab
 
 Depends on: integrations (tracker, support-inbox, error-monitor, library-docs)
 
-## `ui-design` (role)
+## `designing-ui` (role)
 
 UI design as a library: design-system rules, tokens, components and contracts, canvas specs, UI copy, motion, prototypes, user-journey flows, UX rules and the adversarial critique review for screens, flows and prototypes.
 
@@ -232,30 +232,30 @@ UI design as a library: design-system rules, tokens, components and contracts, c
 - agent `prototype-reviewer`
 - agent `ui-design-builder`
 - agent `ui-design-reviewer`
-- skill `canvas-spec`
-- skill `design-system-agents-md`
-- skill `design-system-cmp-checks`
-- skill `design-system-components`
-- skill `design-system-contracts`
-- skill `design-system-decision-map`
-- skill `design-system-harness`
+- skill `spec-canvas`
+- skill `agents-md-designing`
+- skill `checks-components-designing`
+- skill `components-designing`
+- skill `contracts-designing`
+- skill `decision-map-deciding`
+- skill `harness-designing`
 - skill `design-system-rules`
-- skill `design-system-templates`
-- skill `design-system-tokens`
-- skill `design-system-triage`
-- skill `ui-design-builder-template`
+- skill `templates-designing`
+- skill `tokens-designing`
+- skill `triage-designing`
+- skill `template-building-ui`
 - skill `ui-design-reviewer-template`
 - skill `prototype-builder-agent-soul`
 - skill `prototype-reviewer-agent-soul`
 - skill `ui-copy-rules`
-- skill `ui-critique-review`
-- skill `ui-design`
+- skill `reviewing-critique-ui`
+- skill `designing-ui`
 - skill `ui-design-builder-agent-soul`
 - skill `ui-design-reviewer-agent-soul`
-- skill `prototype-before-plan`
+- skill `planning-prototype`
 - skill `ui-motion-rules`
-- skill `ui-prototype-design`
-- skill `user-journey-flow-design`
+- skill `designing-prototype`
+- skill `designing-journey-flow`
 - skill `ux-rules`
 
 Depends on: none
@@ -266,20 +266,20 @@ Product research skills catalogue: idea to PRD, PRD to tracker work, tracker iss
 
 - agent `pm-reviewer`
 - agent `ux-researcher`
-- skill `create-tracker-issue`
-- skill `email-practices`
+- skill `issue-tracker-creating`
+- skill `practices-emailing`
 - skill `init-product-context`
 - skill `plan`
-- skill `plg`
+- skill `generating-plg`
 - skill `pm-reviewer-agent-soul`
 - skill `reviewing`
-- skill `site-ui-refresh`
+- skill `refresh-site-ui`
 - skill `use-case-idea-to-prd`
 - skill `use-case-plan-my-cycle`
 - skill `use-case-prd-to-tracker-work`
 - skill `use-case-product-flow-coordination`
 - skill `ux-researcher-agent-soul`
-- command `create-tracker-issue`
+- command `issue-tracker-creating`
 - command `init-product`
 - command `plan-my-cycle`
 
@@ -292,12 +292,12 @@ Visual design shared by every surface, as a library: visual foundations (hierarc
 - agent `visual-design-builder`
 - agent `visual-design-reviewer`
 - skill `color-rules`
-- skill `design-md-model`
+- skill `model-designing`
 - skill `foundations-rules`
 - skill `slide-design-rules`
 - skill `typography-rules`
-- skill `visual-critique-review`
-- skill `visual-design`
+- skill `reviewing-critique-visual`
+- skill `designing-visual`
 - skill `visual-design-builder-agent-soul`
 - skill `visual-design-reviewer-agent-soul`
 - skill `web-design-rules`
@@ -310,27 +310,27 @@ Quality assurance skills: independent verification before completion, test archi
 
 - agent `qa`
 - skill `ci-failure-fixing`
-- skill `debug-bug-fix-verification`
+- skill `verification-bug-fixing`
 - skill `e2e-score-to-max`
-- skill `journey-walk`
-- skill `pre-launch-sweep`
+- skill `walking-journey`
+- skill `sweep-pre-launch`
 - skill `qa-agent-soul`
 - skill `sign-off`
 - skill `test-architecture-rules`
-- skill `test-suite-audit`
+- skill `auditing-test-suite`
 
 Depends on: none
 
 ## `management` (role)
 
-Orchestration: sizing and routing a request, the composition root (alias table and modules map), issue assignment and role impersonation.
+Orchestration: sizing and routing-doing a request, the composition root (alias table and modules map), issue assignment and role impersonation.
 
 - agent `manager-entry`
 - skill `assign-issue`
-- skill `composition-root`
-- skill `impersonate-role`
+- skill `roots-composing`
+- skill `role-impersonating`
 - skill `manager-entry-agent-soul`
-- skill `routing`
+- skill `routing-doing`
 
 Depends on: none
 
@@ -341,7 +341,7 @@ Security verification skills: pre-launch security sweep, independent security si
 - agent `security`
 - skill `security-agent-soul`
 - skill `security-pre-launch-sweep`
-- skill `security-sign-off`
+- skill `sign-off-securing`
 
 Depends on: none
 

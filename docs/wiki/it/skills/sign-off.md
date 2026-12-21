@@ -29,11 +29,11 @@ See `SKILL.md` frontmatter `capabilities` block for inputs, outputs, preconditio
 **9 skill(s):**
 
 - [`ci-failure-fixing`](skills/ci-failure-fixing.md)
-- [`debug-bug-fix-verification`](skills/debug-bug-fix-verification.md)
+- [`verification-bug-fixing`](skills/verification-bug-fixing.md)
 - [`e2e-score-to-max`](skills/e2e-score-to-max.md)
-- [`journey-walk`](skills/journey-walk.md)
-- [`pre-launch-sweep`](skills/pre-launch-sweep.md)
+- [`walking-journey`](skills/walking-journey.md)
+- [`sweep-pre-launch`](skills/sweep-pre-launch.md)
 - [`qa-agent-soul`](skills/qa-agent-soul.md)
 - [`sign-off`](skills/sign-off.md)
 - [`test-architecture-rules`](skills/test-architecture-rules.md)
-- [`test-suite-audit`](skills/test-suite-audit.md)
+- [`auditing-test-suite`](skills/auditing-test-suite.md)

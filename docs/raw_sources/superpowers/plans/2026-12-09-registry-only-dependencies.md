@@ -4,9 +4,9 @@
 
 > **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
 
-**Goal:** Every plugin depends only on `composition-root`, which holds one machine-readable alias table and the repo vocabulary.
+**Goal:** Every plugin depends only on `roots-composing`, which holds one machine-readable alias table and the repo vocabulary.
 
-**Architecture:** `references/registry.md` in `composition-root` maps 27 aliases to a plugin and a skill or agent. Each plugin's dependencies skill shrinks to one required `registry` row. Plugin text keeps alias words only. A new test, case 34, enforces the table and the no-names rule; it starts report-only and becomes a hard failure in the last task.
+**Architecture:** `references/registry.md` in `roots-composing` maps 27 aliases to a plugin and a skill or agent. Each plugin's dependencies skill shrinks to one required `registry` row. Plugin text keeps alias words only. A new test, case 34, enforces the table and the no-names rule; it starts report-only and becomes a hard failure in the last task.
 
 **Tech Stack:** Markdown skills, bash test cases in `tests/cases/`, Python 3 setup scripts.
 
@@ -18,7 +18,7 @@
 ## Global Constraints
 - Start only after draft PR #160 (`admin`) is merged; rebase first.
 - Registry table columns, in this order: `Alias | Kind | Target plugin | Target name | Need`. `Kind` is `skill` or `agent`; `Need` is `required` or `optional`.
-- Dependencies skill row for every plugin except the registry: `| \`registry\` | \`composition-root\` | skill \`composition-root\` | required |`. The registry's own table says "None: this plugin depends on no other module."
+- Dependencies skill row for every plugin except the registry: `| \`registry\` | \`roots-composing\` | skill \`roots-composing\` | required |`. The registry's own table says "None: this plugin depends on no other module."
 - The alias `repo-vocabulary` targets skill `composition-root-repo-concepts`, required.
 - Skills keep their content; only names, paths and references change. No change to who directs whom.
 - Manifests get no dependency field. Each plugin version bumps by a patch.
@@ -36,9 +36,9 @@
 ### Task 1: Registry table and its test (report-only)
 
 **Files:**
-- Create: `plugins/composition-root/skills/composition-root/references/registry.md`
+- Create: `plugins/roots-composing/skills/roots-composing/references/registry.md`
 - Create: `tests/cases/34-registry.sh`
-- Modify: `plugins/composition-root/skills/composition-root/SKILL.md` (resolution steps point to `registry.md`)
+- Modify: `plugins/roots-composing/skills/roots-composing/SKILL.md` (resolution steps point to `registry.md`)
 
 **Interfaces:**
 - Produces: `registry.md` rows `| \`alias\` | skill|agent | \`plugin\` | \`name\` | required|optional |` for the 27 aliases found in the 13 current dependencies skills, plus a `## Exact-name exceptions` section listing the `admin` commands.
@@ -54,9 +54,9 @@
 ### Task 2: Move the vocabulary into the registry plugin
 
 **Files:**
-- Move: `plugins/constitution/skills/constitution-repo-concepts/` → `plugins/composition-root/skills/composition-root-repo-concepts/` (SKILL.md, `eval/`, `references/concepts.md`, `references/harness-mapping.md`)
-- Move: `plugins/constitution/evals/constitution-repo-concepts/` → `plugins/composition-root/evals/composition-root-repo-concepts/`
-- Modify: skill frontmatter `name`; `scripts/setup/setup.py:247,266`; `scripts/setup/prereqs.py:149`; `tests/cases/24-generic-skills-name-concepts-not-product.sh:8`; `tests/cases/26-vocabulary.sh`; `tests/cases/32-optional-vocabulary.sh`; `tests/allowlist-claude-terms.txt`; `scripts/evals/cases.tsv:3`; `plugins/constitution/skills/constitution-agent-behavior-rules/` (its mention); `plugins/dev-ex/skills/add-skills-to-organization/references/` (its mention); `registry.md` row `repo-vocabulary`; `docs/` mentions outside `raw_sources` history.
+- Move: `plugins/constitution/skills/constitution-repo-concepts/` → `plugins/roots-composing/skills/composition-root-repo-concepts/` (SKILL.md, `eval/`, `references/concepts.md`, `references/harness-mapping.md`)
+- Move: `plugins/constitution/evals/constitution-repo-concepts/` → `plugins/roots-composing/evals/composition-root-repo-concepts/`
+- Modify: skill frontmatter `name`; `scripts/setup/setup.py:247,266`; `scripts/setup/prereqs.py:149`; `tests/cases/24-generic-skills-name-concepts-not-product.sh:8`; `tests/cases/26-vocabulary.sh`; `tests/cases/32-optional-vocabulary.sh`; `tests/allowlist-claude-terms.txt`; `scripts/evals/cases.tsv:3`; `plugins/constitution/skills/constitution-agent-behavior-rules/` (its mention); `plugins/dev-ex/skills/skills-organization-adding/references/` (its mention); `registry.md` row `repo-vocabulary`; `docs/` mentions outside `raw_sources` history.
 - Test: `tests/cases/26-vocabulary.sh` (existing) plus a new check in case 34.
 
 **Interfaces:**
@@ -68,7 +68,7 @@
 - [ ] **Step 3: `git mv` the skill and eval folders**; rename the eval script file and update the `name:` line.
 - [ ] **Step 4: Update every reference** in the Modify list with a path-aware replace (`constitution-repo-concepts` → `composition-root-repo-concepts`); in `setup.py` and `prereqs.py` the path is built from `skills/<name>/references/concepts.md`, so only the name changes. Point the `repo-vocabulary` registry row at the new skill.
 - [ ] **Step 5: Run** `bash tests/run.sh`, then `python3 -m pytest scripts/setup/tests -q` if present. Expected: 0 failed.
-- [ ] **Step 6: Commit** the moved and edited paths; message `registry: repo vocabulary moves to composition-root`.
+- [ ] **Step 6: Commit** the moved and edited paths; message `registry: repo vocabulary moves to roots-composing`.
 
 ### Task 3: One-row dependencies skills
 
@@ -80,11 +80,11 @@
 - Consumes: Task 1 registry; Task 2 vocabulary skill.
 - Produces: every non-registry plugin's table is exactly the one `registry` row from Global Constraints; the registry's table says "None".
 
-- [ ] **Step 1: Add the failing check** `"every plugin depends only on composition-root"` (counts table rows naming a module other than `composition-root`; expected 0) and `"the registry depends on nothing"`.
+- [ ] **Step 1: Add the failing check** `"every plugin depends only on roots-composing"` (counts table rows naming a module other than `roots-composing`; expected 0) and `"the registry depends on nothing"`.
 - [ ] **Step 2: Run the fast check.** Expected: FAIL, 13 plugins listed.
 - [ ] **Step 3: Rewrite the 13 tables** to the single row. Add one sentence to each skill: "To resolve 'the `<alias>` dependency', look the alias up in the registry; its row gives the target and whether it is required."
 - [ ] **Step 4: Bump the 13 patch versions** in the three manifest locations; run the manifest test (case 07). Expected: versions match.
-- [ ] **Step 5: Run `bash tests/run.sh`.** Expected: the star-layout assertions in case 33 now fail; rewrite them in Task 5, so for now keep them passing by allowing `composition-root` in their allowed set.
+- [ ] **Step 5: Run `bash tests/run.sh`.** Expected: the star-layout assertions in case 33 now fail; rewrite them in Task 5, so for now keep them passing by allowing `roots-composing` in their allowed set.
 - [ ] **Step 6: Commit** `git add` the 13 skills and manifests; message `plugins: one registry dependency each`.
 
 ### Task 4: Replace direct plugin names with alias words (batches)
@@ -105,7 +105,7 @@
 ### Task 5: Hard flip and docs
 
 **Files:**
-- Modify: `tests/cases/34-registry.sh` (report-only → failing); `tests/cases/33-composition-root-modules.sh` (delete the constitution-depends-on-nothing, soft-skills, star-layout and "at most constitution" assertions, replaced by case 34); `plugins/composition-root/skills/composition-root/SKILL.md` (Rules section); `ARCHITECTURE.md`; `README.md`; `FEATURE_MAP.md`; `CHANGELOG.md`; `CONTRIBUTING.md` if it describes dependencies.
+- Modify: `tests/cases/34-registry.sh` (report-only → failing); `tests/cases/33-composition-root-modules.sh` (delete the constitution-depends-on-nothing, soft-skills, star-layout and "at most constitution" assertions, replaced by case 34); `plugins/roots-composing/skills/roots-composing/SKILL.md` (Rules section); `ARCHITECTURE.md`; `README.md`; `FEATURE_MAP.md`; `CHANGELOG.md`; `CONTRIBUTING.md` if it describes dependencies.
 - Test: full suite.
 
 **Interfaces:**
@@ -123,7 +123,7 @@
 - Interfaces: the `registry_rows` helper and `plugin_name_hits` are defined in Tasks 1 and 4 and used only there and in Task 5.
 
 ## Revision: hybrid capability and knowledge aliases (Task 6)
-**Files:** `registry.md` (Type column, `-` Name for capability rows); each owning plugin's `<plugin>-dependencies` skill (`## Provides` table, `| Capability | Kind | Name |`); `tests/cases/34-registry.sh`; composition-root `SKILL.md` resolution steps; `ARCHITECTURE.md`, `CHANGELOG.md`.
+**Files:** `registry.md` (Type column, `-` Name for capability rows); each owning plugin's `<plugin>-dependencies` skill (`## Provides` table, `| Capability | Kind | Name |`); `tests/cases/34-registry.sh`; roots-composing `SKILL.md` resolution steps; `ARCHITECTURE.md`, `CHANGELOG.md`.
 - [ ] **Step 1:** rewrite case 34 checks first: capability rows have a Provides row in the owner and the target exists; knowledge targets exist; no alias twice. Expected: FAIL.
 - [ ] **Step 2:** classify the 52 aliases (34 capability, 18 knowledge) as listed in the spec; rewrite `registry.md`; add the Provides tables to the owners.
 - [ ] **Step 3:** update the resolution steps (registry, then the owner's Provides table).

@@ -6,7 +6,7 @@ Distilled from gstack (MIT) `ship/sections/test-coverage.md` and `tests.md`; a r
 1. **Trace every changed codepath.** Read each changed file in full (not just the hunk). From each entry point (route handler, exported function, event listener, component render) follow the data through every branch: where it comes from, what transforms it, where it goes, what can go wrong (null, empty, invalid, throws).
 2. **Map user flows and error states:** the full journey ("click Pay, form validates, API call, success or failure screen"), unexpected actions, every error the code handles and what the user sees, empty, zero and boundary states (no results, 10,000 results, one character, maximum length).
 3. **Check each branch against existing tests.** Draw the tree per changed file: one row per branch, marked tested or gap, with the concrete tested input on the covered rows. A diagram or a test count is not executed proof.
-4. **Fill gaps** with tests that pass the authoring gate (`test-suite-audit` → `test-authoring-gate.md`); when one existing test or table covers the boundary, extend it.
+4. **Fill gaps** with tests that pass the authoring gate (`auditing-test-suite` → `test-authoring-gate.md`); when one existing test or table covers the boundary, extend it.
 
 ## Which test type
 - **Headless e2e:** multi-service API, webhook, queue or worker flows where mocking hides real failures; auth, payment or destructive contracts with an observable external guarantee (at-most-once debit, no send without consent). Drive against contract-backed local fakes (`digital-twins.md`).

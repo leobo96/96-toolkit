@@ -11,9 +11,9 @@ Status: draft index, written 2026-12-10 from skill names, descriptions and a rea
 | Turn a product or marketing idea into a PRD | `use-case-idea-to-prd` |
 | Initialise a project's PRODUCT.md context layer | `init-product-context` |
 | Turn a PRD into tracker work | `use-case-prd-to-tracker-work` |
-| Write one tracker issue (engineer view, then agent context) | `create-tracker-issue` |
-| Plan product-led growth for a feature | `plg` |
-| Decide email strategy before building templates | `email-practices` |
+| Write one tracker issue (engineer view, then agent context) | `issue-tracker-creating` |
+| Plan product-led growth for a feature | `generating-plg` |
+| Decide email strategy before building templates | `practices-emailing` |
 | Review a PRD (checks, P0 to P3) | `reviewing` |
 
 ## Design
@@ -26,7 +26,7 @@ Status: draft index, written 2026-12-10 from skill names, descriptions and a rea
 | Review or critique a screen, flow or prototype | `agentic-manager-product-design-reviewer-critique-review` |
 | Design a landing, pricing, docs, blog or portfolio page | `web-design-rules` |
 | Design or restyle a slide deck or presentation | `slide-design-rules` |
-| Review or critique a landing page, slide deck, or the visual layer of an app screen | `visual-critique-review` |
+| Review or critique a landing page, slide deck, or the visual layer of an app screen | `reviewing-critique-visual` |
 | Initialise a project's DESIGN.md from its real tokens | `domain-visual-init-design-context` |
 | Check design rules: UX, visuals, colour, type, motion, copy | `agentic-manager-product-design-ux-rules`, `foundations-rules`, `color-rules`, `typography-rules`, `agentic-manager-product-design-ui-motion-rules`, `agentic-manager-product-design-ui-copy-rules` |
 
@@ -34,10 +34,10 @@ Status: draft index, written 2026-12-10 from skill names, descriptions and a rea
 
 | I want to... | Skill |
 |---|---|
-| Implement code as a coder subagent | `coder-spec-driven` |
-| Decide layers and abstractions | `coding-principles` |
+| Implement code as a coder subagent | `spec-driven-coding` |
+| Decide layers and abstractions | `principles-coding` |
 | Backend: DDD/CQRS modules, scaffolding, Lambda/SST | `ddd-cqrs-backend`, `-scaffold-backend-module`, `-serverless-backend` |
-| Frontend: components, API layer, routing, speed | `react-component-rules`, `-frontend-api-layer`, `-app-routing-rules`, `-frontend-craft-rules` |
+| Frontend: components, API layer, routing-doing, speed | `react-component-rules`, `-frontend-api-layer`, `-app-routing-rules`, `-frontend-craft-rules` |
 | Language and schema rules | `typescript-rules`, `-zod-schema-rules` |
 | Stories and i18n glossary | `storybook-rules` |
 | Auth, email, untrusted input | `auth`, `-email`, `-security-rules` |
@@ -47,33 +47,33 @@ Status: draft index, written 2026-12-10 from skill names, descriptions and a rea
 
 | I want to... | Skill |
 |---|---|
-| Audit a diff against the repo conventions | `reviewer-convention-audit` |
-| Review frontend perceived speed | `reviewer-frontend-load-speed` |
-| Fix or investigate a bug or failing test | `debug-bug-fix-verification` |
+| Audit a diff against the repo conventions | `convention-auditing` |
+| Review frontend perceived speed | `load-speed-reviewing` |
+| Fix or investigate a bug or failing test | `verification-bug-fixing` |
 | Fix failing CI | `ci-failure-fixing` |
 | Write or restructure tests | `test-architecture-rules` |
-| Audit or speed up a test suite | `test-suite-audit` |
-| Walk a purchase, sign-up or invite journey | `journey-walk` |
-| Sweep a web app before launch (UX lens) | `pre-launch-sweep` |
+| Audit or speed up a test suite | `auditing-test-suite` |
+| Walk a purchase, sign-up or invite journey | `walking-journey` |
+| Sweep a web app before launch (UX lens) | `sweep-pre-launch` |
 | Sweep a release before launch (security lens) | `security-pre-launch-sweep` |
-| Sign off before shipping | `sign-off`, then `security-sign-off` for security-relevant changes |
+| Sign off before shipping | `sign-off`, then `sign-off-securing` for security-relevant changes |
 
 ## Ship and release
 
-Rough order: preflight, then PR hygiene, then ship, with merge-gate and promote around it.
+Rough order: preflight, then PR hygiene, then ship, with merge-gating and promote around it.
 
 | I want to... | Skill |
 |---|---|
-| Start a ticket or open a branch | `preflight-checks` |
-| Commit, branch, rebase, open or merge a PR | `git-flow-release` |
-| Run the pre-PR hygiene gate | `pr-hygiene-gate` |
-| Get an auto-merge / ask / stop verdict | `merge-gate` |
+| Start a ticket or open a branch | `checks-preflight` |
+| Commit, branch, rebase, open or merge a PR | `releases-releasing` |
+| Run the pre-PR hygiene gate | `pr-hygiene-gating` |
+| Get an auto-merge / ask / stop verdict | `merge-gating` |
 | Ship a PR (open, gate, merge, clean up) | `ship` |
 | Open or update a promotion PR | `promote` |
 | Back-port the base branch into integration | `backport` |
 | Rebase a conflicting PR onto a new target | `retarget-branch` |
-| Change a persisted row shape | `persisted-schema-migration` |
-| Remove a CloudFormation export, SST stage ops | `sst-stage-ops` |
+| Change a persisted row shape | `migration-schema-persisting` |
+| Remove a CloudFormation export, SST stage ops | `sst-stage-operating` |
 | Wire a new satellite app to the main app | `satellite-app-linking` |
 | Send a fix straight to production | `hotfix` |
 
@@ -93,7 +93,7 @@ Rough order: preflight, then PR hygiene, then ship, with merge-gate and promote 
 | I want to... | Skill |
 |---|---|
 | Hand work to a human teammate | `handoff` |
-| See where things stand / progress bar | `whats-next` |
+| See where things stand / progress bar | `next-optimizing` |
 | Draft a team message or transactional email | `write-team-messages` |
 | Make a slide deck artifact | `create-slides-artifact` |
 | Build, update or check a decision artifact (answers stored in the page) | `decision-artifact` |
@@ -109,28 +109,28 @@ Rough order: preflight, then PR hygiene, then ship, with merge-gate and promote 
 
 | I want to... | Skill |
 |---|---|
-| Add a rule to a skill | `add-skills-to-organization` |
-| Place a new skill in a plugin and layer | `add-skills-to-organization` |
-| Fold a corpus of rules into skills | `add-skills-to-organization` |
-| Extract knowledge from an external package | `add-skills-to-organization` |
-| Cut text without losing facts | `cut-text` |
+| Add a rule to a skill | `skills-organization-adding` |
+| Place a new skill in a plugin and layer | `skills-organization-adding` |
+| Fold a corpus of rules into skills | `skills-organization-adding` |
+| Extract knowledge from an external package | `skills-organization-adding` |
+| Cut text without losing facts | `text-cutting` |
 | Split a skill's policy from its execution | `dev-ex-skill-policy-exec-refactor` |
-| Convert a command to a skill alias | `command-to-skill-alias` |
-| Find rules a lint or hook could enforce | `find-enforcement-opportunities` |
-| Audit session prompts for silent defaults | `session-prompt-audit` |
+| Convert a command to a skill alias | `command-skill-aliasing` |
+| Find rules a lint or hook could enforce | `enforcement-opportunities-finding` |
+| Audit session prompts for silent defaults | `prompt-auditing` |
 | Audit monorepo health or repo clutter | `monorepo-health-check`, `declutter-cleanup` |
-| Audit product analytics tracking | `analytics-tracking-audit` |
+| Audit product analytics tracking | `analytics-tracking-auditing` |
 
 ## Orchestration and plumbing (rarely invoked by a human)
 
-- Routing and ownership: `assign-issue`, `manager-entry-manager-onboard`, `routing`, `impersonate-role`, `agent-behavior-rules`, `preferences`.
+- Routing and ownership: `assign-issue`, `manager-entry-manager-onboard`, `routing-doing`, `role-impersonating`, `agent-behavior-rules`, `preferences-reading`.
 - Registry: `manager-entry`, `vocabulary-port` (in `ports`).
 - Adapters (tracker, error monitor, support inbox, library docs, and their Linear / Sentry / Intercom / LaunchDarkly / Slack / Airtable implementations): `tracker-port`, `-port-support-inbox`, `-port-error-monitor`, `-port-library-docs` in `ports`; `infra-adapters-linear`, `-intercom`, `-sentry`, `-launchdarkly`, `-slack`, `-airtable` in `adapters`.
 - One `-dependencies` skill per plugin (11): resolves "the `<alias>` dependency".
 
 ## Naming issues resolved (#179, 2026-12-10)
 
-- The UX pre-launch sweep is `pre-launch-sweep` (QA's launch-readiness lane); the security one is `security-pre-launch-sweep`, so the plugin prefix says which lens each covers.
+- The UX pre-launch sweep is `sweep-pre-launch` (QA's launch-readiness lane); the security one is `security-pre-launch-sweep`, so the plugin prefix says which lens each covers.
 - The satellite-app skill is `satellite-app-linking`, so it no longer collides with `handoff` (a note for a human teammate). Its capability alias `satellite-app-handoff` is unchanged.
 - `leo-hotfix` lives in `leo-platform` (it was `leo-application-hotfix`); the `urgent-fix` alias moved with it. <!-- renames-skip -->
 - The PRD checks are folded into `product-ux-research-reviewing` (the former `-prd-review` skill is gone).

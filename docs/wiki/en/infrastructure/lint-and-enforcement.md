@@ -78,14 +78,14 @@ A rule is **stated** when a skill carries the same rule in prose, **lint-only** 
 | Event | Matcher | Script | What it does | Stated in |
 |---|---|---|---|---|
 | SessionStart | `-` | `prereqs.py` |  | hook-only |
-| SessionStart | `-` | `session-preferences.sh` | SessionStart: inject the owner's personal preferences (preferences) as context, | hook-only |
+| SessionStart | `-` | `session-preferences.sh` | SessionStart: inject the owner's personal preferences-reading (preferences-reading) as context, | hook-only |
 | PreToolUse | `Bash` | `guard-worktree-rm.sh` | Worktrees hold huge node_modules; a foreground recursive delete times out. Require the background form (a segment ending in &). | hook-only |
-| PreToolUse | `Bash` | `guard-git-footguns.sh` | Blocks blanket staging and git stash (206-file mis-push, lost untracked files). Quoted strings (commit messages) are ignored. | `../platform/skills/git-flow-release/SKILL.md` |
+| PreToolUse | `Bash` | `guard-git-footguns.sh` | Blocks blanket staging and git stash (206-file mis-push, lost untracked files). Quoted strings (commit messages) are ignored. | `../platform/skills/releases-releasing/SKILL.md` |
 | PreToolUse | `Bash` | `guard-prod-curl-pkill.sh` | Asks before curl writes to prod hosts (regex in $LEO_PROD_HOST_PATTERN; unset = skip); denies (no prompt) pkill/killall by process name, sin | hook-only |
 | PreToolUse | `Bash` | `guard-test-invocation.sh` | Blocks watch-mode `pnpm test-ct`, which never exits. | hook-only |
-| PreToolUse | `Bash` | `guard-force-push.sh` | Blocks force-push, mirror-push or deletion of the repo's long-lived branches (Base/Integration/Release branch keys, plus main/master) and -- | `../platform/skills/git-flow-release/references/branches-and-merges.md` |
+| PreToolUse | `Bash` | `guard-force-push.sh` | Blocks force-push, mirror-push or deletion of the repo's long-lived branches (Base/Integration/Release branch keys, plus main/master) and -- | `../platform/skills/releases-releasing/references/branches-and-merges.md` |
 | PreToolUse | `Bash` | `guard-aws-stripe-destructive.sh` | Asks before destructive or mutating aws verbs (delete, terminate, put, update, attach, publish...) and Stripe live-mode/write calls (setting | hook-only |
-| PreToolUse | `Bash` | `merge-ci-gate.sh` | Blocks `gh pr merge` while the PR's CI checks are pending or failing. | `../platform/skills/git-flow-release/references/branches-and-merges.md` |
+| PreToolUse | `Bash` | `merge-ci-gate.sh` | Blocks `gh pr merge` while the PR's CI checks are pending or failing. | `../platform/skills/releases-releasing/references/branches-and-merges.md` |
 | PreToolUse | `Edit\|Write` | `guard-lockfiles.sh` | Asks before Write/Edit touches a lockfile (regenerate via the package manager) or a tracked migration file. | hook-only |
 | PostToolUse | `Write\|Edit` | `prereqs.py` |  | hook-only |
 | PostToolUse | `Write\|Edit` | `guard-new-suppression.sh` | Warns (never blocks) when a Write/Edit adds a lint or type suppression or a skipped test. | hook-only |

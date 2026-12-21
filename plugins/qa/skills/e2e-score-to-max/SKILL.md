@@ -29,7 +29,7 @@ On non-cosmetic specs (core and extra) the audit keeps two columns: the score no
 ## Where the rest lives
 
 - `references/check-before-you-run.md`: sort every edit into proven, derived or guessed, walk the trap list, run the static gates, then the smallest run that can fail. Read it before any test run.
-- `references/plan-and-preferences.md`: planning the fixes after a rescore, the owner's preferences, the provisional column, the Product Decisions artifact format.
+- `references/plan-and-preferences.md`: planning the fixes after a rescore, the owner's preferences-reading, the provisional column, the Product Decisions artifact format.
 - `references/reclassify-mode.md`: `mode=reclassify`, rebuilding the core, extra and other groups.
 - `references/process-and-traps.md`: the optimal process, parallel fixers, what was tried and dropped, the late phase, full-corpus runs, traps and hygiene.
 - `references/scorecard-artifact-port.md`: publishing the scorecard through the port.

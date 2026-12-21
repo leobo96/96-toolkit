@@ -45,8 +45,8 @@ Read the repo's `Browser` key straight from its vocabulary (the `Repo values` se
 
 | `Browser` value | Adapter |
 |---|---|
-| claude-in-chrome | `browser-claude-in-chrome` — binds to the `mcp__claude-in-chrome__*` MCP tools |
-| browser-os-neo | `browser-os-neo` — binds to BrowserOS neo MCP `run` tool at `http://127.0.0.1:9210/mcp` |
+| claude-in-chrome | `chrome-browsing-claude` — binds to the `mcp__claude-in-chrome__*` MCP tools |
+| os-neo-browser | `os-neo-browser` — binds to BrowserOS neo MCP `run` tool at `http://127.0.0.1:9210/mcp` |
 
 Unset or not listed: ask once (ask-user) and suggest saving the answer under `Browser`. With no adapter, say browser access is unavailable and work without it.
 

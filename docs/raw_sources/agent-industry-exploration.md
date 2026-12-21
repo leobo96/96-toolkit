@@ -13,7 +13,7 @@ The repo's agent system was reviewed against public industry patterns (function/
 | Preloaded capabilities | `skills:` array + soul skill references specific domain skills |
 | Output / report contract | `## Report` section (outcome-first: outcome, changed, checks, unverified, open risks) |
 | Separation of concerns | Entry shell calls outside systems; roles get data in brief, hand up requests |
-| Model routing tiers | `model: inherit` + harness mapping comments for cheap/standard/strong |
+| Model routing-doing tiers | `model: inherit` + harness mapping comments for cheap/standard/strong |
 | Soul-skill delegation | Agent file = thin manifest; soul skill = full rules (similar to config+prompt split) |
 
 ## Gaps vs industry standard

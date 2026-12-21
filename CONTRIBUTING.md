@@ -99,7 +99,7 @@ the Grit checks.
 Every skill is checked by `tests/skill-structure-check.sh <skill-dir>`: SKILL.md frontmatter,
 every `references/` link resolves, and every file in `scripts/` passes a syntax check
 (`py_compile` for Python, `bash -n` for shell, `node --check` for mjs). Skills with executable
-mechanics add a behavioral smoke test as `eval/<skill>-eval.sh`, for example `add-skills-to-organization`
+mechanics add a behavioral smoke test as `eval/<skill>-eval.sh`, for example `skills-organization-adding`
 asserts dry-run writes nothing, the real run applies, and a re-run is idempotent.
 
 Case `tests/cases/27-skill-evals.sh` runs the structural check on every skill and every

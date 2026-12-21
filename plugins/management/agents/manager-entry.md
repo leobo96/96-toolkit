@@ -8,8 +8,8 @@ tools: Read, Grep, Glob, Edit, Write, Bash, Agent, AskUserQuestion, Skill, TodoW
 skills:
   - manager-entry-agent-soul
   - browser-port
-  - browser-claude-in-chrome
-  - browser-os-neo
+  - chrome-browsing-claude
+  - os-neo-browser
 ---
 
 ## Scope
@@ -26,7 +26,7 @@ For visual artifacts (`visual-design-builder` → `visual-design-reviewer`): the
 
 ## Outside requests
 
-Only the entry shell reads or changes outside systems (tracker, support inbox, error monitor). Roles below it get outside data in their brief and hand up outside requests in their report. The outside-requests rule lives in `plugins/management/skills/routing/references/outside-requests.md`.
+Only the entry shell reads or changes outside systems (tracker, support inbox, error monitor). Roles below it get outside data in their brief and hand up outside requests in their report. The outside-requests rule lives in `plugins/management/skills/routing-doing/references/outside-requests.md`.
 
 ## Composition root
 

@@ -9,9 +9,9 @@ claude plugin marketplace add leobo96/96-toolkit
 claude plugin install qa@96-toolkit --scope user
 ```
 
-Some skills name a dependency by alias. The [composition-root](/plugins/management/skills/composition-root/) skill says which module an alias stands for and what to do when it is not installed.
+Some skills name a dependency by alias. The [roots-composing](/plugins/management/skills/roots-composing/) skill says which module an alias stands for and what to do when it is not installed.
 
-Source: README.md (Install), composition-root skill
+Source: README.md (Install), roots-composing skill
 
 ## What is the difference between a skill and an agent?
 
@@ -33,7 +33,7 @@ Source: Registry: plugin release
 
 ## Where did the old leo- names go?
 
-The marketplace was renamed from `leo-agent-plugins` to 96 Toolkit (`96-toolkit`). Plugin ids dropped their `leo-`, `domain-` and `infra-` prefixes (`leo-domain-qa` is now `qa@96-toolkit`). In a second step skills, agents, hooks and scripts dropped the prefix too (`leo-qa` is now the `qa` agent, `leo-use-case-triage-inbox` is `use-case-triage-inbox`).
+The marketplace was renamed from `96-toolkit` to 96 Toolkit (`96-toolkit`). Plugin ids dropped their `leo-`, `domain-` and `infra-` prefixes (`qa` is now `qa@96-toolkit`). In a second step skills, agents, hooks and scripts dropped the prefix too (`qa` is now the `qa` agent, `use-case-triage-inbox` is `use-case-triage-inbox`).
 
 `scripts/renames.tsv` records every old name, and `scripts/apply-renames.py` rewrites a repo that vendored the old names.
 

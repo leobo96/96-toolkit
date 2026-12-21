@@ -59,4 +59,4 @@ Use the project's own tokens and design system first; these references fill the 
 
 ## DESIGN.md gate
 
-Before work, run the `design-md-model` gate: P0 means stop, never design on a guess. Your part: `spacing`, `rounded`, `borders` and the depth rules. Spacing, radii, borders and elevation come from tokens; the flat and ledger rules hold. A deviation from a token or rule is a finding or a recorded decision, never a quiet change.
+Before work, run the `model-designing` gate: P0 means stop, never design on a guess. Your part: `spacing`, `rounded`, `borders` and the depth rules. Spacing, radii, borders and elevation come from tokens; the flat and ledger rules hold. A deviation from a token or rule is a finding or a recorded decision, never a quiet change.

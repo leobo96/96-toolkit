@@ -10,16 +10,16 @@ capabilities:
       type: string
       description: Result of the skill execution
   preconditions:
-    - skill: support-inbox-intercom
-      reason: References support-inbox-intercom in skill body
-    - skill: vocabulary-adapters
-      reason: References vocabulary-adapters in skill body
-    - skill: feature-flags-launchdarkly
-      reason: References feature-flags-launchdarkly in skill body
+    - skill: intercom-support
+      reason: References intercom-support in skill body
+    - skill: adapters-vocabulary
+      reason: References adapters-vocabulary in skill body
+    - skill: launchdarkly-flags
+      reason: References launchdarkly-flags in skill body
     - skill: vocabulary-port
       reason: References vocabulary-port in skill body
-    - skill: error-monitor-sentry
-      reason: References error-monitor-sentry in skill body
+    - skill: sentry-monitoring
+      reason: References sentry-monitoring in skill body
     - skill: use-case-add-content
       reason: References use-case-add-content in skill body
     - skill: use-case-create-feature
@@ -28,18 +28,18 @@ capabilities:
       reason: References error-monitor-port in skill body
     - skill: use-case-docs-consistency-audit
       reason: References use-case-docs-consistency-audit in skill body
-    - skill: tracker-linear
-      reason: References tracker-linear in skill body
+    - skill: linear-tracker
+      reason: References linear-tracker in skill body
     - skill: use-case-write-docs
       reason: References use-case-write-docs in skill body
     - skill: support-inbox-port
       reason: References support-inbox-port in skill body
     - skill: artifact-port
       reason: References artifact-port in skill body
-    - skill: artifact-claude
-      reason: References artifact-claude in skill body
-    - skill: artifact-local
-      reason: References artifact-local in skill body
+    - skill: artifact-claude-generating
+      reason: References artifact-claude-generating in skill body
+    - skill: artifact-local-serving
+      reason: References artifact-local-serving in skill body
     - skill: use-case-bugfix
       reason: References use-case-bugfix in skill body
     - skill: use-case-refresh-ui
@@ -48,12 +48,12 @@ capabilities:
       reason: References use-case-umbrella-pr-ship in skill body
     - skill: use-case-refactor
       reason: References use-case-refactor in skill body
-    - skill: chat-slack
-      reason: References chat-slack in skill body
-    - skill: tables-airtable
-      reason: References tables-airtable in skill body
-    - skill: analytics-posthog
-      reason: References analytics-posthog in skill body
+    - skill: slack-chatting
+      reason: References slack-chatting in skill body
+    - skill: airtable-tables
+      reason: References airtable-tables in skill body
+    - skill: posthog-analytics
+      reason: References posthog-analytics in skill body
     - skill: tracker-port
       reason: References tracker-port in skill body
     - skill: library-docs-port
@@ -77,7 +77,7 @@ capabilities:
 
 ## Capabilities
 
-Full session entry and routing: holds the session tools and permissions, sizes and routes the person's request, is the only outside-system caller, and coordinates code review and QA sign-off. Resolves port contracts through adapter skills and routes request types through use cases.
+Full session entry and routing-doing: holds the session tools and permissions, sizes and routes the person's request, is the only outside-system caller, and coordinates code review and QA sign-off. Resolves port contracts through adapter skills and routes request types through use cases.
 
 ## Preloaded skills (lane load)
 
@@ -99,19 +99,19 @@ Impersonating this role loads these skills:
 - `use-case-refresh-ui` — route refresh-ui requests
 - `use-case-umbrella-pr-ship` — route umbrella PR ship requests
 - `use-case-write-docs` — route write-docs requests
-- `vocabulary-adapters` — adapter vocabulary (Linear project key, Sentry org slug, Intercom workspace id)
+- `adapters-vocabulary` — adapter vocabulary (Linear project key, Sentry org slug, Intercom workspace id)
 
 Additional lane skills (adapter skills for outside systems):
 
-- `tables-airtable` — Airtable adapter
-- `support-inbox-intercom` — Intercom adapter
-- `artifact-claude` — Claude artifact adapter (hosted pages)
-- `artifact-local` — local file adapter (fallback when the host is not connected)
-- `feature-flags-launchdarkly` — LaunchDarkly adapter
-- `tracker-linear` — Linear adapter
-- `analytics-posthog` — PostHog adapter
-- `error-monitor-sentry` — Sentry adapter
-- `chat-slack` — Slack adapter
+- `airtable-tables` — Airtable adapter
+- `intercom-support` — Intercom adapter
+- `artifact-claude-generating` — Claude artifact adapter (hosted pages)
+- `artifact-local-serving` — local file adapter (fallback when the host is not connected)
+- `launchdarkly-flags` — LaunchDarkly adapter
+- `linear-tracker` — Linear adapter
+- `posthog-analytics` — PostHog adapter
+- `sentry-monitoring` — Sentry adapter
+- `slack-chatting` — Slack adapter
 
 ## Rules
 

@@ -27,11 +27,11 @@ See `SKILL.md` frontmatter `capabilities` block for inputs, outputs, preconditio
 
 **8 skill(s):**
 
-- [`git-flow-release`](skills/git-flow-release.md)
-- [`merge-gate`](skills/merge-gate.md)
-- [`persisted-schema-migration`](skills/persisted-schema-migration.md)
+- [`releases-releasing`](skills/releases-releasing.md)
+- [`merge-gating`](skills/merge-gating.md)
+- [`migration-schema-persisting`](skills/migration-schema-persisting.md)
 - [`platform-agent-soul`](skills/platform-agent-soul.md)
-- [`pr-hygiene-gate`](skills/pr-hygiene-gate.md)
-- [`preflight-checks`](skills/preflight-checks.md)
+- [`pr-hygiene-gating`](skills/pr-hygiene-gating.md)
+- [`checks-preflight`](skills/checks-preflight.md)
 - [`satellite-app-linking`](skills/satellite-app-linking.md)
-- [`sst-stage-ops`](skills/sst-stage-ops.md)
+- [`sst-stage-operating`](skills/sst-stage-operating.md)

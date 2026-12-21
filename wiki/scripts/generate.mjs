@@ -325,7 +325,7 @@ const conceptDefs = [
   { slug: 'policy-and-mechanism', title: 'Policy and mechanism', file: 'policy-and-mechanism.md' },
   { slug: 'repo-vocabulary', title: 'Repo vocabulary', file: 'repo-vocabulary.md' },
   { slug: 'how-skills-work', title: 'How skills work', file: 'how-skills-work.md' },
-  { slug: 'visual-design', title: 'Visual design', file: 'visual-design.md' },
+  { slug: 'designing-visual', title: 'Visual design', file: 'designing-visual.md' },
   { slug: 'visual-direction-agent', title: 'Visual direction agent', file: 'visual-direction-agent.md' },
   { slug: 'design-flow-agent', title: 'Design-flow agent', file: 'design-flow-agent.md' },
   { slug: 'component-library-agent', title: 'Component-library agent', file: 'component-library-agent.md' },
@@ -456,7 +456,7 @@ Object.assign(shim.pages, {
   'concepts/how-the-repo-evolved': '',
   'concepts/policy-and-mechanism': 'concepts/policy-and-mechanism/',
   'concepts/repo-vocabulary': 'concepts/repo-vocabulary/',
-  'concepts/visual-design': 'concepts/visual-design/',
+  'concepts/designing-visual': 'concepts/designing-visual/',
   README: '',
 })
 writeFileSync(join(wiki, 'public/redirects.json'), JSON.stringify(shim))

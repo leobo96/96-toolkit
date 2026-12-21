@@ -14,12 +14,12 @@ capabilities:
       type: string
       description: Structured report per the handoff schema
   preconditions:
-    - skill: create-tracker-issue
-      reason: References create-tracker-issue in skill body
-    - skill: site-ui-refresh
-      reason: References site-ui-refresh in skill body
-    - skill: plg
-      reason: References plg in skill body
+    - skill: issue-tracker-creating
+      reason: References issue-tracker-creating in skill body
+    - skill: refresh-site-ui
+      reason: References refresh-site-ui in skill body
+    - skill: generating-plg
+      reason: References generating-plg in skill body
     - skill: init-product-context
       reason: References init-product-context in skill body
     - skill: use-case-prd-to-tracker-work
@@ -28,8 +28,8 @@ capabilities:
       reason: References reviewing in skill body
     - skill: use-case-idea-to-prd
       reason: References use-case-idea-to-prd in skill body
-    - skill: email-practices
-      reason: References email-practices in skill body
+    - skill: practices-emailing
+      reason: References practices-emailing in skill body
   effects:
     - asks_user: false
       writes_outside: false
@@ -51,12 +51,12 @@ Impersonating this role loads these skills:
 
 - `use-case-idea-to-prd` — turn a product or marketing idea into a decided PRD page.
 - `use-case-prd-to-tracker-work` — turn a decided PRD into tracker milestones and issues.
-- `create-tracker-issue` — author one tracker issue (engineer view, then agent context).
-- `email-practices` — decide product email strategy: transactional catalog, lifecycle and compliance.
-- `plg` — plan or review product-led growth for a feature.
+- `issue-tracker-creating` — author one tracker issue (engineer view, then agent context).
+- `practices-emailing` — decide product email strategy: transactional catalog, lifecycle and compliance.
+- `generating-plg` — plan or review product-led growth for a feature.
 - `init-product-context` — initialise a project's PRODUCT.md context layer.
 - `reviewing` — review a PRD (checks, P0 to P3).
-- `site-ui-refresh` — refresh the site UI per DESIGN.md tokens.
+- `refresh-site-ui` — refresh the site UI per DESIGN.md tokens.
 
 ## Rules
 

@@ -1,96 +1,96 @@
 # path|name pairs the registry-name scan accepts. Each group has one reason.
 # dev-ex places and aliases commands, so its alias and placement skills name the command folder.
-plugins/dev-ex/skills/command-to-skill-alias/SKILL.md|admin
-plugins/dev-ex/skills/command-to-skill-alias/SKILL.md|triage-sentry-prod
-plugins/dev-ex/skills/command-to-skill-alias/SKILL.md|triage-sentry-nonprod
-plugins/dev-ex/skills/add-skills-to-organization/references/organization-map.md|admin
-plugins/dev-ex/skills/add-skills-to-organization/references/apply-placement.md|admin
+plugins/dev-ex/skills/command-skill-aliasing/SKILL.md|admin
+plugins/dev-ex/skills/command-skill-aliasing/SKILL.md|triage-sentry-prod
+plugins/dev-ex/skills/command-skill-aliasing/SKILL.md|triage-sentry-nonprod
+plugins/dev-ex/skills/skills-organization-adding/references/organization-map.md|admin
+plugins/dev-ex/skills/skills-organization-adding/references/apply-placement.md|admin
 # enforcement targets: where a hook or lint rule lives on disk.
-plugins/dev-ex/skills/add-skills-to-organization/references/fold-corpus.md|guard
-plugins/dev-ex/skills/add-skills-to-organization/references/fold-corpus-execution.md|guard
+plugins/dev-ex/skills/skills-organization-adding/references/fold-corpus.md|guard
+plugins/dev-ex/skills/skills-organization-adding/references/fold-corpus-execution.md|guard
 # installed-catalog layout: a path the harness fixes.
-plugins/dev-ex/skills/add-skills-to-organization/references/add-rule-execution.md|shared
+plugins/dev-ex/skills/skills-organization-adding/references/add-rule-execution.md|shared
 # own command/script name mentioned by the knowledge-entry skill.
-plugins/dev-ex/skills/add-skills-to-organization/SKILL.md|add-rule
-plugins/dev-ex/skills/add-skills-to-organization/references/add-rule.md|add-rule
-plugins/dev-ex/skills/add-skills-to-organization/references/add-rule-execution.md|add-rule
-plugins/dev-ex/skills/add-skills-to-organization/references/apply-pr-comments.md|add-rule
-plugins/dev-ex/skills/add-skills-to-organization/scripts/add-rule.py|add-rule
+plugins/dev-ex/skills/skills-organization-adding/SKILL.md|add-rule
+plugins/dev-ex/skills/skills-organization-adding/references/add-rule.md|add-rule
+plugins/dev-ex/skills/skills-organization-adding/references/add-rule-execution.md|add-rule
+plugins/dev-ex/skills/skills-organization-adding/references/apply-pr-comments.md|add-rule
+plugins/dev-ex/skills/skills-organization-adding/scripts/add-rule.py|add-rule
 # comms hosts the entry skills; they reference manager-entry
 # composition root now lives in template-agentic-manager-entry; the entry shell skill references it
 # Pre-existing cross-references surfaced 2026-12-16 when the scan was repaired
 # (it crashed on an undefined variable, so the check passed vacuously).
 # Each pair is a candidate for an alias dependency through the registry;
 # new cross-references must not be added here without a reason above.
-plugins/integrations/skills/support-inbox-intercom/references/mechanics.md|admin
+plugins/integrations/skills/intercom-support/references/mechanics.md|admin
 plugins/delivery/skills/use-case-create-feature/SKILL.md|eng
 plugins/delivery/skills/use-case-create-feature/SKILL.md|eng-reviewer
 plugins/delivery/skills/use-case-create-feature/SKILL.md|pm-reviewer
 plugins/delivery/skills/use-case-create-feature/SKILL.md|ux-researcher
 plugins/documentation/skills/use-case-docs-consistency-audit/SKILL.md|docs-governance
-plugins/product-research/skills/use-case-prd-to-tracker-work/SKILL.md|create-tracker-issue
+plugins/product-research/skills/use-case-prd-to-tracker-work/SKILL.md|issue-tracker-creating
 plugins/delivery/skills/use-case-refactor/SKILL.md|eng
 plugins/delivery/skills/use-case-refactor/SKILL.md|eng-reviewer
-plugins/delivery/skills/use-case-refresh-ui/SKILL.md|design-md-model
+plugins/delivery/skills/use-case-refresh-ui/SKILL.md|model-designing
 plugins/delivery/skills/use-case-refresh-ui/SKILL.md|eng
 plugins/delivery/skills/use-case-refresh-ui/SKILL.md|eng-reviewer
 plugins/delivery/skills/use-case-refresh-ui/SKILL.md|prototype-reviewer
 plugins/triage/skills/use-case-triage-inbox/references/triage-inbox-execution.md|main
 plugins/documentation/skills/use-case-write-docs/SKILL.md|docs-governance
-plugins/session/skills/auq/SKILL.md|preferences
-plugins/dev-ex/skills/add-skills-to-organization/references/organization-map.md|agent-behavior-rules
-plugins/dev-ex/skills/add-skills-to-organization/references/organization-map.md|routing
+plugins/session/skills/asking-questions/SKILL.md|preferences-reading
+plugins/dev-ex/skills/skills-organization-adding/references/organization-map.md|agent-behavior-rules
+plugins/dev-ex/skills/skills-organization-adding/references/organization-map.md|routing-doing
 plugins/documentation/skills/docs-governance/SKILL.md|handoff
-plugins/engineering/skills/email/SKILL.md|email-practices
+plugins/engineering/skills/email/SKILL.md|practices-emailing
 plugins/engineering/skills/frontend-craft-rules/references/ui-code-review.md|eng-reviewer
-plugins/engineering/skills/reviewer-convention-audit/references/reviewer-areas.md|eng-reviewer
+plugins/engineering/skills/convention-auditing/references/reviewer-areas.md|eng-reviewer
 plugins/engineering/skills/serverless-backend/SKILL.md|main
 plugins/engineering/skills/serverless-backend/references/testing-wiring.md|main
-plugins/guard/hooks/guard-contract.md|preferences
-plugins/platform/skills/git-flow-release/SKILL.md|backport
-plugins/platform/skills/git-flow-release/SKILL.md|main
-plugins/platform/skills/git-flow-release/SKILL.md|promote
-plugins/platform/skills/git-flow-release/SKILL.md|ship
-plugins/platform/skills/git-flow-release/references/branches-and-merges.md|backport
-plugins/platform/skills/git-flow-release/references/rebase-and-force-push.md|retarget-branch
-plugins/platform/skills/merge-gate/references/merge-steps.md|backport
-plugins/platform/skills/merge-gate/references/merge-steps.md|promote
-plugins/platform/skills/pr-hygiene-gate/references/stale-pr-triage.md|ship
-plugins/platform/skills/sst-stage-ops/references/fix-secret-issue.md|ship
-plugins/product-research/skills/email-practices/SKILL.md|email
-plugins/product-research/skills/reviewing/references/scope-challenge.md|coding-principles
-plugins/product-research/skills/site-ui-refresh/SKILL.md|design-md-model
+plugins/guard/hooks/guard-contract.md|preferences-reading
+plugins/platform/skills/releases-releasing/SKILL.md|backport
+plugins/platform/skills/releases-releasing/SKILL.md|main
+plugins/platform/skills/releases-releasing/SKILL.md|promote
+plugins/platform/skills/releases-releasing/SKILL.md|ship
+plugins/platform/skills/releases-releasing/references/branches-and-merges.md|backport
+plugins/platform/skills/releases-releasing/references/rebase-and-force-push.md|retarget-branch
+plugins/platform/skills/merge-gating/references/merge-steps.md|backport
+plugins/platform/skills/merge-gating/references/merge-steps.md|promote
+plugins/platform/skills/pr-hygiene-gating/references/stale-pr-triage.md|ship
+plugins/platform/skills/sst-stage-operating/references/fix-secret-issue.md|ship
+plugins/product-research/skills/practices-emailing/SKILL.md|email
+plugins/product-research/skills/reviewing/references/scope-challenge.md|principles-coding
+plugins/product-research/skills/refresh-site-ui/SKILL.md|model-designing
 plugins/qa/skills/e2e-score-to-max/SKILL.md|decision-artifact
 plugins/qa/skills/test-architecture-rules/SKILL.md|main
 plugins/qa/skills/test-architecture-rules/references/layers-and-e2e.md|main
-plugins/qa/skills/test-suite-audit/references/import-time-mode.md|main
-plugins/ui-design/skills/canvas-spec/SKILL.md|design-md-model
-plugins/ui-design/skills/design-system-cmp-checks/SKILL.md|design-md-model
-plugins/ui-design/skills/design-system-components/SKILL.md|design-md-model
-plugins/ui-design/skills/design-system-contracts/SKILL.md|design-md-model
-plugins/ui-design/skills/design-system-harness/SKILL.md|design-md-model
-plugins/ui-design/skills/design-system-rules/SKILL.md|design-md-model
-plugins/ui-design/skills/design-system-tokens/SKILL.md|design-md-model
-plugins/ui-design/skills/ui-critique-review/SKILL.md|design-md-model
-plugins/ui-design/skills/ui-design/SKILL.md|design-md-model
-plugins/ui-design/skills/ui-design/SKILL.md|visual
-plugins/ui-design/skills/ui-motion-rules/SKILL.md|design-md-model
-plugins/ui-design/skills/ui-prototype-design/SKILL.md|design-md-model
-plugins/visual/skills/design-md-model/references/parts-map.md|canvas-spec
-plugins/visual/skills/design-md-model/references/parts-map.md|design-system-components
-plugins/visual/skills/design-md-model/references/parts-map.md|design-system-harness
-plugins/visual/skills/design-md-model/references/parts-map.md|design-system-rules
-plugins/visual/skills/design-md-model/references/parts-map.md|design-system-tokens
-plugins/visual/skills/design-md-model/references/parts-map.md|ui-critique-review
-plugins/visual/skills/design-md-model/references/parts-map.md|ui-motion-rules
-plugins/visual/skills/design-md-model/references/parts-map.md|ui-prototype-design
-# the owner preferences name the release command `promote` as the human-only step.
-plugins/session/skills/preferences/references/preferences.md|promote
+plugins/qa/skills/auditing-test-suite/references/import-time-mode.md|main
+plugins/designing-ui/skills/spec-canvas/SKILL.md|model-designing
+plugins/designing-ui/skills/checks-components-designing/SKILL.md|model-designing
+plugins/designing-ui/skills/components-designing/SKILL.md|model-designing
+plugins/designing-ui/skills/contracts-designing/SKILL.md|model-designing
+plugins/designing-ui/skills/harness-designing/SKILL.md|model-designing
+plugins/designing-ui/skills/design-system-rules/SKILL.md|model-designing
+plugins/designing-ui/skills/tokens-designing/SKILL.md|model-designing
+plugins/designing-ui/skills/reviewing-critique-ui/SKILL.md|model-designing
+plugins/designing-ui/skills/designing-ui/SKILL.md|model-designing
+plugins/designing-ui/skills/designing-ui/SKILL.md|visual
+plugins/designing-ui/skills/ui-motion-rules/SKILL.md|model-designing
+plugins/designing-ui/skills/designing-prototype/SKILL.md|model-designing
+plugins/visual/skills/model-designing/references/parts-map.md|spec-canvas
+plugins/visual/skills/model-designing/references/parts-map.md|components-designing
+plugins/visual/skills/model-designing/references/parts-map.md|harness-designing
+plugins/visual/skills/model-designing/references/parts-map.md|design-system-rules
+plugins/visual/skills/model-designing/references/parts-map.md|tokens-designing
+plugins/visual/skills/model-designing/references/parts-map.md|reviewing-critique-ui
+plugins/visual/skills/model-designing/references/parts-map.md|ui-motion-rules
+plugins/visual/skills/model-designing/references/parts-map.md|designing-prototype
+# the owner preferences-reading name the release command `promote` as the human-only step.
+plugins/session/skills/preferences-reading/references/preferences-reading.md|promote
 # triage-inbox hands support-article work to the support-articles use case (cross-slice by design until that skill gets a home of its own).
 plugins/triage/skills/use-case-triage-inbox/SKILL.md|use-case-write-support-articles
-# triage-inbox references the support-inbox-intercom adapter and decision-artifact skill by name (pre-existing cross-references; candidates for registry alias dependencies).
-plugins/triage/skills/use-case-triage-inbox/SKILL.md|support-inbox-intercom
+# triage-inbox references the intercom-support adapter and decision-artifact skill by name (pre-existing cross-references; candidates for registry alias dependencies).
+plugins/triage/skills/use-case-triage-inbox/SKILL.md|intercom-support
 plugins/triage/skills/use-case-triage-inbox/references/triage-inbox-execution.md|decision-artifact
-plugins/ui-design/skills/prototype-before-plan/SKILL.md|plan
+plugins/designing-ui/skills/planning-prototype/SKILL.md|plan
 # resume-e2e-audit resumes the qa e2e audit; it names that skill on purpose.
 plugins/dev-ex/skills/resume-e2e-audit/SKILL.md|e2e-score-to-max

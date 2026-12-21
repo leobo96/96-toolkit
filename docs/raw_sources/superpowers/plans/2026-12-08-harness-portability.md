@@ -131,7 +131,7 @@
 ### Task 6: Optional `superpowers:` dependency
 
 **Files:**
-- Modify: `plugins/agentic-manager-product/skills/coder-spec-driven/references/coder-execution.md`, `plugins/soft-skills/skills/ctpo-manager-playbook/references/tiers.md`, `.../agent-budget.md`, `.../tier-l.md`, `plugins/agentic-qa/skills/debug-bug-fix-verification/SKILL.md`, `plugins/ctpo/agents/ctpo.md`
+- Modify: `plugins/agentic-manager-product/skills/spec-driven-coding/references/coder-execution.md`, `plugins/soft-skills/skills/ctpo-manager-playbook/references/tiers.md`, `.../agent-budget.md`, `.../tier-l.md`, `plugins/agentic-qa/skills/verification-bug-fixing/SKILL.md`, `plugins/ctpo/agents/ctpo.md`
 - Keep as is: `plugins/constitution/skills/constitution-superpowers-stand-ins/SKILL.md`
 - Create: `tests/cases/31-superpowers-optional.sh`
 

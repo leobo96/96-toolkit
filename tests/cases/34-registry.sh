@@ -47,7 +47,7 @@ check "the old vocabulary skill name is gone" "$(grep -rl 'shared-repo-concepts'
 for pdir in "$SRC"/plugins/*; do
   pl="$(basename "$pdir")"
   if [[ "$pl" == guard ]]; then
-    check "$pl is independent: no skills, no alias, no other plugin named" "$(ls "$pdir/skills" 2>/dev/null; grep -rlE '[a-z0-9-]+` dependenc(y|ies)|`(management|common|product|qa|security|platform|dev-ex|documentation|admin|integrations|souls|visual|ui-design|copywriting|engineering|application|product-research)`' "$pdir" --include=*.md --include=*.sh --include=*.json 2>/dev/null | grep -v biome-plugins/__fixtures__)" ""
+    check "$pl is independent: no skills, no alias, no other plugin named" "$(ls "$pdir/skills" 2>/dev/null; grep -rlE '[a-z0-9-]+` dependenc(y|ies)|`(management|common|product|qa|security|platform|dev-ex|documentation|admin|integrations|souls|visual|designing-ui|copywriting|engineering|application|product-research)`' "$pdir" --include=*.md --include=*.sh --include=*.json 2>/dev/null | grep -v biome-plugins/__fixtures__)" ""
   fi
 done
 # no plugin outside the registry names another plugin or one of its skills, agents or commands

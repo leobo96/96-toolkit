@@ -13,8 +13,8 @@ capabilities:
       reason: References react-component-rules in skill body
     - skill: agentic-manager-product-design-ui-motion-rules
       reason: References agentic-manager-product-design-ui-motion-rules in skill body
-    - skill: reviewer-frontend-load-speed
-      reason: References reviewer-frontend-load-speed in skill body
+    - skill: load-speed-reviewing
+      reason: References load-speed-reviewing in skill body
     - skill: agentic-manager-product-design-reviewer-critique-review
       reason: References agentic-manager-product-design-reviewer-critique-review in skill body
     - skill: visual-color
@@ -61,7 +61,7 @@ Best practice for the code behind a polished interface. This skill is a router: 
 - Visual rules (spacing, surfaces, polish details, marketing pages): the `visual-foundations` dependency.
 - Color and type: the `visual-color` dependency, the `visual-typography` dependency.
 - Review procedure for interface code: `references/code-review.md` in `agentic-manager-product-design-reviewer-critique-review`.
-- Load speed as users perceive it (loading states, prefetch, optimistic updates): `reviewer-frontend-load-speed`.
+- Load speed as users perceive it (loading states, prefetch, optimistic updates): `load-speed-reviewing`.
 
 - Reviewing UI code, or the code lens of a design review (escalation triggers, output and merge): `references/ui-code-review.md`.
 - Implementing motion or an ambitious effect (runtime, safety, fallbacks, performance): `references/motion-and-effects-runtime.md`.

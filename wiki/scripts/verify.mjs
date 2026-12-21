@@ -174,7 +174,7 @@ const samples = [
   ['qa', 'qa'],
   ['release', null],
   ['design', null],
-  ['tracker issue', 'create-tracker-issue'],
+  ['tracker issue', 'issue-tracker-creating'],
 ]
 for (const [q, expected] of samples) {
   const hits = searchEntries(searchIndex, q, 5)
@@ -330,7 +330,7 @@ for (const [q, expected] of samples) {
   const root = dist
   const has = (rel) => existsSync(join(root, rel, 'index.html'))
   check('skill alias and canonical pages both exist', has('en/skills/sign-off') && has('en/plugins/qa/skills/sign-off'))
-  const oldPlugin = has('en/plugins/leo-domain-qa') ? readFileSync(join(root, 'en/plugins/leo-domain-qa/index.html'), 'utf8') : ''
+  const oldPlugin = has('en/plugins/qa') ? readFileSync(join(root, 'en/plugins/qa/index.html'), 'utf8') : ''
   check('an old plugin id still redirects', /http-equiv="refresh"[^>]*plugins\/qa\//.test(oldPlugin), oldPlugin ? '' : 'page missing')
   const redirects = existsSync(join(root, 'redirects.json')) ? JSON.parse(readFileSync(join(root, 'redirects.json'), 'utf8')) : { skills: {} }
   check('redirects.json maps an old skill name', Object.keys(redirects.skills || {}).some((k) => k.startsWith('leo-')), `${Object.keys(redirects.skills || {}).length} skills`)

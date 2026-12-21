@@ -5,31 +5,31 @@ Machine-readable index of all agents in the repository. Each agent is defined by
 | Agent | Plugin | Soul skill | Reports to | Can spawn | Preloaded skills |
 |---|---|---|---|---|---|
 | `manager-entry` | management | manager-entry-agent-soul | (orchestrator) | true | manager-entry-agent-soul |
-| `eng` | engineering | eng-agent-soul | manager-entry | false | coder-spec-driven, coding-principles |
-| `eng-reviewer` | engineering | eng-reviewer-agent-soul | manager-entry | false | reviewer-convention-audit |
+| `eng` | engineering | eng-agent-soul | manager-entry | false | spec-driven-coding, principles-coding |
+| `eng-reviewer` | engineering | eng-reviewer-agent-soul | manager-entry | false | convention-auditing |
 | `product-researcher` | product-research | product-researcher-agent-soul | manager-entry | false | use-case-idea-to-prd, use-case-prd-to-tracker-work |
-| `pm-reviewer` | product-research | pm-reviewer-agent-soul | manager-entry | false | reviewer-convention-audit |
+| `pm-reviewer` | product-research | pm-reviewer-agent-soul | manager-entry | false | convention-auditing |
 | `ui-designer` | souls | ui-designer-agent-soul | manager-entry | false | agentic-manager-product-design-canvas-spec |
 | `ui-designer-reviewer` | souls | ui-designer-reviewer-agent-soul | manager-entry | false | agentic-manager-product-design-reviewer-critique-review |
-| `qa` | qa | qa-agent-soul | manager-entry | false | sign-off, pre-launch-sweep |
-| `security` | security | security-agent-soul | manager-entry | false | security-pre-launch-sweep, security-sign-off |
+| `qa` | qa | qa-agent-soul | manager-entry | false | sign-off, sweep-pre-launch |
+| `security` | security | security-agent-soul | manager-entry | false | security-pre-launch-sweep, sign-off-securing |
 | `platform` | platform | platform-agent-soul | manager-entry | false | ship, promote |
-| `dev-ex` | souls | dev-ex-agent-soul | manager-entry | false | add-skills-to-organization |
+| `dev-ex` | souls | dev-ex-agent-soul | manager-entry | false | skills-organization-adding |
 | `dev-ex-reviewer` | souls | dev-ex-reviewer-agent-soul | manager-entry | false | monorepo-health-check |
 | `copywriter-builder` | copywriting | copywriter-builder-agent-soul | manager-entry | false | copy-building |
 | `copywriter-reviewer` | copywriting | copywriter-reviewer-agent-soul | manager-entry | false | copy-reviewing |
 | `librarian-builder` | documentation | librarian-builder-agent-soul | manager-entry | false | curate-wiki, wiki-guidelines |
 | `librarian-reviewer` | documentation | librarian-reviewer-agent-soul | manager-entry | false | docs-governance, wiki-guidelines |
-| `visual-design-builder` | visual | visual-design-builder-agent-soul | manager-entry | false | visual-design |
-| `visual-design-reviewer` | visual | visual-design-reviewer-agent-soul | manager-entry | false | visual-critique-review |
-| `ui-design-builder` | ui-design | ui-design-builder-agent-soul | manager-entry | false | agentic-manager-product-design-ui-prototype-design |
-| `ui-design-reviewer` | ui-design | ui-design-reviewer-agent-soul | manager-entry | false | agentic-manager-product-design-reviewer-critique-review |
-| `prototype-builder` | ui-design | prototype-builder-agent-soul | manager-entry | false | agentic-manager-product-design-ui-prototype-design |
-| `prototype-reviewer` | ui-design | prototype-reviewer-agent-soul | manager-entry | false | agentic-manager-product-design-reviewer-critique-review |
-| `design-flow` | ui-design | design-flow-agent-soul | manager-entry | false | ui-prototype-design, design-system-tokens, design-system-components, design-system-contracts, design-system-harness, ux-rules |
-| `component-library` | ui-design | component-library-agent-soul | manager-entry | false | design-system-tokens, design-system-components, design-system-contracts, design-system-harness, ui-prototype-design, ux-rules |
-| `ux-researcher` | ui-design | ux-researcher-agent-soul | manager-entry | false | design-repository-port, ui-prototype-design, ux-rules |
-| `visual-direction` | visual | visual-direction-agent-soul | manager-entry | false | visual-design, foundations-rules, color-rules, typography-rules, design-md-model, visual-critique-review |
+| `visual-design-builder` | visual | visual-design-builder-agent-soul | manager-entry | false | designing-visual |
+| `visual-design-reviewer` | visual | visual-design-reviewer-agent-soul | manager-entry | false | reviewing-critique-visual |
+| `ui-design-builder` | designing-ui | ui-design-builder-agent-soul | manager-entry | false | agentic-manager-product-design-ui-prototype-design |
+| `ui-design-reviewer` | designing-ui | ui-design-reviewer-agent-soul | manager-entry | false | agentic-manager-product-design-reviewer-critique-review |
+| `prototype-builder` | designing-ui | prototype-builder-agent-soul | manager-entry | false | agentic-manager-product-design-ui-prototype-design |
+| `prototype-reviewer` | designing-ui | prototype-reviewer-agent-soul | manager-entry | false | agentic-manager-product-design-reviewer-critique-review |
+| `design-flow` | designing-ui | design-flow-agent-soul | manager-entry | false | designing-prototype, tokens-designing, components-designing, contracts-designing, harness-designing, ux-rules |
+| `component-library` | designing-ui | component-library-agent-soul | manager-entry | false | tokens-designing, components-designing, contracts-designing, harness-designing, designing-prototype, ux-rules |
+| `ux-researcher` | designing-ui | ux-researcher-agent-soul | manager-entry | false | design-repository-port, designing-prototype, ux-rules |
+| `visual-direction` | visual | visual-direction-agent-soul | manager-entry | false | designing-visual, foundations-rules, color-rules, typography-rules, model-designing, reviewing-critique-visual |
 
 ## Dispatch rules
 

@@ -2,22 +2,22 @@
   "startHere": {
     "copywriting": "copy-building",
     "dev-ex": "dev-servers",
-    "engineering": "coding-principles",
+    "engineering": "principles-coding",
     "integrations": "vocabulary-port",
-    "management": "routing",
-    "platform": "preflight-checks",
+    "management": "routing-doing",
+    "platform": "checks-preflight",
     "qa": "sign-off",
-    "security": "security-sign-off",
+    "security": "sign-off-securing",
     "session": "main",
-    "ui-design": "ui-design",
+    "designing-ui": "designing-ui",
     "visual": "foundations-rules"
   },
   "conceptPlugin": {
     "repo-vocabulary": "integrations",
-    "visual-design": "visual",
+    "designing-visual": "visual",
     "how-skills-work": "management",
-    "design-flow-agent": "ui-design",
-    "component-library-agent": "ui-design",
+    "design-flow-agent": "designing-ui",
+    "component-library-agent": "designing-ui",
     "visual-direction-agent": "visual"
   },
   "groups": [
@@ -51,7 +51,7 @@
       "id": "design",
       "title": "Design",
       "plugins": [
-        "ui-design",
+        "designing-ui",
         "visual"
       ]
     },

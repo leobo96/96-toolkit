@@ -1,13 +1,13 @@
 # sourced by tests/run.sh; uses its helpers and variables
 echo "== outside requests: only the orchestrator calls adapters; roles hand requests up"
-REF="$SRC/plugins/management/skills/routing/references/outside-requests.md"
+REF="$SRC/plugins/management/skills/routing-doing/references/outside-requests.md"
 CTPO="$SRC/plugins/management/agents/manager-entry.md"
 for s in 'Outside data' 'Outside requests' 'Outside writes' 'delete' 'more than 5' 'the brief did not name' 'none'; do
   check "the outside-requests rule says: $s" "$(grep -qF -- "$s" "$REF" 2>/dev/null && echo yes)" "yes"
 done
 check "the orchestrator points at the outside-requests rule" "$(grep -c 'outside-requests' "$CTPO")" "1"
 check "the orchestrator agent stays under 10 KB" "$([[ $(wc -c < "$CTPO") -gt 10240 ]] && echo big)" ""
-for pair in "product-research/skills/create-tracker-issue:tracker" "product-research/skills/use-case-prd-to-tracker-work:tracker" "documentation/skills/use-case-write-support-articles:support-inbox"; do
+for pair in "product-research/skills/issue-tracker-creating:tracker" "product-research/skills/use-case-prd-to-tracker-work:tracker" "documentation/skills/use-case-write-support-articles:support-inbox"; do
   d="$SRC/plugins/${pair%%:*}/SKILL.md"; al="${pair##*:}"
   for needle in 'Outside requests' 'main session' "\`$al\` dependency"; do
     check "${pair%%:*} says: $needle" "$(grep -qF -- "$needle" "$d" && echo yes)" "yes"
@@ -22,8 +22,8 @@ for f in "$SRC/plugins/integrations/skills/*/SKILL.md"; do
   [[ -n "$srv" ]] || continue
   check "the orchestrator tools line allows the $srv server of $(basename "$(dirname "$f")")" "$(grep -m1 '^tools:' "$CTPO" | grep -qF -- "$srv*" && echo yes)" "yes"
 done
-check "no skill outside adapters allowlists an outside tool" "$(grep -lE '^allowed-tools:.*mcp__' "$SRC"/plugins/*/skills/*/SKILL.md | grep -v '/adapters/' | grep -v 'browser-claude-in-chrome\|browser-port' | tr '\n' ' ')" ""
-for a in ui-design/agents/ux-researcher.md; do
+check "no skill outside adapters allowlists an outside tool" "$(grep -lE '^allowed-tools:.*mcp__' "$SRC"/plugins/*/skills/*/SKILL.md | grep -v '/adapters/' | grep -v 'chrome-browsing-claude\|browser-port' | tr '\n' ' ')" ""
+for a in designing-ui/agents/ux-researcher.md; do
   check "$a asks for outside changes in its report (Outside requests)" "$(grep -qF 'Outside requests' "$SRC/plugins/$a" && echo yes)" "yes"
 done
 ok

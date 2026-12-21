@@ -1,6 +1,6 @@
 # Scope challenge for a plan or PRD
 
-Distilled from gstack (MIT) `plan-eng-review` and `plan-ceo-review`; a rewrite, not a copy. A product-side check before judging a plan; the architecture side (design it twice) lives in `coding-principles`.
+Distilled from gstack (MIT) `plan-eng-review` and `plan-ceo-review`; a rewrite, not a copy. A product-side check before judging a plan; the architecture side (design it twice) lives in `principles-coding`.
 
 1. **Premise:** is this the right problem? State the premise as a sentence that can be false and check it against something observable (data, a user session), not the request text.
 2. **What exists:** what already solves each sub-problem (features, helpers, vendor tools)? Cite it.

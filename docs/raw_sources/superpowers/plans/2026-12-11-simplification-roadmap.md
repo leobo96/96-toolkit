@@ -8,7 +8,7 @@ Constraints: base branch `main`; related tests `bash tests/run.sh`; no typecheck
 
 | PR | Phase | What |
 |---|---|---|
-| #182 | Structural removals | 34 vendored library-doc references (skills point to Context7); 13 `*-dependencies` skills (the registry names each capability's target); `head-of-product` and the `product-hub` alias; routing references 11 to 5; `scripts/move_skills.sh`, `create_manifests.py`, `scripts/setup/demo` |
+| #182 | Structural removals | 34 vendored library-doc references (skills point to Context7); 13 `*-dependencies` skills (the registry names each capability's target); `head-of-product` and the `product-hub` alias; routing-doing references 11 to 5; `scripts/move_skills.sh`, `create_manifests.py`, `scripts/setup/demo` |
 | #183 | Second pass | one `tests/skill-structure-check.sh` replaces 109 identical eval scripts; 11 per-guard `.md`; setup inventory docs; module generators and the scaffold-backend-module skill; `shared-superpowers-stand-ins`; `dev-ex-skill-policy-exec-refactor`; `eng-reviewer` loads convention skills on demand; many reference condenses (mobile-native, sweep-method, animation guide, typography, unslop, standards, variant-picker, evals) |
 | #185 | Sweep lanes | accessibility and performance lanes |
 | #186 | Scoring | critique-review `scoring-canvas`, `scoring-static`, `scoring-built-ui` merged into `scoring-modes.md`; security-rules trimmed |

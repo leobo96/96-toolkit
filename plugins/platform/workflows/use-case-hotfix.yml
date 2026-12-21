@@ -5,23 +5,23 @@ inputs:
   - name: base_branch
     type: string
 depends_on:
-  - skill: preflight-checks
-  - skill: git-flow-release
+  - skill: checks-preflight
+  - skill: releases-releasing
 steps:
   - id: preflight
-    skill: preflight-checks
+    skill: checks-preflight
     inputs:
       action: "hotfix-check"
     depends_on: []
   - id: hotfix
-    skill: git-flow-release
+    skill: releases-releasing
     inputs:
       action: "hotfix"
       base: "{{ inputs.base_branch }}"
     depends_on:
       - preflight
   - id: backport
-    skill: git-flow-release
+    skill: releases-releasing
     inputs:
       action: "backport"
       source: "{{ inputs.base_branch }}"

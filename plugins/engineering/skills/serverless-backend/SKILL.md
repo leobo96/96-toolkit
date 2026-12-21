@@ -13,8 +13,8 @@ capabilities:
       reason: References ddd-cqrs-backend in skill body
     - skill: security-rules
       reason: References security-rules in skill body
-    - skill: coder-spec-driven
-      reason: References coder-spec-driven in skill body
+    - skill: spec-driven-coding
+      reason: References spec-driven-coding in skill body
   effects:
     - asks_user: false
       writes_outside: false
@@ -72,7 +72,7 @@ Details in `references/`; read the one matching the file you touch.
 - **Unattributed "Validation failed": ask what the stack still owns.** A revert after a rollback is a no-op without a template delta.
 
 ## Changing backend surface (`references/change-safety-backend.md`)
-- **A new event type must be named in every hardcoded routing allowlist**; `tsc` sees none.
+- **A new event type must be named in every hardcoded routing-doing allowlist**; `tsc` sees none.
 - **Removing a route deletes its API-client request in the same PR**; zero frontend consumers is not proof it is unused.
 - **Grep every source tree**: server code and Lambda glue search and compile separately.
 
@@ -86,7 +86,7 @@ Details in `references/`; read the one matching the file you touch.
 - **Do not fix slow wiring tests by mocking the registry**; delete the test or extract the logic.
 
 ## Type check
-- **A filtered typecheck misses sibling packages** (for example the Lambda glue, which has its own tsconfig). The root run is the gate skills' job, scoped by `Typecheck policy` (`coder-spec-driven`: a coder never runs it).
+- **A filtered typecheck misses sibling packages** (for example the Lambda glue, which has its own tsconfig). The root run is the gate skills' job, scoped by `Typecheck policy` (`spec-driven-coding`: a coder never runs it).
 - **After a cross-package contract change (schema, engine input, exported type), force a fresh root check**.
 
 ## References — folded prereq rules

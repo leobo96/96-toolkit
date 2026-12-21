@@ -76,7 +76,7 @@ Enforcement caveat: ENFORCED here means a hook, Grit rule or guard-test template
 | BE-065 | BG:101 | A shipped wire outlives reclassification; switch calls the read | PORTED | cqrs | - |
 | BE-066 | BG:102 | Every handler load -> (validate) -> logic -> save -> (publish); load/validate private; smells | PORTED | cqrs FCIS; ddd | - |
 | BE-067 | BG:103 | execute input is minimal named-fields interface, never envelope or its alias; leaf types reusable; adapter exception | PORTED | cqrs | - |
-| BE-068 | BG:107 | Pattern A: DependencyRegistry DI, registry.get(token), add binding in DependencyList + factory; BaseContainer retired | DROPPED-PLANNIX | - | DI token files are Plannix-specific; generic composition-root rule in di |
+| BE-068 | BG:107 | Pattern A: DependencyRegistry DI, registry.get(token), add binding in DependencyList + factory; BaseContainer retired | DROPPED-PLANNIX | - | DI token files are Plannix-specific; generic roots-composing rule in di |
 | BE-069 | BG:115 | Aggregate boundary = what must be consistent together | PORTED | agg | - |
 | BE-070 | BG:116 | Aggregate owns all state privately; mutations void and emit events; reads via toSnapshot only | PORTED | agg; ddd | - |
 | BE-071 | BG:117 | Entities have identity and own rules; derived as getters, mutations as methods | PORTED | agg | - |

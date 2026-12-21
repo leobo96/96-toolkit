@@ -8,7 +8,7 @@ depends_on:
     reason: "Spec step of product flow"
   - skill: run-designer-quality-review
     reason: "Design review step of product flow"
-  - skill: coder-spec-driven
+  - skill: spec-driven-coding
     reason: "Code implementation step of product flow"
 steps:
   - id: spec-step
@@ -30,7 +30,7 @@ steps:
     depends_on:
       - spec-step
   - id: implement-step
-    skill: coder-spec-driven
+    skill: spec-driven-coding
     inputs:
       prd_page: "{{ steps.spec-step.outputs.prd_page }}"
       design_approved: "{{ steps.design-review-step.outputs.design_approved }}"

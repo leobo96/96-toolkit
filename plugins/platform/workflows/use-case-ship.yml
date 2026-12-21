@@ -9,31 +9,31 @@ inputs:
     type: string
     description: "The base branch to target"
 depends_on:
-  - skill: preflight-checks
+  - skill: checks-preflight
     reason: "Verifies repository state before shipping"
-  - skill: merge-gate
+  - skill: merge-gating
     reason: "Validates merge readiness"
-  - skill: git-flow-release
+  - skill: releases-releasing
     reason: "Performs git operations"
 steps:
   - id: preflight
-    skill: preflight-checks
+    skill: checks-preflight
     inputs:
       action: "check"
     depends_on: []
-  - id: merge-gate
-    skill: merge-gate
+  - id: merge-gating
+    skill: merge-gating
     inputs:
       pr_number: "{{ inputs.pr_number }}"
     depends_on:
       - preflight
   - id: ship-pr
-    skill: git-flow-release
+    skill: releases-releasing
     inputs:
       action: "ship"
       pr_number: "{{ inputs.pr_number }}"
     depends_on:
-      - merge-gate
+      - merge-gating
 timeout: 1800
 retries: 1
 on_failure: escalate_to_user

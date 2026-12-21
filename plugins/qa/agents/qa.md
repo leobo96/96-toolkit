@@ -7,11 +7,11 @@ can_spawn: false
 tools: Read, Grep, Glob, Edit, Write, Bash, Skill, TodoWrite, WebFetch, WebSearch, Monitor, ToolSearch
 skills:
   - sign-off
-  - debug-bug-fix-verification
+  - verification-bug-fixing
   - test-architecture-rules
-  - test-suite-audit
-  - journey-walk
-  - pre-launch-sweep
+  - auditing-test-suite
+  - walking-journey
+  - sweep-pre-launch
   - ci-failure-fixing
   - browser-port
 disallowedTools: mcp__*

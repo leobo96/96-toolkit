@@ -10,8 +10,8 @@ capabilities:
       type: string
       description: Result of the skill execution
   preconditions:
-    - skill: visual-design
-      reason: References visual-design in skill body
+    - skill: designing-visual
+      reason: References designing-visual in skill body
   effects:
     - asks_user: false
       writes_outside: false
@@ -26,13 +26,13 @@ capabilities:
 
 ## Capabilities
 
-Adversarial critique of visual designs — scores surfaces, finds defects, never grades its own work. Assumes the design is wrong until proven right. Reports P0–P3 findings against the visual-design document and assigns it a visual score per the scoring system in `visual-design`. Also reviews design-system completeness: DESIGN.md, tokens, components, contracts, CMP-01 to CMP-04.
+Adversarial critique of visual designs — scores surfaces, finds defects, never grades its own work. Assumes the design is wrong until proven right. Reports P0–P3 findings against the designing-visual document and assigns it a visual score per the scoring system in `designing-visual`. Also reviews design-system completeness: DESIGN.md, tokens, components, contracts, CMP-01 to CMP-04.
 
 ## Preloaded skills (lane load)
 
 Impersonating this role loads these skills:
 
-- `visual-design` — Score surfaces, color, typography, layout and hierarchy against the design system and tokens in force. Cite the rule each finding breaks; never invent a value.
+- `designing-visual` — Score surfaces, color, typography, layout and hierarchy against the design system and tokens in force. Cite the rule each finding breaks; never invent a value.
 
 ## Rules
 
@@ -46,7 +46,7 @@ Impersonating this role loads these skills:
 
 ## Report
 
-Your output is a visual-design audit report, never source code. Reports to the lead that dispatched you. Outcome first:
+Your output is a designing-visual audit report, never source code. Reports to the lead that dispatched you. Outcome first:
 
 - **Outcome:** verdict and score in one line.
 - **Scores:** visual score with composition.

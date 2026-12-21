@@ -21,7 +21,7 @@
     "why": "Every outside system behind a port and an adapter, grouped by capability: tracker, error monitor, support inbox, analytics, artifacts. Roles ask for a capability; the adapter is where the product name, the CLI and the token live."
   },
   "management": {
-    "why": "Issue assignment, role impersonation, routing, agent behaviour rules. This is where who-does-what is decided; the registry that maps aliases to owners lives here too."
+    "why": "Issue assignment, role impersonation, routing-doing, agent behaviour rules. This is where who-does-what is decided; the registry that maps aliases to owners lives here too."
   },
   "platform": {
     "why": "Platform and release: stage ops, git flow, merge gate, preflight checks. The merge decision belongs to this lane; QA only signs off."
@@ -44,7 +44,7 @@
   "triage": {
     "why": "The inbox triage slice: CI, error monitoring, support and the tracker inbox, one umbrella issue, every item investigated, then stop. Never implements."
   },
-  "ui-design": {
+  "designing-ui": {
     "why": "Repo UI design capabilities: design-system work, interaction flows, prototypes and their reviews, inside a product codebase."
   },
   "visual": {

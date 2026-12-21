@@ -6,7 +6,7 @@ Reads a request, sizes it (tier S / M / L per flow.md), and:
 - tier S: handles the request directly in-session
 - tier M/L coder request: enforces the planning gate (plan + budget required),
   resolves the `coder` alias → `eng` via registry.md, lane-loads
-  `coder-spec-driven` + `coding-principles`, builds a brief per the handoff
+  `spec-driven-coding` + `principles-coding`, builds a brief per the handoff
   schema, impersonates eng in-process (default transport) and executes the
   brief, returning a report per schemas/handoff.schema.json.
   Spawn is reserved for stated motivations only.
@@ -119,7 +119,7 @@ def build_brief(agent, task, acceptance_criteria, context):
 
 
 def impersonate_coder(brief):
-    """Impersonate eng: lane-load coder-spec-driven + coding-principles.
+    """Impersonate eng: lane-load spec-driven-coding + principles-coding.
 
     Returns a dispatch payload the coding agent harness consumes: the brief plus
     the lane skills to load. The harness feeds the brief to eng and returns a
@@ -127,7 +127,7 @@ def impersonate_coder(brief):
     """
     return {
         "transport": "impersonate",
-        "lane_skills": ["coder-spec-driven", "coding-principles"],
+        "lane_skills": ["spec-driven-coding", "principles-coding"],
         "brief": brief,
     }
 
@@ -135,7 +135,7 @@ def impersonate_coder(brief):
 def execute_coder(brief, work_dir):
     """Execute the coder brief by impersonating eng.
 
-    Lane-loads coder-spec-driven + coding-principles, runs eng's spec-driven
+    Lane-loads spec-driven-coding + principles-coding, runs eng's spec-driven
     process, and returns a report per schemas/handoff.schema.json.
     """
     return execute_eng(brief, work_dir)

@@ -23,10 +23,10 @@ capabilities:
       reason: References ci-failure-fixing in skill body
     - skill: test-architecture-rules
       reason: References test-architecture-rules in skill body
-    - skill: journey-walk
-      reason: References journey-walk in skill body
-    - skill: debug-bug-fix-verification
-      reason: References debug-bug-fix-verification in skill body
+    - skill: walking-journey
+      reason: References walking-journey in skill body
+    - skill: verification-bug-fixing
+      reason: References verification-bug-fixing in skill body
   effects:
     - asks_user: false
       writes_outside: false
@@ -46,7 +46,7 @@ Independent QA verification that runs before the merge step merges a PR to prod.
 
 Before signing off, QA verifies each item:
 
-1. **Verification complete:** `debug-bug-fix-verification` has been run — root cause found, fix verified, failing test written first
+1. **Verification complete:** `verification-bug-fixing` has been run — root cause found, fix verified, failing test written first
 2. **Test layers correct:** `test-architecture-rules` layer rules followed — static → unit → UI, one layer per behavior, no component tests over stories
 3. **E2E coverage:** Critical journeys have Playwright specs; UI changes update or add e2e specs that cover them
 4. **No flaky tests:** No silent-pass guards, no `toHaveBeenCalledWith` on UI tests, no observability spying
@@ -62,7 +62,7 @@ QA never merges, never pushes, never marks a PR ready. The sign-off is advisory;
 
 For a launch or a release that ships UI, run the launch readiness first and attach its verdict to the sign-off.
 
-A feature with a purchase, redeem, sign-up, invite or transactional email also needs `journey-walk`; attach its `Journey walk:` line to the sign-off, and BLOCK on a broken row or an unwalked payment, sign-up or redeem row.
+A feature with a purchase, redeem, sign-up, invite or transactional email also needs `walking-journey`; attach its `Journey walk:` line to the sign-off, and BLOCK on a broken row or an unwalked payment, sign-up or redeem row.
 
 A change touching auth, record ownership, personal data, headers, an integration or a dependency also needs the security gate (plugin the security assurance); QA does not check those.
 

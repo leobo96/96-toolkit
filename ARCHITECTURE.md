@@ -26,7 +26,7 @@ flowchart LR
 
 ## The problem this repo solves
 
-One set of coding preferences has to work in many repos, on two agent harnesses, without drifting. Drift comes from three places:
+One set of coding preferences-reading has to work in many repos, on two agent harnesses, without drifting. Drift comes from three places:
 
 1. **The same rule, written twice** in two places that disagree.
 2. **A rule and the command that implements it** living in one file, so a change to the tooling rewrites the rule (and a change to the rule churns the tooling).
@@ -469,4 +469,4 @@ Reviewers are the independence case of the two transports: spawned or run in a f
 
 ## Dependency layers
 
-The module graph is a star: every plugin depends on `manager-entry` and on nothing else, except `guard`, which depend on nothing, and the registry depends on nothing (tested). Who directs whom is unchanged: `manager-entry` delegates to the role modules `dev-ex`, `agentic-platform`, `agentic-qa`, `agentic-security`, `agentic-manager-product` and `application` — impersonating their agents by default — and reaches the `agentic-librarian` library through its skill aliases, while `admin` holds the commands and preferences the person uses. The constitution and soft-skills content now lives in `common`, reached through registry aliases.
+The module graph is a star: every plugin depends on `manager-entry` and on nothing else, except `guard`, which depend on nothing, and the registry depends on nothing (tested). Who directs whom is unchanged: `manager-entry` delegates to the role modules `dev-ex`, `agentic-platform`, `agentic-qa`, `agentic-security`, `agentic-manager-product` and `application` — impersonating their agents by default — and reaches the `agentic-librarian` library through its skill aliases, while `admin` holds the commands and preferences-reading the person uses. The constitution and soft-skills content now lives in `common`, reached through registry aliases.

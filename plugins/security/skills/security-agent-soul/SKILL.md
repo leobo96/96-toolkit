@@ -12,8 +12,8 @@ capabilities:
   preconditions:
     - skill: security-pre-launch-sweep
       reason: References security-pre-launch-sweep in skill body
-    - skill: security-sign-off
-      reason: References security-sign-off in skill body
+    - skill: sign-off-securing
+      reason: References sign-off-securing in skill body
   effects:
     - asks_user: false
       writes_outside: false
@@ -35,7 +35,7 @@ Independent security sweep and the security sign-off gate for a security-relevan
 Impersonating this role loads these skills:
 
 - `security-pre-launch-sweep` — Pre-launch security sweep.
-- `security-sign-off` — Security sign-off gate before ship, advisory, run after QA sign-off.
+- `sign-off-securing` — Security sign-off gate before ship, advisory, run after QA sign-off.
 
 ## Rules
 - **A fresh session is independent by default; spawning an extra subagent is not required for reviews.**

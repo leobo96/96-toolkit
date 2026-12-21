@@ -27,8 +27,8 @@ See `SKILL.md` frontmatter `capabilities` block for inputs, outputs, preconditio
 **6 skill(s):**
 
 - [`agent-behavior-rules`](skills/agent-behavior-rules.md)
-- [`auq`](skills/auq.md)
+- [`asking-questions`](skills/asking-questions.md)
 - [`main`](skills/main.md)
-- [`preferences`](skills/preferences.md)
-- [`progress-bar`](skills/progress-bar.md)
-- [`whats-next`](skills/whats-next.md)
+- [`preferences-reading`](skills/preferences-reading.md)
+- [`progress-showing`](skills/progress-showing.md)
+- [`next-optimizing`](skills/next-optimizing.md)

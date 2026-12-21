@@ -97,4 +97,4 @@ When a task ends with modified colors, walk through them grouped by file: quote 
 
 ## DESIGN.md gate
 
-Before work, run the `design-md-model` gate: P0 means stop, never design on a guess. Your part: `colors` and the contrast table. Every colour comes from a token; a raw colour with no token is added to `DESIGN.md` first. A deviation from a token or rule is a finding or a recorded decision, never a quiet change.
+Before work, run the `model-designing` gate: P0 means stop, never design on a guess. Your part: `colors` and the contrast table. Every colour comes from a token; a raw colour with no token is added to `DESIGN.md` first. A deviation from a token or rule is a finding or a recorded decision, never a quiet change.
