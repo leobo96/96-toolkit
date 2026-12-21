@@ -90,9 +90,14 @@ Read `references/clarity-presentation-design.md` and
 - **One idea per slide**, one slide per role, topic or decision; at most
   five items in a list. Prefer an assertion with visual evidence to
   bullets.
-- **Diagram or chart first.** For every structure, flow, matrix, layering
-  or number, plan the diagram before any list, starting from the repo's
-  own diagrams when they exist. Detail: `references/diagrams-and-charts.md`.
+- **A chart or diagram with a short description is the preferred way to
+  explain anything.** Before any list or paragraph, ask what the drawing
+  is: a structure, flow, matrix, layering, comparison or number is a
+  diagram or chart, and the text beside it is one short description (a
+  sentence or two) that says what to see. Draw it with the
+  `diagram-design` skill; start from the repo's own diagrams when they
+  exist. Prose and bullets are the fallback, for what cannot be drawn.
+  Detail: `references/diagrams-and-charts.md`.
 - Decision decks: slide 1 is the results summary, slide 2 the problem with
   its constraint, then evidence in a straight line to the recommendation
   as the last main slide; rejected options go to an appendix or are left
