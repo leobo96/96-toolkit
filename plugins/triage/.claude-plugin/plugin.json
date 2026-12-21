@@ -7,9 +7,5 @@
   "author": {
     "name": "Leonardo Bonaventura"
   },
-  "license": "MIT",
-  "skills": [
-    "./commands/",
-    "./skills/"
-  ]
+  "license": "MIT"
 }

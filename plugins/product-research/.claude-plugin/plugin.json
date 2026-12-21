@@ -5,7 +5,6 @@
   "version": "1.0.0",
   "description": "Product research skills catalogue.",
   "skills": [
-    "./commands/",
     "./skills/"
   ],
   "extensions": {
@@ -15,7 +14,6 @@
     }
   },
   "agents": [
-    "./agents/pm-reviewer.md",
-    "./agents/ux-researcher.md"
+    "./agents/pm-reviewer.md"
   ]
 }
