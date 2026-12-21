@@ -1,6 +1,6 @@
 ---
 name: triage-sentry-nonprod
-  user-invocable: true
+user-invocable: true
 description: Use when listing and triaging unresolved NON-PROD error-monitoring issues. Alias for the `use-case-nonprod-error-triage` skill — see that skill for full rules, steps and output.
 argument-hint: "[window in days (default 7), or stage names to keep]"
 disable-model-invocation: true

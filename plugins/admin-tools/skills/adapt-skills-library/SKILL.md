@@ -1,6 +1,6 @@
 ---
 name: adapt-skills-library
-  user-invocable: true
+user-invocable: true
 description: Use when adopting capabilities from an external skills library into a target repo — alias for the library-skills-adopting skill; see that skill for full rules, steps and output.
 disable-model-invocation: true
 capabilities:

@@ -1,6 +1,6 @@
 ---
 name: skills-organization-adding
-  user-invocable: true
+user-invocable: true
 description: Use when new knowledge enters the organization — placing skills in their owning plugin and agents, folding a rule corpus, or extracting from an external package — alias for the `skills-organization-adding` skill; see that skill for full rules, steps and output.
 argument-hint: <skill path | folder of skills | corpus folder | external package>
 disable-model-invocation: true

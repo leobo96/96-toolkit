@@ -1,6 +1,6 @@
 ---
 name: prompt-auditing
-  user-invocable: true
+user-invocable: true
 description: Use when auditing session prompts — alias for the `prompt-auditing` skill; see that skill for full rules, steps and output.
 disable-model-invocation: true
 capabilities:

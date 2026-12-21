@@ -1,6 +1,6 @@
 ---
 name: enforcement-opportunities-finding
-  user-invocable: true
+user-invocable: true
 description: Use when looking for skill rules that a Grit lint rule or a post-edit hook could enforce — alias for the `enforcement-opportunities-finding` skill; see that skill for full rules, steps and output.
 argument-hint: '[skill name | "all"]'
 disable-model-invocation: true

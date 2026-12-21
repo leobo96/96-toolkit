@@ -8,7 +8,6 @@
     "application": "delivery",
     "guard": "guard",
     "ports": "integrations",
-    "application": "delivery",
     "common": "session",
     "admin": "release",
     "adapters": "integrations",
@@ -22,14 +21,8 @@
     "security": "security",
     "visual": "visual",
     "management": "management",
-    "souls": "management",
     "designing-ui": "designing-ui",
-    "product-research": "product-research",
-    "admin": "release",
-    "ports": "integrations",
-    "adapters": "integrations",
-    "common": "session",
-    "product": "product-research"
+    "product-research": "product-research"
   },
   "plugins": [
     {
@@ -47,14 +40,6 @@
       "version": "1.0.0",
       "displayName": "96 Integrations",
       "icon": "🔗"
-    },
-    {
-      "name": "release",
-      "source": "./plugins/release",
-      "description": "Release commands for the plugin owner: ship, promote, backport, hotfix and retarget a branch. User-invoked only (disable-model-invocation: true); each aliases the platform skill that holds the rules.",
-      "version": "1.0.0",
-      "displayName": "96 Release",
-      "icon": "🚀"
     },
     {
       "name": "triage",
@@ -167,6 +152,14 @@
       "version": "1.0.0",
       "displayName": "96 Product Research",
       "icon": "📊"
+    },
+    {
+      "name": "admin-tools",
+      "source": "./plugins/admin-tools",
+      "description": "Slash commands for the plugin owner: triage, add-rule, plan-my-cycle, init-product, extract-components and more. User-invoked aliases of skills held in other plugins.",
+      "version": "1.0.0",
+      "displayName": "96 Admin Tools",
+      "icon": "🧰"
     }
   ]
 }

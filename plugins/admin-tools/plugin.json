@@ -1,6 +1,6 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
-  "name": "commands",
+  "name": "admin-tools",
   "displayName": "96 Commands",
   "version": "1.0.0",
   "description": "Command-line triggers for hermes-agent workflows. Excludes small helpers like progress-showing and next-optimizing which stay in their respective plugins.",

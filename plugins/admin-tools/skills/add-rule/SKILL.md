@@ -1,6 +1,6 @@
 ---
 name: add-rule
-  user-invocable: true
+user-invocable: true
 description: Use when adding one rule bullet to a skill, or turning PR review comments into rules — alias for the add-one-rule mode of the `skills-organization-adding` skill; see that skill for full rules, steps and output.
 argument-hint: <the rule, in one sentence>
 disable-model-invocation: true

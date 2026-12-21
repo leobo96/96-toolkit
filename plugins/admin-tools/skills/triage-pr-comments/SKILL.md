@@ -1,6 +1,6 @@
 ---
 name: triage-pr-comments
-  user-invocable: true
+user-invocable: true
 description: Use when running the `use-case-triage-pr-comments` skill by command. Alias for that skill — see it for full rules, steps and output.
 argument-hint: "[repo (default: current)] [--since 14d]"
 disable-model-invocation: true
