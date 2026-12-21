@@ -3,7 +3,7 @@ name: asking-questions
 description: Use when the agent must put a pending decision or next step to the user through the AskUserQuestion tool instead of prose, so the person decides before any write.
 argument-hint: "[topic or decision to ask about, or empty = the pending next step]"
 allowed-tools: ''
-user-invocable: true
+user-invocable: false
 capabilities:
   inputs:
     - name: topic

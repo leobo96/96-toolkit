@@ -1,8 +1,8 @@
 ---
 name: retarget-branch
-user-invocable: true
-disable-model-invocation: true
 description: Use when asked to retarget a branch or PR to another base without losing commits. Command alias: the rules live in the platform skills `releases-releasing`; follow them.
+user-invocable: false
+user-invocable: false
 argument-hint: "[PR number or branch]"
 ---
 

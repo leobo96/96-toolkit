@@ -41,7 +41,7 @@ def main():
     if not files:
         sys.exit(f"no sessions under {root}")
 
-    asking-questions = collections.defaultdict(lambda: [0, 0, set()])
+    asking_questions = collections.defaultdict(lambda: [0, 0, set()])
     perm_tools = collections.Counter()
     perm_bash = collections.Counter()
     short = collections.Counter()
@@ -90,7 +90,7 @@ def main():
                     if not rec:
                         continue
                     label = re.sub(r"#?\d+", "N", rec[0].replace(" (Recommended)", ""))
-                    stats = asking-questions[label]
+                    stats = asking_questions[label]
                     stats[0] += 1
                     stats[1] += int(answer in (rec[0], rec[0].replace(" (Recommended)", "")))
                     stats[2].add(sid)
@@ -136,7 +136,7 @@ def main():
     print(f"# Prompt audit: {len(files)} sessions in {root}\n")
     print("## Recommended option accepted (per question label)\n")
     print("| accepted | asked | sessions | label |\n|---|---|---|---|")
-    rows = sorted(asking-questions.items(), key=lambda kv: -kv[1][0])
+    rows = sorted(asking_questions.items(), key=lambda kv: -kv[1][0])
     for label, (asked, hit, sids) in rows[:25]:
         print(f"| {hit} | {asked} | {len(sids)} | {label[:70]} |")
     print("\nTyped answers (Other) count as misses, so agreement is understated. 100% rows with 3+ asks are candidates for a silent default.\n")

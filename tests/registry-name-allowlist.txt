@@ -94,3 +94,12 @@ plugins/triage/skills/use-case-triage-inbox/references/triage-inbox-execution.md
 plugins/designing-ui/skills/planning-prototype/SKILL.md|plan
 # resume-e2e-audit resumes the qa e2e audit; it names that skill on purpose.
 plugins/dev-ex/skills/resume-e2e-audit/SKILL.md|e2e-score-to-max
+
+# cross-plugin references from renamed skills (2026-12-21)
+plugins/product-research/skills/refresh-site-ui/SKILL.md|opendesign-artifact
+plugins/qa/skills/test-architecture-rules/SKILL.md|spec-driven-coding
+plugins/qa/skills/test-architecture-rules/references/test-traps.md|spec-driven-coding
+plugins/qa/skills/test-architecture-rules/references/where-tests-run.md|spec-driven-coding
+plugins/release/skills/backport/SKILL.md|releases-releasing
+plugins/release/skills/retarget-branch/SKILL.md|releases-releasing
+plugins/session/skills/decisions-consolidating/SKILL.md|plan-braining

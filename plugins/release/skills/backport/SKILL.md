@@ -1,8 +1,8 @@
 ---
 name: backport
-user-invocable: true
-disable-model-invocation: true
 description: Use when asked to cherry-pick a merged PR onto the integration branch through a temp worktree. Command alias: the rules live in the platform skills `releases-releasing`; follow them.
+user-invocable: false
+user-invocable: false
 argument-hint: "[PR number or branch]"
 ---
 

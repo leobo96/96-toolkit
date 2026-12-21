@@ -14,10 +14,6 @@
   },
   "modules": [
     {
-      "name": "admin-tools",
-      "kind": "unknown"
-    },
-    {
       "name": "copywriting",
       "kind": "role"
     },
@@ -64,6 +60,10 @@
     {
       "name": "qa",
       "kind": "role"
+    },
+    {
+      "name": "release",
+      "kind": "library"
     },
     {
       "name": "security",
@@ -916,132 +916,6 @@
   ],
   "skills": [
     {
-      "name": "adapt-skills-library",
-      "description": "Use when adopting capabilities from an external skills library into a target repo — alias for the library-skills-adopting skill; see that skill for full rules, steps and output.",
-      "plugin": "admin-tools",
-      "kind": "skill",
-      "path": "plugins/admin-tools/skills/adapt-skills-library/SKILL.md"
-    },
-    {
-      "name": "add-rule",
-      "description": "Use when adding one rule bullet to a skill, or turning PR review comments into rules — alias for the add-one-rule mode of the `skills-organization-adding` skill; see that skill for full rules, steps and output.",
-      "plugin": "admin-tools",
-      "kind": "skill",
-      "path": "plugins/admin-tools/skills/add-rule/SKILL.md"
-    },
-    {
-      "name": "asking-questions",
-      "description": "Use when the agent must put a pending decision or next step to the user instead of prose — alias for the `asking-questions` skill; see that skill for full rules, steps and output.",
-      "plugin": "admin-tools",
-      "kind": "skill",
-      "path": "plugins/admin-tools/skills/asking-questions/SKILL.md"
-    },
-    {
-      "name": "enforcement-opportunities-finding",
-      "description": "Use when looking for skill rules that a Grit lint rule or a post-edit hook could enforce — alias for the `enforcement-opportunities-finding` skill; see that skill for full rules, steps and output.",
-      "plugin": "admin-tools",
-      "kind": "skill",
-      "path": "plugins/admin-tools/skills/enforcement-opportunities-finding/SKILL.md"
-    },
-    {
-      "name": "extract-components",
-      "description": "Use when extracting reusable components or ui-designer tokens from an app codebase — alias for the `extract-components` skill; see that skill for full rules, steps and output.",
-      "plugin": "admin-tools",
-      "kind": "skill",
-      "path": "plugins/admin-tools/skills/extract-components/SKILL.md"
-    },
-    {
-      "name": "init-product",
-      "description": "Use when initializing or updating a project's PRODUCT.md context layer — the `init-product-context` skill in `product-research`; see that skill for full rules, steps and output.",
-      "plugin": "admin-tools",
-      "kind": "skill",
-      "path": "plugins/admin-tools/skills/init-product/SKILL.md"
-    },
-    {
-      "name": "issue-tracker-creating",
-      "description": "Use when authoring a tracker issue in two parts (engineer view, then agent context) — the `issue-tracker-creating` skill in `product-research`; see that skill for full rules, steps and output.",
-      "plugin": "admin-tools",
-      "kind": "skill",
-      "path": "plugins/admin-tools/skills/issue-tracker-creating/SKILL.md"
-    },
-    {
-      "name": "library-skills-adopting",
-      "description": "Use when adopting capabilities from an external skills library into a target repo — alias for the library-skills-adopting skill; see that skill for full rules, steps and output",
-      "plugin": "admin-tools",
-      "kind": "skill",
-      "path": "plugins/admin-tools/skills/library-skills-adopting/SKILL.md"
-    },
-    {
-      "name": "next-optimizing",
-      "description": "Use when asked what is next, where things stand, or for a progress bar (\"pb\") — alias for the `next-optimizing` skill; see that skill for full rules, steps and output.",
-      "plugin": "admin-tools",
-      "kind": "skill",
-      "path": "plugins/admin-tools/skills/next-optimizing/SKILL.md"
-    },
-    {
-      "name": "plan-braining",
-      "description": "Use when a request needs a plan before implementation — the toolkit parallel of the superpowers plugin `plan-braining` skill. Alias for the `plan` skill in `product-research`; see that skill for full rules, steps and output.",
-      "plugin": "admin-tools",
-      "kind": "skill",
-      "path": "plugins/admin-tools/skills/plan-braining/SKILL.md"
-    },
-    {
-      "name": "plan-my-cycle",
-      "description": "Use when running the `use-case-plan-my-cycle` skill by command (plan the current cycle, page in the user's language). Alias for that skill. See the skill for full rules, steps and output.",
-      "plugin": "admin-tools",
-      "kind": "skill",
-      "path": "plugins/admin-tools/skills/plan-my-cycle/SKILL.md"
-    },
-    {
-      "name": "prompt-auditing",
-      "description": "Use when auditing session prompts — alias for the `prompt-auditing` skill; see that skill for full rules, steps and output.",
-      "plugin": "admin-tools",
-      "kind": "skill",
-      "path": "plugins/admin-tools/skills/prompt-auditing/SKILL.md"
-    },
-    {
-      "name": "skills-organization-adding",
-      "description": "Use when new knowledge enters the organization — placing skills in their owning plugin and agents, folding a rule corpus, or extracting from an external package — alias for the `skills-organization-adding` skill; see that skill for full rules, steps and output.",
-      "plugin": "admin-tools",
-      "kind": "skill",
-      "path": "plugins/admin-tools/skills/skills-organization-adding/SKILL.md"
-    },
-    {
-      "name": "triage-dependabot",
-      "description": "Use when asked to triage open Dependabot PRs, giving one verdict per PR — alias for the `use-case-triage-dependabot` skill; see that skill for full rules, steps and output.",
-      "plugin": "admin-tools",
-      "kind": "skill",
-      "path": "plugins/admin-tools/skills/triage-dependabot/SKILL.md"
-    },
-    {
-      "name": "triage-inbox",
-      "description": "Use when running the `use-case-triage-inbox` skill by command. Alias for that skill — see it for full rules, steps and output.",
-      "plugin": "admin-tools",
-      "kind": "skill",
-      "path": "plugins/admin-tools/skills/triage-inbox/SKILL.md"
-    },
-    {
-      "name": "triage-pr-comments",
-      "description": "Use when running the `use-case-triage-pr-comments` skill by command. Alias for that skill — see it for full rules, steps and output.",
-      "plugin": "admin-tools",
-      "kind": "skill",
-      "path": "plugins/admin-tools/skills/triage-pr-comments/SKILL.md"
-    },
-    {
-      "name": "triage-sentry-nonprod",
-      "description": "Use when listing and triaging unresolved NON-PROD error-monitoring issues. Alias for the `use-case-nonprod-error-triage` skill — see that skill for full rules, steps and output.",
-      "plugin": "admin-tools",
-      "kind": "skill",
-      "path": "plugins/admin-tools/skills/triage-sentry-nonprod/SKILL.md"
-    },
-    {
-      "name": "triage-sentry-prod",
-      "description": "Use when triaging unresolved PROD error-monitoring issues. Alias for the `use-case-prod-error-triage` skill — see that skill for full rules, steps and output.",
-      "plugin": "admin-tools",
-      "kind": "skill",
-      "path": "plugins/admin-tools/skills/triage-sentry-prod/SKILL.md"
-    },
-    {
       "name": "copy-building",
       "description": "Use when drafting new personal-site copy or a work note from a brief, when turning facts and a claim ledger into a first draft, or when applying accepted review findings to a draft. Not for judging existing copy; that is the copy reviewer.",
       "plugin": "copywriting",
@@ -1257,6 +1131,20 @@
       "plugin": "designing-ui",
       "kind": "skill",
       "path": "plugins/designing-ui/skills/ux-rules/SKILL.md"
+    },
+    {
+      "name": "adapt-skills-library",
+      "description": "Use when adopting capabilities from an external skills library into a target repo — alias for the library-skills-adopting skill; see that skill for full rules, steps and output.",
+      "plugin": "dev-ex",
+      "kind": "skill",
+      "path": "plugins/dev-ex/skills/adapt-skills-library/SKILL.md"
+    },
+    {
+      "name": "add-rule",
+      "description": "Use when adding one rule bullet to a skill, or turning PR review comments into rules — alias for the add-one-rule mode of the `skills-organization-adding` skill; see that skill for full rules, steps and output.",
+      "plugin": "dev-ex",
+      "kind": "skill",
+      "path": "plugins/dev-ex/skills/add-rule/SKILL.md"
     },
     {
       "name": "analytics-tracking-auditing",
@@ -1854,6 +1742,13 @@
       "path": "plugins/product-research/skills/generating-plg/SKILL.md"
     },
     {
+      "name": "init-product",
+      "description": "Use when initializing or updating a project's PRODUCT.md context layer — the `init-product-context` skill in `product-research`; see that skill for full rules, steps and output.",
+      "plugin": "product-research",
+      "kind": "skill",
+      "path": "plugins/product-research/skills/init-product/SKILL.md"
+    },
+    {
       "name": "issue-tracker-creating",
       "description": "Use when authoring a tracker issue in two parts (engineer view, then agent context); tracker, key and language come from the parent issue or the repo's vocabulary, with the tracker's tools reached through the `tracker` dependency.",
       "plugin": "product-research",
@@ -1866,6 +1761,13 @@
       "plugin": "product-research",
       "kind": "skill",
       "path": "plugins/product-research/skills/plan-braining/SKILL.md"
+    },
+    {
+      "name": "plan-my-cycle",
+      "description": "Use when running the `cycle-planning` skill by command (plan the current cycle, page in the user's language). Alias for that skill. See the skill for full rules, steps and output.",
+      "plugin": "product-research",
+      "kind": "skill",
+      "path": "plugins/product-research/skills/plan-my-cycle/SKILL.md"
     },
     {
       "name": "pm-reviewer-agent-soul",
@@ -1973,6 +1875,41 @@
       "path": "plugins/qa/skills/walking-journey/SKILL.md"
     },
     {
+      "name": "backport",
+      "description": "Use when asked to cherry-pick a merged PR onto the integration branch through a temp worktree. Command alias: the rules live in the platform skills `releases-releasing`; follow them.",
+      "plugin": "release",
+      "kind": "skill",
+      "path": "plugins/release/skills/backport/SKILL.md"
+    },
+    {
+      "name": "hotfix",
+      "description": "Use when asked to branch from the base branch, fix, and merge a hotfix. Command alias: the rules live in the platform skills `releases-releasing, checks-preflight`; follow them.",
+      "plugin": "release",
+      "kind": "skill",
+      "path": "plugins/release/skills/hotfix/SKILL.md"
+    },
+    {
+      "name": "promote",
+      "description": "Use when asked to open the staging-to-master promotion PR as a draft and hand it over. Command alias: the rules live in the platform skills `releases-releasing, checks-preflight`; follow them.",
+      "plugin": "release",
+      "kind": "skill",
+      "path": "plugins/release/skills/promote/SKILL.md"
+    },
+    {
+      "name": "retarget-branch",
+      "description": "Use when asked to retarget a branch or PR to another base without losing commits. Command alias: the rules live in the platform skills `releases-releasing`; follow them.",
+      "plugin": "release",
+      "kind": "skill",
+      "path": "plugins/release/skills/retarget-branch/SKILL.md"
+    },
+    {
+      "name": "ship",
+      "description": "Use when asked to open the PR if needed, gate the merge, merge to the base branch. Command alias: the rules live in the platform skills `merge-gating, pr-hygiene-gating, releases-releasing`; follow them.",
+      "plugin": "release",
+      "kind": "skill",
+      "path": "plugins/release/skills/ship/SKILL.md"
+    },
+    {
       "name": "security-agent-soul",
       "description": "Use when a security-relevant change needs a pre-launch sweep or sign-off",
       "plugin": "security",
@@ -2034,6 +1971,41 @@
       "plugin": "session",
       "kind": "skill",
       "path": "plugins/session/skills/progress-showing/SKILL.md"
+    },
+    {
+      "name": "triage-dependabot",
+      "description": "Use when asked to triage open Dependabot PRs, giving one verdict per PR — alias for the `use-case-triage-dependabot` skill; see that skill for full rules, steps and output.",
+      "plugin": "triage",
+      "kind": "skill",
+      "path": "plugins/triage/skills/triage-dependabot/SKILL.md"
+    },
+    {
+      "name": "triage-inbox",
+      "description": "Use when running the `use-case-triage-inbox` skill by command. Alias for that skill — see it for full rules, steps and output.",
+      "plugin": "triage",
+      "kind": "skill",
+      "path": "plugins/triage/skills/triage-inbox/SKILL.md"
+    },
+    {
+      "name": "triage-pr-comments",
+      "description": "Use when running the `use-case-triage-pr-comments` skill by command. Alias for that skill — see it for full rules, steps and output.",
+      "plugin": "triage",
+      "kind": "skill",
+      "path": "plugins/triage/skills/triage-pr-comments/SKILL.md"
+    },
+    {
+      "name": "triage-sentry-nonprod",
+      "description": "Use when listing and triaging unresolved NON-PROD error-monitoring issues. Alias for the `use-case-nonprod-error-triage` skill — see that skill for full rules, steps and output.",
+      "plugin": "triage",
+      "kind": "skill",
+      "path": "plugins/triage/skills/triage-sentry-nonprod/SKILL.md"
+    },
+    {
+      "name": "triage-sentry-prod",
+      "description": "Use when triaging unresolved PROD error-monitoring issues. Alias for the `use-case-prod-error-triage` skill — see that skill for full rules, steps and output.",
+      "plugin": "triage",
+      "kind": "skill",
+      "path": "plugins/triage/skills/triage-sentry-prod/SKILL.md"
     },
     {
       "name": "color-rules",

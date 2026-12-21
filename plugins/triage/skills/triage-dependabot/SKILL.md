@@ -1,9 +1,9 @@
 ---
 name: triage-dependabot
-user-invocable: true
 description: Use when asked to triage open Dependabot PRs, giving one verdict per PR — alias for the `use-case-triage-dependabot` skill; see that skill for full rules, steps and output.
+user-invocable: false
+user-invocable: false
 argument-hint: "[PR numbers, or empty = every open Dependabot PR]"
-disable-model-invocation: true
 capabilities:
   inputs:
     - name: PR

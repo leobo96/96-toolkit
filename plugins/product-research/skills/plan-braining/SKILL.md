@@ -2,7 +2,7 @@
 name: plan-braining
 description: Use when a request needs a plan before implementation — the toolkit parallel of the superpowers plugin `plan-braining` skill. Alias for the `plan` skill in `product-research`; see that skill for full rules, steps and output.
 argument-hint: "<the goal to plan-braining a plan for> [--size small|medium|large] [--constraints <known constraints>]"
-user-invocable: true
+user-invocable: false
 capabilities:
   inputs:
     - name: goal

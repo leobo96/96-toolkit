@@ -1,8 +1,8 @@
 ---
 name: plan-my-cycle
 description: Use when running the `cycle-planning` skill by command (plan the current cycle, page in the user's language). Alias for that skill. See the skill for full rules, steps and output.
+user-invocable: false
 argument-hint: "[--team KEY] [--cycle active|next] [--lang it|en] [--week] [--publish]"
-disable-model-invocation: true
 capabilities:
   inputs:
     - name: --team

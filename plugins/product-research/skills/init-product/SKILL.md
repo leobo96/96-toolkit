@@ -1,9 +1,9 @@
 ---
 name: init-product
-user-invocable: true
 description: Use when initializing or updating a project's PRODUCT.md context layer — the `init-product-context` skill in `product-research`; see that skill for full rules, steps and output.
+user-invocable: false
+user-invocable: false
 argument-hint: <project path>
-disable-model-invocation: true
 allowed-tools: ''
 capabilities:
   inputs:

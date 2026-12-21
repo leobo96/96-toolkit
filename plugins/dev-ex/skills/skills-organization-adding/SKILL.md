@@ -3,7 +3,7 @@ name: skills-organization-adding
 description: Use when new knowledge enters the organization — placing skills in their owning plugin and agents, folding a rule corpus into references, extracting from an external package, or adding one rule bullet to a skill (including PR review comments into rules).
 argument-hint: <skill path | corpus folder | external package | the rule, in one sentence>
 allowed-tools: ''
-user-invocable: true
+user-invocable: false
 capabilities:
   inputs:
     - name: <skill

@@ -1,9 +1,9 @@
 ---
 name: triage-inbox
-user-invocable: true
 description: Use when running the `use-case-triage-inbox` skill by command. Alias for that skill — see it for full rules, steps and output.
+user-invocable: false
+user-invocable: false
 argument-hint: "[--since 7d]"
-disable-model-invocation: true
 capabilities:
   inputs:
     - name: --since
