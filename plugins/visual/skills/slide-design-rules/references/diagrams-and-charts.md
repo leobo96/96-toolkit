@@ -2,6 +2,11 @@
 
 A slide that explains a structure, a flow, a comparison or a number is a diagram or a chart. Bullets are the fallback, not the default. A deck with no diagram or chart is not finished.
 
+**The rule: a chart or diagram with a short description is the preferred way to explain something.** The drawing carries the explanation; the description is one or two sentences beside it that say what to look at and why it matters. A table of rules, a list of steps or three cards of prose is a drawing that has not been made yet: draw it first, and keep text only where nothing can be drawn (a definition, a caveat, a source).
+
+## Make it with the diagram-design skill
+Create every chart and diagram with the `diagram-design` skill (its type table picks the form for the data shape), then place it on the slide following the Slides type's own `diagrams.md` mechanics. Do not hand-roll a different style per slide: the figures of one deck share one visual grammar.
+
 ## Find the source first
 Before drawing, look for the repo's own diagrams and reuse their structure: `docs/**/*chart*`, `*flowchart*`, `*organogram*`, dependency maps, `ARCHITECTURE.md`. Draw what the source shows, with the source's tiers, edges and labels. Name the source in the slide footer. Never invent a hierarchy the source does not have.
 
