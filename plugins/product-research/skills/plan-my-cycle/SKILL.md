@@ -1,6 +1,6 @@
 ---
 name: plan-my-cycle
-description: Use when running the `use-case-plan-my-cycle` skill by command (plan the current cycle, page in the user's language). Alias for that skill. See the skill for full rules, steps and output.
+description: Use when running the `cycle-planning` skill by command (plan the current cycle, page in the user's language). Alias for that skill. See the skill for full rules, steps and output.
 argument-hint: "[--team KEY] [--cycle active|next] [--lang it|en] [--week] [--publish]"
 disable-model-invocation: true
 capabilities:
@@ -35,4 +35,4 @@ capabilities:
 
 ---
 
-Alias for `use-case-plan-my-cycle`. Pass `--week` for the Monday-to-Friday plan (mechanics section 8). Pass `--lang it|en` through to the page language. The skill reads its own cycle lessons first.
+Alias for `cycle-planning`. Pass `--week` for the Monday-to-Friday plan (mechanics section 8). Pass `--lang it|en` through to the page language. The skill reads its own cycle lessons first.

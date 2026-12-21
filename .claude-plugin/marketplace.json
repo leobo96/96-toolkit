@@ -154,12 +154,12 @@
       "icon": "📊"
     },
     {
-      "name": "admin-tools",
-      "source": "./plugins/admin-tools",
-      "description": "Slash commands for the plugin owner: triage, add-rule, plan-my-cycle, init-product, extract-components and more. User-invoked aliases of skills held in other plugins.",
+      "name": "release",
+      "source": "./plugins/release",
+      "description": "Release commands for the plugin owner: ship, promote, backport, hotfix and retarget a branch. User-invoked aliases of the platform skills.",
       "version": "1.0.0",
-      "displayName": "96 Admin Tools",
-      "icon": "🧰"
+      "displayName": "96 Release",
+      "icon": "🚀"
     }
   ]
 }
