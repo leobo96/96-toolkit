@@ -20,7 +20,7 @@ export function CookieBanner() {
         <p>We use cookie-free analytics to understand page traffic.</p>
         <button
           onClick={accept}
-          className="rounded border border-border-subtle bg-surface-card px-12 py-8 text-13 text-text-primary"
+          className="rounded border border-border-subtle bg-surface-card px-12 py-8 text-small text-text-primary"
         >
           Accept
         </button>

@@ -30,7 +30,7 @@ export const Route = createFileRoute('/$lang/plugins/$plugin/')({
       const href = `${basePath()}/${lang}/plugins/${data.redirectTo}/`
       return (
         <section className="mx-auto max-w-measure px-16 py-48">
-          <Typography preset="controlLabel" as="p">
+          <Typography preset="small" as="p">
             {s.redirecting} <a href={href}>{data.redirectTo}@96-toolkit</a>
           </Typography>
         </section>

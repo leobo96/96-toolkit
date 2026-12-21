@@ -24,7 +24,7 @@ export function PluginsListWidget({ lang, data, pluginByName }: { lang: Lang; da
       prevNext={prevNext}
       headings={data.groups.map((g: any) => ({ id: g.id, title: g.title }))}
     >
-      <Typography preset="controlLabel" as="p">{s.ownerLine}</Typography>
+      <Typography preset="small" as="p">{s.ownerLine}</Typography>
       {/*
         Grouped by purpose: one IndexSection per group, each a LinkList of
         plugins. GroupedLinkList owns the row classes; call sites pass fully

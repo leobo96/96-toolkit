@@ -29,7 +29,7 @@ export function ChangelogWidget({ lang, changelog, s }: { lang: Lang; changelog:
       {lang === 'it' ? <FallbackNote text={s.fallback} /> : null}
       {entries.map((e: any) => (
         <section key={e.id} className="flex flex-col gap-12">
-          <Typography preset="entryTitleCompact" as="h2" id={e.id}>
+          <Typography preset="jobTitle" as="h2" id={e.id}>
             {e.title}
           </Typography>
           <Prose dangerouslySetInnerHTML={{ __html: sanitizeHtml(e.html) }} />
