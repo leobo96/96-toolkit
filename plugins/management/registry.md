@@ -40,7 +40,7 @@ The only place an alias is bound to a plugin. A plugin's text says "the `<alias>
 | `library-docs` | capability | `integrations` | `library-docs-port` | optional |
 | `opendesign-artifact` | capability | `integrations` | `opendesign-artifact` | optional |
 | `local-artifact` | capability | `integrations` | `artifact-local-serving` | optional |
-| `local-servers` | knowledge | `dev-ex` | `dev-servers` | optional |
+| `local-servers` | knowledge | `dev-ex` | `source-driven-developing` | optional |
 | `owner-preferences` | knowledge | `session` | `preferences-reading` | optional |
 | `pipeline-repair` | capability | `qa` | `qa` | optional |
 | `platform-operator` | capability | `platform` | `platform` | optional |
@@ -48,8 +48,8 @@ The only place an alias is bound to a plugin. A plugin's text says "the `<alias>
 | `pre-work-checks` | capability | `platform` | `platform` | optional |
 | `prototype-gate` | capability | `designing-ui` | `planning-prototype` | optional |
 | `product-manager` | capability | `product-research` | `product-researcher` | optional |
-| `product-flow` | knowledge | `product-research` | `use-case-product-flow-coordination` | optional |
-| `product-context` | knowledge | `product-research` | `init-product-context` | optional |
+| `product-flow` | knowledge | `product-research` | `issue-tracker-creating` | optional |
+| `product-context` | knowledge | `product-research` | `cycle-planning` | optional |
 | `maintainer` | capability | `management` | `manager-entry` | optional |
 | `promotion` | capability | `platform` | `platform` | optional |
 | `quality-assurance` | capability | `qa` | `qa` | optional |
@@ -88,7 +88,7 @@ The only place an alias is bound to a plugin. A plugin's text says "the `<alias>
 | `visual-review` | knowledge | `visual` | `reviewing-critique-visual` | optional |
 | `visual-typography` | knowledge | `visual` | `typography-rules` | optional |
 | `web-design` | knowledge | `visual` | `web-design-rules` | optional |
-| `wiki-curation` | knowledge | `documentation` | `curate-wiki` | optional |
+| `wiki-curation` | knowledge | `documentation` | `docs-governance` | optional |
 | `wiki-guidelines` | knowledge | `documentation` | `wiki-guidelines` | optional |
 
 Names that stay literal because the harness needs them: an agent's `skills:` preload, hook scripts, templates and config values, and the commands. A slash command needs a fixed target, so each command names the skill it aliases. A command lives in the `commands/` folder of the plugin that owns the capability.
@@ -96,7 +96,7 @@ Names that stay literal because the harness needs them: an agent's `skills:` pre
 Commands by plugin:
 
 - `dev-ex`: `add-rule`, `skills-organization-adding`, `enforcement-opportunities-finding`, `prompt-auditing`.
-- `documentation`: `curate-wiki`.
+- `documentation`: `docs-governance`.
 - `engineering`: `extract-components`.
 - `session`: `asking-questions`, `main`, `next-optimizing`.
 - `product-research`: `issue-tracker-creating`, `init-product`, `plan-my-cycle`.

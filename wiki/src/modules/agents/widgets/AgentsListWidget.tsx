@@ -30,7 +30,7 @@ export function AgentsListWidget({ lang, agents }: { lang: Lang; agents: any[] }
           label: a.name,
           description: a.description,
           meta: a.plugin,
-          titleClassName: "font-mono text-14 break-words phone:w-size-sidebar-width",
+          titleClassName: "font-mono text-14 break-words phone:w-sidebar-width",
           descriptionClassName: "text-text-secondary",
           metaClassName: "font-mono text-13 text-text-secondary",
         }))}

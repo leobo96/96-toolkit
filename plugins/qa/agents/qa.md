@@ -11,8 +11,6 @@ skills:
   - test-architecture-rules
   - auditing-test-suite
   - walking-journey
-  - sweep-pre-launch
-  - ci-failure-fixing
   - browser-port
 disallowedTools: mcp__*
 ---

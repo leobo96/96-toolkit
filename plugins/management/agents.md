@@ -7,18 +7,18 @@ Machine-readable index of all agents in the repository. Each agent is defined by
 | `manager-entry` | management | manager-entry-agent-soul | (orchestrator) | true | manager-entry-agent-soul |
 | `eng` | engineering | eng-agent-soul | manager-entry | false | spec-driven-coding, principles-coding |
 | `eng-reviewer` | engineering | eng-reviewer-agent-soul | manager-entry | false | convention-auditing |
-| `product-researcher` | product-research | product-researcher-agent-soul | manager-entry | false | use-case-idea-to-prd, use-case-prd-to-tracker-work |
+| `product-researcher` | product-research | product-researcher-agent-soul | manager-entry | false | issue-tracker-creating |
 | `pm-reviewer` | product-research | pm-reviewer-agent-soul | manager-entry | false | convention-auditing |
 | `ui-designer` | souls | ui-designer-agent-soul | manager-entry | false | agentic-manager-product-design-canvas-spec |
 | `ui-designer-reviewer` | souls | ui-designer-reviewer-agent-soul | manager-entry | false | agentic-manager-product-design-reviewer-critique-review |
-| `qa` | qa | qa-agent-soul | manager-entry | false | sign-off, sweep-pre-launch |
-| `security` | security | security-agent-soul | manager-entry | false | security-pre-launch-sweep, sign-off-securing |
-| `platform` | platform | platform-agent-soul | manager-entry | false | ship, promote |
+| `qa` | qa | qa-agent-soul | manager-entry | false | sign-off, auditing-test-suite |
+| `security` | security | security-agent-soul | manager-entry | false | sign-off-securing |
+| `platform` | platform | platform-agent-soul | manager-entry | false | releases-releasing, checks-preflight |
 | `dev-ex` | souls | dev-ex-agent-soul | manager-entry | false | skills-organization-adding |
 | `dev-ex-reviewer` | souls | dev-ex-reviewer-agent-soul | manager-entry | false | monorepo-health-check |
 | `copywriter-builder` | copywriting | copywriter-builder-agent-soul | manager-entry | false | copy-building |
 | `copywriter-reviewer` | copywriting | copywriter-reviewer-agent-soul | manager-entry | false | copy-reviewing |
-| `librarian-builder` | documentation | librarian-builder-agent-soul | manager-entry | false | curate-wiki, wiki-guidelines |
+| `librarian-builder` | documentation | librarian-builder-agent-soul | manager-entry | false | docs-governance, wiki-guidelines |
 | `librarian-reviewer` | documentation | librarian-reviewer-agent-soul | manager-entry | false | docs-governance, wiki-guidelines |
 | `visual-design-builder` | visual | visual-design-builder-agent-soul | manager-entry | false | designing-visual |
 | `visual-design-reviewer` | visual | visual-design-reviewer-agent-soul | manager-entry | false | reviewing-critique-visual |

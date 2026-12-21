@@ -7,7 +7,7 @@ can_spawn: false
 tools: Read, Grep, Glob, Write, Bash, Agent, AskUserQuestion, Skill, TodoWrite, Artifact, ArtifactData, ArtifactComments
 disallowedTools: mcp__*
 skills:
-  - curate-wiki
+  - docs-governance
   - wiki-guidelines
   - docs-governance
 ---

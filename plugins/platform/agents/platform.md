@@ -6,13 +6,9 @@ reports_to: manager-entry
 can_spawn: false
 tools: Read, Grep, Glob, Edit, Write, Bash, Agent, AskUserQuestion, Skill, TodoWrite, WebFetch, WebSearch, Monitor, EnterWorktree, ToolSearch, Artifact, ArtifactData, ArtifactComments
 skills:
-  - ship
-  - merge-gating
-  - promote
-  - hotfix
   - releases-releasing
-  - backport
-  - retarget-branch
+  - merge-gating
+  - releases-releasing
   - migration-schema-persisting
   - sst-stage-operating
   - checks-preflight

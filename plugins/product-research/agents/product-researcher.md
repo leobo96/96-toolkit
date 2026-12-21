@@ -7,8 +7,8 @@ can_spawn: false
 tools: Read, Grep, Glob, Write, Bash, Agent, AskUserQuestion, Skill, TodoWrite, WebFetch, WebSearch, Monitor, Artifact, ArtifactData, ArtifactComments
 disallowedTools: mcp__*
 skills:
-  - use-case-idea-to-prd
-  - use-case-prd-to-tracker-work
+  - issue-tracker-creating
+  - issue-tracker-creating
   - issue-tracker-creating
 soul_skill: product-researcher-agent-soul
 ---
