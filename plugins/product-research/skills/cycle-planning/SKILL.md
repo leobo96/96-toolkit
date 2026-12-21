@@ -25,16 +25,16 @@ capabilities:
     - name: --publish
       type: string
       required: false
-      description: Also publish the HTML plan as a Claude artifact; default keeps it local
+      description: Also publish the plan: update the existing long-living plan artifact ("Piano delle settimane") when it exists, else create one; default keeps it local
   outputs:
     - name: plan
       type: string
-      description: HTML plan file (local path, plus the artifact link with --publish), presented for approval
+      description: HTML plan file (local path, plus the artifact link with --publish, the existing artifact's link when it was updated), presented for approval
   preconditions:
     - skill: tracker
       reason: Requires tracker dependency port (the `linear` CLI)
     - skill: artifact-publishing
-      reason: Only with --publish; the plan page is otherwise kept local
+      reason: Only with --publish; reuses the existing plan artifact before creating one; the plan page is otherwise kept local
   effects:
     - writes_file: true
       paths:
