@@ -1,6 +1,6 @@
 name: use-case-product-discovery
 kind: workflow
-description: "Run product discovery on a request: gather evidence, interview the product owner, deliver a presentation report."
+description: "Run product discovery on a request: explore existing sources, ask users about the gaps, deliver a provisional presentation report; a later run of the skill makes it final."
 inputs:
   - name: request
     type: string
@@ -11,50 +11,62 @@ inputs:
     description: "Links to existing maps, drafts, questionnaires or issues"
     required: false
 depends_on:
-  - skill: tracker
-    reason: "Requires tracker dependency port"
+  - skill: feature-evidence
+    reason: "Source exploration, triage, evidence grades and the audit of what exists"
   - skill: artifact-publishing
     reason: "Requires artifact-publishing dependency port"
   - skill: slide-deck
     reason: "Builds the report deck"
   - skill: slide-design
     reason: "Rules for how the report deck reads"
+# A step that does not apply returns "skipped: <reason>".
 steps:
-  - id: evidence
+  - id: kickoff
     skill: use-case-product-discovery
+    inputs:
+      request: "{{ inputs.request }}"
+    outputs:
+      - brief
+    depends_on: []
+  - id: explore
+    skill: gathering-feature-evidence
     inputs:
       request: "{{ inputs.request }}"
       sources: "{{ inputs.sources }}"
     outputs:
-      - evidence_ledger
-    depends_on: []
-  - id: audit
-    skill: use-case-product-discovery
-    inputs:
-      request: "{{ inputs.request }}"
-      sources: "{{ steps.evidence.outputs.evidence_ledger }}"
-    outputs:
-      - limits_map
+      - ledger
     depends_on:
-      - evidence
-  - id: interview
+      - kickoff
+  - id: frame
     skill: use-case-product-discovery
     inputs:
       request: "{{ inputs.request }}"
-      sources: "{{ steps.audit.outputs.limits_map }}"
+      brief: "{{ steps.kickoff.outputs.brief }}"
+      ledger: "{{ steps.explore.outputs.ledger }}"
     outputs:
-      - answers
+      - gaps
     depends_on:
-      - audit
-  - id: report
+      - explore
+  - id: ask_users
     skill: use-case-product-discovery
     inputs:
       request: "{{ inputs.request }}"
-      sources: "{{ steps.interview.outputs.answers }}"
+      gaps: "{{ steps.frame.outputs.gaps }}"
+    outputs:
+      - questionnaire
+    depends_on:
+      - frame
+  - id: provisional_report
+    skill: use-case-product-discovery
+    inputs:
+      request: "{{ inputs.request }}"
+      ledger: "{{ steps.explore.outputs.ledger }}"
+      gaps: "{{ steps.frame.outputs.gaps }}"
     outputs:
       - report
     depends_on:
-      - interview
+      - frame
+      - ask_users
 timeout: 86400
 retries: 0
 on_failure: escalate_to_user

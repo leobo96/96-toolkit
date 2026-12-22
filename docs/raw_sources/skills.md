@@ -10,6 +10,9 @@ Agents (preloaded skills per agent are in each plugin's `agents/` folder): `mana
 | `init-product-context` | product-research | domain | ux-researcher |
 | `use-case-prd-to-tracker-work` | product-research | application | ux-researcher |
 | `use-case-product-discovery` | product-research | application | ux-researcher |
+| `gathering-feature-evidence` | product-research | domain | ux-researcher |
+| `use-case-redesign-brief` | product-research | application | ux-researcher |
+| `auditing-current-ux` | ui-design | domain | ui-designer |
 | `issue-tracker-creating` | product-research | domain | ux-researcher |
 | `reviewing` | product-research | domain | ux-researcher |
 | `practices-emailing` | product-research | domain | ui-designer |
@@ -208,6 +211,7 @@ All use-case skills are named `use-case-*` and live in `plugins/application/skil
 | `use-case-idea-to-prd` | product-research | application | ux-researcher |
 | `use-case-prd-to-tracker-work` | product-research | application | ux-researcher |
 | `use-case-product-discovery` | product-research | application | ux-researcher |
+| `use-case-redesign-brief` | product-research | application | ux-researcher |
 | `use-case-product-flow-coordination` | product-research | application | Product flow coordination |
 
 Every command in `plugins/admin/commands/` is a thin alias of a skill, except `asking-questions`, a standalone command that calls `ask-user` on the pending decision ("asking-questions" means ask-user). `triage-sentry-nonprod` and `triage-sentry-prod` alias `use-case-nonprod-error-triage` and `use-case-prod-error-triage`, `skills-organization-adding` and `add-rule` alias `skills-organization-adding` (the latter its add-one-rule mode). `init-product` and `init-design` alias `init-product-context` and `domain-visual-init-design-context`. `triage-inbox` and `triage-pr-comments` alias `use-case-triage-inbox` and `use-case-triage-pr-comments`. `plan-my-cycle` aliases `use-case-plan-my-cycle`. `next-optimizing` aliases `next-optimizing` ("what is next"); `pb` aliases `next-optimizing` (the progress bar). Commands that share their skill's name: `curate-wiki`, `hotfix`, `ship`, `promote`, `backport`, `retarget-branch`, `issue-tracker-creating`, `extract-components`, `prompt-auditing`, `triage-dependabot`, `enforcement-opportunities-finding`.

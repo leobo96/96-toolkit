@@ -344,6 +344,16 @@
       "need": "optional"
     },
     {
+      "alias": "feature-evidence",
+      "type": "knowledge",
+      "plugin": "product-research",
+      "module_kind": "role",
+      "target": "gathering-feature-evidence",
+      "target_kind": "skill",
+      "target_path": "plugins/product-research/skills/gathering-feature-evidence/SKILL.md",
+      "need": "optional"
+    },
+    {
       "alias": "handoff",
       "type": "knowledge",
       "plugin": "documentation",
@@ -821,6 +831,16 @@
       "target": "tracker-port",
       "target_kind": "skill",
       "target_path": "plugins/integrations/skills/tracker-port/SKILL.md",
+      "need": "optional"
+    },
+    {
+      "alias": "ux-audit",
+      "type": "knowledge",
+      "plugin": "ui-design",
+      "module_kind": "role",
+      "target": "auditing-current-ux",
+      "target_kind": "skill",
+      "target_path": "plugins/ui-design/skills/auditing-current-ux/SKILL.md",
       "need": "optional"
     },
     {
@@ -1556,6 +1576,13 @@
       "path": "plugins/product-research/skills/cycle-planning/SKILL.md"
     },
     {
+      "name": "gathering-feature-evidence",
+      "description": "Use when what users asked about a feature, how strong the evidence is and what the feature does today must be collected, before a product discovery report or a redesign brief.",
+      "plugin": "product-research",
+      "kind": "skill",
+      "path": "plugins/product-research/skills/gathering-feature-evidence/SKILL.md"
+    },
+    {
       "name": "generating-plg",
       "description": "Use when planning or reviewing product-led growth for a feature - design a PLG strategy from an issue, or audit an implementation against PLG principles.",
       "plugin": "product-research",
@@ -1634,10 +1661,17 @@
     },
     {
       "name": "use-case-product-discovery",
-      "description": "Use when a feature request, a batch of customer asks or a \"should we redesign this?\" discussion needs product discovery before any spec, design or issue - the product owner is interviewed and the result is a presentation report with a recommendation.",
+      "description": "Use when a feature request, a batch of customer asks or a \"should we redesign this?\" discussion needs product discovery before any spec, design or issue - existing sources are explored, users are asked about the gaps and the result is a presentation report with a recommendation.",
       "plugin": "product-research",
       "kind": "skill",
       "path": "plugins/product-research/skills/use-case-product-discovery/SKILL.md"
+    },
+    {
+      "name": "use-case-redesign-brief",
+      "description": "Use when the redesign of an existing feature is already decided and the UI designer needs the starting report - every user request, every UX friction and the constraints. Not for deciding whether to build.",
+      "plugin": "product-research",
+      "kind": "skill",
+      "path": "plugins/product-research/skills/use-case-redesign-brief/SKILL.md"
     },
     {
       "name": "accessibility-engineering",
@@ -1736,6 +1770,41 @@
       "plugin": "release",
       "kind": "skill",
       "path": "plugins/release/skills/ship/SKILL.md"
+    },
+    {
+      "name": "backport",
+      "description": "Use when the base branch must be merged back into the integration branch — alias for the `backport` skill; see that skill for full rules, steps and output.",
+      "plugin": "release",
+      "kind": "command",
+      "path": "plugins/release/commands/backport/SKILL.md"
+    },
+    {
+      "name": "hotfix",
+      "description": "Use when a fix must reach production without waiting for the next integration-to-base promotion — alias for the `hotfix` skill; see that skill for full rules, steps and output.",
+      "plugin": "release",
+      "kind": "command",
+      "path": "plugins/release/commands/hotfix/SKILL.md"
+    },
+    {
+      "name": "promote",
+      "description": "Use when opening or updating a promotion draft PR between long-lived branches — alias for the `promote` skill; see that skill for full rules, steps and output.",
+      "plugin": "release",
+      "kind": "command",
+      "path": "plugins/release/commands/promote/SKILL.md"
+    },
+    {
+      "name": "retarget-branch",
+      "description": "Use when a PR is CONFLICTING and must be rebased, or when a feature branch and its PR must move to another base — alias for the `retarget-branch` skill; see that skill for full rules, steps and output.",
+      "plugin": "release",
+      "kind": "command",
+      "path": "plugins/release/commands/retarget-branch/SKILL.md"
+    },
+    {
+      "name": "ship",
+      "description": "Use when asked to ship or merge and clean up a PR — alias for the `ship` skill; see that skill for full rules, steps and output.",
+      "plugin": "release",
+      "kind": "command",
+      "path": "plugins/release/commands/ship/SKILL.md"
     },
     {
       "name": "security-agent-soul",
@@ -1841,6 +1910,13 @@
       "plugin": "ui-design",
       "kind": "skill",
       "path": "plugins/ui-design/skills/agents-md-designing/SKILL.md"
+    },
+    {
+      "name": "auditing-current-ux",
+      "description": "Use when the screens of an existing feature must be audited for where users struggle - a friction inventory before a redesign, or a \"why is this hard to use?\" question. Not for scoring a proposed design or a prototype.",
+      "plugin": "ui-design",
+      "kind": "skill",
+      "path": "plugins/ui-design/skills/auditing-current-ux/SKILL.md"
     },
     {
       "name": "checks-components-designing",

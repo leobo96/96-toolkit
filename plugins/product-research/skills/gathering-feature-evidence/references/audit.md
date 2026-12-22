@@ -30,5 +30,5 @@ reworked. It serves people first; the next design step inherits it.
 | Limit | Kind | Known from | Requests that hit it | Side effects |
 |---|---|---|---|---|
 
-Ask the product owner about a limit only when the answer changes the
-recommendation: "still wanted, or do you want to revisit it?".
+Ask about a limit only when the answer changes what the
+caller delivers: "still wanted, or do you want to revisit it?".

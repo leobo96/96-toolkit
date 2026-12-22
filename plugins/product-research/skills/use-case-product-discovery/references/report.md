@@ -33,7 +33,8 @@ the gap.
 
 Rules:
 
-- The status is **provisional** while any interview question that changes the
-  recommendation is unanswered.
+- The report is **provisional** until the skill's final phase says
+  otherwise. The method slide says who was asked, how many
+  answered and what is still unknown.
 - A discovery report ships with no placeholder, marked or not.
 - Say which sources were not read on the method slide or in the appendices.

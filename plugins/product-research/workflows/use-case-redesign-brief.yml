@@ -1,0 +1,55 @@
+name: use-case-redesign-brief
+kind: workflow
+description: "Report for the UI designer before a redesign: every request, every UX friction and the constraints, as a presentation."
+inputs:
+  - name: feature
+    type: string
+    description: "The existing feature to redesign"
+    required: true
+  - name: sources
+    type: string
+    description: "Links to discovery reports, drafts, issues or data"
+    required: false
+depends_on:
+  - skill: feature-evidence
+    reason: "Requests, evidence grades and today's limits"
+  - skill: ux-audit
+    reason: "Screens, states and frictions"
+  - skill: slide-deck
+    reason: "Builds the brief deck"
+  - skill: slide-design
+    reason: "Rules for how the brief deck reads"
+steps:
+  - id: evidence
+    skill: gathering-feature-evidence
+    inputs:
+      request: "{{ inputs.feature }}"
+      sources: "{{ inputs.sources }}"
+    outputs:
+      - ledger
+    depends_on: []
+  - id: ux_audit
+    skill: ux-audit
+    inputs:
+      feature: "{{ inputs.feature }}"
+      evidence: "{{ steps.evidence.outputs.ledger }}"
+    outputs:
+      - inventory
+    depends_on:
+      - evidence
+  - id: brief
+    skill: use-case-redesign-brief
+    inputs:
+      feature: "{{ inputs.feature }}"
+      sources: "{{ inputs.sources }}"
+      ledger: "{{ steps.evidence.outputs.ledger }}"
+      inventory: "{{ steps.ux_audit.outputs.inventory }}"
+    outputs:
+      - brief
+    depends_on:
+      - evidence
+      - ux_audit
+timeout: 86400
+retries: 0
+on_failure: escalate_to_user
+idempotency_key: "{{ workflow_id }}:redesign-brief"

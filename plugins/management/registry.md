@@ -33,6 +33,7 @@ The only place an alias is bound to a plugin. A plugin's text says "the `<alias>
 | `mobbin-design-repo` | capability | `integrations` | `mobbin-design-repo` | optional |
 | `docs-policy` | knowledge | `documentation` | `docs-governance` | optional |
 | `error-monitor` | capability | `integrations` | `error-monitor-port` | optional |
+| `feature-evidence` | knowledge | `product-research` | `gathering-feature-evidence` | optional |
 | `handoff` | knowledge | `documentation` | `handoff` | optional |
 | `interface-copy` | knowledge | `ui-design` | `ui-copy-rules` | optional |
 | `issue-creation` | capability | `product-research` | `product-researcher` | optional |
@@ -81,6 +82,7 @@ The only place an alias is bound to a plugin. A plugin's text says "the `<alias>
 | `team-messaging` | knowledge | `documentation` | `write-team-messages` | optional |
 | `test-strategy` | knowledge | `qa` | `test-architecture-rules` | optional |
 | `tracker` | capability | `integrations` | `tracker-port` | optional |
+| `ux-audit` | knowledge | `ui-design` | `auditing-current-ux` | optional |
 | `typed-language-rules` | knowledge | `engineering` | `typescript-rules` | optional |
 | `urgent-fix` | capability | `platform` | `platform` | optional |
 | `user-journey-check` | capability | `qa` | `qa` | optional |

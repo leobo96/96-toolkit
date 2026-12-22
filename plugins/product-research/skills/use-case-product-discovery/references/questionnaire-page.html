@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Discovery interview</title>
-<meta name="claude:search" content="A short product discovery interview: each question shows what is already known, answers save per person and can be copied as text. A questionnaire form.">
+<title>User questionnaire</title>
+<meta name="claude:search" content="A short product discovery questionnaire: answers save per person and can be copied as text.">
 <style>
 :root{--bg:#f7f6f3;--card:#fff;--ink:#1a1d23;--mute:#5b6170;--line:#dcdad3;--acc:#0a5fc2;--soft:#e6f0fb}
 *{box-sizing:border-box}
@@ -37,14 +37,15 @@ button{font:inherit;font-weight:600;min-height:44px;padding:8px 14px;border-radi
   <h1 id="title"></h1>
   <p id="lead"></p>
   <p id="sources"></p>
-  <fieldset><legend id="nameLabel"></legend><input type="text" data-q="_name" autocomplete="name" aria-labelledby="nameLabel"></fieldset>
+  <fieldset id="nameBox"><legend id="nameLabel"></legend><input type="text" data-q="_name" autocomplete="name" aria-labelledby="nameLabel"></fieldset>
+  <fieldset id="roleBox"><legend id="roleLabel"></legend><div id="roles"></div></fieldset>
   <div id="app"></div>
   <textarea id="out" readonly hidden></textarea>
 </main>
 <script id="config" type="application/json">
-{"title":"Discovery interview","lead":"Template: replace this configuration before publishing.","lang":"en",
-"strings":{"save":"Saving…","saved":"Saved","offline":"Not saved automatically: use the copy button","copy":"Copy answers","note":"Note (optional)","name":"Your name","known":"What we know","answered":"answered"},
-"sources":[],"questions":[]}
+{"title":"User questionnaire","lead":"Template: replace this configuration before publishing.","lang":"en",
+"strings":{"save":"Saving…","saved":"Saved","offline":"Not saved automatically: use the copy button","copy":"Copy answers","note":"Note (optional)","name":"Your name","role":"Your role","known":"What we know","answered":"answered"},
+"askName":false,"roles":[],"sources":[],"questions":[]}
 </script>
 <script>
 "use strict";
@@ -52,15 +53,20 @@ const C=JSON.parse(document.getElementById("config").textContent);
 const T=C.strings,app=document.getElementById("app");
 const el=(tag,text,cls)=>{const e=document.createElement(tag);if(text!=null)e.textContent=text;if(cls)e.className=cls;return e;};
 document.documentElement.lang=C.lang;document.title=C.title;
-for(const [id,v] of [["title",C.title],["lead",C.lead],["copy",T.copy],["nameLabel",T.name]])document.getElementById(id).textContent=v;
+for(const [id,v] of [["title",C.title],["lead",C.lead],["copy",T.copy],["nameLabel",T.name],["roleLabel",T.role]])document.getElementById(id).textContent=v;
 for(const s of C.sources){if(!String(s.url).startsWith("https://"))continue;const a=el("a",s.label);a.href=s.url;a.target="_blank";a.rel="noopener";document.getElementById("sources").append(a,el("br"));}
+
+document.getElementById("nameBox").hidden=!C.askName;
+const roles=C.roles||[];
+document.getElementById("roleBox").hidden=!roles.length;
+for(const r of roles){const l=el("label",null,"opt"),i=el("input");i.type="radio";i.name="_role";i.value=r;i.dataset.q="_role";l.append(i,el("span",r));document.getElementById("roles").append(l);}
 
 let group=null;
 for(const q of C.questions){
   if(q.group&&q.group!==group){group=q.group;app.append(el("h2",group));}
   const f=el("fieldset");f.append(el("legend",q.label));
   if(q.context)f.append(el("p",T.known+": "+q.context,"ctx"));
-  if(q.image&&/^[\w./-]+$/.test(q.image)){const m=el("img");m.src=q.image;m.alt=q.imageAlt||q.label;m.loading="lazy";f.append(m);}
+  if(q.image&&/^data:image\//.test(q.image)){const m=el("img");m.src=q.image;m.alt=q.imageAlt||q.label;m.loading="lazy";f.append(m);}
   if(q.type==="text"){const t=el("textarea");t.rows=3;t.dataset.q=q.id;t.setAttribute("aria-label",q.label);f.append(t);}
   else{
     for(const o of q.options){
@@ -100,8 +106,9 @@ document.addEventListener("input",e=>{
   }else S[k]=t.value;
   count();save();
 });
+addEventListener("pagehide",()=>{if(timer&&doc&&loaded){clearTimeout(timer);doc.set({answers:{...S},updatedAt:Date.now()});}});
 document.getElementById("copy").addEventListener("click",async()=>{
-  const lines=["# "+C.title];if(filled(S._name))lines.push(S._name);
+  const lines=["# "+C.title];if(filled(S._name))lines.push(S._name);if(filled(S._role))lines.push(S._role);
   for(const q of C.questions){if(!filled(S[q.id])&&!filled(S[q.id+"__note"]))continue;const v=S[q.id];lines.push("","**"+q.label+"**",Array.isArray(v)?v.join("; "):v||"",S[q.id+"__note"]||"");}
   const text=lines.join("\n");
   try{await navigator.clipboard.writeText(text);}catch(e){const o=document.getElementById("out");o.hidden=false;o.value=text;o.select();}

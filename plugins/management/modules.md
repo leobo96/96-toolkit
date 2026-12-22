@@ -234,6 +234,7 @@ UI design as a library: design-system rules, tokens, components and contracts, c
 - agent `ui-design-reviewer`
 - skill `spec-canvas`
 - skill `agents-md-designing`
+- skill `auditing-current-ux`
 - skill `checks-components-designing`
 - skill `components-designing`
 - skill `contracts-designing`
@@ -270,6 +271,7 @@ Product research skills catalogue: idea to PRD, PRD to tracker work, tracker iss
 - skill `practices-emailing`
 - skill `init-product-context`
 - skill `plan`
+- skill `gathering-feature-evidence`
 - skill `generating-plg`
 - skill `pm-reviewer-agent-soul`
 - skill `reviewing`
@@ -279,6 +281,7 @@ Product research skills catalogue: idea to PRD, PRD to tracker work, tracker iss
 - skill `use-case-prd-to-tracker-work`
 - skill `use-case-product-discovery`
 - skill `use-case-product-flow-coordination`
+- skill `use-case-redesign-brief`
 - skill `ux-researcher-agent-soul`
 - command `issue-tracker-creating`
 - command `init-product`
