@@ -26,6 +26,7 @@ jobs:
           CURRENT=$(node -e "console.log(require('./${PLUGIN_JSON}').version)")
           IFS='.' read -r major minor patch <<< "$CURRENT"
           NEW="${major}.${minor}.$((patch + 1))"
+          export NEW_VERSION="$NEW"
           node -e "
             const fs = require('fs');
             const p = process.env.PLUGIN_JSON;
