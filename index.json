@@ -754,6 +754,16 @@
       "need": "optional"
     },
     {
+      "alias": "slide-deck",
+      "type": "knowledge",
+      "plugin": "documentation",
+      "module_kind": "role",
+      "target": "create-slides-artifact",
+      "target_kind": "skill",
+      "target_path": "plugins/documentation/skills/create-slides-artifact/SKILL.md",
+      "need": "optional"
+    },
+    {
       "alias": "slide-design",
       "type": "knowledge",
       "plugin": "visual",
@@ -1623,6 +1633,13 @@
       "path": "plugins/product-research/skills/use-case-prd-to-tracker-work/SKILL.md"
     },
     {
+      "name": "use-case-product-discovery",
+      "description": "Use when a feature request, a batch of customer asks or a \"should we redesign this?\" discussion needs product discovery before any spec, design or issue - the product owner is interviewed and the result is a presentation report with a recommendation.",
+      "plugin": "product-research",
+      "kind": "skill",
+      "path": "plugins/product-research/skills/use-case-product-discovery/SKILL.md"
+    },
+    {
       "name": "accessibility-engineering",
       "description": "Use when auditing an interface for WCAG 2.2 AA conformance and remediating the violations found.",
       "plugin": "qa",
@@ -1792,7 +1809,7 @@
     },
     {
       "name": "triage-inbox",
-      "description": "Use when running the `use-case-triage-inbox` skill by command. Alias for that skill — see it for full rules, steps and output.",
+      "description": "Use when asked to triage CI, error monitoring, support inbox and Linear inbox together. Opens tracker umbrella issue with 3-line TL;DR plus one table per inbox, root-causes every item, specs rest as related issues, then stops. Never implements.",
       "plugin": "triage",
       "kind": "skill",
       "path": "plugins/triage/skills/triage-inbox/SKILL.md"

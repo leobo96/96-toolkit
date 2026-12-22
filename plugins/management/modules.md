@@ -277,6 +277,7 @@ Product research skills catalogue: idea to PRD, PRD to tracker work, tracker iss
 - skill `use-case-idea-to-prd`
 - skill `use-case-plan-my-cycle`
 - skill `use-case-prd-to-tracker-work`
+- skill `use-case-product-discovery`
 - skill `use-case-product-flow-coordination`
 - skill `ux-researcher-agent-soul`
 - command `issue-tracker-creating`

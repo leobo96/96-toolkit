@@ -74,6 +74,7 @@ The only place an alias is bound to a plugin. A plugin's text says "the `<alias>
 | `security-gate` | capability | `security` | `security` | optional |
 | `serverless-hosting` | knowledge | `engineering` | `serverless-backend` | optional |
 | `shipping` | capability | `platform` | `platform` | optional |
+| `slide-deck` | knowledge | `documentation` | `create-slides-artifact` | optional |
 | `slide-design` | knowledge | `visual` | `slide-design-rules` | optional |
 | `spec-driven-coding` | knowledge | `engineering` | `spec-driven-coding` | optional |
 | `support-inbox` | capability | `integrations` | `support-inbox-port` | optional |

@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Discovery interview</title>
+<meta name="claude:search" content="A short product discovery interview: each question shows what is already known, answers save per person and can be copied as text. A questionnaire form.">
+<style>
+:root{--bg:#f7f6f3;--card:#fff;--ink:#1a1d23;--mute:#5b6170;--line:#dcdad3;--acc:#0a5fc2;--soft:#e6f0fb}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif}
+.bar{position:sticky;top:0;z-index:2;background:var(--card);border-bottom:1px solid var(--line);padding:10px 20px;display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.bar span{color:var(--mute);font-size:14px}.bar .grow{flex:1}
+main{max-width:760px;margin:0 auto;padding:28px 20px 80px}
+h1{font-size:30px;line-height:1.2;margin:0 0 12px}
+h2{font-size:14px;text-transform:uppercase;letter-spacing:.06em;color:var(--acc);margin:36px 0 0}
+a{color:var(--acc)}
+fieldset{background:var(--card);border:1px solid var(--line);border-radius:14px;margin:14px 0;padding:18px 20px;min-width:0}
+legend{font-weight:600;float:left;width:100%;padding:0;margin-bottom:8px}
+legend+*{clear:both}
+fieldset img{max-width:100%;height:auto;border:1px solid var(--line);border-radius:10px;margin:0 0 12px}
+.ctx{background:var(--soft);border-radius:10px;padding:10px 12px;font-size:14px;margin:0 0 12px}
+label.opt{display:flex;gap:10px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;margin-bottom:8px;cursor:pointer;min-height:44px}
+label.opt:has(input:checked){border-color:var(--acc);background:var(--soft)}
+input[type=radio],input[type=checkbox]{width:18px;height:18px;margin-top:3px;flex:none;accent-color:var(--acc)}
+textarea,input[type=text]{width:100%;font:inherit;border:1px solid var(--line);border-radius:10px;padding:10px 12px;background:var(--card);color:var(--ink)}
+button{font:inherit;font-weight:600;min-height:44px;padding:8px 14px;border-radius:10px;border:1px solid var(--acc);background:var(--card);color:var(--acc);cursor:pointer}
+#out{margin-top:16px;min-height:220px}
+</style>
+</head>
+<body>
+<div class="bar">
+  <b id="count"></b><span class="grow" id="status" role="status" aria-live="polite"></span>
+  <button type="button" id="copy"></button>
+</div>
+<main>
+  <h1 id="title"></h1>
+  <p id="lead"></p>
+  <p id="sources"></p>
+  <fieldset><legend id="nameLabel"></legend><input type="text" data-q="_name" autocomplete="name" aria-labelledby="nameLabel"></fieldset>
+  <div id="app"></div>
+  <textarea id="out" readonly hidden></textarea>
+</main>
+<script id="config" type="application/json">
+{"title":"Discovery interview","lead":"Template: replace this configuration before publishing.","lang":"en",
+"strings":{"save":"Saving…","saved":"Saved","offline":"Not saved automatically: use the copy button","copy":"Copy answers","note":"Note (optional)","name":"Your name","known":"What we know","answered":"answered"},
+"sources":[],"questions":[]}
+</script>
+<script>
+"use strict";
+const C=JSON.parse(document.getElementById("config").textContent);
+const T=C.strings,app=document.getElementById("app");
+const el=(tag,text,cls)=>{const e=document.createElement(tag);if(text!=null)e.textContent=text;if(cls)e.className=cls;return e;};
+document.documentElement.lang=C.lang;document.title=C.title;
+for(const [id,v] of [["title",C.title],["lead",C.lead],["copy",T.copy],["nameLabel",T.name]])document.getElementById(id).textContent=v;
+for(const s of C.sources){if(!String(s.url).startsWith("https://"))continue;const a=el("a",s.label);a.href=s.url;a.target="_blank";a.rel="noopener";document.getElementById("sources").append(a,el("br"));}
+
+let group=null;
+for(const q of C.questions){
+  if(q.group&&q.group!==group){group=q.group;app.append(el("h2",group));}
+  const f=el("fieldset");f.append(el("legend",q.label));
+  if(q.context)f.append(el("p",T.known+": "+q.context,"ctx"));
+  if(q.image&&/^[\w./-]+$/.test(q.image)){const m=el("img");m.src=q.image;m.alt=q.imageAlt||q.label;m.loading="lazy";f.append(m);}
+  if(q.type==="text"){const t=el("textarea");t.rows=3;t.dataset.q=q.id;t.setAttribute("aria-label",q.label);f.append(t);}
+  else{
+    for(const o of q.options){
+      const l=el("label",null,"opt"),i=el("input");
+      i.type=q.type==="multi"?"checkbox":"radio";i.name=q.id;i.value=o;i.dataset.q=q.id;
+      l.append(i,el("span",o));f.append(l);
+    }
+    const n=el("textarea");n.rows=2;n.placeholder=T.note;n.dataset.q=q.id+"__note";n.setAttribute("aria-label",T.note+": "+q.label);f.append(n);
+  }
+  app.append(f);
+}
+
+let S={},doc=null,loaded=false,timer=null,saving=Promise.resolve();
+const status=t=>{document.getElementById("status").textContent=t;};
+const filled=v=>Array.isArray(v)?v.length>0:v!=null&&String(v).trim()!=="";
+function count(){document.getElementById("count").textContent=C.questions.filter(q=>filled(S[q.id])).length+" / "+C.questions.length+" "+T.answered;}
+function paint(){
+  for(const i of document.querySelectorAll("[data-q]")){
+    const v=S[i.dataset.q];
+    if(i.type==="radio")i.checked=v===i.value;
+    else if(i.type==="checkbox")i.checked=Array.isArray(v)&&v.includes(i.value);
+    else if(document.activeElement!==i)i.value=v??"";
+  }
+  count();
+}
+function save(){
+  if(!doc||!loaded)return;
+  status(T.save);clearTimeout(timer);
+  timer=setTimeout(()=>{saving=saving.then(()=>doc.set({answers:{...S},updatedAt:Date.now()})).then(()=>status(T.saved),()=>status(T.offline));},700);
+}
+document.addEventListener("input",e=>{
+  const t=e.target,k=t.dataset&&t.dataset.q;if(!k)return;
+  if(t.type==="checkbox"){
+    const q=C.questions.find(x=>x.id===k),on=[...document.querySelectorAll('input[data-q="'+k+'"]:checked')];
+    if(q&&q.max&&on.length>q.max){t.checked=false;return;}
+    S[k]=on.map(i=>i.value);
+  }else S[k]=t.value;
+  count();save();
+});
+document.getElementById("copy").addEventListener("click",async()=>{
+  const lines=["# "+C.title];if(filled(S._name))lines.push(S._name);
+  for(const q of C.questions){if(!filled(S[q.id])&&!filled(S[q.id+"__note"]))continue;const v=S[q.id];lines.push("","**"+q.label+"**",Array.isArray(v)?v.join("; "):v||"",S[q.id+"__note"]||"");}
+  const text=lines.join("\n");
+  try{await navigator.clipboard.writeText(text);}catch(e){const o=document.getElementById("out");o.hidden=false;o.value=text;o.select();}
+});
+async function init(){
+  status("…");
+  const slow=setTimeout(()=>{if(!loaded)status(T.offline);},10000);
+  try{
+    const db=window.claude&&await window.claude.use("db"),user=window.claude&&await window.claude.use("user");
+    if(!db||!user){status(T.offline);return;}
+    doc=db.doc("answers/"+await user.id());
+    const snap=await doc.get();
+    // Never overwrite a stored row we could not read.
+    if(!snap.exists&&snap.metadata&&snap.metadata.fromCache){status(T.offline);return;}
+    const typed=Object.keys(S).length>0;
+    S={...(snap.exists?snap.data().answers:{}),...S};loaded=true;paint();status("");
+    if(typed)save();
+  }catch(e){status(T.offline);}
+  finally{clearTimeout(slow);}
+}
+paint();init();
+</script>
+</body>
+</html>

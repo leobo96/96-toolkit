@@ -57,6 +57,9 @@ is resolved.
   `Design system doc` key (`DESIGN.md` when unset) names the tokens; read
   that source and say which wins on a conflict. No system: say the deck
   carries no installed system and use the tokens document alone.
+- **Missing data is a finding:** write "not measured", never an estimate,
+  and say on the evidence slide or in the appendix which sources were not
+  read.
 - **Never invent a statistic, quote or logo.** Unknown figures are marked
   placeholders, listed in the report; missing proof cuts the claim, not
   the honesty.
@@ -84,6 +87,9 @@ Read `references/clarity-presentation-design.md` and
 
 - Open with the main idea the audience must hold, not with background.
   Order the story with the Pyramid Principle or SCQA.
+- **Keep the main line to 8-12 slides;** detail goes to an appendix.
+- **The cover states the title, the date and the status:** provisional
+  while an open question could change the recommendation, else decided.
 - Every content slide title is an **action title**: a complete sentence
   stating the so what, never a topic label. If the titles read in sequence
   do not tell the story alone, the outline is wrong.
@@ -110,6 +116,11 @@ Read `references/clarity-presentation-design.md` and
 
 ## 4. Compose for distance
 
+- **One visual per slide,** with at most one or two sentences of text
+  beside its action title.
+- **Every slide with a claim carries its source in a footer line;** speaker
+  notes carry the caveat.
+- **Name no customer or colleague** unless the audience needs the name.
 - Pick layouts from `references/layout-presentation-design.md` (full
   statement, split, metrics, section divider): impact comes from scale,
   with four levels of text contrast. Its example colours and font are

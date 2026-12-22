@@ -1,0 +1,61 @@
+name: use-case-product-discovery
+kind: workflow
+description: "Run product discovery on a request: gather evidence, interview the product owner, deliver a presentation report."
+inputs:
+  - name: request
+    type: string
+    description: "The request, discussion link or feature"
+    required: true
+  - name: sources
+    type: string
+    description: "Links to existing maps, drafts, questionnaires or issues"
+    required: false
+depends_on:
+  - skill: tracker
+    reason: "Requires tracker dependency port"
+  - skill: artifact-publishing
+    reason: "Requires artifact-publishing dependency port"
+  - skill: slide-deck
+    reason: "Builds the report deck"
+  - skill: slide-design
+    reason: "Rules for how the report deck reads"
+steps:
+  - id: evidence
+    skill: use-case-product-discovery
+    inputs:
+      request: "{{ inputs.request }}"
+      sources: "{{ inputs.sources }}"
+    outputs:
+      - evidence_ledger
+    depends_on: []
+  - id: audit
+    skill: use-case-product-discovery
+    inputs:
+      request: "{{ inputs.request }}"
+      sources: "{{ steps.evidence.outputs.evidence_ledger }}"
+    outputs:
+      - limits_map
+    depends_on:
+      - evidence
+  - id: interview
+    skill: use-case-product-discovery
+    inputs:
+      request: "{{ inputs.request }}"
+      sources: "{{ steps.audit.outputs.limits_map }}"
+    outputs:
+      - answers
+    depends_on:
+      - audit
+  - id: report
+    skill: use-case-product-discovery
+    inputs:
+      request: "{{ inputs.request }}"
+      sources: "{{ steps.interview.outputs.answers }}"
+    outputs:
+      - report
+    depends_on:
+      - interview
+timeout: 86400
+retries: 0
+on_failure: escalate_to_user
+idempotency_key: "{{ workflow_id }}:product-discovery"
