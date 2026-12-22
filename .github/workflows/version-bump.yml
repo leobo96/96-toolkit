@@ -3,6 +3,8 @@ name: Bump version and release on push to main
 on:
   push:
     branches: [main]
+    paths:
+      - 'plugins/**'
 
 permissions:
   contents: write
