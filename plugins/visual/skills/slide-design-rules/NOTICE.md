@@ -35,3 +35,9 @@ Mechanisms extracted and rewritten in this repo's own words, audited
   posters, and its minimal-text doctrine is toxic for informative decks.
   The informative-slide rules in `references/directions-and-lint.md` are
   written in-house where the audited packages had a gap.
+
+`references/reader-zero.md`: the AI-slop patterns table and the list of
+what a rewrite keeps are adapted and shortened from `humanizer` by Siqi Chen
+(https://github.com/blader/humanizer, commit 772ddef, MIT, full text in
+`LICENSE-humanizer`), rewritten to apply to slides in any language. The
+reader profile, context rules and cold-read gate are this repo's own.

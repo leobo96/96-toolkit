@@ -15,15 +15,16 @@ what users asked, and what are we forgetting.
 | Part | Slide | Visual |
 |---|---|---|
 | Summary | the recommendation and the decision asked | boxes: now, next, not |
-| Problem in a few highlights | the problem | at most three large figures |
+| Problem in a few highlights | what the feature is, with one example | before and after |
+| | the problem | at most three large figures |
 | Method | how the discovery was run | sources to conclusion flow |
 | What users ask | usage over time | chart |
-| | N different problems | one row per job; bugs apart |
-| | how strong the evidence is | claims on an E0-E3 ladder |
+| | N different problems | one row per job, in the user's words; bugs apart |
+| | how strong the evidence is | claims from opinion to observed behaviour |
 | How the feature works today | the current path | flow with blocks and branches |
-| Options | outcome and opportunities | opportunity solution tree |
+| Options | outcome and opportunities | tree from the goal to the solutions |
 | | what goes first | value x effort plot |
-| | what must be true | assumption map, importance x evidence |
+| | what must be true | what to check first |
 | Conclusions | the order of work and how we will know | timeline with the stop rule |
 | | what are we forgetting | open questions |
 | Appendices | limits, side effects, the four risks, signals | tables |
@@ -37,4 +38,6 @@ Rules:
   otherwise. The method slide says who was asked, how many
   answered and what is still unknown.
 - A discovery report ships with no placeholder, marked or not.
+- Evidence grades, requirement numbers and framework names stay in the notes
+  or the appendices: main slides say it in plain words.
 - Say which sources were not read on the method slide or in the appendices.

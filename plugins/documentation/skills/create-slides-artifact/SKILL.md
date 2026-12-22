@@ -60,6 +60,7 @@ The whole process, with its inputs, outputs, gates and loops, is mapped in `refe
 3. No design system exists: use the repo's tokens document alone, and say the deck carries no installed system.
 
 ## 2. Audience and message
+- Unless the user says otherwise, the reader knows nothing about the subject and distrusts AI-written text: the deck carries all the context needed to understand it.
 - Answer the audience questions before any slide: who, the one main message, three to five supporting points, the action wanted. Read `PRODUCT.md` when the project has one; it already answers most of this.
 - Everything visual from here - outline order, action titles, diagram-first evidence, layouts, dividers, illustrations, pacing, speaker notes, facts-only lint - follows the `slide-design` dependency. Load it before planning the outline, not after writing slides.
 
@@ -78,6 +79,8 @@ Copy the font files the README lists into the deck with the install entries, and
 ## 6. Check
 1. Run the facts-only lint and critique pass from the `slide-design` dependency before the report; fix what it flags, then republish. Never score your own deck: independent review through the `design-critique` dependency gets the last word.
 2. Preview only with a browser tool the type allows; check the dense table slides and any slide with a pinned illustration. Without one, estimate the height of each dense slide and say the deck was not rendered.
+
+3. Cold read, as the `slide-design` dependency defines it: a fresh reader gets only the rendered slides. Fix every miss and repeat with a new reader before the report. A deck that was not rendered has not passed; say so.
 
 ## Report
 - The link, and that it is private until shared.

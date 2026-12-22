@@ -82,8 +82,13 @@ is resolved.
 
 ## 3. Outline: story before slides
 
-Read `references/clarity-presentation-design.md` and
+Read `references/reader-zero.md`,
+`references/clarity-presentation-design.md` and
 `references/storytelling-agent-slides.md` first.
+
+- **Write for a reader who knows nothing and distrusts AI text**
+  (`references/reader-zero.md`): the deck gives all the context needed to
+  understand it, on the slides, before its first finding.
 
 - Open with the main idea the audience must hold, not with background.
   Order the story with the Pyramid Principle or SCQA.
@@ -92,6 +97,8 @@ Read `references/clarity-presentation-design.md` and
   and let it make the point. Text that describes what could be shown is cut.
 - **No bloat:** every element earns its place. Cut repeated words,
   restated titles, decorative boxes and caveats that fit in the notes.
+  Never cut the context, the subject or the verb a reader needs to
+  understand the line.
 - **A report deck follows `references/report-structure.md`** for its order:
   title, summary, index, sections, conclusions, appendices.
 - **The cover states the title, the date and the status:** provisional
@@ -115,15 +122,18 @@ Read `references/clarity-presentation-design.md` and
 - **Pacing is designed, not accumulated:** alternate density (a divider or
   a single-statement slide after every dense run), put long tables near
   the end and split any that would overflow the canvas, and write speaker
-  notes for what the slide must not carry - the caveat, the source, the
-  transition sentence. Notes are part of the design, not an afterthought.
+  notes for what the slide must not carry - extra detail and the
+  transition sentence. A caveat that changes how a claim is read stays on
+  the slide. Notes are part of the design, not an afterthought.
 
 ## 4. Compose for distance
 
 - **One visual per slide,** with at most one or two sentences of text
   beside its action title.
 - **Every slide with a claim carries its source in a footer line;** speaker
-  notes carry the caveat.
+  a caveat that changes how
+  the claim is read is on the slide too, because a reader alone does not
+  open the notes.
 - **Name no customer or colleague** unless the audience needs the name.
 - Pick layouts from `references/layout-presentation-design.md` (full
   statement, split, metrics, section divider): impact comes from scale,
@@ -146,7 +156,7 @@ Read `references/clarity-presentation-design.md` and
   diagram, source line, notes carrying the rest. Stripping a slide to a
   poster slogan destroys the information the audience came for.
 
-## 5. Lint facts, then hand off for review
+## 5. Lint facts, cold read, then hand off for review
 
 - **Facts-only lint before any aesthetic judgement:** broken or missing
   images, text below the legibility floor, contrast failures, overflow
@@ -161,6 +171,10 @@ Read `references/clarity-presentation-design.md` and
   roles, layout skeleton) so the next deck can deliberately differ;
   decks that are each fine alone and identical together are a system
   failure, not consistency.
+- **Cold read before review** (`references/reader-zero.md`): a fresh
+  reader gets only the rendered slides and says back what each one means.
+  A slide they cannot restate, or a term they do not know, is a defect.
+  Fix and repeat with another fresh reader.
 - **Never score your own deck.** The output goes to independent review
   through the `visual-review` dependency, the parallel reviewer for
   communication surfaces; a fresh-context reviewer gets the last word.

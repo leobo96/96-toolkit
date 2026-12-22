@@ -10,7 +10,7 @@ status. It is read without a presenter as often as with one.
 | 1 | Title slide | title, date, status |
 | 2 | Summary | the conclusions and the decision asked, on one slide |
 | 3 | Index | every section, in order, appendices included |
-| 4 | Problem in a few highlights | the first section: at most three facts, each a figure or a picture |
+| 4 | Problem in a few highlights | the first section: one context slide (what the thing is, with an example, see `reader-zero.md`), then at most three facts, each a figure or a picture |
 | 5 | Method | the second section: what was looked at, how, and what was not |
 | 6 | Other sections | the findings and the options, one section per question |
 | 7 | Conclusions | what to do, in what order, and what is still open |
