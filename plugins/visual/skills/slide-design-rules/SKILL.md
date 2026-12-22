@@ -88,6 +88,12 @@ Read `references/clarity-presentation-design.md` and
 - Open with the main idea the audience must hold, not with background.
   Order the story with the Pyramid Principle or SCQA.
 - **Keep the main line to 8-12 slides;** detail goes to an appendix.
+- **Show, don't tell:** put the figure, the flow or the screen on the slide
+  and let it make the point. Text that describes what could be shown is cut.
+- **No bloat:** every element earns its place. Cut repeated words,
+  restated titles, decorative boxes and caveats that fit in the notes.
+- **A report deck follows `references/report-structure.md`** for its order:
+  title, summary, index, sections, conclusions, appendices.
 - **The cover states the title, the date and the status:** provisional
   while an open question could change the recommendation, else decided.
 - Every content slide title is an **action title**: a complete sentence
@@ -104,10 +110,8 @@ Read `references/clarity-presentation-design.md` and
   `diagram-design` skill; start from the repo's own diagrams when they
   exist. Prose and bullets are the fallback, for what cannot be drawn.
   Detail: `references/diagrams-and-charts.md`.
-- Decision decks: slide 1 is the results summary, slide 2 the problem with
-  its constraint, then evidence in a straight line to the recommendation
-  as the last main slide; rejected options go to an appendix or are left
-  out, never interrupting the line.
+- A decision deck is a report: the recommendation is on the summary slide,
+  and rejected options go to the appendices.
 - **Pacing is designed, not accumulated:** alternate density (a divider or
   a single-statement slide after every dense run), put long tables near
   the end and split any that would overflow the canvas, and write speaker
@@ -132,8 +136,8 @@ Read `references/clarity-presentation-design.md` and
   alone. A slide that needs squinting is two slides.
 - Section dividers: a dark slide with only the section name as a large
   heading - no eyebrow, lede, footer or illustration - before every
-  section after the first, when the system reserves dark grounds for
-  brand moments.
+  section (in a report, as `references/report-structure.md` says); use a
+  dark ground when the system reserves it for brand moments.
 - One illustration per role, actor or concept slide: a flat tile in the
   system palette drawn from the role's job. Illustrations never carry
   text or data. Recipe: `references/illustrations.md`.

@@ -6,30 +6,34 @@ titles, diagrams, sources, notes, deck length and the cover's status line.
 Those rules are not repeated here; this file holds only what a discovery
 report adds.
 
-The deck answers four things in order: what the feature does today, the
-limits found, what users asked, and what are we forgetting.
+A discovery report is a report: take its order from the report structure of
+the `slide-design` dependency. This file says what fills each part.
 
-| # | Slide | Visual |
+The deck answers four things: what the feature does today, the limits found,
+what users asked, and what are we forgetting.
+
+| Part | Slide | Visual |
 |---|---|---|
-| 1 | Cover | title, date, status (provisional or decided) |
-| 2 | The answer: recommendation and the decision asked | 3 boxes: now, next, not |
-| 3 | What users asked: N different problems | one card per job; bugs apart |
-| 4 | How strong the evidence is | claims on an E0-E3 ladder |
-| 5 | How the feature works today | flow with blocks and branches |
-| 6 | The limits and what each request hits | request x limit matrix with side effects |
-| 7 | Outcome and opportunities | opportunity solution tree |
-| 8 | The options | comparison on the four risks |
-| 9 | What goes first | value x effort plot |
-| 10 | What must be true | assumption map, importance x evidence |
-| 11 | How we will know | test, metric, baseline, stop rule |
-| 12 | What are we forgetting | open questions and next steps |
+| Summary | the recommendation and the decision asked | boxes: now, next, not |
+| Problem in a few highlights | the problem | at most three large figures |
+| Method | how the discovery was run | sources to conclusion flow |
+| What users ask | usage over time | chart |
+| | N different problems | one row per job; bugs apart |
+| | how strong the evidence is | claims on an E0-E3 ladder |
+| How the feature works today | the current path | flow with blocks and branches |
+| Options | outcome and opportunities | opportunity solution tree |
+| | what goes first | value x effort plot |
+| | what must be true | assumption map, importance x evidence |
+| Conclusions | the order of work and how we will know | timeline with the stop rule |
+| | what are we forgetting | open questions |
+| Appendices | limits, side effects, the four risks, signals | tables |
 
-For a new feature, slides 5 and 6 become the nearest existing flow and the
-gap.
+For a new feature, the current path becomes the nearest existing flow and
+the gap.
 
 Rules:
 
 - The status is **provisional** while any interview question that changes the
   recommendation is unanswered.
 - A discovery report ships with no placeholder, marked or not.
-- Say which sources were not read on slide 4 or in the appendix.
+- Say which sources were not read on the method slide or in the appendices.
