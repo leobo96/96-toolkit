@@ -2,6 +2,7 @@
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "framework": null,
   "buildCommand": "npm run build",
+  "ignoreCommand": "git diff --quiet HEAD^ HEAD -- .",
   "outputDirectory": "dist/client",
   "cleanUrls": true,
   "trailingSlash": true,
@@ -17,18 +18,23 @@
       "permanent": true
     },
     {
+      "source": "/skills/adapt-skills-library",
+      "destination": "/en/plugins/dev-ex/skills/adapt-skills-library/",
+      "permanent": true
+    },
+    {
+      "source": "/skills/adapters-vocabulary",
+      "destination": "/en/plugins/integrations/skills/adapters-vocabulary/",
+      "permanent": true
+    },
+    {
       "source": "/skills/add-catalog-cache",
       "destination": "/en/plugins/engineering/skills/add-catalog-cache/",
       "permanent": true
     },
     {
-      "source": "/skills/skills-organization-adding",
-      "destination": "/en/plugins/dev-ex/skills/skills-organization-adding/",
-      "permanent": true
-    },
-    {
-      "source": "/skills/library-skills-adopting",
-      "destination": "/en/plugins/dev-ex/skills/library-skills-adopting/",
+      "source": "/skills/add-rule",
+      "destination": "/en/plugins/dev-ex/skills/add-rule/",
       "permanent": true
     },
     {
@@ -37,13 +43,18 @@
       "permanent": true
     },
     {
-      "source": "/skills/analytics-port",
-      "destination": "/en/plugins/integrations/skills/analytics-port/",
+      "source": "/skills/agents-md-designing",
+      "destination": "/en/plugins/ui-design/skills/agents-md-designing/",
       "permanent": true
     },
     {
-      "source": "/skills/posthog-analytics",
-      "destination": "/en/plugins/integrations/skills/posthog-analytics/",
+      "source": "/skills/airtable-tables",
+      "destination": "/en/plugins/integrations/skills/airtable-tables/",
+      "permanent": true
+    },
+    {
+      "source": "/skills/analytics-port",
+      "destination": "/en/plugins/integrations/skills/analytics-port/",
       "permanent": true
     },
     {
@@ -67,18 +78,8 @@
       "permanent": true
     },
     {
-      "source": "/skills/opendesign-artifact",
-      "destination": "/en/plugins/integrations/skills/opendesign-artifact/",
-      "permanent": true
-    },
-    {
       "source": "/skills/artifact-port",
       "destination": "/en/plugins/integrations/skills/artifact-port/",
-      "permanent": true
-    },
-    {
-      "source": "/skills/assign-issue",
-      "destination": "/en/plugins/management/skills/assign-issue/",
       "permanent": true
     },
     {
@@ -87,23 +88,23 @@
       "permanent": true
     },
     {
+      "source": "/skills/assign-issue",
+      "destination": "/en/plugins/management/skills/assign-issue/",
+      "permanent": true
+    },
+    {
+      "source": "/skills/auditing-test-suite",
+      "destination": "/en/plugins/qa/skills/auditing-test-suite/",
+      "permanent": true
+    },
+    {
       "source": "/skills/auth",
       "destination": "/en/plugins/engineering/skills/auth/",
       "permanent": true
     },
     {
-      "source": "/skills/plan-braining",
-      "destination": "/en/plugins/product-research/skills/plan-braining/",
-      "permanent": true
-    },
-    {
-      "source": "/skills/chrome-browsing-claude",
-      "destination": "/en/plugins/integrations/skills/chrome-browsing-claude/",
-      "permanent": true
-    },
-    {
-      "source": "/skills/os-neo-browser",
-      "destination": "/en/plugins/integrations/skills/os-neo-browser/",
+      "source": "/skills/backport",
+      "destination": "/en/plugins/release/skills/backport/",
       "permanent": true
     },
     {
@@ -117,33 +118,28 @@
       "permanent": true
     },
     {
-      "source": "/skills/spec-canvas",
-      "destination": "/en/plugins/ui-design/skills/spec-canvas/",
+      "source": "/skills/checks-components-designing",
+      "destination": "/en/plugins/ui-design/skills/checks-components-designing/",
       "permanent": true
     },
     {
-      "source": "/skills/slack-chatting",
-      "destination": "/en/plugins/integrations/skills/slack-chatting/",
+      "source": "/skills/checks-preflight",
+      "destination": "/en/plugins/platform/skills/checks-preflight/",
       "permanent": true
     },
     {
-      "source": "/skills/ci-failure-fixing",
-      "destination": "/en/plugins/qa/skills/ci-failure-fixing/",
+      "source": "/skills/chrome-browsing-claude",
+      "destination": "/en/plugins/integrations/skills/chrome-browsing-claude/",
+      "permanent": true
+    },
+    {
+      "source": "/skills/code-review-receiving",
+      "destination": "/en/plugins/dev-ex/skills/code-review-receiving/",
       "permanent": true
     },
     {
       "source": "/skills/code-simplifying",
       "destination": "/en/plugins/dev-ex/skills/code-simplifying/",
-      "permanent": true
-    },
-    {
-      "source": "/skills/spec-driven-coding",
-      "destination": "/en/plugins/engineering/skills/spec-driven-coding/",
-      "permanent": true
-    },
-    {
-      "source": "/skills/principles-coding",
-      "destination": "/en/plugins/engineering/skills/principles-coding/",
       "permanent": true
     },
     {
@@ -157,8 +153,8 @@
       "permanent": true
     },
     {
-      "source": "/skills/roots-composing",
-      "destination": "/en/plugins/management/skills/roots-composing/",
+      "source": "/skills/components-designing",
+      "destination": "/en/plugins/ui-design/skills/components-designing/",
       "permanent": true
     },
     {
@@ -169,6 +165,16 @@
     {
       "source": "/skills/context-engineering",
       "destination": "/en/plugins/session/skills/context-engineering/",
+      "permanent": true
+    },
+    {
+      "source": "/skills/contracts-designing",
+      "destination": "/en/plugins/ui-design/skills/contracts-designing/",
+      "permanent": true
+    },
+    {
+      "source": "/skills/convention-auditing",
+      "destination": "/en/plugins/engineering/skills/convention-auditing/",
       "permanent": true
     },
     {
@@ -187,18 +193,8 @@
       "permanent": true
     },
     {
-      "source": "/skills/issue-tracker-creating",
-      "destination": "/en/plugins/product-research/skills/issue-tracker-creating/",
-      "permanent": true
-    },
-    {
-      "source": "/skills/curate-wiki",
-      "destination": "/en/plugins/documentation/skills/curate-wiki/",
-      "permanent": true
-    },
-    {
-      "source": "/skills/text-cutting",
-      "destination": "/en/plugins/dev-ex/skills/text-cutting/",
+      "source": "/skills/cycle-planning",
+      "destination": "/en/plugins/product-research/skills/cycle-planning/",
       "permanent": true
     },
     {
@@ -207,58 +203,8 @@
       "permanent": true
     },
     {
-      "source": "/skills/verification-bug-fixing",
-      "destination": "/en/plugins/qa/skills/verification-bug-fixing/",
-      "permanent": true
-    },
-    {
       "source": "/skills/decision-artifact",
       "destination": "/en/plugins/documentation/skills/decision-artifact/",
-      "permanent": true
-    },
-    {
-      "source": "/skills/declutter-cleanup",
-      "destination": "/en/plugins/dev-ex/skills/declutter-cleanup/",
-      "permanent": true
-    },
-    {
-      "source": "/skills/model-designing",
-      "destination": "/en/plugins/visual/skills/model-designing/",
-      "permanent": true
-    },
-    {
-      "source": "/skills/mobbin-design-repo",
-      "destination": "/en/plugins/integrations/skills/mobbin-design-repo/",
-      "permanent": true
-    },
-    {
-      "source": "/skills/design-repository-port",
-      "destination": "/en/plugins/integrations/skills/design-repository-port/",
-      "permanent": true
-    },
-    {
-      "source": "/skills/refero-design-repo",
-      "destination": "/en/plugins/integrations/skills/refero-design-repo/",
-      "permanent": true
-    },
-    {
-      "source": "/skills/agents-md-designing",
-      "destination": "/en/plugins/ui-design/skills/agents-md-designing/",
-      "permanent": true
-    },
-    {
-      "source": "/skills/checks-components-designing",
-      "destination": "/en/plugins/ui-design/skills/checks-components-designing/",
-      "permanent": true
-    },
-    {
-      "source": "/skills/components-designing",
-      "destination": "/en/plugins/ui-design/skills/components-designing/",
-      "permanent": true
-    },
-    {
-      "source": "/skills/contracts-designing",
-      "destination": "/en/plugins/ui-design/skills/contracts-designing/",
       "permanent": true
     },
     {
@@ -267,8 +213,13 @@
       "permanent": true
     },
     {
-      "source": "/skills/harness-designing",
-      "destination": "/en/plugins/ui-design/skills/harness-designing/",
+      "source": "/skills/decisions-consolidating",
+      "destination": "/en/plugins/session/skills/decisions-consolidating/",
+      "permanent": true
+    },
+    {
+      "source": "/skills/design-repository-port",
+      "destination": "/en/plugins/integrations/skills/design-repository-port/",
       "permanent": true
     },
     {
@@ -277,28 +228,23 @@
       "permanent": true
     },
     {
-      "source": "/skills/templates-designing",
-      "destination": "/en/plugins/ui-design/skills/templates-designing/",
-      "permanent": true
-    },
-    {
-      "source": "/skills/tokens-designing",
-      "destination": "/en/plugins/ui-design/skills/tokens-designing/",
-      "permanent": true
-    },
-    {
-      "source": "/skills/triage-designing",
-      "destination": "/en/plugins/ui-design/skills/triage-designing/",
-      "permanent": true
-    },
-    {
-      "source": "/skills/dev-servers",
-      "destination": "/en/plugins/dev-ex/skills/dev-servers/",
-      "permanent": true
-    },
-    {
       "source": "/skills/designing-diagrams",
       "destination": "/en/plugins/visual/skills/designing-diagrams/",
+      "permanent": true
+    },
+    {
+      "source": "/skills/designing-journey-flow",
+      "destination": "/en/plugins/ui-design/skills/designing-journey-flow/",
+      "permanent": true
+    },
+    {
+      "source": "/skills/designing-prototype",
+      "destination": "/en/plugins/ui-design/skills/designing-prototype/",
+      "permanent": true
+    },
+    {
+      "source": "/skills/designing-visual",
+      "destination": "/en/plugins/visual/skills/designing-visual/",
       "permanent": true
     },
     {
@@ -317,8 +263,8 @@
       "permanent": true
     },
     {
-      "source": "/skills/practices-emailing",
-      "destination": "/en/plugins/product-research/skills/practices-emailing/",
+      "source": "/skills/enforcement-opportunities-finding",
+      "destination": "/en/plugins/dev-ex/skills/enforcement-opportunities-finding/",
       "permanent": true
     },
     {
@@ -327,28 +273,8 @@
       "permanent": true
     },
     {
-      "source": "/skills/sentry-monitoring",
-      "destination": "/en/plugins/integrations/skills/sentry-monitoring/",
-      "permanent": true
-    },
-    {
       "source": "/skills/extract-components",
       "destination": "/en/plugins/engineering/skills/extract-components/",
-      "permanent": true
-    },
-    {
-      "source": "/skills/launchdarkly-flags",
-      "destination": "/en/plugins/integrations/skills/launchdarkly-flags/",
-      "permanent": true
-    },
-    {
-      "source": "/skills/feature-map",
-      "destination": "/en/plugins/dev-ex/skills/feature-map/",
-      "permanent": true
-    },
-    {
-      "source": "/skills/enforcement-opportunities-finding",
-      "destination": "/en/plugins/dev-ex/skills/enforcement-opportunities-finding/",
       "permanent": true
     },
     {
@@ -372,8 +298,13 @@
       "permanent": true
     },
     {
-      "source": "/skills/releases-releasing",
-      "destination": "/en/plugins/platform/skills/releases-releasing/",
+      "source": "/skills/generating-plg",
+      "destination": "/en/plugins/product-research/skills/generating-plg/",
+      "permanent": true
+    },
+    {
+      "source": "/skills/git-worktrees-using",
+      "destination": "/en/plugins/dev-ex/skills/git-worktrees-using/",
       "permanent": true
     },
     {
@@ -382,18 +313,33 @@
       "permanent": true
     },
     {
-      "source": "/skills/role-impersonating",
-      "destination": "/en/plugins/management/skills/role-impersonating/",
+      "source": "/skills/harness-designing",
+      "destination": "/en/plugins/ui-design/skills/harness-designing/",
       "permanent": true
     },
     {
-      "source": "/skills/init-product-context",
-      "destination": "/en/plugins/product-research/skills/init-product-context/",
+      "source": "/skills/hotfix",
+      "destination": "/en/plugins/release/skills/hotfix/",
       "permanent": true
     },
     {
-      "source": "/skills/walking-journey",
-      "destination": "/en/plugins/qa/skills/walking-journey/",
+      "source": "/skills/init-product",
+      "destination": "/en/plugins/product-research/skills/init-product/",
+      "permanent": true
+    },
+    {
+      "source": "/skills/intercom-support",
+      "destination": "/en/plugins/integrations/skills/intercom-support/",
+      "permanent": true
+    },
+    {
+      "source": "/skills/issue-tracker-creating",
+      "destination": "/en/plugins/product-research/skills/issue-tracker-creating/",
+      "permanent": true
+    },
+    {
+      "source": "/skills/launchdarkly-flags",
+      "destination": "/en/plugins/integrations/skills/launchdarkly-flags/",
       "permanent": true
     },
     {
@@ -402,88 +348,13 @@
       "permanent": true
     },
     {
-      "source": "/skills/main",
-      "destination": "/en/plugins/session/skills/main/",
+      "source": "/skills/library-skills-adopting",
+      "destination": "/en/plugins/dev-ex/skills/library-skills-adopting/",
       "permanent": true
     },
     {
-      "source": "/skills/merge-gating",
-      "destination": "/en/plugins/platform/skills/merge-gating/",
-      "permanent": true
-    },
-    {
-      "source": "/skills/monorepo-health-check",
-      "destination": "/en/plugins/dev-ex/skills/monorepo-health-check/",
-      "permanent": true
-    },
-    {
-      "source": "/skills/migration-schema-persisting",
-      "destination": "/en/plugins/platform/skills/migration-schema-persisting/",
-      "permanent": true
-    },
-    {
-      "source": "/skills/plan",
-      "destination": "/en/plugins/product-research/skills/plan/",
-      "permanent": true
-    },
-    {
-      "source": "/skills/generating-plg",
-      "destination": "/en/plugins/product-research/skills/generating-plg/",
-      "permanent": true
-    },
-    {
-      "source": "/skills/pr-hygiene-gating",
-      "destination": "/en/plugins/platform/skills/pr-hygiene-gating/",
-      "permanent": true
-    },
-    {
-      "source": "/skills/sweep-pre-launch",
-      "destination": "/en/plugins/qa/skills/sweep-pre-launch/",
-      "permanent": true
-    },
-    {
-      "source": "/skills/preferences-reading",
-      "destination": "/en/plugins/session/skills/preferences-reading/",
-      "permanent": true
-    },
-    {
-      "source": "/skills/checks-preflight",
-      "destination": "/en/plugins/platform/skills/checks-preflight/",
-      "permanent": true
-    },
-    {
-      "source": "/skills/progress-showing",
-      "destination": "/en/plugins/session/skills/progress-showing/",
-      "permanent": true
-    },
-    {
-      "source": "/skills/planning-prototype",
-      "destination": "/en/plugins/ui-design/skills/planning-prototype/",
-      "permanent": true
-    },
-    {
-      "source": "/skills/react-component-rules",
-      "destination": "/en/plugins/engineering/skills/react-component-rules/",
-      "permanent": true
-    },
-    {
-      "source": "/skills/rebuild-wiki",
-      "destination": "/en/plugins/documentation/skills/rebuild-wiki/",
-      "permanent": true
-    },
-    {
-      "source": "/skills/code-review-receiving",
-      "destination": "/en/plugins/dev-ex/skills/code-review-receiving/",
-      "permanent": true
-    },
-    {
-      "source": "/skills/resume-e2e-audit",
-      "destination": "/en/plugins/dev-ex/skills/resume-e2e-audit/",
-      "permanent": true
-    },
-    {
-      "source": "/skills/convention-auditing",
-      "destination": "/en/plugins/engineering/skills/convention-auditing/",
+      "source": "/skills/linear-tracker",
+      "destination": "/en/plugins/integrations/skills/linear-tracker/",
       "permanent": true
     },
     {
@@ -492,8 +363,148 @@
       "permanent": true
     },
     {
+      "source": "/skills/merge-gating",
+      "destination": "/en/plugins/platform/skills/merge-gating/",
+      "permanent": true
+    },
+    {
+      "source": "/skills/migration-schema-persisting",
+      "destination": "/en/plugins/platform/skills/migration-schema-persisting/",
+      "permanent": true
+    },
+    {
+      "source": "/skills/mobbin-design-repo",
+      "destination": "/en/plugins/integrations/skills/mobbin-design-repo/",
+      "permanent": true
+    },
+    {
+      "source": "/skills/model-designing",
+      "destination": "/en/plugins/visual/skills/model-designing/",
+      "permanent": true
+    },
+    {
+      "source": "/skills/next-optimizing",
+      "destination": "/en/plugins/session/skills/next-optimizing/",
+      "permanent": true
+    },
+    {
+      "source": "/skills/opendesign-artifact",
+      "destination": "/en/plugins/integrations/skills/opendesign-artifact/",
+      "permanent": true
+    },
+    {
+      "source": "/skills/os-neo-browser",
+      "destination": "/en/plugins/integrations/skills/os-neo-browser/",
+      "permanent": true
+    },
+    {
+      "source": "/skills/plan-braining",
+      "destination": "/en/plugins/product-research/skills/plan-braining/",
+      "permanent": true
+    },
+    {
+      "source": "/skills/plan-my-cycle",
+      "destination": "/en/plugins/product-research/skills/plan-my-cycle/",
+      "permanent": true
+    },
+    {
+      "source": "/skills/planning-prototype",
+      "destination": "/en/plugins/ui-design/skills/planning-prototype/",
+      "permanent": true
+    },
+    {
+      "source": "/skills/posthog-analytics",
+      "destination": "/en/plugins/integrations/skills/posthog-analytics/",
+      "permanent": true
+    },
+    {
+      "source": "/skills/pr-hygiene-gating",
+      "destination": "/en/plugins/platform/skills/pr-hygiene-gating/",
+      "permanent": true
+    },
+    {
+      "source": "/skills/practices-emailing",
+      "destination": "/en/plugins/product-research/skills/practices-emailing/",
+      "permanent": true
+    },
+    {
+      "source": "/skills/preferences-reading",
+      "destination": "/en/plugins/session/skills/preferences-reading/",
+      "permanent": true
+    },
+    {
+      "source": "/skills/principles-coding",
+      "destination": "/en/plugins/engineering/skills/principles-coding/",
+      "permanent": true
+    },
+    {
+      "source": "/skills/progress-showing",
+      "destination": "/en/plugins/session/skills/progress-showing/",
+      "permanent": true
+    },
+    {
+      "source": "/skills/promote",
+      "destination": "/en/plugins/release/skills/promote/",
+      "permanent": true
+    },
+    {
+      "source": "/skills/prompt-auditing",
+      "destination": "/en/plugins/dev-ex/skills/prompt-auditing/",
+      "permanent": true
+    },
+    {
+      "source": "/skills/questionnaire-sending",
+      "destination": "/en/plugins/dev-ex/skills/questionnaire-sending/",
+      "permanent": true
+    },
+    {
+      "source": "/skills/react-component-rules",
+      "destination": "/en/plugins/engineering/skills/react-component-rules/",
+      "permanent": true
+    },
+    {
+      "source": "/skills/refero-design-repo",
+      "destination": "/en/plugins/integrations/skills/refero-design-repo/",
+      "permanent": true
+    },
+    {
+      "source": "/skills/refresh-site-ui",
+      "destination": "/en/plugins/product-research/skills/refresh-site-ui/",
+      "permanent": true
+    },
+    {
+      "source": "/skills/releases-releasing",
+      "destination": "/en/plugins/platform/skills/releases-releasing/",
+      "permanent": true
+    },
+    {
+      "source": "/skills/retarget-branch",
+      "destination": "/en/plugins/release/skills/retarget-branch/",
+      "permanent": true
+    },
+    {
       "source": "/skills/reviewing",
       "destination": "/en/plugins/product-research/skills/reviewing/",
+      "permanent": true
+    },
+    {
+      "source": "/skills/reviewing-critique-ui",
+      "destination": "/en/plugins/ui-design/skills/reviewing-critique-ui/",
+      "permanent": true
+    },
+    {
+      "source": "/skills/reviewing-critique-visual",
+      "destination": "/en/plugins/visual/skills/reviewing-critique-visual/",
+      "permanent": true
+    },
+    {
+      "source": "/skills/role-impersonating",
+      "destination": "/en/plugins/management/skills/role-impersonating/",
+      "permanent": true
+    },
+    {
+      "source": "/skills/roots-composing",
+      "destination": "/en/plugins/management/skills/roots-composing/",
       "permanent": true
     },
     {
@@ -507,23 +518,13 @@
       "permanent": true
     },
     {
-      "source": "/skills/scaffold-exercises",
-      "destination": "/en/plugins/dev-ex/skills/scaffold-exercises/",
-      "permanent": true
-    },
-    {
-      "source": "/skills/security-pre-launch-sweep",
-      "destination": "/en/plugins/security/skills/security-pre-launch-sweep/",
-      "permanent": true
-    },
-    {
       "source": "/skills/security-rules",
       "destination": "/en/plugins/engineering/skills/security-rules/",
       "permanent": true
     },
     {
-      "source": "/skills/sign-off-securing",
-      "destination": "/en/plugins/security/skills/sign-off-securing/",
+      "source": "/skills/sentry-monitoring",
+      "destination": "/en/plugins/integrations/skills/sentry-monitoring/",
       "permanent": true
     },
     {
@@ -532,8 +533,8 @@
       "permanent": true
     },
     {
-      "source": "/skills/prompt-auditing",
-      "destination": "/en/plugins/dev-ex/skills/prompt-auditing/",
+      "source": "/skills/ship",
+      "destination": "/en/plugins/release/skills/ship/",
       "permanent": true
     },
     {
@@ -542,8 +543,23 @@
       "permanent": true
     },
     {
-      "source": "/skills/refresh-site-ui",
-      "destination": "/en/plugins/product-research/skills/refresh-site-ui/",
+      "source": "/skills/sign-off-securing",
+      "destination": "/en/plugins/security/skills/sign-off-securing/",
+      "permanent": true
+    },
+    {
+      "source": "/skills/skills-organization-adding",
+      "destination": "/en/plugins/dev-ex/skills/skills-organization-adding/",
+      "permanent": true
+    },
+    {
+      "source": "/skills/skills-writing",
+      "destination": "/en/plugins/dev-ex/skills/skills-writing/",
+      "permanent": true
+    },
+    {
+      "source": "/skills/slack-chatting",
+      "destination": "/en/plugins/integrations/skills/slack-chatting/",
       "permanent": true
     },
     {
@@ -557,6 +573,16 @@
       "permanent": true
     },
     {
+      "source": "/skills/spec-canvas",
+      "destination": "/en/plugins/ui-design/skills/spec-canvas/",
+      "permanent": true
+    },
+    {
+      "source": "/skills/spec-driven-coding",
+      "destination": "/en/plugins/engineering/skills/spec-driven-coding/",
+      "permanent": true
+    },
+    {
       "source": "/skills/sst-stage-operating",
       "destination": "/en/plugins/platform/skills/sst-stage-operating/",
       "permanent": true
@@ -567,18 +593,8 @@
       "permanent": true
     },
     {
-      "source": "/skills/intercom-support",
-      "destination": "/en/plugins/integrations/skills/intercom-support/",
-      "permanent": true
-    },
-    {
       "source": "/skills/support-inbox-port",
       "destination": "/en/plugins/integrations/skills/support-inbox-port/",
-      "permanent": true
-    },
-    {
-      "source": "/skills/airtable-tables",
-      "destination": "/en/plugins/integrations/skills/airtable-tables/",
       "permanent": true
     },
     {
@@ -587,28 +603,63 @@
       "permanent": true
     },
     {
+      "source": "/skills/template-building-ui",
+      "destination": "/en/plugins/ui-design/skills/template-building-ui/",
+      "permanent": true
+    },
+    {
+      "source": "/skills/templates-designing",
+      "destination": "/en/plugins/ui-design/skills/templates-designing/",
+      "permanent": true
+    },
+    {
       "source": "/skills/test-architecture-rules",
       "destination": "/en/plugins/qa/skills/test-architecture-rules/",
       "permanent": true
     },
     {
-      "source": "/skills/auditing-test-suite",
-      "destination": "/en/plugins/qa/skills/auditing-test-suite/",
+      "source": "/skills/text-cutting",
+      "destination": "/en/plugins/dev-ex/skills/text-cutting/",
       "permanent": true
     },
     {
-      "source": "/skills/questionnaire-sending",
-      "destination": "/en/plugins/dev-ex/skills/questionnaire-sending/",
-      "permanent": true
-    },
-    {
-      "source": "/skills/linear-tracker",
-      "destination": "/en/plugins/integrations/skills/linear-tracker/",
+      "source": "/skills/tokens-designing",
+      "destination": "/en/plugins/ui-design/skills/tokens-designing/",
       "permanent": true
     },
     {
       "source": "/skills/tracker-port",
       "destination": "/en/plugins/integrations/skills/tracker-port/",
+      "permanent": true
+    },
+    {
+      "source": "/skills/triage-dependabot",
+      "destination": "/en/plugins/triage/skills/triage-dependabot/",
+      "permanent": true
+    },
+    {
+      "source": "/skills/triage-designing",
+      "destination": "/en/plugins/ui-design/skills/triage-designing/",
+      "permanent": true
+    },
+    {
+      "source": "/skills/triage-inbox",
+      "destination": "/en/plugins/triage/skills/triage-inbox/",
+      "permanent": true
+    },
+    {
+      "source": "/skills/triage-pr-comments",
+      "destination": "/en/plugins/triage/skills/triage-pr-comments/",
+      "permanent": true
+    },
+    {
+      "source": "/skills/triage-sentry-nonprod",
+      "destination": "/en/plugins/triage/skills/triage-sentry-nonprod/",
+      "permanent": true
+    },
+    {
+      "source": "/skills/triage-sentry-prod",
+      "destination": "/en/plugins/triage/skills/triage-sentry-prod/",
       "permanent": true
     },
     {
@@ -627,11 +678,6 @@
       "permanent": true
     },
     {
-      "source": "/skills/reviewing-critique-ui",
-      "destination": "/en/plugins/ui-design/skills/reviewing-critique-ui/",
-      "permanent": true
-    },
-    {
       "source": "/skills/ui-design",
       "destination": "/en/plugins/ui-design/skills/ui-design/",
       "permanent": true
@@ -642,123 +688,13 @@
       "permanent": true
     },
     {
-      "source": "/skills/designing-prototype",
-      "destination": "/en/plugins/ui-design/skills/designing-prototype/",
-      "permanent": true
-    },
-    {
-      "source": "/skills/use-case-add-content",
-      "destination": "/en/plugins/delivery/skills/use-case-add-content/",
-      "permanent": true
-    },
-    {
-      "source": "/skills/use-case-bugfix",
-      "destination": "/en/plugins/delivery/skills/use-case-bugfix/",
-      "permanent": true
-    },
-    {
-      "source": "/skills/use-case-create-feature",
-      "destination": "/en/plugins/delivery/skills/use-case-create-feature/",
-      "permanent": true
-    },
-    {
-      "source": "/skills/use-case-designer-quality-review",
-      "destination": "/en/plugins/delivery/skills/use-case-designer-quality-review/",
-      "permanent": true
-    },
-    {
-      "source": "/skills/use-case-docs-consistency-audit",
-      "destination": "/en/plugins/documentation/skills/use-case-docs-consistency-audit/",
-      "permanent": true
-    },
-    {
-      "source": "/skills/use-case-idea-to-prd",
-      "destination": "/en/plugins/product-research/skills/use-case-idea-to-prd/",
-      "permanent": true
-    },
-    {
-      "source": "/skills/use-case-nonprod-error-triage",
-      "destination": "/en/plugins/triage/skills/use-case-nonprod-error-triage/",
-      "permanent": true
-    },
-    {
-      "source": "/skills/use-case-plan-my-cycle",
-      "destination": "/en/plugins/product-research/skills/use-case-plan-my-cycle/",
-      "permanent": true
-    },
-    {
       "source": "/skills/use-case-prd-to-tracker-work",
       "destination": "/en/plugins/product-research/skills/use-case-prd-to-tracker-work/",
       "permanent": true
     },
     {
-      "source": "/skills/use-case-prod-error-resolution",
-      "destination": "/en/plugins/triage/skills/use-case-prod-error-resolution/",
-      "permanent": true
-    },
-    {
-      "source": "/skills/use-case-prod-error-triage",
-      "destination": "/en/plugins/triage/skills/use-case-prod-error-triage/",
-      "permanent": true
-    },
-    {
-      "source": "/skills/use-case-product-flow-coordination",
-      "destination": "/en/plugins/product-research/skills/use-case-product-flow-coordination/",
-      "permanent": true
-    },
-    {
-      "source": "/skills/use-case-refactor",
-      "destination": "/en/plugins/delivery/skills/use-case-refactor/",
-      "permanent": true
-    },
-    {
-      "source": "/skills/use-case-refresh-ui",
-      "destination": "/en/plugins/delivery/skills/use-case-refresh-ui/",
-      "permanent": true
-    },
-    {
-      "source": "/skills/use-case-review-only",
-      "destination": "/en/plugins/delivery/skills/use-case-review-only/",
-      "permanent": true
-    },
-    {
-      "source": "/skills/use-case-triage-dependabot",
-      "destination": "/en/plugins/triage/skills/use-case-triage-dependabot/",
-      "permanent": true
-    },
-    {
-      "source": "/skills/use-case-triage-inbox",
-      "destination": "/en/plugins/triage/skills/use-case-triage-inbox/",
-      "permanent": true
-    },
-    {
-      "source": "/skills/use-case-triage-pr-comments",
-      "destination": "/en/plugins/triage/skills/use-case-triage-pr-comments/",
-      "permanent": true
-    },
-    {
-      "source": "/skills/use-case-umbrella-pr-ship",
-      "destination": "/en/plugins/delivery/skills/use-case-umbrella-pr-ship/",
-      "permanent": true
-    },
-    {
-      "source": "/skills/use-case-write-docs",
-      "destination": "/en/plugins/documentation/skills/use-case-write-docs/",
-      "permanent": true
-    },
-    {
       "source": "/skills/use-case-write-support-articles",
       "destination": "/en/plugins/documentation/skills/use-case-write-support-articles/",
-      "permanent": true
-    },
-    {
-      "source": "/skills/designing-journey-flow",
-      "destination": "/en/plugins/ui-design/skills/designing-journey-flow/",
-      "permanent": true
-    },
-    {
-      "source": "/skills/git-worktrees-using",
-      "destination": "/en/plugins/dev-ex/skills/git-worktrees-using/",
       "permanent": true
     },
     {
@@ -772,18 +708,8 @@
       "permanent": true
     },
     {
-      "source": "/skills/reviewing-critique-visual",
-      "destination": "/en/plugins/visual/skills/reviewing-critique-visual/",
-      "permanent": true
-    },
-    {
-      "source": "/skills/designing-visual",
-      "destination": "/en/plugins/visual/skills/designing-visual/",
-      "permanent": true
-    },
-    {
-      "source": "/skills/adapters-vocabulary",
-      "destination": "/en/plugins/integrations/skills/adapters-vocabulary/",
+      "source": "/skills/verification-bug-fixing",
+      "destination": "/en/plugins/qa/skills/verification-bug-fixing/",
       "permanent": true
     },
     {
@@ -792,13 +718,13 @@
       "permanent": true
     },
     {
-      "source": "/skills/web-design-rules",
-      "destination": "/en/plugins/visual/skills/web-design-rules/",
+      "source": "/skills/walking-journey",
+      "destination": "/en/plugins/qa/skills/walking-journey/",
       "permanent": true
     },
     {
-      "source": "/skills/next-optimizing",
-      "destination": "/en/plugins/session/skills/next-optimizing/",
+      "source": "/skills/web-design-rules",
+      "destination": "/en/plugins/visual/skills/web-design-rules/",
       "permanent": true
     },
     {
@@ -807,18 +733,8 @@
       "permanent": true
     },
     {
-      "source": "/skills/wizard",
-      "destination": "/en/plugins/dev-ex/skills/wizard/",
-      "permanent": true
-    },
-    {
       "source": "/skills/write-team-messages",
       "destination": "/en/plugins/documentation/skills/write-team-messages/",
-      "permanent": true
-    },
-    {
-      "source": "/skills/skills-writing",
-      "destination": "/en/plugins/dev-ex/skills/skills-writing/",
       "permanent": true
     },
     {
@@ -864,16 +780,6 @@
     {
       "source": "/it/plugins/ports",
       "destination": "/it/plugins/integrations/",
-      "permanent": true
-    },
-    {
-      "source": "/en/plugins/application",
-      "destination": "/en/plugins/delivery/",
-      "permanent": true
-    },
-    {
-      "source": "/it/plugins/application",
-      "destination": "/it/plugins/delivery/",
       "permanent": true
     },
     {
@@ -1007,16 +913,6 @@
       "permanent": true
     },
     {
-      "source": "/en/plugins/souls",
-      "destination": "/en/plugins/management/",
-      "permanent": true
-    },
-    {
-      "source": "/it/plugins/souls",
-      "destination": "/it/plugins/management/",
-      "permanent": true
-    },
-    {
       "source": "/en/plugins/ui-design",
       "destination": "/en/plugins/ui-design/",
       "permanent": true
@@ -1033,56 +929,6 @@
     },
     {
       "source": "/it/plugins/product-research",
-      "destination": "/it/plugins/product-research/",
-      "permanent": true
-    },
-    {
-      "source": "/en/plugins/admin",
-      "destination": "/en/plugins/release/",
-      "permanent": true
-    },
-    {
-      "source": "/it/plugins/admin",
-      "destination": "/it/plugins/release/",
-      "permanent": true
-    },
-    {
-      "source": "/en/plugins/ports",
-      "destination": "/en/plugins/integrations/",
-      "permanent": true
-    },
-    {
-      "source": "/it/plugins/ports",
-      "destination": "/it/plugins/integrations/",
-      "permanent": true
-    },
-    {
-      "source": "/en/plugins/adapters",
-      "destination": "/en/plugins/integrations/",
-      "permanent": true
-    },
-    {
-      "source": "/it/plugins/adapters",
-      "destination": "/it/plugins/integrations/",
-      "permanent": true
-    },
-    {
-      "source": "/en/plugins/common",
-      "destination": "/en/plugins/session/",
-      "permanent": true
-    },
-    {
-      "source": "/it/plugins/common",
-      "destination": "/it/plugins/session/",
-      "permanent": true
-    },
-    {
-      "source": "/en/plugins/product",
-      "destination": "/en/plugins/product-research/",
-      "permanent": true
-    },
-    {
-      "source": "/it/plugins/product",
       "destination": "/it/plugins/product-research/",
       "permanent": true
     }
