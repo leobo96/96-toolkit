@@ -22,7 +22,7 @@
     {
       "name": "release",
       "source": "./plugins/release",
-      "description": "Release commands for the plugin owner: ship, promote, backport, hotfix and retarget a branch. User-invoked only (disable-model-invocation: true); each aliases the platform skill that holds the rules.",
+      "description": "Release skills and workflows: ship, promote, backport, hotfix and retarget a branch.",
       "version": "1.0.0",
       "displayName": "96 Release"
     },
@@ -43,7 +43,7 @@
     {
       "name": "dev-ex",
       "source": "./plugins/dev-ex",
-      "description": "DevEx skill packet: codebase health (monorepo, declutter), enforcement discovery, skills-organization-adding, command-skill-aliasing. (Library \u2014 no agent.)",
+      "description": "DevEx skill packet: codebase health (monorepo, declutter), enforcement discovery, skills-organization-adding, command-skill-aliasing. (Library — no agent.)",
       "version": "1.0.0",
       "displayName": "96 DevEx"
     },
@@ -71,7 +71,7 @@
     {
       "name": "ui-design",
       "source": "./plugins/ui-design",
-      "description": "Repo UI design skills: reusable UI/UX and design-system capabilities for building and reviewing designs \u2014 canvas specs, UI motion, prototypes, user journeys, UX rules, copy rules, design-system tokens, components, templates, contracts, rules, decision map, AGENTS.md, harness, CMP checks, triage.",
+      "description": "Repo UI design skills: reusable UI/UX and design-system capabilities for building and reviewing designs — canvas specs, UI motion, prototypes, user journeys, UX rules, copy rules, design-system tokens, components, templates, contracts, rules, decision map, AGENTS.md, harness, CMP checks, triage.",
       "version": "1.0.0",
       "displayName": "96 UI Design"
     },
@@ -99,9 +99,16 @@
     {
       "name": "souls",
       "source": "./plugins/souls",
-      "description": "Agent souls and personas \u2014 thin composition layers that load skill catalogues from domain plugins.",
+      "description": "Agent souls and personas — thin composition layers that load skill catalogues from domain plugins.",
       "version": "1.0.0",
       "displayName": "96 Souls"
+    },
+    {
+      "name": "admin",
+      "source": "./plugins/admin",
+      "description": "Every command a person can type: thin entries that load the owning skill in its plugin and run its use-case workflow. No skills of its own.",
+      "version": "1.0.0",
+      "displayName": "96 Admin"
     }
   ]
 }

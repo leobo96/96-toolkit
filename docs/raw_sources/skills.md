@@ -215,34 +215,34 @@ All use-case skills are named `use-case-*` and live in `plugins/application/skil
 | `use-case-redesign-brief` | product-research | application | ux-researcher |
 | `use-case-product-flow-coordination` | product-research | application | Product flow coordination |
 
-Every command is verb-first and dispatches the workflow of the same name in its plugin.
+Every command is verb-first, lives in the `admin` plugin and runs the workflow of the same name in the owning plugin.
 
 | Command | Workflow |
 |---|---|
-| `/dev-ex:add-rule` | `use-case-add-rule` |
-| `/dev-ex:add-skills` | `use-case-add-skills` |
-| `/dev-ex:adopt-skills-library` | `use-case-adopt-skills-library` |
-| `/dev-ex:audit-prompts` | `use-case-audit-prompts` |
-| `/dev-ex:find-enforcement-opportunities` | `use-case-find-enforcement-opportunities` |
-| `/documentation:curate-wiki` | `use-case-curate-wiki` |
-| `/engineering:extract-components` | `use-case-extract-components` |
-| `/product-research:create-tracker-issue` | `use-case-create-tracker-issue` |
-| `/product-research:init-product` | `use-case-init-product` |
-| `/product-research:plan` | `use-case-plan` |
-| `/product-research:plan-my-cycle` | `use-case-plan-my-cycle` |
-| `/release:backport` | `use-case-backport` |
-| `/release:hotfix` | `use-case-hotfix` |
-| `/release:promote` | `use-case-promote` |
-| `/release:retarget-branch` | `use-case-retarget-branch` |
-| `/release:ship` | `use-case-ship` |
-| `/session:ask-questions` | `use-case-ask-questions` |
-| `/session:whats-next` | `use-case-whats-next` |
-| `/triage:triage-dependabot` | `use-case-triage-dependabot` |
-| `/triage:triage-inbox` | `use-case-triage-inbox` |
-| `/triage:triage-pr-comments` | `use-case-triage-pr-comments` |
-| `/triage:triage-sentry-nonprod` | `use-case-triage-sentry-nonprod` |
-| `/triage:triage-sentry-prod` | `use-case-triage-sentry-prod` |
-| `/visual:init-design` | `use-case-init-design` |
+| `/admin:add-rule` | `use-case-add-rule` |
+| `/admin:add-skills` | `use-case-add-skills` |
+| `/admin:adopt-skills-library` | `use-case-adopt-skills-library` |
+| `/admin:audit-prompts` | `use-case-audit-prompts` |
+| `/admin:find-enforcement-opportunities` | `use-case-find-enforcement-opportunities` |
+| `/admin:curate-wiki` | `use-case-curate-wiki` |
+| `/admin:extract-components` | `use-case-extract-components` |
+| `/admin:create-tracker-issue` | `use-case-create-tracker-issue` |
+| `/admin:init-product` | `use-case-init-product` |
+| `/admin:plan` | `use-case-plan` |
+| `/admin:plan-my-cycle` | `use-case-plan-my-cycle` |
+| `/admin:backport` | `use-case-backport` |
+| `/admin:hotfix` | `use-case-hotfix` |
+| `/admin:promote` | `use-case-promote` |
+| `/admin:retarget-branch` | `use-case-retarget-branch` |
+| `/admin:ship` | `use-case-ship` |
+| `/admin:ask-questions` | `use-case-ask-questions` |
+| `/admin:whats-next` | `use-case-whats-next` |
+| `/admin:triage-dependabot` | `use-case-triage-dependabot` |
+| `/admin:triage-inbox` | `use-case-triage-inbox` |
+| `/admin:triage-pr-comments` | `use-case-triage-pr-comments` |
+| `/admin:triage-sentry-nonprod` | `use-case-triage-sentry-nonprod` |
+| `/admin:triage-sentry-prod` | `use-case-triage-sentry-prod` |
+| `/admin:init-design` | `use-case-init-design` |
 
 ## Skill notes
 

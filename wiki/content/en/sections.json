@@ -68,6 +68,7 @@
       "id": "foundations",
       "title": "Foundations",
       "plugins": [
+        "admin",
         "management",
         "session",
         "integrations",
