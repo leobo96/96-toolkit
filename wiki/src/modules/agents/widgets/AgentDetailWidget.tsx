@@ -1,4 +1,4 @@
-import { DocsPageLayout } from '@leobo96/design-system/src/components/DocsPageLayout/DocsPageLayout'
+import { DocsPageLayout } from '@leobo96/design-system/src/layout/DocsPageLayout/DocsPageLayout'
 import { Typography } from '@leobo96/design-system/src/components/Typography'
 import { basePath } from '../../_shared/data/data'
 import { t, type Lang } from '../../_shared/lib/i18n'
@@ -44,7 +44,7 @@ export function AgentDetailWidget({ lang, agent, soulHtml, plugin, s }: { lang: 
       </section>
       <section className="flex flex-col gap-12">
         <Typography preset="sectionHeading" as="h2" id="contract">{s.reportsTo}</Typography>
-        <dl className="grid grid-cols-halves gap-x-16 gap-y-8 font-mono text-14">
+        <dl className="grid grid-cols-halves gap-x-16 gap-y-8 font-mono text-regular">
           <dt><Typography preset="controlLabel" as="span">{s.reportsTo}</Typography></dt>
           <dd>{reports}</dd>
           <dt><Typography preset="controlLabel" as="span">{s.canSpawn}</Typography></dt>

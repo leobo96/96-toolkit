@@ -1,4 +1,4 @@
-import { DocsPageLayout } from '@leobo96/design-system/src/components/DocsPageLayout/DocsPageLayout'
+import { DocsPageLayout } from '@leobo96/design-system/src/layout/DocsPageLayout/DocsPageLayout'
 import { FallbackNote } from '@leobo96/design-system/src/components/FallbackNote'
 import { basePath } from '../../_shared/data/data';
 import { headingsOf, localize } from '../../_shared/lib/headings';

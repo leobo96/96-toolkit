@@ -227,7 +227,7 @@ for (const [q, expected] of samples) {
   const sidebarLabels = (html) => {
     const at = html.indexOf('aria-label="Sections"')
     const nav = at < 0 ? '' : html.slice(at).split('</nav>')[0]
-    return [...nav.matchAll(/<summary[^>]*>([^<]*)<\/summary>/g)].map((m) => m[1].trim()).filter((x) => CORE.includes(x))
+    return [...nav.matchAll(/<summary[^>]*>([\s\S]*?)<\/summary>/g)].map((m) => m[1].replace(/<[^>]*>/g, '').trim()).filter((x) => CORE.includes(x))
   }
   const badOrder = []
   for (const p of data.plugins) {
@@ -243,7 +243,7 @@ for (const [q, expected] of samples) {
     const html = read(`en/plugins/${sk.plugin}/skills/${sk.name}`)
     const how = html.includes('id="how-to-invoke"')
     const ident = html.includes('id="identifier"')
-    if (!html.includes('uppercase tracking-80') || how === ident || how !== (sk.type === 'how-to')) badSkill.push(sk.name)
+    if (!/rounded-2 border border-border-subtle px-8 py-2[^"]*"><span[^>]*>(How-to guide|Reference|Concept)</.test(html) || how === ident || how !== (sk.type === 'how-to')) badSkill.push(sk.name)
     if (sk.type === 'reference' && html.includes('claude plugin install')) refInstall.push(sk.name)
   }
   check('skill pages: a type chip and exactly one of how-to-invoke / identifier', badSkill.length === 0, badSkill.slice(0, 5).join(', '))
@@ -356,6 +356,17 @@ for (const [q, expected] of samples) {
     .join('')
   const missing = ['.phone\\:flex', '.phone\\:hidden', '.h-header'].filter((c) => !css.includes(c))
   check('library component classes are in the built CSS', missing.length === 0, missing.join(', '))
+  // A theme without its base layer renders white with bulleted lists, and a
+  // library class with no CSS renders unstyled: neither shows up in src.
+  check('theme base layer is in the built CSS', /body\{[^}]*background:var\(--color-surface-page\)/.test(css) && /ul,ol\{[^}]*list-style:none/.test(css))
+  const defined = new Set([...css.matchAll(/\.((?:\\.|[\w-])+)/g)].map((m) => m[1].replace(/\\/g, '')))
+  const markers = new Set(['group', 'check', 'rounded'])
+  const rendered = new Set()
+  for (const f of files.filter((x) => x.endsWith('.html')))
+    for (const m of readFileSync(f, 'utf8').matchAll(/ class="([^"]*)"/g))
+      for (const c of m[1].split(/\s+/)) if (c) rendered.add(c.replace(/&amp;/g, '&').replace(/&gt;/g, '>'))
+  const unstyled = [...rendered].filter((c) => !defined.has(c) && !markers.has(c)).sort()
+  check('every class in the built pages has CSS', unstyled.length === 0, unstyled.slice(0, 10).join(' '))
 }
 
 console.log(failures ? `\n${failures} FAILURE(S)` : '\nall checks passed')

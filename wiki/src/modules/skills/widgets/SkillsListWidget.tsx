@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { DocsPageLayout } from '@leobo96/design-system/src/components/DocsPageLayout/DocsPageLayout'
+import { DocsPageLayout } from '@leobo96/design-system/src/layout/DocsPageLayout/DocsPageLayout'
 import { GroupedLinkList } from '@leobo96/design-system/src/components/GroupedLinkList'
 import { basePath } from '../../_shared/data/data'
 import { Typography } from '@leobo96/design-system/src/components/Typography'
@@ -40,7 +40,7 @@ export function SkillsListWidget({ lang, entries, plugins, counts }: { lang: Lan
           value={q}
           onChange={(e: any) => setQ(e.target.value)}
           placeholder={s.searchSkills}
-          className="min-h-44 w-full max-w-measure rounded-2 border border-border-subtle bg-surface-page px-12 font-mono text-16 text-text-primary"
+          className="min-h-44 w-full max-w-measure rounded-2 border border-border-subtle bg-surface-page px-12 font-mono text-body text-text-primary"
         />
       </label>
       <Typography preset="controlLabel" as="p" aria-live="polite">
@@ -58,9 +58,9 @@ export function SkillsListWidget({ lang, entries, plugins, counts }: { lang: Lan
               label: sk.name,
               description: sk.description,
               meta: sk.plugin,
-              titleClassName: "font-mono text-14 break-words phone:w-sidebar",
+              titleClassName: "font-mono text-regular break-words phone:w-sidebar",
               descriptionClassName: "text-text-secondary",
-              metaClassName: "font-mono text-13 text-text-secondary",
+              metaClassName: "font-mono text-small text-text-secondary",
             }))
         }))}
       />
