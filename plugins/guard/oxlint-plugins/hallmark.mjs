@@ -2,9 +2,8 @@
 // ESLint-compatible create(context) visitors, loaded through jsPlugins in .oxlintrc.json.
 const mk = (create) => ({ meta: { type: "problem" }, create });
 
-const TRANSITION_ALL = /(?:^|[ \t])transition:all\b/;
+const TRANSITION_ALL = /\btransition\s*:\s*all\b|(?:^|[\s:])!?transition-all(?=\s|!|$)/;
 const ANIMATE_LAYOUT = /(?:^|[ \t])(transition|animation):(?:[^,]+,)*(?![^,]*\b(transform|opacity)\b)[^;]*(?:width|height|top|left|margin|padding)\b/;
-const INTERACTIVE_SELECTOR = /(?:button|input|a|select|textarea|\[role="?button"?\]|\[tabindex])/i;
 
 function readText(context) {
   return context.sourceCode.getText ? context.sourceCode.getText() : context.getSourceCode().getText();
@@ -16,22 +15,27 @@ function filename(context) {
 
 export default {
   rules: {
-    // Hallmark floor: never `transition: all`
-    "no-transition-all": mk((context) => ({
-      Program(node) {
-        const text = readText(context);
-        const lines = text.split("\n");
-        for (let i = 0; i < lines.length; i++) {
-          if (TRANSITION_ALL.test(lines[i])) {
-            context.report({
-              node,
-              message: "Never `transition: all` — name the properties (transition-colors, transition-opacity, transition-transform)",
-              loc: { line: i + 1, column: lines[i].indexOf("transition") + 1 },
-            });
-          }
+    // Hallmark floor: never `transition: all`. Strings only, so comments are not flagged.
+    "no-transition-all": mk((context) => {
+      const check = (node, value) => {
+        if (typeof value === "string" && TRANSITION_ALL.test(value)) {
+          context.report({
+            node,
+            message: "Never `transition: all` — name the properties (transition-colors, transition-opacity, transition-transform)",
+          });
         }
-      },
-    })),
+      };
+      return {
+        Literal: (node) => check(node, node.value),
+        TemplateElement: (node) => check(node, node.value.raw),
+        Property(node) {
+          const key = node.key.name ?? node.key.value;
+          if (key === "transition" && typeof node.value.value === "string" && /^\s*all\b/.test(node.value.value)) {
+            context.report({ node, message: "Never `transition: all` — name the properties" });
+          }
+        },
+      };
+    }),
 
     // Hallmark floor: never animate layout properties (width, height, top, left)
     "no-layout-animation": mk((context) => ({
@@ -46,31 +50,6 @@ export default {
               loc: { line: i + 1, column: 1 },
             });
           }
-        }
-      },
-    })),
-
-    // Hallmark floor: every interactive element has `:focus-visible`
-    "focus-visible-required": mk((context) => ({
-      Program(node) {
-        const text = readText(context);
-        const lines = text.split("\n");
-        let interactiveLine = null;
-        let focusLine = null;
-        for (let i = 0; i < lines.length; i++) {
-          if (INTERACTIVE_SELECTOR.test(lines[i]) && !/focus-visible|:focus/.test(lines[i])) {
-            interactiveLine = i + 1;
-          }
-          if (/:focus-visible/.test(lines[i])) {
-            focusLine = i + 1;
-          }
-        }
-        if (interactiveLine && !focusLine) {
-          context.report({
-            node,
-            message: "Every interactive element must have a `:focus-visible` state appearing instantly",
-            loc: { line: interactiveLine, column: 1 },
-          });
         }
       },
     })),

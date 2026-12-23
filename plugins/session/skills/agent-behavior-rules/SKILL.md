@@ -78,7 +78,7 @@ Request conduct (proactivity, stated requirements, decisions, ambiguity, defects
 - **Ponytail-derived rules:** DietrichGebert/ponytail `ponytail-audit` iron laws — `references/ponytail-derived-rules.md`.
 - **Security-audit-skill-derived rules:** cloudflare/security-audit-skill iron laws — `references/security-audit-skill-derived-rules.md`.
 - **Hallmark-derived rules:** Nutlope/hallmark UI floor — `references/hallmark-derived-rules.md`.
-  - **Tool:** Hallmark's lint rules are ported as oxlint plugins at `plugins/guard/oxlint-plugins/hallmark.mjs` (rules: `no-transition-all`, `no-layout-animation`, `focus-visible-required`, `no-invented-metrics`, `no-eyebrow`, `hero-above-fold`), registered in `plugins/guard/oxlint-plugins/index.mjs`. Reference as `guard/<rule>` in `.oxlintrc.json`.
+  - **Tool:** Hallmark's lint rules are ported as oxlint plugins at `plugins/guard/oxlint-plugins/hallmark.mjs` (rules: `no-transition-all`, `no-layout-animation`, `no-invented-metrics`, `no-eyebrow`, `hero-above-fold`), registered in `plugins/guard/oxlint-plugins/index.mjs`. Reference as `plannix/<rule>` in `.oxlintrc.json`.
 - **i-have-adhd-derived rules:** ayghri/i-have-adhd output shaping — `references/i-have-adhd-derived-rules.md`.
 - **Taste-skill-derived rules:** Leonxlnx/taste-skill frontend design — `references/taste-skill-derived-rules.md`.
 - **Marketingskills-derived rules:** coreyhaines31/marketingskills experimentation — `references/marketingskills-derived-rules.md`.
