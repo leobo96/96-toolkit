@@ -20,6 +20,8 @@ capabilities:
       type: string
       description: The variant the person picked, or the changes they asked for
   preconditions:
+    - skill: design-repository
+      reason: No design before Mobbin and Refero references
     - skill: designing-prototype
       reason: Defines the prototype document shape
     - skill: spec-canvas
@@ -42,6 +44,8 @@ capabilities:
 ---
 
 # Prototype before plan
+
+**References first.** Do not design until the gate of the `design-repository` dependency has passed: references from Mobbin and from Refero, searched and recorded.
 
 For work whose result is something people look at and move around in, the plan is written from a prototype the person has reacted to, not from a design document alone. A document describes a structure; a prototype lets the person feel whether it works. This skill is the gate between the approved design and the implementation plan.
 

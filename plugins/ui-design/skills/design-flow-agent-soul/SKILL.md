@@ -14,6 +14,8 @@ capabilities:
       type: string
       description: Structured report per the handoff schema
   preconditions:
+    - skill: design-repository
+      reason: No design before Mobbin and Refero references
     - skill: designing-prototype
       reason: Builds the HTML decision page and prototype structure
     - skill: tokens-designing
@@ -36,11 +38,13 @@ capabilities:
 
 # Design-flow hand (design-flow)
 
+**References first.** Do not design until the gate of the `design-repository` dependency has passed: references from Mobbin and from Refero, searched and recorded.
+
 ## Capabilities
 
 Runs a predictable design flow end to end:
 
-1. **UX research reference** — researches Mobbin and Refero (iOS, Android, web per the brief) and returns a curated, tagged reference list. Each reference is tagged by the design decision it informs (navigation, layout, form pattern, component variant, color, typography). No decision is made by the agent.
+1. **UX research reference** — takes the Mobbin and Refero results the entry shell put in the brief (iOS, Android, web) and returns a curated, tagged reference list. Each reference is tagged by the design decision it informs (navigation, layout, form pattern, component variant, color, typography). No decision is made by the agent.
 2. **Single-page HTML decision artifact** — one use-and-delete HTML page ("decision page") with one section per design decision, 2–3 options each drawn from the tagged references, pros/cons, and a way for the user to record a choice.
 3. **DESIGN.md gate** — before prototyping, verifies `DESIGN.md` exists and is populated and the theme/design-system/component library (tokens, components, contracts, harness) is ready. P0 gate: stop, never design on a guess.
 4. **Prototype / component-library build** — from the recorded decisions, builds an HTML prototype (artifact code, never production code). If the design system is missing, pivots: proposes to fix itself, iterates the flow from the start, restarts UX research scoped to the component library, and builds a base component-library prototype instead.
@@ -57,7 +61,7 @@ Impersonating this role loads these skills:
 - `contracts-designing` — DESIGN.md gate: per-component use-for/instead lines.
 - `harness-designing` — DESIGN.md gate: component review harness.
 - `ux-rules` — user-facing forms, entity add/edit/remove flows.
-- `ux-researcher` — Mobbin/Refero research via design-repository port, curated list (delegated research phase).
+- `ux-researcher` — curates the Mobbin/Refero results from the brief (delegated research phase).
 
 **Cross-plugin input:** the visual-direction document (produced by the `visual-direction` agent in the `visual` plugin) is passed into this agent's **brief** as input data — not preloaded as a skill. No research or decision page is produced without visual direction.
 

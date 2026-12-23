@@ -10,6 +10,8 @@ inputs:
     description: Review tier (S, M, or L)
     default: "S"
 depends_on:
+  - skill: design-repository-port
+    reason: "No design before Mobbin and Refero references"
   - skill: design-reviewer
     reason: "References design-reviewer in skill body"
   - skill: designer
@@ -25,15 +27,24 @@ steps:
     outputs:
       - route_target
     depends_on: []
+  - id: references
+    skill: design-repository-port
+    inputs:
+      query: "{{ inputs.surface }}"
+    outputs:
+      - results
+    depends_on:
+      - route-review
   - id: design-review
     skill: designer
     inputs:
       surface: "{{ inputs.surface }}"
       route: "{{ steps.route-review.outputs.route_target }}"
+      references: "{{ steps.references.outputs.results }}"
     outputs:
       - design_verdict
     depends_on:
-      - route-review
+      - references
   - id: critique-review
     skill: design-reviewer
     inputs:

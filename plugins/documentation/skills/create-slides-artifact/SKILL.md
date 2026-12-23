@@ -18,6 +18,8 @@ capabilities:
       type: string
       description: Handoff note for the next step
   preconditions:
+    - skill: design-repository
+      reason: No design before Mobbin and Refero references
     - skill: slide-design
       reason: Requires slide-design dependency port
     - skill: design-critique
@@ -34,6 +36,8 @@ capabilities:
 
 
 # Create a slides artifact
+
+**References first.** Do not design until the gate of the `design-repository` dependency has passed: references from Mobbin and from Refero, searched and recorded.
 
 Build a deck from the Slides artifact type. This skill owns the audience,
 the message and the artifact mechanics; how the deck looks and reads -

@@ -9,7 +9,7 @@ Before any research, the flow checks that a visual-direction document exists (pr
 ## Phases
 
 1. **Visual-direction gate** — stops if no visual-direction document exists; pivots to the visual direction agent.
-2. **UX research reference** — the `ux-researcher` agent (ui-design plugin) searches design repositories (Refero, Mobbin) through the `design-repository` port and returns a curated, tagged reference list. Each entry is tagged by the design decision it informs.
+2. **UX research reference** — the `ux-researcher` agent (ui-design plugin) curates the Mobbin and Refero results the entry shell searched through the `design-repository` port into a tagged reference list. Each entry is tagged by the design decision it informs.
 3. **Single-page HTML decision artifact** — one use-and-delete HTML page with one section per design decision, 2–3 options each drawn from the tagged references, pros/cons, and a way for the user to record a choice.
 4. **DESIGN.md gate** — if the theme/design-system/component library is missing, the agent proposes to fix itself: restarts research scoped to the component library, produces a library decision page, and builds a library prototype instead of the original screen prototype.
 5. **Build** — from the recorded decisions, builds an HTML prototype (artifact code, never production code). Who builds is decided by manager-entry's budget gate.

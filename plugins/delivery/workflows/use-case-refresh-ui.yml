@@ -2,6 +2,8 @@ name: use-case-refresh-ui
 kind: workflow
 description: "UI refresh, redesign pass or visual polish of a surface."
 depends_on:
+  - skill: design-repository-port
+    reason: "No design before Mobbin and Refero references"
   - skill: reviewing-critique-ui
     reason: "Scores current surface before refresh"
   - skill: react-component-rules
@@ -15,16 +17,25 @@ steps:
       - current_state
       - improvement_areas
     depends_on: []
+  - id: references
+    skill: design-repository-port
+    inputs:
+      query: "{{ inputs.refresh_goal }}"
+    outputs:
+      - results
+    depends_on:
+      - assess-ui
   - id: refresh-design
     skill: reviewing-critique-ui
     inputs:
       surface_path: "{{ inputs.surface_path }}"
       current_state: "{{ steps.assess-ui.outputs.current_state }}"
+      references: "{{ steps.references.outputs.results }}"
     outputs:
       - design_recommendations
       - critique_score
     depends_on:
-      - assess-ui
+      - references
   - id: implement-refresh
     skill: react-component-rules
     inputs:

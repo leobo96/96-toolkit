@@ -9,6 +9,8 @@ capabilities:
       type: string
       description: Result of the skill execution
   preconditions:
+    - skill: design-repository
+      reason: No design before Mobbin and Refero references
   effects:
     - asks_user: false
       writes_outside: false
@@ -20,6 +22,8 @@ capabilities:
 ---
 
 # User journey flow design
+
+**References first.** Do not design until the gate of the `design-repository` dependency has passed: references from Mobbin and from Refero, searched and recorded.
 
 Designs interaction flows (states, transitions, edge cases) before implementation.
 

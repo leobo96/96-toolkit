@@ -14,6 +14,8 @@ capabilities:
       type: string
       description: Structured report per the handoff schema, delivering the visual-direction document by reference
   preconditions:
+    - skill: design-repository
+      reason: No design before Mobbin and Refero references
     - skill: designing-visual
       reason: Produces the designing-visual document (surfaces, color, typography, layout, hierarchy)
     - skill: foundations-rules
@@ -37,6 +39,8 @@ capabilities:
 ---
 
 # Visual direction hand (visual-direction)
+
+**References first.** Do not design until the gate of the `design-repository` dependency has passed: references from Mobbin and from Refero, searched and recorded.
 
 ## Capabilities
 

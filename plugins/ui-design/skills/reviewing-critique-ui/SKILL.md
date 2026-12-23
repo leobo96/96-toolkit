@@ -9,6 +9,8 @@ capabilities:
       type: string
       description: Result of the skill execution
   preconditions:
+    - skill: design-repository
+      reason: Checks the references record
   effects:
     - asks_user: false
       writes_outside: false
@@ -20,6 +22,8 @@ capabilities:
 ---
 
 # Design reviewer critique review
+
+**References.** A newly produced design with no recorded Mobbin and Refero references and no recorded waiver is a P0 finding (gate of the `design-repository` dependency); an audit of an existing surface is not.
 
 Runs adversarial design reviews and critiques, scoring screens, flows and prototypes.
 

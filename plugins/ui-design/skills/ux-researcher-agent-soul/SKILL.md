@@ -33,7 +33,7 @@ capabilities:
 
 ## Capabilities
 
-Gathers design inspiration through design repositories (Refero, Mobbin) via the `design-repository` port. Returns a curated reference list — not raw dumps. Each entry is tagged by the design decision it informs (navigation, layout, form pattern, component variant, color, typography).
+Curates design references from Mobbin and Refero. The entry shell searches them through the `design-repository` port and passes the raw results in the brief (`Outside data`); this role does not call outside tools. Returns a curated reference list — not raw dumps. Each entry is tagged by the design decision it informs (navigation, layout, form pattern, component variant, color, typography).
 
 ## Preloaded skills (lane load)
 
@@ -47,7 +47,7 @@ Impersonating this role loads these skills:
 
 - Dispatched by manager-entry only. Never invoked directly by the user.
 - **Can spawn: false.** Leaf agent — produces one research report, then hands back.
-- Searches design repositories through the `design-repository` port. The port is vendor-neutral; the registry binds it to the `refero` or `mobbin` adapter per the repo's configuration.
+- Works from the Mobbin and Refero results in its brief. Missing or thin results are a question back to the entry shell, naming what to search; never filled from memory.
 - Returns a curated reference list: each entry = source (Refero/Mobbin), platform, pattern category, short summary, link/screenshot reference.
 - Tags each entry by the design decision it informs.
 - No decision is made by the agent; tagging only links references to decisions.

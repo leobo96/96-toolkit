@@ -9,6 +9,8 @@ capabilities:
       type: string
       description: Result of the skill execution
   preconditions:
+    - skill: design-repository
+      reason: No design before Mobbin and Refero references
     - skill: design-system-rules
       reason: References design-system-rules in skill body
     - skill: agents-md-designing
@@ -55,6 +57,8 @@ capabilities:
 
 
 # UI design — common knowledge
+
+**References first.** Do not design until the gate of the `design-repository` dependency has passed: references from Mobbin and from Refero, searched and recorded.
 
 This skill is the shared knowledge base for both the builder and reviewer agents. It references every capability skill in the plugin. No skills are loaded by default — each agent loads only what it needs through its soul.
 

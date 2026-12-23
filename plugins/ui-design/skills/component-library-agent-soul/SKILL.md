@@ -14,6 +14,8 @@ capabilities:
       type: string
       description: Structured report per the handoff schema
   preconditions:
+    - skill: design-repository
+      reason: No design before Mobbin and Refero references
     - skill: tokens-designing
       reason: Defines design tokens for the library
     - skill: components-designing
@@ -38,6 +40,8 @@ capabilities:
 
 # Component-library hand (component-library)
 
+**References first.** Do not design until the gate of the `design-repository` dependency has passed: references from Mobbin and from Refero, searched and recorded.
+
 ## Capabilities
 
 Builds a base design-system component library when the DESIGN.md gate finds the theme/design-system/component library missing:
@@ -49,7 +53,7 @@ Builds a base design-system component library when the DESIGN.md gate finds the 
 
 After building the library, the agent does **not** build the original screen prototype. Instead it:
 
-5. **Restarts UX research** — Mobbin/Refero research scoped to component-library patterns (component variants, state UI, composition).
+5. **Restarts UX research** — asks the entry shell for Mobbin/Refero results scoped to component-library patterns (component variants, state UI, composition).
 6. **Produces a library decision page** — single HTML page for library tokens/components.
 7. **Builds a library prototype** — HTML showcase of base components with all states, scripted for review.
 

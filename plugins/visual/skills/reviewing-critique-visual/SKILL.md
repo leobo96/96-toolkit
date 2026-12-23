@@ -10,6 +10,8 @@ capabilities:
       type: string
       description: Structured report with outcome, findings, and recommendations
   preconditions:
+    - skill: design-repository
+      reason: References gate
     - skill: visual-review
       reason: Requires visual-review dependency port
     - skill: visual-typography
@@ -33,6 +35,8 @@ capabilities:
 
 # Visual review
 
+New design with no Mobbin and Refero record or waiver: P0 (`design-repository` gate).
+
 Scope: the look of a surface (hierarchy, color, type, layout). Flows, screens and prototype behavior belong to the UI critique review skill.
 
 The shared visual critique base for every surface: web pages a visitor
@@ -45,9 +49,7 @@ states, completeness), and prototype review is that product review
 exercised on behaviour: one visual engine, judged by mode, never two
 divergent visual motors.
 
-Foundations are cited, not reinvented: hierarchy and spacing from the
-`visual-foundations` dependency, colour and contrast from the
-`visual-color` dependency, type from the `visual-typography` dependency.
+Cite the `visual-foundations`, `visual-color` and `visual-typography` dependencies; do not restate.
 The project's `PRODUCT.md` (context: audience, job, proof ledger,
 anti-goals) and `DESIGN.md` (visual identity: tokens, named rules) are the
 brief. The brief wins over every anti-default list in this skill; a

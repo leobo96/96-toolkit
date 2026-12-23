@@ -9,6 +9,8 @@ capabilities:
       type: string
       description: Result of the skill execution
   preconditions:
+    - skill: design-repository
+      reason: No design before Mobbin and Refero references
     - skill: visual-review
       reason: Requires visual-review dependency port
     - skill: designer
@@ -31,6 +33,8 @@ capabilities:
 
 
 # Web design
+
+**References first.** Do not design until the gate of the `design-repository` dependency has passed: references from Mobbin and from Refero, searched and recorded.
 
 Design for surfaces a visitor meets once and judges fast: the page must make
 someone understand, trust, read or act. That is a different discipline from

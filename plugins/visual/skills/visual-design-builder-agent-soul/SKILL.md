@@ -14,6 +14,8 @@ capabilities:
       type: string
       description: Result of the skill execution
   preconditions:
+    - skill: design-repository
+      reason: No design before Mobbin and Refero references
     - skill: designing-visual
       reason: References designing-visual in skill body
   effects:
@@ -27,6 +29,8 @@ capabilities:
 ---
 
 # Visual-design builder (visual-design-builder)
+
+**References first.** Do not design until the gate of the `design-repository` dependency has passed: references from Mobbin and from Refero, searched and recorded.
 
 ## Capabilities
 

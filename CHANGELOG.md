@@ -1,5 +1,10 @@
 # Changelog
 
+## Unreleased: no design before references
+
+- Every design skill and web-page workflow (slides, website, prototype, canvas, UI) now passes one gate, in `design-repository-port`: search Mobbin **and** Refero and record the references before designing. Reviewers treat a missing record on new design as P0. `design-repository` is now a required alias, and the entry shell does the searching.
+- The Mobbin and Refero adapters use the official MCP servers instead of fetching web pages; each lists the one-time setup.
+
 ## Unreleased: oxlint pack loads again and enforces more rules
 
 - The pack index loads again and registers the hallmark rules; `no-transition-all` catches the spaced and Tailwind forms; `focus-visible-required` is removed.
