@@ -2,7 +2,6 @@
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "platform",
   "displayName": "96 Platform",
-  "version": "1.0.0",
   "description": "Platform and release skills: SST stage ops, git flow, merge and PR-hygiene gates, preflight checks, persisted-schema migration and satellite-app linking.",
   "author": {
     "name": "Leonardo Bonaventura"

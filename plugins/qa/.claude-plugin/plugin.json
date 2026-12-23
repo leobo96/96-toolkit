@@ -2,7 +2,6 @@
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "qa",
   "displayName": "96 QA",
-  "version": "1.0.0",
   "description": "QA skills: independent verification, journey walks, CI failure fixing, bug-fix verification, test architecture and suite audits, e2e scoring, pre-launch sweep and the sign-off gate.",
   "author": {
     "name": "Leonardo Bonaventura"

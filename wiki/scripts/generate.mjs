@@ -1,6 +1,6 @@
 // Generation step: every wiki datum is DERIVED at build time from the repo
 // registry, never hand-copied. Sources:
-//   ../.claude-plugin/marketplace.json  plugins, displayName, version
+//   ../.claude-plugin/marketplace.json  plugins, displayName
 //   ../index.json                       skills, agents, aliases, module kinds
 //   ../plugins/**/SKILL.md, agents/*.md frontmatter + body (brief/report)
 //   ../docs/wiki/en/concepts/skills-by-intent.md   intent phrases for search
@@ -274,7 +274,9 @@ const plugins = marketplace.plugins
       name: p.name,
       displayName: p.displayName,
       description: p.description,
-      version: p.version,
+      // Claude Code manifests carry no version (the commit SHA is the version);
+      // the root plugin.json is the Hermes manifest and keeps one.
+      version: JSON.parse(readFileSync(join(repo, 'plugins', p.name, 'plugin.json'), 'utf8')).version,
       kind: moduleKind[p.name] || 'library',
       ownerOnly: p.name === 'release',
       skillCount: own.length,

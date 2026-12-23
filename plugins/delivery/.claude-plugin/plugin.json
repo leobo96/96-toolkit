@@ -2,7 +2,6 @@
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "delivery",
   "displayName": "96 Delivery",
-  "version": "1.0.0",
   "description": "Delivery use cases: fix a bug, build a feature, refactor, ship work under one umbrella PR, refresh the UI, run a designer quality review and add content. Each is a workflow that routes the request to the right role and ends in a verified change.",
   "author": {
     "name": "Leonardo Bonaventura"
