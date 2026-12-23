@@ -2,7 +2,7 @@
 
 The cross-dimensional rule catalog for reviews. Each section names the building skill that owns the topic — defer there for the full treatment.
 
-A finding is a place where the code violates one of these. Rank by the priority order in the review procedure in `references/code-review.md` of the `design-critique` dependency: broken interaction and accessibility failures first, polish last.
+A finding is a place where the code violates one of these. Rank by the priority order in the review procedure in [ui-code-review.md](ui-code-review.md): broken interaction and accessibility failures first, polish last.
 
 ## Interaction correctness
 
@@ -32,7 +32,7 @@ A finding is a place where the code violates one of these. Rank by the priority 
 
 - Every animation answers "why does this move?" — feedback, spatial continuity, state change, or preventing a jarring jump. "Looks cool" on a frequently-seen element is a block.
 - Frequency-appropriate: keyboard-initiated and 100+/day actions get no animation; occasional gets standard; rare/first-run can have delight.
-- Easing: entering/exiting → `ease-out` or a strong custom curve; on-screen moves → `ease-in-out`; hover/color → `ease`; `linear` only for constant motion. `ease-in` on UI is a block. Built-in curves are usually too weak — expect custom cubic-beziers.
+- Easing: entering/exiting → `ease-out` or a strong custom curve; on-screen moves → `ease-in-out`; hover/color → `ease`; `linear` only for constant motion. `ease-in` on UI is a block, except that a short exit may use `ease-in` where a project token or an approved design choice asks for it. Built-in curves are usually too weak — expect custom cubic-beziers.
 - Duration under 300ms for UI unless justified by size, distance, or a very steep curve. Exits are shorter than entries. Duration and easing move together.
 - Origin-correct: popovers/dropdowns/tooltips scale from their trigger via `transform-origin`, not center. Never animate from `scale(0)` — start at `scale(0.9–0.97)` + opacity. Press is `scale(0.97)`; hover scale is 1–2%.
 - Animate `transform` and `opacity` only. Layout properties off the GPU are a performance finding.

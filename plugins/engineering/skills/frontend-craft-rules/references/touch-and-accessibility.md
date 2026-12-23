@@ -23,7 +23,7 @@ Never rely on hover for the UI to function — hover reveals and embellishes, it
 
 ### 2. Tap targets are at least 44px
 
-Visual size can stay small; the hit area cannot. Expand it with a pseudo-element:
+Visual size can stay small; the hit area cannot (44px for touch, at least 40px for a pointer, never overlapping a neighbour's). Expand it with a pseudo-element:
 
 ```css
 .icon-button {
@@ -129,7 +129,9 @@ function handleFocus(e) {
 
 ### 7. Manage focus across modal boundaries
 
-When a modal or dialog opens, move focus into it (first interactive element, or the dialog itself). When it closes, return focus to the element that triggered it. Never leave focus stranded on a removed node.
+When a modal or dialog opens, move focus into it (first interactive element, or the dialog itself). When it closes, return focus to the element that triggered it. Never leave focus stranded on a removed node. The same holds after deleting a row: focus the next one, the previous one, or the list heading.
+
+Async results are announced: `role="status"` for confirmations and counts, `role="alert"` for errors. The live region is in the DOM before the message is written into it.
 
 ### 8. Respect `prefers-reduced-motion` everywhere
 
@@ -238,4 +240,4 @@ Feedback components (errors, confirmations, status) must be visible directly on 
 - **Tooltips with no delay** — flicker on across the page as the cursor passes; or with a delay on every tooltip in a row, making toolbars feel sluggish (use the warm state).
 - **Submenus that close mid-flight** — no diagonal safe area.
 
-Design twin: the `visual-foundations` dependency (finishing details).
+Design twin: the `visual-foundations` dependency (finishing details). Build side: [finishing.md](finishing.md).

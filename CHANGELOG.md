@@ -1,4 +1,10 @@
 # Changelog
+
+## Unreleased: design and implementation craft gaps
+
+- Design phase (`ui-design`): variant rules in `designing-prototype`, real rules in `ui-motion-rules`, flow states in `ux-rules`. `prototype-reviewer` and `ui-design-reviewer` now load the same design rules as their builders.
+- Implementation phase (`engineering`): `frontend-craft-rules` gains `references/finishing.md`, motion building rules, focus after delete and live regions. `eng` and `eng-reviewer` both load it.
+
 ## Unreleased: one admin plugin for every command
 
 Install it with `claude plugin install admin@96-toolkit`. `/dev-ex:add-rule` is `/admin:add-rule`, `/dev-ex:add-skills` is `/admin:add-skills`, `/dev-ex:adopt-skills-library` is `/admin:adopt-skills-library`, `/dev-ex:audit-prompts` is `/admin:audit-prompts`, `/dev-ex:find-enforcement-opportunities` is `/admin:find-enforcement-opportunities`, `/documentation:curate-wiki` is `/admin:curate-wiki`, `/engineering:extract-components` is `/admin:extract-components`, `/product-research:create-tracker-issue` is `/admin:create-tracker-issue`, `/product-research:init-product` is `/admin:init-product`, `/product-research:plan` is `/admin:plan`, `/product-research:plan-my-cycle` is `/admin:plan-my-cycle`, `/release:backport` is `/admin:backport`, `/release:hotfix` is `/admin:hotfix`, `/release:promote` is `/admin:promote`, `/release:retarget-branch` is `/admin:retarget-branch`, `/release:ship` is `/admin:ship`, `/session:ask-questions` is `/admin:ask-questions`, `/session:whats-next` is `/admin:whats-next`, `/triage:triage-dependabot` is `/admin:triage-dependabot`, `/triage:triage-inbox` is `/admin:triage-inbox`, `/triage:triage-pr-comments` is `/admin:triage-pr-comments`, `/triage:triage-sentry-nonprod` is `/admin:triage-sentry-nonprod`, `/triage:triage-sentry-prod` is `/admin:triage-sentry-prod`, `/visual:init-design` is `/admin:init-design`. Each loads the owning skill, which runs its plugin's use-case workflow; no other plugin has commands. <!-- renames-skip -->

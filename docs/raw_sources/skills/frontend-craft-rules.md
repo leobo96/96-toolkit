@@ -1,6 +1,6 @@
 # frontend-craft-rules
 
-Use when building or reviewing frontend UI code for speed (long lists, fonts, layout shift), forms and inputs, touch and keyboard access, mobile-web quirks, cleaning up AI-written code, or the standards a UI diff review applies.
+Use when building or reviewing frontend UI code for speed (long lists, fonts, layout shift), forms and inputs, touch and keyboard access, mobile-web quirks, animation code, stacking and first paint, stale or failed requests, cleaning up AI-written code, or the standards a UI diff review applies.
 
 Plugin: `engineering`
 User-invocable: false
@@ -15,6 +15,7 @@ See `SKILL.md` frontmatter `capabilities` block for inputs, outputs, preconditio
 
 ## References
 - [SKILL.md](plugins/engineering/skills/frontend-craft-rules/SKILL.md)
+- [finishing.md](plugins/engineering/skills/frontend-craft-rules/references/finishing.md)
 - [forms-and-inputs.md](plugins/engineering/skills/frontend-craft-rules/references/forms-and-inputs.md)
 - [icons.md](plugins/engineering/skills/frontend-craft-rules/references/icons.md)
 - [mobile-native.md](plugins/engineering/skills/frontend-craft-rules/references/mobile-native.md)

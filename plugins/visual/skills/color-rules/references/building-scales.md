@@ -52,7 +52,7 @@ To make several hues feel like one system (the classic "brand + success + warnin
 }
 ```
 
-## Dark mode by inversion
+## Dark mode from the same scale
 
 Never hand-pick a second palette. Instead, keep one scale and swap which steps the semantic roles point at:
 
@@ -67,6 +67,8 @@ Never hand-pick a second palette. Instead, keep one scale and swap which steps t
   --ink: var(--berry-50);
 }
 ```
+
+The swap is the starting point, not the finished dark theme: then desaturate brand colors and check that the top surface is the lightest one.
 
 The symmetry holds because oklch lightness is perceptually linear: a pair of steps separated by ΔL reads just as distinct after the flip as before it. Mid-scale steps (borders, muted text) swap with their mirror counterparts the same way — 200 ↔ 800, 300 ↔ 700.
 

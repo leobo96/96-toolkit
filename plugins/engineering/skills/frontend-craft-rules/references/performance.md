@@ -9,7 +9,7 @@ All CSS below is written as plain CSS for clarity. When implementing, match the 
 
 ### 1. Transition only what changes — never `transition: all`
 
-With `transition: all` (or Tailwind's bare `transition` class, which compiles to `transition-property: all`), every style change becomes a candidate animation: the browser must track the entire style object, properties you never meant to tween (padding, shadow, colors) start tweening whenever they change, and the engine loses the optimizations a narrow, known property list allows.
+With `transition: all`, every style change becomes a candidate animation: the browser must track the entire style object, properties you never meant to tween (padding, shadow, colors) start tweening whenever they change, and the engine loses the optimizations a narrow, known property list allows.
 
 ```css
 /* Do — name each property that actually animates */
@@ -29,7 +29,7 @@ With `transition: all` (or Tailwind's bare `transition` class, which compiles to
 // Do — the property list is explicit
 <a className="transition-[translate,opacity] duration-100 ease-out">
 
-// Don't — bare `transition` is `transition-property: all` in disguise
+// Don't — bare `transition` tweens far more than this element needs
 <a className="transition duration-100 ease-out">
 ```
 
@@ -225,7 +225,7 @@ function setTheme(theme) {
 
 ## Review Checklist
 
-- [ ] No `transition: all` or bare Tailwind `transition` anywhere
+- [ ] No `transition: all`; transitions name the properties they need
 - [ ] Animations touch only `transform`, `opacity`, `filter`, `clip-path`
 - [ ] No blur filters above 20px on animating elements
 - [ ] `will-change` reserved for transform/opacity elements that showed first-frame stutter
@@ -240,7 +240,7 @@ function setTheme(theme) {
 
 ## Common Mistakes
 
-- **Tailwind's `transition` class everywhere** — it's `transition-property: all` in disguise; dark-mode toggles and layout changes animate by accident.
+- **Tailwind's bare `transition` class everywhere** — it tweens a broad default list, so theme switches and state changes animate by accident. Name the properties.
 - **Animating `height` to expand panels** — triggers layout every frame; animate `transform: scaleY()` or use a clip, or measure and animate once.
 - **`will-change` as a lucky charm** — added to every card "for performance," costing layers and memory while fixing nothing.
 - **Rendering a 2,000-row table and wondering why scroll is choppy** — virtualize.

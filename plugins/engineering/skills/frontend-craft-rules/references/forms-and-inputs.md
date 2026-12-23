@@ -95,7 +95,7 @@ Clickable decorations (like a clear button) should refocus the input:
 Autofocus the first input when a modal opens (if the modal contains one). Do NOT autofocus on touch devices — it pops the keyboard open unexpectedly:
 
 ```jsx
-const isTouchDevice = 'ontouchstart' in window;
+const isTouchDevice = window.matchMedia('(pointer: coarse)').matches;
 
 <input autoFocus={!isTouchDevice} />
 ```

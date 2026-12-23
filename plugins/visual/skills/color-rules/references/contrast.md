@@ -36,7 +36,7 @@ Treat these as floors rather than goals.
 When a contract, audit, or policy names WCAG 2.x, its luminance-ratio math is what you must satisfy, whatever APCA says:
 
 - Body text: at least 4.5:1 for level AA; 7:1 for AAA
-- Large text — 18px+, or bold at 14px+: 3:1 for AA; 4.5:1 for AAA
+- Large text — 24px+, or bold at 18.5px+: 3:1 for AA; 4.5:1 for AAA
 - UI components and meaningful graphics: 3:1
 
 Know its limitation: the formula is blunt, flagging some perfectly readable pairs while passing some murky ones. For compliance work, satisfy both systems; the union is rarely much stricter than APCA alone.

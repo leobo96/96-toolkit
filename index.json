@@ -1466,7 +1466,7 @@
     },
     {
       "name": "frontend-craft-rules",
-      "description": "Use when building or reviewing frontend UI code for speed (long lists, fonts, layout shift), forms and inputs, touch and keyboard access, mobile-web quirks, cleaning up AI-written code, or the standards a UI diff review applies.",
+      "description": "Use when building or reviewing frontend UI code for speed (long lists, fonts, layout shift), forms and inputs, touch and keyboard access, mobile-web quirks, animation code, stacking and first paint, stale or failed requests, cleaning up AI-written code, or the standards a UI diff review applies.",
       "plugin": "engineering",
       "kind": "skill",
       "path": "plugins/engineering/skills/frontend-craft-rules/SKILL.md"

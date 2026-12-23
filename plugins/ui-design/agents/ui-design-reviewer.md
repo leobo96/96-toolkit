@@ -7,6 +7,16 @@ can_spawn: false
 tools: Read, Grep, Glob, Write, Artifact, ArtifactData, ArtifactComments, ToolSearch
 skills:
   - ui-design-reviewer-agent-soul
+  - reviewing-critique-ui
+  - harness-designing
+  - checks-components-designing
+  - triage-designing
+  - spec-canvas
+  - designing-prototype
+  - designing-journey-flow
+  - ux-rules
+  - ui-motion-rules
+  - ui-copy-rules
 disallowedTools: mcp__*
 ---
 ---
