@@ -3,9 +3,6 @@
   "name": "engineering",
   "displayName": "96 Engineering",
   "description": "Engineering skills, including product-engineering rules for backend (serverless, DDD/CQRS), frontend (React, routing-doing, API layer, craft, Storybook), TypeScript and Zod conventions, security rules, coding principles, component extraction, the coder spec-driven workflow, and eng reviewer audits.",
-  "commands": [
-    "./commands/"
-  ],
   "skills": [
     "./skills/"
   ],

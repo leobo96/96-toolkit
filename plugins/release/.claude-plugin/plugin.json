@@ -2,14 +2,11 @@
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "release",
   "displayName": "96 Release",
-  "description": "Release commands for the plugin owner: ship, promote, backport, hotfix and retarget a branch. User-invoked aliases of the platform skills.",
+  "description": "Release skills and workflows: ship, promote, backport, hotfix and retarget a branch.",
   "author": {
     "name": "Leonardo Bonaventura"
   },
   "license": "MIT",
-  "commands": [
-    "./commands/"
-  ],
   "skills": [
     "./skills/"
   ]

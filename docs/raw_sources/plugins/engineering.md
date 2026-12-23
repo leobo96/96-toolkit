@@ -28,7 +28,6 @@ Source: `./plugins/engineering`
 
 ## Commands (1)
 
-- [`extract-components`](commands/extract-components/) — Use when extracting reusable components or ui-designer tokens from an app codebase — alias for the `extract-components` skill; see that skill for full rules, steps and output.
 
 ## Agents (2)
 

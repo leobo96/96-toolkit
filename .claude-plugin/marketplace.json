@@ -8,7 +8,6 @@
     "application": "delivery",
     "ports": "integrations",
     "common": "session",
-    "admin": "release",
     "adapters": "integrations",
     "product": "product-research"
   },
@@ -128,9 +127,16 @@
     {
       "name": "release",
       "source": "./plugins/release",
-      "description": "Release commands for the plugin owner: ship, promote, backport, hotfix and retarget a branch. User-invoked aliases of the platform skills.",
+      "description": "Release skills and workflows: ship, promote, backport, hotfix and retarget a branch.",
       "displayName": "96 Release",
       "icon": "🚀"
+    },
+    {
+      "name": "admin",
+      "source": "./plugins/admin",
+      "description": "Every command a person can type: thin entries that load the owning skill in its plugin and run its use-case workflow. No skills of its own.",
+      "displayName": "96 Admin",
+      "icon": "🎛️"
     }
   ]
 }

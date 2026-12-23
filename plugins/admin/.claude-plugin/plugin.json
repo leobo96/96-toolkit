@@ -1,0 +1,13 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "admin",
+  "displayName": "96 Admin",
+  "description": "Every command a person can type: thin entries that load the owning skill in its plugin and run its use-case workflow. No skills of its own.",
+  "author": {
+    "name": "Leonardo Bonaventura"
+  },
+  "license": "MIT",
+  "commands": [
+    "./commands/"
+  ]
+}

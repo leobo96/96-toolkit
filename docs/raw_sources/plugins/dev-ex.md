@@ -19,7 +19,3 @@ Source: `./plugins/dev-ex`
 
 ## Commands (4)
 
-- [`add-rule`](commands/add-rule/) — Use when adding one rule bullet to a skill, or turning PR review comments into rules — alias for the add-one-rule mode of the `skills-organization-adding` skill; see that skill for full rules, steps and output.
-- [`add-skills`](commands/add-skills/) — Use when new knowledge enters the organization — placing skills in their owning plugin and agents, folding a rule corpus, or extracting from an external package — alias for the `skills-organization-adding` skill; see that skill for full rules, steps and output.
-- [`find-enforcement-opportunities`](commands/find-enforcement-opportunities/) — Use when looking for skill rules that a Grit lint rule or a post-edit hook could enforce — alias for the `enforcement-opportunities-finding` skill; see that skill for full rules, steps and output.
-- [`audit-prompts`](commands/audit-prompts/) — Use when auditing session prompts — alias for the `prompt-auditing` skill; see that skill for full rules, steps and output.

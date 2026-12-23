@@ -13,7 +13,7 @@ claude plugin marketplace add leobo96/96-toolkit
 claude plugin install qa@96-toolkit --scope user
 ```
 
-Old plugin ids still resolve through the `renames` map in the marketplace, but a slash command or agent id now carries its new plugin (`/admin:ship` is `/release:ship`, `souls:eng` is `engineering:eng`).
+Old plugin ids still resolve through the `renames` map in the marketplace, but a slash command or agent id now carries its new plugin (`souls:eng` is `engineering:eng`).
 
 Source: CHANGELOG.md (renamed to 96 Toolkit; plugins reorganized into feature slices), README.md
 
@@ -27,7 +27,7 @@ Source: CHANGELOG.md (renamed to 96 Toolkit; plugins reorganized into feature sl
 
 - Install the owning plugin (its Overview page has the command).
 - Phrase the request in the terms of the skill's "When to use" line, which starts with "Use when".
-- If a command id fails, check whether it moved plugin: the old `/admin:*` commands are now `/release:*`, `/triage:*`, `/dev-ex:*`, `/product-research:*` and `/session:*`.
+- If a command id fails, check its plugin: every command is now in `admin` (`/admin:ship`, `/admin:plan`).
 
 Source: Concept: How skills work; CHANGELOG.md (commands moved)
 

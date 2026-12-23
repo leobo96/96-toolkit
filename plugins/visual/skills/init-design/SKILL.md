@@ -5,6 +5,8 @@ user-invocable: false
 argument-hint: <project path>
 ---
 
+Asked to do this task itself (not loaded only for its rules): run `../../workflows/use-case-init-design.yml` (from this skill's folder) in `depends_on` order. These rules govern its steps and win on a conflict; a step naming this skill, or an alias of it, means these rules, so do not load it again.
+
 # Init DESIGN.md
 
 DESIGN.md is the visual-identity layer of the three-layer model: **context**

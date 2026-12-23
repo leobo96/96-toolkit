@@ -15,8 +15,3 @@ Source: `./plugins/triage`
 
 ## Commands (5)
 
-- [`triage-dependabot`](commands/triage-dependabot/) — Use when asked to triage open Dependabot PRs, giving one verdict per PR — alias for the `use-case-triage-dependabot` skill; see that skill for full rules, steps and output.
-- [`triage-inbox`](commands/triage-inbox/) — Use when running the `use-case-triage-inbox` skill by command. Alias for that skill — see it for full rules, steps and output.
-- [`triage-pr-comments`](commands/triage-pr-comments/) — Use when running the `use-case-triage-pr-comments` skill by command. Alias for that skill — see it for full rules, steps and output.
-- [`triage-sentry-nonprod`](commands/triage-sentry-nonprod/) — Use when listing and triaging unresolved NON-PROD error-monitoring issues. Alias for the `use-case-triage-sentry-nonprod` skill — see that skill for full rules, steps and output.
-- [`triage-sentry-prod`](commands/triage-sentry-prod/) — Use when triaging unresolved PROD error-monitoring issues. Alias for the `use-case-triage-sentry-prod` skill — see that skill for full rules, steps and output.

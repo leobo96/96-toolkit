@@ -31,6 +31,8 @@ capabilities:
     timeout: 300
 ---
 
+Asked to do this task itself (not loaded only for its rules): run `../../workflows/use-case-adopt-skills-library.yml` (from this skill's folder) in `depends_on` order. These rules govern its steps and win on a conflict; a step naming this skill, or an alias of it, means these rules, so do not load it again.
+
 # Adopt an external skills library
 
 Classify each capability from an external skills library into either an agent behavior rule (preferred) or a new skill (only when the capability can't be expressed as a rule). Do not copy SKILL.md files verbatim; reword for the target repo's audience and conventions.

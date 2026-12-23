@@ -37,6 +37,8 @@ capabilities:
     timeout: 60
 ---
 
+Asked to do this task itself (not loaded only for its rules): run `../../workflows/use-case-triage-inbox.yml` (from this skill's folder) in `depends_on` order. These rules govern its steps and win on a conflict; a step naming this skill, or an alias of it, means these rules, so do not load it again.
+
 # Triage inbox
 
 Dispatcher over four inboxes — CI, error monitoring (Sentry), support inbox (Intercom), Linear inbox (not review requests). Always in that order. Opens an umbrella issue, documents every item, ranks and groups into spec sub-issues, then stops. Never implements: no worktree, no code edit, no branch, no PR.

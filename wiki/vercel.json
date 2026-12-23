@@ -808,16 +808,6 @@
       "permanent": true
     },
     {
-      "source": "/en/plugins/admin",
-      "destination": "/en/plugins/release/",
-      "permanent": true
-    },
-    {
-      "source": "/it/plugins/admin",
-      "destination": "/it/plugins/release/",
-      "permanent": true
-    },
-    {
       "source": "/en/plugins/adapters",
       "destination": "/en/plugins/integrations/",
       "permanent": true

@@ -17,8 +17,8 @@
 //
 // Public-skill rule (fixed here, on the data): a skill is public iff its
 // name is not a soul (`*-agent-soul`, `*-soul`, `*-template`: composition
-// layers, shown on the agent page). The release plugin holds only owner
-// commands, never skills, so it adds no public skill. Arithmetic at
+// layers, shown on the agent page). The release plugin holds the owner's
+// release skills and workflows; their commands live in admin. Arithmetic at
 // generation time is printed and asserted in scripts/verify.mjs:
 //   index rows - souls = public, all names unique.
 import { existsSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs'
@@ -265,8 +265,8 @@ const oxCount = existsSync(oxDir)
   ? readdirSync(oxDir).filter((f) => f.endsWith('.mjs') && f !== 'index.mjs').length
   : 0
 
-const releaseCommandsDir = join(repo, 'plugins/release/commands')
-const ownerPieces = existsSync(releaseCommandsDir) ? readdirSync(releaseCommandsDir).length : 0
+const releaseSkillsDir = join(repo, 'plugins/release/skills')
+const ownerPieces = existsSync(releaseSkillsDir) ? readdirSync(releaseSkillsDir).length : 0
 const plugins = marketplace.plugins
   .map((p) => {
     const own = skills.filter((s) => s.plugin === p.name)
