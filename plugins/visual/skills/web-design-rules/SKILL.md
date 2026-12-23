@@ -39,6 +39,9 @@ expression. Applying dashboard criteria here produces timid pages; applying
 page criteria to a dashboard produces unusable ones. Classify first, design
 second.
 
+Building a whole new page is `create-web-page`; refreshing or redesigning an
+existing one is `refresh-web-page`. Both load these rules.
+
 Foundations come from the `visual-foundations` dependency (hierarchy, spacing,
 surfaces), the `visual-color` dependency and the `visual-typography`
 dependency. This skill owns what is specific to the web surface: mode,
@@ -57,7 +60,8 @@ reopen settled choices.
   and say so in the plan.
 - **Operate is out of scope.** Dashboards, settings, forms and app screens go
   to the `designer` dependency; do not import page expression into them.
-- Detail: `references/surface-modes.md`.
+- Detail: `references/surface-modes.md`; for landing, homepage, pricing and
+  feature pages also `references/landing-page.md`.
 
 ## 2. Inventory the material before choosing a look
 
@@ -87,7 +91,8 @@ reopen settled choices.
   visitor's job (book, buy, subscribe, read, compare) and let the closing
   section land on that action. Two pages in the same visual material must
   still differ in structure.
-- Detail: `references/anti-defaults.md`, `references/macrostructure-and-gates.md`.
+- Detail: `references/anti-defaults.md`, `references/macrostructure-and-gates.md`;
+  for a page meant to be remembered, `references/art-direction.md`.
 
 ## 4. Build under gates
 
@@ -115,9 +120,12 @@ reopen settled choices.
   and heading structure are designed with the page, not appended after.
 - **Performance is a design budget:** preload the hero image and fonts,
   generate static content at build time, no scroll hijacking or fade-up
-  choreography. Detail: `references/responsive-seo-share.md` and
-  `references/marketing-pages.md` (motion restraint, docs/blog mechanics,
+  choreography on every section. Detail: `references/responsive-seo-share.md`
+  and `references/marketing-pages.md` (motion restraint, docs/blog mechanics,
   CTA by login state).
+- **Immersive scroll is the exception that is earned:** one scene where the
+  scroll relationship carries meaning, with reduced-motion, phone and no-script
+  fallbacks. Read `references/immersive-scroll.md` before planning one.
 
 ## 6. Hand off for independent review
 

@@ -6,12 +6,18 @@ Marketing pages can use more elaborate animations than product UI, but still wit
 
 ### What to Avoid
 
-**No scroll animations:** Don't add scroll animations like fade-ups, fade-ins, translate-Y on scroll.
+**No decorative scroll animations:** Don't add fade-ups, fade-ins or
+translate-Y to sections as they scroll in. A scene where scrolling itself
+carries meaning is the exception: `immersive-scroll.md`.
 
 **No disconnected motion:** Don't add animations or interactions that feel disconnected from user movement:
 - Scroll hijacking
 - Parallax that doesn't map 1:1 to scroll
 - Auto-advancing carousels
+
+The exceptions live in `immersive-scroll.md`: inside the one earned scene,
+decorative layers may move slower than content and a scrubbed change may catch
+up briefly; a smooth-scroll layer needs a recorded decision.
 
 ### Intro Animations
 

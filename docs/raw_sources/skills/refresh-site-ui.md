@@ -1,6 +1,6 @@
 # refresh-site-ui
 
-Use when refreshing the site UI per DESIGN.md tokens.
+Use when refreshing the UI of the leobo96.github.io personal site per DESIGN.md tokens.
 
 Plugin: `product-research`
 User-invocable: false

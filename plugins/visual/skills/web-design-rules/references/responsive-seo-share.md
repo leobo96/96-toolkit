@@ -36,7 +36,9 @@ not extracted knowledge.
   with revalidation, not fetched per request.
 - Motion respects the budget and the visitor: no scroll hijacking, no
   parallax that does not map 1:1 to scroll, no fade-up choreography on every
-  section, intro animation plays once per session at most. Reduced-motion
+  section, intro animation plays once per session at most (the one earned
+  scene and an approved smooth-scroll layer follow `immersive-scroll.md`).
+  Reduced-motion
   preferences-reading disable all of it.
 - Effects eligible by kind (see `kind-and-copy.md`) still pay rent: static
   fallback on phones, no main-thread jank on mid-range hardware, and the

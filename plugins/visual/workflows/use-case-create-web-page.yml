@@ -1,0 +1,47 @@
+name: use-case-create-web-page
+kind: workflow
+description: "Build a new web page from brief to independently reviewed result."
+inputs:
+  - name: argument
+    type: string
+    description: "The argument given to the command"
+outputs:
+  - name: report
+    type: string
+depends_on:
+  - skill: create-web-page
+    reason: "Holds the rules for every step"
+  - skill: web-design-rules
+    reason: "Holds the design rules and gates"
+steps:
+  - id: ground
+    description: "Read product context and pass the DESIGN.md gate; a missing file is filled, not fatal."
+    depends_on: []
+  - id: frame
+    description: "Mode, kind, action, audience, source and where the page lives; ask the gaps."
+    depends_on: [ground]
+  - id: material-and-copy
+    description: "Material inventory, claim ledger and copy."
+    depends_on: [frame]
+  - id: plan
+    description: "Token, section and motion plan, counterfactual test, go-ahead, DESIGN.md if missing."
+    depends_on: [material-and-copy]
+  - id: hero
+    description: "Build the first screen alone and have a fresh agent review it."
+    depends_on: [plan]
+  - id: static-page
+    description: "Build every section, readable with no motion."
+    depends_on: [hero]
+  - id: motion
+    description: "Add only the planned motion, with its fallbacks."
+    depends_on: [static-page]
+  - id: gates
+    description: "Project checks, floor, three answers, metadata, performance and scroll checks."
+    depends_on: [motion]
+  - id: review
+    description: "Independent visual review, fix, re-render, rerun gates and report."
+    depends_on: [gates]
+timeout: 3600
+retries: 1
+on_failure: escalate_to_user
+idempotency_key: "{{ workflow_id }}:create-web-page"
