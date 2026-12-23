@@ -23,8 +23,9 @@ export function AgentsListWidget({ lang, agents }: { lang: Lang; agents: any[] }
       prevNext={prevNext}
       headings={[]}
     >
-      {lang === 'it' ? <Typography preset="controlLabel" as="p">{s.dataInEnglish}</Typography> : null}
+      {lang === 'it' ? <Typography preset="small" fontVariant="mono" tone="secondary" as="p">{s.dataInEnglish}</Typography> : null}
       <GroupedLinkList
+        variant="stacked"
         items={agents.map((a: any) => ({
           href: `/${lang}/agents/${a.name}/`,
           label: a.name,

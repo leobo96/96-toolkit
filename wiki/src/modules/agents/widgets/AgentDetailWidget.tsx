@@ -39,32 +39,32 @@ export function AgentDetailWidget({ lang, agent, soulHtml, plugin, s }: { lang: 
       headings={headings}
     >
       <section className="flex flex-col gap-12">
-        <Typography preset="sectionHeading" as="h2" id="role">{s.agentRole}</Typography>
-        <Typography preset="intro">{agent.description}</Typography>
+        <Typography preset="sectionHeading" weight="semibold" as="h2" id="role">{s.agentRole}</Typography>
+        <Typography preset="body" tone="secondary">{agent.description}</Typography>
       </section>
       <section className="flex flex-col gap-12">
-        <Typography preset="sectionHeading" as="h2" id="contract">{s.reportsTo}</Typography>
+        <Typography preset="sectionHeading" weight="semibold" as="h2" id="contract">{s.reportsTo}</Typography>
         <dl className="grid grid-cols-halves gap-x-16 gap-y-8 font-mono text-regular">
-          <dt><Typography preset="controlLabel" as="span">{s.reportsTo}</Typography></dt>
+          <dt><Typography preset="small" fontVariant="mono" tone="secondary" as="span">{s.reportsTo}</Typography></dt>
           <dd>{reports}</dd>
-          <dt><Typography preset="controlLabel" as="span">{s.canSpawn}</Typography></dt>
+          <dt><Typography preset="small" fontVariant="mono" tone="secondary" as="span">{s.canSpawn}</Typography></dt>
           <dd>{agent.canSpawn ? s.yes : s.no}</dd>
-          <dt><Typography preset="controlLabel" as="span">{s.pair}</Typography></dt>
+          <dt><Typography preset="small" fontVariant="mono" tone="secondary" as="span">{s.pair}</Typography></dt>
           <dd>{agent.pair ? <a href={`${basePath()}/${lang}/agents/${agent.pair}/`}>{agent.pair}</a> : s.noPair}</dd>
         </dl>
       </section>
       <section className="flex flex-col gap-12">
-        <Typography preset="sectionHeading" as="h2" id="preloaded">{s.preloaded}</Typography>
+        <Typography preset="sectionHeading" weight="semibold" as="h2" id="preloaded">{s.preloaded}</Typography>
         <ul className="flex flex-col">
           {agent.preloaded.map((x: any) => (
             <li key={x.name}>
               {x.plugin ? (
                 <a className="flex min-h-44 items-center justify-between gap-16 border-b border-border-subtle no-underline" href={`${basePath()}/${lang}/plugins/${x.plugin}/skills/${x.name}/`}>
-                  <Typography preset="entryTitleCompact" as="span">{x.name}</Typography>
-                  <Typography preset="controlLabel" as="span">{x.plugin}</Typography>
+                  <Typography preset="body" weight="semibold" as="span">{x.name}</Typography>
+                  <Typography preset="small" fontVariant="mono" tone="secondary" as="span">{x.plugin}</Typography>
                 </a>
               ) : (
-                <Typography preset="entryTitleCompact" as="span">{x.name}</Typography>
+                <Typography preset="body" weight="semibold" as="span">{x.name}</Typography>
               )}
             </li>
           ))}
@@ -72,11 +72,11 @@ export function AgentDetailWidget({ lang, agent, soulHtml, plugin, s }: { lang: 
       </section>
       {agent.souls.length ? (
         <section className="flex flex-col gap-24">
-          <Typography preset="sectionHeading" as="h2" id="souls">{s.soul}</Typography>
+          <Typography preset="sectionHeading" weight="semibold" as="h2" id="souls">{s.soul}</Typography>
           {agent.souls.map((soul: any) => (
             <div key={soul.name} className="flex flex-col gap-12">
-              <Typography preset="entryTitleCompact" as="h3">{soul.name}</Typography>
-              <Typography preset="controlLabel" as="p">
+              <Typography preset="body" weight="semibold" as="h3">{soul.name}</Typography>
+              <Typography preset="small" fontVariant="mono" tone="secondary" as="p">
                 {soul.description} · {s.source} <code>{soul.source}</code>
               </Typography>
               <div className="prose-doc" dangerouslySetInnerHTML={{ __html: htmlBySoul[soul.name] || '' }} />

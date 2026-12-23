@@ -19,8 +19,8 @@ export function SkillDetailWidget({ lang, skill, html, plugin, s }: { lang: Lang
   const headings = [
     { id: 'when-to-use', title: s.whenToUse },
     { id: isGuide ? 'how-to-invoke' : 'identifier', title: isGuide ? s.howToInvoke : s.identifier },
-    { id: 'inputs', title: s.inputsTitle },
-    { id: 'outputs', title: s.outputsTitle },
+    ...(skill.inputs.length ? [{ id: 'inputs', title: s.inputsTitle }] : []),
+    ...(skill.outputs.length ? [{ id: 'outputs', title: s.outputsTitle }] : []),
     ...(related.length ? [{ id: 'related', title: s.relatedTitle }] : []),
     { id: 'used-by', title: s.usedBy },
     { id: 'details', title: s.detailsTitle },
@@ -53,36 +53,36 @@ export function SkillDetailWidget({ lang, skill, html, plugin, s }: { lang: Lang
     >
       {lang === 'it' ? <FallbackNote text={s.fallback} /> : null}
       <section className="flex flex-col gap-12">
-        <Typography preset="sectionHeading" as="h2" id="when-to-use">{s.whenToUse}</Typography>
-        <Typography preset="intro">{skill.description}</Typography>
+        <Typography preset="sectionHeading" weight="semibold" as="h2" id="when-to-use">{s.whenToUse}</Typography>
+        <Typography preset="body" tone="secondary">{skill.description}</Typography>
         {skill.intents.length ? (
-          <Typography preset="controlLabel" as="p">
+          <Typography preset="small" fontVariant="mono" tone="secondary" as="p">
             {s.intents}: {skill.intents.slice(0, 6).join(' · ')}
           </Typography>
         ) : null}
       </section>
       {isGuide ? (
         <section className="flex flex-col gap-12">
-          <Typography preset="sectionHeading" as="h2" id="how-to-invoke">{s.howToInvoke}</Typography>
+          <Typography preset="sectionHeading" weight="semibold" as="h2" id="how-to-invoke">{s.howToInvoke}</Typography>
           {plugin.ownerOnly ? null : <InstallCommand command={installCommand(skill.plugin)} />}
           <p>
             <code className="font-mono text-regular">{skill.plugin}:{skill.name}</code>{' '}
-            <Typography preset="controlLabel" as="span">
+            <Typography preset="small" fontVariant="mono" tone="secondary" as="span">
               ({skill.invocable === 'user' ? s.byUser : s.byAgent})
             </Typography>
           </p>
           {skill.argumentHint ? (
-            <Typography preset="controlLabel" as="p">
+            <Typography preset="small" fontVariant="mono" tone="secondary" as="p">
               {s.argument}: {skill.argumentHint}
             </Typography>
           ) : null}
         </section>
       ) : (
         <section className="flex flex-col gap-12">
-          <Typography preset="sectionHeading" as="h2" id="identifier">{s.identifier}</Typography>
+          <Typography preset="sectionHeading" weight="semibold" as="h2" id="identifier">{s.identifier}</Typography>
           <p><code className="font-mono text-regular">{skill.plugin}:{skill.name}</code></p>
           {skill.argumentHint ? (
-            <Typography preset="controlLabel" as="p">
+            <Typography preset="small" fontVariant="mono" tone="secondary" as="p">
               {s.argument}: {skill.argumentHint}
             </Typography>
           ) : null}
@@ -95,27 +95,31 @@ export function SkillDetailWidget({ lang, skill, html, plugin, s }: { lang: Lang
           ) : null}
         </section>
       )}
-      <section className="flex flex-col gap-12">
-        <Typography preset="sectionHeading" as="h2" id="inputs">{s.inputsTitle}</Typography>
-        <DataList
-          items={skill.inputs.map((i: any) => ({
-            label: i.name,
-            value: i.description ?? '',
-          }))}
-        />
-      </section>
-      <section className="flex flex-col gap-12">
-        <Typography preset="sectionHeading" as="h2" id="outputs">{s.outputsTitle}</Typography>
-        <DataList
-          items={skill.outputs.map((o: any) => ({
-            label: o.name,
-            value: o.description ?? '',
-          }))}
-        />
-      </section>
+      {skill.inputs.length ? (
+        <section className="flex flex-col gap-12">
+          <Typography preset="sectionHeading" weight="semibold" as="h2" id="inputs">{s.inputsTitle}</Typography>
+          <DataList
+            items={skill.inputs.map((i: any) => ({
+              label: i.name,
+              value: i.description ?? '',
+            }))}
+          />
+        </section>
+      ) : null}
+      {skill.outputs.length ? (
+        <section className="flex flex-col gap-12">
+          <Typography preset="sectionHeading" weight="semibold" as="h2" id="outputs">{s.outputsTitle}</Typography>
+          <DataList
+            items={skill.outputs.map((o: any) => ({
+              label: o.name,
+              value: o.description ?? '',
+            }))}
+          />
+        </section>
+      ) : null}
       {related.length ? (
         <section className="flex flex-col gap-12">
-          <Typography preset="sectionHeading" as="h2" id="related">{s.relatedTitle}</Typography>
+          <Typography preset="sectionHeading" weight="semibold" as="h2" id="related">{s.relatedTitle}</Typography>
           <LinkList
             items={related.map((n: string) => ({
               href: `${basePath()}/${lang}/plugins/${skill.plugin}/skills/${n}/`,
@@ -125,7 +129,7 @@ export function SkillDetailWidget({ lang, skill, html, plugin, s }: { lang: Lang
         </section>
       ) : null}
       <section className="flex flex-col gap-12">
-        <Typography preset="sectionHeading" as="h2" id="used-by">{s.usedBy}</Typography>
+        <Typography preset="sectionHeading" weight="semibold" as="h2" id="used-by">{s.usedBy}</Typography>
         {usedBy.length ? (
           <LinkList
             items={usedBy.map((a: any) => ({
@@ -135,11 +139,11 @@ export function SkillDetailWidget({ lang, skill, html, plugin, s }: { lang: Lang
             }))}
           />
         ) : (
-          <Typography preset="intro">{s.noAgentPreloads}</Typography>
+          <Typography preset="body" tone="secondary">{s.noAgentPreloads}</Typography>
         )}
       </section>
       <section className="flex flex-col gap-12">
-        <Typography preset="sectionHeading" as="h2" id="details">{s.detailsTitle}</Typography>
+        <Typography preset="sectionHeading" weight="semibold" as="h2" id="details">{s.detailsTitle}</Typography>
         <div className="prose-doc" dangerouslySetInnerHTML={{ __html: sanitizeHtml(html) }} />
       </section>
     </DocsPageLayout>
