@@ -1,6 +1,6 @@
 ---
 name: retarget-branch
-description: Use when asked to retarget a branch or PR to another base without losing commits. Command alias: the rules live in the platform skills `releases-releasing`; follow them.
+description: "Use when asked to retarget a branch or PR to another base without losing commits. Command alias: the rules live in the platform skills `releases-releasing`; follow them."
 user-invocable: false
 user-invocable: false
 argument-hint: "[PR number or branch]"

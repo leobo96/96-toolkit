@@ -25,7 +25,7 @@ capabilities:
     - name: --publish
       type: string
       required: false
-      description: Also publish the plan: update the existing long-living plan artifact ("Piano delle settimane") when it exists, else create one; default keeps it local
+      description: "Also publish the plan: update the existing long-living plan artifact (\"Piano delle settimane\") when it exists, else create one; default keeps it local"
   outputs:
     - name: plan
       type: string

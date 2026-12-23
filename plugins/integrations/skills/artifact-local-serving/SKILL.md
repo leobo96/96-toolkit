@@ -1,6 +1,6 @@
 ---
 name: artifact-local-serving
-description: Use when the repo's `Artifacts` is Local file, or the hosted artifact host is not connected, and a skill has a finished HTML page (a plan, a report, a decisions page) that must still reach the person: writes it as a self-contained file in the artifacts folder and reports the absolute path.
+description: "Use when the repo's `Artifacts` is Local file, or the hosted artifact host is not connected, and a skill has a finished HTML page (a plan, a report, a decisions page) that must still reach the person: writes it as a self-contained file in the artifacts folder and reports the absolute path."
 user-invocable: false
 capabilities:
   inputs:

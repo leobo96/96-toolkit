@@ -1,6 +1,6 @@
 ---
 name: design-repository-port
-description: Use when a skill needs to search design inspiration repositories (Refero, Mobbin) and must not name a vendor: this is the design-repository port, it defines the operations and picks the adapter by the repo's `DesignRepository` key.
+description: "Use when a skill needs to search design inspiration repositories (Refero, Mobbin) and must not name a vendor: this is the design-repository port, it defines the operations and picks the adapter by the repo's `DesignRepository` key."
 user-invocable: false
 capabilities:
   inputs:

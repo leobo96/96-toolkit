@@ -1,0 +1,30 @@
+name: use-case-audit-prompts
+kind: workflow
+description: "Audit session logs for prompts that could be decided silently. Report only."
+inputs:
+  - name: argument
+    type: string
+    description: "The argument given to the command"
+outputs:
+  - name: report
+    type: string
+depends_on:
+  - skill: prompt-auditing
+    reason: "Holds the rules for every step"
+steps:
+  - id: collect-logs
+    description: "Gather the session logs in the window."
+    depends_on: []
+  - id: count-patterns
+    description: "Count repeated choices, manual approvals, one-word replies and hook denials."
+    depends_on: [collect-logs]
+  - id: propose
+    description: "Propose the edit that removes each prompt."
+    depends_on: [count-patterns]
+  - id: publish-report
+    description: "Publish the HTML report and give its link. Edit no settings."
+    depends_on: [propose]
+timeout: 1800
+retries: 1
+on_failure: escalate_to_user
+idempotency_key: "{{ workflow_id }}:audit-prompts"

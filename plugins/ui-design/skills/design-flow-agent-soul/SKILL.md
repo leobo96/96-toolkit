@@ -1,6 +1,6 @@
 ---
 name: design-flow-agent-soul
-description: Use when running the predictable design flow: research references, build a decision page, gate on the design system, then prototype or build a component library.
+description: "Use when running the predictable design flow: research references, build a decision page, gate on the design system, then prototype or build a component library."
 allowed-tools: ''
 user-invocable: false
 capabilities:

@@ -32,7 +32,10 @@ def frontmatter(text):
     for line in text.split("\n---\n", 1)[0].splitlines()[1:]:
         m = re.match(r"^(name|description):\s*(.*)$", line)
         if m:
-            fields[m.group(1)] = m.group(2).strip()
+            value = m.group(2).strip()
+            if len(value) > 1 and value[0] == value[-1] == '"':
+                value = value[1:-1].replace('\\"', '"').replace("\\\\", "\\")
+            fields[m.group(1)] = value
     return fields
 
 

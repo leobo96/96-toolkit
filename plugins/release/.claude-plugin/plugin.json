@@ -7,8 +7,10 @@
     "name": "Leonardo Bonaventura"
   },
   "license": "MIT",
+  "commands": [
+    "./commands/"
+  ],
   "skills": [
-    "./commands/",
     "./skills/"
   ]
 }

@@ -1,6 +1,6 @@
 ---
 name: os-neo-browser
-description: Use when the repo's `Browser` is os-neo-browser and a browser operation is needed: which BrowserOS neo MCP `run` tool call serves each port operation, the endpoint, and the consent boundary.
+description: "Use when the repo's `Browser` is os-neo-browser and a browser operation is needed: which BrowserOS neo MCP `run` tool call serves each port operation, the endpoint, and the consent boundary."
 allowed-tools: ''
 user-invocable: false
 capabilities:

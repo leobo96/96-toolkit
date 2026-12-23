@@ -1,6 +1,6 @@
 ---
 name: slack-chatting
-description: Use when a skill needs to read Slack channels or threads, search messages or post one, with the Slack Web API through `curl` and no Slack MCP: the token, the method per operation, and the permissions.
+description: "Use when a skill needs to read Slack channels or threads, search messages or post one, with the Slack Web API through `curl` and no Slack MCP: the token, the method per operation, and the permissions."
 allowed-tools: 'Bash(*/slack-chatting/scripts/slack-api.sh conversations.history:*), Bash(*/slack-chatting/scripts/slack-api.sh conversations.replies:*), Bash(*/slack-chatting/scripts/slack-api.sh conversations.list:*), Bash(*/slack-chatting/scripts/slack-api.sh search.messages:*), Bash(*/slack-chatting/scripts/slack-api.sh users.info:*)'
 user-invocable: false
 capabilities:

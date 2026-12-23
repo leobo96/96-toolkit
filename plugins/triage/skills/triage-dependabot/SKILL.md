@@ -31,8 +31,6 @@ capabilities:
 
 ---
 
-Read `../../workflows/use-case-triage-dependabot.yml` (relative to this skill's folder) and run its steps in `depends_on` order, passing the argument given to this command as its input. The rules below govern its steps.
-
 # Triage Dependabot PRs
 
 see `references/triage-dependabot-execution.md`.

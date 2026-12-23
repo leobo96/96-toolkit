@@ -1,6 +1,6 @@
 # Triage sentry prod execution
 
-Command mechanics behind the `use-case-prod-error-triage` policy. `SKILL.md` carries the guard rails and output format; this file carries the exact shell invocations referenced in those rules.
+Command mechanics behind the `use-case-triage-sentry-prod` policy. `SKILL.md` carries the guard rails and output format; this file carries the exact shell invocations referenced in those rules.
 
 ## "Live in prod" check
 

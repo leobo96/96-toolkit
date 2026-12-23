@@ -4,4 +4,4 @@ description: Use when asked to curate or refresh a repo's LLM wiki from its raw 
 disable-model-invocation: true
 ---
 
-Alias for the `curate-wiki` skill: read `../../skills/curate-wiki/SKILL.md` (relative to this command's folder) and follow it, with the argument given to this command.
+Read `../../workflows/use-case-curate-wiki.yml` (relative to this command's folder) and run its steps in `depends_on` order, with the argument given to this command as input. The rules for those steps are in `../../skills/curate-wiki/SKILL.md`: read that file and follow it. If the workflow and those rules disagree, the rules win.

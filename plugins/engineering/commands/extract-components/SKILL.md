@@ -4,4 +4,4 @@ description: Use when extracting reusable components or ui-designer tokens from 
 disable-model-invocation: true
 ---
 
-Alias for the `extract-components` skill: read `../../skills/extract-components/SKILL.md` (relative to this command's folder) and follow it, with the argument given to this command.
+Read `../../workflows/use-case-extract-components.yml` (relative to this command's folder) and run its steps in `depends_on` order, with the argument given to this command as input. The rules for those steps are in `../../skills/extract-components/SKILL.md`: read that file and follow it. If the workflow and those rules disagree, the rules win.

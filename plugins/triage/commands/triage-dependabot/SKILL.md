@@ -5,4 +5,4 @@ argument-hint: "[PR numbers, or empty = every open Dependabot PR]"
 disable-model-invocation: true
 ---
 
-Alias for the `triage-dependabot` skill: read `../../skills/triage-dependabot/SKILL.md` (relative to this command's folder) and follow it, with the argument given to this command.
+Read `../../workflows/use-case-triage-dependabot.yml` (relative to this command's folder) and run its steps in `depends_on` order, with the argument given to this command as input. The rules for those steps are in `../../skills/triage-dependabot/SKILL.md`: read that file and follow it. If the workflow and those rules disagree, the rules win.

@@ -5,4 +5,4 @@ argument-hint: "[--team KEY] [--cycle active|next] [--lang it|en] [--week] [--pu
 disable-model-invocation: true
 ---
 
-Alias for the `plan-my-cycle` skill: read `../../skills/plan-my-cycle/SKILL.md` (relative to this command's folder) and follow it, with the argument given to this command.
+Read `../../workflows/use-case-plan-my-cycle.yml` (relative to this command's folder) and run its steps in `depends_on` order, with the argument given to this command as input. The rules for those steps are in `../../skills/plan-my-cycle/SKILL.md`: read that file and follow it. If the workflow and those rules disagree, the rules win.

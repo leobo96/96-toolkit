@@ -1,6 +1,6 @@
 ---
 name: sign-off-securing
-description: Use when asked to sign off a PR or release for security before shipping to prod: independent verification that ownership, data, headers and dependency risks of the change were checked. Advisory gate that runs after QA sign-off.
+description: "Use when asked to sign off a PR or release for security before shipping to prod: independent verification that ownership, data, headers and dependency risks of the change were checked. Advisory gate that runs after QA sign-off."
 argument-hint: '[PR number or branch]'
 allowed-tools: ''
 user-invocable: false

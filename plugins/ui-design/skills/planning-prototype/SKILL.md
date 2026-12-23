@@ -1,6 +1,6 @@
 ---
 name: planning-prototype
-description: Use when a task changes what a person sees or how information is organised (UI, redesign, site or wiki structure) at tier L: a reviewed prototype artifact and the person's pick come before the implementation plan.
+description: "Use when a task changes what a person sees or how information is organised (UI, redesign, site or wiki structure) at tier L: a reviewed prototype artifact and the person's pick come before the implementation plan."
 user-invocable: false
 capabilities:
   inputs:

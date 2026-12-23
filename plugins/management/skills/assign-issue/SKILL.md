@@ -1,6 +1,6 @@
 ---
 name: assign-issue
-description: Use when a set of issues or use-cases is owned by manager-entry: size each one, decide which role one layer below is responsible, load that role's lane before it acts, and verify each task is completed before reporting.
+description: "Use when a set of issues or use-cases is owned by manager-entry: size each one, decide which role one layer below is responsible, load that role's lane before it acts, and verify each task is completed before reporting."
 allowed-tools: ''
 user-invocable: false
 capabilities:

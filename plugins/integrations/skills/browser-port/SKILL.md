@@ -1,6 +1,6 @@
 ---
 name: browser-port
-description: Use when a skill needs to drive a browser (navigate, screenshot, inspect page state) and must not name a vendor: this is the browser port, it defines the operations and picks the adapter by the repo's `Browser` key.
+description: "Use when a skill needs to drive a browser (navigate, screenshot, inspect page state) and must not name a vendor: this is the browser port, it defines the operations and picks the adapter by the repo's `Browser` key."
 user-invocable: false
 capabilities:
   inputs:

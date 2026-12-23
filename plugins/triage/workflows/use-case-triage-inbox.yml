@@ -36,6 +36,12 @@ steps:
     outputs:
       - linear_items
     depends_on: []
+  - id: root-cause
+    depends_on:
+      - pull-ci
+      - pull-error-monitor
+      - pull-support
+      - pull-linear
   - id: umbrella-issue
     inputs:
       ci_failures: "{{ steps.pull-ci.outputs.failing_ci }}"
@@ -46,10 +52,7 @@ steps:
       - umbrella_issue_url
       - sub_issues
     depends_on:
-      - pull-ci
-      - pull-error-monitor
-      - pull-support
-      - pull-linear
+      - root-cause
 timeout: 1800
 retries: 2
 on_failure: escalate_to_user

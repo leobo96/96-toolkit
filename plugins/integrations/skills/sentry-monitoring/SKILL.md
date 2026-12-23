@@ -1,6 +1,6 @@
 ---
 name: sentry-monitoring
-description: Use when the repo's `Error monitoring` is Sentry and an error-monitor operation is needed: the CLI and REST commands that serve each port operation, the helper scripts for recurring queries, and the permissions.
+description: "Use when the repo's `Error monitoring` is Sentry and an error-monitor operation is needed: the CLI and REST commands that serve each port operation, the helper scripts for recurring queries, and the permissions."
 allowed-tools: 'Bash(*/sentry-monitoring/scripts/sentry-issues.sh:*), Bash(*/sentry-monitoring/scripts/sentry-issue.sh:*), Bash(*/sentry-monitoring/scripts/sentry-api.sh:*), Bash(*/sentry-monitoring/scripts/sentry-resolve.sh:*), Bash(sentry-cli organizations list:*), Bash(sentry-cli projects list:*)'
 user-invocable: false
 capabilities:

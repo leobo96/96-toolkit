@@ -1,6 +1,6 @@
 ---
 name: airtable-tables
-description: Use when a skill needs to read or change Airtable bases, tables or records with the Airtable REST API through `curl` and no Airtable MCP: the token, the endpoint per operation, and the permissions.
+description: "Use when a skill needs to read or change Airtable bases, tables or records with the Airtable REST API through `curl` and no Airtable MCP: the token, the endpoint per operation, and the permissions."
 allowed-tools: 'Bash(*/airtable-tables/scripts/airtable-api.sh GET:*)'
 user-invocable: false
 capabilities:

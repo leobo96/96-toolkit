@@ -1,6 +1,6 @@
 ---
 name: agents-md-designing
-description: Use when writing AGENTS.md — the ordered read list for AI coding tools: rules, decision map, then relevant contracts.
+description: "Use when writing AGENTS.md — the ordered read list for AI coding tools: rules, decision map, then relevant contracts."
 user-invocable: false
 capabilities:
   inputs:

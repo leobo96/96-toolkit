@@ -7,8 +7,11 @@
     "name": "Leonardo Bonaventura"
   },
   "license": "MIT",
+  "commands": [
+    "./commands/"
+  ],
   "skills": [
-    "./commands/", "./skills/"
+    "./skills/"
   ],
   "extensions": {
     "com.nousresearch.hermes": {

@@ -82,8 +82,8 @@ Agents (preloaded skills per agent are in each plugin's `agents/` folder): `mana
 || `code-simplifying` | dev-ex | domain | DevEx ||
 || `constraint-driven-developing` | dev-ex | domain | DevEx ||
 || `source-driven-developing` | dev-ex | domain | DevEx ||
-| `use-case-nonprod-error-triage` | triage | application | Product Ops |
-| `use-case-prod-error-triage` | triage | application | Product Ops |
+| `use-case-triage-sentry-nonprod` | triage | application | Product Ops |
+| `use-case-triage-sentry-prod` | triage | application | Product Ops |
 | `use-case-prod-error-resolution` | triage | application | Product Ops |
 | `use-case-triage-dependabot` | triage | application | Product Ops |
 | `use-case-triage-inbox` | triage | application | Product Ops |
@@ -191,8 +191,8 @@ All use-case skills are named `use-case-*` and live in `plugins/application/skil
 | `use-case-add-content` | Add a page/post/note to the site | `workflows/add-content.yml` |
 | `use-case-bugfix` | Reproduce, root-cause, fix, verify a bug | `workflows/bugfix.yml` |
 | `use-case-create-feature` | Spec, design, implement, review, ship a feature | `workflows/create-feature.yml` |
-| `use-case-prod-error-triage` | Triage unresolved PROD errors | `workflows/prod-error-triage.yml` |
-| `use-case-nonprod-error-triage` | Triage unresolved NON-PROD errors | `workflows/nonprod-error-triage.yml` |
+| `use-case-triage-sentry-prod` | Triage unresolved PROD errors | `workflows/prod-error-triage.yml` |
+| `use-case-triage-sentry-nonprod` | Triage unresolved NON-PROD errors | `workflows/nonprod-error-triage.yml` |
 | `use-case-prod-error-resolution` | Fix triaged errors (umbrella PR) | — |
 | `use-case-triage-inbox` | Triage CI, errors, support, Linear inboxes | `workflows/triage-inbox.yml` |
 | `use-case-plan-my-cycle` | List my Todo and In Progress issues of the current cycle across teams, propose a plan, stop for approval | — |
@@ -215,7 +215,34 @@ All use-case skills are named `use-case-*` and live in `plugins/application/skil
 | `use-case-redesign-brief` | product-research | application | ux-researcher |
 | `use-case-product-flow-coordination` | product-research | application | Product flow coordination |
 
-Every command in `plugins/admin/commands/` is a thin alias of a skill, except `asking-questions`, a standalone command that calls `ask-user` on the pending decision ("asking-questions" means ask-user). `triage-sentry-nonprod` and `triage-sentry-prod` alias `use-case-nonprod-error-triage` and `use-case-prod-error-triage`, `skills-organization-adding` and `add-rule` alias `skills-organization-adding` (the latter its add-one-rule mode). `init-product` and `init-design` alias `init-product-context` and `domain-visual-init-design-context`. `triage-inbox` and `triage-pr-comments` alias `use-case-triage-inbox` and `use-case-triage-pr-comments`. `plan-my-cycle` aliases `use-case-plan-my-cycle`. `next-optimizing` aliases `next-optimizing` ("what is next"); `pb` aliases `next-optimizing` (the progress bar). Commands that share their skill's name: `curate-wiki`, `hotfix`, `ship`, `promote`, `backport`, `retarget-branch`, `issue-tracker-creating`, `extract-components`, `prompt-auditing`, `triage-dependabot`, `enforcement-opportunities-finding`.
+Every command is verb-first and dispatches the workflow of the same name in its plugin.
+
+| Command | Workflow |
+|---|---|
+| `/dev-ex:add-rule` | `use-case-add-rule` |
+| `/dev-ex:add-skills` | `use-case-add-skills` |
+| `/dev-ex:adopt-skills-library` | `use-case-adopt-skills-library` |
+| `/dev-ex:audit-prompts` | `use-case-audit-prompts` |
+| `/dev-ex:find-enforcement-opportunities` | `use-case-find-enforcement-opportunities` |
+| `/documentation:curate-wiki` | `use-case-curate-wiki` |
+| `/engineering:extract-components` | `use-case-extract-components` |
+| `/product-research:create-tracker-issue` | `use-case-create-tracker-issue` |
+| `/product-research:init-product` | `use-case-init-product` |
+| `/product-research:plan` | `use-case-plan` |
+| `/product-research:plan-my-cycle` | `use-case-plan-my-cycle` |
+| `/release:backport` | `use-case-backport` |
+| `/release:hotfix` | `use-case-hotfix` |
+| `/release:promote` | `use-case-promote` |
+| `/release:retarget-branch` | `use-case-retarget-branch` |
+| `/release:ship` | `use-case-ship` |
+| `/session:ask-questions` | `use-case-ask-questions` |
+| `/session:whats-next` | `use-case-whats-next` |
+| `/triage:triage-dependabot` | `use-case-triage-dependabot` |
+| `/triage:triage-inbox` | `use-case-triage-inbox` |
+| `/triage:triage-pr-comments` | `use-case-triage-pr-comments` |
+| `/triage:triage-sentry-nonprod` | `use-case-triage-sentry-nonprod` |
+| `/triage:triage-sentry-prod` | `use-case-triage-sentry-prod` |
+| `/visual:init-design` | `use-case-init-design` |
 
 ## Skill notes
 
@@ -225,7 +252,7 @@ Every command in `plugins/admin/commands/` is a thin alias of a skill, except `a
 - **Backend:** `ddd-cqrs-backend`, `serverless-backend`.
 - **Context and CI:** `agent-behavior-rules` (weigh per-session token cost; also scheduled, headless and cloud-run work), `ci-failure-fixing` (parallel CI diagnose-and-fix).
 - **Git flow by repo roles:** `checks-preflight` (report-only checks before a ticket), `hotfix`, `backport` (merges the base into the integration branch); they read the base, integration and release branches and the tool keys from the repo's vocabulary (concepts in `vocabulary-port`).
-- **Generalized:** `ship` (ship a PR end to end by repo roles), `use-case-prod-error-triage`, `use-case-nonprod-error-triage`, `use-case-triage-dependabot`, `analytics-tracking-auditing`, `use-case-idea-to-prd`, `use-case-prd-to-tracker-work`, `use-case-write-support-articles`, `auditing-test-suite`, `migration-schema-persisting` (also PR split and release sequencing), `sst-stage-operating` (CloudFormation export removal, secret fixes, full stage wipe); each reads its tools and paths from the repo's vocabulary keys.
+- **Generalized:** `ship` (ship a PR end to end by repo roles), `use-case-triage-sentry-prod`, `use-case-triage-sentry-nonprod`, `use-case-triage-dependabot`, `analytics-tracking-auditing`, `use-case-idea-to-prd`, `use-case-prd-to-tracker-work`, `use-case-write-support-articles`, `auditing-test-suite`, `migration-schema-persisting` (also PR split and release sequencing), `sst-stage-operating` (CloudFormation export removal, secret fixes, full stage wipe); each reads its tools and paths from the repo's vocabulary keys.
 - **New apps:** `satellite-app-linking`.
 - **Shell and environment:** `plugins/guard/hooks/guards/` (`guard-prod-curl-pkill.sh`, `guard-aws-stripe-destructive.sh`, `guard-lockfiles.sh`, `guard-worktree-rm.sh`, `guard-test-invocation.sh`).
 - **Working style:** `principles-coding`, `verification-bug-fixing` (QA), `agent-behavior-rules`, `monorepo-health-check` (dev-ex), `shared-engineer-roles`.
@@ -251,7 +278,7 @@ The skill folders are flat (`skills/<name>/`); each skill's spec-driven developm
 
 - **0-core:** `create-slides-artifact`, `handoff`, `write-team-messages`, `vocabulary-port`, `infra-adapters-vocabulary`, `next-optimizing`, `main`, `asking-questions`, `manager-entry-agent-soul`, `progress-showing`, `roots-composing`
 - **1-specify:** `use-case-idea-to-prd`, `agentic-manager-product-design-ui-prototype-design`, `use-case-write-support-articles`, `agentic-manager-product-design-ux-rules`
-- **2-plan:** `issue-tracker-creating`, `principles-coding`, `use-case-prd-to-tracker-work`, `use-case-prod-error-triage`, `use-case-nonprod-error-triage`, `checks-preflight`, `migration-schema-persisting` (platform)
+- **2-plan:** `issue-tracker-creating`, `principles-coding`, `use-case-prd-to-tracker-work`, `use-case-triage-sentry-prod`, `use-case-triage-sentry-nonprod`, `checks-preflight`, `migration-schema-persisting` (platform)
 - **3-implement:** `serverless-backend`, `spec-driven-coding`, `ddd-cqrs-backend`, `agentic-manager-product-design-ui-motion-rules`, `load-speed-reviewing`, `product-eng-scaffold-backend-module`, `react-component-rules`, `frontend-api-layer`, `app-routing-rules`, `storybook-rules`, `typescript-rules`, `zod-schema-rules`
 - **4-verify:** `convention-auditing` (eng-reviewer), `verification-bug-fixing` (QA), `agentic-manager-product-design-reviewer-critique-review` (ui-designer-reviewer), `pr-hygiene-gating`, `test-architecture-rules` (QA) `sweep-pre-launch` (QA; whole-app ship check before a launch), `frontend-craft-rules` (eng-reviewer; UI diff standards).
 - **5-ship:** `releases-releasing` (platform), `backport` (platform), `retarget-branch` (platform); `ship`, `promote` (platform — release manager); `sign-off` (QA — independent sign-off before ship)

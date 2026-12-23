@@ -1,6 +1,6 @@
 ---
 name: ui-copy-rules
-description: Use when writing or reviewing user-facing copy, translation/glossary content, and Italian copy: voice, tone and language conventions.
+description: "Use when writing or reviewing user-facing copy, translation/glossary content, and Italian copy: voice, tone and language conventions."
 user-invocable: false
 capabilities:
   inputs:

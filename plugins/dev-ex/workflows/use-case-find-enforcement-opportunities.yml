@@ -1,0 +1,30 @@
+name: use-case-find-enforcement-opportunities
+kind: workflow
+description: "Find skill rules a lint rule or hook could enforce. Report only."
+inputs:
+  - name: argument
+    type: string
+    description: "The argument given to the command"
+outputs:
+  - name: report
+    type: string
+depends_on:
+  - skill: enforcement-opportunities-finding
+    reason: "Holds the rules for every step"
+steps:
+  - id: inventory-enforced
+    description: "List the lint rules and hooks already in place."
+    depends_on: []
+  - id: classify-rules
+    description: "Class every rule bullet as lint rule, hook, neither or already covered."
+    depends_on: [inventory-enforced]
+  - id: measure-candidates
+    description: "Count and sample the hits of the top candidates."
+    depends_on: [classify-rules]
+  - id: report
+    description: "Rank them, draft each build row, end with one next action. Write nothing."
+    depends_on: [measure-candidates]
+timeout: 1800
+retries: 1
+on_failure: escalate_to_user
+idempotency_key: "{{ workflow_id }}:find-enforcement-opportunities"

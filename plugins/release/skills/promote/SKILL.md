@@ -1,6 +1,6 @@
 ---
 name: promote
-description: Use when asked to open the staging-to-master promotion PR as a draft and hand it over. Command alias: the rules live in the platform skills `releases-releasing, checks-preflight`; follow them.
+description: "Use when asked to open the staging-to-master promotion PR as a draft and hand it over. Command alias: the rules live in the platform skills `releases-releasing, checks-preflight`; follow them."
 user-invocable: false
 user-invocable: false
 argument-hint: "[PR number or branch]"

@@ -8,7 +8,7 @@ capabilities:
     - name: repo
       type: string
       required: false
-      description: repo (default: current)
+      description: "repo (default: current)"
     - name: --since
       type: string
       required: false
@@ -30,8 +30,6 @@ capabilities:
     timeout: 60
 
 ---
-
-Read `../../workflows/use-case-triage-pr-comments.yml` (relative to this skill's folder) and run its steps in `depends_on` order, passing the argument given to this command as its input. The rules below govern its steps.
 
 # Triage comments on my PRs
 

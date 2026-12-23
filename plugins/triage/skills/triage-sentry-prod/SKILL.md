@@ -1,6 +1,6 @@
 ---
 name: triage-sentry-prod
-description: Use when triaging unresolved PROD error-monitoring issues. Runs the use-case-prod-error-triage workflow.
+description: Use when triaging unresolved PROD error-monitoring issues. Runs the use-case-triage-sentry-prod workflow.
 user-invocable: false
 argument-hint: "[error-monitoring issue ids, or empty = the findings in this conversation]"
 capabilities:
@@ -18,8 +18,8 @@ capabilities:
       type: string
       description: Created or updated issue reference
   preconditions:
-    - skill: use-case-prod-error-triage
-      reason: References use-case-prod-error-triage in skill body
+    - skill: use-case-triage-sentry-prod
+      reason: References use-case-triage-sentry-prod in skill body
   effects:
     - asks_user: false
       writes_outside: false
@@ -31,11 +31,9 @@ capabilities:
 
 ---
 
-Read `../../workflows/use-case-prod-error-triage.yml` (relative to this skill's folder) and run its steps in `depends_on` order, passing the argument given to this command as its input. The rules below govern its steps.
-
 # Triage prod error-monitoring issues (investigation)
 
-Input = `$ARGUMENTS` if given, else the unresolved error-monitoring issues of every `Prod environments` entry for the last 30 days (`references/triage-errors.md`, prod scope; non-prod is `use-case-nonprod-error-triage`). Mechanics: `references/triage-sentry-prod-execution.md`.
+Input = `$ARGUMENTS` if given, else the unresolved error-monitoring issues of every `Prod environments` entry for the last 30 days (`references/triage-errors.md`, prod scope; non-prod is `use-case-triage-sentry-nonprod`). Mechanics: `references/triage-sentry-prod-execution.md`.
 
 **Report-only.** Never create a branch, worktree, PR or code, and never resolve, ignore or assign an issue unless the user asks this turn. Writing to the tracker is the triage umbrella's job, not this skill's.
 

@@ -148,8 +148,8 @@ Role: maintainer. Lives at `plugins/maintainer-skills/skills/`
 
 | SKILL.md name | Folder name | What it does |
 |--------------|-------------|--------------|
-| `use-case-prod-error-triage` | `use-case-prod-error-triage` | Triaging prod error-monitoring issues; root-cause findings, umbrella PR with sub-PRs per fix. |
-| `use-case-nonprod-error-triage` | `use-case-nonprod-error-triage` | Triaging non-prod error-monitoring issues (staging, dev, personal); grouped by stage then category. |
+| `use-case-triage-sentry-prod` | `use-case-triage-sentry-prod` | Triaging prod error-monitoring issues; root-cause findings, umbrella PR with sub-PRs per fix. |
+| `use-case-triage-sentry-nonprod` | `use-case-triage-sentry-nonprod` | Triaging non-prod error-monitoring issues (staging, dev, personal); grouped by stage then category. |
 
 ---
 

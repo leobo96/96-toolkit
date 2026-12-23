@@ -58,3 +58,10 @@ else:
             yaml.safe_load(open(path))
         except yaml.YAMLError as error:
             print(f"invalid YAML: {path}: {str(error).splitlines()[0]}")
+    # frontmatter that does not parse can make Claude Code ignore `user-invocable: false`
+    for path in glob.glob("plugins/*/skills/*/SKILL.md") + glob.glob("plugins/*/commands/*/SKILL.md"):
+        front = re.match(r"---\n(.*?\n)---", open(path).read(), re.S)
+        try:
+            yaml.safe_load(front[1] if front else "")
+        except yaml.YAMLError:
+            print(f"invalid frontmatter YAML: {path}")

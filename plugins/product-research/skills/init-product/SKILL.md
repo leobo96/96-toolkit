@@ -1,13 +1,11 @@
 ---
 name: init-product
-description: Use when initializing or updating a project's PRODUCT.md context layer - audience and jobs, surfaces and modes, proof ledger, constraints, anti-goals, success signals. Runs the use-case-init-product-context workflow.
+description: Use when initializing or updating a project's PRODUCT.md context layer - audience and jobs, surfaces and modes, proof ledger, constraints, anti-goals, success signals. Runs the use-case-init-product workflow.
 user-invocable: false
 argument-hint: <project path>
 ---
 
 # Init PRODUCT.md
-
-Read `../../workflows/use-case-init-product-context.yml` (relative to this skill's folder) and run its steps in `depends_on` order, passing the argument given to this command as its input. A step naming `product-context` means the rules below: apply them here, do not invoke this command again.
 
 ## Common init protocol
 

@@ -1,6 +1,6 @@
 ---
 name: ship
-description: Use when asked to open the PR if needed, gate the merge, merge to the base branch. Command alias: the rules live in the platform skills `merge-gating, pr-hygiene-gating, releases-releasing`; follow them.
+description: "Use when asked to open the PR if needed, gate the merge, merge to the base branch. Command alias: the rules live in the platform skills `merge-gating, pr-hygiene-gating, releases-releasing`; follow them."
 user-invocable: false
 user-invocable: false
 argument-hint: "[PR number or branch]"

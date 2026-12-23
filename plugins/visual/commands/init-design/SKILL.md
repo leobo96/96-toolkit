@@ -5,4 +5,4 @@ argument-hint: <project path>
 disable-model-invocation: true
 ---
 
-Alias for the `init-design` skill: read `../../skills/init-design/SKILL.md` (relative to this command's folder) and follow it, with the argument given to this command.
+Read `../../workflows/use-case-init-design.yml` (relative to this command's folder) and run its steps in `depends_on` order, with the argument given to this command as input. The rules for those steps are in `../../skills/init-design/SKILL.md`: read that file and follow it. If the workflow and those rules disagree, the rules win.
