@@ -52,8 +52,10 @@ Written in the repo's `Copy language` (else the language of the PRD).
 2. **Trace.** One row per requirement: its id, the screen or state, the release,
    the status (decided, proposed, unverified). A requirement with no screen
    gets a row saying why. Never invent an id, a release or a screen's rule.
-   An existing design is checked against the latest decisions: list what is
-   missing or out of date.
+   Status and release are separate columns; a release the PRD gives by theme,
+   not by requirement, is labelled deduced.
+   An existing design is opened screen by screen, never judged by its titles:
+   list what to reuse, what contradicts the PRD and what is missing.
 3. **Gaps.** Look for requirements that need something from a later release,
    conflicting decisions, and states with no behaviour (empty, error, waiting,
    too little data, one or many). Ask through ask-user, recommended first, only
