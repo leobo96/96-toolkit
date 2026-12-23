@@ -193,6 +193,11 @@
       "permanent": true
     },
     {
+      "source": "/skills/create-web-page",
+      "destination": "/en/plugins/visual/skills/create-web-page/",
+      "permanent": true
+    },
+    {
       "source": "/skills/curate-wiki",
       "destination": "/en/plugins/documentation/skills/curate-wiki/",
       "permanent": true
@@ -480,6 +485,11 @@
     {
       "source": "/skills/refresh-site-ui",
       "destination": "/en/plugins/product-research/skills/refresh-site-ui/",
+      "permanent": true
+    },
+    {
+      "source": "/skills/refresh-web-page",
+      "destination": "/en/plugins/visual/skills/refresh-web-page/",
       "permanent": true
     },
     {

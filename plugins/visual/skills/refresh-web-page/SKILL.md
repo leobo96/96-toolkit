@@ -14,6 +14,8 @@ capabilities:
       type: string
       description: What was built, what was verified and what was not
   preconditions:
+    - skill: design-repository
+      reason: No design before Mobbin and Refero references
     - skill: product-context
       reason: Grounds audience and proof
     - skill: design-model
@@ -38,6 +40,8 @@ Asked to do this task itself (not loaded only for its rules): run `../../workflo
 
 # Refresh a web page
 
+**References first.** Do not design until the gate of the `design-repository` dependency has passed: references from Mobbin and from Refero, searched and recorded.
+
 Change a page that exists without losing what works. Design rules are
 `web-design-rules`: load it and follow it; this skill only fixes the order and
 the stops.
@@ -57,7 +61,7 @@ the stops.
 - **Renders** are at 390, 768 and 1440 px, in every locale and theme the page
   ships. A check the browser cannot run is reported as not verified.
 - **Review** means a fresh agent that loads the `visual-review` dependency and
-  gets the renders, gate output, decisions and waivers. Fix P0 and P1, list
+  gets the renders, gate output, references, decisions and waivers. Fix P0 and P1, list
   the rest; after two rounds, ask.
 - **Decision log:** one file, named in the plan, written from the plan step on.
 - **Scroll that fails "Earn it first"** (`immersive-scroll.md`): say which test
@@ -65,6 +69,8 @@ the stops.
   or a recorded override. Floor items are never overridden.
 
 ## Steps and their gates
+
+Before the plan or the depth choice, the `references` step runs: pass the `design-repository` gate and write the record in the decision log, starting that file then.
 
 1. **Ground.** Product context (`product-context` dependency), project facts,
    and the `design-model` gate on DESIGN.md. Missing file: run `init-design`

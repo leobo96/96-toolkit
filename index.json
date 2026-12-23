@@ -305,7 +305,7 @@
       "target": "design-repository-port",
       "target_kind": "skill",
       "target_path": "plugins/integrations/skills/design-repository-port/SKILL.md",
-      "need": "optional"
+      "need": "required"
     },
     {
       "alias": "refero-design-repo",
@@ -1599,7 +1599,7 @@
     },
     {
       "name": "design-repository-port",
-      "description": "Use when a skill needs to search design inspiration repositories (Refero, Mobbin) and must not name a vendor: this is the design-repository port, it defines the operations and picks the adapter by the repo's `DesignRepository` key.",
+      "description": "Use when any design work is about to start (slides, website, prototype, canvas frames, app UI) or a skill searches design references: the gate 'no design before references from Mobbin and Refero', the port operations and the adapters.",
       "plugin": "integrations",
       "kind": "skill",
       "path": "plugins/integrations/skills/design-repository-port/SKILL.md"
@@ -1641,7 +1641,7 @@
     },
     {
       "name": "mobbin-design-repo",
-      "description": "Use when the repo's `DesignRepository` is Mobbin and a design-inspiration search is needed: which Mobbin search query serves each port operation, and the permissions.",
+      "description": "Use when design references are searched in Mobbin: which Mobbin MCP tool serves each port operation, the setup and the permissions.",
       "plugin": "integrations",
       "kind": "skill",
       "path": "plugins/integrations/skills/mobbin-design-repo/SKILL.md"
@@ -1669,7 +1669,7 @@
     },
     {
       "name": "refero-design-repo",
-      "description": "Use when the repo's `DesignRepository` is Refero and a design-inspiration search is needed: which Refero search query serves each port operation, and the permissions.",
+      "description": "Use when design references are searched in Refero: which Refero MCP tool serves each port operation, the setup and the permissions.",
       "plugin": "integrations",
       "kind": "skill",
       "path": "plugins/integrations/skills/refero-design-repo/SKILL.md"

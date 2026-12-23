@@ -11,6 +11,8 @@ capabilities:
       type: string
       description: Result of the skill execution
   preconditions:
+    - skill: design-repository
+      reason: No design before Mobbin and Refero references
   effects:
     - asks_user: false
       writes_outside: false
@@ -23,6 +25,8 @@ capabilities:
 
 
 # Leo site UI refresh
+
+**References first.** Do not design until the gate of the `design-repository` dependency has passed: references from Mobbin and from Refero, searched and recorded.
 
 Refresh the leobo96.github.io personal site user interface while staying inside
 the DESIGN.md design system. DESIGN.md is the source of truth for tokens,

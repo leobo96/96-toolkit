@@ -9,6 +9,8 @@ capabilities:
       type: string
       description: Result of the skill execution
   preconditions:
+    - skill: design-repository
+      reason: No design before Mobbin and Refero references
   effects:
     - asks_user: false
       writes_outside: false
@@ -20,6 +22,8 @@ capabilities:
 ---
 
 # Design-system tokens
+
+**References first.** Do not design until the gate of the `design-repository` dependency has passed: references from Mobbin and from Refero, searched and recorded.
 
 Tokens hold every raw value in one place. A screen asks for a job (`--critical`, `--type-title`), never a look (`red`, `24px`).
 

@@ -60,6 +60,12 @@ capabilities:
       reason: References use-case-run-designer-quality-review in skill body
     - skill: analytics-port
       reason: References analytics-port in skill body
+    - skill: design-repository-port
+      reason: References design-repository-port in skill body
+    - skill: mobbin-design-repo
+      reason: References mobbin-design-repo in skill body
+    - skill: refero-design-repo
+      reason: References refero-design-repo in skill body
   effects:
     - asks_user: false
       writes_outside: false
@@ -76,6 +82,13 @@ capabilities:
 ## Capabilities
 
 Full session entry and routing-doing: holds the session tools and permissions, sizes and routes the person's request, is the only outside-system caller, and coordinates code review and QA sign-off. Resolves port contracts through adapter skills and routes request types through use cases.
+
+## Design references
+
+Before dispatching any role that designs (visual direction first), search Mobbin
+and Refero through `design-repository-port` (`mobbin-design-repo`,
+`refero-design-repo`) and put the record in the brief as `References`. An
+unreachable repository stops the design unless the person waives it.
 
 ## Preloaded skills (lane load)
 

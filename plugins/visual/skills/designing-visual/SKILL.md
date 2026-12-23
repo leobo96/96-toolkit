@@ -9,6 +9,8 @@ capabilities:
       type: string
       description: Result of the skill execution
   preconditions:
+    - skill: design-repository
+      reason: No design before Mobbin and Refero references
     - skill: visual-color
       reason: Requires visual-color dependency port
     - skill: visual-typography
@@ -27,6 +29,8 @@ capabilities:
 
 
 # Visual design
+
+**References first.** Do not design until the gate of the `design-repository` dependency has passed: references from Mobbin and from Refero, searched and recorded.
 
 Same layer as product-engineer (Layer 3 — Product, Designer, Coder). Part of the designer hand that product-engineer feeds; its review sub-skill is audited by the reviewer sidecar.
 

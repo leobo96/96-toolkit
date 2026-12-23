@@ -9,6 +9,8 @@ outputs:
   - name: report
     type: string
 depends_on:
+  - skill: design-repository
+    reason: "No design before Mobbin and Refero references"
   - skill: create-web-page
     reason: "Holds the rules for every step"
   - skill: web-design-rules
@@ -20,9 +22,12 @@ steps:
   - id: frame
     description: "Mode, kind, action, audience, source and where the page lives; ask the gaps."
     depends_on: [ground]
+  - id: references
+    description: "Search Mobbin and Refero and record the references; no design before this."
+    depends_on: [frame]
   - id: material-and-copy
     description: "Material inventory, claim ledger and copy."
-    depends_on: [frame]
+    depends_on: [references]
   - id: plan
     description: "Token, section and motion plan, counterfactual test, go-ahead, DESIGN.md if missing."
     depends_on: [material-and-copy]
