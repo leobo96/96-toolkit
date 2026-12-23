@@ -29,7 +29,8 @@ export function ConceptsListWidget({ lang, concepts }: { lang: Lang; concepts: a
           href: `${basePath()}/${lang}/concepts/${c.slug}/`,
           label: c.title,
           description: c.lede,
-          titlePreset: "entryTitleCompact",
+          titlePreset: "body",
+          titleClassName: "font-semibold phone:w-sidebar",
         }))}
       />
     </DocsPageLayout>
