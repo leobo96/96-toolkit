@@ -1,6 +1,6 @@
 ---
 name: launchdarkly-flags
-description: Use when the repo uses LaunchDarkly feature flags and a flag must be read or changed: the `ldcli` commands, the helper scripts, the permissions, and why a progressive rollout does not fit a flag that carries a number.
+description: "Use when the repo uses LaunchDarkly feature flags and a flag must be read or changed: the `ldcli` commands, the helper scripts, the permissions, and why a progressive rollout does not fit a flag that carries a number."
 allowed-tools: 'Bash(*/launchdarkly-flags/scripts/ld-flag-get.sh:*), Bash(*/launchdarkly-flags/scripts/ld-flag-set.sh:*), Bash(*/launchdarkly-flags/scripts/ld-api.sh:*), Bash(ldcli flags get:*), Bash(ldcli flags list:*), Bash(ldcli projects list:*), Bash(ldcli environments list:*), Bash(ldcli config --list:*)'
 user-invocable: false
 capabilities:

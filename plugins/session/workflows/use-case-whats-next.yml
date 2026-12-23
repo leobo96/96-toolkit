@@ -1,0 +1,27 @@
+name: use-case-whats-next
+kind: workflow
+description: "Report the next actions from live state."
+inputs:
+  - name: argument
+    type: string
+    description: "The argument given to the command"
+outputs:
+  - name: report
+    type: string
+depends_on:
+  - skill: next-optimizing
+    reason: "Holds the rules for every step"
+steps:
+  - id: read-state
+    description: "Read PRs, runs, worktrees and open items in the order the rules give."
+    depends_on: []
+  - id: rank
+    description: "Rank at most five actions, each with a time estimate."
+    depends_on: [read-state]
+  - id: ask-next
+    description: "Ask which one to do; say 'Nothing to do' when nothing is pending."
+    depends_on: [rank]
+timeout: 1800
+retries: 1
+on_failure: escalate_to_user
+idempotency_key: "{{ workflow_id }}:whats-next"

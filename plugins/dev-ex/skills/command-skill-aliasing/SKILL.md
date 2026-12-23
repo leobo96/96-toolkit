@@ -24,14 +24,14 @@ capabilities:
 
 ## When to use
 
-A user-invoked command that needs implementation lives as a skill in its role's plugin, with a thin alias command in `admin/commands/` so existing slash-name invocations keep working.
+A user-invoked command that needs implementation lives as a skill in its role's plugin, with a command in the same plugin's `commands/` so existing slash-name invocations keep working.
 
 **Not every skill needs a command alias.** Skills that are only invoked by agents (preloaded or called via the Skill tool) stay as skills with no command wrapper. Only create an alias command when there's an existing user-facing slash name that needs a skill backing it.
 
 ## Prerequisites
 
 - Target plugin exists (for example the product manager, the maintainer, the developer experience agent or the platform operator)
-- The command folder exists under `plugins/<owner-plugin>/commands/<name>/`
+- The command folder exists under `plugins/<owner-plugin>/commands/<command>/`
 - `scripts/renames.tsv` is writable
 
 ## Steps
@@ -54,29 +54,22 @@ disable-model-invocation: true
 
 Skills do not set this flag; only user-invoked commands do.
 
-### 3. Create the alias command (only if the name was user-invoked)
+### 3. Create the command (only if the name was user-invoked)
 
-If the old command name was invoked by users via slash commands, create `plugins/<target-plugin>/commands/<name>/SKILL.md`:
+`plugins/<target-plugin>/commands/<command>/SKILL.md`, where `<command>` is verb-first and never a `-ing` form, even when the skill is:
 
 ```yaml
 ---
-name: <name>
-description: Use when <purpose> — alias for the `<name>` skill; see that skill for full rules, steps and output.
+name: <command>
+description: Use when <purpose>.
 argument-hint: <hint>
 disable-model-invocation: true
 ---
 
-# <title> (alias)
-
-This command is an alias for the `<name>` skill. All rules, guard rails, steps and output are defined there:
-
-- `plugins/<target-plugin>/skills/<name>/SKILL.md` — policy, guard rails, steps, output
-- `plugins/<target-plugin>/skills/<name>/references/` — execution mechanics
-
-Invoke the `<name>` skill directly rather than this alias when possible.
+Read `../../workflows/use-case-<command>.yml` (relative to this command's folder) and run its steps in `depends_on` order. The rules for those steps are in `../../skills/<name>/SKILL.md`: read that file and follow it.
 ```
 
-If the skill is agent-only (preloaded or called via Skill tool), skip this step — no alias command needed.
+Add `plugins/<target-plugin>/workflows/use-case-<command>.yml`, and list `./commands/` under `commands` in the plugin's `.claude-plugin/plugin.json`. `tests/run.sh` checks all of it.
 
 ### 4. Update `plugin-reorganization-plan.md`
 

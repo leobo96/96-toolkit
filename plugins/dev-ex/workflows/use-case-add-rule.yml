@@ -1,0 +1,30 @@
+name: use-case-add-rule
+kind: workflow
+description: "Add one rule to the owning skill, or turn PR review comments into rules."
+inputs:
+  - name: argument
+    type: string
+    description: "The argument given to the command"
+outputs:
+  - name: report
+    type: string
+depends_on:
+  - skill: skills-organization-adding
+    reason: "Holds the rules for every step"
+steps:
+  - id: classify-input
+    description: "Read the argument: one rule sentence, or a PR whose review comments become rules."
+    depends_on: []
+  - id: find-owner
+    description: "Find the one skill that owns the rule; ask on a tie."
+    depends_on: [classify-input]
+  - id: dry-run
+    description: "Show the dry run of the bullet; a clean dry run is the confirmation."
+    depends_on: [find-owner]
+  - id: apply
+    description: "Write the rule and report the changed files and checks. Never commit."
+    depends_on: [dry-run]
+timeout: 1800
+retries: 1
+on_failure: escalate_to_user
+idempotency_key: "{{ workflow_id }}:add-rule"

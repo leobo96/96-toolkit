@@ -252,7 +252,7 @@ skill	leo-domain-shared-dev-servers	dev-servers	word
 skill	leo-domain-shared-feature-map	feature-map	word
 skill	leo-domain-shared-handoff	handoff	word
 skill	leo-domain-shared-main	main	word
-skill	leo-domain-shared-whats-next	whats-next	word
+skill	leo-domain-shared-whats-next	next-optimizing	word
 skill	leo-domain-shared-write-team-messages	write-team-messages	word
 skill	leo-domain-ui-design-canvas-spec	canvas-spec	word
 skill	leo-domain-ui-design-design-system-agents-md	design-system-agents-md	word
@@ -505,7 +505,7 @@ skill	leo-copy-reviewing	copy-reviewing	word
 skill	leo-copywriter-builder-agent-soul	copywriter-builder-agent-soul	word
 skill	leo-copywriter-reviewer-agent-soul	copywriter-reviewer-agent-soul	word
 skill	leo-create-slides-artifact	create-slides-artifact	word
-skill	leo-create-tracker-issue	create-tracker-issue	word
+skill	leo-create-tracker-issue	issue-tracker-creating	word
 skill	leo-curate-wiki	curate-wiki	word
 skill	leo-cut-text	cut-text	word
 skill	leo-debug-bug-fix-verification	debug-bug-fix-verification	word
@@ -534,7 +534,7 @@ skill	leo-eng-agent-soul	eng-agent-soul	word
 skill	leo-eng-reviewer-agent-soul	eng-reviewer-agent-soul	word
 skill	leo-extract-components	extract-components	word
 skill	leo-feature-map	feature-map	word
-skill	leo-find-enforcement-opportunities	find-enforcement-opportunities	word
+skill	leo-find-enforcement-opportunities	enforcement-opportunities-finding	word
 skill	leo-foundations-rules	foundations-rules	word
 skill	leo-git-flow-release	git-flow-release	word
 skill	leo-handoff	handoff	word
@@ -643,7 +643,7 @@ skill	leo-visual-design	visual-design	word
 skill	leo-visual-designer-visual-design-builder-agent-soul	visual-designer-visual-design-builder-agent-soul	word
 skill	leo-visual-designer-visual-design-reviewer-agent-soul	visual-designer-visual-design-reviewer-agent-soul	word
 skill	leo-web-design-rules	web-design-rules	word
-skill	leo-whats-next	whats-next	word
+skill	leo-whats-next	next-optimizing	word
 skill	leo-wiki-guidelines	wiki-guidelines	word
 skill	leo-write-team-messages	write-team-messages	word
 # Wave 5 (slice reorganization): drop the brand/plugin prefix from skill names; soul skills follow <agent>-agent-soul.
@@ -666,7 +666,7 @@ skill	product-eng-typescript-rules	typescript-rules	word
 skill	product-eng-zod-schema-rules	zod-schema-rules	word
 skill	domain-dev-ex-add-skills-to-organization	add-skills-to-organization	word
 skill	domain-dev-ex-declutter-cleanup	declutter-cleanup	word
-skill	domain-dev-ex-find-enforcement-opportunities	find-enforcement-opportunities	word
+skill	domain-dev-ex-find-enforcement-opportunities	enforcement-opportunities-finding	word
 skill	domain-dev-ex-session-prompt-audit	session-prompt-audit	word
 skill	domain-shared-pb	progress-bar	word
 skill	ui-design-builder-soul	ui-design-builder-agent-soul	word
@@ -698,12 +698,10 @@ skill	manager-entry-template-design	ui-design-builder-template	word
 
 skill	code-simplification	code-simplifying	word
 skill	add-skills-to-organization	skills-organization-adding	word
-skill	adopt-skills-library	library-skills-adopting	word
 skill	analytics-tracking-audit	analytics-tracking-auditing	word
 skill	command-to-skill-alias	command-skill-aliasing	word
 skill	constraint-driven-development	constraint-driven-developing	word
 skill	cut-text	text-cutting	word
-skill	find-enforcement-opportunities	enforcement-opportunities-finding	word
 skill	receiving-code-review	code-review-receiving	word
 skill	session-prompt-audit	prompt-auditing	word
 skill	source-driven-development	source-driven-developing	word
@@ -751,12 +749,10 @@ skill	auq	asking-questions	word
 skill	preferences	preferences-reading	word
 skill	progress-bar	progress-showing	word
 skill	session-consolidation-decisions	decisions-consolidating	word
-skill	whats-next	next-optimizing	word
 skill	composition-root	roots-composing	word
 skill	impersonate-role	role-impersonating	word
 skill	routing	routing-doing	word
 skill	brainstorm	plan-braining	word
-skill	create-tracker-issue	issue-tracker-creating	word
 skill	email-practices	practices-emailing	word
 skill	plg	generating-plg	word
 skill	site-ui-refresh	refresh-site-ui	word
@@ -774,3 +770,6 @@ skill	feature-flags-launchdarkly	launchdarkly-flags	word
 skill	support-inbox-intercom	intercom-support	word
 skill	tables-airtable	airtable-tables	word
 skill	tracker-linear	linear-tracker	word
+skill	use-case-init-product-context	use-case-init-product	word
+skill	use-case-prod-error-triage	use-case-triage-sentry-prod	word
+skill	use-case-nonprod-error-triage	use-case-triage-sentry-nonprod	word

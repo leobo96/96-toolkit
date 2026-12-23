@@ -1,6 +1,6 @@
 ---
 name: promote
-description: Use when opening or updating a promotion draft PR between long-lived branches — alias for the `promote` skill; see that skill for full rules, steps and output.
+description: Use when opening or updating a promotion draft PR between long-lived branches — runs the use-case-promote workflow.
 argument-hint: '[integration | merged]   (default: base to release)'
 disable-model-invocation: true
 allowed-tools: ''
@@ -9,7 +9,7 @@ capabilities:
     - name: integration
       type: string
       required: false
-      description: integration | merged]   (default: base to release)
+      description: "integration | merged]   (default: base to release)"
   outputs:
     - name: draft
       type: string
@@ -26,4 +26,4 @@ capabilities:
 
 ---
 
-Alias for `promote`.
+Read `../../workflows/use-case-promote.yml` (relative to this command's folder) and run its steps in `depends_on` order, with the argument given to this command as input. The rules for those steps are in `../../skills/promote/SKILL.md`: read that file and follow it. Ask through ask-user before any step that merges, pushes to a shared branch or deletes. If the workflow and those rules disagree, the rules win.

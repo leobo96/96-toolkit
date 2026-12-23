@@ -31,7 +31,7 @@ All command skills moved to `plugins/admin-tools/skills/`. These are thin aliase
 All workflows use `use-case-*` naming:
 - `plugins/delivery/workflows/use-case-*.yml`
 - `plugins/documentation/workflows/use-case-*.yml`
-- `plugins/platform/workflows/use-case-*.yml`
+- `plugins/release/workflows/use-case-*.yml`
 - `plugins/product-research/workflows/use-case-*.yml`
 - `plugins/triage/workflows/use-case-*.yml`
 
@@ -43,7 +43,3 @@ All workflows use `use-case-*` naming:
 ## Skills deleted (covered by workflows)
 
 19 `run-*` skills deleted since they have matching `use-case-*` workflows.
-
-## Empty plugin deleted
-
-- `plugins/release/` (old commands are now in admin-tools)

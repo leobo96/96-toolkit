@@ -82,8 +82,8 @@ Deleted or emptied: `orchestrator-review`, `orchestrator-plan` (replaced by `ctp
 | declutter-cleanup | declutter-cleanup |
 | analytics-tracking-auditing | analytics-tracking-auditing |
 | hotfix | hotfix |
-| use-case-prod-error-triage | use-case-prod-error-triage |
-| use-case-nonprod-error-triage | use-case-nonprod-error-triage |
+| use-case-triage-sentry-prod | use-case-triage-sentry-prod |
+| use-case-triage-sentry-nonprod | use-case-triage-sentry-nonprod |
 | triage-dependabot | use-case-triage-dependabot |
 | use-case-write-support-articles | use-case-write-support-articles |
 | orchestrator-playbook-steps | ctpo-manager-playbook |

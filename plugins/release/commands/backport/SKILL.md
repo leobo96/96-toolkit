@@ -1,6 +1,6 @@
 ---
 name: backport
-description: Use when the base branch must be merged back into the integration branch — alias for the `backport` skill; see that skill for full rules, steps and output.
+description: Use when the base branch must be merged back into the integration branch — runs the use-case-backport workflow.
 disable-model-invocation: true
 capabilities:
   inputs:
@@ -24,4 +24,4 @@ capabilities:
 
 ---
 
-Alias for `backport`.
+Read `../../workflows/use-case-backport.yml` (relative to this command's folder) and run its steps in `depends_on` order, with the argument given to this command as input. The rules for those steps are in `../../skills/backport/SKILL.md`: read that file and follow it. Ask through ask-user before any step that merges, pushes to a shared branch or deletes. If the workflow and those rules disagree, the rules win.

@@ -117,3 +117,5 @@ plugins/ui-design/skills/spec-canvas/SKILL.md|model-designing
 plugins/ui-design/skills/reviewing-critique-ui/SKILL.md|model-designing
 plugins/ui-design/skills/components-designing/SKILL.md|model-designing
 plugins/ui-design/skills/checks-components-designing/SKILL.md|model-designing
+# `plan` here is the planning step, not the product-research command of the same name.
+plugins/ui-design/skills/planning-prototype/SKILL.md|plan

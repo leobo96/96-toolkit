@@ -1,17 +1,17 @@
 name: use-case-run-prod-error-resolution
 kind: workflow
-description: "Resolve prod error-monitoring findings: plan, umbrella PR, resolve. Investigation is use-case-prod-error-triage."
+description: "Resolve prod error-monitoring findings: plan, umbrella PR, resolve. Investigation is use-case-triage-sentry-prod."
 inputs:
   - name: error_issue_ids
     type: string
     description: "Error-monitoring issue IDs, or empty to use findings in conversation"
     required: false
 depends_on:
-  - skill: use-case-prod-error-triage
-    reason: "References use-case-prod-error-triage in skill body"
+  - skill: use-case-triage-sentry-prod
+    reason: "References use-case-triage-sentry-prod in skill body"
 steps:
   - id: plan-fixes
-    skill: use-case-prod-error-triage
+    skill: use-case-triage-sentry-prod
     inputs:
       error_issue_ids: "{{ inputs.error_issue_ids }}"
     outputs:

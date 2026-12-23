@@ -1,11 +1,14 @@
 # sourced by tests/run.sh; uses its helpers and variables
 echo "== skill folders"
-# Every plugin that ships a skills/ folder lists ./skills/ in plugin.json .skills
+# Every plugin lists ./skills/ under .skills and ./commands/ under .commands: with the
+# commands key a typed command wins over a same-named skill, so it can dispatch its workflow
 for pj in "$SRC"/plugins/*/.claude-plugin/plugin.json; do
   plugin_dir="$(cd "$(dirname "$pj")/.." && pwd)"
   if [[ -d "$plugin_dir/skills" && -n "$(ls -A "$plugin_dir/skills" 2>/dev/null)" ]]; then
-    want="./skills/"; [[ -d "$plugin_dir/commands" ]] && want="./commands/,./skills/"
-    [[ "$(jq -r '.skills | join(",")' "$pj")" == "$want" ]] || bad "$(basename "$plugin_dir"): plugin.json .skills must list $want when it ships a skills/ folder"
+    [[ "$(jq -r '.skills | join(",")' "$pj")" == "./skills/" ]] || bad "$(basename "$plugin_dir"): plugin.json .skills must list ./skills/"
+  fi
+  if [[ -d "$plugin_dir/commands" ]]; then
+    [[ "$(jq -r '.commands // [] | join(",")' "$pj")" == "./commands/" ]] || bad "$(basename "$plugin_dir"): plugin.json .commands must list ./commands/"
   fi
 done
 # Each skill lives directly under its own plugin's skills/ or commands/

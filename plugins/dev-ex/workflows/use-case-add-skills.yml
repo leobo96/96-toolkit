@@ -1,0 +1,33 @@
+name: use-case-add-skills
+kind: workflow
+description: "Bring new knowledge into the organization: place, fold, extract or add one rule."
+inputs:
+  - name: argument
+    type: string
+    description: "The argument given to the command"
+outputs:
+  - name: report
+    type: string
+depends_on:
+  - skill: skills-organization-adding
+    reason: "Holds the rules for every step"
+steps:
+  - id: choose-mode
+    description: "Pick exactly one mode from what the input is."
+    depends_on: []
+  - id: analyze
+    description: "Read-only analysis: generic check, owner, placement score."
+    depends_on: [choose-mode]
+  - id: show-plan
+    description: "Show the plan or dry run and ask for confirmation."
+    depends_on: [analyze]
+  - id: apply
+    description: "Apply the confirmed plan. Never commit or push."
+    depends_on: [show-plan]
+  - id: report
+    description: "Report the changes, checks run and what is unverified."
+    depends_on: [apply]
+timeout: 1800
+retries: 1
+on_failure: escalate_to_user
+idempotency_key: "{{ workflow_id }}:add-skills"

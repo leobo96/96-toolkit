@@ -1,11 +1,9 @@
-name: use-case-prod-error-triage
+name: use-case-triage-sentry-prod
 kind: workflow
-description: "Triage unresolved PROD error-monitoring issues. Ranked by user and revenue impact, root-caused, grouped, spec'd as related issues. Investigation only, report-only."
+description: "Triage unresolved PROD error-monitoring issues. Ranked by user and revenue impact, root-caused and grouped, with specs drafted in the report. Investigation only, report-only."
 depends_on:
   - skill: error-monitor-port
     reason: "Reads prod error monitoring issues"
-  - skill: tracker-port
-    reason: "Creates spec issues for root-caused groups"
 steps:
   - id: pull-errors
     inputs:
@@ -28,7 +26,6 @@ steps:
       groups: "{{ steps.root-cause.outputs.groups }}"
       root_causes: "{{ steps.root-cause.outputs.root_causes }}"
     outputs:
-      - spec_issues
       - fix_specs
     depends_on:
       - root-cause

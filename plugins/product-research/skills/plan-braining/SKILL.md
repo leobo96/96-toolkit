@@ -1,6 +1,6 @@
 ---
 name: plan-braining
-description: Use when a request needs a plan before implementation: one-line, 5-bullet or spec-first plan by task size, with go-ahead at medium and large.
+description: "Use when a request needs a plan before implementation: one-line, 5-bullet or spec-first plan by task size, with go-ahead at medium and large."
 user-invocable: false
 argument-hint: "<the goal to plan-braining a plan for> [--size small|medium|large] [--constraints <known constraints>]"
 capabilities:
@@ -75,4 +75,4 @@ If no spec exists yet, create it from the goal (user-visible behavior, acceptanc
 - Output language: English unless the repo's `Issue language` key says otherwise.
 - Never spawn a reviewer for your own plan — review is the controller's job and runs after your report.
 
-`--size` overrides the size; otherwise infer it from the goal. The `use-case-plan` workflow (`../../workflows/use-case-plan.yml`) runs these same rules.
+`--size` overrides the size; otherwise infer it from the goal.

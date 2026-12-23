@@ -10,7 +10,8 @@
 
 ## Skill naming and plugin convention
 
-- Skill, agent, hook and script names carry no brand prefix: `<skill-name>`, not `<plugin-name>-<skill-name>`. The brand lives in the marketplace namespace (`96-toolkit`) and the plugin `displayName` labels. A command lives in the `commands/` folder of the plugin that owns the capability and may share a bare name with its skill (`asking-questions`, `main`, `next-optimizing`, `curate-wiki`); the plugin namespace distinguishes them.
+- Skill, agent, hook and script names carry no brand prefix: `<skill-name>`, not `<plugin-name>-<skill-name>`. The brand lives in the marketplace namespace (`96-toolkit`) and the plugin `displayName` labels. A command lives in the `commands/` folder of the plugin that owns the capability and may share a bare name with its skill (`curate-wiki`, `init-product`); the plugin namespace distinguishes them.
+- A command name is verb-first (`audit-prompts`, `ask-questions`), never a `-ing` form, even when its skill is. Each command dispatches `workflows/use-case-<command>.yml` of its own plugin, and that plugin's manifest lists `./commands/` under `commands`, so a typed command wins over a same-named skill.
 - One skill per folder; plugin membership is declared by location, not by name prefix.
 - Plugin ids are descriptive, with the brand carried by the marketplace namespace and the `displayName` label (`qa@96-toolkit`, "96 QA"). Conceptually they still follow three layers:
   - Domain plugins (`copywriting`, `dev-ex`, `documentation`, `engineering`, `delivery`, `management`, `platform`, `integrations`, `product-research`, `qa`, `release`, `security`, `session`, `triage`, `ui-design`, `visual`) — core orchestratable skills, the atomic capabilities that use cases compose.
@@ -33,7 +34,7 @@
 
 - Every `SKILL.md` frontmatter includes a `capabilities` block declaring `inputs`, `outputs`, `preconditions`, `effects` and `eval`.
 - The orchestrator reads this frontmatter (not prose) to validate that preconditions are met before dispatching a skill, and to parse structured input/output between steps.
-- Commands keep their `disable-model-invocation: true` and are thin aliases pointing at the skill that holds the rules.
+- Commands keep their `disable-model-invocation: true`: they dispatch their workflow and point at the skill that holds the rules.
 
 ## Agent manifest and contract
 

@@ -44,9 +44,9 @@ DevEx skills: improve agent capabilities, set context, change model mix, codebas
 - skill `use-case-dev-servers`
 - skill `use-case-feature-map`
 - command `add-rule`
-- command `skills-organization-adding`
-- command `enforcement-opportunities-finding`
-- command `prompt-auditing`
+- command `add-skills`
+- command `find-enforcement-opportunities`
+- command `audit-prompts`
 
 Depends on: none
 
@@ -196,9 +196,9 @@ Session habits for working with the person: ask-user decisions, the main working
 - skill `preferences-reading`
 - skill `progress-showing`
 - skill `next-optimizing`
-- command `asking-questions`
+- command `ask-questions`
 - command `main`
-- command `next-optimizing`
+- command `whats-next`
 
 Depends on: none
 
@@ -206,9 +206,9 @@ Depends on: none
 
 Triage slice: the unresolved prod and non-prod error-monitoring issues, Dependabot PRs, PR review comments and the combined inbox, each ending in a verdict or a tracker issue. Includes the user-invoked triage commands.
 
-- skill `use-case-nonprod-error-triage`
+- skill `use-case-triage-sentry-nonprod`
 - skill `use-case-run-prod-error-resolution`
-- skill `use-case-prod-error-triage`
+- skill `use-case-triage-sentry-prod`
 - skill `use-case-triage-dependabot`
 - skill `use-case-triage-inbox`
 - skill `use-case-triage-pr-comments`
@@ -278,7 +278,7 @@ Product research skills catalogue: idea to PRD, PRD to tracker work, tracker iss
 - skill `use-case-product-flow-coordination`
 - skill `use-case-redesign-brief`
 - skill `ux-researcher-agent-soul`
-- command `issue-tracker-creating`
+- command `create-tracker-issue`
 - command `init-product`
 - command `plan-my-cycle`
 

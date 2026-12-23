@@ -1,0 +1,33 @@
+name: use-case-init-design
+kind: workflow
+description: "Record a project's visual identity in DESIGN.md from its real code."
+inputs:
+  - name: argument
+    type: string
+    description: "The argument given to the command"
+outputs:
+  - name: report
+    type: string
+depends_on:
+  - skill: init-design
+    reason: "Holds the rules for every step"
+steps:
+  - id: inspect
+    description: "Read CSS, tokens, assets and live surfaces."
+    depends_on: []
+  - id: ask-gaps
+    description: "Ask only the qualitative gaps; missing facts become placeholders."
+    depends_on: [inspect]
+  - id: write-design-md
+    description: "Write or reconcile DESIGN.md with tokens verbatim from code and computed contrast."
+    depends_on: [ask-gaps]
+  - id: validate
+    description: "Run the model's check script and resolve every reference."
+    depends_on: [write-design-md]
+  - id: review
+    description: "Hand off to an independent visual review and report."
+    depends_on: [validate]
+timeout: 1800
+retries: 1
+on_failure: escalate_to_user
+idempotency_key: "{{ workflow_id }}:init-design"

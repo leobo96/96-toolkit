@@ -5,4 +5,4 @@ argument-hint: <the rule, in one sentence>
 disable-model-invocation: true
 ---
 
-Alias for the `add-rule` skill: read `../../skills/add-rule/SKILL.md` (relative to this command's folder) and follow it, with the argument given to this command.
+Read `../../workflows/use-case-add-rule.yml` (relative to this command's folder) and run its steps in `depends_on` order, with the argument given to this command as input. The rules for those steps are in `../../skills/skills-organization-adding/SKILL.md`: read that file and follow it. Use its add-one-rule mode. If the workflow and those rules disagree, the rules win.

@@ -46,7 +46,7 @@ Each entry is verified at its own commit. An entry whose paths changed since the
 
 ## Admin commands
 
-- **What:** 19 commands only the user can invoke: ship, promote, hotfix, backport, retarget, triage, add rule, add skills, init product, init design and more.
+- **What:** 24 verb-first commands only the user can invoke (ship, promote, hotfix, backport, retarget, triage, add rule, add skills, init product, init design and more), each dispatching a use-case workflow of the same name.
 - **Surfaces:** `/*` slash commands.
 - **Backend:** `plugins/<owner-plugin>/commands/<name>/SKILL.md`; each sets `disable-model-invocation: true` and mostly aliases a skill in another plugin (`ship` is `ship`).
 - **Specs:** `plugins/<owner-plugin>/commands/<name>/eval`, `tests/cases/14-add-rule.sh`, `tests/cases/20-docs-list-every-skill.sh`.
@@ -86,7 +86,7 @@ Each entry is verified at its own commit. An entry whose paths changed since the
 - **Backend:** `plugins/delivery/skills/*` (6 skills).
 - **Integrations:** Sentry, Dependabot, the support inbox.
 - **Terms:** umbrella PR: one PR with one sub-PR per fix; hotfix: a fix branched from the Base branch, needs an `Integration branch` key.
-- **Entry points:** `plugins/triage/skills/use-case-prod-error-triage/SKILL.md`, `plugins/agentic-platform/skills/hotfix/SKILL.md`.
+- **Entry points:** `plugins/triage/skills/use-case-triage-sentry-prod/SKILL.md`, `plugins/agentic-platform/skills/hotfix/SKILL.md`.
 - **Verified:** 61ff795d · 2026-12-08 · confidence medium
 
 ## QA and security sign-off

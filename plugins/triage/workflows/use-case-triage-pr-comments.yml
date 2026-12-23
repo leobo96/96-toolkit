@@ -22,15 +22,19 @@ steps:
       - ignore_items
     depends_on:
       - pull-pr-comments
-  - id: fix-and-reply
-    inputs:
-      fix_items: "{{ steps.categorize-comments.outputs.fix_items }}"
-      reply_items: "{{ steps.categorize-comments.outputs.reply_items }}"
-    outputs:
-      - pr_url
-      - tracker_updates
+  - id: plan
     depends_on:
       - categorize-comments
+  - id: fix
+    outputs:
+      - pr_url
+    depends_on:
+      - plan
+  - id: reply
+    outputs:
+      - tracker_updates
+    depends_on:
+      - fix
 timeout: 1800
 retries: 2
 on_failure: escalate_to_user

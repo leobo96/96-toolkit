@@ -1,0 +1,33 @@
+name: use-case-extract-components
+kind: workflow
+description: "Extract reusable components and tokens, or set up a component library."
+inputs:
+  - name: argument
+    type: string
+    description: "The argument given to the command"
+outputs:
+  - name: report
+    type: string
+depends_on:
+  - skill: extract-components
+    reason: "Holds the rules for every step"
+steps:
+  - id: choose-mode
+    description: "Extract, set up or audit; ask before creating a library."
+    depends_on: []
+  - id: discover
+    description: "Read the shared UI, tokens and tooling; scan and filter candidates."
+    depends_on: [choose-mode]
+  - id: plan
+    description: "Plan components, tokens, variants and migration order."
+    depends_on: [discover]
+  - id: build-and-migrate
+    description: "Build with stories and types, then migrate every call site."
+    depends_on: [plan]
+  - id: verify-and-report
+    description: "Typecheck, lint, tests and stories, then the before/after table."
+    depends_on: [build-and-migrate]
+timeout: 1800
+retries: 1
+on_failure: escalate_to_user
+idempotency_key: "{{ workflow_id }}:extract-components"

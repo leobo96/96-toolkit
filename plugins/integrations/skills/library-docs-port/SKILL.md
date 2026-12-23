@@ -1,6 +1,6 @@
 ---
 name: library-docs-port
-description: Use when current library or framework documentation is needed before writing code that uses it: the `ctx7` CLI commands that resolve a library id and fetch docs, with no Context7 MCP.
+description: "Use when current library or framework documentation is needed before writing code that uses it: the `ctx7` CLI commands that resolve a library id and fetch docs, with no Context7 MCP."
 allowed-tools: 'Bash(ctx7 library:*), Bash(ctx7 docs:*), Bash(npx --yes ctx7 library:*), Bash(npx --yes ctx7 docs:*)'
 user-invocable: false
 capabilities:

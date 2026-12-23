@@ -8,8 +8,8 @@ inputs:
     description: "The problem or goal to plan for"
   - name: size
     type: string
-    description: "Task size — small, medium, or large"
-    default: "medium"
+    description: "Task size — small, medium, or large; inferred from the goal when not given"
+    required: false
   - name: constraints
     type: string
     description: "Known constraints (budget, timeline, tech, users)"

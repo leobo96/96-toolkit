@@ -4,8 +4,6 @@ description: Use when asked to curate or refresh a repo's LLM wiki from its raw 
 user-invocable: false
 ---
 
-Read `../../workflows/use-case-curate-wiki.yml` (relative to this skill's folder) and run its steps in `depends_on` order, passing the argument given to this command as its input. Its curation step follows the rules below.
-
 # Curate wiki
 
 Curates the wiki from raw sources. The wiki is curated from `docs/raw_sources/` — each raw markdown file is organized into an organized wiki page with plugin navigation sections listing every skill in the relevant plugin(s), linked to their skill folders.

@@ -82,7 +82,7 @@ Rough order: preflight, then PR hygiene, then ship, with merge-gating and promot
 | I want to... | Skill |
 |---|---|
 | Triage errors, inbox and CI in one pass | `use-case-triage-inbox` |
-| Triage prod or non-prod errors | `use-case-prod-error-triage`, `use-case-nonprod-error-triage` |
+| Triage prod or non-prod errors | `use-case-triage-sentry-prod`, `use-case-triage-sentry-nonprod` |
 | Fix triaged errors (umbrella PR) and resolve them in the monitor | `use-case-prod-error-resolution` |
 | Triage Dependabot PRs | `use-case-triage-dependabot` |
 | Triage comments on my PRs | `use-case-triage-pr-comments` |
@@ -134,4 +134,4 @@ Rough order: preflight, then PR hygiene, then ship, with merge-gating and promot
 - The satellite-app skill is `satellite-app-linking`, so it no longer collides with `handoff` (a note for a human teammate). Its capability alias `satellite-app-handoff` is unchanged.
 - `leo-hotfix` lives in `leo-platform` (it was `leo-application-hotfix`); the `urgent-fix` alias moved with it. <!-- renames-skip -->
 - The PRD checks are folded into `product-ux-research-reviewing` (the former `-prd-review` skill is gone).
-- Prod-ops skills moved to `application` as `use-case-*` (e.g. `use-case-prod-error-triage`, `use-case-triage-inbox`). The old `application-prod-ops` plugin was deleted; all its skills are now in `application`.
+- Prod-ops skills moved to `application` as `use-case-*` (e.g. `use-case-triage-sentry-prod`, `use-case-triage-inbox`). The old `application-prod-ops` plugin was deleted; all its skills are now in `application`.

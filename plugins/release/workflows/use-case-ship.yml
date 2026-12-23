@@ -11,6 +11,8 @@ inputs:
 depends_on:
   - skill: checks-preflight
     reason: "Verifies repository state before shipping"
+  - skill: pr-hygiene-gating
+    reason: "Pre-PR hygiene gate"
   - skill: merge-gating
     reason: "Validates merge readiness"
   - skill: releases-releasing
@@ -21,12 +23,25 @@ steps:
     inputs:
       action: "check"
     depends_on: []
+  - id: open-pr
+    skill: releases-releasing
+    inputs:
+      action: "open-pr-if-needed"
+      base: "{{ inputs.base_branch }}"
+    depends_on:
+      - preflight
+  - id: hygiene
+    skill: pr-hygiene-gating
+    inputs:
+      pr_number: "{{ inputs.pr_number }}"
+    depends_on:
+      - open-pr
   - id: merge-gating
     skill: merge-gating
     inputs:
       pr_number: "{{ inputs.pr_number }}"
     depends_on:
-      - preflight
+      - hygiene
   - id: ship-pr
     skill: releases-releasing
     inputs:
@@ -34,6 +49,13 @@ steps:
       pr_number: "{{ inputs.pr_number }}"
     depends_on:
       - merge-gating
+  - id: backport
+    skill: releases-releasing
+    inputs:
+      action: "backport"
+      source: "{{ inputs.base_branch }}"
+    depends_on:
+      - ship-pr
 timeout: 1800
 retries: 1
 on_failure: escalate_to_user

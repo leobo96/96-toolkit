@@ -104,10 +104,11 @@ Names that stay literal because the harness needs them: an agent's `skills:` pre
 
 Commands by plugin:
 
-- `dev-ex`: `add-rule`, `skills-organization-adding`, `enforcement-opportunities-finding`, `prompt-auditing`.
-- `documentation`: `docs-governance`.
+- `dev-ex`: `add-rule`, `add-skills`, `adopt-skills-library`, `audit-prompts`, `find-enforcement-opportunities`.
+- `documentation`: `curate-wiki`.
 - `engineering`: `extract-components`.
-- `session`: `asking-questions`, `main`, `next-optimizing`.
-- `product-research`: `issue-tracker-creating`, `init-product`, `plan-my-cycle`.
+- `product-research`: `create-tracker-issue`, `init-product`, `plan`, `plan-my-cycle`.
 - `release`: `backport`, `hotfix`, `promote`, `retarget-branch`, `ship`.
+- `session`: `ask-questions`, `whats-next`.
 - `triage`: `triage-dependabot`, `triage-inbox`, `triage-pr-comments`, `triage-sentry-nonprod`, `triage-sentry-prod`.
+- `visual`: `init-design`.

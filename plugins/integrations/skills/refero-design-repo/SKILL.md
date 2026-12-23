@@ -1,6 +1,6 @@
 ---
 name: refero-design-repo
-description: Use when the repo's `DesignRepository` is Refero and a design-inspiration search is needed: which Refero search query serves each port operation, and the permissions.
+description: "Use when the repo's `DesignRepository` is Refero and a design-inspiration search is needed: which Refero search query serves each port operation, and the permissions."
 allowed-tools: 'WebFetch(refero.co/*)'
 user-invocable: false
 capabilities:

@@ -1,6 +1,6 @@
 ---
 name: progress-showing
-description: Use when asked for a progress bar or "pb": prints a 20-cell bar with percent, the step list and one next action for where the current work stands. Report-only.
+description: "Use when asked for a progress bar or \"pb\": prints a 20-cell bar with percent, the step list and one next action for where the current work stands. Report-only."
 argument-hint: "[percent 0-100, or empty = infer from the task list or plan]"
 disallowed-tools: Edit Write NotebookEdit
 user-invocable: false

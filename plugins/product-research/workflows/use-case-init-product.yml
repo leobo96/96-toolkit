@@ -1,19 +1,56 @@
 name: use-case-init-product
 kind: workflow
-description: Initialize or update a project's PRODUCT.md context layer.
+description: Initialize or update a project's PRODUCT.md context layer — audience and jobs, surfaces and modes, proof ledger, constraints, anti-goals, success signals.
 inputs:
-  - name: project
+  - name: project_path
     type: string
-    description: Project path
+    description: Path to the project being initialized
+  - name: language
+    type: string
+    description: Output language
+    default: en
 depends_on:
-  - skill: use-case-init-product-context
+  - skill: repo-vocabulary
+    reason: Requires repo-vocabulary dependency port
+  - skill: product-context
+    reason: Requires product-context dependency port
+  - skill: design-critique
+    reason: Requires design-critique dependency port
 steps:
-  - id: init
-    skill: use-case-init-product-context
+  - id: inspect-project
+    skill: repo-vocabulary
     inputs:
-      project: "{{ inputs.project }}"
+      project_path: "{{ inputs.project_path }}"
+    outputs:
+      - current_state
     depends_on: []
+  - id: ask-qualitative-gaps
+    skill: product-context
+    inputs:
+      language: "{{ inputs.language }}"
+      state: "{{ steps.inspect-project.outputs.current_state }}"
+    outputs:
+      - qualitative_gaps
+    depends_on:
+      - inspect-project
+  - id: update-product-md
+    skill: product-context
+    inputs:
+      gaps: "{{ steps.ask-qualitative-gaps.outputs.qualitative_gaps }}"
+      language: "{{ inputs.language }}"
+    outputs:
+      - product_md_path
+    depends_on:
+      - ask-qualitative-gaps
+  - id: validate-and-hand-off
+    skill: design-critique
+    inputs:
+      product_md: "{{ steps.update-product-md.outputs.product_md_path }}"
+    outputs:
+      - validation_result
+    depends_on:
+      - update-product-md
 timeout: 600
 retries: 1
 on_failure: escalate_to_user
-idempotency_key: "{{ workflow_id }}:init-product"
+idempotency_key: "{{ workflow_id }}:use-case-init-product"

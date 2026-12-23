@@ -1,6 +1,6 @@
 ---
 name: opendesign-artifact
-description: Use when the repo's `Artifacts` is OpenDesign and a skill has a finished HTML page (a prototype, a plan) to create as an OpenDesign project, update, or read back, without naming the tool: the operations, their order and the limits.
+description: "Use when the repo's `Artifacts` is OpenDesign and a skill has a finished HTML page (a prototype, a plan) to create as an OpenDesign project, update, or read back, without naming the tool: the operations, their order and the limits."
 user-invocable: false
 capabilities:
   inputs:

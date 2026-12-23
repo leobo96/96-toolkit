@@ -1,6 +1,6 @@
 ---
 name: mobbin-design-repo
-description: Use when the repo's `DesignRepository` is Mobbin and a design-inspiration search is needed: which Mobbin search query serves each port operation, and the permissions.
+description: "Use when the repo's `DesignRepository` is Mobbin and a design-inspiration search is needed: which Mobbin search query serves each port operation, and the permissions."
 allowed-tools: 'WebFetch(mobbin.com/*)'
 user-invocable: false
 capabilities:

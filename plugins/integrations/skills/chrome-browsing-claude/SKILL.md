@@ -1,6 +1,6 @@
 ---
 name: chrome-browsing-claude
-description: Use when the repo's `Browser` is claude-in-chrome and a browser operation is needed: which `mcp__claude-in-chrome__*` tool serves each port operation, the permissions, and the consent boundary.
+description: "Use when the repo's `Browser` is claude-in-chrome and a browser operation is needed: which `mcp__claude-in-chrome__*` tool serves each port operation, the permissions, and the consent boundary."
 allowed-tools: 'mcp__claude-in-chrome__*'
 user-invocable: false
 capabilities:

@@ -1,6 +1,6 @@
 ---
 name: intercom-support
-description: Use when the repo's `Support inbox` is Intercom and a support-inbox operation is needed: which Intercom CLI (`fin`) command serves each port operation, signing in with an access token, and the permissions.
+description: "Use when the repo's `Support inbox` is Intercom and a support-inbox operation is needed: which Intercom CLI (`fin`) command serves each port operation, signing in with an access token, and the permissions."
 allowed-tools: 'Bash(fin conversations list:*), Bash(fin conversations get:*), Bash(fin conversations search:*), Bash(fin tickets search:*), Bash(fin tickets get:*), Bash(fin ticket-types list:*), Bash(fin articles list:*), Bash(fin articles get:*), Bash(fin articles search:*), Bash(fin me:*), Bash(npx --yes @intercom/cli conversations list:*), Bash(npx --yes @intercom/cli conversations get:*), Bash(npx --yes @intercom/cli conversations search:*), Bash(npx --yes @intercom/cli articles list:*), Bash(npx --yes @intercom/cli articles get:*), Bash(npx --yes @intercom/cli articles search:*), Bash(npx --yes @intercom/cli me:*)'
 user-invocable: false
 capabilities:
