@@ -26,6 +26,7 @@ capabilities:
     pass_criteria:
       - Every ask is classified and kept
       - Every claim has a source and a grade, and each source is read, sampled or not read
+      - Every related tracker issue is read, none sampled, and each reaches the ledger or is set aside with its reason
     timeout: 1800
 ---
 
@@ -63,6 +64,9 @@ matches the product; its design is not judged.
 Search the tracker with whole words and synonyms, in every language the
 team writes: a stem or one term misses issues, and titles often do not say
 the feature.
+
+**The tracker is never sampled.** Read every related issue before the ledger:
+follow `references/source-exploration.md`, "Tracker issues".
 
 | Grade | Means |
 |---|---|

@@ -46,7 +46,7 @@ capabilities:
   eval:
     pass_criteria:
       - Every claim in the report has a source or is labelled an assumption
-      - Each source is marked read, sampled or not read
+      - Each source is marked read, sampled or not read; the tracker is always read in full
       - Every user question names the decision its answer changes
       - Past phase 3, the report is published as a presentation artifact, provisional until final
       - Every skipped phase is named with its reason
@@ -71,7 +71,7 @@ Each phase has a gate. Do not start the next one before the gate holds.
 | # | Phase | Output | Gate |
 |---|---|---|---|
 | 1 | Kick-off | Outcome, constraints, decision and deadline | The decision to take is named |
-| 2 | Explore | Evidence ledger and, for an existing feature, its limits | Each source read, sampled or not read |
+| 2 | Explore | Evidence ledger and, for an existing feature, its limits | Each source read, sampled or not read; the tracker always read in full |
 | 3 | Frame | Opportunities, assumptions, gaps and who can answer each | Opportunities are problems, not features |
 | 4 | Ask users | Questionnaire page | Page published; each question names the decision it changes |
 | 5 | Provisional report | Presentation artifact with the open gaps | Lint passed; independent review done or marked pending |
