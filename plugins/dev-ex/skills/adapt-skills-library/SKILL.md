@@ -2,7 +2,6 @@
 name: adapt-skills-library
 description: Use when adopting capabilities from an external skills library into a target repo — alias for the library-skills-adopting skill; see that skill for full rules, steps and output.
 user-invocable: false
-user-invocable: false
 capabilities:
   inputs:
     - name: external_repo

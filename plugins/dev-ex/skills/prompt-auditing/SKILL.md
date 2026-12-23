@@ -1,8 +1,8 @@
 ---
 name: prompt-auditing
 description: Use when auditing session logs for prompts the user always answers the same way, or making the orchestrator ask less: finds options accepted every time, manual approvals, one-word replies and hook denials, delivers an HTML report with the findings and proposed edits. Applies nothing.
-allowed-tools: ''
 user-invocable: false
+allowed-tools: ''
 capabilities:
   inputs:
   outputs:

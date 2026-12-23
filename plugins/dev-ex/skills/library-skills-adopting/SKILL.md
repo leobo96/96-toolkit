@@ -1,9 +1,9 @@
 ---
 name: library-skills-adopting
 description: Use when adopting capabilities from an external skills library into a target repo — inventory the target, fetch the external SKILL.md files, gap-analyze covered vs missing, fold behavioral iron laws into agent behavior rules, register any new skills, regenerate the index and run the test suite
+user-invocable: false
 argument-hint: <external library repo URL> <target repo path>
 allowed-tools: ''
-user-invocable: false
 capabilities:
   inputs:
     - name: external_repo

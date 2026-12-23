@@ -264,9 +264,9 @@ Product research skills catalogue: idea to PRD, PRD to tracker work, tracker iss
 - agent `ux-researcher`
 - skill `issue-tracker-creating`
 - skill `practices-emailing`
-- skill `use-case-init-product-context`
-- skill `use-case-plan`
 - skill `gathering-feature-evidence`
+- skill `init-product`
+- skill `plan-braining`
 - skill `generating-plg`
 - skill `pm-reviewer-agent-soul`
 - skill `reviewing`
@@ -299,6 +299,8 @@ Visual design shared by every surface, as a library: visual foundations (hierarc
 - skill `designing-visual`
 - skill `visual-design-builder-agent-soul`
 - skill `visual-design-reviewer-agent-soul`
+- skill `init-design`
+- command `init-design`
 - skill `web-design-rules`
 
 Depends on: none

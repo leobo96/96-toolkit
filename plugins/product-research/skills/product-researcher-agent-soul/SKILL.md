@@ -20,8 +20,8 @@ capabilities:
       reason: References refresh-site-ui in skill body
     - skill: generating-plg
       reason: References generating-plg in skill body
-    - skill: use-case-init-product-context
-      reason: References use-case-init-product-context in skill body
+    - skill: init-product
+      reason: References init-product in skill body
     - skill: use-case-prd-to-tracker-work
       reason: References use-case-prd-to-tracker-work in skill body
     - skill: reviewing
@@ -54,7 +54,7 @@ Impersonating this role loads these skills:
 - `issue-tracker-creating` — author one tracker issue (engineer view, then agent context).
 - `practices-emailing` — decide product email strategy: transactional catalog, lifecycle and compliance.
 - `generating-plg` — plan or review product-led growth for a feature.
-- `use-case-init-product-context` — initialise a project's PRODUCT.md context layer.
+- `init-product` — initialise a project's PRODUCT.md context layer.
 - `reviewing` — review a PRD (checks, P0 to P3).
 - `refresh-site-ui` — refresh the site UI per DESIGN.md tokens.
 

@@ -4,7 +4,7 @@
   "displayName": "96 Product Research",
   "description": "Product research skills catalogue.",
   "skills": [
-    "./skills/"
+    "./commands/", "./skills/"
   ],
   "extensions": {
     "com.nousresearch.hermes": {

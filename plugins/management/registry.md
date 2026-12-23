@@ -50,7 +50,7 @@ The only place an alias is bound to a plugin. A plugin's text says "the `<alias>
 | `prototype-gate` | capability | `ui-design` | `planning-prototype` | optional |
 | `product-manager` | capability | `product-research` | `product-researcher` | optional |
 | `product-flow` | knowledge | `product-research` | `issue-tracker-creating` | optional |
-| `product-context` | knowledge | `product-research` | `cycle-planning` | optional |
+| `product-context` | knowledge | `product-research` | `init-product` | optional |
 | `maintainer` | capability | `management` | `manager-entry` | optional |
 | `promotion` | capability | `platform` | `platform` | optional |
 | `quality-assurance` | capability | `qa` | `qa` | optional |

@@ -1,9 +1,9 @@
 ---
 name: triage-inbox
 description: Use when asked to triage CI, error monitoring, support inbox and Linear inbox together. Opens tracker umbrella issue with 3-line TL;DR plus one table per inbox, root-causes every item, specs rest as related issues, then stops. Never implements.
+user-invocable: false
 argument-hint: "[--since 7d]"
 allowed-tools: ''
-user-invocable: true
 capabilities:
   inputs:
     - name: --since

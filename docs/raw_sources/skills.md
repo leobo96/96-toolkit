@@ -160,6 +160,7 @@ Agents (preloaded skills per agent are in each plugin's `agents/` folder): `mana
 | `ui-copy-rules` | ui-design | domain | Designer |
 | `reviewing-critique-ui` | ui-design | domain | Designer |
 | `designing-visual` | visual | domain | visual-designer-builder / visual-designer-reviewer |
+| `init-design` | visual | domain | visual-designer-builder / visual-designer-reviewer |
 | `designing-diagrams` | visual | domain | visual-designer-builder |
 | `model-designing` | visual | domain | library (DESIGN.md model and compliance gate) |
 | `eng-agent-soul` | engineering | infra | eng |

@@ -2,7 +2,6 @@
 name: add-rule
 description: Use when adding one rule bullet to a skill, or turning PR review comments into rules — alias for the add-one-rule mode of the `skills-organization-adding` skill; see that skill for full rules, steps and output.
 user-invocable: false
-user-invocable: false
 argument-hint: <the rule, in one sentence>
 capabilities:
   inputs:
@@ -31,3 +30,5 @@ capabilities:
     timeout: 60
 
 ---
+
+Use the `skills-organization-adding` skill in its add-one-rule mode, with the argument given to this command: one rule bullet in the owning skill, or the review comments of a PR turned into rules.

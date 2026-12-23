@@ -14,8 +14,6 @@ depends_on:
     reason: Requires repo-vocabulary dependency port
   - skill: product-context
     reason: Requires product-context dependency port
-  - skill: design-context
-    reason: Requires design-context dependency port
   - skill: design-critique
     reason: Requires design-critique dependency port
 steps:
@@ -36,7 +34,7 @@ steps:
     depends_on:
       - inspect-project
   - id: update-product-md
-    skill: design-context
+    skill: product-context
     inputs:
       gaps: "{{ steps.ask-qualitative-gaps.outputs.qualitative_gaps }}"
       language: "{{ inputs.language }}"
