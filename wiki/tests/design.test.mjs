@@ -32,7 +32,7 @@ test('the wiki ships no fonts of its own', () => {
 test('no colour or px literal in src outside styles.css', () => {
   const bad = []
   for (const f of walk(join(root, 'src'))) {
-    if (f.endsWith('styles.css') || f.includes('/generated/') || f.endsWith('routeTree.gen.ts') || !/\.(tsx?|jsx?|css)$/.test(f)) continue
+    if (f.endsWith('styles.css') || f.endsWith('theme-restore.css') || f.includes('/generated/') || f.endsWith('routeTree.gen.ts') || !/\.(tsx?|jsx?|css)$/.test(f)) continue
     // theme-color meta tags are browser chrome and need a literal colour.
     // Drop the whole element (attributes can span lines) before scanning.
     const text = readFileSync(f, 'utf8')

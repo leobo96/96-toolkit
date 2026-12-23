@@ -1,5 +1,5 @@
-import { DocsPageLayout } from '@leobo96/design-system/src/components/DocsPageLayout/DocsPageLayout'
-import { Typography } from '@leobo96/design-system/src/components/Typography'
+import { DocsPageLayout } from '@leobo96/design-system/src/layout/DocsPageLayout/DocsPageLayout'
+import { Typography } from '../../_shared/ui/Typography'
 import { basePath } from '../../_shared/data/data'
 import { t, type Lang } from '../../_shared/lib/i18n'
 import { pluginSidebar } from '../../_shared/lib/model'

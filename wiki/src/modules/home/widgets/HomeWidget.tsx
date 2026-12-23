@@ -1,7 +1,7 @@
 import { Ast } from '../../_shared/ui/ui'
 import { GroupedLinkList } from '@leobo96/design-system/src/components/GroupedLinkList'
 import { RevealList } from '@leobo96/design-system/src/components/RevealList'
-import { Typography } from '@leobo96/design-system/src/components/Typography'
+import { Typography } from '../../_shared/ui/Typography'
 import { InstallCommand } from '@leobo96/design-system/src/components/InstallCommand'
 import { FallbackNote } from '@leobo96/design-system/src/components/FallbackNote'
 import { curated } from '../../_shared/lib/curated'

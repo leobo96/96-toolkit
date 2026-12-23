@@ -2,6 +2,7 @@
    wiki sizes (the --size-* names below) and a few composed pieces as named
    utilities. Everything else is theme utilities in the markup. */
 @import "@leobo96/design-system/theme.css";
+@import "./theme-restore.css";
 
 /* Tailwind skips node_modules: scan the library so the classes only its
    components use (responsive nav among them) are generated. */
@@ -161,8 +162,47 @@ button, a, input, [role="button"] {
 a.clip-hidden:not(:focus) {
   position: absolute;
 }
-code.whitespace-nowrap {
+span.whitespace-nowrap:has(> code) {
   min-width: 0;
   white-space: normal;
   overflow-wrap: anywhere;
+}
+
+/* Library gaps: its links and chips now wrap their text in a Typography span,
+   which hides the colour, weight and case of the element around it. */
+header a:not([hreflang]) {
+  text-decoration: none;
+}
+header + div a {
+  text-decoration: none;
+}
+header kbd {
+  margin-left: var(--spacing-8);
+}
+header nav a,
+header + div nav a {
+  color: var(--color-text-secondary);
+}
+header nav a[aria-current="page"],
+header + div nav a[aria-current="page"] {
+  color: var(--color-text-primary);
+  text-decoration: underline;
+  text-decoration-thickness: var(--underline-thickness-current);
+  text-underline-offset: var(--text-underline-offset-current);
+}
+nav a > span,
+nav li > span {
+  color: inherit;
+}
+nav[aria-label] a.border-l-2 {
+  color: var(--color-text-primary);
+}
+nav[aria-label] a.border-l-2[aria-current="page"] {
+  color: var(--color-accent-text-small);
+  font-weight: var(--font-weight-semibold);
+}
+span.rounded-2.border > span {
+  color: var(--color-text-secondary);
+  letter-spacing: var(--tracking-80);
+  text-transform: uppercase;
 }

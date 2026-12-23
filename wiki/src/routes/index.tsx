@@ -1,6 +1,6 @@
 import { createFileRoute } from '@tanstack/react-router'
 import { basePath } from '../modules/_shared/data/data'
-import { Typography } from '@leobo96/design-system/src/components/Typography'
+import { Typography } from '../modules/_shared/ui/Typography'
 
 // English is the canonical default: / -> /en/ (meta refresh for the static
 // prerender; the hash shim in __root handles old /#/… links first).

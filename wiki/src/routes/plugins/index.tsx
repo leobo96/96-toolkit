@@ -1,6 +1,6 @@
 import { createFileRoute, notFound } from '@tanstack/react-router'
 import { PluginDetailWidget } from '../../modules/plugins/widgets/PluginDetailWidget'
-import { Typography } from '@leobo96/design-system/src/components/Typography'
+import { Typography } from '../../modules/_shared/ui/Typography'
 import { basePath, data as wikiData, pluginByName } from '../../modules/_shared/data/data'
 import { isLang, t, type Lang } from '../../modules/_shared/lib/i18n'
 

@@ -227,7 +227,8 @@ for (const [q, expected] of samples) {
   const sidebarLabels = (html) => {
     const at = html.indexOf('aria-label="Sections"')
     const nav = at < 0 ? '' : html.slice(at).split('</nav>')[0]
-    return [...nav.matchAll(/<summary[^>]*>([^<]*)<\/summary>/g)].map((m) => m[1].trim()).filter((x) => CORE.includes(x))
+    // The library wraps the label in a Typography span: compare text, not markup.
+    return [...nav.matchAll(/<summary[^>]*>(.*?)<\/summary>/g)].map((m) => m[1].replace(/<[^>]*>/g, '').trim()).filter((x) => CORE.includes(x))
   }
   const badOrder = []
   for (const p of data.plugins) {
@@ -243,7 +244,7 @@ for (const [q, expected] of samples) {
     const html = read(`en/plugins/${sk.plugin}/skills/${sk.name}`)
     const how = html.includes('id="how-to-invoke"')
     const ident = html.includes('id="identifier"')
-    if (!html.includes('uppercase tracking-80') || how === ident || how !== (sk.type === 'how-to')) badSkill.push(sk.name)
+    if (!html.includes('rounded-2 border border-border-subtle px-8 py-2') || how === ident || how !== (sk.type === 'how-to')) badSkill.push(sk.name)
     if (sk.type === 'reference' && html.includes('claude plugin install')) refInstall.push(sk.name)
   }
   check('skill pages: a type chip and exactly one of how-to-invoke / identifier', badSkill.length === 0, badSkill.slice(0, 5).join(', '))
