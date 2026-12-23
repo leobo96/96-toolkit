@@ -1,5 +1,4 @@
-import { DocsPageLayout } from '@leobo96/design-system/src/layout/DocsPageLayout/DocsPageLayout'
-import { Prose } from '@leobo96/design-system/src/components/Prose/Prose'
+import { DocsPageLayout } from '@leobo96/design-system/src/components/DocsPageLayout/DocsPageLayout'
 import { FallbackNote } from '@leobo96/design-system/src/components/FallbackNote'
 import { Typography } from '@leobo96/design-system/src/components/Typography'
 import { basePath } from '../../_shared/data/data'
@@ -29,10 +28,10 @@ export function ChangelogWidget({ lang, changelog, s }: { lang: Lang; changelog:
       {lang === 'it' ? <FallbackNote text={s.fallback} /> : null}
       {entries.map((e: any) => (
         <section key={e.id} className="flex flex-col gap-12">
-          <Typography preset="jobTitle" as="h2" id={e.id}>
+          <Typography preset="entryTitleCompact" as="h2" id={e.id}>
             {e.title}
           </Typography>
-          <Prose dangerouslySetInnerHTML={{ __html: sanitizeHtml(e.html) }} />
+          <div className="prose-doc" dangerouslySetInnerHTML={{ __html: sanitizeHtml(e.html) }} />
         </section>
       ))}
     </DocsPageLayout>

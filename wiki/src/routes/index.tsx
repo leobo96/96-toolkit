@@ -16,7 +16,7 @@ export const Route = createFileRoute('/')({
       <Typography preset="sectionHeading" as="h1">
         96 Toolkit<span className="text-vivid-once">*</span>
       </Typography>
-      <Typography preset="body" as="p">
+      <Typography preset="intro" as="p">
         <a href={`${basePath()}/en/`}>/en/</a> · <a href={`${basePath()}/it/`}>/it/</a>
       </Typography>
     </section>

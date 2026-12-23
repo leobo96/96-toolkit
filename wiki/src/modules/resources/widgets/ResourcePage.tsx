@@ -1,5 +1,4 @@
-import { DocsPageLayout } from '@leobo96/design-system/src/layout/DocsPageLayout/DocsPageLayout'
-import { Prose } from '@leobo96/design-system/src/components/Prose/Prose'
+import { DocsPageLayout } from '@leobo96/design-system/src/components/DocsPageLayout/DocsPageLayout'
 import { FallbackNote } from '@leobo96/design-system/src/components/FallbackNote'
 import { basePath } from '../../_shared/data/data';
 import { headingsOf, localize } from '../../_shared/lib/headings';
@@ -31,7 +30,7 @@ export function ResourcePage({
       headings={headingsOf(html)}
     >
       {lang === 'it' ? <FallbackNote text={s.fallback} /> : null}
-      <Prose dangerouslySetInnerHTML={{ __html: sanitizeHtml(localize(html, lang, basePath())) }} />
+      <div className="prose-doc" dangerouslySetInnerHTML={{ __html: sanitizeHtml(localize(html, lang, basePath())) }} />
     </DocsPageLayout>
   )
 }

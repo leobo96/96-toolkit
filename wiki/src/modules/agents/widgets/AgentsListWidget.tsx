@@ -1,4 +1,4 @@
-import { DocsPageLayout } from '@leobo96/design-system/src/layout/DocsPageLayout/DocsPageLayout'
+import { DocsPageLayout } from '@leobo96/design-system/src/components/DocsPageLayout/DocsPageLayout'
 import { GroupedLinkList } from '@leobo96/design-system/src/components/GroupedLinkList'
 import { Typography } from '@leobo96/design-system/src/components/Typography'
 import { t, type Lang } from '../../_shared/lib/i18n'
@@ -23,16 +23,16 @@ export function AgentsListWidget({ lang, agents }: { lang: Lang; agents: any[] }
       prevNext={prevNext}
       headings={[]}
     >
-      {lang === 'it' ? <Typography preset="small" as="p">{s.dataInEnglish}</Typography> : null}
+      {lang === 'it' ? <Typography preset="controlLabel" as="p">{s.dataInEnglish}</Typography> : null}
       <GroupedLinkList
         items={agents.map((a: any) => ({
           href: `/${lang}/agents/${a.name}/`,
           label: a.name,
           description: a.description,
           meta: a.plugin,
-          titleClassName: "font-mono text-regular break-words phone:w-sidebar-width",
+          titleClassName: "font-mono text-14 break-words phone:w-sidebar",
           descriptionClassName: "text-text-secondary",
-          metaClassName: "font-mono text-small text-text-secondary",
+          metaClassName: "font-mono text-13 text-text-secondary",
         }))}
       />
     </DocsPageLayout>

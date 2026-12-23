@@ -1,4 +1,4 @@
-import { DocsPageLayout } from '@leobo96/design-system/src/layout/DocsPageLayout/DocsPageLayout'
+import { DocsPageLayout } from '@leobo96/design-system/src/components/DocsPageLayout/DocsPageLayout'
 import { GroupedLinkList } from '@leobo96/design-system/src/components/GroupedLinkList'
 import { Typography } from '@leobo96/design-system/src/components/Typography'
 import { basePath } from '../../_shared/data/data';
@@ -23,7 +23,7 @@ export function ConceptsListWidget({ lang, concepts }: { lang: Lang; concepts: a
       prevNext={prevNext}
       headings={[]}
     >
-      <Typography preset="body">{s.conceptsLede}</Typography>
+      <Typography preset="intro">{s.conceptsLede}</Typography>
       <GroupedLinkList
         items={concepts.map((c: any) => ({
           href: `${basePath()}/${lang}/concepts/${c.slug}/`,

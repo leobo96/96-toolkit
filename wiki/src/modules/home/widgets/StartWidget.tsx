@@ -1,5 +1,4 @@
-import { DocsPageLayout } from '@leobo96/design-system/src/layout/DocsPageLayout/DocsPageLayout'
-import { Prose } from '@leobo96/design-system/src/components/Prose/Prose'
+import { DocsPageLayout } from '@leobo96/design-system/src/components/DocsPageLayout/DocsPageLayout'
 import { t, type Lang } from '../../_shared/lib/i18n'
 import { sanitizeHtml } from '../../_shared/lib/sanitize'
 import { basePath } from '../../_shared/data/data'
@@ -22,7 +21,7 @@ export function StartWidget({ lang, html, s }: { lang: Lang; html: string; s: Re
       prevNext={prevNext}
       headings={[]}
     >
-      <Prose dangerouslySetInnerHTML={{ __html: sanitizeHtml(html) }} />
+      <div className="prose-doc" dangerouslySetInnerHTML={{ __html: sanitizeHtml(html) }} />
     </DocsPageLayout>
   )
 }
