@@ -21,3 +21,7 @@ See `SKILL.md` frontmatter `capabilities` block for inputs, outputs, preconditio
 - [marketing-pages.md](plugins/visual/skills/web-design-rules/references/marketing-pages.md)
 - [responsive-seo-share.md](plugins/visual/skills/web-design-rules/references/responsive-seo-share.md)
 - [surface-modes.md](plugins/visual/skills/web-design-rules/references/surface-modes.md)
+- [art-direction.md](plugins/visual/skills/web-design-rules/references/art-direction.md)
+- [immersive-scroll.md](plugins/visual/skills/web-design-rules/references/immersive-scroll.md)
+- [landing-page.md](plugins/visual/skills/web-design-rules/references/landing-page.md)
+- [scroll-recipes.md](plugins/visual/skills/web-design-rules/references/scroll-recipes.md)

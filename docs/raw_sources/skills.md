@@ -29,6 +29,8 @@ Agents (preloaded skills per agent are in each plugin's `agents/` folder): `mana
 | `color-rules` | visual | domain | library (visual foundations) |
 | `typography-rules` | visual | domain | library (visual foundations) |
 | `web-design-rules` | visual | domain | library (web design) |
+| `create-web-page` | visual | domain | library (web design) |
+| `refresh-web-page` | visual | domain | library (web design) |
 | `slide-design-rules` | visual | domain | library (slide design) |
 | `reviewing-critique-visual` | visual | domain | library (visual review) |
 | `designing-journey-flow` | ui-design | domain | ui-designer |
@@ -241,6 +243,8 @@ Every command is verb-first, lives in the `admin` plugin and runs the workflow o
 | `/admin:triage-sentry-nonprod` | `use-case-triage-sentry-nonprod` |
 | `/admin:triage-sentry-prod` | `use-case-triage-sentry-prod` |
 | `/admin:init-design` | `use-case-init-design` |
+| `/admin:create-web-page` | `use-case-create-web-page` |
+| `/admin:refresh-web-page` | `use-case-refresh-web-page` |
 
 ## Skill notes
 

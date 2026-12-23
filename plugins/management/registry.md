@@ -104,4 +104,4 @@ Names that stay literal because the harness needs them: an agent's `skills:` pre
 
 Commands, all in `admin`:
 
-- `admin`: `add-rule`, `add-skills`, `auq`, `audit-prompts`, `backport`, `create-tracker-issue`, `curate-wiki`, `extract-components`, `find-enforcement-opportunities`, `hotfix`, `init-design`, `init-product`, `write-plan`, `plan-my-cycle`, `promote`, `retarget-branch`, `ship`, `triage-dependabot`, `triage-inbox`, `triage-pr-comments`, `triage-sentry-nonprod`, `triage-sentry-prod`, `whats-next`.
+- `admin`: `add-rule`, `add-skills`, `auq`, `audit-prompts`, `backport`, `create-tracker-issue`, `create-web-page`, `curate-wiki`, `extract-components`, `find-enforcement-opportunities`, `hotfix`, `init-design`, `init-product`, `write-plan`, `plan-my-cycle`, `promote`, `refresh-web-page`, `retarget-branch`, `ship`, `triage-dependabot`, `triage-inbox`, `triage-pr-comments`, `triage-sentry-nonprod`, `triage-sentry-prod`, `whats-next`.

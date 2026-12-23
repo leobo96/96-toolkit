@@ -25,6 +25,8 @@ Status: draft index, written 2026-12-10 from skill names, descriptions and a rea
 | Prototype a page from notes or requirements | `agentic-manager-product-design-ui-prototype-design` |
 | Review or critique a screen, flow or prototype | `agentic-manager-product-design-reviewer-critique-review` |
 | Design a landing, pricing, docs, blog or portfolio page | `web-design-rules` |
+| Build a new web page from a brief | `create-web-page` |
+| Refresh or redesign an existing web page | `refresh-web-page` |
 | Design or restyle a slide deck or presentation | `slide-design-rules` |
 | Review or critique a landing page, slide deck, or the visual layer of an app screen | `reviewing-critique-visual` |
 | Initialise a project's DESIGN.md from its real tokens | `domain-visual-init-design-context` |

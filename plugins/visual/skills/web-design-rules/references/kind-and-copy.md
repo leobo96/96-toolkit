@@ -6,9 +6,8 @@ What the page is for decides what may lead and which effects are eligible.
 Classify before choosing layout, imagery or motion:
 
 - **Software / tech / gaming:** real product UI, diagrams and numbers may
-  lead. Shader grounds, scroll scenes and 3D are eligible here and only
-  here, within a small budget, always with static and reduced-motion
-  fallbacks.
+  lead. Shader grounds, scroll scenes and 3D are eligible here, within a
+  small budget, always with static and reduced-motion fallbacks.
 - **Product (physical):** the object leads - photographs, material detail,
   scale against a hand or a room. Effects stay photographic and typographic.
 - **Service:** people, process and proof lead. Photographs of the actual
@@ -19,7 +18,8 @@ Classify before choosing layout, imagery or motion:
 
 Eligibility is a ceiling, not a quota: a tech page may still choose stillness,
 and that choice needs no justification. The reverse - effects on a place or
-service page - needs a reason in the decision log.
+service page - needs a reason in the decision log, and never includes a scroll
+scene.
 
 ## Copy before markup
 
