@@ -35,7 +35,7 @@ A rule is **stated** when a skill carries the same rule in prose, **lint-only** 
 | `no-handler-construction-in-route` | A route never builds a handler, service or repository inline; resolve it from the DependencyRegistry (registry.get) so wiring stays in one p | lint-only |
 | `no-handler-deps-on-handler` | A handler never takes another handler as a dep; merge the commands or compose a read view. | `../engineering/skills/ddd-cqrs-backend/references/di-and-module-interfaces.md` |
 | `no-handler-free-function-with-deps` | Handlers are classes with constructor deps; no exported run<Thing>(deps, arg) function. | `../engineering/skills/ddd-cqrs-backend/references/di-and-module-interfaces.md` |
-| `no-handler-logging` | Handlers never log: return the outcome or throw, and let the wiring layer log it. | `../engineering/skills/ddd-cqrs-backend/references/overview.md` |
+| `no-handler-logging` | Handlers and flows never log: return the outcome or throw, and let the wiring layer log it. | `../engineering/skills/ddd-cqrs-backend/references/overview.md` |
 | `no-hex-color-literal` | Hex color literal; use a design token (exempt the token file via biome overrides). | `../engineering/skills/react-component-rules/references/design-tokens-and-layout.md` |
 | `no-import-reexport` | A file exports what it defines: import from the defining file instead of re-exporting an imported name. | `../engineering/skills/serverless-backend/references/lambda-handlers.md` |
 | `no-inline-query-key` | Inline queryKey array; build keys in the feature's query-key factory (exempt *.qk.* via biome overrides). | lint-only |

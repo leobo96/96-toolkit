@@ -14,4 +14,5 @@ if [ -d "$SRC_DIR/../scripts/setup/tests" ]; then
 fi
 
 echo; echo "passed: $PASS  failed: $FAIL"
+[[ $SKIPPED -eq 0 ]] || echo "SKIPPED: $SKIPPED oxlint fixture group(s), no oxlint binary (set OXLINT)"
 [[ $FAIL -eq 0 ]]

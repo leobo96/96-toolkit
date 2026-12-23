@@ -1,7 +1,8 @@
 # Changelog
 
-## Unreleased: oxlint pack enforces six more rules
+## Unreleased: oxlint pack loads again and enforces more rules
 
+- The pack index loads again and registers the hallmark rules; `no-transition-all` catches the spaced and Tailwind forms; `focus-visible-required` is removed.
 - New: `no-db-raw`, `no-form-proxy-read`, `no-handler-logging`, `no-import-reexport`, `no-story-meta-title`.
 - `prefer-array-methods` now reports `forEach`, which its message already banned.
 

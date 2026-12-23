@@ -23,7 +23,24 @@ no-story-meta-title|good.stories.tsx|0
 no-db-raw|bad.dynamoRepo.ts|3
 no-db-raw|good.dynamoRepo.ts|0
 no-db-raw|client.ts|0
+no-db-raw|bad-names.repo.ts|5
+no-db-raw|report.ts|0
+no-db-raw|good.repo.test.ts|0
+no-handler-logging|bad.qh.ts|1
+no-handler-logging|bad.flow.ts|1
+no-form-proxy-read|good-named.ts|0
+no-form-proxy-read|bad-destructure.ts|5
+no-story-meta-title|bad-as.stories.tsx|1
+no-story-meta-title|bad-inline.stories.tsx|1
+no-story-meta-title|bad-quoted.stories.tsx|1
+no-story-meta-title|bad-factory.stories.tsx|1
+no-story-meta-title|good-scope.stories.tsx|0
+no-import-reexport|index.tsx|0
+no-import-reexport|bad-default.ts|1
+no-transition-all|bad.ts|8
+no-transition-all|good.ts|0
 CASES
 else
+  SKIPPED=$((SKIPPED+1))
   echo "  (skipped: set OXLINT=/path/to/oxlint)"
 fi
