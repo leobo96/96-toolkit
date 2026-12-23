@@ -367,6 +367,27 @@ for (const [q, expected] of samples) {
       for (const c of m[1].split(/\s+/)) if (c) rendered.add(c.replace(/&amp;/g, '&').replace(/&gt;/g, '>'))
   const unstyled = [...rendered].filter((c) => !defined.has(c) && !markers.has(c)).sort()
   check('every class in the built pages has CSS', unstyled.length === 0, unstyled.slice(0, 10).join(' '))
+  // An undefined variable without a fallback silently drops its declaration.
+  // rail.css is for the site layout: the wiki does not import it, but scanning the
+  // library still emits its components' utilities, so its names are not dangling here.
+  const rail = readFileSync(join(wiki, 'node_modules/@leobo96/design-system/rail.css'), 'utf8')
+  const declared = new Set([...(css + rail).matchAll(/(--[\w-]+)\s*:/g)].map((m) => m[1]))
+  const dangling = [...new Set([...css.matchAll(/var\((--[\w-]+)\)/g)].map((m) => m[1]))].filter((v) => !declared.has(v) && !v.startsWith('--tw-'))
+  check('every CSS variable in the built CSS is declared', dangling.length === 0, dangling.slice(0, 10).join(' '))
+  // A preset the library no longer has renders unstyled text with no class to flag.
+  const typography = readFileSync(join(wiki, 'node_modules/@leobo96/design-system/src/components/Typography/Typography.tsx'), 'utf8')
+  const roles = new Set([...typography.split('role: {')[1].split('},')[0].matchAll(/^\s*(\w+):/gm)].map((m) => m[1]))
+  const unknown = []
+  const walkPresets = (dir) => {
+    for (const e of readdirSync(dir, { withFileTypes: true })) {
+      if (e.isDirectory()) walkPresets(join(dir, e.name))
+      else if (e.name.endsWith('.tsx'))
+        for (const m of readFileSync(join(dir, e.name), 'utf8').matchAll(/(?:preset=|[tT]itlePreset: |metaPreset: )["'](\w+)["']/g))
+          if (!roles.has(m[1])) unknown.push(`${m[1]} ${e.name}`)
+    }
+  }
+  walkPresets(join(wiki, 'src'))
+  check('every Typography preset in src is a library role', roles.size > 0 && unknown.length === 0, unknown.slice(0, 5).join(', '))
 }
 
 console.log(failures ? `\n${failures} FAILURE(S)` : '\nall checks passed')

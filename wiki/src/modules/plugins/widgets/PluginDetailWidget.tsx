@@ -42,24 +42,24 @@ export function PluginDetailWidget({ lang, p, s }: { lang: Lang; p: any; s: Retu
     >
       {lang === 'it' ? <FallbackNote text={s.fallback} /> : null}
       <section className="flex flex-col gap-16">
-        <Typography preset="sectionHeading" as="h2" id="install">{s.install}</Typography>
+        <Typography preset="jobTitle" weight="semibold" as="h2" id="install">{s.install}</Typography>
         {p.ownerOnly ? (
-          <Typography preset="intro" as="p">{s.noInstallOwner} ({p.ownerPieceCount} {s.ownerPieces}.)</Typography>
+          <Typography preset="body" tone="secondary" as="p">{s.noInstallOwner} ({p.ownerPieceCount} {s.ownerPieces}.)</Typography>
         ) : (
           <InstallCommand command={installCommand(p.name)} />
         )}
       </section>
       <section className="flex flex-col gap-16">
-        <Typography preset="sectionHeading" as="h2" id="purpose">{s.purpose}</Typography>
-        <Typography preset="intro" as="p">{p.description}</Typography>
+        <Typography preset="jobTitle" weight="semibold" as="h2" id="purpose">{s.purpose}</Typography>
+        <Typography preset="body" tone="secondary" as="p">{p.description}</Typography>
         {p.note ? <p>{p.note}</p> : null}
-        <Typography preset="controlLabel" as="p">
+        <Typography preset="small" fontVariant="mono" tone="secondary" as="p">
           {p.skillCount} {s.skillsCount} · {sec.agents.length} {s.groupAgents.toLowerCase()} · {s.version} {p.version}
         </Typography>
       </section>
       {contents.length ? (
         <section className="flex flex-col gap-16">
-          <Typography preset="sectionHeading" as="h2" id="contents">{s.contentsTitle}</Typography>
+          <Typography preset="jobTitle" weight="semibold" as="h2" id="contents">{s.contentsTitle}</Typography>
           <GroupedLinkList
             items={contents.map(([label, href, n]) => ({
               href: `${basePath()}/${lang}/${href}`,
@@ -73,13 +73,13 @@ export function PluginDetailWidget({ lang, p, s }: { lang: Lang; p: any; s: Retu
       ) : null}
       {p.name === 'guard' ? (
         <section className="flex flex-col gap-16">
-          <Typography preset="sectionHeading" as="h2" id="hooks">{s.hooks}</Typography>
+          <Typography preset="jobTitle" weight="semibold" as="h2" id="hooks">{s.hooks}</Typography>
           <ul className="flex flex-col font-mono text-regular">
             {p.hooks.map((h: string) => (
               <li key={h} className="border-b border-border-subtle py-8">{h}</li>
             ))}
           </ul>
-          <Typography preset="controlLabel" as="p">
+          <Typography preset="small" fontVariant="mono" tone="secondary" as="p">
             + {p.oxCount} {s.oxlintRules} (<code>plugins/guard/oxlint-plugins</code>).
           </Typography>
         </section>

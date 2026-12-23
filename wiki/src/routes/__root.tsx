@@ -102,7 +102,7 @@ export const Route = createRootRoute({
   component: Wiki,
   notFoundComponent: () => (
     <section className="mx-auto flex max-w-measure flex-col gap-16 px-16 py-48">
-      <Typography preset="sectionHeading" as="h1" id="page-title" tabIndex={-1}>
+      <Typography preset="sectionHeading" weight="semibold" as="h1" id="page-title" tabIndex={-1}>
         96 Toolkit<Ast />
       </Typography>
       <p className="text-text-secondary">

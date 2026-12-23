@@ -29,11 +29,11 @@ export function SkillsListWidget({ lang, entries, plugins, counts }: { lang: Lan
       prevNext={prevNext}
       headings={plugins.filter((p: any) => p.skillCount > 0).map((p: any) => ({ id: p.name, title: p.displayName }))}
     >
-      <Typography preset="controlLabel" as="p">{counts?.publicSkills ?? ''} {s.publicSkills}</Typography>
-      {lang === 'it' ? <Typography preset="controlLabel" as="p">{s.dataInEnglish}</Typography> : null}
+      <Typography preset="small" fontVariant="mono" tone="secondary" as="p">{counts?.publicSkills ?? ''} {s.publicSkills}</Typography>
+      {lang === 'it' ? <Typography preset="small" fontVariant="mono" tone="secondary" as="p">{s.dataInEnglish}</Typography> : null}
       <label className="flex flex-col gap-8">
         <span>
-          <Typography preset="controlLabel" as="span">{s.filterSkills}</Typography>
+          <Typography preset="small" fontVariant="mono" tone="secondary" as="span">{s.filterSkills}</Typography>
         </span>
         <input
           type="search"
@@ -43,11 +43,12 @@ export function SkillsListWidget({ lang, entries, plugins, counts }: { lang: Lan
           className="min-h-44 w-full max-w-measure rounded-2 border border-border-subtle bg-surface-page px-12 font-mono text-body text-text-primary"
         />
       </label>
-      <Typography preset="controlLabel" as="p" aria-live="polite">
+      <Typography preset="small" fontVariant="mono" tone="secondary" as="p" aria-live="polite">
         {shown.length} {s.results}
       </Typography>
-      {shown.length === 0 ? <Typography preset="intro" as="p">{s.noMatches}</Typography> : null}
+      {shown.length === 0 ? <Typography preset="body" tone="secondary" as="p">{s.noMatches}</Typography> : null}
       <GroupedLinkList
+        variant="stacked"
         groups={withSkills.map((p: any) => ({
           id: p.name,
           title: p.displayName,
@@ -57,10 +58,8 @@ export function SkillsListWidget({ lang, entries, plugins, counts }: { lang: Lan
               href: `${basePath()}/${lang}/plugins/${sk.plugin}/skills/${sk.name}/`,
               label: sk.name,
               description: sk.description,
-              meta: sk.plugin,
-              titleClassName: "font-mono text-regular break-words phone:w-sidebar",
+              titleClassName: "font-mono text-regular break-words",
               descriptionClassName: "text-text-secondary",
-              metaClassName: "font-mono text-small text-text-secondary",
             }))
         }))}
       />

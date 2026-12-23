@@ -41,33 +41,6 @@ button, a, input, [role="button"] {
   scroll-margin-top: calc(var(--size-header-height) + var(--spacing-16));
 }
 
-/* Page type chip (Overview, How-to guide, Reference...). */
-@utility chip {
-  display: inline-block;
-  padding: var(--spacing-2) var(--spacing-8);
-  border: 1px solid var(--color-border-subtle);
-  border-radius: var(--radius-2);
-  color: var(--color-text-secondary);
-  font-family: var(--font-mono);
-  font-size: var(--text-13);
-  line-height: var(--leading-135);
-  letter-spacing: var(--tracking-40);
-  text-transform: uppercase;
-}
-@utility chip-guide {
-  border-color: currentColor;
-  color: var(--color-accent-text-small);
-}
-
-/* "Where am I" line under the title: plugin, section, type. */
-@utility where {
-  color: var(--color-text-secondary);
-  font-family: var(--font-mono);
-  font-size: var(--text-13);
-  line-height: var(--leading-150);
-  letter-spacing: var(--tracking-30);
-}
-
 /* Commands and file excerpts. */
 @utility code-block {
   overflow-x: auto;
@@ -76,14 +49,15 @@ button, a, input, [role="button"] {
   background: var(--color-surface-card);
   color: var(--color-text-primary);
   font-family: var(--font-mono);
-  font-size: var(--text-13);
-  line-height: var(--leading-150);
+  font-size: var(--text-small);
+  line-height: var(--text-body--line-height);
 }
 
 /* Rendered markdown (skill bodies, concepts, resources): element rules, because the
    HTML comes from the generator and carries no classes. */
 @utility prose-doc {
-  max-width: var(--container-measure);
+  max-width: 36em;
+  line-height: var(--text-body--line-height);
   & > * + * {
     margin-top: var(--spacing-16);
   }
@@ -93,14 +67,14 @@ button, a, input, [role="button"] {
     scroll-margin-top: calc(var(--size-header-height) + var(--spacing-16));
     margin-top: var(--spacing-32);
     font-family: var(--font-mono);
-    font-size: var(--text-13);
+    font-size: var(--text-small);
     font-weight: var(--font-weight-normal);
     letter-spacing: var(--tracking-120);
     text-transform: uppercase;
     color: var(--color-text-secondary);
   }
   & h2 {
-    font-size: var(--text-14);
+    font-size: var(--text-regular);
   }
   & ul,
   & ol {
@@ -115,7 +89,7 @@ button, a, input, [role="button"] {
   }
   & code {
     font-family: var(--font-mono);
-    font-size: var(--text-15);
+    font-size: var(--text-regular);
     overflow-wrap: anywhere;
   }
   & pre {
@@ -125,7 +99,7 @@ button, a, input, [role="button"] {
     background: var(--color-surface-card);
   }
   & pre code {
-    font-size: var(--text-13);
+    font-size: var(--text-small);
   }
   & blockquote {
     padding-left: var(--spacing-16);
@@ -137,7 +111,7 @@ button, a, input, [role="button"] {
   }
   & table {
     border-collapse: collapse;
-    font-size: var(--text-16);
+    font-size: var(--text-regular);
   }
   & th,
   & td {
@@ -148,17 +122,12 @@ button, a, input, [role="button"] {
   }
   & th {
     font-family: var(--font-mono);
-    font-size: var(--text-13);
+    font-size: var(--text-small);
     font-weight: var(--font-weight-normal);
     letter-spacing: var(--tracking-80);
     text-transform: uppercase;
     color: var(--color-text-secondary);
   }
-}
-
-/* Three equal columns for the start cards; the theme has no such track. */
-@utility grid-cols-thirds {
-  grid-template-columns: repeat(3, minmax(0, 1fr));
 }
 
 @utility grid-cols-halves {

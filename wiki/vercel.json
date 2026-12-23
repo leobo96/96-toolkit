@@ -198,6 +198,11 @@
       "permanent": true
     },
     {
+      "source": "/skills/curate-wiki",
+      "destination": "/en/plugins/documentation/skills/curate-wiki/",
+      "permanent": true
+    },
+    {
       "source": "/skills/cycle-planning",
       "destination": "/en/plugins/product-research/skills/cycle-planning/",
       "permanent": true
@@ -330,6 +335,11 @@
     {
       "source": "/skills/hotfix",
       "destination": "/en/plugins/release/skills/hotfix/",
+      "permanent": true
+    },
+    {
+      "source": "/skills/init-design",
+      "destination": "/en/plugins/visual/skills/init-design/",
       "permanent": true
     },
     {

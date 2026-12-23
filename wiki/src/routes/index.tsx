@@ -13,10 +13,10 @@ export const Route = createFileRoute('/')({
   }),
   component: () => (
     <section className="mx-auto flex max-w-measure flex-col gap-16 px-16 py-48">
-      <Typography preset="sectionHeading" as="h1">
+      <Typography preset="sectionHeading" weight="semibold" as="h1">
         96 Toolkit<span className="text-vivid-once">*</span>
       </Typography>
-      <Typography preset="intro" as="p">
+      <Typography preset="body" tone="secondary" as="p">
         <a href={`${basePath()}/en/`}>/en/</a> · <a href={`${basePath()}/it/`}>/it/</a>
       </Typography>
     </section>
