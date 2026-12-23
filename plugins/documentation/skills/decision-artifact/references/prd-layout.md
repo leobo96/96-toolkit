@@ -6,6 +6,8 @@ The masthead drops the C / D / A legend of the plan layout. The reader is someon
 
 **Tables before lists.** Anything with more than one item of the same kind is a table, not a bullet list. Every column says something (a one-column table is a list in a box), at most three columns, no sideways scroll on a phone. Prose stays for «In short» and the «Today» line.
 
+**Marks.** The emoji rule of `SKILL.md` applies: one on every section and situation heading, one on every row label of the problem and requirement tables, one on «Today», one on each status (proposal, decided). A requirement keeps its mark when it moves or is rewritten.
+
 ## Order of the «Piano» tab
 Headings in the repo's `Copy language`. When the source says nothing, write that it is unknown: never invent a point, a «Today», a target or a date. An appendix with nothing to list is left out.
 
