@@ -10,6 +10,18 @@ capabilities:
       type: string
       description: Result of the skill execution
   preconditions:
+    - skill: spec-canvas
+      reason: References spec-canvas in skill body
+    - skill: designing-prototype
+      reason: References designing-prototype in skill body
+    - skill: designing-journey-flow
+      reason: References designing-journey-flow in skill body
+    - skill: ux-rules
+      reason: References ux-rules in skill body
+    - skill: ui-motion-rules
+      reason: References ui-motion-rules in skill body
+    - skill: ui-copy-rules
+      reason: References ui-copy-rules in skill body
     - skill: harness-designing
       reason: References harness-designing in skill body
     - skill: triage-designing
@@ -45,6 +57,15 @@ Impersonating this role loads these skills from `ui-design`:
 - `checks-components-designing`
 - `triage-designing`
 
+The design rules the builder works from, so both judge by one set:
+
+- `spec-canvas`
+- `designing-prototype`
+- `designing-journey-flow`
+- `ux-rules`
+- `ui-motion-rules`
+- `ui-copy-rules`
+
 ## Rules
 
 - **A fresh session is independent by default; spawning an extra subagent is not required for reviews.**
@@ -77,15 +98,7 @@ Runs adversarial design reviews and critiques through rendered and usability len
 
 ### Preloaded skills
 
-When running a full design review cycle, impersonate this role to load:
-
-- `design-reviewer-critique-review` — Adversarial critique and scoring. Product review is the shared visual base potentiated by an Operate lens.
-- `designer-canvas-spec` — Canvas component specs for prototype elements.
-- `designer-ui-motion-rules` — UI animation and motion.
-- `designer-ui-prototype-design` — Prototype a page or feature.
-- `designer-user-journey-flow-design` — Interaction flow design.
-- `designer-ux-rules` — User-facing forms, entity UX rules.
-- `designer-ui-copy-rules` — User-facing copy rules.
+A full design review cycle loads the skills under `Preloaded skills (lane load)` above.
 
 ### Rules
 

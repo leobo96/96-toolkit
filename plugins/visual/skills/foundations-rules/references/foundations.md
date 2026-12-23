@@ -79,7 +79,7 @@ Depth in `color-rules`; the audit calls:
 ## Motion timing
 Depth in the UI motion rules reached through the `designer` dependency; the audit calls:
 - Hover 150ms (400ms feels like thinking). Staggered list entrances at about 40ms. Any wait over 400ms needs a spinner or skeleton.
-- Entrances `ease-out`, exits `ease-in`, and asymmetric (an exit is not a reversed entrance).
+- Entrances and exits `ease-out`, and asymmetric (an exit is shorter, not a reversed entrance); a short exit may use `ease-in` where a project token or an approved design choice asks for it.
 - Modals and popovers scale from their trigger; a viewport-centered modal with no anchor stays centered.
 - Never `transition: all`: list the properties. When three elements would clash, move one at a time.
 - Disable transitions during a theme switch (`disableTransitionOnChange` with `next-themes`). Respect `prefers-reduced-motion`.

@@ -72,7 +72,7 @@ Additional lane skills:
 - `security-rules` — Untrusted input, record ownership, personal data, headers and CORS.
 - `react-component-rules` — React 19 + TypeScript components.
 - `frontend-api-layer` — TanStack Query hooks.
-- `frontend-craft-rules` — Frontend UI code for speed.
+- `frontend-craft-rules` — Frontend UI code for speed, forms, access, animation code and failure states.
 - `storybook-rules` — Stories, test providers, test copy.
 - `email` — React Email templates, Resend.
 - `zod-schema-rules` — Zod schemas for entities.

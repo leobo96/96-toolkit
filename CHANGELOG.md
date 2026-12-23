@@ -1,4 +1,9 @@
 # Changelog
+
+## Unreleased: design and implementation craft gaps
+
+- Design phase (`ui-design`): variant rules in `designing-prototype`, real rules in `ui-motion-rules`, flow states in `ux-rules`. `prototype-reviewer` and `ui-design-reviewer` now load the same design rules as their builders.
+- Implementation phase (`engineering`): `frontend-craft-rules` gains `references/finishing.md`, motion building rules, focus after delete and live regions. `eng` and `eng-reviewer` both load it.
 ## Unreleased: verb-first commands, one workflow each
 
 Renamed commands (skills keep their names): `/dev-ex:enforcement-opportunities-finding` is `/dev-ex:find-enforcement-opportunities`, `/dev-ex:library-skills-adopting` is `/dev-ex:adopt-skills-library`, `/dev-ex:prompt-auditing` is `/dev-ex:audit-prompts`, `/dev-ex:skills-organization-adding` is `/dev-ex:add-skills`, `/product-research:issue-tracker-creating` is `/product-research:create-tracker-issue`, `/product-research:plan-braining` is `/product-research:plan`, `/session:asking-questions` is `/session:ask-questions`, `/session:next-optimizing` is `/session:whats-next`. `/dev-ex:adapt-skills-library` and its alias skill are gone: `use-case-adopt-skills-library` replaces them. Every command now dispatches `use-case-<command>.yml` of its own plugin; the release workflows moved from `platform` to `release`. <!-- renames-skip -->

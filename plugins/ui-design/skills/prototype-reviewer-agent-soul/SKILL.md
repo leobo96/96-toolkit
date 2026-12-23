@@ -10,6 +10,8 @@ capabilities:
       type: string
       description: Result of the skill execution
   preconditions:
+    - skill: designing-prototype
+      reason: References designing-prototype in skill body
     - skill: ux-rules
       reason: References ux-rules in skill body
     - skill: ui-motion-rules
@@ -42,6 +44,7 @@ Impersonating this role loads these skills:
 - `ux-rules` — User-facing forms, entity add/edit/remove flows.
 - `designing-journey-flow` — Interaction flows (states, transitions, edge cases).
 - `ui-motion-rules` — Whether to animate, easing and duration.
+- `designing-prototype` — The variant rules the builder followed; check each one.
 
 ## Rules
 - **A fresh session is independent by default; spawning an extra subagent is not required for reviews.**

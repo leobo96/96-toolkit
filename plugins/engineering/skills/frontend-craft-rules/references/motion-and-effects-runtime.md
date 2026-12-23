@@ -10,4 +10,13 @@ Use when implementing motion or an ambitious effect. Whether to animate is decid
 - **Discipline:** every technique degrades gracefully (`@supports`, feature detection, a CSS-only fallback that still looks good); target 60 fps and simplify below 50; lazy-initialize heavy resources near the viewport; pause offscreen rendering; test on a mid-range device.
 - **Extraordinary is contextual:** on functional UI the wow is feel (a dialog morphing from its trigger, 100k rows smooth, instant optimistic save), not particles on a settings page. Propose 2-3 directions with trade-offs before building a spectacular effect; one focal moment, never several; never use technical ambition to hide weak fundamentals.
 
-Curves, springs, interruptibility and debugging live in the `motion-rules` dependency.
+## Building UI motion
+
+- Animate `transform` and `opacity`; never `transition: all`. Keep blur under 20 px.
+- Toggled states use CSS transitions, which retarget when reversed; keyframes are for sequences that always finish.
+- Set `transform-origin` from the trigger (the variable your popover library exposes).
+- In Motion: `initial={false}` on `AnimatePresence` so resting UI does not animate on load, except a deliberate first-run entrance; `mode="popLayout"` so siblings close the gap while an item leaves; an `exit` prop does nothing without `AnimatePresence` around the element.
+- A drag dismisses on velocity (distance over time above about 0.1 px/ms) as well as on distance.
+- Turn transitions off while the theme switches; pause looping animations off screen.
+
+Whether to animate, easing and duration are design decisions in the `motion-rules` dependency.

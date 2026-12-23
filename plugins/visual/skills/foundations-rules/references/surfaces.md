@@ -32,7 +32,7 @@ A card, button or container that uses a solid border to look raised should carry
 
 ## 3. Dark mode: rings, and variables not classes
 
-- Stacked depth shadows vanish on dark surfaces: under the dark theme collapse each token to one 1px white ring (`0 0 0 1px rgb(255 255 255 / 0.09)`, hover `0.14`), hooked to however the project switches themes.
+- Stacked depth shadows vanish on dark surfaces: under the dark theme collapse each token to one 1px solid ring a step lighter than the surface (`0 0 0 1px var(--gray-6)`, hover `--gray-7`), hooked to however the project switches themes.
 - Define colors as a numbered scale of CSS variables (`--gray-1` to `--gray-12`) and swap the values under the dark selector. Never scatter `dark:` color overrides across components; point utilities at the variables (`background: var(--gray-12); color: var(--gray-1)`).
 
 ## 4. Hairlines on retina
@@ -55,7 +55,7 @@ Every image gets a 1px inset outline: `outline: 1px solid rgb(0 0 0 / 0.1); outl
 |---|---|
 | Corners pinch where a rounded child meets its parent | Derive the child radius (outer − padding) |
 | Card looks stamped on, not raised | Replace the solid border with the layered shadow token |
-| Cards disappear in dark mode | Collapse the light shadow stack to the white ring |
+| Cards disappear in dark mode | Collapse the light shadow stack to the solid ring |
 | Shadow hover feels laggy | The element transitions `all`: scope it to `box-shadow` |
 | Stripes across a large gradient | Eased intermediate stops |
 | A fade works on one background only | Rebuild it with `mask-image` |
@@ -66,9 +66,9 @@ Every image gets a 1px inset outline: `outline: 1px solid rgb(0 0 0 / 0.1); outl
 
 - [ ] Inner radii derived wherever rounded surfaces nest
 - [ ] Depth by shadow tokens; separation borders kept, hairline-thin on high-DPI
-- [ ] Dark theme collapses every shadow stack to one white ring
+- [ ] Dark theme collapses every shadow stack to one solid ring
 - [ ] Gradients eased; fades by `mask-image`; no fade over a scroll area
 - [ ] Every image has the 1px inset black/white 10% outline
 - [ ] Themes flip variables, not per-component `dark:` classes
 
-For font rendering, layout shift, focus and hover states, z-index and scrollbars, see `foundations-rules`.
+Font rendering, layout shift, focus and hover states are in `foundations-rules`; z-index and scrollbars belong to the code build rules.

@@ -1,6 +1,6 @@
 ---
 name: frontend-craft-rules
-description: Use when building or reviewing frontend UI code for speed (long lists, fonts, layout shift), forms and inputs, touch and keyboard access, mobile-web quirks, cleaning up AI-written code, or the standards a UI diff review applies.
+description: Use when building or reviewing frontend UI code for speed (long lists, fonts, layout shift), forms and inputs, touch and keyboard access, mobile-web quirks, animation code, stacking and first paint, stale or failed requests, cleaning up AI-written code, or the standards a UI diff review applies.
 user-invocable: false
 capabilities:
   inputs:
@@ -54,6 +54,8 @@ Best practice for the code behind a polished interface. This skill is a router: 
 | Web app that feels like a website on a phone: sticky hover, 100vh, input zoom, safe areas, keyboard covering inputs, pull-to-refresh | `references/mobile-native.md` |
 | Agent-written code that looks AI-generated: narrated comments, try-catch theater, silent fallbacks, `as any` | `references/unslop-code.md` |
 | Icons as CSS design tokens: `--icon-*` tokens, `mask`-based pseudo-element injection, Safari workarounds, remote-URL rules | `references/icons.md` |
+| Stacking, first paint, sideways scroll, stale responses, failed requests and saves, page titles and landmarks | `references/finishing.md` |
+| Writing or reviewing animation code | `references/motion-and-effects-runtime.md` |
 | Reviewing a UI diff, or writing one that will be reviewed | `references/ui-review-standards.md` |
 
 ## Related skills

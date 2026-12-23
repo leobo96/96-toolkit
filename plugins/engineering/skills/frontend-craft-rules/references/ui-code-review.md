@@ -12,7 +12,7 @@ Judge in the section order of `ui-review-standards.md` (interaction correctness,
 - Hover-only access to a core action
 - Icon-only button without an accessible name
 - Animating width / height / margin / top / left
-- `ease-in` on a UI interaction, or a weak named easing on a deliberate animation
+- `ease-in` on an entrance or an interaction (a short exit a token or approved design asks for is fine), or a weak named easing on a deliberate animation
 - Animation on a 100+/day action, keyboard shortcut or command palette
 - Dynamic number with no tabular numerals or reserved space
 - `<input>` under 16 px font size on touch

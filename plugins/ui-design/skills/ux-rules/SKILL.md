@@ -42,4 +42,7 @@ Deliver UX rules covering:
 ## Rules
 
 - Never write production code
+- A failed load offers a retry and never looks like an empty state; a failed save keeps what was typed. The full state list is in the journey flow.
+- Leaving with unsaved work asks first. Success, failure and result counts are visible without hover.
+- After a delete or a close, the design names where the user lands (next row, previous row, or the list heading).
 - All rules reference design-system components and tokens
