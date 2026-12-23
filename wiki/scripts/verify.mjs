@@ -79,7 +79,7 @@ console.log('pages by type:', JSON.stringify(byType))
 check('plugin pages = registry x2 langs', byType.plugin === marketplace.plugins.length * 2)
 check('skill pages = public skills x2 langs', byType.skill === publicSkills * 2)
 check('agent pages = registry x2 langs', byType.agent === index.agents.length * 2)
-check('concept pages = 4 x2 langs', byType.concept === 8)
+check('concept pages = generated concepts x2 langs', byType.concept === data.concepts.length * 2)
 
 // --- walk output ---
 const files = []
@@ -170,7 +170,7 @@ const searchIndex = JSON.parse(readFileSync(join(dist, 'search-index.json'), 'ut
 console.log(`search index: ${searchIndex.length} entries`)
 const samples = [
   ['sign-off', 'sign-off'],
-  ['CI failing', 'ci-failure-fixing'],
+  ['dependabot', 'triage-dependabot'],
   ['qa', 'qa'],
   ['release', null],
   ['design', null],
@@ -330,8 +330,9 @@ for (const [q, expected] of samples) {
   const root = dist
   const has = (rel) => existsSync(join(root, rel, 'index.html'))
   check('skill alias and canonical pages both exist', has('en/skills/sign-off') && has('en/plugins/qa/skills/sign-off'))
-  const oldPlugin = has('en/plugins/qa') ? readFileSync(join(root, 'en/plugins/qa/index.html'), 'utf8') : ''
-  check('an old plugin id still redirects', /http-equiv="refresh"[^>]*plugins\/qa\//.test(oldPlugin), oldPlugin ? '' : 'page missing')
+  const [oldId, newId] = Object.entries(marketplace.renames || {}).find(([o, n]) => o !== n) ?? []
+  const oldPlugin = has(`en/plugins/${oldId}`) ? readFileSync(join(root, `en/plugins/${oldId}/index.html`), 'utf8') : ''
+  check('an old plugin id still redirects', new RegExp(`http-equiv="refresh"[^>]*plugins/${newId}/`).test(oldPlugin), oldPlugin ? '' : 'page missing')
   const redirects = existsSync(join(root, 'redirects.json')) ? JSON.parse(readFileSync(join(root, 'redirects.json'), 'utf8')) : { skills: {} }
   check('redirects.json maps an old skill name', Object.keys(redirects.skills || {}).some((k) => k.startsWith('leo-')), `${Object.keys(redirects.skills || {}).length} skills`)
   const scrolling = []

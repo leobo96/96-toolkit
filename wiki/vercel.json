@@ -93,6 +93,11 @@
       "permanent": true
     },
     {
+      "source": "/skills/auditing-current-ux",
+      "destination": "/en/plugins/ui-design/skills/auditing-current-ux/",
+      "permanent": true
+    },
+    {
       "source": "/skills/auditing-test-suite",
       "destination": "/en/plugins/qa/skills/auditing-test-suite/",
       "permanent": true
@@ -295,6 +300,11 @@
     {
       "source": "/skills/frontend-engineering",
       "destination": "/en/plugins/engineering/skills/frontend-engineering/",
+      "permanent": true
+    },
+    {
+      "source": "/skills/gathering-feature-evidence",
+      "destination": "/en/plugins/product-research/skills/gathering-feature-evidence/",
       "permanent": true
     },
     {
@@ -693,6 +703,16 @@
       "permanent": true
     },
     {
+      "source": "/skills/use-case-product-discovery",
+      "destination": "/en/plugins/product-research/skills/use-case-product-discovery/",
+      "permanent": true
+    },
+    {
+      "source": "/skills/use-case-redesign-brief",
+      "destination": "/en/plugins/product-research/skills/use-case-redesign-brief/",
+      "permanent": true
+    },
+    {
       "source": "/skills/use-case-write-support-articles",
       "destination": "/en/plugins/documentation/skills/use-case-write-support-articles/",
       "permanent": true
@@ -763,16 +783,6 @@
       "permanent": true
     },
     {
-      "source": "/en/plugins/guard",
-      "destination": "/en/plugins/guard/",
-      "permanent": true
-    },
-    {
-      "source": "/it/plugins/guard",
-      "destination": "/it/plugins/guard/",
-      "permanent": true
-    },
-    {
       "source": "/en/plugins/ports",
       "destination": "/en/plugins/integrations/",
       "permanent": true
@@ -813,122 +823,12 @@
       "permanent": true
     },
     {
-      "source": "/en/plugins/dev-ex",
-      "destination": "/en/plugins/dev-ex/",
-      "permanent": true
-    },
-    {
-      "source": "/it/plugins/dev-ex",
-      "destination": "/it/plugins/dev-ex/",
-      "permanent": true
-    },
-    {
-      "source": "/en/plugins/engineering",
-      "destination": "/en/plugins/engineering/",
-      "permanent": true
-    },
-    {
-      "source": "/it/plugins/engineering",
-      "destination": "/it/plugins/engineering/",
-      "permanent": true
-    },
-    {
-      "source": "/en/plugins/copywriting",
-      "destination": "/en/plugins/copywriting/",
-      "permanent": true
-    },
-    {
-      "source": "/it/plugins/copywriting",
-      "destination": "/it/plugins/copywriting/",
-      "permanent": true
-    },
-    {
-      "source": "/en/plugins/documentation",
-      "destination": "/en/plugins/documentation/",
-      "permanent": true
-    },
-    {
-      "source": "/it/plugins/documentation",
-      "destination": "/it/plugins/documentation/",
-      "permanent": true
-    },
-    {
-      "source": "/en/plugins/platform",
-      "destination": "/en/plugins/platform/",
-      "permanent": true
-    },
-    {
-      "source": "/it/plugins/platform",
-      "destination": "/it/plugins/platform/",
-      "permanent": true
-    },
-    {
       "source": "/en/plugins/product",
       "destination": "/en/plugins/product-research/",
       "permanent": true
     },
     {
       "source": "/it/plugins/product",
-      "destination": "/it/plugins/product-research/",
-      "permanent": true
-    },
-    {
-      "source": "/en/plugins/qa",
-      "destination": "/en/plugins/qa/",
-      "permanent": true
-    },
-    {
-      "source": "/it/plugins/qa",
-      "destination": "/it/plugins/qa/",
-      "permanent": true
-    },
-    {
-      "source": "/en/plugins/security",
-      "destination": "/en/plugins/security/",
-      "permanent": true
-    },
-    {
-      "source": "/it/plugins/security",
-      "destination": "/it/plugins/security/",
-      "permanent": true
-    },
-    {
-      "source": "/en/plugins/visual",
-      "destination": "/en/plugins/visual/",
-      "permanent": true
-    },
-    {
-      "source": "/it/plugins/visual",
-      "destination": "/it/plugins/visual/",
-      "permanent": true
-    },
-    {
-      "source": "/en/plugins/management",
-      "destination": "/en/plugins/management/",
-      "permanent": true
-    },
-    {
-      "source": "/it/plugins/management",
-      "destination": "/it/plugins/management/",
-      "permanent": true
-    },
-    {
-      "source": "/en/plugins/ui-design",
-      "destination": "/en/plugins/ui-design/",
-      "permanent": true
-    },
-    {
-      "source": "/it/plugins/ui-design",
-      "destination": "/it/plugins/ui-design/",
-      "permanent": true
-    },
-    {
-      "source": "/en/plugins/product-research",
-      "destination": "/en/plugins/product-research/",
-      "permanent": true
-    },
-    {
-      "source": "/it/plugins/product-research",
       "destination": "/it/plugins/product-research/",
       "permanent": true
     }

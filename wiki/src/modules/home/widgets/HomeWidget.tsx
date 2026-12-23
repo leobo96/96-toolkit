@@ -31,7 +31,7 @@ export function HomeWidget({ lang, data, pluginByName }: { lang: Lang; data: any
       </header>
       <section aria-labelledby="start-here" className="flex flex-col gap-16 scroll-mt-header">
         <Typography preset="metaLabel" as="h2" id="start-here">{s.homeStartHere}</Typography>
-        <div className="grid grid-cols-thirds gap-16">
+        <div className="*:grid *:gap-16 phone:*:grid-cols-thirds">
           <RevealList>
           {paths.map(([title, sub, href]) => (
             <RevealList.Item key={href}>
