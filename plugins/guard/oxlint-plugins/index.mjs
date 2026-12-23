@@ -63,6 +63,11 @@ import no_use_mock_data_toggle from "./no-use-mock-data-toggle.mjs";
 import no_vendor_sdk_in_modules from "./no-vendor-sdk-in-modules.mjs";
 import no_wait_for_timeout from "./no-wait-for-timeout.mjs";
 import prefer_array_methods from "./prefer-array-methods.mjs";
+import no_db_raw from "./no-db-raw.mjs";
+import no_form_proxy_read from "./no-form-proxy-read.mjs";
+import no_handler_logging from "./no-handler-logging.mjs";
+import no_import_reexport from "./no-import-reexport.mjs";
+import no_story_meta_title from "./no-story-meta-title.mjs";
 
 export default {
   meta: { name: "plannix" },
@@ -81,6 +86,11 @@ export default {
     ...no_card_secondary.rules,
     ...no_command_execute_payload.rules,
     ...no_console_log_warn.rules,
+    ...no_db_raw.rules,
+    ...no_form_proxy_read.rules,
+    ...no_handler_logging.rules,
+    ...no_import_reexport.rules,
+    ...no_story_meta_title.rules,
     ...no_declare_then_assign_constructor.rules,
     ...no_destructure_input.rules,
     ...no_dynamic_error_message.rules,

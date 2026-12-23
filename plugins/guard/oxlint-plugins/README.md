@@ -16,4 +16,6 @@ Use:
   "rules": { "plannix/<rule>": "error" } }
 ```
 
+`no-db-raw`, `no-handler-logging` and `no-story-meta-title` usually meet a large backlog: switch them off in `overrides[].files` for the files that already break them, so only new code is checked.
+
 Some rules are Plannix-specific (names, paths, vocabulary). Read a rule before registering it and scope it with `overrides[].files`. Biome rules remain in `../biome-plugins` for repos that still use Biome.

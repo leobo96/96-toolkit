@@ -1,5 +1,10 @@
 # Changelog
 
+## Unreleased: oxlint pack enforces six more rules
+
+- New: `no-db-raw`, `no-form-proxy-read`, `no-handler-logging`, `no-import-reexport`, `no-story-meta-title`.
+- `prefer-array-methods` now reports `forEach`, which its message already banned.
+
 ## Unreleased: auq, write-plan, no adopt-skills-library
 
 `/admin:ask-questions` is `/admin:auq` and `/admin:plan` is `/admin:write-plan`, with their workflows. `/admin:adopt-skills-library`, its workflow and the `library-skills-adopting` skill are removed. <!-- renames-skip -->
