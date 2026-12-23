@@ -47,7 +47,7 @@ python3 scripts/toolkit.py show <alias-or-skill-or-agent> [--content]
 
 Plugins are named for what they do and hold their whole slice (commands, agents, skills, workflows). Old plugin ids still resolve through the marketplace `renames` map, but a slash command or agent id now carries its new plugin.
 
-- Commands: every command a person can type is in the `admin` plugin (`/admin:ship`, `/admin:plan`, `/admin:init-product`). Install it with `claude plugin install admin@96-toolkit`, plus the plugin that owns the capability. <!-- renames-skip -->
+- Commands: every command a person can type is in the `admin` plugin (`/admin:ship`, `/admin:write-plan`, `/admin:init-product`). Install it with `claude plugin install admin@96-toolkit`, plus the plugin that owns the capability. <!-- renames-skip -->
 - Agents moved: `souls:<agent>` is now `<plugin>:<agent>` (for example `souls:manager-entry` is `management:manager-entry`, `souls:eng` is `engineering:eng`); update a session-agent setting that names the old id.
 - Plugins removed: `admin`, `common`, `application`, `souls`, `ports`, `adapters`, `product`. New: `release`, `triage`, `session`, `delivery`, `integrations`.
 - Skill names lost their brand and layer prefixes (`product-eng-auth` is `auth`; `port-tracker` is `tracker-port`; `adapters-linear` is `tracker-linear`). <!-- renames-skip -->
