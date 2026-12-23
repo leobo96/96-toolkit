@@ -2,7 +2,9 @@
 // ESLint-compatible create(context) visitors, loaded through jsPlugins in .oxlintrc.json.
 const mk = (create) => ({ meta: { type: "problem" }, create });
 
-const TRANSITION_ALL = /\btransition\s*:\s*all\b|(?:^|[\s:])!?transition-all(?=\s|!|$)/;
+const TRANSITION_ALL = /\btransition(?:-property)?\s*:\s*(?:[^;{}]*,\s*)?all(?![a-zA-Z0-9-])|(?:^|[\s:])!?transition-all(?=[\s!;\]]|$)/;
+const TRANSITION_KEY = /^(?:Webkit|Moz|ms)?[Tt]ransition(?:Property)?$/;
+const ALL_IN_LIST = /(?:^|,)\s*all(?![a-zA-Z0-9-])/;
 const ANIMATE_LAYOUT = /(?:^|[ \t])(transition|animation):(?:[^,]+,)*(?![^,]*\b(transform|opacity)\b)[^;]*(?:width|height|top|left|margin|padding)\b/;
 
 function readText(context) {
@@ -30,7 +32,8 @@ export default {
         TemplateElement: (node) => check(node, node.value.raw),
         Property(node) {
           const key = node.key.name ?? node.key.value;
-          if (key === "transition" && typeof node.value.value === "string" && /^\s*all\b/.test(node.value.value)) {
+          const value = node.value.type === "TemplateLiteral" ? node.value.quasis[0].value.raw : node.value.value;
+          if (TRANSITION_KEY.test(key) && typeof value === "string" && ALL_IN_LIST.test(value)) {
             context.report({ node, message: "Never `transition: all` — name the properties" });
           }
         },

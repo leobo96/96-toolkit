@@ -1,0 +1,10 @@
+declare const form: any;
+declare const methods: any;
+declare const props: any;
+declare const useForm: any;
+declare const useFormContext: any;
+export const { watch } = useForm();
+export const { formState: a } = useFormContext();
+export const { formState: b } = form;
+export const c = methods.watch("x");
+export const d = props.form.watch("x");

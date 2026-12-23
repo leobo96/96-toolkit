@@ -24,6 +24,11 @@ OUT = os.path.join(REPO, "docs", "raw_sources", "enforcement.md")
 
 # rule id -> (source skill or "core", key phrase that must appear in that skill's SKILL.md or references/)
 OXLINT = {
+    'no-db-raw': ('serverless-backend', 'No `db.raw`'),
+    'no-form-proxy-read': ('react-component-rules', 'form.watch()'),
+    'no-handler-logging': ('ddd-cqrs-backend', 'Never log in the application layer'),
+    'no-import-reexport': ('serverless-backend', 'A file exports what it defines'),
+    'no-story-meta-title': ('storybook-rules', 'No `title:` in story meta'),
     'handler-deps-repositories-only': ('ddd-cqrs-backend', 'repositories only'),
     'no-arbitrary-tailwind-size': ('react-component-rules', 'arbitrary'),
     'no-as-cast': ('typescript-rules', 'as cast'),

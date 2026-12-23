@@ -21,6 +21,7 @@ A rule is **stated** when a skill carries the same rule in prose, **lint-only** 
 | `no-card-secondary` | Card feedback=\\ | lint-only |
 | `no-command-execute-payload` | A command's execute returns void or an object with a status field, never a payload; if it reads or derives, make it a query handler with a d | lint-only |
 | `no-console-log-warn` | No console.log/warn in production code; use the Logger port, or delete debug chatter. Apply to non-test files via biome overrides and scope  | `../engineering/skills/serverless-backend/SKILL.md` |
+| `no-db-raw` | No db.raw in a repo: add a typed helper or client method to the db abstraction and call that. | `../engineering/skills/serverless-backend/SKILL.md` |
 | `no-declare-then-assign-constructor` | Declare-then-assign constructor; use a parameter property (`private readonly deps: XDeps`). | `../engineering/skills/ddd-cqrs-backend/references/di-and-module-interfaces.md` |
 | `no-destructure-input` | Don't destructure the input parameter; read input.field so each field names the object it comes from. | `../engineering/skills/typescript-rules/SKILL.md` |
 | `no-dynamic-error-message` | Error messages are static; carry variable data in fields or `cause`, not in the message string. | `../engineering/skills/serverless-backend/SKILL.md` |
@@ -30,10 +31,13 @@ A rule is **stated** when a skill carries the same rule in prose, **lint-only** 
 | `no-envelope-typed-execute` | execute() takes a minimal named-fields input, never the envelope type. | `../engineering/skills/ddd-cqrs-backend/references/cqrs-and-fcis.md` |
 | `no-expect-in-story-play` | Story play functions drive UI state and do not assert; move the assertion to a CT or e2e test. | `../engineering/skills/storybook-rules/SKILL.md` |
 | `no-fields-update` | No useFieldArray fields.update(); it remounts the row. Use setValue on the item path. | lint-only |
+| `no-form-proxy-read` | form.watch()/formState are stale under the React compiler; use useWatch, useFormState or form.getValues(). | `../engineering/skills/react-component-rules/SKILL.md` |
 | `no-handler-construction-in-route` | A route never builds a handler, service or repository inline; resolve it from the DependencyRegistry (registry.get) so wiring stays in one p | lint-only |
 | `no-handler-deps-on-handler` | A handler never takes another handler as a dep; merge the commands or compose a read view. | `../engineering/skills/ddd-cqrs-backend/references/di-and-module-interfaces.md` |
 | `no-handler-free-function-with-deps` | Handlers are classes with constructor deps; no exported run<Thing>(deps, arg) function. | `../engineering/skills/ddd-cqrs-backend/references/di-and-module-interfaces.md` |
+| `no-handler-logging` | Handlers and flows never log: return the outcome or throw, and let the wiring layer log it. | `../engineering/skills/ddd-cqrs-backend/references/overview.md` |
 | `no-hex-color-literal` | Hex color literal; use a design token (exempt the token file via biome overrides). | `../engineering/skills/react-component-rules/references/design-tokens-and-layout.md` |
+| `no-import-reexport` | A file exports what it defines: import from the defining file instead of re-exporting an imported name. | `../engineering/skills/serverless-backend/references/lambda-handlers.md` |
 | `no-inline-query-key` | Inline queryKey array; build keys in the feature's query-key factory (exempt *.qk.* via biome overrides). | lint-only |
 | `no-legacy-vocab-in-persistence-file` | Legacy*/Deprecated*/LEGACY_* migration vocabulary belongs in the parallel <name>.sanitizer.ts, not in a .dao/.serializer/.model file; move i | lint-only |
 | `no-link-onclick-without-href` | Link with onClick and no href is a button; use Button, or give Link an href. | lint-only |
@@ -62,6 +66,7 @@ A rule is **stated** when a skill carries the same rule in prose, **lint-only** 
 | `no-sst-stage-branching-in-stack` | No process.env.SST_STAGE comparison in a stack file; STAGE-derived values go in sst-config (static-config.ts / table-config.ts). | lint-only |
 | `no-state-reexposing-getter` | Getter only re-exposes private state (`return this.#field`, `this.#state.<same name>`, `this._field`); expose behavior or a readonly field i | `../engineering/skills/ddd-cqrs-backend/references/aggregates-entities-serializers.md` |
 | `no-static-async-method` | Candidate: static async method; prefer an injected instance method. | lint-only |
+| `no-story-meta-title` | No title: in story meta; let Storybook auto-title from the file path. | `../engineering/skills/storybook-rules/SKILL.md` |
 | `no-svg-import` | No ad hoc .svg imports; use the project's icon set. | `../engineering/skills/react-component-rules/references/components.md` |
 | `no-switch-default-without-never` | Switch `default` must assign the value to a never-typed const (`const exhaustive: never = value`) so new cases fail to compile. | `../engineering/skills/ddd-cqrs-backend/references/cqrs-and-fcis.md` |
 | `no-switch-without-default` | Switch needs `default: { const _exhaustive: never = value; ... }` so new cases fail to compile. When switching on a property of a union (`x. | `../engineering/skills/ddd-cqrs-backend/references/cqrs-and-fcis.md` |

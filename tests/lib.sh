@@ -8,7 +8,7 @@ ROOT="$SRC/plugins/guard"
 # Every plugin is checked: the list comes from the folder, never from a hand-kept array.
 SKILL_PLUGINS=()
 for _p in "$SRC"/plugins/*/; do SKILL_PLUGINS+=("${_p%/}"); done
-PASS=0; FAIL=0
+PASS=0; FAIL=0; SKIPPED=0
 WORK="$(mktemp -d)"
 trap 'rm -rf "$WORK"' EXIT
 sk() {
