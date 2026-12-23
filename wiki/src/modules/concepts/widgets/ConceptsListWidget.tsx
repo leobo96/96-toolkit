@@ -25,10 +25,11 @@ export function ConceptsListWidget({ lang, concepts }: { lang: Lang; concepts: a
     >
       <Typography preset="body" tone="secondary">{s.conceptsLede}</Typography>
       <GroupedLinkList
+        variant="stacked"
         items={concepts.map((c: any) => ({
           href: `${basePath()}/${lang}/concepts/${c.slug}/`,
           label: c.title,
-          description: c.lede,
+          description: c.lede.replace(/[`*]/g, ''),
           titlePreset: "body",
           titleClassName: "font-semibold",
         }))}

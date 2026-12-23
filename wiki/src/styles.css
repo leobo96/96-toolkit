@@ -57,6 +57,7 @@ button, a, input, [role="button"] {
    HTML comes from the generator and carries no classes. */
 @utility prose-doc {
   max-width: 36em;
+  line-height: var(--text-body--line-height);
   & > * + * {
     margin-top: var(--spacing-16);
   }

@@ -53,7 +53,7 @@ export function SkillDetailWidget({ lang, skill, html, plugin, s }: { lang: Lang
     >
       {lang === 'it' ? <FallbackNote text={s.fallback} /> : null}
       <section className="flex flex-col gap-12">
-        <Typography preset="sectionHeading" weight="semibold" as="h2" id="when-to-use">{s.whenToUse}</Typography>
+        <Typography preset="jobTitle" weight="semibold" as="h2" id="when-to-use">{s.whenToUse}</Typography>
         <Typography preset="body" tone="secondary">{skill.description}</Typography>
         {skill.intents.length ? (
           <Typography preset="small" fontVariant="mono" tone="secondary" as="p">
@@ -63,7 +63,7 @@ export function SkillDetailWidget({ lang, skill, html, plugin, s }: { lang: Lang
       </section>
       {isGuide ? (
         <section className="flex flex-col gap-12">
-          <Typography preset="sectionHeading" weight="semibold" as="h2" id="how-to-invoke">{s.howToInvoke}</Typography>
+          <Typography preset="jobTitle" weight="semibold" as="h2" id="how-to-invoke">{s.howToInvoke}</Typography>
           {plugin.ownerOnly ? null : <InstallCommand command={installCommand(skill.plugin)} />}
           <p>
             <code className="font-mono text-regular">{skill.plugin}:{skill.name}</code>{' '}
@@ -79,7 +79,7 @@ export function SkillDetailWidget({ lang, skill, html, plugin, s }: { lang: Lang
         </section>
       ) : (
         <section className="flex flex-col gap-12">
-          <Typography preset="sectionHeading" weight="semibold" as="h2" id="identifier">{s.identifier}</Typography>
+          <Typography preset="jobTitle" weight="semibold" as="h2" id="identifier">{s.identifier}</Typography>
           <p><code className="font-mono text-regular">{skill.plugin}:{skill.name}</code></p>
           {skill.argumentHint ? (
             <Typography preset="small" fontVariant="mono" tone="secondary" as="p">
@@ -97,7 +97,7 @@ export function SkillDetailWidget({ lang, skill, html, plugin, s }: { lang: Lang
       )}
       {skill.inputs.length ? (
         <section className="flex flex-col gap-12">
-          <Typography preset="sectionHeading" weight="semibold" as="h2" id="inputs">{s.inputsTitle}</Typography>
+          <Typography preset="jobTitle" weight="semibold" as="h2" id="inputs">{s.inputsTitle}</Typography>
           <DataList
             items={skill.inputs.map((i: any) => ({
               label: i.name,
@@ -108,7 +108,7 @@ export function SkillDetailWidget({ lang, skill, html, plugin, s }: { lang: Lang
       ) : null}
       {skill.outputs.length ? (
         <section className="flex flex-col gap-12">
-          <Typography preset="sectionHeading" weight="semibold" as="h2" id="outputs">{s.outputsTitle}</Typography>
+          <Typography preset="jobTitle" weight="semibold" as="h2" id="outputs">{s.outputsTitle}</Typography>
           <DataList
             items={skill.outputs.map((o: any) => ({
               label: o.name,
@@ -119,7 +119,7 @@ export function SkillDetailWidget({ lang, skill, html, plugin, s }: { lang: Lang
       ) : null}
       {related.length ? (
         <section className="flex flex-col gap-12">
-          <Typography preset="sectionHeading" weight="semibold" as="h2" id="related">{s.relatedTitle}</Typography>
+          <Typography preset="jobTitle" weight="semibold" as="h2" id="related">{s.relatedTitle}</Typography>
           <LinkList
             items={related.map((n: string) => ({
               href: `${basePath()}/${lang}/plugins/${skill.plugin}/skills/${n}/`,
@@ -129,7 +129,7 @@ export function SkillDetailWidget({ lang, skill, html, plugin, s }: { lang: Lang
         </section>
       ) : null}
       <section className="flex flex-col gap-12">
-        <Typography preset="sectionHeading" weight="semibold" as="h2" id="used-by">{s.usedBy}</Typography>
+        <Typography preset="jobTitle" weight="semibold" as="h2" id="used-by">{s.usedBy}</Typography>
         {usedBy.length ? (
           <LinkList
             items={usedBy.map((a: any) => ({
@@ -143,7 +143,7 @@ export function SkillDetailWidget({ lang, skill, html, plugin, s }: { lang: Lang
         )}
       </section>
       <section className="flex flex-col gap-12">
-        <Typography preset="sectionHeading" weight="semibold" as="h2" id="details">{s.detailsTitle}</Typography>
+        <Typography preset="jobTitle" weight="semibold" as="h2" id="details">{s.detailsTitle}</Typography>
         <div className="prose-doc" dangerouslySetInnerHTML={{ __html: sanitizeHtml(html) }} />
       </section>
     </DocsPageLayout>

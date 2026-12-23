@@ -39,11 +39,11 @@ export function AgentDetailWidget({ lang, agent, soulHtml, plugin, s }: { lang: 
       headings={headings}
     >
       <section className="flex flex-col gap-12">
-        <Typography preset="sectionHeading" weight="semibold" as="h2" id="role">{s.agentRole}</Typography>
+        <Typography preset="jobTitle" weight="semibold" as="h2" id="role">{s.agentRole}</Typography>
         <Typography preset="body" tone="secondary">{agent.description}</Typography>
       </section>
       <section className="flex flex-col gap-12">
-        <Typography preset="sectionHeading" weight="semibold" as="h2" id="contract">{s.reportsTo}</Typography>
+        <Typography preset="jobTitle" weight="semibold" as="h2" id="contract">{s.reportsTo}</Typography>
         <dl className="grid grid-cols-halves gap-x-16 gap-y-8 font-mono text-regular">
           <dt><Typography preset="small" fontVariant="mono" tone="secondary" as="span">{s.reportsTo}</Typography></dt>
           <dd>{reports}</dd>
@@ -54,7 +54,7 @@ export function AgentDetailWidget({ lang, agent, soulHtml, plugin, s }: { lang: 
         </dl>
       </section>
       <section className="flex flex-col gap-12">
-        <Typography preset="sectionHeading" weight="semibold" as="h2" id="preloaded">{s.preloaded}</Typography>
+        <Typography preset="jobTitle" weight="semibold" as="h2" id="preloaded">{s.preloaded}</Typography>
         <ul className="flex flex-col">
           {agent.preloaded.map((x: any) => (
             <li key={x.name}>
@@ -72,7 +72,7 @@ export function AgentDetailWidget({ lang, agent, soulHtml, plugin, s }: { lang: 
       </section>
       {agent.souls.length ? (
         <section className="flex flex-col gap-24">
-          <Typography preset="sectionHeading" weight="semibold" as="h2" id="souls">{s.soul}</Typography>
+          <Typography preset="jobTitle" weight="semibold" as="h2" id="souls">{s.soul}</Typography>
           {agent.souls.map((soul: any) => (
             <div key={soul.name} className="flex flex-col gap-12">
               <Typography preset="body" weight="semibold" as="h3">{soul.name}</Typography>

@@ -14,7 +14,7 @@ export function HomeWidget({ lang, data, pluginByName }: { lang: Lang; data: any
   const s = t(lang)
   const paths: Array<[string, string, string]> = [
     [s.start, s.pathStart, 'start/'],
-    [s.browseByJob, '', '#jobs'],
+    [s.browseByJob, s.pathJobsSub, '#jobs'],
     [s.navPlugins, s.pathPlugins, 'plugins/'],
   ]
   return (

@@ -44,7 +44,7 @@ export function GetStartedWidget({
     >
       {lang === 'it' ? <FallbackNote text={s.fallback} /> : null}
       <section className="flex flex-col gap-16">
-        <Typography preset="sectionHeading" weight="semibold" as="h2" id="install">{s.install}</Typography>
+        <Typography preset="jobTitle" weight="semibold" as="h2" id="install">{s.install}</Typography>
         {p.ownerOnly ? (
           <Typography preset="body" tone="secondary" as="p">{s.noInstallOwner}</Typography>
         ) : (
@@ -55,7 +55,7 @@ export function GetStartedWidget({
         )}
       </section>
       <section className="flex flex-col gap-16">
-        <Typography preset="sectionHeading" weight="semibold" as="h2" id="first">{s.startHereCard}</Typography>
+        <Typography preset="jobTitle" weight="semibold" as="h2" id="first">{s.startHereCard}</Typography>
         <a
           href={`${basePath()}/${lang}/plugins/${p.name}/skills/${skill.name}/`}
           className="flex flex-col gap-8 border border-border-subtle bg-surface-card p-16 text-text-primary no-underline"
