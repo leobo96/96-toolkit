@@ -6,7 +6,7 @@ import {
   useLocation,
 } from '@tanstack/react-router'
 import { Typography } from '@leobo96/design-system/src/components/Typography'
-import { WikiLayout } from '@leobo96/design-system/src/components/WikiLayout/WikiLayout'
+import { WikiLayout } from '@leobo96/design-system/src/layout/WikiLayout/WikiLayout'
 import { Ast } from '../modules/_shared/ui/ui'
 import { basePath } from '../modules/_shared/data/data'
 import { isLang, t } from '../modules/_shared/lib/i18n'

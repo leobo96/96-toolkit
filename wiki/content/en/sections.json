@@ -1,14 +1,14 @@
 {
   "startHere": {
     "copywriting": "copy-building",
-    "dev-ex": "dev-servers",
+    "dev-ex": "git-worktrees-using",
     "engineering": "principles-coding",
     "integrations": "vocabulary-port",
     "management": "routing-doing",
     "platform": "checks-preflight",
     "qa": "sign-off",
     "security": "sign-off-securing",
-    "session": "main",
+    "session": "agent-behavior-rules",
     "ui-design": "ui-design",
     "visual": "foundations-rules"
   },
@@ -79,37 +79,37 @@
     [
       "Ship work under one umbrella PR",
       "delivery",
-      "use-case-umbrella-pr-ship"
+      null
     ],
     [
       "Fix a bug",
       "delivery",
-      "use-case-bugfix"
+      null
     ],
     [
       "Triage production errors",
       "triage",
-      "use-case-prod-error-triage"
+      null
     ],
     [
       "Build a new feature",
       "delivery",
-      "use-case-create-feature"
+      null
     ],
     [
       "Write documentation",
       "documentation",
-      "use-case-write-docs"
+      null
     ],
     [
       "Turn an idea into a PRD",
       "product-research",
-      "use-case-idea-to-prd"
+      null
     ],
     [
       "Refresh a UI",
       "delivery",
-      "use-case-refresh-ui"
+      null
     ],
     [
       "Connect an outside tool (tracker, error monitor, Slack)",

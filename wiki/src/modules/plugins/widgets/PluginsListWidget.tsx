@@ -1,6 +1,7 @@
-import { DocsPageLayout } from '@leobo96/design-system/src/components/DocsPageLayout/DocsPageLayout'
+import { DocsPageLayout } from '@leobo96/design-system/src/layout/DocsPageLayout/DocsPageLayout'
 import { GroupedLinkList } from '@leobo96/design-system/src/components/GroupedLinkList'
 import { Typography } from '@leobo96/design-system/src/components/Typography'
+import { Icon } from '@leobo96/design-system/src/components/Icon'
 import { basePath } from '../../_shared/data/data'
 import { data, pluginByName } from '../../_shared/data/data'
 import { t, type Lang } from '../../_shared/lib/i18n'
