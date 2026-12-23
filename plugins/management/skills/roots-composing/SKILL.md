@@ -24,7 +24,7 @@ capabilities:
 
 # Composition root
 
-A **module is a plugin**. A module refers only to itself and depends only on this registry. When one of its skills or agents needs something from another module, it says "the `<alias>` dependency", and the alias is defined in exactly one place: the registry table in `management` (`registry.md`). That table maps the alias to the other module and the skill or agent used, and says whether it is required or optional. The repo vocabulary (`vocabulary-port`) lives in `integrations` too, so the one required alias, `repo-vocabulary`, resolves there.
+A **module is a plugin**. A module refers only to itself and depends only on this registry. When one of its skills or agents needs something from another module, it says "the `<alias>` dependency", and the alias is defined in exactly one place: the registry table in `management` (`registry.md`). That table maps the alias to the other module and the skill or agent used, and says whether it is required or optional. The repo vocabulary (`vocabulary-port`) lives in `integrations` too, so the required aliases `repo-vocabulary` and `design-repository` resolve there.
 
 This skill is the map of the whole: `modules.md` in `management` describes what every module provides, and `registry.md` there resolves aliases. It holds no rule of its own about any module.
 

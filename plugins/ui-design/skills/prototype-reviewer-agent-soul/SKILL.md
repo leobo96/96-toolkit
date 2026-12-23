@@ -10,6 +10,8 @@ capabilities:
       type: string
       description: Result of the skill execution
   preconditions:
+    - skill: design-repository
+      reason: No design before Mobbin and Refero references
     - skill: spec-canvas
       reason: References spec-canvas in skill body
     - skill: designing-prototype
@@ -33,6 +35,8 @@ capabilities:
 ---
 
 # Prototype-review hand (prototype-reviewer)
+
+**References first.** A newly produced design with no recorded Mobbin and Refero references, and no recorded waiver, is a P0 finding (the gate of the `design-repository` dependency).
 
 ## Capabilities
 

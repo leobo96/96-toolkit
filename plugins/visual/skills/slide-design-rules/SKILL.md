@@ -9,6 +9,8 @@ capabilities:
       type: string
       description: Result of the skill execution
   preconditions:
+    - skill: design-repository
+      reason: References gate
     - skill: visual-review
       reason: Requires visual-review dependency port
     - skill: visual-color
@@ -29,6 +31,8 @@ capabilities:
 
 
 # Slide design
+
+**First:** the `design-repository` gate (Mobbin, Refero).
 
 A deck is a fixed-canvas sequence judged at distance and in order: the
 audience holds one idea at a time, cannot scroll back, and reads whatever

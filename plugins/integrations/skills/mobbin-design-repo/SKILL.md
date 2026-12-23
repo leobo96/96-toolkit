@@ -1,7 +1,7 @@
 ---
 name: mobbin-design-repo
-description: "Use when the repo's `DesignRepository` is Mobbin and a design-inspiration search is needed: which Mobbin search query serves each port operation, and the permissions."
-allowed-tools: 'WebFetch(mobbin.com/*)'
+description: "Use when design references are searched in Mobbin: which Mobbin MCP tool serves each port operation, the setup and the permissions."
+allowed-tools: ''
 user-invocable: false
 capabilities:
   inputs:
@@ -34,20 +34,38 @@ capabilities:
 
 # Mobbin adapter
 
-Binds the design-repository port to Mobbin (mobbin.com). Searches Mobbin's mobile app design library for inspiration patterns matching the query, platform, and category.
+Binds the design-repository port to the official Mobbin MCP server.
+
+## Setup
+
+The person runs this once, then signs in through the browser window (a paid
+Mobbin plan is required):
+
+```bash
+claude mcp add mobbin --scope user --transport http https://api.mobbin.com/mcp
+```
+
+A Mobbin connector added in the account's connector settings works too: the
+entry shell allows the read tools under both names. Any other server name, or a
+plugin install, does not match.
+
+The tools are deferred: load them with the tool search before calling them.
 
 ## Operations
 
-| Port operation | Mobbin action | Kind |
+| Port operation | Mobbin MCP tool | Kind |
 |---|---|---|
-| search-patterns | Search Mobbin screens by keyword, platform, category | read |
-| get-pattern | Open a Mobbin screen detail page by reference ID | read |
-| list-categories | List Mobbin pattern categories | read |
+| search-patterns | `search_screens` (app screens), `search_flows` (journeys), `search_sections` (website sections) | read |
+| get-pattern | the `mobbin_url` and image each search result carries | read |
+| list-categories | none: search by plain words instead | read |
+
+A deep `search_screens` call costs AI credits: use it only when the normal search
+comes back thin.
 
 ## Permissions
 
-Reads are allowlisted via `WebFetch(mobbin.com/*)`. Writes are not supported by this adapter.
+Reads only. Its write tools (collections, saves, comments) are not granted.
 
 ## Mechanics
 
-Reference each result with its Mobbin URL so the design-flow decision page can link back to the source.
+Reference each result by its `mobbin_url`.

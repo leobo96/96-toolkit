@@ -9,6 +9,8 @@ outputs:
   - name: report
     type: string
 depends_on:
+  - skill: design-repository
+    reason: "No design before Mobbin and Refero references"
   - skill: refresh-web-page
     reason: "Holds the rules for every step"
   - skill: web-design-rules
@@ -23,9 +25,12 @@ steps:
   - id: diagnose
     description: "Fresh-context review and three answers test; list keep and fix."
     depends_on: [baseline]
+  - id: references
+    description: "Search Mobbin and Refero and record the references; no design before this."
+    depends_on: [diagnose]
   - id: choose-depth
     description: "Ask: polish, restyle, redesign or repurpose."
-    depends_on: [diagnose]
+    depends_on: [references]
   - id: plan
     description: "What changes and what stays, per section; go-ahead."
     depends_on: [choose-depth]

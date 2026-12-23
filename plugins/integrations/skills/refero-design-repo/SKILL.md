@@ -1,7 +1,7 @@
 ---
 name: refero-design-repo
-description: "Use when the repo's `DesignRepository` is Refero and a design-inspiration search is needed: which Refero search query serves each port operation, and the permissions."
-allowed-tools: 'WebFetch(refero.co/*)'
+description: "Use when design references are searched in Refero: which Refero MCP tool serves each port operation, the setup and the permissions."
+allowed-tools: ''
 user-invocable: false
 capabilities:
   inputs:
@@ -34,20 +34,34 @@ capabilities:
 
 # Refero adapter
 
-Binds the design-repository port to Refero (refero.co). Searches Refero's screen and flow library for design inspiration patterns matching the query, platform, and category.
+Binds the design-repository port to the official Refero MCP server.
+
+## Setup
+
+The person runs this once, then signs in through the browser window the first
+call opens (a paid Refero plan is required):
+
+```bash
+claude mcp add --scope user --transport http refero https://api.refero.design/mcp
+```
+
+Add it with this command, under this exact name: a plugin install names the
+tools differently and the entry shell's allow list would not match.
+
+The tools are deferred: load them with the tool search before calling them.
 
 ## Operations
 
-| Port operation | Refero action | Kind |
+| Port operation | Refero MCP tool | Kind |
 |---|---|---|
-| search-patterns | Search Refero screens/flows by keyword, platform, category | read |
-| get-pattern | Open a Refero pattern detail page by reference ID | read |
-| list-categories | List Refero pattern categories | read |
+| search-patterns | `refero_search_sites`, `refero_search_websites` (marketing sites), `refero_search_sections` (heroes, footers and other page sections), `refero_search_apps`, `refero_search_screens`, `refero_search_flows`, `refero_search_styles` | read |
+| get-pattern | `refero_get_screen`, `refero_get_screen_image`, `refero_get_similar_screens`, `refero_get_flow`, `refero_get_style`, `refero_get_section`, `refero_get_section_image`, `refero_get_similar_sections` | read |
+| list-categories | none: search by plain words instead | read |
 
 ## Permissions
 
-Reads are allowlisted via `WebFetch(refero.co/*)`. Writes are not supported by this adapter.
+Reads only.
 
 ## Mechanics
 
-Reference each result with its Refero URL so the design-flow decision page can link back to the source.
+Reference each result by the link or id Refero returns with it.
