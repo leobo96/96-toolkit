@@ -354,7 +354,7 @@ for (const [q, expected] of samples) {
     .filter((f) => f.endsWith('.css'))
     .map((f) => readFileSync(join(dist, 'assets', f), 'utf8'))
     .join('')
-  const missing = ['.phone\\:flex', '.phone\\:hidden', '.h-header'].filter((c) => !css.includes(c))
+  const missing = ['.max-phone\\:hidden', '.tablet\\:flex', '.h-header'].filter((c) => !css.includes(c))
   check('library component classes are in the built CSS', missing.length === 0, missing.join(', '))
   // A theme without its base layer renders white with bulleted lists, and a
   // library class with no CSS renders unstyled: neither shows up in src.
