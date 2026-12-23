@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { DocsPageLayout } from '@leobo96/design-system/src/components/DocsPageLayout/DocsPageLayout'
+import { DocsPageLayout } from '@leobo96/design-system/src/layout/DocsPageLayout/DocsPageLayout'
 import { GroupedLinkList } from '@leobo96/design-system/src/components/GroupedLinkList'
 import { basePath } from '../../_shared/data/data'
 import { Typography } from '@leobo96/design-system/src/components/Typography'

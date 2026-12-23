@@ -1,4 +1,4 @@
-import { DocsPageLayout } from '@leobo96/design-system/src/components/DocsPageLayout/DocsPageLayout'
+import { DocsPageLayout } from '@leobo96/design-system/src/layout/DocsPageLayout/DocsPageLayout'
 import { Prose } from '@leobo96/design-system/src/components/Prose/Prose'
 import { FallbackNote } from '@leobo96/design-system/src/components/FallbackNote'
 import { InstallCommand } from '@leobo96/design-system/src/components/InstallCommand'
@@ -87,11 +87,13 @@ export function SkillDetailWidget({ lang, skill, html, plugin, s }: { lang: Lang
               {s.argument}: {skill.argumentHint}
             </Typography>
           ) : null}
-          <p>
-            <a href={`${basePath()}/${lang}/plugins/${skill.plugin}/get-started/`}>
-              {s.seeGetStarted}
-            </a>
-          </p>
+          {plugin.sections.startHere ? (
+            <p>
+              <a href={`${basePath()}/${lang}/plugins/${skill.plugin}/get-started/`}>
+                {s.seeGetStarted}
+              </a>
+            </p>
+          ) : null}
         </section>
       )}
       <section className="flex flex-col gap-12">
