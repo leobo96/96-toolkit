@@ -15,6 +15,3 @@ Source: `./plugins/session`
 
 ## Commands (3)
 
-- [`ask-questions`](commands/ask-questions/) — Use when the agent must put a pending decision or next step to the user instead of prose — alias for the `asking-questions` skill; see that skill for full rules, steps and output.
-- [`main`](commands/main/) — Use when starting or resuming the main body of work in a session — alias for the `main` skill; see that skill for full rules, steps and output.
-- [`whats-next`](commands/whats-next/) — Use when asked what is next, where things stand, or for a progress bar ("pb") — alias for the `next-optimizing` skill; see that skill for full rules, steps and output.

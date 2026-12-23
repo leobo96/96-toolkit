@@ -1,4 +1,7 @@
 {
+  "admin": {
+    "why": "Every command a person can type, in one place. Each loads the owning skill in another plugin and runs its use-case workflow."
+  },
   "copywriting": {
     "why": "Builder/reviewer split for copy. The builder drafts only from a brief with a claim ledger; unsupported proof becomes a marked placeholder. The reviewer works in fresh context and never reviews its own draft."
   },
@@ -33,7 +36,7 @@
     "why": "QA verifies the coder's work; it never writes product code and never signs off its own changes. The sign-off is advisory — the merge step makes the merge decision."
   },
   "release": {
-    "why": "The owner's own release commands. It sits in the public marketplace and is listed here; this wiki offers no install command for it."
+    "why": "The release skills and their workflows: ship, promote, backport, hotfix, retarget. Their commands live in admin."
   },
   "security": {
     "why": "The security lens on the same gates QA runs: pre-launch sweep and sign-off for security-relevant changes."

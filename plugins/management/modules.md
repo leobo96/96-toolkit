@@ -2,6 +2,35 @@
 
 A module is a plugin, of one of three kinds, declared in its heading. A **role** module's interface is its agent (or agents): capability aliases that resolve into it name the agent, and its skills are the role's private implementation. A **library** module has no agent facade: its interface is the skill or port an alias names. An **enforced** module exposes nothing to call: hooks and lint rules act on their own. Each section lists what the module provides (its agents and skills; each one's own description says when to use it) and which modules it depends on. Aliases resolve in `registry.md`; this file only describes the composition.
 
+## `admin` (role)
+
+Every command a person can type. Each loads the owning skill in another plugin and runs its use-case workflow.
+
+- command `add-rule`
+- command `add-skills`
+- command `adopt-skills-library`
+- command `ask-questions`
+- command `audit-prompts`
+- command `backport`
+- command `create-tracker-issue`
+- command `curate-wiki`
+- command `extract-components`
+- command `find-enforcement-opportunities`
+- command `hotfix`
+- command `init-design`
+- command `init-product`
+- command `plan`
+- command `plan-my-cycle`
+- command `promote`
+- command `retarget-branch`
+- command `ship`
+- command `triage-dependabot`
+- command `triage-inbox`
+- command `triage-pr-comments`
+- command `triage-sentry-nonprod`
+- command `triage-sentry-prod`
+- command `whats-next`
+
 ## `copywriting` (role)
 
 Copywriting skill catalogue: builder/reviewer split for personal-site copy and work notes. Domain skills consumed by copywriter agents in agentic-souls.
@@ -43,10 +72,6 @@ DevEx skills: improve agent capabilities, set context, change model mix, codebas
 - skill `prompt-auditing`
 - skill `use-case-dev-servers`
 - skill `use-case-feature-map`
-- command `add-rule`
-- command `add-skills`
-- command `find-enforcement-opportunities`
-- command `audit-prompts`
 
 Depends on: none
 
@@ -75,7 +100,6 @@ Engineering skills catalogue: product-engineering rules for backend (serverless,
 - skill `storybook-rules`
 - skill `typescript-rules`
 - skill `zod-schema-rules`
-- command `extract-components`
 
 Depends on: none
 
@@ -102,7 +126,6 @@ Documentation skills: docs governance — every doc produced is saved in docs/ra
 - skill `use-case-write-support-articles`
 - skill `wiki-guidelines`
 - skill `write-team-messages`
-- command `use-case-curate-wiki`
 
 Depends on: none
 
@@ -179,11 +202,6 @@ Depends on: none
 
 Release commands for the plugin owner: ship, promote, backport, hotfix and retarget a branch. User-invoked only (disable-model-invocation: true); each aliases the platform skill that holds the rules.
 
-- command `backport`
-- command `hotfix`
-- command `promote`
-- command `retarget-branch`
-- command `ship`
 
 Depends on: none
 
@@ -196,9 +214,6 @@ Session habits for working with the person: ask-user decisions, the main working
 - skill `preferences-reading`
 - skill `progress-showing`
 - skill `next-optimizing`
-- command `ask-questions`
-- command `main`
-- command `whats-next`
 
 Depends on: none
 
@@ -212,11 +227,6 @@ Triage slice: the unresolved prod and non-prod error-monitoring issues, Dependab
 - skill `use-case-triage-dependabot`
 - skill `use-case-triage-inbox`
 - skill `use-case-triage-pr-comments`
-- command `triage-dependabot`
-- command `triage-inbox`
-- command `triage-pr-comments`
-- command `triage-sentry-nonprod`
-- command `triage-sentry-prod`
 
 Depends on: integrations (tracker, support-inbox, error-monitor, library-docs)
 
@@ -278,9 +288,6 @@ Product research skills catalogue: idea to PRD, PRD to tracker work, tracker iss
 - skill `use-case-product-flow-coordination`
 - skill `use-case-redesign-brief`
 - skill `ux-researcher-agent-soul`
-- command `create-tracker-issue`
-- command `init-product`
-- command `plan-my-cycle`
 
 Depends on: none
 
@@ -300,7 +307,6 @@ Visual design shared by every surface, as a library: visual foundations (hierarc
 - skill `visual-design-builder-agent-soul`
 - skill `visual-design-reviewer-agent-soul`
 - skill `init-design`
-- command `init-design`
 - skill `web-design-rules`
 
 Depends on: none

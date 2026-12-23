@@ -10,11 +10,11 @@
 
 ## Skill naming and plugin convention
 
-- Skill, agent, hook and script names carry no brand prefix: `<skill-name>`, not `<plugin-name>-<skill-name>`. The brand lives in the marketplace namespace (`96-toolkit`) and the plugin `displayName` labels. A command lives in the `commands/` folder of the plugin that owns the capability and may share a bare name with its skill (`curate-wiki`, `init-product`); the plugin namespace distinguishes them.
-- A command name is verb-first (`audit-prompts`, `ask-questions`), never a `-ing` form, even when its skill is. Each command dispatches `workflows/use-case-<command>.yml` of its own plugin, and that plugin's manifest lists `./commands/` under `commands`, so a typed command wins over a same-named skill.
+- Skill, agent, hook and script names carry no brand prefix: `<skill-name>`, not `<plugin-name>-<skill-name>`. The brand lives in the marketplace namespace (`96-toolkit`) and the plugin `displayName` labels. Every command a person can type lives in the `admin` plugin; no other plugin has a `commands/` folder or a user-invocable skill.
+- A command name is verb-first (`audit-prompts`, `ask-questions`), never a `-ing` form. It loads the owning skill in its plugin, which runs that plugin's `workflows/use-case-<command>.yml`: plugins install into separate folders, so a command never reaches another plugin by path.
 - One skill per folder; plugin membership is declared by location, not by name prefix.
 - Plugin ids are descriptive, with the brand carried by the marketplace namespace and the `displayName` label (`qa@96-toolkit`, "96 QA"). Conceptually they still follow three layers:
-  - Domain plugins (`copywriting`, `dev-ex`, `documentation`, `engineering`, `delivery`, `management`, `platform`, `integrations`, `product-research`, `qa`, `release`, `security`, `session`, `triage`, `ui-design`, `visual`) — core orchestratable skills, the atomic capabilities that use cases compose.
+  - Domain plugins (`admin`, `copywriting`, `dev-ex`, `documentation`, `engineering`, `delivery`, `management`, `platform`, `integrations`, `product-research`, `qa`, `release`, `security`, `session`, `triage`, `ui-design`, `visual`) — core orchestratable skills, the atomic capabilities that use cases compose.
   - Use cases are slices too: a use-case skill (named `use-case-*`, e.g. `use-case-triage-inbox`) and its workflow live in the plugin of the capability they deliver (`delivery`, `triage`, `product-research`, `documentation`), never in a generic use-case plugin.
   - Infra plugin (`guard`) — cross-repo adaptation plumbing: hooks and lint rules. These adapt the repository to work in a different host repository (e.g. Plannix).
 

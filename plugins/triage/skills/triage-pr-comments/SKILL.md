@@ -31,6 +31,8 @@ capabilities:
 
 ---
 
+Asked to do this task itself (not loaded only for its rules): run `../../workflows/use-case-triage-pr-comments.yml` (from this skill's folder) in `depends_on` order. These rules govern its steps and win on a conflict; a step naming this skill, or an alias of it, means these rules, so do not load it again.
+
 # Triage comments on my PRs
 
 Triage the comments left on the user's pull requests and on the tracker issues behind them. Reads are free; replies go out only after the fix is pushed.

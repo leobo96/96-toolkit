@@ -21,9 +21,6 @@ Source: `./plugins/product-research`
 
 ## Commands (3)
 
-- [`create-tracker-issue`](commands/create-tracker-issue/) — Use when authoring a tracker issue in two parts (engineer view, then agent context) — the `issue-tracker-creating` skill in `product-research`; see that skill for full rules, steps and output.
-- [`init-product`](commands/init-product/) — Use when initializing or updating a project's PRODUCT.md context layer — the `init-product-context` skill in `product-research`; see that skill for full rules, steps and output.
-- [`plan-my-cycle`](commands/plan-my-cycle/) — Use when running the `use-case-plan-my-cycle` skill by command (plan the current cycle, page in the user's language). Alias for that skill. See the skill for full rules, steps and output.
 
 ## Agents (2)
 

@@ -31,4 +31,6 @@ capabilities:
 
 ---
 
+Run `../../workflows/use-case-add-rule.yml` (from this skill's folder) in `depends_on` order. A step means the rules below.
+
 Use the `skills-organization-adding` skill in its add-one-rule mode, with the argument given to this command: one rule bullet in the owning skill, or the review comments of a PR turned into rules.

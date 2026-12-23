@@ -31,6 +31,8 @@ capabilities:
 
 ---
 
+Asked to do this task itself (not loaded only for its rules): run `../../workflows/use-case-triage-sentry-prod.yml` (from this skill's folder) in `depends_on` order. These rules govern its steps and win on a conflict; a step naming this skill, or an alias of it, means these rules, so do not load it again.
+
 # Triage prod error-monitoring issues (investigation)
 
 Input = `$ARGUMENTS` if given, else the unresolved error-monitoring issues of every `Prod environments` entry for the last 30 days (`references/triage-errors.md`, prod scope; non-prod is `use-case-triage-sentry-nonprod`). Mechanics: `references/triage-sentry-prod-execution.md`.

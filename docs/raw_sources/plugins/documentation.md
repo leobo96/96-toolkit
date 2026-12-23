@@ -22,7 +22,6 @@ Source: `./plugins/documentation`
 
 ## Commands (1)
 
-- [`curate-wiki`](commands/curate-wiki/) — Use when asked to curate or refresh a repo's LLM wiki from its raw sources — alias for the `curate-wiki` skill; see that skill for full rules, steps and output.
 
 ## Agents (2)
 

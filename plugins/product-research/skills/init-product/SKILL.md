@@ -5,6 +5,8 @@ user-invocable: false
 argument-hint: <project path>
 ---
 
+Asked to do this task itself (not loaded only for its rules): run `../../workflows/use-case-init-product.yml` (from this skill's folder) in `depends_on` order. These rules govern its steps and win on a conflict; a step naming this skill, or an alias of it, means these rules, so do not load it again.
+
 # Init PRODUCT.md
 
 ## Common init protocol

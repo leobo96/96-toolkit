@@ -14,6 +14,10 @@
   },
   "modules": [
     {
+      "name": "admin",
+      "kind": "role"
+    },
+    {
       "name": "copywriting",
       "kind": "role"
     },
@@ -1006,6 +1010,174 @@
   ],
   "skills": [
     {
+      "name": "add-rule",
+      "description": "Use when adding one rule bullet to a skill, or turning PR review comments into rules — alias for the add-one-rule mode of the `skills-organization-adding` skill; see that skill for full rules, steps and output.",
+      "plugin": "admin",
+      "kind": "command",
+      "path": "plugins/admin/commands/add-rule/SKILL.md"
+    },
+    {
+      "name": "add-skills",
+      "description": "Use when new knowledge enters the organization — placing skills in their owning plugin and agents, folding a rule corpus into references, extracting from an external package, or adding one rule bullet to a skill (including PR review comments into rules).",
+      "plugin": "admin",
+      "kind": "command",
+      "path": "plugins/admin/commands/add-skills/SKILL.md"
+    },
+    {
+      "name": "adopt-skills-library",
+      "description": "Use when adopting capabilities from an external skills library into a target repo — inventory the target, fetch the external SKILL.md files, gap-analyze covered vs missing, fold behavioral iron laws into agent behavior rules, register any new skills, regenerate the index and run the test suite",
+      "plugin": "admin",
+      "kind": "command",
+      "path": "plugins/admin/commands/adopt-skills-library/SKILL.md"
+    },
+    {
+      "name": "ask-questions",
+      "description": "Use when a pending decision or next step must be put to the user as a question instead of prose, before any write.",
+      "plugin": "admin",
+      "kind": "command",
+      "path": "plugins/admin/commands/ask-questions/SKILL.md"
+    },
+    {
+      "name": "audit-prompts",
+      "description": "Use when auditing session logs for prompts the user always answers the same way, or making the orchestrator ask less: finds options accepted every time, manual approvals, one-word replies and hook denials, delivers an HTML report with the findings and proposed edits. Applies nothing.",
+      "plugin": "admin",
+      "kind": "command",
+      "path": "plugins/admin/commands/audit-prompts/SKILL.md"
+    },
+    {
+      "name": "backport",
+      "description": "Use when the base branch must be merged back into the integration branch — runs the use-case-backport workflow.",
+      "plugin": "admin",
+      "kind": "command",
+      "path": "plugins/admin/commands/backport/SKILL.md"
+    },
+    {
+      "name": "create-tracker-issue",
+      "description": "Use when authoring a tracker issue in two parts (engineer view, then agent context); tracker, key and language come from the parent issue or the repo's vocabulary, with the tracker's tools reached through the `tracker` dependency.",
+      "plugin": "admin",
+      "kind": "command",
+      "path": "plugins/admin/commands/create-tracker-issue/SKILL.md"
+    },
+    {
+      "name": "curate-wiki",
+      "description": "Use when asked to curate or refresh a repo's LLM wiki from its raw sources. Runs the use-case-curate-wiki workflow.",
+      "plugin": "admin",
+      "kind": "command",
+      "path": "plugins/admin/commands/curate-wiki/SKILL.md"
+    },
+    {
+      "name": "extract-components",
+      "description": "Use when extracting reusable components or ui-designer tokens from an app codebase, consolidating duplicated UI, or setting up or restructuring a component library or ui-designer system (tokens, variants, a11y, Storybook, packaging, adoption).",
+      "plugin": "admin",
+      "kind": "command",
+      "path": "plugins/admin/commands/extract-components/SKILL.md"
+    },
+    {
+      "name": "find-enforcement-opportunities",
+      "description": "Use when looking for skill rules that a Grit lint rule or a post-edit hook could enforce, measuring existing hits and proposing the cheapest enforcement; report only, writes nothing.",
+      "plugin": "admin",
+      "kind": "command",
+      "path": "plugins/admin/commands/find-enforcement-opportunities/SKILL.md"
+    },
+    {
+      "name": "hotfix",
+      "description": "Use when a fix must reach production without waiting for the next integration-to-base promotion — runs the use-case-hotfix workflow.",
+      "plugin": "admin",
+      "kind": "command",
+      "path": "plugins/admin/commands/hotfix/SKILL.md"
+    },
+    {
+      "name": "init-design",
+      "description": "Use when initializing or updating a project's DESIGN.md visual identity layer - tokens and rules extracted from real code and assets. Not for designing or reviewing a page or deck, or inventing a brand.",
+      "plugin": "admin",
+      "kind": "command",
+      "path": "plugins/admin/commands/init-design/SKILL.md"
+    },
+    {
+      "name": "init-product",
+      "description": "Use when initializing or updating a project's PRODUCT.md context layer - audience and jobs, surfaces and modes, proof ledger, constraints, anti-goals, success signals. Runs the use-case-init-product workflow.",
+      "plugin": "admin",
+      "kind": "command",
+      "path": "plugins/admin/commands/init-product/SKILL.md"
+    },
+    {
+      "name": "plan",
+      "description": "Use when a request needs a plan before implementation: one-line, 5-bullet or spec-first plan by task size, with go-ahead at medium and large.",
+      "plugin": "admin",
+      "kind": "command",
+      "path": "plugins/admin/commands/plan/SKILL.md"
+    },
+    {
+      "name": "plan-my-cycle",
+      "description": "Use when running the `cycle-planning` skill by command (plan the current cycle, page in the user's language). Alias for that skill. See the skill for full rules, steps and output.",
+      "plugin": "admin",
+      "kind": "command",
+      "path": "plugins/admin/commands/plan-my-cycle/SKILL.md"
+    },
+    {
+      "name": "promote",
+      "description": "Use when opening or updating a promotion draft PR between long-lived branches — runs the use-case-promote workflow.",
+      "plugin": "admin",
+      "kind": "command",
+      "path": "plugins/admin/commands/promote/SKILL.md"
+    },
+    {
+      "name": "retarget-branch",
+      "description": "Use when a PR is CONFLICTING and must be rebased, or when a feature branch and its PR must move to another base — runs the use-case-retarget-branch workflow.",
+      "plugin": "admin",
+      "kind": "command",
+      "path": "plugins/admin/commands/retarget-branch/SKILL.md"
+    },
+    {
+      "name": "ship",
+      "description": "Use when asked to ship or merge and clean up a PR — runs the use-case-ship workflow.",
+      "plugin": "admin",
+      "kind": "command",
+      "path": "plugins/admin/commands/ship/SKILL.md"
+    },
+    {
+      "name": "triage-dependabot",
+      "description": "Use when asked to triage open Dependabot PRs, giving one verdict per PR. Runs the use-case-triage-dependabot workflow.",
+      "plugin": "admin",
+      "kind": "command",
+      "path": "plugins/admin/commands/triage-dependabot/SKILL.md"
+    },
+    {
+      "name": "triage-inbox",
+      "description": "Use when asked to triage CI, error monitoring, support inbox and Linear inbox together. Opens tracker umbrella issue with 3-line TL;DR plus one table per inbox, root-causes every item, specs rest as related issues, then stops. Never implements.",
+      "plugin": "admin",
+      "kind": "command",
+      "path": "plugins/admin/commands/triage-inbox/SKILL.md"
+    },
+    {
+      "name": "triage-pr-comments",
+      "description": "Use when asked to triage the comments on your own PRs and tracker issues. Runs the use-case-triage-pr-comments workflow.",
+      "plugin": "admin",
+      "kind": "command",
+      "path": "plugins/admin/commands/triage-pr-comments/SKILL.md"
+    },
+    {
+      "name": "triage-sentry-nonprod",
+      "description": "Use when listing and triaging unresolved NON-PROD error-monitoring issues. Runs the use-case-triage-sentry-nonprod workflow.",
+      "plugin": "admin",
+      "kind": "command",
+      "path": "plugins/admin/commands/triage-sentry-nonprod/SKILL.md"
+    },
+    {
+      "name": "triage-sentry-prod",
+      "description": "Use when triaging unresolved PROD error-monitoring issues. Runs the use-case-triage-sentry-prod workflow.",
+      "plugin": "admin",
+      "kind": "command",
+      "path": "plugins/admin/commands/triage-sentry-prod/SKILL.md"
+    },
+    {
+      "name": "whats-next",
+      "description": "Use when asked what is next, where things stand, or for a progress bar (\"pb\"), reporting open PRs, runs, worktrees and open items and ranking at most five next actions, or printing a 20-cell progress bar with percent and one next action. Report-only.",
+      "plugin": "admin",
+      "kind": "command",
+      "path": "plugins/admin/commands/whats-next/SKILL.md"
+    },
+    {
       "name": "copy-building",
       "description": "Use when drafting new personal-site copy or a work note from a brief, when turning facts and a claim ledger into a first draft, or when applying accepted review findings to a draft. Not for judging existing copy; that is the copy reviewer.",
       "plugin": "copywriting",
@@ -1153,41 +1325,6 @@
       "path": "plugins/dev-ex/skills/verification-before-completing/SKILL.md"
     },
     {
-      "name": "add-rule",
-      "description": "Use when adding one rule bullet to a skill, or turning PR review comments into rules — alias for the add-one-rule mode of the `skills-organization-adding` skill; see that skill for full rules, steps and output.",
-      "plugin": "dev-ex",
-      "kind": "command",
-      "path": "plugins/dev-ex/commands/add-rule/SKILL.md"
-    },
-    {
-      "name": "add-skills",
-      "description": "Use when new knowledge enters the organization — placing skills in their owning plugin and agents, folding a rule corpus into references, extracting from an external package, or adding one rule bullet to a skill (including PR review comments into rules).",
-      "plugin": "dev-ex",
-      "kind": "command",
-      "path": "plugins/dev-ex/commands/add-skills/SKILL.md"
-    },
-    {
-      "name": "adopt-skills-library",
-      "description": "Use when adopting capabilities from an external skills library into a target repo — inventory the target, fetch the external SKILL.md files, gap-analyze covered vs missing, fold behavioral iron laws into agent behavior rules, register any new skills, regenerate the index and run the test suite",
-      "plugin": "dev-ex",
-      "kind": "command",
-      "path": "plugins/dev-ex/commands/adopt-skills-library/SKILL.md"
-    },
-    {
-      "name": "audit-prompts",
-      "description": "Use when auditing session logs for prompts the user always answers the same way, or making the orchestrator ask less: finds options accepted every time, manual approvals, one-word replies and hook denials, delivers an HTML report with the findings and proposed edits. Applies nothing.",
-      "plugin": "dev-ex",
-      "kind": "command",
-      "path": "plugins/dev-ex/commands/audit-prompts/SKILL.md"
-    },
-    {
-      "name": "find-enforcement-opportunities",
-      "description": "Use when looking for skill rules that a Grit lint rule or a post-edit hook could enforce, measuring existing hits and proposing the cheapest enforcement; report only, writes nothing.",
-      "plugin": "dev-ex",
-      "kind": "command",
-      "path": "plugins/dev-ex/commands/find-enforcement-opportunities/SKILL.md"
-    },
-    {
       "name": "create-slides-artifact",
       "description": "Use when asked to make a slide deck, presentation or handoff deck as a Claude artifact, or to restyle or extend one, so the design system is resolved before any colour or typeface is chosen.",
       "plugin": "documentation",
@@ -1256,13 +1393,6 @@
       "plugin": "documentation",
       "kind": "skill",
       "path": "plugins/documentation/skills/write-team-messages/SKILL.md"
-    },
-    {
-      "name": "curate-wiki",
-      "description": "Use when asked to curate or refresh a repo's LLM wiki from its raw sources. Runs the use-case-curate-wiki workflow.",
-      "plugin": "documentation",
-      "kind": "command",
-      "path": "plugins/documentation/commands/curate-wiki/SKILL.md"
     },
     {
       "name": "add-catalog-cache",
@@ -1410,13 +1540,6 @@
       "plugin": "engineering",
       "kind": "skill",
       "path": "plugins/engineering/skills/zod-schema-rules/SKILL.md"
-    },
-    {
-      "name": "extract-components",
-      "description": "Use when extracting reusable components or ui-designer tokens from an app codebase, consolidating duplicated UI, or setting up or restructuring a component library or ui-designer system (tokens, variants, a11y, Storybook, packaging, adoption).",
-      "plugin": "engineering",
-      "kind": "command",
-      "path": "plugins/engineering/commands/extract-components/SKILL.md"
     },
     {
       "name": "adapters-vocabulary",
@@ -1783,34 +1906,6 @@
       "path": "plugins/product-research/skills/use-case-redesign-brief/SKILL.md"
     },
     {
-      "name": "create-tracker-issue",
-      "description": "Use when authoring a tracker issue in two parts (engineer view, then agent context); tracker, key and language come from the parent issue or the repo's vocabulary, with the tracker's tools reached through the `tracker` dependency.",
-      "plugin": "product-research",
-      "kind": "command",
-      "path": "plugins/product-research/commands/create-tracker-issue/SKILL.md"
-    },
-    {
-      "name": "init-product",
-      "description": "Use when initializing or updating a project's PRODUCT.md context layer - audience and jobs, surfaces and modes, proof ledger, constraints, anti-goals, success signals. Runs the use-case-init-product workflow.",
-      "plugin": "product-research",
-      "kind": "command",
-      "path": "plugins/product-research/commands/init-product/SKILL.md"
-    },
-    {
-      "name": "plan",
-      "description": "Use when a request needs a plan before implementation: one-line, 5-bullet or spec-first plan by task size, with go-ahead at medium and large.",
-      "plugin": "product-research",
-      "kind": "command",
-      "path": "plugins/product-research/commands/plan/SKILL.md"
-    },
-    {
-      "name": "plan-my-cycle",
-      "description": "Use when running the `cycle-planning` skill by command (plan the current cycle, page in the user's language). Alias for that skill. See the skill for full rules, steps and output.",
-      "plugin": "product-research",
-      "kind": "command",
-      "path": "plugins/product-research/commands/plan-my-cycle/SKILL.md"
-    },
-    {
       "name": "accessibility-engineering",
       "description": "Use when auditing an interface for WCAG 2.2 AA conformance and remediating the violations found.",
       "plugin": "qa",
@@ -1909,41 +2004,6 @@
       "path": "plugins/release/skills/ship/SKILL.md"
     },
     {
-      "name": "backport",
-      "description": "Use when the base branch must be merged back into the integration branch — runs the use-case-backport workflow.",
-      "plugin": "release",
-      "kind": "command",
-      "path": "plugins/release/commands/backport/SKILL.md"
-    },
-    {
-      "name": "hotfix",
-      "description": "Use when a fix must reach production without waiting for the next integration-to-base promotion — runs the use-case-hotfix workflow.",
-      "plugin": "release",
-      "kind": "command",
-      "path": "plugins/release/commands/hotfix/SKILL.md"
-    },
-    {
-      "name": "promote",
-      "description": "Use when opening or updating a promotion draft PR between long-lived branches — runs the use-case-promote workflow.",
-      "plugin": "release",
-      "kind": "command",
-      "path": "plugins/release/commands/promote/SKILL.md"
-    },
-    {
-      "name": "retarget-branch",
-      "description": "Use when a PR is CONFLICTING and must be rebased, or when a feature branch and its PR must move to another base — runs the use-case-retarget-branch workflow.",
-      "plugin": "release",
-      "kind": "command",
-      "path": "plugins/release/commands/retarget-branch/SKILL.md"
-    },
-    {
-      "name": "ship",
-      "description": "Use when asked to ship or merge and clean up a PR — runs the use-case-ship workflow.",
-      "plugin": "release",
-      "kind": "command",
-      "path": "plugins/release/commands/ship/SKILL.md"
-    },
-    {
       "name": "security-agent-soul",
       "description": "Use when a security-relevant change needs a pre-launch sweep or sign-off",
       "plugin": "security",
@@ -2007,20 +2067,6 @@
       "path": "plugins/session/skills/progress-showing/SKILL.md"
     },
     {
-      "name": "ask-questions",
-      "description": "Use when a pending decision or next step must be put to the user as a question instead of prose, before any write.",
-      "plugin": "session",
-      "kind": "command",
-      "path": "plugins/session/commands/ask-questions/SKILL.md"
-    },
-    {
-      "name": "whats-next",
-      "description": "Use when asked what is next, where things stand, or for a progress bar (\"pb\"), reporting open PRs, runs, worktrees and open items and ranking at most five next actions, or printing a 20-cell progress bar with percent and one next action. Report-only.",
-      "plugin": "session",
-      "kind": "command",
-      "path": "plugins/session/commands/whats-next/SKILL.md"
-    },
-    {
       "name": "triage-dependabot",
       "description": "Use when asked to triage open Dependabot PRs, giving one verdict per PR. Runs the use-case-triage-dependabot workflow.",
       "plugin": "triage",
@@ -2054,41 +2100,6 @@
       "plugin": "triage",
       "kind": "skill",
       "path": "plugins/triage/skills/triage-sentry-prod/SKILL.md"
-    },
-    {
-      "name": "triage-dependabot",
-      "description": "Use when asked to triage open Dependabot PRs, giving one verdict per PR. Runs the use-case-triage-dependabot workflow.",
-      "plugin": "triage",
-      "kind": "command",
-      "path": "plugins/triage/commands/triage-dependabot/SKILL.md"
-    },
-    {
-      "name": "triage-inbox",
-      "description": "Use when asked to triage CI, error monitoring, support inbox and Linear inbox together. Opens tracker umbrella issue with 3-line TL;DR plus one table per inbox, root-causes every item, specs rest as related issues, then stops. Never implements.",
-      "plugin": "triage",
-      "kind": "command",
-      "path": "plugins/triage/commands/triage-inbox/SKILL.md"
-    },
-    {
-      "name": "triage-pr-comments",
-      "description": "Use when asked to triage the comments on your own PRs and tracker issues. Runs the use-case-triage-pr-comments workflow.",
-      "plugin": "triage",
-      "kind": "command",
-      "path": "plugins/triage/commands/triage-pr-comments/SKILL.md"
-    },
-    {
-      "name": "triage-sentry-nonprod",
-      "description": "Use when listing and triaging unresolved NON-PROD error-monitoring issues. Runs the use-case-triage-sentry-nonprod workflow.",
-      "plugin": "triage",
-      "kind": "command",
-      "path": "plugins/triage/commands/triage-sentry-nonprod/SKILL.md"
-    },
-    {
-      "name": "triage-sentry-prod",
-      "description": "Use when triaging unresolved PROD error-monitoring issues. Runs the use-case-triage-sentry-prod workflow.",
-      "plugin": "triage",
-      "kind": "command",
-      "path": "plugins/triage/commands/triage-sentry-prod/SKILL.md"
     },
     {
       "name": "agents-md-designing",
@@ -2376,13 +2387,6 @@
       "plugin": "visual",
       "kind": "skill",
       "path": "plugins/visual/skills/web-design-rules/SKILL.md"
-    },
-    {
-      "name": "init-design",
-      "description": "Use when initializing or updating a project's DESIGN.md visual identity layer - tokens and rules extracted from real code and assets. Not for designing or reviewing a page or deck, or inventing a brand.",
-      "plugin": "visual",
-      "kind": "command",
-      "path": "plugins/visual/commands/init-design/SKILL.md"
     }
   ],
   "agents": [

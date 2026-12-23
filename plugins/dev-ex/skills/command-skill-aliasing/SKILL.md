@@ -24,14 +24,14 @@ capabilities:
 
 ## When to use
 
-A user-invoked command that needs implementation lives as a skill in its role's plugin, with a command in the same plugin's `commands/` so existing slash-name invocations keep working.
+A user-invoked command that needs implementation lives as a skill in its role's plugin, with a command in the `admin` plugin so existing slash-name invocations keep working.
 
 **Not every skill needs a command alias.** Skills that are only invoked by agents (preloaded or called via the Skill tool) stay as skills with no command wrapper. Only create an alias command when there's an existing user-facing slash name that needs a skill backing it.
 
 ## Prerequisites
 
 - Target plugin exists (for example the product manager, the maintainer, the developer experience agent or the platform operator)
-- The command folder exists under `plugins/<owner-plugin>/commands/<command>/`
+- The command folder exists under `plugins/admin/commands/<command>/`
 - `scripts/renames.tsv` is writable
 
 ## Steps
@@ -56,7 +56,7 @@ Skills do not set this flag; only user-invoked commands do.
 
 ### 3. Create the command (only if the name was user-invoked)
 
-`plugins/<target-plugin>/commands/<command>/SKILL.md`, where `<command>` is verb-first and never a `-ing` form, even when the skill is:
+`plugins/admin/commands/<command>/SKILL.md`, where `<command>` is verb-first and never a `-ing` form:
 
 ```yaml
 ---
@@ -66,10 +66,12 @@ argument-hint: <hint>
 disable-model-invocation: true
 ---
 
-Read `../../workflows/use-case-<command>.yml` (relative to this command's folder) and run its steps in `depends_on` order. The rules for those steps are in `../../skills/<name>/SKILL.md`: read that file and follow it.
+Load the skill `<plugin>:<name>`, passing it the argument given to this command: $ARGUMENTS
+Then run the `use-case-<command>` workflow of the `<plugin>` plugin, as that skill says.
+If that skill is not available, say that the `<plugin>` plugin must be installed and stop.
 ```
 
-Add `plugins/<target-plugin>/workflows/use-case-<command>.yml`, and list `./commands/` under `commands` in the plugin's `.claude-plugin/plugin.json`. `tests/run.sh` checks all of it.
+In the owning plugin add `workflows/use-case-<command>.yml`, and point the skill body at `../../workflows/use-case-<command>.yml`. `tests/run.sh` checks all of it.
 
 ### 4. Update `plugin-reorganization-plan.md`
 

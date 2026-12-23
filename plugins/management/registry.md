@@ -102,13 +102,6 @@ The only place an alias is bound to a plugin. A plugin's text says "the `<alias>
 
 Names that stay literal because the harness needs them: an agent's `skills:` preload, hook scripts, templates and config values, and the commands. A slash command needs a fixed target, so each command names the skill it aliases. A command lives in the `commands/` folder of the plugin that owns the capability.
 
-Commands by plugin:
+Commands, all in `admin`:
 
-- `dev-ex`: `add-rule`, `add-skills`, `adopt-skills-library`, `audit-prompts`, `find-enforcement-opportunities`.
-- `documentation`: `curate-wiki`.
-- `engineering`: `extract-components`.
-- `product-research`: `create-tracker-issue`, `init-product`, `plan`, `plan-my-cycle`.
-- `release`: `backport`, `hotfix`, `promote`, `retarget-branch`, `ship`.
-- `session`: `ask-questions`, `whats-next`.
-- `triage`: `triage-dependabot`, `triage-inbox`, `triage-pr-comments`, `triage-sentry-nonprod`, `triage-sentry-prod`.
-- `visual`: `init-design`.
+- `admin`: `add-rule`, `add-skills`, `adopt-skills-library`, `ask-questions`, `audit-prompts`, `backport`, `create-tracker-issue`, `curate-wiki`, `extract-components`, `find-enforcement-opportunities`, `hotfix`, `init-design`, `init-product`, `plan`, `plan-my-cycle`, `promote`, `retarget-branch`, `ship`, `triage-dependabot`, `triage-inbox`, `triage-pr-comments`, `triage-sentry-nonprod`, `triage-sentry-prod`, `whats-next`.
