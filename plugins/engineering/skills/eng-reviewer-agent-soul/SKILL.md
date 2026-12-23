@@ -38,7 +38,7 @@ Impersonating this role loads these skills:
 
 - `convention-auditing` — Audits the git diff against committed conventions (CLAUDE.md, .claude/rules/*.md). Reports violations as file:line with a suggested fix.
 - `load-speed-reviewing` — Perceived speed: loading states, prefetching, optimistic updates, server data flow.
-- `frontend-craft-rules` — Performance, forms, touch and keyboard access, mobile-web and AI-code cleanup.
+- `frontend-craft-rules` — Performance, forms, touch and keyboard access, mobile-web, animation code, failure states and AI-code cleanup.
 
 ## Rules
 - **A fresh session is independent by default; spawning an extra subagent is not required for reviews.**

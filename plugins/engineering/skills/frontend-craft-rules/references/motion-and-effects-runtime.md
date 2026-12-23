@@ -2,7 +2,7 @@
 
 Distilled from impeccable (pbakaus/impeccable v4.0.3, Apache 2.0, (c) Paul Bakaus); a rewrite of the model-usable knowledge, not a copy.
 
-Use when implementing motion or an ambitious effect. Whether to animate is decided by the `motion-rules` dependency.
+Use when implementing motion or an ambitious effect. Whether to animate, easing and duration are decided by the `motion-rules` dependency.
 
 - **Runtime choice:** CSS transitions and keyframes for state; Web Animations API or the project's existing motion library for interruption, sequencing and dynamic values; View Transitions or FLIP for continuity; scroll-driven animation only when the scroll relationship carries meaning. No new dependency for an effect the stack already expresses.
 - **Safety:** content visible in the default state so failed scripts never hide the page; avoid casually animating `width`, `height`, `top`, `left`, margins; bound blur, filter, shadow, canvas and shader work to isolated regions; `will-change` only as a targeted hint; stop nonessential loops offscreen or hidden; no autoplay sound without opt-in.
@@ -12,11 +12,8 @@ Use when implementing motion or an ambitious effect. Whether to animate is decid
 
 ## Building UI motion
 
-- Animate `transform` and `opacity`; never `transition: all`. Keep blur under 20 px.
+- Which properties animate, blur cost, off-screen work and theme switches are in [performance.md](performance.md).
 - Toggled states use CSS transitions, which retarget when reversed; keyframes are for sequences that always finish.
 - Set `transform-origin` from the trigger (the variable your popover library exposes).
 - In Motion: `initial={false}` on `AnimatePresence` so resting UI does not animate on load, except a deliberate first-run entrance; `mode="popLayout"` so siblings close the gap while an item leaves; an `exit` prop does nothing without `AnimatePresence` around the element.
 - A drag dismisses on velocity (distance over time above about 0.1 px/ms) as well as on distance.
-- Turn transitions off while the theme switches; pause looping animations off screen.
-
-Whether to animate, easing and duration are design decisions in the `motion-rules` dependency.

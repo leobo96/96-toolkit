@@ -62,7 +62,7 @@ Best practice for the code behind a polished interface. This skill is a router: 
 - Animation decisions: the `motion-rules` dependency.
 - Visual rules (spacing, surfaces, polish details, marketing pages): the `visual-foundations` dependency.
 - Color and type: the `visual-color` dependency, the `visual-typography` dependency.
-- Review procedure for interface code: the `design-critique` dependency → `references/code-review.md`.
+- Review procedure for interface code: `references/ui-code-review.md`.
 - Load speed as users perceive it (loading states, prefetch, optimistic updates): `load-speed-reviewing`.
 
 - Reviewing UI code, or the code lens of a design review (escalation triggers, output and merge): `references/ui-code-review.md`.

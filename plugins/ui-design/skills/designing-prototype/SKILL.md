@@ -44,7 +44,7 @@ The builder follows these; the reviewer checks each one except the last, which h
 
 - **Baseline first.** When the piece exists, variant 1 is the current one, unchanged.
 - **Named axis.** Three variants by default, five at most. Each has a name for its direction and one axis it moves (layout, density, hierarchy, motion, interaction model). Two that differ only in colour or copy are one variant.
-- **Same craft, real material.** Real tokens and components, content that breaks the layout (longest name, two-line title, many rows, empty), every control working.
+- **Same craft, real material.** Real tokens and components, content that breaks the layout (longest name, two-line title, many rows, empty), every control working or declared as a placeholder in the mechanics ledger.
 - **Production untouched.** A prototype lives in its own throwaway surface that nothing imports.
 - **Switching.** Keys `1-N` and the arrows switch, `R` replays entrances, `?v=` keeps the choice on reload where the host exposes the URL. Keys are ignored while focus is in a field. The switcher looks the same in every project and never covers the work.
 - **Decision, then teardown.** Write what was chosen, its values and why each other variant lost. Then delete any throwaway route or folder left in a repo.

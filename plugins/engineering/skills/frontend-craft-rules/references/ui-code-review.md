@@ -26,10 +26,10 @@ Judge in the section order of `ui-review-standards.md` (interaction correctness,
 
 ## Where precise values come from
 
-Cite the owning skill instead of inventing a number: `frontend-craft-rules` (targets, focus, keyboard, labels, validation timing, errors, performance), the `visual-color` dependency (contrast, tokens), the `motion-rules` dependency (easing, duration), the `visual-typography` dependency, the `visual-foundations` dependency (surfaces, polish), `react-component-rules` (component API), `references/unslop-design.md` (AI slop), the `interface-copy` dependency (copy). Without those skills, cite WCAG or the design system instead.
+Cite the owning skill instead of inventing a number: `frontend-craft-rules` (targets, focus, keyboard, labels, validation timing, errors, performance), the `visual-color` dependency (contrast, tokens), the `motion-rules` dependency (easing, duration), the `visual-typography` dependency, the `visual-foundations` dependency (surfaces, polish), `react-component-rules` (component API), `references/anti-defaults.md` of the web design rules (AI slop), the `interface-copy` dependency (copy). Without those skills, cite WCAG or the design system instead.
 
 ## Output and merge with a design review
 
-Lens letter `C` on every finding. Each finding: severity (P0–P3, same scale as the design review; the F1-F7 gate in its `scoring.md` stays the only P0 source), `file:line`, the exact value, why it hurts, the fix with the value, and the skill that owns the rule. Prototype mechanics are listed separately and not flagged.
+Lens letter `C` on every finding. Each finding: severity (P0–P3, same scale as the design review; the F1-F7 gate in its `scoring-and-report.md` stays the only P0 source), `file:line`, the exact value, why it hurts, the fix with the value, and the skill that owns the rule. Prototype mechanics are listed separately and not flagged.
 
 The design reviewer merges these findings with its own, mapping each to a craft category and the C1-C8 IDs of the `design-critique` dependency. Run this lens in a fresh `eng-reviewer` that has not seen the rendered findings, and never let either lens see the other before merging.

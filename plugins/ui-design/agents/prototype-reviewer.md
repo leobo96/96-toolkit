@@ -8,6 +8,7 @@ tools: Read, Grep, Glob, Write, Artifact, ArtifactData, ArtifactComments, ToolSe
 skills:
   - reviewing-critique-ui
   - designing-prototype
+  - spec-canvas
   - ux-rules
   - designing-journey-flow
   - ui-motion-rules

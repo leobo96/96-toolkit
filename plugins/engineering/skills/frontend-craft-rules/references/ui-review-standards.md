@@ -2,7 +2,7 @@
 
 The cross-dimensional rule catalog for reviews. Each section names the building skill that owns the topic — defer there for the full treatment.
 
-A finding is a place where the code violates one of these. Rank by the priority order in the review procedure in `references/code-review.md` of the `design-critique` dependency: broken interaction and accessibility failures first, polish last.
+A finding is a place where the code violates one of these. Rank by the priority order in the review procedure in [ui-code-review.md](ui-code-review.md): broken interaction and accessibility failures first, polish last.
 
 ## Interaction correctness
 

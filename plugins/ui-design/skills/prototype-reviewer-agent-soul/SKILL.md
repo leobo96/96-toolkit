@@ -10,6 +10,8 @@ capabilities:
       type: string
       description: Result of the skill execution
   preconditions:
+    - skill: spec-canvas
+      reason: References spec-canvas in skill body
     - skill: designing-prototype
       reason: References designing-prototype in skill body
     - skill: ux-rules
@@ -45,6 +47,7 @@ Impersonating this role loads these skills:
 - `designing-journey-flow` — Interaction flows (states, transitions, edge cases).
 - `ui-motion-rules` — Whether to animate, easing and duration.
 - `designing-prototype` — The variant rules the builder followed; check each one.
+- `spec-canvas` — The slot, prop and responsive rules the builder worked from.
 
 ## Rules
 - **A fresh session is independent by default; spawning an extra subagent is not required for reviews.**

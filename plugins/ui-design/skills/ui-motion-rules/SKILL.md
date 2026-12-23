@@ -59,7 +59,7 @@ Motion has to answer a question: where did this come from, did my action registe
 
 - Enter from scale 0.95 with opacity, never from 0. Popovers, menus and tooltips grow from their trigger; dialogs stay centred.
 - Drag and other gesture-driven motion uses a spring with little or no bounce. A quick flick dismisses even below the distance threshold.
-- Press feedback is a scale of about 0.96, skipped on very frequent controls.
+- Press feedback is a scale of about 0.97, skipped on very frequent controls.
 - Nothing already resting on the first paint plays an entrance, unless the entrance is the point.
 - Reduced motion: remove movement and scale. A short fade may stay when it carries the state change.
 
