@@ -2,7 +2,6 @@
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "product-research",
   "displayName": "96 Product Research",
-  "version": "1.0.0",
   "description": "Product research skills catalogue.",
   "skills": [
     "./skills/"
