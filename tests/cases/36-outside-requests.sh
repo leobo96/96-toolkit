@@ -22,7 +22,17 @@ for f in "$SRC"/plugins/integrations/skills/*/SKILL.md; do
   [[ -n "$srv" ]] || continue
   check "the orchestrator tools line allows the $srv server of $(basename "$(dirname "$f")")" "$(grep -m1 '^tools:' "$CTPO" | grep -qF -- "$srv*" && echo yes)" "yes"
 done
-check "the orchestrator can reach both design repositories" "$(grep -m1 '^tools:' "$CTPO" | grep -cE 'mcp__mobbin__search_screens.*mcp__refero__refero_search_screens')" "1"
+TOOLS=" $(grep -m1 '^tools:' "$CTPO" | sed 's/^tools: *//' | tr ',' ' ') "
+missing=""
+for pair in "mobbin-design-repo:mcp__mobbin__ mcp__claude_ai_Mobbin__" "refero-design-repo:mcp__refero__"; do
+  ops=$(grep -E '^\| (search-patterns|get-pattern) ' "$SRC/plugins/integrations/skills/${pair%%:*}/SKILL.md" | grep -oE '`(refero_[a-z_]+|search_[a-z]+)`' | tr -d '`')
+  [[ -n "$ops" ]] || missing+="no-tools-in-${pair%%:*} "
+  for prefix in ${pair#*:}; do
+    for op in $ops; do [[ "$TOOLS" == *" $prefix$op "* ]] || missing+="$prefix$op "; done
+  done
+done
+check "the orchestrator can call every design repository tool its adapters name" "$missing" ""
+check "the orchestrator gets no Mobbin write tool" "$(printf '%s' "$TOOLS" | grep -oE 'mcp__(claude_ai_Mobbin|mobbin)__([*]|(add|create|save)[a-z_]*)' | tr '\n' ' ')" ""
 check "every design skill passes the references gate" "$(for s in visual/skills/{designing-visual,create-web-page,refresh-web-page,web-design-rules,slide-design-rules,visual-design-builder-agent-soul,visual-direction-agent-soul,visual-design-reviewer-agent-soul} ui-design/skills/{ui-design,designing-prototype,spec-canvas,ui-design-builder-agent-soul,prototype-builder-agent-soul,design-flow-agent-soul,ui-design-reviewer-agent-soul,prototype-reviewer-agent-soul} documentation/skills/create-slides-artifact product-research/skills/refresh-site-ui ui-design/skills/{template-building-ui,planning-prototype,component-library-agent-soul,designing-journey-flow,templates-designing,tokens-designing,components-designing,reviewing-critique-ui} visual/skills/reviewing-critique-visual; do { grep -q 'skill: design-repository' "$SRC/plugins/$s/SKILL.md" && grep -q '`design-repository`' "$SRC/plugins/$s/SKILL.md"; } || echo "$s"; done | tr '\n' ' ')" ""
 check "no skill outside adapters allowlists an outside tool" "$(grep -lE '^allowed-tools:.*mcp__' "$SRC"/plugins/*/skills/*/SKILL.md | grep -v '/adapters/' | grep -v 'chrome-browsing-claude\|browser-port' | tr '\n' ' ')" ""
 for a in ui-design/agents/ux-researcher.md; do

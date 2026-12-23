@@ -54,8 +54,8 @@ The tools are deferred: load them with the tool search before calling them.
 
 | Port operation | Refero MCP tool | Kind |
 |---|---|---|
-| search-patterns | `refero_search_sites`, `refero_search_apps`, `refero_search_screens`, `refero_search_flows`, `refero_search_styles` | read |
-| get-pattern | `refero_get_screen`, `refero_get_screen_image`, `refero_get_similar_screens`, `refero_get_flow`, `refero_get_style` | read |
+| search-patterns | `refero_search_sites`, `refero_search_websites` (marketing sites), `refero_search_sections` (heroes, footers and other page sections), `refero_search_apps`, `refero_search_screens`, `refero_search_flows`, `refero_search_styles` | read |
+| get-pattern | `refero_get_screen`, `refero_get_screen_image`, `refero_get_similar_screens`, `refero_get_flow`, `refero_get_style`, `refero_get_section`, `refero_get_section_image`, `refero_get_similar_sections` | read |
 | list-categories | none: search by plain words instead | read |
 
 ## Permissions

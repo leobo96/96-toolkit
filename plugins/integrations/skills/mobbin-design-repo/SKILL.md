@@ -45,8 +45,9 @@ Mobbin plan is required):
 claude mcp add mobbin --scope user --transport http https://api.mobbin.com/mcp
 ```
 
-Add it with this command, under this exact name: a plugin install names the
-tools differently and the entry shell's allow list would not match.
+A Mobbin connector added in the account's connector settings works too: the
+entry shell allows the read tools under both names. Any other server name, or a
+plugin install, does not match.
 
 The tools are deferred: load them with the tool search before calling them.
 
