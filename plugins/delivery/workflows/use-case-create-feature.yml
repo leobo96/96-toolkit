@@ -6,11 +6,10 @@ depends_on:
     reason: "Creates tracker issues for feature work"
   - skill: spec-driven-coding
     reason: "Implements feature code"
-  - skill: run-designer-quality-review
+  - skill: use-case-run-designer-quality-review
     reason: "Reviews design quality before implementation"
 steps:
   - id: spec-feature
-    skill: run-create-feature
     inputs:
       feature_description: "{{ inputs.feature_description }}"
       acceptance_criteria: "{{ inputs.acceptance_criteria }}"
@@ -19,7 +18,7 @@ steps:
       - feature_scope
     depends_on: []
   - id: design-feature
-    skill: run-designer-quality-review
+    skill: use-case-run-designer-quality-review
     inputs:
       spec_path: "{{ steps.spec-feature.outputs.spec_path }}"
     outputs:
@@ -38,7 +37,6 @@ steps:
     depends_on:
       - design-feature
   - id: ship-feature
-    skill: run-create-feature
     inputs:
       pr_url: "{{ steps.implement-feature.outputs.pr_url }}"
     outputs:

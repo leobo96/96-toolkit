@@ -6,23 +6,11 @@
   "renames": {
     "souls": "management",
     "application": "delivery",
-    "guard": "guard",
     "ports": "integrations",
     "common": "session",
     "admin": "release",
     "adapters": "integrations",
-    "dev-ex": "dev-ex",
-    "engineering": "engineering",
-    "copywriting": "copywriting",
-    "documentation": "documentation",
-    "platform": "platform",
-    "product": "product-research",
-    "qa": "qa",
-    "security": "security",
-    "visual": "visual",
-    "management": "management",
-    "ui-design": "ui-design",
-    "product-research": "product-research"
+    "product": "product-research"
   },
   "plugins": [
     {

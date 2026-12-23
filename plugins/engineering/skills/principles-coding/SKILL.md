@@ -15,8 +15,8 @@ capabilities:
   preconditions:
     - skill: ddd-cqrs-backend
       reason: References ddd-cqrs-backend in skill body
-    - skill: agentic-manager-product-design-ui-copy-rules
-      reason: References agentic-manager-product-design-ui-copy-rules in skill body
+    - skill: ui-copy-rules
+      reason: References ui-copy-rules in skill body
     - skill: library-docs
       reason: Requires library-docs dependency port
     - skill: agent-conduct
@@ -49,7 +49,7 @@ Project rules override these wherever they conflict.
 ## Code style
 - **Avoid** nested ternaries, clever one-liners, excessive chaining, premature abstraction.
 - **Don't force functional style.** Pure functions for small stateless helpers and calculations.
-- **Never put inline copy in components** (rule and glossary layout: `agentic-manager-product-design-ui-copy-rules`).
+- **Never put inline copy in components** (rule and glossary layout: the `interface-copy` dependency).
 
 ## Object-oriented ui-designer
 - **Prefer OO for core domain concepts and stateful behavior**: model entities, value objects, services, repositories, adapters and policies as classes.

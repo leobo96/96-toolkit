@@ -46,6 +46,8 @@ for f in "$SRC"/plugins/*/skills/*/SKILL.md; do
   [[ -f "$f" ]] || continue
   dir="$(basename "$(dirname "$f")")"
   plugin="$(basename "$(dirname "$(dirname "$(dirname "$f")")")")"
+  # typed by the person as /triage-inbox, and also loaded by the model
+  [[ "$plugin/$dir" == triage/triage-inbox ]] && continue
   in_frontmatter=false
   found=false
   while IFS= read -r line; do

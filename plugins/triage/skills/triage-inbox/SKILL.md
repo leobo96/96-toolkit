@@ -65,7 +65,7 @@ Unattended, trigger to report: no ask-user, no wait, never ends on a question. E
 
 ## 1. Collect (read-only, no ask)
 
-Pull the four inboxes in parallel and **completely**: every page of every source, never a first page or a sample; a source that cannot be pulled whole is "not collected: <why>", not a partial table. Then hand off per row: failing CI to the CI-failure fixing skill; error monitoring to `triage-sentry-prod`/`triage-sentry-nonprod`; support tickets to `use-case-write-support-articles` when recurring, else a bug row; Linear PR rows go to `triage-pr-comments`. Pull mechanics: `references/triage-inbox-execution.md`, "Pulls". Zero items anywhere: report it, create nothing, stop.
+Pull the four inboxes in parallel and **completely**: every page of every source, never a first page or a sample; a source that cannot be pulled whole is "not collected: <why>", not a partial table. Then hand off per row: failing CI to the CI-failure fixing skill; error monitoring to `triage-sentry-prod`/`triage-sentry-nonprod`; support tickets to the `support-articles` dependency when recurring, else a bug row; Linear PR rows go to `triage-pr-comments`. Pull mechanics: `references/triage-inbox-execution.md`, "Pulls". Zero items anywhere: report it, create nothing, stop.
 
 ## 2. Open the umbrella issue (first write)
 
@@ -87,22 +87,15 @@ Group items sharing root cause across sources: same title with different ids is 
 
 ## 6. Global plan
 
-When every group spec'd, write plan in umbrella's agent block: fix order, dependencies, what runs parallel, rows needing prod go/schema step, build mechanics:
-
-- one umbrella PR into Base branch, opened as draft;
-- **exactly one PR per triage run, and it is the umbrella PR.** Every fix goes into it as a commit. Never a second or third PR. Before opening any PR run `gh pr list --head <umbrella branch>` and `gh pr list --search "<umbrella key>"`: if the umbrella PR exists, commit to its branch. Before the final report, count the open PRs that name the umbrella key: the count must be 1;
-- every follow-up goes into same umbrella PR, never second PR, never left undone;
-- Leftovers leave umbrella: issue umbrella PR didn't fix (cause unverified, no code change, data case, decision pending) moved to tracker's triage status, detached from the umbrella (`linear issue relation delete`); copy investigation into issue as one comment titled with origin (umbrella key, date);
-- Clean umbrella at end: rewrite it to its final state, as `references/triage-inbox-execution.md`, "Clean umbrella at end", says;
-- one worktree per sub-issue, branched off umbrella branch, each squashed into it; sub-PRs never run CI;
-- checks to run at end, "to do after fix" list (customer replies).
+When every group is spec'd, write the plan in the umbrella's agent block, with the build mechanics of `references/triage-inbox-execution.md`, "Global plan": one umbrella PR into the Base branch, opened as draft, and never a second PR.
 
 ## 7. Stop and report
 
 **Last step:** create or update the planning decision artifact (`references/triage-inbox-execution.md`, "Decisions for you") after the completion gate; the chat report ends with its link.
+**Done is judged on the live source:** before any "all done" report, or any update of an open umbrella, run the row-done criteria and the refresh sweep of `references/triage-inbox-execution.md` (every table row re-read and re-marked, not only the prose; remaining ⬜ rows listed with their blocker).
 **Completion gate first:** run the checks of `references/triage-inbox-execution.md`, "Completion gate" (comment per row, no placeholder comment, evidence and fix-ready brief per item); fix what fails, then report.
 **Write only to the tracker issues this run created/edits (umbrella, comments, sub-issues).** Every other system read-only: no resolve/ignore/assign/note in error monitor, no support-inbox reply (the one allowed write is the draft note below), no PR comment, no repo write. Log-only/already-fixed/vendor-transient item gets proposed outcome in umbrella comment/table; person resolves it. Do not implement. Do not reply to customers.
 
 ## After the run
 
-Intercom replies: for every Intercom ticket the customer is waiting on, the run writes the draft reply as one tracker comment on the umbrella (status only: never "done" for unshipped work; the person sends it). The same draft is also posted as an internal note on the Intercom conversation (default; `message_type=note` as in `support-inbox-intercom`), unless the person says otherwise. Bugs/questions and feature requests each get one comment holding all their drafts, every draft headed by the conversation id. The row is marked done and moves to its own section, **Intercom, solo risposta all'utente** (the section is always in the umbrella, even with no row: then one line "nessuna risposta da inviare"), each row linking its draft; Sentry rows: an item the person resolves in error monitoring as "resolved in next release" counts as completed: mark its row done and close its tracker issue. A row whose item still needs a manual step (a data fix, a decision) stays open. One PR only: a run that ended with several PRs for one umbrella merges them into the umbrella branch.
+Draft the customer replies and close the rows as `references/triage-inbox-execution.md`, "After the run", says.

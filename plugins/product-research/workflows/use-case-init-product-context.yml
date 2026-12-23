@@ -55,4 +55,4 @@ steps:
 timeout: 600
 retries: 1
 on_failure: escalate_to_user
-idempotency_key: "{{ workflow_id }}:init-product-context"
+idempotency_key: "{{ workflow_id }}:use-case-init-product-context"

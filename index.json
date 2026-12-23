@@ -942,6 +942,66 @@
       "target_kind": "skill",
       "target_path": "plugins/documentation/skills/wiki-guidelines/SKILL.md",
       "need": "optional"
+    },
+    {
+      "alias": "ux-patterns",
+      "type": "knowledge",
+      "plugin": "ui-design",
+      "module_kind": "role",
+      "target": "ux-rules",
+      "target_kind": "skill",
+      "target_path": "plugins/ui-design/skills/ux-rules/SKILL.md",
+      "need": "optional"
+    },
+    {
+      "alias": "motion-rules",
+      "type": "knowledge",
+      "plugin": "ui-design",
+      "module_kind": "role",
+      "target": "ui-motion-rules",
+      "target_kind": "skill",
+      "target_path": "plugins/ui-design/skills/ui-motion-rules/SKILL.md",
+      "need": "optional"
+    },
+    {
+      "alias": "diagrams",
+      "type": "knowledge",
+      "plugin": "visual",
+      "module_kind": "role",
+      "target": "designing-diagrams",
+      "target_kind": "skill",
+      "target_path": "plugins/visual/skills/designing-diagrams/SKILL.md",
+      "need": "optional"
+    },
+    {
+      "alias": "support-articles",
+      "type": "knowledge",
+      "plugin": "documentation",
+      "module_kind": "role",
+      "target": "use-case-write-support-articles",
+      "target_kind": "skill",
+      "target_path": "plugins/documentation/skills/use-case-write-support-articles/SKILL.md",
+      "need": "optional"
+    },
+    {
+      "alias": "decision-page",
+      "type": "knowledge",
+      "plugin": "documentation",
+      "module_kind": "role",
+      "target": "decision-artifact",
+      "target_kind": "skill",
+      "target_path": "plugins/documentation/skills/decision-artifact/SKILL.md",
+      "need": "optional"
+    },
+    {
+      "alias": "intercom-adapter",
+      "type": "knowledge",
+      "plugin": "integrations",
+      "module_kind": "library",
+      "target": "intercom-support",
+      "target_kind": "skill",
+      "target_path": "plugins/integrations/skills/intercom-support/SKILL.md",
+      "need": "optional"
     }
   ],
   "skills": [
@@ -1115,7 +1175,7 @@
     },
     {
       "name": "docs-governance",
-      "description": "Use when auditing that every doc produced is saved in docs/raw_sources/ (committed) or .docs/ (gitignored working docs) as the source of truth, and that the curate-wiki process reads from raw_sources to keep the wiki updated.",
+      "description": "Use when auditing that every doc produced is saved in docs/raw_sources/ (committed) or .docs/ (gitignored working docs) as the source of truth, and that the use-case-curate-wiki process reads from raw_sources to keep the wiki updated.",
       "plugin": "documentation",
       "kind": "skill",
       "path": "plugins/documentation/skills/docs-governance/SKILL.md"
@@ -1591,7 +1651,7 @@
     },
     {
       "name": "init-product",
-      "description": "Use when initializing or updating a project's PRODUCT.md context layer — the `init-product-context` skill in `product-research`; see that skill for full rules, steps and output.",
+      "description": "Use when initializing or updating a project's PRODUCT.md context layer — the `use-case-init-product-context` skill in `product-research`; see that skill for full rules, steps and output.",
       "plugin": "product-research",
       "kind": "skill",
       "path": "plugins/product-research/skills/init-product/SKILL.md"

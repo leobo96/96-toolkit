@@ -10,14 +10,14 @@ capabilities:
       type: string
       description: Result of the skill execution
   preconditions:
-    - skill: agentic-manager-product-design-ux-rules
-      reason: References agentic-manager-product-design-ux-rules in skill body
-    - skill: agentic-manager-product-design-ui-motion-rules
-      reason: References agentic-manager-product-design-ui-motion-rules in skill body
-    - skill: agentic-manager-product-design-user-journey-flow-design
-      reason: References agentic-manager-product-design-user-journey-flow-design in skill body
-    - skill: agentic-manager-product-design-reviewer-critique-review
-      reason: References agentic-manager-product-design-reviewer-critique-review in skill body
+    - skill: ux-rules
+      reason: References ux-rules in skill body
+    - skill: ui-motion-rules
+      reason: References ui-motion-rules in skill body
+    - skill: designing-journey-flow
+      reason: References designing-journey-flow in skill body
+    - skill: reviewing-critique-ui
+      reason: References reviewing-critique-ui in skill body
   effects:
     - asks_user: false
       writes_outside: false
@@ -38,10 +38,10 @@ Exercises interactive prototype artifacts and owns the whole usability score whe
 
 Impersonating this role loads these skills:
 
-- `agentic-manager-product-design-reviewer-critique-review` — Prototype lens. Exercise the prototype, don't inspect it: click the flows, submit the forms with bad input, cancel mid-flow, escape, undo.
-- `agentic-manager-product-design-ux-rules` — User-facing forms, entity add/edit/remove flows.
-- `agentic-manager-product-design-user-journey-flow-design` — Interaction flows (states, transitions, edge cases).
-- `agentic-manager-product-design-ui-motion-rules` — Whether to animate, easing and duration.
+- `reviewing-critique-ui` — Prototype lens. Exercise the prototype, don't inspect it: click the flows, submit the forms with bad input, cancel mid-flow, escape, undo.
+- `ux-rules` — User-facing forms, entity add/edit/remove flows.
+- `designing-journey-flow` — Interaction flows (states, transitions, edge cases).
+- `ui-motion-rules` — Whether to animate, easing and duration.
 
 ## Rules
 - **A fresh session is independent by default; spawning an extra subagent is not required for reviews.**

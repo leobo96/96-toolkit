@@ -27,4 +27,4 @@ else echo "can't tell: history is not ordered"; fi
 
 - **"Can't tell" is an answer.** Divergent branches, a rebase or a shallow clone leave the order unknown: report it as such, never as current.
 - **Newer code than doc is a candidate, not proof.** A formatting change or a rename also moves the code commit: read the diff before calling the page wrong.
-- **Check the claim, not only the date.** A doc newer than its code can still be wrong; the curate-wiki process verifies each claim against its source.
+- **Check the claim, not only the date.** A doc newer than its code can still be wrong; the use-case-curate-wiki process verifies each claim against its source.

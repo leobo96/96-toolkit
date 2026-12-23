@@ -8,7 +8,6 @@ depends_on:
     reason: "Creates spec issues for root-caused groups"
 steps:
   - id: pull-errors
-    skill: run-prod-error-triage
     inputs:
       time_window: "{{ inputs.time_window or '24h' }}"
     outputs:
@@ -16,7 +15,6 @@ steps:
       - total_count
     depends_on: []
   - id: root-cause
-    skill: run-prod-error-triage
     inputs:
       error_issues: "{{ steps.pull-errors.outputs.error_issues }}"
     outputs:
@@ -26,7 +24,6 @@ steps:
     depends_on:
       - pull-errors
   - id: spec-fixes
-    skill: run-prod-error-triage
     inputs:
       groups: "{{ steps.root-cause.outputs.groups }}"
       root_causes: "{{ steps.root-cause.outputs.root_causes }}"

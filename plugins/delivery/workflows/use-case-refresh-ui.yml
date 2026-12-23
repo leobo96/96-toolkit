@@ -8,7 +8,6 @@ depends_on:
     reason: "Implements React component changes"
 steps:
   - id: assess-ui
-    skill: run-refresh-ui
     inputs:
       surface_path: "{{ inputs.surface_path }}"
       refresh_goal: "{{ inputs.refresh_goal }}"

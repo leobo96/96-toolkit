@@ -11,8 +11,8 @@ capabilities:
   preconditions:
     - skill: react-component-rules
       reason: References react-component-rules in skill body
-    - skill: agentic-manager-product-design-ui-motion-rules
-      reason: References agentic-manager-product-design-ui-motion-rules in skill body
+    - skill: ui-motion-rules
+      reason: References ui-motion-rules in skill body
   effects:
     - writes_file: true
       paths:
@@ -43,7 +43,7 @@ Target: the app feels like a native desktop app from the first minute, not only 
 
 ## Interaction budget
 - Sheets, menus, tabs and toggles respond in the next frame; typing and scrolling never lag (INP under 100 ms).
-- Animate only `transform` and `opacity` (`agentic-manager-product-design-ui-motion-rules`).
+- Animate only `transform` and `opacity` (the `motion-rules` dependency).
 - A chart does not animate itself; a period or currency change swaps the figures in the same frame.
 
 ## Verify

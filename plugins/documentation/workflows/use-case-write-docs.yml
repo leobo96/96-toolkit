@@ -6,7 +6,6 @@ depends_on:
     reason: "Ensures docs follow governance rules"
 steps:
   - id: gather-info
-    skill: run-write-docs
     inputs:
       change_description: "{{ inputs.change_description }}"
       change_type: "{{ inputs.change_type }}"
@@ -15,7 +14,6 @@ steps:
       - doc_type
     depends_on: []
   - id: write-docs
-    skill: run-write-docs
     inputs:
       source_material: "{{ steps.gather-info.outputs.source_material }}"
       doc_type: "{{ steps.gather-info.outputs.doc_type }}"
@@ -25,7 +23,6 @@ steps:
     depends_on:
       - gather-info
   - id: save-docs
-    skill: run-write-docs
     inputs:
       doc_content: "{{ steps.write-docs.outputs.doc_content }}"
       doc_path: "{{ steps.write-docs.outputs.doc_path }}"

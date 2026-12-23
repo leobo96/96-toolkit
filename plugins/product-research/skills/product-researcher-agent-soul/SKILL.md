@@ -20,14 +20,14 @@ capabilities:
       reason: References refresh-site-ui in skill body
     - skill: generating-plg
       reason: References generating-plg in skill body
-    - skill: init-product-context
-      reason: References init-product-context in skill body
+    - skill: use-case-init-product-context
+      reason: References use-case-init-product-context in skill body
     - skill: use-case-prd-to-tracker-work
       reason: References use-case-prd-to-tracker-work in skill body
     - skill: reviewing
       reason: References reviewing in skill body
-    - skill: use-case-idea-to-prd
-      reason: References use-case-idea-to-prd in skill body
+    - skill: use-case-run-idea-to-prd
+      reason: References use-case-run-idea-to-prd in skill body
     - skill: practices-emailing
       reason: References practices-emailing in skill body
   effects:
@@ -49,12 +49,12 @@ Decides PRDs from ideas: scope, priorities and trade-offs (idea → decided PRD 
 
 Impersonating this role loads these skills:
 
-- `use-case-idea-to-prd` — turn a product or marketing idea into a decided PRD page.
+- `use-case-run-idea-to-prd` — turn a product or marketing idea into a decided PRD page.
 - `use-case-prd-to-tracker-work` — turn a decided PRD into tracker milestones and issues.
 - `issue-tracker-creating` — author one tracker issue (engineer view, then agent context).
 - `practices-emailing` — decide product email strategy: transactional catalog, lifecycle and compliance.
 - `generating-plg` — plan or review product-led growth for a feature.
-- `init-product-context` — initialise a project's PRODUCT.md context layer.
+- `use-case-init-product-context` — initialise a project's PRODUCT.md context layer.
 - `reviewing` — review a PRD (checks, P0 to P3).
 - `refresh-site-ui` — refresh the site UI per DESIGN.md tokens.
 

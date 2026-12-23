@@ -2,7 +2,7 @@ name: use-case-review-only
 kind: workflow
 description: "Design, visual or prototype review on an existing artifact. No designing workflow: spawn the matching adversarial reviewer and score the artifact against industry standards, best-practice rules, the common rules in the builder's own skills, and the project brief (DESIGN.md / PRODUCT.md)."
 depends_on:
-  - skill: ui-designer-reviewer
+  - skill: design-reviewer
     reason: "UI and prototype adversarial critique, scored with U/V and a design score"
   - skill: visual-design-reviewer
     reason: "Visual adversarial critique with the seven-dimension visual score V"
@@ -12,7 +12,6 @@ depends_on:
     reason: "Locates and reads the artifact under review"
 steps:
   - id: identify-artifact
-    skill: run-review-only
     inputs:
       artifact_path: "{{ inputs.artifact_path }}"
       artifact_kind: "{{ inputs.artifact_kind }}"
@@ -21,7 +20,6 @@ steps:
       - target_or_url
     depends_on: []
   - id: brief_gate
-    skill: run-review-only
     inputs:
       artifact_resolved: "{{ steps.identify-artifact.outputs.artifact_resolved }}"
     outputs:
@@ -31,7 +29,6 @@ steps:
     depends_on:
       - identify-artifact
   - id: spawn-reviewer
-    skill: run-review-only
     inputs:
       target_or_url: "{{ steps.identify-artifact.outputs.target_or_url }}"
       artifact_kind: "{{ inputs.artifact_kind }}"
@@ -42,7 +39,6 @@ steps:
     depends_on:
       - brief_gate
   - id: route_verdict
-    skill: run-review-only
     inputs:
       reviewer_verdict: "{{ steps.spawn-reviewer.outputs.reviewer_verdict }}"
       review_report: "{{ steps.spawn-reviewer.outputs.review_report }}"

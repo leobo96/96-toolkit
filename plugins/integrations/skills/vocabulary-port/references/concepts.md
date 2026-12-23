@@ -45,7 +45,7 @@ One row per concept: what it means, the key a repo defines, and an example value
 | Team chat platform | `Team chat` | `Slack` |
 | Thread title format for chat posts | `Thread title format` | `[PR <n>] <title>` |
 
-Termini del repository e chiavi del vocabolario sono definiti nell'adapter vocabulary (`infra-adapters-vocabulary`, `plugins/integrations/skills/infra-adapters-vocabulary/references/concepts.md`). Questo plugin (`vocabulary-port`) non mantiene un concept table separato: risolve ogni termine attraverso l'adapter vocabulary. Il manager entry usa l'adapter vocabulary come unica fonte di verità per i termini del repository.
+Termini del repository e chiavi del vocabolario sono definiti nell'adapter vocabulary (la skill `adapters-vocabulary`, nel suo riferimento sui concetti). Questo plugin (`vocabulary-port`) non mantiene un concept table separato: risolve ogni termine attraverso l'adapter vocabulary. Il manager entry usa l'adapter vocabulary come unica fonte di verità per i termini del repository.
 
 ## Policy keys
 

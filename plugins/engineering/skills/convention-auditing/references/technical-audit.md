@@ -2,7 +2,7 @@
 
 Distilled from impeccable (pbakaus/impeccable v4.0.3, Apache 2.0, (c) Paul Bakaus); a rewrite of the model-usable knowledge, not a copy.
 
-Use when asked to audit a built web UI. It documents; it does not fix. It is a code-level check, not a design critique (that is `agentic-manager-product-design-reviewer-critique-review`).
+Use when asked to audit a built web UI. It documents; it does not fix. It is a code-level check, not a design critique (that is the `design-critique` dependency).
 
 ## Five dimensions, score each 0-4
 1. **Accessibility:** contrast under 4.5:1; `prefers-reduced-motion` needs an intentional alternative (a global near-zero kill that destroys feedback is a finding); missing roles, names, states; focus indicators, tab order, keyboard traps; heading hierarchy and landmarks; divs used as buttons; alt text; unlabeled inputs.

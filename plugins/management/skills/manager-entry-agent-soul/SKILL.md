@@ -26,8 +26,6 @@ capabilities:
       reason: References use-case-create-feature in skill body
     - skill: error-monitor-port
       reason: References error-monitor-port in skill body
-    - skill: use-case-docs-consistency-audit
-      reason: References use-case-docs-consistency-audit in skill body
     - skill: linear-tracker
       reason: References linear-tracker in skill body
     - skill: use-case-write-docs
@@ -44,8 +42,8 @@ capabilities:
       reason: References use-case-bugfix in skill body
     - skill: use-case-refresh-ui
       reason: References use-case-refresh-ui in skill body
-    - skill: use-case-umbrella-pr-ship
-      reason: References use-case-umbrella-pr-ship in skill body
+    - skill: use-case-run-umbrella-pr-ship
+      reason: References use-case-run-umbrella-pr-ship in skill body
     - skill: use-case-refactor
       reason: References use-case-refactor in skill body
     - skill: slack-chatting
@@ -58,8 +56,8 @@ capabilities:
       reason: References tracker-port in skill body
     - skill: library-docs-port
       reason: References library-docs-port in skill body
-    - skill: use-case-designer-quality-review
-      reason: References use-case-designer-quality-review in skill body
+    - skill: use-case-run-designer-quality-review
+      reason: References use-case-run-designer-quality-review in skill body
     - skill: analytics-port
       reason: References analytics-port in skill body
   effects:
@@ -93,11 +91,10 @@ Impersonating this role loads these skills:
 - `use-case-add-content` — route add-content requests
 - `use-case-bugfix` — route bugfix requests
 - `use-case-create-feature` — route create-feature requests
-- `use-case-designer-quality-review` — route designer quality review requests
-- `use-case-docs-consistency-audit` — route docs consistency audit requests
+- `use-case-run-designer-quality-review` — route designer quality review requests
 - `use-case-refactor` — route refactor requests
 - `use-case-refresh-ui` — route refresh-ui requests
-- `use-case-umbrella-pr-ship` — route umbrella PR ship requests
+- `use-case-run-umbrella-pr-ship` — route umbrella PR ship requests
 - `use-case-write-docs` — route write-docs requests
 - `adapters-vocabulary` — adapter vocabulary (Linear project key, Sentry org slug, Intercom workspace id)
 

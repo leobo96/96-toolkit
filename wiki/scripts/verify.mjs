@@ -347,5 +347,16 @@ for (const [q, expected] of samples) {
   check('no scrollIntoView in src (hash links and scroll-margin do the work)', scrolling.length === 0, scrolling.join(', '))
 }
 
+// --- classes only the design-system components use: missing when Tailwind stops
+// scanning the library or the theme drops the phone breakpoint (doubled nav) ---
+{
+  const css = readdirSync(join(dist, 'assets'))
+    .filter((f) => f.endsWith('.css'))
+    .map((f) => readFileSync(join(dist, 'assets', f), 'utf8'))
+    .join('')
+  const missing = ['.phone\\:flex', '.phone\\:hidden', '.h-header'].filter((c) => !css.includes(c))
+  check('library component classes are in the built CSS', missing.length === 0, missing.join(', '))
+}
+
 console.log(failures ? `\n${failures} FAILURE(S)` : '\nall checks passed')
 process.exit(failures ? 1 : 0)

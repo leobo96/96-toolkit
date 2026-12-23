@@ -99,7 +99,7 @@ tools="$(LEO_TOOLS_HOME="$FH" python3 "$SETUP" apply --root "$R" --configure-too
 check "configure-tools dry run writes nothing" "$(ls -A "$FH" | wc -l | tr -d ' ')" "0"
 LEO_TOOLS_HOME="$FH" python3 "$SETUP" apply --root "$R" --configure-tools > "$WORK/tools.json"
 check "configure-tools writes the Slack token file" "$(cat "$FH/.config/slack/token")" "xoxp-testvalue"
-check "configure-tools makes the token file private" "$(stat -f %Lp "$FH/.config/airtable/token" 2>/dev/null || stat -c %a "$FH/.config/airtable/token")" "600"
+check "configure-tools makes the token file private" "$(stat -c %a "$FH/.config/airtable/token" 2>/dev/null || stat -f %Lp "$FH/.config/airtable/token")" "600"
 check "configure-tools writes the sentry-cli config" "$(grep -c '^token=sntryu_test' "$FH/.sentryclirc")" "1"
 check "configure-tools writes the ldcli config" "$(grep -c '^access-token: api-test' "$FH/.config/ldcli/config.yml")" "1"
 check "configure-tools skips an empty key" "$(grep -c 'INTERCOM_TOKEN.*empty in .env' "$WORK/tools.json")" "1"

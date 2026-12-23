@@ -10,7 +10,6 @@ depends_on:
     reason: "Reviews drafted copy before publication"
 steps:
   - id: scope-content
-    skill: run-add-content
     inputs:
       brief: "{{ inputs.brief }}"
       content_type: "{{ inputs.content_type or 'markdown' }}"
@@ -40,7 +39,6 @@ steps:
     depends_on:
       - draft-content
   - id: publish-or-route
-    skill: run-add-content
     inputs:
       draft: "{{ steps.review-content.outputs.draft }}"
       content_type: "{{ steps.scope-content.outputs.content_type }}"

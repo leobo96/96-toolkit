@@ -6,10 +6,10 @@ inputs:
     type: string
     description: Project path
 depends_on:
-  - skill: init-product-context
+  - skill: use-case-init-product-context
 steps:
   - id: init
-    skill: init-product-context
+    skill: use-case-init-product-context
     inputs:
       project: "{{ inputs.project }}"
     depends_on: []

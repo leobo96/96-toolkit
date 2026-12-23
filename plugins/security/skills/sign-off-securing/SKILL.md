@@ -19,8 +19,8 @@ capabilities:
       type: string
       description: Result of the skill execution
   preconditions:
-    - skill: security-pre-launch-sweep
-      reason: References security-pre-launch-sweep in skill body
+    - skill: use-case-security-pre-launch-sweep
+      reason: References use-case-security-pre-launch-sweep in skill body
     - skill: repo-vocabulary
       reason: Requires repo-vocabulary dependency port
   effects:
@@ -47,7 +47,7 @@ Repo values (the diff base, the integrations checklist, the audit command) come 
 1. **Ownership:** each handler, listener or view that loads by an id compares its owner with the caller from the session; a denied test exists for each.
 2. **Ask-first items were asked:** a new auth flow, a new category of stored personal or payment data, a new vendor receiving personal data, a CORS or rate-limit change, a new role. Each has the user's recorded answer in the PR.
 3. **Personal data:** no personal data in logs, error context, tags or free analytics properties; new fields classified and present in export and deletion, or the gap is on the open list with an owner.
-4. **Headers and responses:** the claim about headers, CORS and error bodies is backed by the real config and, for a deployed stage, one response (`security-pre-launch-sweep`); otherwise it is listed as unverified.
+4. **Headers and responses:** the claim about headers, CORS and error bodies is backed by the real config and, for a deployed stage, one response (`use-case-security-pre-launch-sweep`); otherwise it is listed as unverified.
 5. **Integrations:** the repo's integrations checklist rows for signature, dedupe, idempotency key and no secret in logs pass on the new route and one sibling.
 6. **Dependencies and secrets:** new packages reviewed, audit run against the lockfile with critical and high triaged, no secret in the diff or history.
 7. **Open decisions are not silently decided:** retention, deletion and consent policy appear as open items with an owner, never as a choice made in the diff.
@@ -59,4 +59,4 @@ Repo values (the diff base, the integrations checklist, the audit command) come 
 
 Security never merges, never pushes, never marks a PR ready. The sign-off is advisory; the merge step makes the merge decision.
 
-For a launch or a release, run `security-pre-launch-sweep` first and attach its verdict.
+For a launch or a release, run `use-case-security-pre-launch-sweep` first and attach its verdict.

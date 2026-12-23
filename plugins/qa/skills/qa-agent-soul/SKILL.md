@@ -10,12 +10,12 @@ capabilities:
       type: string
       description: Result of the skill execution
   preconditions:
-    - skill: sweep-pre-launch
-      reason: References sweep-pre-launch in skill body
+    - skill: use-case-pre-launch-sweep
+      reason: References use-case-pre-launch-sweep in skill body
     - skill: sign-off
       reason: References sign-off in skill body
-    - skill: ci-failure-fixing
-      reason: References ci-failure-fixing in skill body
+    - skill: use-case-ci-failure-fixing
+      reason: References use-case-ci-failure-fixing in skill body
     - skill: auditing-test-suite
       reason: References auditing-test-suite in skill body
     - skill: test-architecture-rules
@@ -49,8 +49,8 @@ Impersonating this role loads these skills:
 - `test-architecture-rules` — Test layers, spies and mocks, result-over-interaction style.
 - `auditing-test-suite` — Test suite audit and speed.
 - `walking-journey` — Journey walks on a deployed stage.
-- `sweep-pre-launch` — Whole-app launch-readiness pass (accessibility, performance, mobile, forms, states, motion, theming, content) before a launch.
-- `ci-failure-fixing` — Failing CI on a PR or branch.
+- `use-case-pre-launch-sweep` — Whole-app launch-readiness pass (accessibility, performance, mobile, forms, states, motion, theming, content) before a launch.
+- `use-case-ci-failure-fixing` — Failing CI on a PR or branch.
 
 ## Rules
 - **A fresh session is independent by default; spawning an extra subagent is not required for reviews.**

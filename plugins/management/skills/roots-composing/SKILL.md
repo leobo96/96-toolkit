@@ -11,10 +11,6 @@ capabilities:
   preconditions:
     - skill: vocabulary-port
       reason: References vocabulary-port in skill body
-    - skill: management
-      reason: References management in skill body
-    - skill: ports
-      reason: References ports in skill body
   effects:
     - asks_user: false
       writes_outside: false

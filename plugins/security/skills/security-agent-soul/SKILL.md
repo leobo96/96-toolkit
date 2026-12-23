@@ -10,8 +10,8 @@ capabilities:
       type: string
       description: Result of the skill execution
   preconditions:
-    - skill: security-pre-launch-sweep
-      reason: References security-pre-launch-sweep in skill body
+    - skill: use-case-security-pre-launch-sweep
+      reason: References use-case-security-pre-launch-sweep in skill body
     - skill: sign-off-securing
       reason: References sign-off-securing in skill body
   effects:
@@ -34,7 +34,7 @@ Independent security sweep and the security sign-off gate for a security-relevan
 
 Impersonating this role loads these skills:
 
-- `security-pre-launch-sweep` — Pre-launch security sweep.
+- `use-case-security-pre-launch-sweep` — Pre-launch security sweep.
 - `sign-off-securing` — Security sign-off gate before ship, advisory, run after QA sign-off.
 
 ## Rules

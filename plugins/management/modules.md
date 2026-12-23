@@ -21,11 +21,11 @@ Delivery use cases: fix a bug, build a feature, refactor, ship work under one um
 - skill `use-case-add-content`
 - skill `use-case-bugfix`
 - skill `use-case-create-feature`
-- skill `use-case-designer-quality-review`
+- skill `use-case-run-designer-quality-review`
 - skill `use-case-refactor`
 - skill `use-case-refresh-ui`
 - skill `use-case-review-only`
-- skill `use-case-umbrella-pr-ship`
+- skill `use-case-run-umbrella-pr-ship`
 
 Depends on: none
 
@@ -38,11 +38,11 @@ DevEx skills: improve agent capabilities, set context, change model mix, codebas
 - skill `command-skill-aliasing`
 - skill `text-cutting`
 - skill `enforcement-opportunities-finding`
-- skill `monorepo-health-check`
-- skill `declutter-cleanup`
+- skill `use-case-monorepo-health-check`
+- skill `use-case-declutter-cleanup`
 - skill `prompt-auditing`
-- skill `dev-servers`
-- skill `feature-map`
+- skill `use-case-dev-servers`
+- skill `use-case-feature-map`
 - command `add-rule`
 - command `skills-organization-adding`
 - command `enforcement-opportunities-finding`
@@ -87,24 +87,22 @@ Depends on: none (independent)
 
 ## `documentation` (role)
 
-Documentation skills: docs governance — every doc produced is saved in docs/raw_sources/ as the source of truth, and the curate-wiki process reads from raw_sources to keep the wiki updated. Builder/reviewer split: the builder drafts docs from raw sources, the reviewer audits them against governance rules.
+Documentation skills: docs governance — every doc produced is saved in docs/raw_sources/ as the source of truth, and the use-case-curate-wiki process reads from raw_sources to keep the wiki updated. Builder/reviewer split: the builder drafts docs from raw sources, the reviewer audits them against governance rules.
 
 - agent `librarian-builder`
 - agent `librarian-reviewer`
 - skill `create-slides-artifact`
-- skill `curate-wiki`
+- skill `use-case-curate-wiki`
 - skill `decision-artifact`
 - skill `docs-governance`
 - skill `handoff`
 - skill `librarian-builder-agent-soul`
 - skill `librarian-reviewer-agent-soul`
-- skill `rebuild-wiki`
-- skill `use-case-docs-consistency-audit`
 - skill `use-case-write-docs`
 - skill `use-case-write-support-articles`
 - skill `wiki-guidelines`
 - skill `write-team-messages`
-- command `curate-wiki`
+- command `use-case-curate-wiki`
 
 Depends on: none
 
@@ -170,8 +168,7 @@ Product platform and product-feature skills: code review conventions, frontend l
 - skill `storybook-rules`
 - skill `typescript-rules`
 - skill `zod-schema-rules`
-- skill `product-eng-scaffold-backend-module`
-- skill `ci-failure-fixing`
+- skill `use-case-ci-failure-fixing`
 - skill `checks-preflight`
 - skill `pr-hygiene-gating`
 - skill `satellite-app-linking`
@@ -196,7 +193,6 @@ Session habits for working with the person: ask-user decisions, the main working
 
 - skill `agent-behavior-rules`
 - skill `asking-questions`
-- skill `main`
 - skill `preferences-reading`
 - skill `progress-showing`
 - skill `next-optimizing`
@@ -211,7 +207,7 @@ Depends on: none
 Triage slice: the unresolved prod and non-prod error-monitoring issues, Dependabot PRs, PR review comments and the combined inbox, each ending in a verdict or a tracker issue. Includes the user-invoked triage commands.
 
 - skill `use-case-nonprod-error-triage`
-- skill `use-case-prod-error-resolution`
+- skill `use-case-run-prod-error-resolution`
 - skill `use-case-prod-error-triage`
 - skill `use-case-triage-dependabot`
 - skill `use-case-triage-inbox`
@@ -245,7 +241,6 @@ UI design as a library: design-system rules, tokens, components and contracts, c
 - skill `tokens-designing`
 - skill `triage-designing`
 - skill `template-building-ui`
-- skill `ui-design-reviewer-template`
 - skill `prototype-builder-agent-soul`
 - skill `prototype-reviewer-agent-soul`
 - skill `ui-copy-rules`
@@ -269,14 +264,14 @@ Product research skills catalogue: idea to PRD, PRD to tracker work, tracker iss
 - agent `ux-researcher`
 - skill `issue-tracker-creating`
 - skill `practices-emailing`
-- skill `init-product-context`
-- skill `plan`
+- skill `use-case-init-product-context`
+- skill `use-case-plan`
 - skill `gathering-feature-evidence`
 - skill `generating-plg`
 - skill `pm-reviewer-agent-soul`
 - skill `reviewing`
 - skill `refresh-site-ui`
-- skill `use-case-idea-to-prd`
+- skill `use-case-run-idea-to-prd`
 - skill `use-case-plan-my-cycle`
 - skill `use-case-prd-to-tracker-work`
 - skill `use-case-product-discovery`
@@ -313,11 +308,11 @@ Depends on: none
 Quality assurance skills: independent verification before completion, test architecture and layers, test suite auditing, QA sign-off gate before shipping.
 
 - agent `qa`
-- skill `ci-failure-fixing`
+- skill `use-case-ci-failure-fixing`
 - skill `verification-bug-fixing`
 - skill `e2e-score-to-max`
 - skill `walking-journey`
-- skill `sweep-pre-launch`
+- skill `use-case-pre-launch-sweep`
 - skill `qa-agent-soul`
 - skill `sign-off`
 - skill `test-architecture-rules`
@@ -344,7 +339,7 @@ Security verification skills: pre-launch security sweep, independent security si
 
 - agent `security`
 - skill `security-agent-soul`
-- skill `security-pre-launch-sweep`
+- skill `use-case-security-pre-launch-sweep`
 - skill `sign-off-securing`
 
 Depends on: none

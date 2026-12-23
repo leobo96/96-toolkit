@@ -93,6 +93,12 @@ The only place an alias is bound to a plugin. A plugin's text says "the `<alias>
 | `web-design` | knowledge | `visual` | `web-design-rules` | optional |
 | `wiki-curation` | knowledge | `documentation` | `docs-governance` | optional |
 | `wiki-guidelines` | knowledge | `documentation` | `wiki-guidelines` | optional |
+| `ux-patterns` | knowledge | `ui-design` | `ux-rules` | optional |
+| `motion-rules` | knowledge | `ui-design` | `ui-motion-rules` | optional |
+| `diagrams` | knowledge | `visual` | `designing-diagrams` | optional |
+| `support-articles` | knowledge | `documentation` | `use-case-write-support-articles` | optional |
+| `decision-page` | knowledge | `documentation` | `decision-artifact` | optional |
+| `intercom-adapter` | knowledge | `integrations` | `intercom-support` | optional |
 
 Names that stay literal because the harness needs them: an agent's `skills:` preload, hook scripts, templates and config values, and the commands. A slash command needs a fixed target, so each command names the skill it aliases. A command lives in the `commands/` folder of the plugin that owns the capability.
 

@@ -9,8 +9,8 @@ capabilities:
       type: string
       description: Result of the skill execution
   preconditions:
-    - skill: agentic-manager-product-design-ui-copy-rules
-      reason: References agentic-manager-product-design-ui-copy-rules in skill body
+    - skill: ui-copy-rules
+      reason: References ui-copy-rules in skill body
     - skill: email
       reason: References email in skill body
   effects:
@@ -26,7 +26,7 @@ capabilities:
 
 # Email practices (product)
 
-Product decisions only (what to send, to whom, under which law). The visual and copy pass of a chosen email uses `agentic-manager-product-design-ui-copy-rules`; implementation lives in `email`. Read only the reference that matches the decision.
+Product decisions only (what to send, to whom, under which law). The visual and copy pass of a chosen email uses the `interface-copy` dependency; implementation lives in `email`. Read only the reference that matches the decision.
 
 | Decision | Reference |
 |---|---|
