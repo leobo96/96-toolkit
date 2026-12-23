@@ -1,6 +1,6 @@
 ---
 name: refresh-site-ui
-description: Use when refreshing the site UI per DESIGN.md tokens.
+description: Use when refreshing the UI of the leobo96.github.io personal site per DESIGN.md tokens.
 argument-hint: ''
 allowed-tools: ''
 user-invocable: false

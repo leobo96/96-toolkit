@@ -1,10 +1,10 @@
 # visual (1.0.0)
 
-Visual design foundations shared by every surface, as a library: visual foundations (hierarchy, spacing, surfaces, icons), colour rules (OKLCH, contrast, dark mode) and typography rules (type scale, leading, fonts). Web design rules for landing, pricing, docs, blog and portfolio and slide design rules for decks and presentations build on these foundations, judged by the parallel visual reviewer in a fresh context, plus DESIGN.md init recording a project's visual identity layer from its real code. UI design stays with the product team.
+Visual design foundations shared by every surface, as a library: visual foundations (hierarchy, spacing, surfaces, icons), colour rules (OKLCH, contrast, dark mode) and typography rules (type scale, leading, fonts). Web design rules for landing, pricing, docs, blog and portfolio (including immersive scroll), workflows that create or refresh a web page, and slide design rules for decks and presentations build on these foundations, judged by the parallel visual reviewer in a fresh context, plus DESIGN.md init recording a project's visual identity layer from its real code. UI design stays with the product team.
 
 Source: `./plugins/visual`
 
-## Skills (10)
+## Skills (12)
 
 - [`color-rules`](skills/color-rules/) — Use when picking, converting or auditing CSS colors in OKLCH - hex or HSL migration, tonal scales and palettes, dark mode, APCA and WCAG contrast, sRGB or Display P3 gamut, Tailwind v4 theme tokens.
 - [`model-designing`](skills/model-designing/) — Use when a design or UI task needs the DESIGN.md model - to check that DESIGN.md exists and follows the model, to write or restructure one, or to verify a surface or stylesheet against its tokens and rules.
@@ -16,6 +16,8 @@ Source: `./plugins/visual`
 - [`visual-design-builder-agent-soul`](skills/visual-design-builder-agent-soul/) — Use when building visual designs from briefs — surfaces, color, typography
 - [`visual-design-reviewer-agent-soul`](skills/visual-design-reviewer-agent-soul/) — Use when reviewing visual designs — adversarial critique and scoring
 - [`web-design-rules`](skills/web-design-rules/) — Use when designing, redesigning or auditing a web surface a visitor reads or acts on - landing, pricing, docs, blog, portfolio, personal site. Not for app UI, dashboards or forms, which are product design.
+- [`refresh-web-page`](skills/refresh-web-page/) — Use when refreshing or redesigning an existing public web page or site - landing, marketing, pricing, docs, blog, portfolio. Not for a new page, app screens, or the leobo96 personal site, which has its own refresh rules.
+- [`create-web-page`](skills/create-web-page/) — Use when building a new landing, marketing, pricing, docs, blog or portfolio page from a brief, including one with immersive scroll. Not for changing a page that exists, app screens or decks.
 
 ## Agents (2)
 
