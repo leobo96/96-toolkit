@@ -130,11 +130,6 @@ button, a, input, [role="button"] {
   }
 }
 
-/* Three equal columns for the start cards; the theme has no such track. */
-@utility grid-cols-thirds {
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-}
-
 @utility grid-cols-halves {
   grid-template-columns: repeat(2, minmax(0, 1fr));
 }

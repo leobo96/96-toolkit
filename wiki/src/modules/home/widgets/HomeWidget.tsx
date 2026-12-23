@@ -30,15 +30,17 @@ export function HomeWidget({ lang, data, pluginByName }: { lang: Lang; data: any
       </header>
       <section aria-labelledby="start-here" className="flex flex-col gap-16 scroll-mt-header">
         <Typography preset="small" fontVariant="mono" uppercase spaced tone="secondary" weight="normal" as="h2" id="start-here">{s.homeStartHere}</Typography>
-        <ul className="grid gap-16 phone:grid-cols-thirds">
+        <ul className="flex max-w-measure flex-col">
           {paths.map(([title, sub, href]) => (
-            <li key={href} className="flex">
+            <li key={href}>
               <a
                 href={href.startsWith('#') ? href : hrefFor(lang, href)}
-                className="flex min-h-44 w-full flex-col gap-4 bg-surface-card p-16 text-text-primary no-underline"
+                className="flex min-h-44 items-baseline justify-between gap-16 border-b border-border-subtle py-12 text-text-primary no-underline"
               >
                 <Typography preset="body" weight="semibold" as="span">{title}</Typography>
-                {sub ? <Typography preset="body" tone="secondary" as="span">{sub}</Typography> : null}
+                <span className="shrink-0">
+                  <Typography preset="small" fontVariant="mono" tone="secondary" as="span">{sub}</Typography>
+                </span>
               </a>
             </li>
           ))}
