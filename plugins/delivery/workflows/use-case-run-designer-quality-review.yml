@@ -10,15 +10,15 @@ inputs:
     description: Review tier (S, M, or L)
     default: "S"
 depends_on:
-  - skill: ui-designer-reviewer
-    reason: "References ui-designer-reviewer in skill body"
-  - skill: ui-designer
-    reason: "References ui-designer in skill body"
-  - skill: agentic-manager-product
-    reason: "References agentic-manager-product in skill body"
+  - skill: design-reviewer
+    reason: "References design-reviewer in skill body"
+  - skill: designer
+    reason: "References designer in skill body"
+  - skill: product-manager
+    reason: "References product-manager in skill body"
 steps:
   - id: route-review
-    skill: agentic-manager-product
+    skill: product-manager
     inputs:
       surface: "{{ inputs.surface }}"
       tier: "{{ inputs.tier }}"
@@ -26,7 +26,7 @@ steps:
       - route_target
     depends_on: []
   - id: design-review
-    skill: ui-designer
+    skill: designer
     inputs:
       surface: "{{ inputs.surface }}"
       route: "{{ steps.route-review.outputs.route_target }}"
@@ -35,7 +35,7 @@ steps:
     depends_on:
       - route-review
   - id: critique-review
-    skill: ui-designer-reviewer
+    skill: design-reviewer
     inputs:
       surface: "{{ inputs.surface }}"
       design_verdict: "{{ steps.design-review.outputs.design_verdict }}"

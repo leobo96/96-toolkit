@@ -1,6 +1,6 @@
 ---
 name: init-product
-description: Use when initializing or updating a project's PRODUCT.md context layer — the `init-product-context` skill in `product-research`; see that skill for full rules, steps and output.
+description: Use when initializing or updating a project's PRODUCT.md context layer — the `use-case-init-product-context` skill in `product-research`; see that skill for full rules, steps and output.
 user-invocable: false
 user-invocable: false
 argument-hint: <project path>
@@ -16,10 +16,8 @@ capabilities:
       type: string
       description: Result of the skill execution
   preconditions:
-    - skill: init-product-context
-      reason: References init-product-context in skill body
-    - skill: product-research
-      reason: References product-research in skill body
+    - skill: use-case-init-product-context
+      reason: References use-case-init-product-context in skill body
   effects:
     - asks_user: false
       writes_outside: false
@@ -31,4 +29,4 @@ capabilities:
 
 ---
 
-Alias for `init-product-context`.
+Alias for `use-case-init-product-context`.

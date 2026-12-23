@@ -14,8 +14,8 @@ capabilities:
       type: string
       description: Result of the skill execution
   preconditions:
-    - skill: infra-adapters-vocabulary
-      reason: References infra-adapters-vocabulary in skill body
+    - skill: adapters-vocabulary
+      reason: References adapters-vocabulary in skill body
   effects:
     - asks_user: true
       writes_outside: false
@@ -29,7 +29,7 @@ capabilities:
 
 # Vocabulary
 
-Skills in this plugin name concepts (`Base branch`, `Tracker`, `Typecheck command`), never products (Linear, Sentry, pnpm, `staging`). The repo binds each concept to its own tool or value once, so the same skill works in any repo. Terms are defined in the adapter vocabulary (`infra-adapters-vocabulary`, `references/concepts.md` there), which is the single source of truth used by the manager entry.
+Skills in this plugin name concepts (`Base branch`, `Tracker`, `Typecheck command`), never products (Linear, Sentry, pnpm, `staging`). The repo binds each concept to its own tool or value once, so the same skill works in any repo. Terms are defined in the adapter vocabulary (the `adapters-vocabulary` skill, whose concept reference lists them), which is the single source of truth used by the manager entry.
 
 ## Where a value comes from
 1. The `## Orchestrator` section of the repo's instructions file (`AGENTS.md`, else `CLAUDE.md`), as `- **Key:** value` lines, for the few keys every session needs. Then `.claude/repo-values.json`, a flat `{"Key": "value"}` map for the rest, read on demand and not loaded into context. The instructions file wins when both define a key. `hooks/lib.sh` reads both (`leo_repo_value`, `leo_repo_token`, `leo_repo_list`); `scripts/setup/setup.py` writes both.
@@ -47,5 +47,5 @@ Never guess a tool, a branch or a command from habit.
 - Name the concept by its key in backticks. Put examples in the adapter vocabulary's concept table, not in the skill.
 - Open the skill with the keys it needs in one line, so the protocol above can run before any work.
 - A repo-specific skill or reference only holds values and rules the vocabulary cannot express. Values go in the repo's vocabulary, in `.claude/repo-values.json` or in its overlay skill; a rule that two repos would share goes in the generic skill.
-- A skill that needs a concept not in the table adds its row in the adapter vocabulary (`infra-adapters-vocabulary`, `references/concepts.md`). Add a concept when a second skill needs it.
+- A skill that needs a concept not in the table adds its row in the adapter vocabulary (the `adapters-vocabulary` skill, concept reference). Add a concept when a second skill needs it.
 - Generic skills name no product. The regression suite scans every generic skill for product names.

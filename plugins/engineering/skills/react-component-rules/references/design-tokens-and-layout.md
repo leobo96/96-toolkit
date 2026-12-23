@@ -23,7 +23,7 @@
 - **Enforce** with check scripts in `lint`: a `className` string mixing layout and look classes, a text class outside the typography component, a `className` prop or `className=` on a component tag, a variant prop named after a utility, any `typeRole(` call.
 
 ## Motion
-- **Time motion with tokens, never a literal**: `duration-(--duration-*)` / `ease-*` tokens in CSS, shared duration and easing constants in JS animation. Duration limits are owned by `agentic-manager-product-design-ui-motion-rules`.
+- **Time motion with tokens, never a literal**: `duration-(--duration-*)` / `ease-*` tokens in CSS, shared duration and easing constants in JS animation. Duration limits are owned by the `motion-rules` dependency.
 - **Animate `transform` and `opacity` only.**
 - **Reduced motion**: CSS is covered by one global guard; JS animation components gate on a reduced-motion hook.
 - **Page loading belongs to the router**, not page components. Data a loader awaits gets no in-page skeleton or entrance. A section fed by a read the loader deliberately doesn't await reserves its final size and fades in (~150ms).

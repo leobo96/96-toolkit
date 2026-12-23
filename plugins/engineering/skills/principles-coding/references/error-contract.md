@@ -1,6 +1,6 @@
 # Error contract for machine and agent readers
 
-Distilled from gstack (MIT) `plan-devex-review` and `devex-review` (agent-ready errors); a rewrite, not a copy. Use when writing or reviewing error responses of an API, CLI, SDK or tool, where the reader (often an agent) hits the error first, reads it literally and cannot ask what was meant. User-facing wording belongs to `agentic-manager-product-design-ui-copy-rules`.
+Distilled from gstack (MIT) `plan-devex-review` and `devex-review` (agent-ready errors); a rewrite, not a copy. Use when writing or reviewing error responses of an API, CLI, SDK or tool, where the reader (often an agent) hits the error first, reads it literally and cannot ask what was meant. User-facing wording belongs to the `interface-copy` dependency.
 
 ## Eight items every traced error path is scored on
 | Item | The error gives the reader |

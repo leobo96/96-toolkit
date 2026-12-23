@@ -1,6 +1,6 @@
 # Forms and validation
 
-Schema shapes (nullable vs optional, Base/Read, forms never `.nullable()`): see skill `zod-schema-rules`. Submit-button, error-surfacing and field-layout rules: see skill `agentic-manager-product-design-ux-rules`.
+Schema shapes (nullable vs optional, Base/Read, forms never `.nullable()`): see skill `zod-schema-rules`. Submit-button, error-surfacing and field-layout rules: see the `ux-patterns` dependency.
 
 ## State and mapping
 - **Exception to single source of truth:** data that resolves async (a query starting `undefined`). RHF reads `defaultValues` only on first render, so run `form.reset(data)` in `useEffect([data, form])`. Do NOT `form.trigger()` afterwards; untouched data must not show errors.
@@ -19,7 +19,7 @@ Schema shapes (nullable vs optional, Base/Read, forms never `.nullable()`): see 
   - Single-field rule: the field's own chain (`.min(1)`, `.max()`), never restated in `superRefine`.
   - Whole-array rule reading only the array (at least one, at most N, unique): a field-level `.refine` on the array, so it fires independent of sibling validity.
   - Cross-field rule: object `.superRefine`, accepting it is gated on the base parsing. For field-array items, extract `refineEntity(item, ctx, prefix)` and call it from both the section schema and the per-item sheet resolver so they can't drift.
-- **Every `addIssue`/`refine` path needs a component that renders that exact path.** Scalar paths render through the field's message; array-level errors need an inline alert (see `agentic-manager-product-design-ux-rules`). Grep that the path has a reader before shipping a rule.
+- **Every `addIssue`/`refine` path needs a component that renders that exact path.** Scalar paths render through the field's message; array-level errors need an inline alert (see the `ux-patterns` dependency). Grep that the path has a reader before shipping a rule.
 
 ## Hidden fields and the footer
 - **Hiding form fields behind a step or sub-state requires re-checking the shared footer in the same change.** The footer is separate JSX from the fields it submits: a still-clickable submit during the hidden state fails `handleSubmit` on paths with no rendered field and nothing happens. Ask "what if this is clicked right now, in this state?" Hide or disable the footer for that state (or make the fields non-required for a graceful partial submit), and cover the footer being absent/disabled there with a UI spec (or a unit test on the extracted gate).

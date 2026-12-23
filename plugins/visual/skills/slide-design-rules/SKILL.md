@@ -114,7 +114,7 @@ Read `references/reader-zero.md`,
   is: a structure, flow, matrix, layering, comparison or number is a
   diagram or chart, and the text beside it is one short description (a
   sentence or two) that says what to see. Draw it with the
-  `diagram-design` skill; start from the repo's own diagrams when they
+  `designing-diagrams` skill; start from the repo's own diagrams when they
   exist. Prose and bullets are the fallback, for what cannot be drawn.
   Detail: `references/diagrams-and-charts.md`.
 - A decision deck is a report: the recommendation is on the summary slide,

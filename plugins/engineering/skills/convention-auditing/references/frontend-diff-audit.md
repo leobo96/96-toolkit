@@ -11,7 +11,7 @@ git rev-parse --abbrev-ref HEAD && git status --short
 git diff origin/$BASE...HEAD --name-status
 ```
 
-Empty diff: say so and stop. Read the skills that match the changed files (`${CLAUDE_PLUGIN_ROOT}/skills/` (any phase folder): `react-component-rules`, `frontend-api-layer`, `storybook-rules`, `agentic-manager-product-design-ui-copy-rules`, `app-routing-rules`, the test strategy, `agentic-manager-product-design-ux-rules`, `typescript-rules`) or the repo's `.agent-catalog/skills/` copies if present. Read them fresh; never audit from memory.
+Empty diff: say so and stop. Read the skills that match the changed files (`${CLAUDE_PLUGIN_ROOT}/skills/` (any phase folder): `react-component-rules`, `frontend-api-layer`, `storybook-rules`, the `interface-copy` dependency, `app-routing-rules`, the test strategy, the `ux-patterns` dependency, `typescript-rules`) or the repo's `.agent-catalog/skills/` copies if present. Read them fresh; never audit from memory.
 
 ## Step 1: Conventions pass
 

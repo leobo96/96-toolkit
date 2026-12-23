@@ -22,7 +22,6 @@ depends_on:
 # A step that does not apply returns "skipped: <reason>".
 steps:
   - id: kickoff
-    skill: use-case-product-discovery
     inputs:
       request: "{{ inputs.request }}"
     outputs:
@@ -38,7 +37,6 @@ steps:
     depends_on:
       - kickoff
   - id: frame
-    skill: use-case-product-discovery
     inputs:
       request: "{{ inputs.request }}"
       brief: "{{ steps.kickoff.outputs.brief }}"
@@ -48,7 +46,6 @@ steps:
     depends_on:
       - explore
   - id: ask_users
-    skill: use-case-product-discovery
     inputs:
       request: "{{ inputs.request }}"
       gaps: "{{ steps.frame.outputs.gaps }}"
@@ -57,7 +54,6 @@ steps:
     depends_on:
       - frame
   - id: provisional_report
-    skill: use-case-product-discovery
     inputs:
       request: "{{ inputs.request }}"
       ledger: "{{ steps.explore.outputs.ledger }}"

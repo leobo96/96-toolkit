@@ -7,18 +7,18 @@ inputs:
     description: PR number or empty to infer from current branch
     required: false
 depends_on:
-  - skill: agentic-platform
-    reason: "References agentic-platform in skill body"
+  - skill: platform-operator
+    reason: "References platform-operator in skill body"
 steps:
   - id: decide-strategy
-    skill: agentic-platform
+    skill: platform-operator
     inputs:
       pr_number: "{{ inputs.pr_number }}"
     outputs:
       - umbrella_plan
     depends_on: []
   - id: merge-sub-prs
-    skill: agentic-platform
+    skill: platform-operator
     inputs:
       umbrella_plan: "{{ steps.decide-strategy.outputs.umbrella_plan }}"
     outputs:
@@ -26,7 +26,7 @@ steps:
     depends_on:
       - decide-strategy
   - id: ship-to-staging
-    skill: agentic-platform
+    skill: platform-operator
     inputs:
       merge_result: "{{ steps.merge-sub-prs.outputs.merge_result }}"
     outputs:

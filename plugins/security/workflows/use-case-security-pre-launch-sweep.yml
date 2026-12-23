@@ -45,4 +45,4 @@ steps:
 timeout: 900
 retries: 1
 on_failure: escalate_to_user
-idempotency_key: "{{ workflow_id }}:security-pre-launch-sweep"
+idempotency_key: "{{ workflow_id }}:use-case-security-pre-launch-sweep"

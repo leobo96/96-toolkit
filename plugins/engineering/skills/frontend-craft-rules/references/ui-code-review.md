@@ -1,6 +1,6 @@
 # UI code review: the code lens of a design review
 
-Owned by the eng reviewer. A design review (`agentic-manager-product-design-reviewer-critique-review`) judges what is rendered and usable and hands this lens to `eng-reviewer`; the standards are `references/ui-review-standards.md`.
+Owned by the eng reviewer. A design review (the `design-critique` dependency) judges what is rendered and usable and hands this lens to `eng-reviewer`; the standards are `references/ui-review-standards.md`.
 
 ## Triage order
 
@@ -26,10 +26,10 @@ Judge in the section order of `ui-review-standards.md` (interaction correctness,
 
 ## Where precise values come from
 
-Cite the owning skill instead of inventing a number: `frontend-craft-rules` (targets, focus, keyboard, labels, validation timing, errors, performance), the `visual-color` dependency (contrast, tokens), `agentic-manager-product-design-ui-motion-rules` (easing, duration), the `visual-typography` dependency, the `visual-foundations` dependency (surfaces, polish), `react-component-rules` (component API), `references/unslop-design.md` (AI slop), `agentic-manager-product-design-ui-copy-rules` (copy). Without those skills, cite WCAG or the design system instead.
+Cite the owning skill instead of inventing a number: `frontend-craft-rules` (targets, focus, keyboard, labels, validation timing, errors, performance), the `visual-color` dependency (contrast, tokens), the `motion-rules` dependency (easing, duration), the `visual-typography` dependency, the `visual-foundations` dependency (surfaces, polish), `react-component-rules` (component API), `references/unslop-design.md` (AI slop), the `interface-copy` dependency (copy). Without those skills, cite WCAG or the design system instead.
 
 ## Output and merge with a design review
 
 Lens letter `C` on every finding. Each finding: severity (P0–P3, same scale as the design review; the F1-F7 gate in its `scoring.md` stays the only P0 source), `file:line`, the exact value, why it hurts, the fix with the value, and the skill that owns the rule. Prototype mechanics are listed separately and not flagged.
 
-The design reviewer merges these findings with its own, mapping each to a craft category and the C1-C8 IDs of `agentic-manager-product-design-reviewer-critique-review`. Run this lens in a fresh `eng-reviewer` that has not seen the rendered findings, and never let either lens see the other before merging.
+The design reviewer merges these findings with its own, mapping each to a craft category and the C1-C8 IDs of the `design-critique` dependency. Run this lens in a fresh `eng-reviewer` that has not seen the rendered findings, and never let either lens see the other before merging.

@@ -41,9 +41,9 @@ Copy the `.docs/` doc into `docs/raw_sources/` under an appropriate subfolder, u
 
 ## Flag a wiki page for re-curation
 
-Compare each wiki page's `last curated` marker (or file mtime) against the mtime of its `docs/raw_sources/` counterpart. If the raw_sources file is newer, the wiki page is stale — propose re-curation through the curate-wiki command.
+Compare each wiki page's `last curated` marker (or file mtime) against the mtime of its `docs/raw_sources/` counterpart. If the raw_sources file is newer, the wiki page is stale — propose re-curation through the use-case-curate-wiki command.
 
-## curate-wiki cycle (the agent's loop)
+## use-case-curate-wiki cycle (the agent's loop)
 
 1. **Scope.** the `wiki-curation` dependency with no argument lists the wiki and index; skims `docs/raw_sources/`; proposes which page to curate.
 2. **Gather.** Read the current wiki page, the raw_source files for the domain, and external-source facts.
@@ -51,4 +51,4 @@ Compare each wiki page's `last curated` marker (or file mtime) against the mtime
 4. **Write.** Apply the article edits and any index-file path update.
 5. **Report.** Summarize before and after per page.
 
-The curate-wiki agent never writes into `docs/raw_sources/`; it only reads from it. It never reads from `.docs/` — only committed docs enter the wiki.
+The use-case-curate-wiki agent never writes into `docs/raw_sources/`; it only reads from it. It never reads from `.docs/` — only committed docs enter the wiki.

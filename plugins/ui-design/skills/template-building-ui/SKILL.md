@@ -10,18 +10,18 @@ capabilities:
       type: string
       description: Result of the skill execution
   preconditions:
-    - skill: agentic-manager-product-design-ux-rules
-      reason: References agentic-manager-product-design-ux-rules in skill body
-    - skill: agentic-manager-product-design-ui-motion-rules
-      reason: References agentic-manager-product-design-ui-motion-rules in skill body
-    - skill: agentic-manager-product-design-user-journey-flow-design
-      reason: References agentic-manager-product-design-user-journey-flow-design in skill body
-    - skill: agentic-manager-product-design-ui-prototype-design
-      reason: References agentic-manager-product-design-ui-prototype-design in skill body
-    - skill: agentic-manager-product-design-ui-copy-rules
-      reason: References agentic-manager-product-design-ui-copy-rules in skill body
-    - skill: agentic-manager-product-design-canvas-spec
-      reason: References agentic-manager-product-design-canvas-spec in skill body
+    - skill: ux-rules
+      reason: References ux-rules in skill body
+    - skill: ui-motion-rules
+      reason: References ui-motion-rules in skill body
+    - skill: designing-journey-flow
+      reason: References designing-journey-flow in skill body
+    - skill: designing-prototype
+      reason: References designing-prototype in skill body
+    - skill: ui-copy-rules
+      reason: References ui-copy-rules in skill body
+    - skill: spec-canvas
+      reason: References spec-canvas in skill body
   effects:
     - asks_user: false
       writes_outside: false
@@ -43,12 +43,12 @@ Owns UI design work end to end. Designs in canvas first. Outputs template-agenti
 
 Impersonating this role loads these skills:
 
-- `agentic-manager-product-design-canvas-spec` — Slots, props, responsive behavior, variants and edge cases as a consumable canvas spec.
-- `agentic-manager-product-design-ui-motion-rules` — Whether to animate, easing and duration, springs, press feedback, popovers, drawers, performance and reduced motion.
-- `agentic-manager-product-design-ui-prototype-design` — Prototype a page or feature from meeting notes or requirements as a decision aid.
-- `agentic-manager-product-design-user-journey-flow-design` — Interaction flows (states, transitions, edge cases) before implementation.
-- `agentic-manager-product-design-ux-rules` — User-facing forms, entity add/edit/remove flows, empty states, destructive actions, info callouts, validation and submit buttons, scroll-spy navigation.
-- `agentic-manager-product-design-ui-copy-rules` — Writing or reviewing user-facing copy, translation/glossary content, and Italian copy: voice, tone and language conventions.
+- `spec-canvas` — Slots, props, responsive behavior, variants and edge cases as a consumable canvas spec.
+- `ui-motion-rules` — Whether to animate, easing and duration, springs, press feedback, popovers, drawers, performance and reduced motion.
+- `designing-prototype` — Prototype a page or feature from meeting notes or requirements as a decision aid.
+- `designing-journey-flow` — Interaction flows (states, transitions, edge cases) before implementation.
+- `ux-rules` — User-facing forms, entity add/edit/remove flows, empty states, destructive actions, info callouts, validation and submit buttons, scroll-spy navigation.
+- `ui-copy-rules` — Writing or reviewing user-facing copy, translation/glossary content, and Italian copy: voice, tone and language conventions.
 
 ## Rules
 

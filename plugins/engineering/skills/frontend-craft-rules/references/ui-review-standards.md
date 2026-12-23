@@ -2,7 +2,7 @@
 
 The cross-dimensional rule catalog for reviews. Each section names the building skill that owns the topic — defer there for the full treatment.
 
-A finding is a place where the code violates one of these. Rank by the priority order in the review procedure in `references/code-review.md` of `agentic-manager-product-design-reviewer-critique-review`: broken interaction and accessibility failures first, polish last.
+A finding is a place where the code violates one of these. Rank by the priority order in the review procedure in `references/code-review.md` of the `design-critique` dependency: broken interaction and accessibility failures first, polish last.
 
 ## Interaction correctness
 
@@ -28,7 +28,7 @@ A finding is a place where the code violates one of these. Rank by the priority 
 - No font-weight change on hover/active/selected — swapping weight reflows the text by a pixel. Use color, background, or a non-reflowing indicator instead.
 - Skeletons and spinners occupy the same box the loaded content will.
 
-## Motion · see `agentic-manager-product-design-ui-motion-rules`
+## Motion · see the `motion-rules` dependency
 
 - Every animation answers "why does this move?" — feedback, spatial continuity, state change, or preventing a jarring jump. "Looks cool" on a frequently-seen element is a block.
 - Frequency-appropriate: keyboard-initiated and 100+/day actions get no animation; occasional gets standard; rare/first-run can have delight.

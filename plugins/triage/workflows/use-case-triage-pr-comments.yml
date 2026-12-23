@@ -6,7 +6,6 @@ depends_on:
     reason: "Reads linked tracker issues and PR comments"
 steps:
   - id: pull-pr-comments
-    skill: run-triage-pr-comments
     inputs:
       repo: "{{ inputs.repo }}"
       since: "{{ inputs.since }}"
@@ -15,7 +14,6 @@ steps:
       - linked_prs
     depends_on: []
   - id: categorize-comments
-    skill: run-triage-pr-comments
     inputs:
       pr_comments: "{{ steps.pull-pr-comments.outputs.pr_comments }}"
     outputs:
@@ -25,7 +23,6 @@ steps:
     depends_on:
       - pull-pr-comments
   - id: fix-and-reply
-    skill: run-triage-pr-comments
     inputs:
       fix_items: "{{ steps.categorize-comments.outputs.fix_items }}"
       reply_items: "{{ steps.categorize-comments.outputs.reply_items }}"

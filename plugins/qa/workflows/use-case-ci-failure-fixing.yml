@@ -37,4 +37,4 @@ steps:
 timeout: 900
 retries: 1
 on_failure: escalate_to_user
-idempotency_key: "{{ workflow_id }}:ci-failure-fixing"
+idempotency_key: "{{ workflow_id }}:use-case-ci-failure-fixing"

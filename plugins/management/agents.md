@@ -9,8 +9,8 @@ Machine-readable index of all agents in the repository. Each agent is defined by
 | `eng-reviewer` | engineering | eng-reviewer-agent-soul | manager-entry | false | convention-auditing |
 | `product-researcher` | product-research | product-researcher-agent-soul | manager-entry | false | issue-tracker-creating |
 | `pm-reviewer` | product-research | pm-reviewer-agent-soul | manager-entry | false | convention-auditing |
-| `ui-designer` | souls | ui-designer-agent-soul | manager-entry | false | agentic-manager-product-design-canvas-spec |
-| `ui-designer-reviewer` | souls | ui-designer-reviewer-agent-soul | manager-entry | false | agentic-manager-product-design-reviewer-critique-review |
+| `ui-designer` | souls | ui-designer-agent-soul | manager-entry | false | spec-canvas |
+| `ui-designer-reviewer` | souls | ui-designer-reviewer-agent-soul | manager-entry | false | reviewing-critique-ui |
 | `qa` | qa | qa-agent-soul | manager-entry | false | sign-off, auditing-test-suite |
 | `security` | security | security-agent-soul | manager-entry | false | sign-off-securing |
 | `platform` | platform | platform-agent-soul | manager-entry | false | releases-releasing, checks-preflight |
@@ -22,10 +22,10 @@ Machine-readable index of all agents in the repository. Each agent is defined by
 | `librarian-reviewer` | documentation | librarian-reviewer-agent-soul | manager-entry | false | docs-governance, wiki-guidelines |
 | `visual-design-builder` | visual | visual-design-builder-agent-soul | manager-entry | false | designing-visual |
 | `visual-design-reviewer` | visual | visual-design-reviewer-agent-soul | manager-entry | false | reviewing-critique-visual |
-| `ui-design-builder` | ui-design | ui-design-builder-agent-soul | manager-entry | false | agentic-manager-product-design-ui-prototype-design |
-| `ui-design-reviewer` | ui-design | ui-design-reviewer-agent-soul | manager-entry | false | agentic-manager-product-design-reviewer-critique-review |
-| `prototype-builder` | ui-design | prototype-builder-agent-soul | manager-entry | false | agentic-manager-product-design-ui-prototype-design |
-| `prototype-reviewer` | ui-design | prototype-reviewer-agent-soul | manager-entry | false | agentic-manager-product-design-reviewer-critique-review |
+| `ui-design-builder` | ui-design | ui-design-builder-agent-soul | manager-entry | false | designing-prototype |
+| `ui-design-reviewer` | ui-design | ui-design-reviewer-agent-soul | manager-entry | false | reviewing-critique-ui |
+| `prototype-builder` | ui-design | prototype-builder-agent-soul | manager-entry | false | designing-prototype |
+| `prototype-reviewer` | ui-design | prototype-reviewer-agent-soul | manager-entry | false | reviewing-critique-ui |
 | `design-flow` | ui-design | design-flow-agent-soul | manager-entry | false | designing-prototype, tokens-designing, components-designing, contracts-designing, harness-designing, ux-rules |
 | `component-library` | ui-design | component-library-agent-soul | manager-entry | false | tokens-designing, components-designing, contracts-designing, harness-designing, designing-prototype, ux-rules |
 | `ux-researcher` | ui-design | ux-researcher-agent-soul | manager-entry | false | design-repository-port, designing-prototype, ux-rules |

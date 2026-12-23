@@ -9,16 +9,16 @@ capabilities:
       type: string
       description: Result of the skill execution
   preconditions:
-    - skill: agentic-manager-product-design-ux-rules
-      reason: References agentic-manager-product-design-ux-rules in skill body
+    - skill: ux-rules
+      reason: References ux-rules in skill body
     - skill: zod-schema-rules
       reason: References zod-schema-rules in skill body
     - skill: storybook-rules
       reason: References storybook-rules in skill body
     - skill: frontend-craft-rules
       reason: References frontend-craft-rules in skill body
-    - skill: agentic-manager-product-design-ui-copy-rules
-      reason: References agentic-manager-product-design-ui-copy-rules in skill body
+    - skill: ui-copy-rules
+      reason: References ui-copy-rules in skill body
     - skill: frontend-api-layer
       reason: References frontend-api-layer in skill body
   effects:
@@ -67,7 +67,7 @@ Assumes TypeScript, React 19 (compiler on), Tailwind, react-hook-form + zod. Det
 - `references/forms-and-validation.md`: RHF + form-schema setup, hydrate/submit mapping, validation placement.
 - `references/design-tokens-and-layout.md`: color/spacing/sizing/typography tokens, dates, layout, motion, Tailwind token traps.
 - `references/react19-and-traps.md`: react-hook-form render-lag trap, debugging UI/layout bugs.
-- Sibling skills: `zod-schema-rules` (schema shapes), `frontend-api-layer` (queries, mutations, optimistic updates, toasts), `storybook-rules` (stories), `agentic-manager-product-design-ui-copy-rules` (copy), `agentic-manager-product-design-ux-rules` (interaction patterns).
+- Sibling skills: `zod-schema-rules` (schema shapes), `frontend-api-layer` (queries, mutations, optimistic updates, toasts), `storybook-rules` (stories), the `interface-copy` dependency (copy), the `ux-patterns` dependency (interaction patterns).
 - `references/loading-states.md`: one loading state per surface (own markup with loading leaves), the `Loading` story, keeping it level with the loaded layout.
 - `references/component-api.md`: designing a component's public API, composition over configuration, compound components, controlled and uncontrolled state, slots, props that are hard to misuse. Working code in `references/component-api-implementation.md`.
 - Sibling: `frontend-craft-rules` (performance, forms, touch, mobile-web, AI-code cleanup).

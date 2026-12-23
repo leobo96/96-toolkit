@@ -22,7 +22,7 @@ capabilities:
       type: string
       description: A plan sized to the task, with go-ahead status when required
   preconditions:
-    - skill: plan
+    - skill: use-case-plan
       reason: References plan in skill body
   effects:
     - asks_user: true

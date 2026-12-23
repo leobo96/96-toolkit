@@ -10,16 +10,16 @@ capabilities:
       type: string
       description: Result of the skill execution
   preconditions:
-    - skill: agentic-manager-product-design-ux-rules
-      reason: References agentic-manager-product-design-ux-rules in skill body
-    - skill: agentic-manager-product-design-ui-motion-rules
-      reason: References agentic-manager-product-design-ui-motion-rules in skill body
-    - skill: agentic-manager-product-design-user-journey-flow-design
-      reason: References agentic-manager-product-design-user-journey-flow-design in skill body
-    - skill: agentic-manager-product-design-ui-prototype-design
-      reason: References agentic-manager-product-design-ui-prototype-design in skill body
-    - skill: agentic-manager-product-design-canvas-spec
-      reason: References agentic-manager-product-design-canvas-spec in skill body
+    - skill: ux-rules
+      reason: References ux-rules in skill body
+    - skill: ui-motion-rules
+      reason: References ui-motion-rules in skill body
+    - skill: designing-journey-flow
+      reason: References designing-journey-flow in skill body
+    - skill: designing-prototype
+      reason: References designing-prototype in skill body
+    - skill: spec-canvas
+      reason: References spec-canvas in skill body
   effects:
     - asks_user: false
       writes_outside: false
@@ -40,11 +40,11 @@ Builds interactive prototype artifacts — throwaway artifact code, never produc
 
 Impersonating this role loads these skills:
 
-- `agentic-manager-product-design-ui-prototype-design` — Build a prototype scripted for heuristic review.
-- `agentic-manager-product-design-user-journey-flow-design` — Interaction flows (states, transitions, edge cases).
-- `agentic-manager-product-design-ux-rules` — User-facing forms, entity add/edit/remove flows.
-- `agentic-manager-product-design-canvas-spec` — Slots, props, responsive behavior, variants.
-- `agentic-manager-product-design-ui-motion-rules` — Whether to animate, easing and duration.
+- `designing-prototype` — Build a prototype scripted for heuristic review.
+- `designing-journey-flow` — Interaction flows (states, transitions, edge cases).
+- `ux-rules` — User-facing forms, entity add/edit/remove flows.
+- `spec-canvas` — Slots, props, responsive behavior, variants.
+- `ui-motion-rules` — Whether to animate, easing and duration.
 
 ## Rules
 

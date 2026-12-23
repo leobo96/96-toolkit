@@ -25,7 +25,7 @@ steps:
     outputs:
       - guidelines
     depends_on: []
-  - id: curate-wiki
+  - id: use-case-curate-wiki
     inputs:
       source_dir: "{{ inputs.source_dir }}"
       target_langs: "{{ inputs.target_langs }}"
@@ -39,4 +39,4 @@ steps:
 timeout: 600
 retries: 2
 on_failure: escalate_to_user
-idempotency_key: "{{ workflow_id }}:curate-wiki"
+idempotency_key: "{{ workflow_id }}:use-case-curate-wiki"

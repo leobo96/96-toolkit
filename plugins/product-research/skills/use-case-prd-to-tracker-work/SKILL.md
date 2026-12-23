@@ -11,8 +11,8 @@ capabilities:
   preconditions:
     - skill: issue-tracker-creating
       reason: References issue-tracker-creating in skill body
-    - skill: use-case-idea-to-prd
-      reason: References use-case-idea-to-prd in skill body
+    - skill: use-case-run-idea-to-prd
+      reason: References use-case-run-idea-to-prd in skill body
     - skill: tracker
       reason: Requires tracker dependency port
   effects:
@@ -28,7 +28,7 @@ capabilities:
 
 # use-case-prd-to-tracker-work: from decided specs to tracker work
 
-The **PRD page** built by `use-case-idea-to-prd` is the source of truth; the tracker mirrors it. This skill owns everything in the tracker and nothing on the page: it **reads** the page and its decisions, never edits them. A product question found here goes back to `use-case-idea-to-prd`, not into an issue.
+The **PRD page** built by `use-case-run-idea-to-prd` is the source of truth; the tracker mirrors it. This skill owns everything in the tracker and nothing on the page: it **reads** the page and its decisions, never edits them. A product question found here goes back to `use-case-run-idea-to-prd`, not into an issue.
 
 Product work, done by the main session (not coders). Issue text in the repo's `Issue language` (else English); this skill in English. The tool is the repo's `Tracker` key; tracker-specific calls and traps (read them before editing issues) are in the `tracker` dependency's adapter. Whatever the `Tracker` is, load `issue-tracker-creating` before creating or editing any issue (two parts, in `Issue language`, file → change → risk table).
 
