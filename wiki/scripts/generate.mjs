@@ -356,6 +356,10 @@ const resources = {
 }
 
 const versions = [...new Set(plugins.map((p) => p.version))]
+// Identity entries in `renames` are not old ids: the page is the plugin itself.
+const renamed = Object.fromEntries(
+  Object.entries(marketplace.renames || {}).filter(([oldName, newName]) => oldName !== newName),
+)
 const data = {
   marketplace: marketplace.name,
   // Derived, never hardcoded in a route: the shared plugin version, or
@@ -376,7 +380,7 @@ const data = {
   skills: skills.map(({ _bodyHtml, ...rest }) => rest),
   agents,
   concepts,
-  oldPluginRenames: marketplace.renames || {},
+  oldPluginRenames: renamed,
   // Page bodies live in lazy chunks (bodies/page--*.json), not in the shared bundle.
   resources: {
     faq: { edit: resources.faq.edit, updated: resources.faq.updated },
@@ -464,7 +468,7 @@ Object.assign(shim.pages, {
 writeFileSync(join(wiki, 'public/redirects.json'), JSON.stringify(shim))
 
 // ---------- explicit prerender pages (lang-relative, no base prefix) ----------
-const oldPluginNames = Object.keys(marketplace.renames || {})
+const oldPluginNames = Object.keys(renamed)
 const pages = ['/']
 for (const lang of ['en', 'it']) {
   pages.push(`/${lang}`, `/${lang}/plugins`, `/${lang}/skills`, `/${lang}/agents`, `/${lang}/concepts`, `/${lang}/start`, `/${lang}/resources/faq`, `/${lang}/resources/troubleshooting`, `/${lang}/resources/changelog`)
@@ -485,6 +489,7 @@ const vercel = {
   $schema: 'https://openapi.vercel.sh/vercel.json',
   framework: null,
   buildCommand: 'npm run build',
+  ignoreCommand: 'git diff --quiet HEAD^ HEAD -- .',
   outputDirectory: 'dist/client',
   cleanUrls: true,
   trailingSlash: true,
@@ -495,7 +500,7 @@ const vercel = {
       destination: `/en/plugins/${s.plugin}/skills/${s.name}/`,
       permanent: true,
     })),
-    ...Object.entries(marketplace.renames || {}).flatMap(([oldName, newName]) =>
+    ...Object.entries(renamed).flatMap(([oldName, newName]) =>
       ['en', 'it'].map((lang) => ({
         source: `/${lang}/plugins/${oldName}`,
         destination: `/${lang}/plugins/${newName}/`,

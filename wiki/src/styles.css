@@ -3,6 +3,10 @@
    utilities. Everything else is theme utilities in the markup. */
 @import "@leobo96/design-system/theme.css";
 
+/* Tailwind skips node_modules: scan the library so the classes only its
+   components use (responsive nav among them) are generated. */
+@source "../node_modules/@leobo96/design-system/src";
+
 /* Kill the double-tap zoom delay on interactive controls (mobile-native rule). */
 button, a, input, [role="button"] {
   touch-action: manipulation;
@@ -150,4 +154,15 @@ button, a, input, [role="button"] {
     text-transform: uppercase;
     color: var(--color-text-secondary);
   }
+}
+
+/* Two library gaps: the hidden skip link still takes a line above the header,
+   and a long install command pushes its copy button out of view. */
+a.clip-hidden:not(:focus) {
+  position: absolute;
+}
+code.whitespace-nowrap {
+  min-width: 0;
+  white-space: normal;
+  overflow-wrap: anywhere;
 }
