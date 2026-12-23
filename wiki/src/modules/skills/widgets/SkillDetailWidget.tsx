@@ -1,5 +1,4 @@
-import { DocsPageLayout } from '@leobo96/design-system/src/layout/DocsPageLayout/DocsPageLayout'
-import { Prose } from '@leobo96/design-system/src/components/Prose/Prose'
+import { DocsPageLayout } from '@leobo96/design-system/src/components/DocsPageLayout/DocsPageLayout'
 import { FallbackNote } from '@leobo96/design-system/src/components/FallbackNote'
 import { InstallCommand } from '@leobo96/design-system/src/components/InstallCommand'
 import { LinkList } from '@leobo96/design-system/src/components/LinkList'
@@ -55,9 +54,9 @@ export function SkillDetailWidget({ lang, skill, html, plugin, s }: { lang: Lang
       {lang === 'it' ? <FallbackNote text={s.fallback} /> : null}
       <section className="flex flex-col gap-12">
         <Typography preset="sectionHeading" as="h2" id="when-to-use">{s.whenToUse}</Typography>
-        <Typography preset="body">{skill.description}</Typography>
+        <Typography preset="intro">{skill.description}</Typography>
         {skill.intents.length ? (
-          <Typography preset="small" as="p">
+          <Typography preset="controlLabel" as="p">
             {s.intents}: {skill.intents.slice(0, 6).join(' · ')}
           </Typography>
         ) : null}
@@ -67,13 +66,13 @@ export function SkillDetailWidget({ lang, skill, html, plugin, s }: { lang: Lang
           <Typography preset="sectionHeading" as="h2" id="how-to-invoke">{s.howToInvoke}</Typography>
           {plugin.ownerOnly ? null : <InstallCommand command={installCommand(skill.plugin)} />}
           <p>
-            <code className="font-mono text-regular">{skill.plugin}:{skill.name}</code>{' '}
-            <Typography preset="small" as="span">
+            <code className="font-mono text-14">{skill.plugin}:{skill.name}</code>{' '}
+            <Typography preset="controlLabel" as="span">
               ({skill.invocable === 'user' ? s.byUser : s.byAgent})
             </Typography>
           </p>
           {skill.argumentHint ? (
-            <Typography preset="small" as="p">
+            <Typography preset="controlLabel" as="p">
               {s.argument}: {skill.argumentHint}
             </Typography>
           ) : null}
@@ -81,9 +80,9 @@ export function SkillDetailWidget({ lang, skill, html, plugin, s }: { lang: Lang
       ) : (
         <section className="flex flex-col gap-12">
           <Typography preset="sectionHeading" as="h2" id="identifier">{s.identifier}</Typography>
-          <p><code className="font-mono text-regular">{skill.plugin}:{skill.name}</code></p>
+          <p><code className="font-mono text-14">{skill.plugin}:{skill.name}</code></p>
           {skill.argumentHint ? (
-            <Typography preset="small" as="p">
+            <Typography preset="controlLabel" as="p">
               {s.argument}: {skill.argumentHint}
             </Typography>
           ) : null}
@@ -136,12 +135,12 @@ export function SkillDetailWidget({ lang, skill, html, plugin, s }: { lang: Lang
             }))}
           />
         ) : (
-          <Typography preset="body">{s.noAgentPreloads}</Typography>
+          <Typography preset="intro">{s.noAgentPreloads}</Typography>
         )}
       </section>
       <section className="flex flex-col gap-12">
         <Typography preset="sectionHeading" as="h2" id="details">{s.detailsTitle}</Typography>
-        <Prose dangerouslySetInnerHTML={{ __html: sanitizeHtml(html) }} />
+        <div className="prose-doc" dangerouslySetInnerHTML={{ __html: sanitizeHtml(html) }} />
       </section>
     </DocsPageLayout>
   )

@@ -1,4 +1,4 @@
-import { DocsPageLayout } from '@leobo96/design-system/src/layout/DocsPageLayout/DocsPageLayout'
+import { DocsPageLayout } from '@leobo96/design-system/src/components/DocsPageLayout/DocsPageLayout'
 import { FallbackNote } from '@leobo96/design-system/src/components/FallbackNote'
 import { InstallCommand } from '@leobo96/design-system/src/components/InstallCommand'
 import { Typography } from '@leobo96/design-system/src/components/Typography'
@@ -46,7 +46,7 @@ export function GetStartedWidget({
       <section className="flex flex-col gap-16">
         <Typography preset="sectionHeading" as="h2" id="install">{s.install}</Typography>
         {p.ownerOnly ? (
-          <Typography preset="body" as="p">{s.noInstallOwner}</Typography>
+          <Typography preset="intro" as="p">{s.noInstallOwner}</Typography>
         ) : (
           <>
             <InstallCommand command={MARKETPLACE_COMMAND} />
@@ -60,8 +60,8 @@ export function GetStartedWidget({
           href={`${basePath()}/${lang}/plugins/${p.name}/skills/${skill.name}/`}
           className="flex flex-col gap-8 border border-border-subtle bg-surface-card p-16 text-text-primary no-underline"
         >
-          <Typography preset="jobTitle" as="span">{skill.name}</Typography>
-          <Typography preset="body" as="span">{skill.description}</Typography>
+          <Typography preset="entryTitleCompact" as="span">{skill.name}</Typography>
+          <Typography preset="intro" as="span">{skill.description}</Typography>
         </a>
       </section>
     </DocsPageLayout>

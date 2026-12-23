@@ -36,7 +36,7 @@ function AliasPage() {
   const href = `${basePath()}/${lang}/plugins/${skill.plugin}/skills/${skill.name}/`
   return (
     <section className="mx-auto max-w-measure px-16 py-48">
-      <p className="font-mono text-small text-text-secondary">
+      <p className="font-mono text-13 text-text-secondary">
         {s.redirecting} <a href={href}>{skill.plugin}/skills/{skill.name}</a>
       </p>
     </section>

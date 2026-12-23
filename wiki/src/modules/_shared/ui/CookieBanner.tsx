@@ -6,21 +6,12 @@ export function CookieBanner() {
   if (consent !== null) return null
 
   return (
-    <div
-      style={{
-        position: 'fixed',
-        bottom: 'var(--spacing-16)',
-        left: 'var(--spacing-16)',
-        zIndex: 'var(--z-index-50)',
-        padding: 'var(--spacing-12) var(--spacing-8)',
-      }}
-      className="border border-border-subtle bg-surface-page text-text-secondary"
-    >
-      <div className="flex items-center gap-4">
+    <div className="fixed bottom-16 left-16 z-50 border border-border-subtle bg-surface-page px-12 py-8 text-text-secondary">
+      <div className="flex items-center gap-4 text-13 leading-150">
         <p>We use cookie-free analytics to understand page traffic.</p>
         <button
           onClick={accept}
-          className="rounded border border-border-subtle bg-surface-card px-12 py-8 text-small text-text-primary"
+          className="rounded border border-border-subtle bg-surface-card px-8 py-2 text-13 text-text-primary hover:bg-surface-hover"
         >
           Accept
         </button>

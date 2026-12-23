@@ -1,7 +1,6 @@
-import { DocsPageLayout } from '@leobo96/design-system/src/layout/DocsPageLayout/DocsPageLayout'
+import { DocsPageLayout } from '@leobo96/design-system/src/components/DocsPageLayout/DocsPageLayout'
 import { GroupedLinkList } from '@leobo96/design-system/src/components/GroupedLinkList'
 import { Typography } from '@leobo96/design-system/src/components/Typography'
-import { Icon } from '@leobo96/design-system/src/components/Icon'
 import { basePath } from '../../_shared/data/data'
 import { data, pluginByName } from '../../_shared/data/data'
 import { t, type Lang } from '../../_shared/lib/i18n'
@@ -25,7 +24,7 @@ export function PluginsListWidget({ lang, data, pluginByName }: { lang: Lang; da
       prevNext={prevNext}
       headings={data.groups.map((g: any) => ({ id: g.id, title: g.title }))}
     >
-      <Typography preset="small" as="p">{s.ownerLine}</Typography>
+      <Typography preset="controlLabel" as="p">{s.ownerLine}</Typography>
       {/*
         Grouped by purpose: one IndexSection per group, each a LinkList of
         plugins. GroupedLinkList owns the row classes; call sites pass fully
@@ -37,12 +36,7 @@ export function PluginsListWidget({ lang, data, pluginByName }: { lang: Lang; da
           title: g.title,
           items: g.plugins.map((name: string) => ({
             href: `${basePath()}/${lang}/plugins/${name}/`,
-            label: (
-              <span className="flex items-center gap-1">
-                <Icon id={pluginByName[name].icon} />
-                {pluginByName[name].displayName}
-              </span>
-            ),
+            label: pluginByName[name].displayName,
             description: pluginByName[name].description,
             meta: pluginByName[name].ownerOnly
               ? `owner · ${s.listedNotOffered}`
