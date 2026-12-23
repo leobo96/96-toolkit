@@ -1,0 +1,51 @@
+name: use-case-write-design-brief
+kind: workflow
+description: "Turn an approved PRD into the design brief: every requirement on a screen, with states, constraints and open questions."
+inputs:
+  - name: prd
+    type: string
+    description: "Link or path of the approved PRD"
+    required: true
+  - name: sources
+    type: string
+    description: "Extra links: discovery report, drafts, existing designs"
+    required: false
+outputs:
+  - name: brief
+    type: string
+depends_on:
+  - skill: artifact-publishing
+    reason: "Reads the PRD and publishes the brief"
+steps:
+  - id: read
+    description: "Read the PRD, its saved decisions and comments, and the sources it links."
+    inputs:
+      prd: "{{ inputs.prd }}"
+      sources: "{{ inputs.sources }}"
+    outputs:
+      - requirements
+      - decisions
+    depends_on: []
+  - id: trace
+    description: "Place every requirement on a screen or state, with its release and status."
+    depends_on: [read]
+  - id: gaps
+    description: "Find contradictions and unknowns; ask the person the ones that change the brief."
+    depends_on: [trace]
+  - id: brief
+    description: "Write the brief per references/brief-structure.md."
+    outputs:
+      - draft
+    depends_on: [gaps]
+  - id: review
+    description: "A fresh agent checks the draft against the PRD; fix its findings."
+    depends_on: [brief]
+  - id: publish
+    description: "Publish the brief and report."
+    outputs:
+      - brief
+    depends_on: [review]
+timeout: 3600
+retries: 1
+on_failure: escalate_to_user
+idempotency_key: "{{ workflow_id }}:write-design-brief"

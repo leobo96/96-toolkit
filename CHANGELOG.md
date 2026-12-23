@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased: design brief from an approved PRD
+
+New command `/admin:write-design-brief`, with a `product-research` skill and workflow: every requirement on a screen, states, constraints and open questions, reviewed by a fresh agent.
+
 ## Unreleased: oxlint pack loads again and enforces more rules
 
 - The pack index loads again and registers the hallmark rules; `no-transition-all` catches the spaced and Tailwind forms; `focus-visible-required` is removed.

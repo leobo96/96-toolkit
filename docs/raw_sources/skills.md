@@ -12,6 +12,7 @@ Agents (preloaded skills per agent are in each plugin's `agents/` folder): `mana
 | `use-case-product-discovery` | product-research | application | ux-researcher |
 | `gathering-feature-evidence` | product-research | domain | ux-researcher |
 | `use-case-redesign-brief` | product-research | application | ux-researcher |
+| `use-case-write-design-brief` | product-research | application | ux-researcher |
 | `auditing-current-ux` | ui-design | domain | ui-designer |
 | `issue-tracker-creating` | product-research | domain | ux-researcher |
 | `reviewing` | product-research | domain | ux-researcher |
@@ -214,6 +215,7 @@ All use-case skills are named `use-case-*` and live in `plugins/application/skil
 | `use-case-prd-to-tracker-work` | product-research | application | ux-researcher |
 | `use-case-product-discovery` | product-research | application | ux-researcher |
 | `use-case-redesign-brief` | product-research | application | ux-researcher |
+| `use-case-write-design-brief` | product-research | application | ux-researcher |
 | `use-case-product-flow-coordination` | product-research | application | Product flow coordination |
 
 Every command is verb-first, lives in the `admin` plugin and runs the workflow of the same name in the owning plugin.
@@ -244,6 +246,7 @@ Every command is verb-first, lives in the `admin` plugin and runs the workflow o
 | `/admin:triage-sentry-prod` | `use-case-triage-sentry-prod` |
 | `/admin:init-design` | `use-case-init-design` |
 | `/admin:create-web-page` | `use-case-create-web-page` |
+| `/admin:write-design-brief` | `use-case-write-design-brief` |
 | `/admin:refresh-web-page` | `use-case-refresh-web-page` |
 
 ## Skill notes

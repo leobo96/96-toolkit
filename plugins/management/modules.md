@@ -20,6 +20,7 @@ Every command a person can type. Each loads the owning skill in another plugin a
 - command `init-design`
 - command `init-product`
 - command `write-plan`
+- command `write-design-brief`
 - command `plan-my-cycle`
 - command `promote`
 - command `refresh-web-page`
@@ -288,6 +289,7 @@ Product research skills catalogue: idea to PRD, PRD to tracker work, tracker iss
 - skill `use-case-product-discovery`
 - skill `use-case-product-flow-coordination`
 - skill `use-case-redesign-brief`
+- skill `use-case-write-design-brief`
 - skill `ux-researcher-agent-soul`
 
 Depends on: none

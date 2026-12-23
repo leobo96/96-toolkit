@@ -1178,6 +1178,13 @@
       "path": "plugins/admin/commands/whats-next/SKILL.md"
     },
     {
+      "name": "write-design-brief",
+      "description": "Use when an approved PRD or requirements page must become the design brief the designer or prototype builder works from. Not for a redesign that starts from today's problems with no PRD (use-case-redesign-brief), and not for writing or changing the PRD.",
+      "plugin": "admin",
+      "kind": "command",
+      "path": "plugins/admin/commands/write-design-brief/SKILL.md"
+    },
+    {
       "name": "write-plan",
       "description": "Use when a request needs a plan before implementation: one-line, 5-bullet or spec-first plan by task size, with go-ahead at medium and large.",
       "plugin": "admin",
@@ -1900,10 +1907,17 @@
     },
     {
       "name": "use-case-redesign-brief",
-      "description": "Use when the redesign of an existing feature is already decided and the UI designer needs the starting report - every user request, every UX friction and the constraints. Not for deciding whether to build.",
+      "description": "Use when the redesign of an existing feature is already decided and the UI designer needs the starting report - every user request, every UX friction and the constraints. Not for deciding whether to build, nor for a brief written from an approved PRD (use-case-write-design-brief).",
       "plugin": "product-research",
       "kind": "skill",
       "path": "plugins/product-research/skills/use-case-redesign-brief/SKILL.md"
+    },
+    {
+      "name": "use-case-write-design-brief",
+      "description": "Use when an approved PRD or requirements page must become the design brief the designer or prototype builder works from. Not for a redesign that starts from today's problems with no PRD (use-case-redesign-brief), and not for writing or changing the PRD.",
+      "plugin": "product-research",
+      "kind": "skill",
+      "path": "plugins/product-research/skills/use-case-write-design-brief/SKILL.md"
     },
     {
       "name": "accessibility-engineering",

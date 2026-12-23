@@ -1,6 +1,6 @@
 ---
 name: use-case-redesign-brief
-description: Use when the redesign of an existing feature is already decided and the UI designer needs the starting report - every user request, every UX friction and the constraints. Not for deciding whether to build.
+description: Use when the redesign of an existing feature is already decided and the UI designer needs the starting report - every user request, every UX friction and the constraints. Not for deciding whether to build, nor for a brief written from an approved PRD (use-case-write-design-brief).
 argument-hint: "<the feature> [sources...]"
 user-invocable: false
 capabilities:

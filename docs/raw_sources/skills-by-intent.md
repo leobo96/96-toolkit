@@ -10,6 +10,7 @@ Status: draft index, written 2026-12-10 from skill names, descriptions and a rea
 |---|---|
 | Turn a product or marketing idea into a PRD | `use-case-idea-to-prd` |
 | Initialise a project's PRODUCT.md context layer | `init-product-context` |
+| Write the design brief from an approved PRD | `use-case-write-design-brief` |
 | Turn a PRD into tracker work | `use-case-prd-to-tracker-work` |
 | Write one tracker issue (engineer view, then agent context) | `issue-tracker-creating` |
 | Plan product-led growth for a feature | `generating-plg` |
