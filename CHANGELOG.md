@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased: redesign brief from an approved PRD
+
+New command `/admin:redesign-brief`. `use-case-redesign-brief` takes an optional approved PRD: the audit stays, every requirement is traced, and the deck carries the PRD's screen list and the reuse/change/add table of its drawing.
+
 ## Unreleased: oxlint pack loads again and enforces more rules
 
 - The pack index loads again and registers the hallmark rules; `no-transition-all` catches the spaced and Tailwind forms; `focus-visible-required` is removed.

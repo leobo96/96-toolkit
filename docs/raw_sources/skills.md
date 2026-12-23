@@ -244,6 +244,7 @@ Every command is verb-first, lives in the `admin` plugin and runs the workflow o
 | `/admin:triage-sentry-prod` | `use-case-triage-sentry-prod` |
 | `/admin:init-design` | `use-case-init-design` |
 | `/admin:create-web-page` | `use-case-create-web-page` |
+| `/admin:redesign-brief` | `use-case-redesign-brief` |
 | `/admin:refresh-web-page` | `use-case-refresh-web-page` |
 
 ## Skill notes

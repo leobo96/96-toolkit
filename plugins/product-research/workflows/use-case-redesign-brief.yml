@@ -1,11 +1,15 @@
 name: use-case-redesign-brief
 kind: workflow
-description: "Report for the UI designer before a redesign: every request, every UX friction and the constraints, as a presentation."
+description: "Report for the UI designer before a redesign: every request, every UX friction, the constraints and any approved PRD, as a presentation."
 inputs:
   - name: feature
     type: string
     description: "The existing feature to redesign"
     required: true
+  - name: prd
+    type: string
+    description: "Link or path of an approved PRD"
+    required: false
   - name: sources
     type: string
     description: "Links to discovery reports, drafts, issues or data"
@@ -24,7 +28,7 @@ steps:
     skill: gathering-feature-evidence
     inputs:
       request: "{{ inputs.feature }}"
-      sources: "{{ inputs.sources }}"
+      sources: "{{ inputs.sources }} {{ inputs.prd }}"
     outputs:
       - ledger
     depends_on: []
@@ -40,6 +44,7 @@ steps:
   - id: brief
     inputs:
       feature: "{{ inputs.feature }}"
+      prd: "{{ inputs.prd }}"
       sources: "{{ inputs.sources }}"
       ledger: "{{ steps.evidence.outputs.ledger }}"
       inventory: "{{ steps.ux_audit.outputs.inventory }}"
