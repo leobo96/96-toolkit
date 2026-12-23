@@ -11,7 +11,7 @@
 ## Skill naming and plugin convention
 
 - Skill, agent, hook and script names carry no brand prefix: `<skill-name>`, not `<plugin-name>-<skill-name>`. The brand lives in the marketplace namespace (`96-toolkit`) and the plugin `displayName` labels. Every command a person can type lives in the `admin` plugin; no other plugin has a `commands/` folder or a user-invocable skill.
-- A command name is verb-first (`audit-prompts`, `ask-questions`), never a `-ing` form. It loads the owning skill in its plugin, which runs that plugin's `workflows/use-case-<command>.yml`: plugins install into separate folders, so a command never reaches another plugin by path.
+- A command name is verb-first (`audit-prompts`, `auq`), never a `-ing` form. It loads the owning skill in its plugin, which runs that plugin's `workflows/use-case-<command>.yml`: plugins install into separate folders, so a command never reaches another plugin by path.
 - One skill per folder; plugin membership is declared by location, not by name prefix.
 - Plugin ids are descriptive, with the brand carried by the marketplace namespace and the `displayName` label (`qa@96-toolkit`, "96 QA"). Conceptually they still follow three layers:
   - Domain plugins (`admin`, `copywriting`, `dev-ex`, `documentation`, `engineering`, `delivery`, `management`, `platform`, `integrations`, `product-research`, `qa`, `release`, `security`, `session`, `triage`, `ui-design`, `visual`) — core orchestratable skills, the atomic capabilities that use cases compose.

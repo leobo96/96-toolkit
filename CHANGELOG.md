@@ -4,6 +4,10 @@
 
 Two new commands, `/admin:create-web-page` and `/admin:refresh-web-page`, each with a `visual` skill and workflow. `web-design-rules` gains references for immersive scroll (with code recipes), landing and marketing pages, and art direction; its motion rule now allows one earned scroll scene.
 
+## Unreleased: auq, write-plan, no adopt-skills-library
+
+`/admin:ask-questions` is `/admin:auq` and `/admin:plan` is `/admin:write-plan`, with their workflows. `/admin:adopt-skills-library`, its workflow and the `library-skills-adopting` skill are removed. <!-- renames-skip -->
+
 ## Unreleased: design and implementation craft gaps
 
 - Design phase (`ui-design`): variant rules in `designing-prototype`, real rules in `ui-motion-rules`, flow states in `ux-rules`. `prototype-reviewer` and `ui-design-reviewer` now load the same design rules as their builders.
