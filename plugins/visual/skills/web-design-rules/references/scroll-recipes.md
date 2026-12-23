@@ -47,6 +47,9 @@ follows the scroll both ways.
 }
 ```
 
+Under a sticky header, offset `top` and the scene height by its height. Write
+these rules in the project's own styling system and tokens.
+
 ## Motion (React)
 
 ```tsx

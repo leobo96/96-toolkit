@@ -18,13 +18,13 @@ steps:
     description: "Read product context and pass the DESIGN.md gate; record a missing file from code."
     depends_on: []
   - id: baseline
-    description: "Screenshots at three widths and a record of wiring and metadata."
+    description: "Serve locally; screenshots at three widths and a record of wiring and metadata."
     depends_on: [ground]
   - id: diagnose
     description: "Fresh-context review and three answers test; list keep and fix."
     depends_on: [baseline]
   - id: choose-depth
-    description: "Ask: polish, restyle or redesign."
+    description: "Ask: polish, restyle, redesign or repurpose."
     depends_on: [diagnose]
   - id: plan
     description: "What changes and what stays, per section; go-ahead."
