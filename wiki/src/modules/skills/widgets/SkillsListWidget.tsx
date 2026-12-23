@@ -40,7 +40,7 @@ export function SkillsListWidget({ lang, entries, plugins, counts }: { lang: Lan
           value={q}
           onChange={(e: any) => setQ(e.target.value)}
           placeholder={s.searchSkills}
-          className="min-h-44 w-full max-w-measure rounded-2 border border-border-subtle bg-surface-page px-12 font-mono text-regular text-text-primary"
+          className="min-h-44 w-full max-w-measure rounded-2 border border-border-subtle bg-surface-page px-12 font-mono text-body text-text-primary"
         />
       </label>
       <Typography preset="controlLabel" as="p" aria-live="polite">
