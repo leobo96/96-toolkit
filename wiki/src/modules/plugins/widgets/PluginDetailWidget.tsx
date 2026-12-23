@@ -1,4 +1,4 @@
-import { DocsPageLayout } from '@leobo96/design-system/src/components/DocsPageLayout/DocsPageLayout'
+import { DocsPageLayout } from '@leobo96/design-system/src/layout/DocsPageLayout/DocsPageLayout'
 import { GroupedLinkList } from '@leobo96/design-system/src/components/GroupedLinkList'
 import { InstallCommand } from '@leobo96/design-system/src/components/InstallCommand'
 import { FallbackNote } from '@leobo96/design-system/src/components/FallbackNote'
@@ -65,8 +65,8 @@ export function PluginDetailWidget({ lang, p, s }: { lang: Lang; p: any; s: Retu
               href: `${basePath()}/${lang}/${href}`,
               label: label,
               meta: n,
-              titleClassName: "font-mono text-13 text-text-secondary",
-              metaClassName: "font-mono text-13 text-text-secondary",
+              titleClassName: "font-mono text-small text-text-secondary",
+              metaClassName: "font-mono text-small text-text-secondary",
             }))}
           />
         </section>
@@ -74,7 +74,7 @@ export function PluginDetailWidget({ lang, p, s }: { lang: Lang; p: any; s: Retu
       {p.name === 'guard' ? (
         <section className="flex flex-col gap-16">
           <Typography preset="sectionHeading" as="h2" id="hooks">{s.hooks}</Typography>
-          <ul className="flex flex-col font-mono text-14">
+          <ul className="flex flex-col font-mono text-regular">
             {p.hooks.map((h: string) => (
               <li key={h} className="border-b border-border-subtle py-8">{h}</li>
             ))}

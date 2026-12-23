@@ -1,4 +1,4 @@
-import { DocsPageLayout } from '@leobo96/design-system/src/components/DocsPageLayout/DocsPageLayout'
+import { DocsPageLayout } from '@leobo96/design-system/src/layout/DocsPageLayout/DocsPageLayout'
 import { t, type Lang } from '../../_shared/lib/i18n'
 import { sanitizeHtml } from '../../_shared/lib/sanitize'
 import { basePath } from '../../_shared/data/data'

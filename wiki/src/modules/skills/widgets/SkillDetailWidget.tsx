@@ -1,4 +1,4 @@
-import { DocsPageLayout } from '@leobo96/design-system/src/components/DocsPageLayout/DocsPageLayout'
+import { DocsPageLayout } from '@leobo96/design-system/src/layout/DocsPageLayout/DocsPageLayout'
 import { FallbackNote } from '@leobo96/design-system/src/components/FallbackNote'
 import { InstallCommand } from '@leobo96/design-system/src/components/InstallCommand'
 import { LinkList } from '@leobo96/design-system/src/components/LinkList'
@@ -66,7 +66,7 @@ export function SkillDetailWidget({ lang, skill, html, plugin, s }: { lang: Lang
           <Typography preset="sectionHeading" as="h2" id="how-to-invoke">{s.howToInvoke}</Typography>
           {plugin.ownerOnly ? null : <InstallCommand command={installCommand(skill.plugin)} />}
           <p>
-            <code className="font-mono text-14">{skill.plugin}:{skill.name}</code>{' '}
+            <code className="font-mono text-regular">{skill.plugin}:{skill.name}</code>{' '}
             <Typography preset="controlLabel" as="span">
               ({skill.invocable === 'user' ? s.byUser : s.byAgent})
             </Typography>
@@ -80,7 +80,7 @@ export function SkillDetailWidget({ lang, skill, html, plugin, s }: { lang: Lang
       ) : (
         <section className="flex flex-col gap-12">
           <Typography preset="sectionHeading" as="h2" id="identifier">{s.identifier}</Typography>
-          <p><code className="font-mono text-14">{skill.plugin}:{skill.name}</code></p>
+          <p><code className="font-mono text-regular">{skill.plugin}:{skill.name}</code></p>
           {skill.argumentHint ? (
             <Typography preset="controlLabel" as="p">
               {s.argument}: {skill.argumentHint}

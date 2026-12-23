@@ -156,13 +156,11 @@ button, a, input, [role="button"] {
   }
 }
 
-/* Two library gaps: the hidden skip link still takes a line above the header,
-   and a long install command pushes its copy button out of view. */
-a.clip-hidden:not(:focus) {
-  position: absolute;
+/* Three equal columns for the start cards; the theme has no such track. */
+@utility grid-cols-thirds {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
 }
-code.whitespace-nowrap {
-  min-width: 0;
-  white-space: normal;
-  overflow-wrap: anywhere;
+
+@utility grid-cols-halves {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
 }
