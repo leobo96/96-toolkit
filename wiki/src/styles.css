@@ -4,3 +4,9 @@
 
 /* Desktop layout: sidebar, content and the on-this-page rail side by side. */
 @custom-variant wide (@media (min-width: 1025px));
+/* Layout widths and heights of the wiki shell. */
+@theme {
+  --size-sidebar-width: calc(var(--spacing-64) * 4);
+  --size-toc-width: calc(var(--spacing-64) * 3);
+  --size-header-height: var(--spacing-56);
+}

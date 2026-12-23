@@ -29,7 +29,7 @@ export function HomeWidget({ lang, data, pluginByName }: { lang: Lang; data: any
         <InstallCommand command={`${MARKETPLACE_COMMAND} && ${installCommand('qa')}`} />
         {lang === 'it' ? <FallbackNote text={s.fallback} /> : null}
       </header>
-      <section aria-labelledby="start-here" className="flex flex-col gap-16 scroll-mt-[var(--spacing-72)]">
+      <section aria-labelledby="start-here" className="flex flex-col gap-16 scroll-mt-72">
         <Typography preset="small" as="h2" id="start-here">{s.homeStartHere}</Typography>
         <div className="grid grid-cols-thirds gap-16">
           <RevealList>
@@ -47,7 +47,7 @@ export function HomeWidget({ lang, data, pluginByName }: { lang: Lang; data: any
         </RevealList>
         </div>
         </section>
-        <section id="jobs" aria-labelledby="jobs-title" className="flex max-w-measure flex-col gap-16 scroll-mt-[var(--spacing-72)]">
+        <section id="jobs" aria-labelledby="jobs-title" className="flex max-w-measure flex-col gap-16 scroll-mt-72">
         <Typography preset="small" as="h2" id="jobs-title">{s.browseByJob}</Typography>
         <div className="flex flex-col">
           <RevealList>
