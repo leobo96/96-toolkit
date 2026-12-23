@@ -95,3 +95,4 @@ product-research	init-product-context	initialize the PRODUCT.md context for this
 visual	domain-visual-init-design-context	initialize DESIGN.md for this app from the existing CSS tokens, with named rules and validated contrast pairings	critique this slide deck and tell me if it ships
 visual	create-web-page	build a new landing page for our invoicing tool with a scroll story about how an invoice gets paid	fix the failing unit test in the billing module
 visual	refresh-web-page	our pricing page looks dated, redesign it without losing the signup links or the form	add a column to the users table
+product-research	use-case-redesign-brief	the rebalance redesign is decided and the PRD approved, write the design brief for the designer	fix the failing unit test in the billing module

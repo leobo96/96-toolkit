@@ -1115,6 +1115,13 @@
       "path": "plugins/admin/commands/promote/SKILL.md"
     },
     {
+      "name": "redesign-brief",
+      "description": "Use when the redesign of an existing feature is decided and the designer needs the design brief - a presentation with the current UX audit, the constraints and, when given, the approved PRD. Not for deciding whether to build.",
+      "plugin": "admin",
+      "kind": "command",
+      "path": "plugins/admin/commands/redesign-brief/SKILL.md"
+    },
+    {
       "name": "refresh-web-page",
       "description": "Use when refreshing or redesigning an existing public web page or site - landing, marketing, pricing, docs, blog, portfolio. Not for a new page, app screens, or the leobo96 personal site, which has its own refresh rules.",
       "plugin": "admin",
@@ -1900,7 +1907,7 @@
     },
     {
       "name": "use-case-redesign-brief",
-      "description": "Use when the redesign of an existing feature is already decided and the UI designer needs the starting report - every user request, every UX friction and the constraints. Not for deciding whether to build.",
+      "description": "Use when the redesign of an existing feature is already decided and the UI designer needs the starting report - every user request, every UX friction, the constraints and, when a PRD is approved, what it requires. Not for deciding whether to build, and not for writing or changing the PRD.",
       "plugin": "product-research",
       "kind": "skill",
       "path": "plugins/product-research/skills/use-case-redesign-brief/SKILL.md"

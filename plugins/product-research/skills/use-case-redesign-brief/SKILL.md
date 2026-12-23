@@ -1,7 +1,7 @@
 ---
 name: use-case-redesign-brief
-description: Use when the redesign of an existing feature is already decided and the UI designer needs the starting report - every user request, every UX friction and the constraints. Not for deciding whether to build.
-argument-hint: "<the feature> [sources...]"
+description: Use when the redesign of an existing feature is already decided and the UI designer needs the starting report - every user request, every UX friction, the constraints and, when a PRD is approved, what it requires. Not for deciding whether to build, and not for writing or changing the PRD.
+argument-hint: "<the feature> [PRD link] [sources...]"
 user-invocable: false
 capabilities:
   inputs:
@@ -9,6 +9,10 @@ capabilities:
       type: string
       required: true
       description: The existing feature to redesign
+    - name: prd
+      type: string
+      required: false
+      description: Link or path of an approved PRD; scope and decisions come from it
     - name: sources
       type: string
       required: false
@@ -40,16 +44,22 @@ capabilities:
   eval:
     pass_criteria:
       - Every request has a traceability row with its friction, or why it has none, and its scope
-      - The brief states problems and constraints and proposes no design
+      - The brief states problems and constraints; its author proposes no design
+      - With a PRD, every requirement is traced and its screen list is on the main slides
       - The brief is published as a presentation artifact
     timeout: 3600
 ---
+
+Asked to do this task itself (not loaded only for its rules): run `../../workflows/use-case-redesign-brief.yml` (from this skill's folder) in `depends_on` order. These rules govern its steps and win on a conflict; a step naming this skill means these rules, so do not load it again.
 
 # use-case-redesign-brief: what the new design must solve and respect
 
 The reader is the UI designer and the report is where their work starts. It
 answers **what is wrong today and what the new design must satisfy**, not
 whether to build: that is a product discovery.
+
+An approved PRD does not replace the audit: the deck still starts from the
+screens as they are today.
 
 Written in the repo's `Copy language` (else the language of the request).
 
@@ -64,6 +74,22 @@ Written in the repo's `Copy language` (else the language of the request).
 | 5 | Brief | Deck per `references/brief-structure.md` | Lint and independent review passed |
 
 A constraint source you did not find or read is listed as "not checked".
+
+## With an approved PRD
+
+- Read the page, its saved decisions, notes and comments, and every source it
+  links: they can differ from the page text. The PRD is never edited.
+  Approval is what the person says; a page that still reads "draft" is
+  reported.
+- Scope and decisions come from it (phase 4). Ask only about gaps,
+  contradictions and states with no behaviour (empty, error, waiting, too
+  little data, one or many).
+- Trace every requirement per `references/traceability.md`. Never invent an
+  id, a release or a screen's rule.
+- The deck carries the PRD's screen list and, when a drawing exists, what to
+  reuse, change or add from it (`references/brief-structure.md`). Open the
+  drawing screen by screen, never judge it by its titles. It is a proposal,
+  never evidence of today's app.
 
 Reuse an earlier discovery report when one exists: take its decisions and
 evidence, and check that they are still true.
@@ -80,5 +106,6 @@ Build the deck through the `slide-deck` dependency and load the
 | Excuse | Reality |
 |---|---|
 | "A sketch would help the designer" | It anchors the design. State the problem and the constraint. |
+| "The PRD already says what to build" | It says nothing about where today's screens fail. Run the audit. |
 | "The discovery deck is enough" | It argues a decision. It has no screen-by-screen frictions and no traceability. |
 | "This request is the same as that one, drop it" | Merge it into the same friction and keep its row. |

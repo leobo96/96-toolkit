@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased: redesign brief from an approved PRD
+
+New command `/admin:redesign-brief`. `use-case-redesign-brief` takes an optional approved PRD: the audit stays, every requirement is traced, and the deck carries the PRD's screen list and the reuse/change/add table of its drawing.
+
 ## Unreleased: design references tools reach the entry shell
 
 - The entry shell now allows Mobbin's read tools from the claude.ai connector as well as a `claude mcp add mobbin` server, and Refero's website and section tools. Before, a connected claude.ai Mobbin exposed no search tool in a session.
