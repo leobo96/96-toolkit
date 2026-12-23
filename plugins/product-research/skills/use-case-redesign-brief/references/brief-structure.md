@@ -20,9 +20,8 @@ A brief is a report: take its order from the report structure of the
 
 Rules:
 
-- Show, don't tell: on the main slides the visual carries the point, with one
-  or two sentences beside it. A table or a card of text belongs in the
-  appendix.
+- How slides read, showing before telling included, is the `slide-design`
+  dependency's. This file only names what fills each part.
 - A serious friction that does not fit the five slides stays in the appendix.
 - A constraint says why it holds and whether it can be revisited.
 - Label expert findings on the slide, not only in the appendix.

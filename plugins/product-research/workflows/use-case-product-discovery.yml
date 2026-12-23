@@ -54,6 +54,7 @@ steps:
     depends_on:
       - frame
   - id: provisional_report
+    skill: slide-deck
     inputs:
       request: "{{ inputs.request }}"
       ledger: "{{ steps.explore.outputs.ledger }}"

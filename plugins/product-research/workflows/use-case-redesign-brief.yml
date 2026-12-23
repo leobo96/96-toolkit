@@ -42,6 +42,7 @@ steps:
     depends_on:
       - evidence
   - id: brief
+    skill: slide-deck
     inputs:
       feature: "{{ inputs.feature }}"
       prd: "{{ inputs.prd }}"
