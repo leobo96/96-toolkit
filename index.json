@@ -1059,6 +1059,13 @@
       "path": "plugins/admin/commands/create-tracker-issue/SKILL.md"
     },
     {
+      "name": "create-web-page",
+      "description": "Use when building a new landing, marketing, pricing, docs, blog or portfolio page from a brief, including one with immersive scroll. Not for changing a page that exists, app screens or decks.",
+      "plugin": "admin",
+      "kind": "command",
+      "path": "plugins/admin/commands/create-web-page/SKILL.md"
+    },
+    {
       "name": "curate-wiki",
       "description": "Use when asked to curate or refresh a repo's LLM wiki from its raw sources. Runs the use-case-curate-wiki workflow.",
       "plugin": "admin",
@@ -1120,6 +1127,13 @@
       "plugin": "admin",
       "kind": "command",
       "path": "plugins/admin/commands/promote/SKILL.md"
+    },
+    {
+      "name": "refresh-web-page",
+      "description": "Use when refreshing or redesigning an existing public web page or site - landing, marketing, pricing, docs, blog, portfolio. Not for a new page, app screens, or the leobo96 personal site, which has its own refresh rules.",
+      "plugin": "admin",
+      "kind": "command",
+      "path": "plugins/admin/commands/refresh-web-page/SKILL.md"
     },
     {
       "name": "retarget-branch",
@@ -1872,7 +1886,7 @@
     },
     {
       "name": "refresh-site-ui",
-      "description": "Use when refreshing the site UI per DESIGN.md tokens.",
+      "description": "Use when refreshing the UI of the leobo96.github.io personal site per DESIGN.md tokens.",
       "plugin": "product-research",
       "kind": "skill",
       "path": "plugins/product-research/skills/refresh-site-ui/SKILL.md"
@@ -2305,6 +2319,13 @@
       "path": "plugins/visual/skills/color-rules/SKILL.md"
     },
     {
+      "name": "create-web-page",
+      "description": "Use when building a new landing, marketing, pricing, docs, blog or portfolio page from a brief, including one with immersive scroll. Not for changing a page that exists, app screens or decks.",
+      "plugin": "visual",
+      "kind": "skill",
+      "path": "plugins/visual/skills/create-web-page/SKILL.md"
+    },
+    {
       "name": "designing-diagrams",
       "description": "Use when creating charts and diagrams (architecture flows, flowcharts, sequence diagrams, state machines, data models, timelines, bar/line/pie/scatter charts) as self-contained HTML/SVG artifacts with an editorial design system.",
       "plugin": "visual",
@@ -2338,6 +2359,13 @@
       "plugin": "visual",
       "kind": "skill",
       "path": "plugins/visual/skills/model-designing/SKILL.md"
+    },
+    {
+      "name": "refresh-web-page",
+      "description": "Use when refreshing or redesigning an existing public web page or site - landing, marketing, pricing, docs, blog, portfolio. Not for a new page, app screens, or the leobo96 personal site, which has its own refresh rules.",
+      "plugin": "visual",
+      "kind": "skill",
+      "path": "plugins/visual/skills/refresh-web-page/SKILL.md"
     },
     {
       "name": "reviewing-critique-visual",

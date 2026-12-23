@@ -64,7 +64,7 @@
     {
       "name": "visual",
       "source": "./plugins/visual",
-      "description": "Visual design foundations shared by every surface, as a library: visual foundations (hierarchy, spacing, surfaces, icons), color rules (OKLCH, contrast, dark mode) and typography rules (type scale, leading, fonts). Web design rules for landing, pricing, docs, blog and portfolio and slide design rules for decks and presentations build on these foundations, judged by the parallel visual reviewer, the shared visual critique base every surface consumes; product review adds its Operate lens on top; DESIGN.md init records a project's visual identity from its real code.",
+      "description": "Visual design foundations shared by every surface, as a library: visual foundations (hierarchy, spacing, surfaces, icons), color rules (OKLCH, contrast, dark mode) and typography rules (type scale, leading, fonts). Web design rules for landing, pricing, docs, blog and portfolio (including immersive scroll), workflows that create or refresh a web page, and slide design rules for decks and presentations build on these foundations, judged by the parallel visual reviewer, the shared visual critique base every surface consumes; product review adds its Operate lens on top; DESIGN.md init records a project's visual identity from its real code.",
       "version": "1.0.0",
       "displayName": "96 Visual"
     },

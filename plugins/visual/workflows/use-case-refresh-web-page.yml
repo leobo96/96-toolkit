@@ -1,0 +1,44 @@
+name: use-case-refresh-web-page
+kind: workflow
+description: "Refresh or redesign an existing web page without losing content or wiring."
+inputs:
+  - name: argument
+    type: string
+    description: "The argument given to the command"
+outputs:
+  - name: report
+    type: string
+depends_on:
+  - skill: refresh-web-page
+    reason: "Holds the rules for every step"
+  - skill: web-design-rules
+    reason: "Holds the design rules and gates"
+steps:
+  - id: ground
+    description: "Read product context and pass the DESIGN.md gate; record a missing file from code."
+    depends_on: []
+  - id: baseline
+    description: "Screenshots at three widths and a record of wiring and metadata."
+    depends_on: [ground]
+  - id: diagnose
+    description: "Fresh-context review and three answers test; list keep and fix."
+    depends_on: [baseline]
+  - id: choose-depth
+    description: "Ask: polish, restyle or redesign."
+    depends_on: [diagnose]
+  - id: plan
+    description: "What changes and what stays, per section; go-ahead."
+    depends_on: [choose-depth]
+  - id: change
+    description: "Apply through the coder, static first, motion last."
+    depends_on: [plan]
+  - id: compare
+    description: "Check the baseline record, before and after images, gates."
+    depends_on: [change]
+  - id: review
+    description: "Independent visual review, fix, re-render, compare again and report."
+    depends_on: [compare]
+timeout: 3600
+retries: 1
+on_failure: escalate_to_user
+idempotency_key: "{{ workflow_id }}:refresh-web-page"

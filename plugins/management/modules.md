@@ -13,6 +13,7 @@ Every command a person can type. Each loads the owning skill in another plugin a
 - command `audit-prompts`
 - command `backport`
 - command `create-tracker-issue`
+- command `create-web-page`
 - command `curate-wiki`
 - command `extract-components`
 - command `find-enforcement-opportunities`
@@ -22,6 +23,7 @@ Every command a person can type. Each loads the owning skill in another plugin a
 - command `plan`
 - command `plan-my-cycle`
 - command `promote`
+- command `refresh-web-page`
 - command `retarget-branch`
 - command `ship`
 - command `triage-dependabot`
@@ -308,6 +310,8 @@ Visual design shared by every surface, as a library: visual foundations (hierarc
 - skill `visual-design-reviewer-agent-soul`
 - skill `init-design`
 - skill `web-design-rules`
+- skill `create-web-page`
+- skill `refresh-web-page`
 
 Depends on: none
 
