@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased: design references tools reach the entry shell
+
+- The entry shell now allows Mobbin's read tools from the claude.ai connector as well as a `claude mcp add mobbin` server, and Refero's website and section tools. Before, a connected claude.ai Mobbin exposed no search tool in a session.
+
 ## Unreleased: no design before references
 
 - Every design skill and web-page workflow (slides, website, prototype, canvas, UI) now passes one gate, in `design-repository-port`: search Mobbin **and** Refero and record the references before designing. Reviewers treat a missing record on new design as P0. `design-repository` is now a required alias, and the entry shell does the searching.
