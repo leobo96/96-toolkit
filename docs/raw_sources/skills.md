@@ -54,7 +54,6 @@ Agents (preloaded skills per agent are in each plugin's `agents/` folder): `mana
 | `git-worktrees-using` | dev-ex | domain | DevEx |
 | `verification-before-completing` | dev-ex | domain | DevEx |
 | `skills-writing` | dev-ex | domain | DevEx |
-| `library-skills-adopting` | dev-ex | domain | DevEx |
 | `scaffold-exercises` | dev-ex | domain | DevEx |
 | `teaching` | dev-ex | domain | DevEx |
 | `questionnaire-sending` | dev-ex | domain | DevEx |
@@ -221,21 +220,20 @@ Every command is verb-first, lives in the `admin` plugin and runs the workflow o
 |---|---|
 | `/admin:add-rule` | `use-case-add-rule` |
 | `/admin:add-skills` | `use-case-add-skills` |
-| `/admin:adopt-skills-library` | `use-case-adopt-skills-library` |
 | `/admin:audit-prompts` | `use-case-audit-prompts` |
 | `/admin:find-enforcement-opportunities` | `use-case-find-enforcement-opportunities` |
 | `/admin:curate-wiki` | `use-case-curate-wiki` |
 | `/admin:extract-components` | `use-case-extract-components` |
 | `/admin:create-tracker-issue` | `use-case-create-tracker-issue` |
 | `/admin:init-product` | `use-case-init-product` |
-| `/admin:plan` | `use-case-plan` |
+| `/admin:write-plan` | `use-case-write-plan` |
 | `/admin:plan-my-cycle` | `use-case-plan-my-cycle` |
 | `/admin:backport` | `use-case-backport` |
 | `/admin:hotfix` | `use-case-hotfix` |
 | `/admin:promote` | `use-case-promote` |
 | `/admin:retarget-branch` | `use-case-retarget-branch` |
 | `/admin:ship` | `use-case-ship` |
-| `/admin:ask-questions` | `use-case-ask-questions` |
+| `/admin:auq` | `use-case-auq` |
 | `/admin:whats-next` | `use-case-whats-next` |
 | `/admin:triage-dependabot` | `use-case-triage-dependabot` |
 | `/admin:triage-inbox` | `use-case-triage-inbox` |

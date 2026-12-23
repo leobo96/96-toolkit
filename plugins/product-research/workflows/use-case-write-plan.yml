@@ -1,4 +1,4 @@
-name: use-case-plan
+name: use-case-write-plan
 kind: workflow
 description: "Plan before implementation. Dispatches by task size: small → one-line plan, medium → 5-bullet plan with go-ahead, large → spec first then parallel plans with go-ahead."
 inputs:
@@ -27,4 +27,4 @@ steps:
 timeout: 600
 retries: 1
 on_failure: escalate_to_user
-idempotency_key: "{{ workflow_id }}:plan"
+idempotency_key: "{{ workflow_id }}:write-plan"

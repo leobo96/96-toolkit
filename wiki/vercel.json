@@ -363,11 +363,6 @@
       "permanent": true
     },
     {
-      "source": "/skills/library-skills-adopting",
-      "destination": "/en/plugins/dev-ex/skills/library-skills-adopting/",
-      "permanent": true
-    },
-    {
       "source": "/skills/linear-tracker",
       "destination": "/en/plugins/integrations/skills/linear-tracker/",
       "permanent": true

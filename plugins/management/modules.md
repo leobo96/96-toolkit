@@ -8,8 +8,7 @@ Every command a person can type. Each loads the owning skill in another plugin a
 
 - command `add-rule`
 - command `add-skills`
-- command `adopt-skills-library`
-- command `ask-questions`
+- command `auq`
 - command `audit-prompts`
 - command `backport`
 - command `create-tracker-issue`
@@ -19,7 +18,7 @@ Every command a person can type. Each loads the owning skill in another plugin a
 - command `hotfix`
 - command `init-design`
 - command `init-product`
-- command `plan`
+- command `write-plan`
 - command `plan-my-cycle`
 - command `promote`
 - command `retarget-branch`
