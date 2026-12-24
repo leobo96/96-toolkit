@@ -1,4 +1,5 @@
 import { existsSync, readFileSync } from 'node:fs'
+import { setDefaultAutoSelectFamilyAttemptTimeout } from 'node:net'
 import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { defineConfig } from 'vite'
@@ -6,6 +7,11 @@ import { tanstackStart } from '@tanstack/react-start/plugin/vite'
 import viteReact from '@vitejs/plugin-react'
 import tailwindcss from '@tailwindcss/vite'
 import { index, rootRoute, route } from '@tanstack/virtual-file-routes'
+
+// The prerenderer fetches every page from a local server it starts itself. On
+// a loaded machine a connect can take longer than Node's 250 ms per address,
+// and the whole build fails with `fetch failed` (ETIMEDOUT).
+setDefaultAutoSelectFamilyAttemptTimeout(5000)
 
 // BASE_PATH is set by CI for a GitHub Pages project site (/<repo>/);
 // default '/' (custom domain / Vercel). Explicit prerender pages are
