@@ -80,9 +80,9 @@ export const Route = createRootRoute({
           'A dev toolkit of AI plugins by Leonardo Bonaventura. Install what you need.',
       },
       { property: 'og:type', content: 'website' },
-      { property: 'og:url', content: 'https://leobo96.github.io/96-toolkit/' },
+      { property: 'og:url', content: 'https://96-toolkit.vercel.app/' },
       // Absolute URL: scrapers ignore relative og:image.
-      { property: 'og:image', content: 'https://leobo96.github.io/96-toolkit/logo.svg' },
+      { property: 'og:image', content: 'https://96-toolkit.vercel.app/logo.svg' },
       { name: 'theme-color', content: '#EDE6DA' },
       { name: 'color-scheme', content: 'light dark' },
       { name: 'twitter:card', content: 'summary' },
