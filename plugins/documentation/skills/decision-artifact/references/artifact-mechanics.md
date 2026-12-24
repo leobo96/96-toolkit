@@ -31,3 +31,20 @@ Hosted: `db_list` with the artifact slug and collection `answers` (and `notes`);
 - Check each tab and both themes in the browser (screenshot) before saying the page works; a syntax check alone misses this.
 - Another session may republish the same sheet while you work (a `409` with `live` on `publish_files`). Never resend your file: read the live page, redo only your change with `edit_version` on the live `base_version`, and tell the user the other version was kept. A local build file is stale after any publish by someone else: rebuild from the live page, not from your template.
 - Test the local path for real before reporting it: serve a copy from a temp folder, save a note and an answer in the browser, reload, read the JSON files, then kill the server by PID and delete the test folder.
+
+## Template data
+`plan-decisions-template.html` reads the `<script id="data">` block, or `data.json` when the block is empty.
+
+```json
+{ "title": "", "eyebrow": "", "subtitle": "", "meta": "", "tldr": [""], "issueBase": "https://tracker/issue/",
+  "versions": [["1", "24 dicembre 2026", "what changed"]],
+  "cards": [{ "id": "D1", "title": "", "context": "", "options": [{ "label": "", "why": "" }], "rec": 0, "evidence": "", "issues": [""], "owner": "", "area": "", "groups": ["g1"] }],
+  "items": [{ "id": "KEY-1", "title": "", "url": "", "group": "g1", "tags": [""], "priority": 1, "description": "", "meta": "", "blockedBy": [""] }],
+  "groups": [{ "id": "g1", "label": "Group one", "plan": [{ "title": "Decidi", "decide": true }, { "title": "Costruisci", "icon": "🔨", "hint": "", "ids": ["KEY-1"] }] }],
+  "plan": [] }
+```
+
+- `groups` adds a selector that filters every tab; without it `plan` is the whole page's plan.
+- `items` adds the «Specifiche» tab. Without it the tab is hidden.
+- The step with `decide: true` lists the open cards and holds their issues back from the later steps.
+- The page also writes `notes/<item id>` and `plans/<group or "piano">`, each `{text, at}`.

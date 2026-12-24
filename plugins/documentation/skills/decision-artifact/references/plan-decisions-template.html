@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Piano e decisioni</title>
+<meta name="claude:search" content="Piano e foglio decisioni: una scheda per decisione con opzioni, consiglio e nota. Le risposte restano salvate nella pagina.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist+Mono&family=Inter:wght@400;500;600&display=swap">
+<style>
+/* PALETTE: the only part that changes per repo. Take the values from its DESIGN.md (light, then the two dark blocks); keep the names. */
+:root{--ground:oklch(.98 .002 260);--paper:#fff;--line:rgb(44 46 50/.1);--line-strong:rgb(44 46 50/.17);--field:rgb(44 46 50/.2);--ink:oklch(.215 .035 263);--ink2:oklch(.366 .035 263);--ink3:#495464;--blue:oklch(.469 .191 262.15);--blue-h:oklch(.41 .17 263);--fill:oklch(.469 .191 262.15);--tint:oklch(.972 .013 263);--info:oklch(.978 .01 263);--ok:#016f37;--ok-bg:#def4e3;--warn:#974c00;--warn-bg:#ffebdf;--err:#b72826}
+@media (prefers-color-scheme:dark){:root{--ground:oklch(.17 .032 263);--paper:oklch(.212 .03 263);--line:rgb(255 255 255/.1);--line-strong:rgb(255 255 255/.18);--field:rgb(255 255 255/.22);--ink:oklch(.965 .006 263);--ink2:oklch(.86 .012 263);--ink3:oklch(.76 .018 263);--blue:oklch(.68 .15 258);--blue-h:oklch(.74 .13 263);--fill:#0373e2;--tint:oklch(.254 .028 263);--info:oklch(.254 .028 263);--ok:#7ee2a8;--ok-bg:rgb(1 111 55/.3);--warn:#ffbd8a;--warn-bg:rgb(151 76 0/.32);--err:#ff8a87}}
+:root[data-theme="dark"]{--ground:oklch(.17 .032 263);--paper:oklch(.212 .03 263);--line:rgb(255 255 255/.1);--line-strong:rgb(255 255 255/.18);--field:rgb(255 255 255/.22);--ink:oklch(.965 .006 263);--ink2:oklch(.86 .012 263);--ink3:oklch(.76 .018 263);--blue:oklch(.68 .15 258);--blue-h:oklch(.74 .13 263);--fill:#0373e2;--tint:oklch(.254 .028 263);--info:oklch(.254 .028 263);--ok:#7ee2a8;--ok-bg:rgb(1 111 55/.3);--warn:#ffbd8a;--warn-bg:rgb(151 76 0/.32);--err:#ff8a87}
+[hidden]{display:none!important}
+*{box-sizing:border-box}
+body{margin:0;background:var(--ground);color:var(--ink2);font:400 14px/20px Inter,system-ui,sans-serif;font-feature-settings:"cv01","cv02","cv03","cv04","cv09","ss03"}
+main,.bar>div,header.top{max-width:768px;margin:0 auto;padding:0 16px}
+header.top{padding-top:32px;padding-bottom:16px}
+.eyebrow{font-size:12px;line-height:16px;text-transform:uppercase;color:var(--ink3)}
+h1{font-size:32px;line-height:36px;font-weight:600;letter-spacing:-.025em;color:var(--ink);margin:8px 0}
+h2{font-size:24px;line-height:28px;font-weight:600;letter-spacing:-.025em;color:var(--ink);margin:48px 0 16px}
+h3{font-size:16px;line-height:24px;font-weight:600;color:var(--ink);margin:0}
+p{margin:8px 0}
+.lead{font-size:16px;line-height:24px}
+a{color:var(--blue)}
+.mono{font:400 13px/18px "Geist Mono",ui-monospace,monospace}
+.bar{position:sticky;top:0;background:var(--ground);border-bottom:1px solid var(--line);z-index:2}
+.bar>div{display:flex;gap:24px;overflow-x:auto}
+.bar a{padding:12px 0 10px;border-bottom:2px solid transparent;color:var(--ink3);text-decoration:none;font-weight:500;white-space:nowrap}
+.bar a[aria-selected=true]{color:var(--blue-h);border-color:var(--blue-h)}
+main{padding-bottom:96px}
+.tag{display:inline-block;padding:0 6px;border-radius:6px;font-size:12px;line-height:18px;font-weight:500;background:var(--tint);color:var(--blue-h)}
+.tag.ok{background:var(--ok-bg);color:var(--ok)}.tag.warn{background:var(--warn-bg);color:var(--warn)}
+.callout{background:var(--info);border-radius:12px;padding:16px;margin-top:24px}
+.dec{scroll-margin-top:56px}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:16px;margin-top:16px}
+.scroll{overflow-x:auto;padding:0}
+table{width:100%;border-collapse:collapse}
+th{font-size:12px;font-weight:500;color:var(--ink3);text-align:left;padding:8px 16px;border-bottom:1px solid var(--line-strong)}
+td{padding:10px 16px;border-bottom:1px solid var(--line);vertical-align:top}
+tr:last-child td{border-bottom:0}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
+details{margin-top:8px}summary{cursor:pointer;font-weight:500;color:var(--ink);padding:8px 0}
+.filters{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:16px}
+select,textarea{font:inherit;color:var(--ink);background:var(--paper);border:1px solid var(--field);border-radius:8px;padding:8px 10px;max-width:100%}
+textarea{width:100%;min-height:56px;resize:vertical}
+button{font:500 14px/20px Inter,system-ui,sans-serif;border-radius:8px;padding:7px 14px;cursor:pointer;border:1px solid var(--field);background:var(--paper);color:var(--ink)}
+button.primary{background:var(--fill);border-color:var(--fill);color:#fff}
+button[aria-pressed=true]{background:var(--tint);border-color:var(--blue);color:var(--blue-h)}
+.dec header{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.dec h3{margin:8px 0}
+fieldset{border:0;padding:0;margin:12px 0}
+label.opt{display:flex;gap:10px;padding:8px 0;cursor:pointer;border-top:1px solid var(--line)}
+label.opt input{margin:3px 0 0;accent-color:var(--blue)}
+label.opt b{color:var(--ink);font-weight:500}
+.cap{font-size:12px;line-height:16px;color:var(--ink3)}
+.actions{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:8px}
+.err{color:var(--err)}
+.ids{display:flex;flex-wrap:wrap;gap:4px 10px}
+.step li{margin:4px 0}.step ul{margin:8px 0;padding-left:18px}
+pre{white-space:pre-wrap;word-break:break-word;font:inherit}
+.item summary{display:flex;gap:8px;flex-wrap:wrap;align-items:baseline;font-weight:400}.item summary .ti{flex:1;min-width:220px}
+.groupbar{margin-top:16px}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="eyebrow" id="eyebrow"></div>
+  <h1 id="title"></h1>
+  <p class="lead" id="subtitle"></p>
+  <p class="cap" id="meta"></p>
+  <div class="groupbar" id="groupbar" hidden><select id="group" aria-label="Gruppo"></select></div>
+</header>
+<nav class="bar" aria-label="Sezioni"><div>
+  <a href="#piano" data-tab="piano">Piano</a>
+  <a href="#specifiche" data-tab="specifiche">Specifiche</a>
+  <a href="#decisioni" data-tab="decisioni">Decisioni <span class="tag warn" id="badge"></span></a>
+  <a href="#note" data-tab="note">Note</a>
+  <a href="#versioni" data-tab="versioni">Versioni</a>
+</div></nav>
+<main>
+  <p class="cap" role="status" id="dbstatus">Carico le risposte salvate…</p>
+  <section id="tab-piano"></section>
+  <section id="tab-specifiche" hidden></section>
+  <section id="tab-decisioni" hidden>
+    <div class="filters">
+      <button type="button" id="sub-open" aria-pressed="true">Da decidere (<span id="n-open">0</span>)</button>
+      <button type="button" id="sub-done" aria-pressed="false">Decise (<span id="n-done">0</span>)</button>
+      <select id="who" aria-label="Filtra per chi decide"></select>
+      <button type="button" id="copy">Copia risposte</button>
+    </div>
+    <textarea id="copyout" hidden readonly rows="8" aria-label="Risposte da copiare"></textarea>
+    <p id="empty" class="card" hidden></p>
+    <div id="cards"></div>
+  </section>
+  <section id="tab-note" hidden>
+    <h2><span aria-hidden="true">📝 </span>Nota generale</h2>
+    <p>Per quello che non sta in nessuna scheda: priorità, cose da ripescare, correzioni.</p>
+    <textarea id="general" rows="8" aria-label="Nota generale"></textarea>
+    <div class="actions"><button type="button" class="primary" id="savenote">Salva nota</button><span class="cap" id="notesaved"></span><span class="err" role="alert" id="noteerr"></span></div>
+  </section>
+  <section id="tab-versioni" hidden></section>
+</main>
+<!-- DATA: inline JSON here, or leave empty and ship data.json beside the page. -->
+<script id="data" type="application/json"></script>
+<script>
+(async () => {
+const $ = id => document.getElementById(id);
+const inline = $('data').textContent.trim();
+const D = inline ? JSON.parse(inline) : await (await fetch('data.json')).json();
+function el(tag, attrs, ...kids){
+  const e = document.createElement(tag);
+  for (const [k,v] of Object.entries(attrs||{})) { if (k === 'text') e.textContent = v; else if (v !== false && v != null) e.setAttribute(k, v); }
+  for (const k of kids.flat()) if (k != null) e.append(k);
+  return e;
+}
+const cards = D.cards || [], items = D.items || [], groups = D.groups || [];
+const byId = Object.fromEntries(items.map(i => [i.id, i]));
+const link = id => el('a',{href:byId[id]?.url || (D.issueBase||'')+id, class:'mono', title:byId[id]?.title||id, target:'_blank', rel:'noopener', text:id});
+const ids = list => el('span',{class:'ids'}, list.map(link));
+const H = (mark,text) => el('h2',{}, el('span',{'aria-hidden':'true',text:mark+' '}), text);
+const fmt = at => at ? new Date(at).toLocaleString('it-IT',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'}) : '';
+const slug = s => s.normalize('NFD').replace(/[^a-zA-Z0-9]+/g,'-');
+
+const answers = {}, notes = {}, plans = {};
+let sub = 'open', ready = false, db = null, nodes = {}, tab = 'piano';
+const decided = id => !!(answers[id] && answers[id].choice && answers[id].reopened !== true);
+const group = () => groups.length ? $('group').value : null;
+const inGroup = c => !group() || (c.groups||[]).includes(group());
+const groupItems = () => items.filter(i => !group() || i.group === group());
+
+document.title = D.title || document.title;
+$('title').textContent = D.title || ''; $('eyebrow').textContent = D.eyebrow || '';
+$('subtitle').textContent = D.subtitle || ''; $('meta').textContent = D.meta || '';
+if (groups.length){
+  $('groupbar').hidden = false;
+  for (const g of groups) $('group').append(el('option',{value:g.id, text:g.label||g.id}));
+}
+if (!items.length) document.querySelector('[data-tab="specifiche"]').hidden = true;
+
+/* One textarea that saves itself, used for plan and item notes. */
+function savingNote(store, col, id, label){
+  const t = el('textarea',{'aria-label':label, placeholder:label});
+  t.value = store[id]?.text || ''; t.disabled = !db || !ready;
+  const state = el('span',{class:'cap'});
+  t.addEventListener('change', async () => {
+    const doc = {text:t.value, at:new Date().toISOString()};
+    try { await db.doc(col+'/'+id).set(doc); store[id] = doc; state.textContent = 'Salvata'; }
+    catch(e){ state.textContent = 'Non salvata: riprova.'; }
+  });
+  return el('div',{}, t, state);
+}
+
+/* Piano */
+function renderPlan(){
+  const p = $('tab-piano'); p.textContent = '';
+  if (D.tldr?.length) p.append(el('div',{class:'callout lead'}, D.tldr.map(t=>el('p',{text:t}))));
+  const g = groups.find(x=>x.id===group());
+  const steps = g?.plan || D.plan || [];
+  const key = slug(group() || 'piano');
+  p.append(H('🗒️','Note sul piano'), savingNote(plans,'plans',key,'Ordine, perimetro, chi fa cosa'));
+  const openCards = cards.filter(c=>inGroup(c) && !decided(c.id));
+  const waiting = new Set(steps.some(s=>s.decide) ? openCards.flatMap(c=>c.issues||[]) : []);
+  for (const s of steps){
+    const list = s.decide ? groupItems().filter(i=>waiting.has(i.id)).map(i=>i.id) : (s.ids||[]).filter(id=>!waiting.has(id));
+    const art = el('article',{class:'card step'},
+      el('h3',{}, el('span',{'aria-hidden':'true',text:(s.icon||'▫️')+' '}), s.title+' ('+(s.decide?openCards.length+' schede, '+list.length+' issue':list.length)+')'),
+      s.hint?el('p',{class:'cap',text:s.hint}):null);
+    if (s.decide) art.append(el('ul',{}, openCards.map(c=>el('li',{}, el('a',{href:'#dec-'+c.id,class:'mono',text:c.id}), ' '+c.title))));
+    const rows = el('ul',{}, list.map(id=>el('li',{}, link(id), ' '+(byId[id]?.title||''), byId[id]?.blockedBy?.length?el('span',{class:'cap',text:' dopo '+byId[id].blockedBy.join(', ')}):null)));
+    art.append(el('details',{open:list.length<=15?'':null}, el('summary',{text:'Elenco'}), rows));
+    p.append(art);
+  }
+}
+
+/* Specifiche */
+function renderSpecs(){
+  const p = $('tab-specifiche'); p.textContent = '';
+  for (const i of [...groupItems()].sort((a,b)=>(a.priority||9)-(b.priority||9))){
+    const d = el('details',{class:'card item'}, el('summary',{}, el('span',{class:'mono',text:i.id}), el('span',{class:'ti',text:i.title}), (i.tags||[]).map(t=>el('span',{class:'tag',text:t}))));
+    d.addEventListener('toggle', () => {
+      if (!d.open || d.dataset.built) return; d.dataset.built = 1;
+      d.append(el('p',{class:'cap'}, link(i.id), i.meta?' · '+i.meta:''), el('pre',{text:i.description||'Nessuna descrizione.'}), savingNote(notes,'notes',i.id,'Dettagli di specifica per '+i.id));
+    });
+    p.append(d);
+  }
+}
+
+/* Decisioni: cards are built once per group, then only updated. */
+function buildCards(){
+  $('cards').textContent = ''; nodes = {};
+  for (const c of cards.filter(inGroup)){
+    const pill = el('span',{class:'tag warn',text:'Da decidere'});
+    const radios = c.options.map((o,i)=>el('input',{type:'radio',name:c.id,value:'abcd'[i],checked:i===c.rec?'':null}));
+    const note = el('textarea',{'aria-label':'Nota per '+c.id,placeholder:'Nota (facoltativa)'});
+    const save = el('button',{type:'button',class:'primary',text:'Salva decisione'});
+    const reopen = el('button',{type:'button',text:'Riapri'}); reopen.hidden = true;
+    const saved = el('span',{class:'cap'}), err = el('span',{class:'err',role:'alert'});
+    const form = el('fieldset',{}, el('legend',{class:'cap',text:'Scegli'}),
+      c.options.map((o,i)=>el('label',{class:'opt'}, radios[i], el('span',{}, el('b',{text:o.label}), ' ', i===c.rec?el('span',{class:'tag',text:'consigliata'}):null, el('br'), el('span',{class:'cap',text:o.why})))));
+    const art = el('article',{class:'card dec',id:'dec-'+c.id},
+      el('header',{}, el('span',{class:'mono',text:c.id}), pill, c.area?el('span',{class:'cap',text:c.area}):null, c.owner?el('span',{class:'tag',text:'decide: '+c.owner}):null),
+      el('h3',{text:c.title}), el('p',{text:c.context}),
+      c.issues?.length?el('p',{}, el('span',{class:'cap',text:'Sblocca: '}), ids(c.issues)):null,
+      form, note,
+      el('div',{class:'actions'}, save, reopen, saved, err),
+      c.evidence?el('details',{}, el('summary',{class:'cap',text:'Dove ho guardato'}), el('p',{class:'cap',text:c.evidence})):null);
+    const n = nodes[c.id] = {c,art,pill,radios,note,save,reopen,saved,err,dirty:false};
+    form.addEventListener('change',()=>n.dirty=true);
+    note.addEventListener('input',()=>n.dirty=true);
+    save.addEventListener('click',()=>write(n,{choice:radios.find(r=>r.checked)?.value,note:note.value,at:new Date().toISOString()}));
+    reopen.addEventListener('click',()=>write(n,{...answers[c.id],reopened:true,at:new Date().toISOString()}));
+    $('cards').append(art);
+  }
+  const owners = [...new Set(cards.filter(inGroup).map(c=>c.owner).filter(Boolean))];
+  $('who').textContent = '';
+  $('who').append(el('option',{value:'',text:'Chiunque decida'}), ...owners.map(w=>el('option',{value:w,text:w})));
+}
+async function write(n, doc){
+  n.err.textContent = '';
+  if (!db || !ready){ n.err.textContent = 'Database non disponibile: non salvata. Usa «Copia risposte».'; return; }
+  if (!doc.choice){ n.err.textContent = 'Scegli un’opzione.'; return; }
+  n.saved.textContent = 'salvo…';
+  try { await db.doc('answers/'+n.c.id).set(doc); answers[n.c.id] = doc; n.dirty = false; update(); renderPlan(); }
+  catch(e){ n.saved.textContent = ''; n.err.textContent = 'Non salvata: riprova.'; }
+}
+function update(){
+  let open = 0, done = 0, shown = 0;
+  for (const n of Object.values(nodes)){
+    const a = answers[n.c.id], isDone = decided(n.c.id);
+    isDone ? done++ : open++;
+    n.pill.textContent = isDone ? 'Decisa' : 'Da decidere';
+    n.pill.className = 'tag ' + (isDone ? 'ok' : 'warn');
+    n.reopen.hidden = !isDone;
+    n.saved.textContent = a ? (isDone ? 'Decisa il '+fmt(a.at) : 'Riaperta il '+fmt(a.at)) : '';
+    if (a && !n.dirty && document.activeElement !== n.note){
+      n.note.value = a.note || '';
+      for (const r of n.radios) r.checked = r.value === a.choice;
+    }
+    const vis = (sub === 'done') === isDone && (!$('who').value || n.c.owner === $('who').value);
+    n.art.hidden = !vis; if (vis) shown++;
+  }
+  $('n-open').textContent = open; $('n-done').textContent = done; $('badge').textContent = open;
+  $('empty').hidden = shown > 0;
+  $('empty').textContent = sub === 'done' ? 'Nessuna decisione salvata qui.' : 'Niente da decidere qui.';
+}
+function setSub(v){ sub = v; $('sub-open').setAttribute('aria-pressed',v==='open'); $('sub-done').setAttribute('aria-pressed',v==='done'); update(); }
+function renderAll(){ buildCards(); update(); renderPlan(); renderSpecs(); }
+
+$('sub-open').addEventListener('click',()=>setSub('open'));
+$('sub-done').addEventListener('click',()=>setSub('done'));
+$('who').addEventListener('change',update);
+$('group').addEventListener('change',()=>{ try{ localStorage.setItem('group',$('group').value); }catch(e){} renderAll(); });
+$('copy').addEventListener('click', async ()=>{
+  const lines = cards.filter(c=>decided(c.id)).map(c=>{ const a=answers[c.id]; return c.id+' ['+(c.issues||[]).join(', ')+'] '+a.choice+') '+(c.options['abcd'.indexOf(a.choice)]||{}).label+(a.note?' — nota: '+a.note:''); });
+  if ($('general').value.trim()) lines.push('Nota generale: '+$('general').value.trim());
+  const text = lines.join('\n') || 'Nessuna risposta salvata.';
+  try { await navigator.clipboard.writeText(text); $('dbstatus').textContent = 'Risposte copiate.'; }
+  catch(e){ $('copyout').hidden = false; $('copyout').value = text; $('copyout').select(); }
+});
+
+/* Versioni */
+$('tab-versioni').append(H('🕘','Versioni'), el('div',{class:'card scroll'}, el('table',{},
+  el('thead',{}, el('tr',{}, ['Versione','Data','Modifiche'].map(t=>el('th',{text:t})))),
+  el('tbody',{}, (D.versions||[]).map(v=>el('tr',{}, el('td',{class:'mono',text:v[0]}), el('td',{text:v[1]}), el('td',{text:v[2]})))))));
+
+/* Note */
+let noteDirty = false;
+$('general').addEventListener('input',()=>noteDirty=true);
+$('savenote').addEventListener('click', async ()=>{
+  $('noteerr').textContent = '';
+  if (!db || !ready){ $('noteerr').textContent = 'Database non disponibile: non salvata.'; return; }
+  const at = new Date().toISOString();
+  try { await db.doc('notes/general').set({text:$('general').value, at}); noteDirty = false; $('notesaved').textContent = 'Salvata il '+fmt(at); }
+  catch(e){ $('noteerr').textContent = 'Non salvata: riprova.'; }
+});
+
+/* Tabs: Piano is first and default. */
+function route(){
+  const h = location.hash.slice(1);
+  let card = null;
+  if (h.startsWith('dec-')){
+    const c = cards.find(x=>x.id===h.slice(4));
+    if (c){ if (!inGroup(c)){ $('group').value = c.groups[0]; renderAll(); } card = nodes[c.id]; }
+  }
+  tab = card ? 'decisioni' : ['piano','specifiche','decisioni','note','versioni'].includes(h) ? h : 'piano';
+  for (const a of document.querySelectorAll('.bar a')){ const on = a.dataset.tab === tab; a.setAttribute('aria-selected',on); $('tab-'+a.dataset.tab).hidden = !on; }
+  if (card){ $('who').value = ''; setSub(decided(card.c.id) ? 'done' : 'open'); card.art.scrollIntoView(); }
+}
+try { const s = localStorage.getItem('group'); if (groups.some(g=>g.id===s)) $('group').value = s; } catch(e){}
+addEventListener('hashchange',route); renderAll(); route();
+
+window.claude?.hot?.snapshot(()=>({sub, group:group(), drafts:Object.fromEntries(Object.values(nodes).filter(n=>n.dirty).map(n=>[n.c.id,{note:n.note.value,choice:n.radios.find(r=>r.checked)?.value}])), general:noteDirty?$('general').value:null}));
+function restore(s){
+  if (!s) return;
+  if (s.group){ $('group').value = s.group; renderAll(); }
+  for (const [id,d] of Object.entries(s.drafts||{})){ const n = nodes[id]; if (!n) continue; n.note.value = d.note; for (const r of n.radios) r.checked = r.value === d.choice; n.dirty = true; }
+  if (s.general != null){ $('general').value = s.general; noteDirty = true; }
+  if (s.sub) setSub(s.sub);
+}
+window.claude?.hot?.ready ? window.claude.hot.ready(restore) : restore(window.claude?.hot?.data);
+
+/* Database */
+const slow = setTimeout(()=>{ if (!ready) $('dbstatus').textContent = 'Caricamento lento…'; }, 10000);
+db = window.claude?.use ? await window.claude.use('db') : null;
+if (!db){ clearTimeout(slow); $('dbstatus').textContent = 'Database non disponibile in questa vista: le risposte non si salvano.'; return; }
+const typing = () => document.activeElement?.tagName === 'TEXTAREA';
+const watch = (col, store) => db.collection(col).onSnapshot(s=>{
+  if (s.metadata?.fromCache && !s.docs.length) return;
+  for (const d of s.docs) store[d.id] = d.data();
+  if (col === 'answers'){ ready = true; clearTimeout(slow); $('dbstatus').textContent = 'Le risposte si salvano in questa pagina.'; update(); }
+  if (!typing()){ renderPlan(); renderSpecs(); }
+}, ()=>{ $('dbstatus').textContent = 'Errore nel leggere le risposte: ricarica la pagina.'; });
+watch('answers', answers); watch('notes', notes); watch('plans', plans);
+db.doc('notes/general').onSnapshot(s=>{
+  if (!s.exists || noteDirty || document.activeElement === $('general')) return;
+  const d = s.data(); $('general').value = d.text || ''; $('notesaved').textContent = 'Salvata il '+fmt(d.at);
+}, ()=>{});
+})();
+</script>
+</body>
+</html>
