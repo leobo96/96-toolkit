@@ -1,6 +1,5 @@
 /* The wiki's look is the shared Marginalia theme, unchanged. This file adds only
-   wiki sizes (the --size-* names below) and a few composed pieces as named
-   utilities. Everything else is theme utilities in the markup. */
+   a few composed pieces as named utilities. Everything else is theme utilities in the markup. */
 @import "@leobo96/design-system/theme.css";
 
 /* Tailwind skips node_modules: scan the library so the classes only its
@@ -12,45 +11,18 @@ button, a, input, [role="button"] {
   touch-action: manipulation;
 }
 
-/* Desktop layout: sidebar, content and the on-this-page rail side by side. */
-@custom-variant wide (@media (min-width: 1025px));
-
-@theme static {
-  --size-sidebar-width: calc(var(--spacing-64) * 4);
-  --size-toc-width: calc(var(--spacing-64) * 3);
-  --size-header-height: var(--spacing-56);
-  --size-page-width: calc(var(--spacing-64) * 18);
-}
-
-@utility max-w-page {
-  max-width: var(--size-page-width);
-}
-@utility w-sidebar {
-  width: var(--size-sidebar-width);
-}
-@utility w-toc {
-  width: var(--size-toc-width);
-}
-@utility h-header {
-  height: var(--size-header-height);
-}
-@utility top-header {
-  top: var(--size-header-height);
-}
 @utility scroll-mt-header {
   scroll-margin-top: calc(var(--size-header-height) + var(--spacing-16));
 }
 
-/* Commands and file excerpts. */
-@utility code-block {
-  overflow-x: auto;
-  padding: var(--spacing-12) var(--spacing-16);
-  border: 1px solid var(--color-border-subtle);
-  background: var(--color-surface-card);
-  color: var(--color-text-primary);
-  font-family: var(--font-mono);
-  font-size: var(--text-small);
-  line-height: var(--text-body--line-height);
+/* A jump to any heading or section on a page lands below the sticky header. */
+main :is(h2, h3, section)[id] {
+  scroll-margin-top: calc(var(--size-header-height) + var(--spacing-16));
+}
+
+/* The banner is prerendered: an answered one must not flash. */
+[data-consent] [data-cookie-banner] {
+  display: none;
 }
 
 /* Rendered markdown (skill bodies, concepts, resources): element rules, because the
@@ -66,15 +38,15 @@ button, a, input, [role="button"] {
   & h4 {
     scroll-margin-top: calc(var(--size-header-height) + var(--spacing-16));
     margin-top: var(--spacing-32);
-    font-family: var(--font-mono);
-    font-size: var(--text-small);
-    font-weight: var(--font-weight-normal);
-    letter-spacing: var(--tracking-120);
-    text-transform: uppercase;
-    color: var(--color-text-secondary);
+    font-family: var(--font-serif);
+    font-size: var(--text-body);
+    font-weight: var(--font-weight-semibold);
+    line-height: var(--text-jobTitle--line-height);
+    color: var(--color-text-primary);
   }
   & h2 {
-    font-size: var(--text-regular);
+    margin-top: var(--spacing-48);
+    font-size: var(--text-jobTitle);
   }
   & ul,
   & ol {
@@ -95,11 +67,20 @@ button, a, input, [role="button"] {
   & pre {
     overflow-x: auto;
     padding: var(--spacing-12) var(--spacing-16);
-    border: 1px solid var(--color-border-subtle);
-    background: var(--color-surface-card);
+    border: 1px solid var(--color-border-on-dark);
+    border-radius: var(--radius-8);
+    background: var(--color-surface-dark);
+    color: var(--color-text-on-dark);
   }
   & pre code {
     font-size: var(--text-small);
+  }
+  /* A phone cannot show a long command on one line: wrap, never cut. */
+  @media (max-width: 640px) {
+    & pre {
+      white-space: pre-wrap;
+      overflow-wrap: anywhere;
+    }
   }
   & blockquote {
     padding-left: var(--spacing-16);
@@ -129,6 +110,32 @@ button, a, input, [role="button"] {
     color: var(--color-text-secondary);
   }
 }
+
+/* Markdown under its own section heading: its headings step down one size. */
+@utility prose-nested {
+  & .prose-doc h2 {
+    font-size: var(--text-body);
+  }
+  & .prose-doc h3,
+  & .prose-doc h4 {
+    font-family: var(--font-mono);
+    font-size: var(--text-regular);
+  }
+  & .prose-doc h4 {
+    color: var(--color-text-secondary);
+  }
+}
+
+/* The session panel: who did it, then what. */
+@utility grid-cols-session {
+  grid-template-columns: max-content max-content minmax(0, 1fr);
+}
+
+/* A category label beside its list. */
+@utility grid-cols-label {
+  grid-template-columns: 14rem minmax(0, 1fr);
+}
+
 
 @utility grid-cols-halves {
   grid-template-columns: repeat(2, minmax(0, 1fr));

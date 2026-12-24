@@ -2,7 +2,7 @@ import { DocsPageLayout } from '@leobo96/design-system/src/layout/DocsPageLayout
 import { GroupedLinkList } from '@leobo96/design-system/src/components/GroupedLinkList'
 import { Typography } from '@leobo96/design-system/src/components/Typography'
 import { t, type Lang } from '../../_shared/lib/i18n'
-import { toolkitSidebar } from '../../_shared/lib/model'
+import { docsSidebar } from '../../_shared/lib/model'
 import { basePath } from '../../_shared/data/data'
 import { prevNext } from '../../_shared/lib/sidebar.js'
 
@@ -11,8 +11,8 @@ export function AgentsListWidget({ lang, agents }: { lang: Lang; agents: any[] }
   return (
     <DocsPageLayout
       lang={lang}
-      sidebar={toolkitSidebar()}
-      href="agents/"
+      sidebar={docsSidebar()}
+      href="docs/agents/"
       crumbs={[{ title: s.navReference }, { title: s.allAgents }]}
       type={s.typeReference}
       where={[[s.whereLabelSection, s.navReference], [s.whereLabelType, s.typeReference]]}
@@ -27,7 +27,7 @@ export function AgentsListWidget({ lang, agents }: { lang: Lang; agents: any[] }
       <GroupedLinkList
         variant="stacked"
         items={agents.map((a: any) => ({
-          href: `/${lang}/agents/${a.name}/`,
+          href: `${basePath()}/${lang}/docs/agents/${a.name}/`,
           label: a.name,
           description: a.description,
           meta: a.plugin,

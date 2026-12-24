@@ -3,7 +3,7 @@ import { FaqWidget } from '../../modules/resources/widgets/FaqWidget'
 import { data, loadBody } from '../../modules/_shared/data/data'
 import { isLang, t, type Lang } from '../../modules/_shared/lib/i18n'
 
-export const Route = createFileRoute('/$lang/resources/faq')({
+export const Route = createFileRoute('/$lang/docs/resources/faq')({
   loader: async ({ params }) => {
     if (!isLang(params.lang)) throw notFound()
     const body = await loadBody('page--faq')

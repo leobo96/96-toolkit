@@ -4,7 +4,7 @@ import { Typography } from '@leobo96/design-system/src/components/Typography'
 import { basePath, data as wikiData, pluginByName } from '../../modules/_shared/data/data'
 import { isLang, t, type Lang } from '../../modules/_shared/lib/i18n'
 
-export const Route = createFileRoute('/$lang/plugins/$plugin/')({
+export const Route = createFileRoute('/$lang/docs/plugins/$plugin/')({
   loader: ({ params }) => {
     if (!isLang(params.lang)) throw notFound()
     const plugin = pluginByName[params.plugin]
@@ -19,7 +19,7 @@ export const Route = createFileRoute('/$lang/plugins/$plugin/')({
   head: ({ loaderData }: any) => ({
     meta: [
       { title: loaderData?.plugin ? `${loaderData.plugin.displayName} — 96 Toolkit*` : '96 Toolkit*' },
-      ...(loaderData?.redirectTo ? [{ httpEquiv: 'refresh', content: `0; url=${basePath()}/${loaderData.lang}/plugins/${loaderData.redirectTo}/` }] : []),
+      ...(loaderData?.redirectTo ? [{ httpEquiv: 'refresh', content: `0; url=${basePath()}/${loaderData.lang}/docs/plugins/${loaderData.redirectTo}/` }] : []),
     ],
   }),
   component: () => {
@@ -27,7 +27,7 @@ export const Route = createFileRoute('/$lang/plugins/$plugin/')({
     const lang: Lang = data.lang
     const s = t(lang)
     if (data.redirectTo) {
-      const href = `${basePath()}/${lang}/plugins/${data.redirectTo}/`
+      const href = `${basePath()}/${lang}/docs/plugins/${data.redirectTo}/`
       return (
         <section className="mx-auto max-w-measure px-16 py-48">
           <Typography preset="small" fontVariant="mono" tone="secondary" as="p">

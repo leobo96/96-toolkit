@@ -17,12 +17,13 @@ test('the shared theme resolves', () => {
   assert.ok(createRequire(import.meta.url).resolve('@leobo96/design-system/theme.css'))
 })
 
-test('styles.css imports the theme and declares only wiki sizes', () => {
+test('styles.css imports the theme and declares no token but a size', () => {
   assert.match(css, /@import "@leobo96\/design-system\/theme\.css"/)
   const decls = [...css.matchAll(/^\s*(--[a-zA-Z0-9-]+)\s*:/gm)].map((m) => m[1])
   const offenders = decls.filter((d) => !d.startsWith('--size-'))
   assert.deepEqual(offenders, [], `wiki styles may declare only --size-* tokens, found ${offenders.join(', ')}`)
-  for (const name of ['--size-sidebar-width', '--size-toc-width', '--size-header-height']) assert.ok(decls.includes(name), name)
+  const theme = readFileSync(createRequire(import.meta.url).resolve('@leobo96/design-system/theme.css'), 'utf8')
+  for (const name of ['--size-sidebar-width', '--size-toc-width', '--size-header-height']) assert.ok(theme.includes(`${name}:`), name)
 })
 
 test('the wiki ships no fonts of its own', () => {

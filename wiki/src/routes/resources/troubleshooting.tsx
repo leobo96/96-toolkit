@@ -3,7 +3,7 @@ import { TroubleshootingWidget } from '../../modules/resources/widgets/Troublesh
 import { data, loadBody } from '../../modules/_shared/data/data'
 import { isLang, t, type Lang } from '../../modules/_shared/lib/i18n'
 
-export const Route = createFileRoute('/$lang/resources/troubleshooting')({
+export const Route = createFileRoute('/$lang/docs/resources/troubleshooting')({
   loader: async ({ params }) => {
     if (!isLang(params.lang)) throw notFound()
     const body = await loadBody('page--troubleshooting')

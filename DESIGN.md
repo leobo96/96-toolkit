@@ -1,68 +1,50 @@
----
-name: "Leonardo Bonaventura — personal site"
-description: >-
-  Light-first identity card as an annotated book (Marginalia, decided
-  12 Dec 2026). Carta page, Nero notte text, Blu Mediterraneo accent; dark
-  is a full token remap (Carbone page, Sabbia text, Turchese Vivo accent)
-  behind a toggle, never the default. Newsreader serif carries the page,
-  system mono carries the marginalia rail and labels. The one vivid is the
-  darkened magenta signature rule (LB mark + rule + "notes, late").
-base-mode: "light"
-colors:
-  light:
-    surface-page: "oklch(0.927 0.018 81.3)"        # Carta #EDE6DA
-    surface-raised: "oklch(0.854 0.017 79.3)"        # Sabbia pallida #D5CEC3
-    text-primary: "oklch(0.174 0.013 300.3)"       # Nero notte #110F15
-    text-secondary: "oklch(0.404 0.02 52.1)"       # Bruno scuro #52463F
-    text-inverse: "oklch(0.854 0.017 79.3)"        # Sabbia pallida
-    accent-primary: "oklch(0.578 0.125 246.6)"     # Blu Mediterraneo #2F7FBF
-    accent-fill: "oklch(0.507 0.106 245.7)"        # Blu scuro #276A9E
-    feedback-ok: "[DA COMPILARE: website defines no feedback colors]"
-    feedback-warn: "[DA COMPILARE: website defines no feedback colors]"
-    feedback-error: "[DA COMPILARE: website defines no feedback colors]"
-  dark:
-    surface-page: "oklch(0.287 0.011 319.5)"       # Carbone #2D292E
-    surface-raised: "oklch(0.335 0.012 314.7)"      # #39353B, one step lighter
-    text-primary: "oklch(0.854 0.017 79.3)"        # Sabbia pallida
-    text-secondary: "oklch(0.76 0.008 80)"         # #BBB6B1
-    text-inverse: "oklch(0.854 0.017 79.3)"
-    accent-primary: "oklch(0.675 0.102 208.5)"     # Turchese Vivo
-    accent-fill: "oklch(0.507 0.106 245.7)"        # unchanged from light
-    feedback-ok: "[DA COMPILARE: website defines no feedback colors]"
-    feedback-warn: "[DA COMPILARE: website defines no feedback colors]"
-    feedback-error: "[DA COMPILARE: website defines no feedback colors]"
-typography:
-  families:
-    ui: '"Newsreader", Georgia, "Times New Roman", serif'
-    display: '"Newsreader", Georgia, "Times New Roman", serif'
-    mono: 'ui-monospace, "SF Mono", Menlo, Consolas, monospace'
-  roles:
-    display: { family: '"Newsreader", Georgia, "Times New Roman", serif', size: "64px", weight: "600", lineHeight: "1.05", letterSpacing: "-0.015em" }
-    hero: { family: '"Newsreader", Georgia, "Times New Roman", serif', size: "64px", weight: "600", lineHeight: "1.05", letterSpacing: "-0.015em" }
-    section-heading: { family: '"Newsreader", Georgia, "Times New Roman", serif', size: "30px", weight: "600", lineHeight: "1.2", letterSpacing: "-0.01em" }
-    body: { family: '"Newsreader", Georgia, "Times New Roman", serif', size: "19px", weight: "400", lineHeight: "1.65", letterSpacing: "normal" }
-    caption: { family: 'ui-monospace, "SF Mono", Menlo, Consolas, monospace', size: "13px", weight: "400", lineHeight: "normal", letterSpacing: "0.12em" }
-rounded:
-  none: "0px"
-  small: "1px"
-  medium: "2px"
-  large: "4px"
-  full: "— (no fully rounded pills)"
-spacing:
-  - "72px"
-  - "64px"
-motion:
-  fast: "150ms"
-  base: "280ms"
-  slow: "500ms"
-components:
-  button-primary: "{colors.accent-fill} + {typography.body}"
-  button-primary-hover: "[DA COMPILARE: website has no buttons — identity card has no call to action]"
-  input-default: "{colors.surface-page} + {typography.body}"
----
+# DESIGN.md: the toolkit wiki
 
-# Design
+**The common design lives in `@leobo96/design-system/DESIGN.md`**, shared with
+[the personal site](https://leobo96-github-io.vercel.app). Colours, type,
+spacing, rules and components are defined there and are not repeated here.
 
-This site extends the shared Marginalia `@leobo96/design-system`, where core design tokens, rules, and logic reside. The source of truth for site-specific extensions is `src/styles/site.css` (or `marginalia.css` in the shared system where applicable).
+This file only adds what is the wiki's own (`wiki/`).
 
-See also: [PRODUCT.md](PRODUCT.md), [DESIGN-CHANGELOG.md](DESIGN-CHANGELOG.md), [DESIGN-ARCHIVE.md](DESIGN-ARCHIVE.md).
+## Extensions
+
+| Token or utility | Value | Use |
+|---|---|---|
+| `--size-sidebar-width` | 4 × `space-64` | Docs sidebar |
+| `--size-toc-width` | 3 × `space-64` | "On this page" column |
+| `--size-header-height` | `space-56` | Sticky header and anchor offset |
+| `--size-page-width` | 18 × `space-64` | Page frame |
+| `prose-doc` | `wiki/src/styles.css` | Generated markdown |
+
+## Layout rules
+
+- The dark chapter heading uses `type-statement` (40-72px), above the section heading step: it opens a chapter, not a section.
+- Section must breathe: generous space between sections, and between a heading and its content; when in doubt, add space.
+- Soft corners: every box, control and framed item has an 8px radius; no sharp corners. Hairline dividers stay straight.
+- The home is a landing page: an opening on the drafting field (title, italic
+  lede, the two install commands), a `Slab` with the four steps of a request and
+  one real session in a framed panel, then paper with browse by
+  job and the plugin index.
+- Two top-level places: the landing page and the docs (`/<lang>/docs/...`). The
+  header is the name (home), "Docs", search, theme and language; no section
+  navbar.
+- Every docs page has three columns: the same sidebar everywhere (only the
+  current plugin is expanded), the article, and a right column that is always
+  reserved, with "On this page" and "Edit this page". Paper throughout; dark
+  appears only for code.
+- The brand asterisk is magenta; the home adds no second magenta rule.
+
+## References
+
+Checked in Mobbin and Refero before design (23 Dec 2026).
+
+| Decision | Reference | Taken | Left |
+|---|---|---|---|
+| Drafting field, corner loops, serif statement with italic aside, dark chapter | [Hex](https://refero.design/styles/52c362f0-33ce-4035-9d2d-202c7fab95ae) (Refero) | Composition and marks | Its palette and fonts: Marginalia colours and Newsreader stay |
+| Numbered columns over one real session | [Firecrawl](https://mobbin.com/sites/sections/53e926f9-d160-43c8-8641-9b7de2c73581) (Mobbin) | Structure | Brand, commands |
+| Docs sidebar fill and coloured page label | [Dub docs](https://refero.design/pages/00923352-7622-485d-a688-85c1c9a12513) (Refero) | Hierarchy | Gradient, hero image |
+| Search results with location and excerpt | [Appwrite search](https://refero.design/pages/86bdb9ce-2763-4219-ad9f-1e82aa925ee9) (Refero) | Row anatomy | Header |
+| Search-first and serif-accent docs, considered and not used | [Slack help](https://mobbin.com/sites/sections/1efe57f2-768d-4d54-9f83-cf3606d30555), [ReadMe](https://mobbin.com/sites/sections/6f579ab9-de76-40fe-aac5-06d5891ba595) (Mobbin) | none | all |
+| Docs shell: persistent grouped sidebar, centred article, right rail with page tools | [Cursor](https://refero.design/pages/134dcccc-fcc7-4511-b832-acdfe484b91a), [Factory](https://refero.design/pages/454fe1f9-6fde-4bc7-a0d1-da61ad7553fe), [Cofounder](https://refero.design/pages/f874fba2-9681-444d-89a3-d6869fde43d6) (Refero); Mobbin returned app screens only, none used | Three columns, groups always open | Top tabs, Ask AI, brand |
+| Plugin list: category label beside a two-column list | [Webflow](https://mobbin.com/sites/sections/6dd0bd4d-d294-475c-b51c-68061435aadf) (Mobbin) | Structure | Type, colour |
+| Compact two-line search rows; full screen with Close on a phone | [Ferndesk](https://mobbin.com/screens/59f05a71-36d4-4f70-b956-cd5bc8d0f98d) (Mobbin) | Row anatomy | Chrome |

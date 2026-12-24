@@ -17,8 +17,9 @@ const token = (block, name, fallbackBlock) => {
 
 // The wiki uses: text-primary and text-secondary for text on page and card;
 // accent-text-small for links and the active sidebar item on the PAGE surface.
-// On the card surface links use text-primary, because accent-text-small is
-// below 4.5:1 on Sabbia in light (reported to Leo, token not changed).
+// On the light card surface links use text-primary, because accent-text-small is
+// below 4.5:1 on Sabbia (reported to Leo, token not changed). The session panel
+// uses the dark page surface inside the slab, where the accent passes.
 const cases = [
   ['text-primary', 'surface-page'], ['text-primary', 'surface-card'],
   ['text-secondary', 'surface-page'], ['text-secondary', 'surface-card'],
@@ -32,6 +33,13 @@ for (const [name, block] of [['light', light], ['dark', dark]]) {
       assert.ok(ratio >= 4.5, `${fg} on ${bg} (${name}) is ${ratio.toFixed(2)}:1`)
     })
   }
+}
+
+for (const [fg, bg] of [['text-primary', 'surface-dark'], ['text-secondary', 'surface-dark'], ['accent-text-small', 'surface-dark']]) {
+  test(`dark scope: ${fg} on ${bg} is at least 4.5:1`, () => {
+    const ratio = contrast(token(dark, fg, light), token(dark, bg, light))
+    assert.ok(ratio >= 4.5, `${fg} on ${bg} is ${ratio.toFixed(2)}:1`)
+  })
 }
 
 test('known gap, reported not changed: accent-text-small on the light card is below 4.5:1', () => {

@@ -3,7 +3,7 @@ import { GroupedLinkList } from '@leobo96/design-system/src/components/GroupedLi
 import { Typography } from '@leobo96/design-system/src/components/Typography'
 import { basePath } from '../../_shared/data/data';
 import { t, type Lang } from '../../_shared/lib/i18n';
-import { toolkitSidebar } from '../../_shared/lib/model';
+import { docsSidebar } from '../../_shared/lib/model';
 import { prevNext } from '../../_shared/lib/sidebar.js';
 
 export function ConceptsListWidget({ lang, concepts }: { lang: Lang; concepts: any[] }) {
@@ -11,9 +11,9 @@ export function ConceptsListWidget({ lang, concepts }: { lang: Lang; concepts: a
   return (
     <DocsPageLayout
       lang={lang}
-      sidebar={toolkitSidebar()}
-      href="concepts/"
-      crumbs={[{ title: s.groupToolkit }, { title: s.navConcepts }]}
+      sidebar={docsSidebar()}
+      href="docs/concepts/"
+      crumbs={[{ title: s.groupToolkit, href: 'docs/' }, { title: s.navConcepts }]}
       type={s.typeNavigation}
       where={[[s.whereLabelSection, s.groupToolkit], [s.whereLabelType, s.typeNavigation]]}
       title={s.navConcepts}
@@ -27,7 +27,7 @@ export function ConceptsListWidget({ lang, concepts }: { lang: Lang; concepts: a
       <GroupedLinkList
         variant="stacked"
         items={concepts.map((c: any) => ({
-          href: `${basePath()}/${lang}/concepts/${c.slug}/`,
+          href: `${basePath()}/${lang}/docs/concepts/${c.slug}/`,
           label: c.title,
           description: c.lede.replace(/[`*]/g, ''),
           titlePreset: "body",

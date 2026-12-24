@@ -3,7 +3,7 @@ import { PluginsListWidget } from '../../modules/plugins/widgets/PluginsListWidg
 import { data, pluginByName } from '../../modules/_shared/data/data'
 import { isLang, type Lang } from '../../modules/_shared/lib/i18n'
 
-export const Route = createFileRoute('/$lang/plugins/')({
+export const Route = createFileRoute('/$lang/docs/plugins/')({
   loader: ({ params }) => {
     if (!isLang(params.lang)) throw notFound()
     return { lang: params.lang as Lang }

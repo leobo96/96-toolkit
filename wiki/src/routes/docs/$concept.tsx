@@ -3,7 +3,7 @@ import { ConceptDetailWidget } from '../../modules/concepts/widgets/ConceptDetai
 import { conceptBySlug, pluginByName } from '../../modules/_shared/data/data'
 import { isLang, type Lang } from '../../modules/_shared/lib/i18n'
 
-export const Route = createFileRoute('/$lang/concepts/$concept')({
+export const Route = createFileRoute('/$lang/docs/concepts/$concept')({
   loader: ({ params }) => {
     if (!isLang(params.lang)) throw notFound()
     const concept = conceptBySlug[params.concept]

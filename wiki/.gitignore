@@ -3,3 +3,4 @@ dist/
 src/generated/
 public/search-index.json
 public/redirects.json
+public/404.html

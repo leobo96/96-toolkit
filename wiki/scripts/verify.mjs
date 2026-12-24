@@ -59,9 +59,11 @@ check('all explicit prerender pages exist', missing.length === 0,
 
 const byType = {}
 for (const p of pages) {
-  const seg = p.split('/').filter(Boolean)
+  const parts = p.split('/').filter(Boolean)
+  const seg = parts[1] === 'docs' ? [parts[0], ...parts.slice(2)] : parts
   let type = 'root'
-  if (seg.length === 1) type = 'home'
+  if (parts.length === 2 && parts[1] === 'docs') type = 'start'
+  else if (seg.length === 1) type = 'home'
   else if (seg[1] === 'plugins' && seg.length === 2) type = 'plugins-index'
   else if (seg[1] === 'plugins' && seg.length === 3)
     type = marketplace.plugins.some((m) => m.name === seg[2]) ? 'plugin' : 'old-plugin-redirect'
@@ -72,7 +74,6 @@ for (const p of pages) {
   else if (seg[1] === 'agents') type = 'agent'
   else if (seg[1] === 'concepts' && seg.length === 2) type = 'concepts-index'
   else if (seg[1] === 'concepts') type = 'concept'
-  else if (seg[1] === 'start') type = 'start'
   byType[type] = (byType[type] || 0) + 1
 }
 console.log('pages by type:', JSON.stringify(byType))
@@ -93,7 +94,7 @@ const walk = (dir) => {
 walk(dist)
 const totalBytes = files.reduce((n, f) => n + statSync(f).size, 0)
 console.log(`output: ${files.length} files, ${(totalBytes / 1024 / 1024).toFixed(2)} MiB total`)
-const htmlFiles = files.filter((f) => f.endsWith('.html'))
+const htmlFiles = files.filter((f) => f.endsWith('.html') && f !== join(dist, '404.html')) // the old-address redirect
 check('html files = explicit pages (no duplicates)', htmlFiles.length === pages.length,
   `${htmlFiles.length} html vs ${pages.length} pages`)
 
@@ -133,9 +134,9 @@ const leoFiles = files.filter((f) => {
 })
 const allowed = (rel) =>
   rel === 'redirects.json' ||
-  /^(en|it)\/plugins\/leo-[a-z-]+\/index\.html$/.test(rel) ||
-  /^(en|it)\/(index\.html|start\/index\.html)$/.test(rel) ||
-  /^(en|it)\/resources\/(faq|troubleshooting|changelog)\/index\.html$/.test(rel) || // rename history is the content
+  /^(en|it)\/docs\/plugins\/leo-[a-z-]+\/index\.html$/.test(rel) ||
+  /^(en|it)\/(index\.html|docs\/index\.html)$/.test(rel) ||
+  /^(en|it)\/docs\/resources\/(faq|troubleshooting|changelog)\/index\.html$/.test(rel) || // rename history is the content
   /^assets\/.*\.js$/.test(rel) // bundle carries oldPluginRenames + shim + migration copy
 const leoBad = leoFiles.map((f) => f.replace(dist + '/', '')).filter((r) => !allowed(r))
 check('leo- only in motivated exceptions', leoBad.length === 0,
@@ -151,18 +152,20 @@ check('container line on home', home.includes('The toolkit is the container'))
 const paidDeclared = marketplace.plugins.filter((p) => p.paid === true)
 check('no piece marked paid (none declared)', paidDeclared.length === 0,
   `${paidDeclared.length} paid in marketplace`)
-const startEn = readFileSync(join(dist, 'en/start/index.html'), 'utf8')
+const startEn = readFileSync(join(dist, 'en/docs/index.html'), 'utf8')
 check('start: superpowers companion + official install, no paid section',
   startEn.includes('recommended companion, not a requirement') &&
     startEn.includes('superpowers@claude-plugins-official') &&
     !startEn.includes('some pieces are paid'))
-const adminPage = readFileSync(join(dist, 'en/plugins/release/index.html'), 'utf8')
+// Commands render word by word (they only wrap between words): read them as text.
+const commandText = (html) => html.replace(/<code[^>]*>[\s\S]*?<\/code>/g, (m) => m.replace(/<[^>]+>/g, ''))
+const adminPage = readFileSync(join(dist, 'en/docs/plugins/release/index.html'), 'utf8')
 check('release owner listed-not-offered, no install command',
-  adminPage.includes('listed, not offered') && !adminPage.includes('claude plugin install release'))
-const qaPage = readFileSync(join(dist, 'en/plugins/qa/index.html'), 'utf8')
+  adminPage.includes('listed, not offered') && !commandText(adminPage).includes('claude plugin install release'))
+const qaPage = readFileSync(join(dist, 'en/docs/plugins/qa/index.html'), 'utf8')
 check('qa page has install + sign-off skill',
-  qaPage.includes('claude plugin install qa@96-toolkit') && qaPage.includes('sign-off'))
-const itConcept = readFileSync(join(dist, 'it/concepts/policy-and-mechanism/index.html'), 'utf8')
+  commandText(qaPage).includes('claude plugin install qa@96-toolkit') && qaPage.includes('sign-off'))
+const itConcept = readFileSync(join(dist, 'it/docs/concepts/policy-and-mechanism/index.html'), 'utf8')
 check('it fallback declared in Italian', itConcept.includes('non ancora tradotto'))
 
 // --- search samples on the generated index ---
@@ -219,45 +222,71 @@ for (const [q, expected] of samples) {
 
 // --- plugin docs pages: sections, skill page anatomy, install rules ---
 {
-  const CORE = ['Overview', 'Get started', 'Guides', 'Concepts', 'Reference', 'Agents']
   const read = (rel) => {
     const f = join(dist, rel, 'index.html')
     return existsSync(f) ? readFileSync(f, 'utf8') : ''
   }
-  const sidebarLabels = (html) => {
+  // Every docs page: the same sidebar groups, and the right column.
+  const GROUPS = 'get-started,plugins,concepts,reference,resources'
+  const sidebarGroups = (html) => {
     const at = html.indexOf('aria-label="Sections"')
     const nav = at < 0 ? '' : html.slice(at).split('</nav>')[0]
-    return [...nav.matchAll(/<summary[^>]*>([\s\S]*?)<\/summary>/g)].map((m) => m[1].replace(/<[^>]*>/g, '').trim()).filter((x) => CORE.includes(x))
+    return [...nav.matchAll(/data-group="([^"]+)"/g)].map((m) => m[1]).join(',')
   }
+  const docsPages = pages.filter((p) => /^\/(en|it)\/docs(\/|$)/.test(p)).map((p) => [p, readFileSync(fileFor(p), 'utf8')])
+    .filter(([, html]) => !/http-equiv="refresh"/i.test(html))
+  const drifted = docsPages.filter(([p, html]) => p.startsWith('/en/') && sidebarGroups(html) !== GROUPS).map(([p]) => p)
+  check('every docs page has the same sidebar', docsPages.length > 0 && drifted.length === 0, `${drifted.length}: ${drifted.slice(0, 3).join(', ')}`)
+  const lost = docsPages.filter(([, html]) => {
+    const at = html.search(/aria-label="(Sections|Sezioni)"/)
+    return at < 0 || !html.slice(at).split('</nav>')[0].includes('aria-current="page"')
+  }).map(([p]) => p)
+  check('every docs page marks its own row in the sidebar', lost.length === 0, `${lost.length}: ${lost.slice(0, 12).join(', ')}`)
+  {
+    const wrong = data.skills.filter((sk) => {
+      const users = data.agents.filter((a) => a.preloaded.some((x) => x.name === sk.name))
+      if (!users.length) return false
+      const after = read(`en/docs/plugins/${sk.plugin}/skills/${sk.name}`).split('id="used-by"')[1] ?? ''
+      return !users.every((a) => after.includes(`/docs/agents/${a.name}/`))
+    }).map((sk) => sk.name)
+    check('a skill page lists the agents that preload it', wrong.length === 0, `${wrong.length}: ${wrong.slice(0, 4).join(', ')}`)
+  }
+  const noRail = docsPages.filter(([, html]) => !html.includes('data-docs-rail')).map(([p]) => p)
+  check('every docs page has the right column', noRail.length === 0, `${noRail.length}: ${noRail.slice(0, 3).join(', ')}`)
+  check('the landing page has no docs sidebar', sidebarGroups(read('en')) === '')
+
+  const CORE = ['get-started', 'guides', 'reference', 'agents']
   const badOrder = []
   for (const p of data.plugins) {
-    const labels = sidebarLabels(read(`en/plugins/${p.name}`))
-    const idx = labels.map((l) => CORE.indexOf(l))
-    if (!labels.length || idx.some((v, i) => i && v <= idx[i - 1])) badOrder.push(`${p.name}: ${labels.join(' > ') || 'no sidebar'}`)
+    const html = read(`en/docs/plugins/${p.name}`)
+    const at = html.indexOf('aria-label="Sections"')
+    const nav = at < 0 ? '' : html.slice(at).split('</nav>')[0]
+    const parts = [...nav.matchAll(/data-group-part="([^"]+)"/g)].map((m) => CORE.indexOf(m[1]))
+    if (parts.some((v, i) => v < 0 || (i && v <= parts[i - 1]))) badOrder.push(p.name)
+    if (p.name === 'qa' && parts.length < 2) badOrder.push('qa shows no parts')
   }
-  check('plugin pages: sidebar sections follow Overview, Get started, Guides, Concepts, Reference, Agents', badOrder.length === 0, badOrder.slice(0, 3).join('; '))
+  check('plugin pages: parts follow Get started, Guides, Reference, Agents', badOrder.length === 0, badOrder.slice(0, 3).join(', '))
 
   const badSkill = []
   const refInstall = []
   for (const sk of data.skills) {
-    const html = read(`en/plugins/${sk.plugin}/skills/${sk.name}`)
+    const html = read(`en/docs/plugins/${sk.plugin}/skills/${sk.name}`)
     const how = html.includes('id="how-to-invoke"')
     const ident = html.includes('id="identifier"')
-    if (!/rounded-2 border border-border-subtle px-8 py-2[^"]*"><span[^>]*>(How-to guide|Reference|Concept)</.test(html) || how === ident || how !== (sk.type === 'how-to')) badSkill.push(sk.name)
-    if (sk.type === 'reference' && html.includes('claude plugin install')) refInstall.push(sk.name)
+    if (!/class="text-accent-text-small"><span[^>]*>(How-to guide|Reference|Concept)</.test(html) || how === ident || how !== (sk.type === 'how-to')) badSkill.push(sk.name)
+    if (sk.type === 'reference' && commandText(html).includes('claude plugin install')) refInstall.push(sk.name)
   }
   check('skill pages: a type chip and exactly one of how-to-invoke / identifier', badSkill.length === 0, badSkill.slice(0, 5).join(', '))
   check('no Reference skill page carries an install command', refInstall.length === 0, refInstall.slice(0, 5).join(', '))
 
-  const guard = sidebarLabels(read(`en/plugins/guard`))
-  check('en/plugins/guard shows only Overview', guard.join() === 'Overview', guard.join(' > '))
-  check('en/plugins/release has no install command', !read(`en/plugins/release`).includes('claude plugin install'))
-  check('agent prototype-reviewer page shows its manager', read(`en/agents/prototype-reviewer`).includes('manager-entry'))
-  const skillDirs = data.skills.filter((sk) => existsSync(join(dist, 'en/plugins', sk.plugin, 'skills', sk.name, 'index.html'))).length
+  check('the guard page has no parts under its row', !read('en/docs/plugins/guard').includes('data-group-part'))
+  check('en/docs/plugins/release has no install command', !commandText(read(`en/docs/plugins/release`)).includes('claude plugin install'))
+  check('agent prototype-reviewer page shows its manager', read(`en/docs/agents/prototype-reviewer`).includes('manager-entry'))
+  const skillDirs = data.skills.filter((sk) => existsSync(join(dist, 'en/docs/plugins', sk.plugin, 'skills', sk.name, 'index.html'))).length
   check('skill page count equals public skills', skillDirs === data.skills.length, `${skillDirs}/${data.skills.length} (en)`)
 }
 
-// --- home: plugins by purpose (each exactly once), jobs, three paths ---
+// --- home: plugins by purpose (each exactly once), jobs, three paths (hero and header) ---
 {
   const homeHtml = readFileSync(join(dist, 'en/index.html'), 'utf8')
   const region = (id) => {
@@ -265,13 +294,16 @@ for (const [q, expected] of samples) {
     return at < 0 ? '' : homeHtml.slice(at).split('</section>')[0]
   }
   const purpose = region('by-purpose')
-  const notOnce = data.plugins.filter((p) => (purpose.split(`/en/plugins/${p.name}/"`).length - 1) !== 1).map((p) => p.name)
+  const notOnce = data.plugins.filter((p) => (purpose.split(`/en/docs/plugins/${p.name}/"`).length - 1) !== 1).map((p) => p.name)
   check('home lists every plugin exactly once, grouped by purpose', purpose !== '' && notOnce.length === 0, notOnce.slice(0, 5).join(', '))
   const jobs = region('jobs')
   const missingJobs = data.jobs.filter(([label]) => !jobs.includes(label.replace(/&/g, '&amp;'))).map((j) => j[0])
   check('home lists every job', jobs !== '' && missingJobs.length === 0, missingJobs.join(', '))
-  check('home has the three paths (Start, Browse by job, Plugins)', ['/en/start/', '#jobs', '/en/plugins/'].every((x) => homeHtml.includes(`href="${base}${x}"`) || homeHtml.includes(`href="${x}"`)))
-  check('start page is a Get started page', readFileSync(join(dist, 'en/start/index.html'), 'utf8').includes('Get started'))
+  const mainOf = (html) => html.slice(html.indexOf('<main'), html.indexOf('</main>'))
+  check('home leads to the docs and to browse by job', ['/en/docs', '#jobs'].every((x) => [x, `${x}/`].some((h) => mainOf(homeHtml).includes(`href="${base}${h}"`) || mainOf(homeHtml).includes(`href="${h}"`))))
+  const startHtml = readFileSync(join(dist, 'en/docs/index.html'), 'utf8')
+  const article = startHtml.slice(startHtml.indexOf('<article'), startHtml.indexOf('</article>'))
+  check('start page is a Get started page', commandText(article).includes('claude plugin marketplace add'))
 }
 
 // --- concepts, reference index and resources ---
@@ -281,19 +313,19 @@ for (const [q, expected] of samples) {
   const missingRes = []
   for (const lang of ['en', 'it'])
     for (const r of ['faq', 'troubleshooting', 'changelog']) {
-      const html = page(`${lang}/resources/${r}`)
+      const html = page(`${lang}/docs/resources/${r}`)
       if (!html.includes('id="page-title"') || html.includes('>' + r + '</h1>')) missingRes.push(`${lang}/${r}`)
     }
   check('resources pages exist for en and it (real content, not placeholders)', missingRes.length === 0, missingRes.join(', '))
-  const itBad = ['faq', 'troubleshooting', 'changelog'].filter((r) => !page(`it/resources/${r}`).includes('non ancora tradotto'))
+  const itBad = ['faq', 'troubleshooting', 'changelog'].filter((r) => !page(`it/docs/resources/${r}`).includes('non ancora tradotto'))
   check('it resources pages carry the Italian fallback note', itBad.length === 0, itBad.join(', '))
   const withMarginalia = files.filter((f) => f.endsWith('.html') && readFileSync(f, 'utf8').includes('Marginalia')).map((f) => f.replace(dist, ''))
   check('no built page contains "Marginalia"', withMarginalia.length === 0, withMarginalia.slice(0, 3).join(', '))
-  const noChip = data.concepts.filter((c) => !page(`en/concepts/${c.slug}`).includes('>Concept</span>')).map((c) => c.slug)
+  const noChip = data.concepts.filter((c) => !page(`en/docs/concepts/${c.slug}`).includes('>Concept</span>')).map((c) => c.slug)
   check('every concept page has the Concept chip', noChip.length === 0, noChip.join(', '))
-  const faq = page('en/resources/faq')
+  const faq = page('en/docs/resources/faq')
   check('FAQ page keeps its six questions', (faq.match(/<h2 id="/g) || []).length >= 6)
-  check('changelog page shows no last-updated line', !page('en/resources/changelog').includes('Last updated:'))
+  check('changelog page shows no last-updated line', !page('en/docs/resources/changelog').includes('Last updated:'))
 }
 
 // --- every class used in src exists in the built CSS (no silent unstyled elements) ---
@@ -312,7 +344,7 @@ for (const [q, expected] of samples) {
 {
   const root = dist
   const page = (rel) => (existsSync(join(root, rel, 'index.html')) ? readFileSync(join(root, rel, 'index.html'), 'utf8') : '')
-  const sample = [['plugin', 'plugins/qa'], ['skill', 'plugins/qa/skills/sign-off']]
+  const sample = [['plugin', 'docs/plugins/qa'], ['skill', 'docs/plugins/qa/skills/sign-off']]
   const bad = []
   for (const [label, rel] of sample) {
     const it = page(`it/${rel}`)
@@ -320,18 +352,18 @@ for (const [q, expected] of samples) {
     if (!it.includes(`href="${base}/en/${rel}/"`)) bad.push(`${label}: language switch does not point to en/${rel}/`)
   }
   const home = page('it')
-  if (!home.includes('Parti da qui')) bad.push('home: no Parti da qui')
+  if (!home.includes('Cerca per lavoro')) bad.push('home: not in Italian')
   if (!home.includes(`href="${base}/en/"`)) bad.push('home: language switch')
-  check('it chrome: Sezioni on docs pages, Parti da qui on home, language switch to the same en path', bad.length === 0, bad.join('; '))
+  check('it chrome: Sezioni on docs pages, Italian home, language switch to the same en path', bad.length === 0, bad.join('; '))
 }
 
 // --- old URLs and redirects ---
 {
   const root = dist
   const has = (rel) => existsSync(join(root, rel, 'index.html'))
-  check('skill alias and canonical pages both exist', has('en/skills/sign-off') && has('en/plugins/qa/skills/sign-off'))
+  check('skill alias and canonical pages both exist', has('en/docs/skills/sign-off') && has('en/docs/plugins/qa/skills/sign-off'))
   const [oldId, newId] = Object.entries(marketplace.renames || {}).find(([o, n]) => o !== n) ?? []
-  const oldPlugin = has(`en/plugins/${oldId}`) ? readFileSync(join(root, `en/plugins/${oldId}/index.html`), 'utf8') : ''
+  const oldPlugin = has(`en/docs/plugins/${oldId}`) ? readFileSync(join(root, `en/docs/plugins/${oldId}/index.html`), 'utf8') : ''
   check('an old plugin id still redirects', new RegExp(`http-equiv="refresh"[^>]*plugins/${newId}/`).test(oldPlugin), oldPlugin ? '' : 'page missing')
   const redirects = existsSync(join(root, 'redirects.json')) ? JSON.parse(readFileSync(join(root, 'redirects.json'), 'utf8')) : { skills: {} }
   check('redirects.json maps an old skill name', Object.keys(redirects.skills || {}).some((k) => k.startsWith('leo-')), `${Object.keys(redirects.skills || {}).length} skills`)
@@ -354,7 +386,7 @@ for (const [q, expected] of samples) {
     .filter((f) => f.endsWith('.css'))
     .map((f) => readFileSync(join(dist, 'assets', f), 'utf8'))
     .join('')
-  const missing = ['.max-phone\\:hidden', '.tablet\\:flex', '.h-header'].filter((c) => !css.includes(c))
+  const missing = ['.max-phone\\:hidden', '.wide\\:block', '.h-header'].filter((c) => !css.includes(c))
   check('library component classes are in the built CSS', missing.length === 0, missing.join(', '))
   // A theme without its base layer renders white with bulleted lists, and a
   // library class with no CSS renders unstyled: neither shows up in src.
