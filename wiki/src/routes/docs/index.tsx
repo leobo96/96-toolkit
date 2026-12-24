@@ -3,7 +3,7 @@ import { ConceptsListWidget } from '../../modules/concepts/widgets/ConceptsListW
 import { concepts } from '../../modules/_shared/data/data'
 import { isLang, type Lang } from '../../modules/_shared/lib/i18n'
 
-export const Route = createFileRoute('/$lang/concepts/')({
+export const Route = createFileRoute('/$lang/docs/concepts/')({
   loader: ({ params }) => {
     if (!isLang(params.lang)) throw notFound()
     return { lang: params.lang as Lang }

@@ -26,7 +26,8 @@ const routes = rootRoute('__root.tsx', [
   index('index.tsx'),
   route('/$lang', [
     index(m('home', 'index')),
-    route('start', m('home', 'start')),
+    route('docs', [
+    index(m('home', 'start')),
     route('plugins', [
       index(m('plugins', 'list')),
       route('$plugin', [
@@ -42,6 +43,7 @@ const routes = rootRoute('__root.tsx', [
       route('changelog', m('resources', 'changelog')),
       route('faq', m('resources', 'faq')),
       route('troubleshooting', m('resources', 'troubleshooting')),
+    ]),
     ]),
   ]),
 ])

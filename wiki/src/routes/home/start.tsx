@@ -3,7 +3,7 @@ import { StartWidget } from '../../modules/home/widgets/StartWidget'
 import { loadBody } from '../../modules/_shared/data/data'
 import { isLang, t, type Lang } from '../../modules/_shared/lib/i18n'
 
-export const Route = createFileRoute('/$lang/start')({
+export const Route = createFileRoute('/$lang/docs/')({
   loader: async ({ params }) => {
     if (!isLang(params.lang)) throw notFound()
     const body = await loadBody('page--start')

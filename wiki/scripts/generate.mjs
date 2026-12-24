@@ -25,6 +25,7 @@ import { existsSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync
 import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { frontmatter } from './lib/frontmatter.mjs'
+import { mdToHtml } from './lib/markdown.mjs'
 import { gitDate, isShallow } from './lib/gitdate.mjs'
 import { sectionOf, startHereFor, typeOf } from '../src/modules/_shared/lib/sections.js'
 
@@ -40,99 +41,6 @@ if (isShallow(repo))
 const marketplace = readJson(join(repo, '.claude-plugin/marketplace.json'))
 const index = readJson(join(repo, 'index.json'))
 const moduleKind = Object.fromEntries(index.modules.map((m) => [m.name, m.kind]))
-
-// ---------- tiny markdown (no dependencies); frontmatter lives in scripts/lib ----------
-const esc = (s) =>
-  s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;')
-function inline(s) {
-  return esc(s)
-    .replace(/`([^`]+)`/g, '<code>$1</code>')
-    .replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>')
-    .replace(/(^|[^*])\*([^*\n]+)\*/g, '$1<em>$2</em>')
-    .replace(/\[([^\]]+)\]\((https?:[^)\s]+)\)/g, '<a href="$2" target="_blank" rel="noreferrer">$1</a>')
-    // Root-relative links stay links; the page layer adds the language and base path.
-    .replace(/\[([^\]]+)\]\((\/[^)\s]*)\)/g, '<a data-internal href="$2">$1</a>')
-    .replace(/\[([^\]]+)\]\([^)\s]+\)/g, '$1')
-}
-function mdToHtml(md, headingOffset = 1, idPrefix = '') {
-  const seenIds = new Set()
-  const slug = (text) => {
-    const base = text.toLowerCase().replace(/<[^>]*>/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'section'
-    let id = idPrefix + base
-    for (let n = 2; seenIds.has(id); n++) id = `${idPrefix}${base}-${n}`
-    seenIds.add(id)
-    return id
-  }
-  const lines = md.replace(/\r/g, '').split('\n')
-  const out = []
-  let i = 0
-  let firstHeadingSkipped = false
-  while (i < lines.length) {
-    const line = lines[i]
-    if (/^```/.test(line)) {
-      const buf = []
-      i++
-      while (i < lines.length && !/^```/.test(lines[i])) buf.push(lines[i++])
-      i++
-      out.push(`<pre><code>${esc(buf.join('\n'))}</code></pre>`)
-      continue
-    }
-    const h = line.match(/^(#{1,4})\s+(.*)$/)
-    if (h) {
-      // The page title is rendered by the route; drop the body's first H1.
-      if (h[1] === '#' && !firstHeadingSkipped) { firstHeadingSkipped = true; i++; continue }
-      const level = Math.min(h[1].length + headingOffset, 4)
-      out.push(`<h${level} id="${slug(h[2])}">${inline(h[2])}</h${level}>`)
-      i++
-      continue
-    }
-    if (/^\|/.test(line) && /^\|[\s:|-]+\|?$/.test(lines[i + 1] || '')) {
-      const cells = (r) => r.replace(/^\||\|$/g, '').split('|').map((c) => c.trim())
-      const head = cells(line)
-      i += 2
-      const rows = []
-      while (i < lines.length && /^\|/.test(lines[i])) rows.push(cells(lines[i++]))
-      out.push(
-        '<div class="tablewrap"><table><thead><tr>' +
-          head.map((c) => `<th>${inline(c)}</th>`).join('') +
-          '</tr></thead><tbody>' +
-          rows.map((r) => '<tr>' + r.map((c) => `<td>${inline(c)}</td>`).join('') + '</tr>').join('') +
-          '</tbody></table></div>',
-      )
-      continue
-    }
-    if (/^\s*[-*]\s+/.test(line)) {
-      const items = []
-      while (i < lines.length && /^\s*[-*]\s+/.test(lines[i]))
-        items.push(lines[i++].replace(/^\s*[-*]\s+/, ''))
-      out.push('<ul>' + items.map((x) => `<li>${inline(x)}</li>`).join('') + '</ul>')
-      continue
-    }
-    if (/^\s*\d+\.\s+/.test(line)) {
-      const items = []
-      while (i < lines.length && /^\s*\d+\.\s+/.test(lines[i]))
-        items.push(lines[i++].replace(/^\s*\d+\.\s+/, ''))
-      out.push('<ol class="check">' + items.map((x) => `<li>${inline(x)}</li>`).join('') + '</ol>')
-      continue
-    }
-    if (/^>\s?/.test(line)) {
-      const buf = []
-      while (i < lines.length && /^>\s?/.test(lines[i])) buf.push(lines[i++].replace(/^>\s?/, ''))
-      out.push(`<blockquote>${inline(buf.join(' '))}</blockquote>`)
-      continue
-    }
-    if (/^---+$/.test(line.trim()) || line.trim() === '') { i++; continue }
-    const buf = [line]
-    i++
-    while (
-      i < lines.length &&
-      lines[i].trim() !== '' &&
-      !/^(#{1,4}\s|```|\||\s*[-*]\s|\s*\d+\.\s|>\s?)/.test(lines[i])
-    ) buf.push(lines[i++])
-    out.push(`<p>${inline(buf.join(' '))}</p>`)
-  }
-  return out.join('\n')
-}
 
 // ---------- skills: public rule ----------
 // Command rows share names with their skills and are not public skills.
@@ -180,12 +88,15 @@ function realInputs(fm) {
   return items
 }
 
+/** Descriptions render as plain text: drop the markdown code ticks once, here. */
+const plain = (text) => text.replace(/`/g, '')
+
 function skillRecord(s) {
   const { fm, body } = frontmatter(read(join(repo, s.path)))
   return {
     name: s.name,
     plugin: s.plugin,
-    description: s.description,
+    description: plain(s.description),
     invocable: fm['user-invocable'] === 'true' ? 'user' : 'agent',
     argumentHint: fm['argument-hint'] || null,
     inputs: realInputs(fm),
@@ -218,7 +129,7 @@ const agents = index.agents
     return {
       name: a.name,
       plugin: a.plugin,
-      description: a.description,
+      description: plain(a.description),
       reportsTo: fm.reports_to || null,
       canSpawn: fm.can_spawn === 'true',
       preloaded: preloaded.map((n) => ({
@@ -273,7 +184,7 @@ const plugins = marketplace.plugins
     return {
       name: p.name,
       displayName: p.displayName,
-      description: p.description,
+      description: plain(p.description),
       // Claude Code manifests carry no version (the commit SHA is the version);
       // the root plugin.json is the Hermes manifest and keeps one.
       version: JSON.parse(readFileSync(join(repo, 'plugins', p.name, 'plugin.json'), 'utf8')).version,
@@ -336,7 +247,7 @@ const concepts = conceptDefs.map((c, i) => {
   const md = read(join(wiki, 'content/en/concepts', c.file))
   const lede = md.split('\n').find((l) => l.trim() && !l.startsWith('#')) || ''
   const source = `wiki/content/en/concepts/${c.file}`
-  return { ...c, source, updated: gitDate(repo, source), edit: source, plugin: curated.conceptPlugin[c.slug] || null, n: String(i + 1).padStart(2, '0'), lede: lede.trim(), html: mdToHtml(md, 0) }
+  return { ...c, source, updated: gitDate(repo, source), edit: source, plugin: curated.conceptPlugin[c.slug] || null, n: String(i + 1).padStart(2, '0'), lede: lede.replace(/`/g, '').trim(), html: mdToHtml(md, 0) }
 })
 const startEn = mdToHtml(read(join(wiki, 'content/en/start.md')), 0)
 const startIt = mdToHtml(read(join(wiki, 'content/it/start.md')), 0)
@@ -414,6 +325,9 @@ const searchIndex = [
     text: c.lede, path: `concepts/${c.slug}/`,
   })),
 ]
+// Every page but the landing page lives under docs/; the start page is docs/ itself.
+const docsPath = (target) => (!target ? target : target === 'start/' ? 'docs/' : `docs/${target}`)
+for (const entry of searchIndex) entry.path = docsPath(entry.path)
 mkdirSync(join(wiki, 'public'), { recursive: true })
 writeFileSync(join(wiki, 'public/search-index.json'), JSON.stringify(searchIndex))
 
@@ -465,22 +379,25 @@ Object.assign(shim.pages, {
   'concepts/designing-visual': 'concepts/designing-visual/',
   README: '',
 })
+for (const map of Object.values(shim)) for (const key of Object.keys(map)) map[key] = docsPath(map[key])
 writeFileSync(join(wiki, 'public/redirects.json'), JSON.stringify(shim))
+// Addresses from before docs/: hosts without redirect rules serve 404.html.
+writeFileSync(join(wiki, 'public/404.html'), `<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>96 Toolkit</title><style>body{margin:0;padding:48px 24px;font:18px/1.6 Georgia,serif;background:#EDE6DA;color:#110F15}a{color:#276A9E}</style><script>var m=location.pathname.match(/^(.*?\\/(?:en|it))\\/(start|plugins|skills|agents|concepts|resources)(\\/.*)?$/);if(m)location.replace(m[1]+'/docs/'+(m[2]==='start'?'':m[2]+(m[3]||'/'))+location.search+location.hash)</script><p>Page not found / Pagina non trovata. <a href="${(process.env.BASE_PATH || '/').replace(/\/$/, '')}/en/">96 Toolkit</a></p>\n`)
 
 // ---------- explicit prerender pages (lang-relative, no base prefix) ----------
 const oldPluginNames = Object.keys(renamed)
 const pages = ['/']
 for (const lang of ['en', 'it']) {
-  pages.push(`/${lang}`, `/${lang}/plugins`, `/${lang}/skills`, `/${lang}/agents`, `/${lang}/concepts`, `/${lang}/start`, `/${lang}/resources/faq`, `/${lang}/resources/troubleshooting`, `/${lang}/resources/changelog`)
-  for (const p of plugins) pages.push(`/${lang}/plugins/${p.name}`)
-  for (const p of plugins) if (p.sections.startHere) pages.push(`/${lang}/plugins/${p.name}/get-started`)
-  for (const old of oldPluginNames) pages.push(`/${lang}/plugins/${old}`)
+  pages.push(`/${lang}`, `/${lang}/docs/plugins`, `/${lang}/docs/skills`, `/${lang}/docs/agents`, `/${lang}/docs/concepts`, `/${lang}/docs`, `/${lang}/docs/resources/faq`, `/${lang}/docs/resources/troubleshooting`, `/${lang}/docs/resources/changelog`)
+  for (const p of plugins) pages.push(`/${lang}/docs/plugins/${p.name}`)
+  for (const p of plugins) if (p.sections.startHere) pages.push(`/${lang}/docs/plugins/${p.name}/get-started`)
+  for (const old of oldPluginNames) pages.push(`/${lang}/docs/plugins/${old}`)
   for (const s of skills) {
-    pages.push(`/${lang}/plugins/${s.plugin}/skills/${s.name}`)
-    pages.push(`/${lang}/skills/${s.name}`)
+    pages.push(`/${lang}/docs/plugins/${s.plugin}/skills/${s.name}`)
+    pages.push(`/${lang}/docs/skills/${s.name}`)
   }
-  for (const a of agents) pages.push(`/${lang}/agents/${a.name}`)
-  for (const c of concepts) pages.push(`/${lang}/concepts/${c.slug}`)
+  for (const a of agents) pages.push(`/${lang}/docs/agents/${a.name}`)
+  for (const c of concepts) pages.push(`/${lang}/docs/concepts/${c.slug}`)
 }
 writeFileSync(join(wiki, 'src/generated/pages.json'), JSON.stringify(pages))
 
@@ -495,18 +412,30 @@ const vercel = {
   trailingSlash: true,
   redirects: [
     { source: '/', destination: '/en/', permanent: false },
+    // `{/}?`: trailingSlash adds the slash before these rules are matched.
     ...skills.map((s) => ({
-      source: `/skills/${s.name}`,
-      destination: `/en/plugins/${s.plugin}/skills/${s.name}/`,
+      source: `/skills/${s.name}{/}?`,
+      destination: `/en/docs/plugins/${s.plugin}/skills/${s.name}/`,
       permanent: true,
     })),
     ...Object.entries(renamed).flatMap(([oldName, newName]) =>
-      ['en', 'it'].map((lang) => ({
-        source: `/${lang}/plugins/${oldName}`,
-        destination: `/${lang}/plugins/${newName}/`,
-        permanent: true,
-      })),
+      ['en', 'it'].flatMap((lang) =>
+        [`/${lang}/plugins/${oldName}`, `/${lang}/docs/plugins/${oldName}`].map((source) => ({
+          source: `${source}{/}?`,
+          destination: `/${lang}/docs/plugins/${newName}/`,
+          permanent: true,
+        })),
+      ),
     ),
+    // Addresses from before docs/.
+    ...['en', 'it'].flatMap((lang) => [
+      { source: `/${lang}/start{/}?`, destination: `/${lang}/docs/`, permanent: true },
+      ...['plugins', 'skills', 'agents', 'concepts', 'resources'].flatMap((part) => [
+        // resources has no index page.
+        ...(part === 'resources' ? [] : [{ source: `/${lang}/${part}{/}?`, destination: `/${lang}/docs/${part}/`, permanent: true }]),
+        { source: `/${lang}/${part}/:path+{/}?`, destination: `/${lang}/docs/${part}/:path+/`, permanent: true },
+      ]),
+    ]),
   ],
   headers: [
     {

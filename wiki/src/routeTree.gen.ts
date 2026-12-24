@@ -37,198 +37,198 @@ const DotDotRoutesHomeIndexRoute = DotDotRoutesHomeIndexRouteImport.update({
   getParentRoute: () => rootRouteImport,
 } as any)
 const DotDotRoutesHomeStartRoute = DotDotRoutesHomeStartRouteImport.update({
-  id: '/$lang/start',
-  path: '/$lang/start',
+  id: '/$lang/docs/',
+  path: '/$lang/docs/',
   getParentRoute: () => rootRouteImport,
 } as any)
 const DotDotRoutesAgentsIndexRoute = DotDotRoutesAgentsIndexRouteImport.update({
-  id: '/$lang/agents/',
-  path: '/$lang/agents/',
+  id: '/$lang/docs/agents/',
+  path: '/$lang/docs/agents/',
   getParentRoute: () => rootRouteImport,
 } as any)
 const DotDotRoutesAgentsAgentRoute = DotDotRoutesAgentsAgentRouteImport.update({
-  id: '/$lang/agents/$agent',
-  path: '/$lang/agents/$agent',
+  id: '/$lang/docs/agents/$agent',
+  path: '/$lang/docs/agents/$agent',
   getParentRoute: () => rootRouteImport,
 } as any)
 const DotDotRoutesDocsIndexRoute = DotDotRoutesDocsIndexRouteImport.update({
-  id: '/$lang/concepts/',
-  path: '/$lang/concepts/',
+  id: '/$lang/docs/concepts/',
+  path: '/$lang/docs/concepts/',
   getParentRoute: () => rootRouteImport,
 } as any)
 const DotDotRoutesDocsConceptRoute = DotDotRoutesDocsConceptRouteImport.update({
-  id: '/$lang/concepts/$concept',
-  path: '/$lang/concepts/$concept',
+  id: '/$lang/docs/concepts/$concept',
+  path: '/$lang/docs/concepts/$concept',
   getParentRoute: () => rootRouteImport,
 } as any)
 const DotDotRoutesPluginsListRoute = DotDotRoutesPluginsListRouteImport.update({
-  id: '/$lang/plugins/',
-  path: '/$lang/plugins/',
+  id: '/$lang/docs/plugins/',
+  path: '/$lang/docs/plugins/',
   getParentRoute: () => rootRouteImport,
 } as any)
 const DotDotRoutesResourcesChangelogRoute =
   DotDotRoutesResourcesChangelogRouteImport.update({
-    id: '/$lang/resources/changelog',
-    path: '/$lang/resources/changelog',
+    id: '/$lang/docs/resources/changelog',
+    path: '/$lang/docs/resources/changelog',
     getParentRoute: () => rootRouteImport,
   } as any)
 const DotDotRoutesResourcesFaqRoute =
   DotDotRoutesResourcesFaqRouteImport.update({
-    id: '/$lang/resources/faq',
-    path: '/$lang/resources/faq',
+    id: '/$lang/docs/resources/faq',
+    path: '/$lang/docs/resources/faq',
     getParentRoute: () => rootRouteImport,
   } as any)
 const DotDotRoutesResourcesTroubleshootingRoute =
   DotDotRoutesResourcesTroubleshootingRouteImport.update({
-    id: '/$lang/resources/troubleshooting',
-    path: '/$lang/resources/troubleshooting',
+    id: '/$lang/docs/resources/troubleshooting',
+    path: '/$lang/docs/resources/troubleshooting',
     getParentRoute: () => rootRouteImport,
   } as any)
 const DotDotRoutesSkillsIndexRoute = DotDotRoutesSkillsIndexRouteImport.update({
-  id: '/$lang/skills/',
-  path: '/$lang/skills/',
+  id: '/$lang/docs/skills/',
+  path: '/$lang/docs/skills/',
   getParentRoute: () => rootRouteImport,
 } as any)
 const DotDotRoutesSkillsSkillRoute = DotDotRoutesSkillsSkillRouteImport.update({
-  id: '/$lang/skills/$skill',
-  path: '/$lang/skills/$skill',
+  id: '/$lang/docs/skills/$skill',
+  path: '/$lang/docs/skills/$skill',
   getParentRoute: () => rootRouteImport,
 } as any)
 const DotDotRoutesPluginsIndexRoute =
   DotDotRoutesPluginsIndexRouteImport.update({
-    id: '/$lang/plugins/$plugin/',
-    path: '/$lang/plugins/$plugin/',
+    id: '/$lang/docs/plugins/$plugin/',
+    path: '/$lang/docs/plugins/$plugin/',
     getParentRoute: () => rootRouteImport,
   } as any)
 const DotDotRoutesPluginsGetStartedRoute =
   DotDotRoutesPluginsGetStartedRouteImport.update({
-    id: '/$lang/plugins/$plugin/get-started',
-    path: '/$lang/plugins/$plugin/get-started',
+    id: '/$lang/docs/plugins/$plugin/get-started',
+    path: '/$lang/docs/plugins/$plugin/get-started',
     getParentRoute: () => rootRouteImport,
   } as any)
 const DotDotRoutesPluginsSkillRoute =
   DotDotRoutesPluginsSkillRouteImport.update({
-    id: '/$lang/plugins/$plugin/skills/$skill',
-    path: '/$lang/plugins/$plugin/skills/$skill',
+    id: '/$lang/docs/plugins/$plugin/skills/$skill',
+    path: '/$lang/docs/plugins/$plugin/skills/$skill',
     getParentRoute: () => rootRouteImport,
   } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof indexRoute
-  '/$lang/start': typeof DotDotRoutesHomeStartRoute
   '/$lang/': typeof DotDotRoutesHomeIndexRoute
-  '/$lang/plugins/': typeof DotDotRoutesPluginsListRoute
-  '/$lang/agents/$agent': typeof DotDotRoutesAgentsAgentRoute
-  '/$lang/concepts/$concept': typeof DotDotRoutesDocsConceptRoute
-  '/$lang/resources/changelog': typeof DotDotRoutesResourcesChangelogRoute
-  '/$lang/resources/faq': typeof DotDotRoutesResourcesFaqRoute
-  '/$lang/resources/troubleshooting': typeof DotDotRoutesResourcesTroubleshootingRoute
-  '/$lang/skills/$skill': typeof DotDotRoutesSkillsSkillRoute
-  '/$lang/agents/': typeof DotDotRoutesAgentsIndexRoute
-  '/$lang/concepts/': typeof DotDotRoutesDocsIndexRoute
-  '/$lang/skills/': typeof DotDotRoutesSkillsIndexRoute
-  '/$lang/plugins/$plugin/get-started': typeof DotDotRoutesPluginsGetStartedRoute
-  '/$lang/plugins/$plugin/': typeof DotDotRoutesPluginsIndexRoute
-  '/$lang/plugins/$plugin/skills/$skill': typeof DotDotRoutesPluginsSkillRoute
+  '/$lang/docs/': typeof DotDotRoutesHomeStartRoute
+  '/$lang/docs/plugins/': typeof DotDotRoutesPluginsListRoute
+  '/$lang/docs/agents/$agent': typeof DotDotRoutesAgentsAgentRoute
+  '/$lang/docs/concepts/$concept': typeof DotDotRoutesDocsConceptRoute
+  '/$lang/docs/resources/changelog': typeof DotDotRoutesResourcesChangelogRoute
+  '/$lang/docs/resources/faq': typeof DotDotRoutesResourcesFaqRoute
+  '/$lang/docs/resources/troubleshooting': typeof DotDotRoutesResourcesTroubleshootingRoute
+  '/$lang/docs/skills/$skill': typeof DotDotRoutesSkillsSkillRoute
+  '/$lang/docs/agents/': typeof DotDotRoutesAgentsIndexRoute
+  '/$lang/docs/concepts/': typeof DotDotRoutesDocsIndexRoute
+  '/$lang/docs/skills/': typeof DotDotRoutesSkillsIndexRoute
+  '/$lang/docs/plugins/$plugin/get-started': typeof DotDotRoutesPluginsGetStartedRoute
+  '/$lang/docs/plugins/$plugin/': typeof DotDotRoutesPluginsIndexRoute
+  '/$lang/docs/plugins/$plugin/skills/$skill': typeof DotDotRoutesPluginsSkillRoute
 }
 export interface FileRoutesByTo {
   '/': typeof indexRoute
-  '/$lang/start': typeof DotDotRoutesHomeStartRoute
   '/$lang': typeof DotDotRoutesHomeIndexRoute
-  '/$lang/plugins': typeof DotDotRoutesPluginsListRoute
-  '/$lang/agents/$agent': typeof DotDotRoutesAgentsAgentRoute
-  '/$lang/concepts/$concept': typeof DotDotRoutesDocsConceptRoute
-  '/$lang/resources/changelog': typeof DotDotRoutesResourcesChangelogRoute
-  '/$lang/resources/faq': typeof DotDotRoutesResourcesFaqRoute
-  '/$lang/resources/troubleshooting': typeof DotDotRoutesResourcesTroubleshootingRoute
-  '/$lang/skills/$skill': typeof DotDotRoutesSkillsSkillRoute
-  '/$lang/agents': typeof DotDotRoutesAgentsIndexRoute
-  '/$lang/concepts': typeof DotDotRoutesDocsIndexRoute
-  '/$lang/skills': typeof DotDotRoutesSkillsIndexRoute
-  '/$lang/plugins/$plugin/get-started': typeof DotDotRoutesPluginsGetStartedRoute
-  '/$lang/plugins/$plugin': typeof DotDotRoutesPluginsIndexRoute
-  '/$lang/plugins/$plugin/skills/$skill': typeof DotDotRoutesPluginsSkillRoute
+  '/$lang/docs': typeof DotDotRoutesHomeStartRoute
+  '/$lang/docs/plugins': typeof DotDotRoutesPluginsListRoute
+  '/$lang/docs/agents/$agent': typeof DotDotRoutesAgentsAgentRoute
+  '/$lang/docs/concepts/$concept': typeof DotDotRoutesDocsConceptRoute
+  '/$lang/docs/resources/changelog': typeof DotDotRoutesResourcesChangelogRoute
+  '/$lang/docs/resources/faq': typeof DotDotRoutesResourcesFaqRoute
+  '/$lang/docs/resources/troubleshooting': typeof DotDotRoutesResourcesTroubleshootingRoute
+  '/$lang/docs/skills/$skill': typeof DotDotRoutesSkillsSkillRoute
+  '/$lang/docs/agents': typeof DotDotRoutesAgentsIndexRoute
+  '/$lang/docs/concepts': typeof DotDotRoutesDocsIndexRoute
+  '/$lang/docs/skills': typeof DotDotRoutesSkillsIndexRoute
+  '/$lang/docs/plugins/$plugin/get-started': typeof DotDotRoutesPluginsGetStartedRoute
+  '/$lang/docs/plugins/$plugin': typeof DotDotRoutesPluginsIndexRoute
+  '/$lang/docs/plugins/$plugin/skills/$skill': typeof DotDotRoutesPluginsSkillRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof indexRoute
-  '/$lang/start': typeof DotDotRoutesHomeStartRoute
   '/$lang/': typeof DotDotRoutesHomeIndexRoute
-  '/$lang/plugins/': typeof DotDotRoutesPluginsListRoute
-  '/$lang/agents/$agent': typeof DotDotRoutesAgentsAgentRoute
-  '/$lang/concepts/$concept': typeof DotDotRoutesDocsConceptRoute
-  '/$lang/resources/changelog': typeof DotDotRoutesResourcesChangelogRoute
-  '/$lang/resources/faq': typeof DotDotRoutesResourcesFaqRoute
-  '/$lang/resources/troubleshooting': typeof DotDotRoutesResourcesTroubleshootingRoute
-  '/$lang/skills/$skill': typeof DotDotRoutesSkillsSkillRoute
-  '/$lang/agents/': typeof DotDotRoutesAgentsIndexRoute
-  '/$lang/concepts/': typeof DotDotRoutesDocsIndexRoute
-  '/$lang/skills/': typeof DotDotRoutesSkillsIndexRoute
-  '/$lang/plugins/$plugin/get-started': typeof DotDotRoutesPluginsGetStartedRoute
-  '/$lang/plugins/$plugin/': typeof DotDotRoutesPluginsIndexRoute
-  '/$lang/plugins/$plugin/skills/$skill': typeof DotDotRoutesPluginsSkillRoute
+  '/$lang/docs/': typeof DotDotRoutesHomeStartRoute
+  '/$lang/docs/plugins/': typeof DotDotRoutesPluginsListRoute
+  '/$lang/docs/agents/$agent': typeof DotDotRoutesAgentsAgentRoute
+  '/$lang/docs/concepts/$concept': typeof DotDotRoutesDocsConceptRoute
+  '/$lang/docs/resources/changelog': typeof DotDotRoutesResourcesChangelogRoute
+  '/$lang/docs/resources/faq': typeof DotDotRoutesResourcesFaqRoute
+  '/$lang/docs/resources/troubleshooting': typeof DotDotRoutesResourcesTroubleshootingRoute
+  '/$lang/docs/skills/$skill': typeof DotDotRoutesSkillsSkillRoute
+  '/$lang/docs/agents/': typeof DotDotRoutesAgentsIndexRoute
+  '/$lang/docs/concepts/': typeof DotDotRoutesDocsIndexRoute
+  '/$lang/docs/skills/': typeof DotDotRoutesSkillsIndexRoute
+  '/$lang/docs/plugins/$plugin/get-started': typeof DotDotRoutesPluginsGetStartedRoute
+  '/$lang/docs/plugins/$plugin/': typeof DotDotRoutesPluginsIndexRoute
+  '/$lang/docs/plugins/$plugin/skills/$skill': typeof DotDotRoutesPluginsSkillRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
     | '/'
-    | '/$lang/start'
     | '/$lang/'
-    | '/$lang/plugins/'
-    | '/$lang/agents/$agent'
-    | '/$lang/concepts/$concept'
-    | '/$lang/resources/changelog'
-    | '/$lang/resources/faq'
-    | '/$lang/resources/troubleshooting'
-    | '/$lang/skills/$skill'
-    | '/$lang/agents/'
-    | '/$lang/concepts/'
-    | '/$lang/skills/'
-    | '/$lang/plugins/$plugin/get-started'
-    | '/$lang/plugins/$plugin/'
-    | '/$lang/plugins/$plugin/skills/$skill'
+    | '/$lang/docs/'
+    | '/$lang/docs/plugins/'
+    | '/$lang/docs/agents/$agent'
+    | '/$lang/docs/concepts/$concept'
+    | '/$lang/docs/resources/changelog'
+    | '/$lang/docs/resources/faq'
+    | '/$lang/docs/resources/troubleshooting'
+    | '/$lang/docs/skills/$skill'
+    | '/$lang/docs/agents/'
+    | '/$lang/docs/concepts/'
+    | '/$lang/docs/skills/'
+    | '/$lang/docs/plugins/$plugin/get-started'
+    | '/$lang/docs/plugins/$plugin/'
+    | '/$lang/docs/plugins/$plugin/skills/$skill'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
-    | '/$lang/start'
     | '/$lang'
-    | '/$lang/plugins'
-    | '/$lang/agents/$agent'
-    | '/$lang/concepts/$concept'
-    | '/$lang/resources/changelog'
-    | '/$lang/resources/faq'
-    | '/$lang/resources/troubleshooting'
-    | '/$lang/skills/$skill'
-    | '/$lang/agents'
-    | '/$lang/concepts'
-    | '/$lang/skills'
-    | '/$lang/plugins/$plugin/get-started'
-    | '/$lang/plugins/$plugin'
-    | '/$lang/plugins/$plugin/skills/$skill'
+    | '/$lang/docs'
+    | '/$lang/docs/plugins'
+    | '/$lang/docs/agents/$agent'
+    | '/$lang/docs/concepts/$concept'
+    | '/$lang/docs/resources/changelog'
+    | '/$lang/docs/resources/faq'
+    | '/$lang/docs/resources/troubleshooting'
+    | '/$lang/docs/skills/$skill'
+    | '/$lang/docs/agents'
+    | '/$lang/docs/concepts'
+    | '/$lang/docs/skills'
+    | '/$lang/docs/plugins/$plugin/get-started'
+    | '/$lang/docs/plugins/$plugin'
+    | '/$lang/docs/plugins/$plugin/skills/$skill'
   id:
     | '__root__'
     | '/'
-    | '/$lang/start'
     | '/$lang/'
-    | '/$lang/plugins/'
-    | '/$lang/agents/$agent'
-    | '/$lang/concepts/$concept'
-    | '/$lang/resources/changelog'
-    | '/$lang/resources/faq'
-    | '/$lang/resources/troubleshooting'
-    | '/$lang/skills/$skill'
-    | '/$lang/agents/'
-    | '/$lang/concepts/'
-    | '/$lang/skills/'
-    | '/$lang/plugins/$plugin/get-started'
-    | '/$lang/plugins/$plugin/'
-    | '/$lang/plugins/$plugin/skills/$skill'
+    | '/$lang/docs/'
+    | '/$lang/docs/plugins/'
+    | '/$lang/docs/agents/$agent'
+    | '/$lang/docs/concepts/$concept'
+    | '/$lang/docs/resources/changelog'
+    | '/$lang/docs/resources/faq'
+    | '/$lang/docs/resources/troubleshooting'
+    | '/$lang/docs/skills/$skill'
+    | '/$lang/docs/agents/'
+    | '/$lang/docs/concepts/'
+    | '/$lang/docs/skills/'
+    | '/$lang/docs/plugins/$plugin/get-started'
+    | '/$lang/docs/plugins/$plugin/'
+    | '/$lang/docs/plugins/$plugin/skills/$skill'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   indexRoute: typeof indexRoute
-  DotDotRoutesHomeStartRoute: typeof DotDotRoutesHomeStartRoute
   DotDotRoutesHomeIndexRoute: typeof DotDotRoutesHomeIndexRoute
+  DotDotRoutesHomeStartRoute: typeof DotDotRoutesHomeStartRoute
   DotDotRoutesPluginsListRoute: typeof DotDotRoutesPluginsListRoute
   DotDotRoutesAgentsAgentRoute: typeof DotDotRoutesAgentsAgentRoute
   DotDotRoutesDocsConceptRoute: typeof DotDotRoutesDocsConceptRoute
@@ -260,101 +260,101 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof DotDotRoutesHomeIndexRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/$lang/start': {
-      id: '/$lang/start'
-      path: '/$lang/start'
-      fullPath: '/$lang/start'
+    '/$lang/docs/': {
+      id: '/$lang/docs/'
+      path: '/$lang/docs'
+      fullPath: '/$lang/docs/'
       preLoaderRoute: typeof DotDotRoutesHomeStartRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/$lang/agents/': {
-      id: '/$lang/agents/'
-      path: '/$lang/agents'
-      fullPath: '/$lang/agents/'
+    '/$lang/docs/agents/': {
+      id: '/$lang/docs/agents/'
+      path: '/$lang/docs/agents'
+      fullPath: '/$lang/docs/agents/'
       preLoaderRoute: typeof DotDotRoutesAgentsIndexRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/$lang/agents/$agent': {
-      id: '/$lang/agents/$agent'
-      path: '/$lang/agents/$agent'
-      fullPath: '/$lang/agents/$agent'
+    '/$lang/docs/agents/$agent': {
+      id: '/$lang/docs/agents/$agent'
+      path: '/$lang/docs/agents/$agent'
+      fullPath: '/$lang/docs/agents/$agent'
       preLoaderRoute: typeof DotDotRoutesAgentsAgentRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/$lang/concepts/': {
-      id: '/$lang/concepts/'
-      path: '/$lang/concepts'
-      fullPath: '/$lang/concepts/'
+    '/$lang/docs/concepts/': {
+      id: '/$lang/docs/concepts/'
+      path: '/$lang/docs/concepts'
+      fullPath: '/$lang/docs/concepts/'
       preLoaderRoute: typeof DotDotRoutesDocsIndexRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/$lang/concepts/$concept': {
-      id: '/$lang/concepts/$concept'
-      path: '/$lang/concepts/$concept'
-      fullPath: '/$lang/concepts/$concept'
+    '/$lang/docs/concepts/$concept': {
+      id: '/$lang/docs/concepts/$concept'
+      path: '/$lang/docs/concepts/$concept'
+      fullPath: '/$lang/docs/concepts/$concept'
       preLoaderRoute: typeof DotDotRoutesDocsConceptRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/$lang/plugins/': {
-      id: '/$lang/plugins/'
-      path: '/$lang/plugins'
-      fullPath: '/$lang/plugins/'
+    '/$lang/docs/plugins/': {
+      id: '/$lang/docs/plugins/'
+      path: '/$lang/docs/plugins'
+      fullPath: '/$lang/docs/plugins/'
       preLoaderRoute: typeof DotDotRoutesPluginsListRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/$lang/resources/changelog': {
-      id: '/$lang/resources/changelog'
-      path: '/$lang/resources/changelog'
-      fullPath: '/$lang/resources/changelog'
+    '/$lang/docs/resources/changelog': {
+      id: '/$lang/docs/resources/changelog'
+      path: '/$lang/docs/resources/changelog'
+      fullPath: '/$lang/docs/resources/changelog'
       preLoaderRoute: typeof DotDotRoutesResourcesChangelogRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/$lang/resources/faq': {
-      id: '/$lang/resources/faq'
-      path: '/$lang/resources/faq'
-      fullPath: '/$lang/resources/faq'
+    '/$lang/docs/resources/faq': {
+      id: '/$lang/docs/resources/faq'
+      path: '/$lang/docs/resources/faq'
+      fullPath: '/$lang/docs/resources/faq'
       preLoaderRoute: typeof DotDotRoutesResourcesFaqRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/$lang/resources/troubleshooting': {
-      id: '/$lang/resources/troubleshooting'
-      path: '/$lang/resources/troubleshooting'
-      fullPath: '/$lang/resources/troubleshooting'
+    '/$lang/docs/resources/troubleshooting': {
+      id: '/$lang/docs/resources/troubleshooting'
+      path: '/$lang/docs/resources/troubleshooting'
+      fullPath: '/$lang/docs/resources/troubleshooting'
       preLoaderRoute: typeof DotDotRoutesResourcesTroubleshootingRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/$lang/skills/': {
-      id: '/$lang/skills/'
-      path: '/$lang/skills'
-      fullPath: '/$lang/skills/'
+    '/$lang/docs/skills/': {
+      id: '/$lang/docs/skills/'
+      path: '/$lang/docs/skills'
+      fullPath: '/$lang/docs/skills/'
       preLoaderRoute: typeof DotDotRoutesSkillsIndexRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/$lang/skills/$skill': {
-      id: '/$lang/skills/$skill'
-      path: '/$lang/skills/$skill'
-      fullPath: '/$lang/skills/$skill'
+    '/$lang/docs/skills/$skill': {
+      id: '/$lang/docs/skills/$skill'
+      path: '/$lang/docs/skills/$skill'
+      fullPath: '/$lang/docs/skills/$skill'
       preLoaderRoute: typeof DotDotRoutesSkillsSkillRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/$lang/plugins/$plugin/': {
-      id: '/$lang/plugins/$plugin/'
-      path: '/$lang/plugins/$plugin'
-      fullPath: '/$lang/plugins/$plugin/'
+    '/$lang/docs/plugins/$plugin/': {
+      id: '/$lang/docs/plugins/$plugin/'
+      path: '/$lang/docs/plugins/$plugin'
+      fullPath: '/$lang/docs/plugins/$plugin/'
       preLoaderRoute: typeof DotDotRoutesPluginsIndexRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/$lang/plugins/$plugin/get-started': {
-      id: '/$lang/plugins/$plugin/get-started'
-      path: '/$lang/plugins/$plugin/get-started'
-      fullPath: '/$lang/plugins/$plugin/get-started'
+    '/$lang/docs/plugins/$plugin/get-started': {
+      id: '/$lang/docs/plugins/$plugin/get-started'
+      path: '/$lang/docs/plugins/$plugin/get-started'
+      fullPath: '/$lang/docs/plugins/$plugin/get-started'
       preLoaderRoute: typeof DotDotRoutesPluginsGetStartedRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/$lang/plugins/$plugin/skills/$skill': {
-      id: '/$lang/plugins/$plugin/skills/$skill'
-      path: '/$lang/plugins/$plugin/skills/$skill'
-      fullPath: '/$lang/plugins/$plugin/skills/$skill'
+    '/$lang/docs/plugins/$plugin/skills/$skill': {
+      id: '/$lang/docs/plugins/$plugin/skills/$skill'
+      path: '/$lang/docs/plugins/$plugin/skills/$skill'
+      fullPath: '/$lang/docs/plugins/$plugin/skills/$skill'
       preLoaderRoute: typeof DotDotRoutesPluginsSkillRouteImport
       parentRoute: typeof rootRouteImport
     }
@@ -363,8 +363,8 @@ declare module '@tanstack/react-router' {
 
 const rootRouteChildren: RootRouteChildren = {
   indexRoute: indexRoute,
-  DotDotRoutesHomeStartRoute: DotDotRoutesHomeStartRoute,
   DotDotRoutesHomeIndexRoute: DotDotRoutesHomeIndexRoute,
+  DotDotRoutesHomeStartRoute: DotDotRoutesHomeStartRoute,
   DotDotRoutesPluginsListRoute: DotDotRoutesPluginsListRoute,
   DotDotRoutesAgentsAgentRoute: DotDotRoutesAgentsAgentRoute,
   DotDotRoutesDocsConceptRoute: DotDotRoutesDocsConceptRoute,

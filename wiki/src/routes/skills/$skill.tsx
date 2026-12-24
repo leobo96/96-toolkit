@@ -5,7 +5,7 @@ import { isLang, t, type Lang } from '../../modules/_shared/lib/i18n'
 // Flat alias /<lang>/skills/<skill>/ -> canonical nested
 // /<lang>/plugins/<plugin>/skills/<skill>/ (ownership stays visible in the canonical URL). Static redirect page: GitHub
 // Pages has no server redirects.
-export const Route = createFileRoute('/$lang/skills/$skill')({
+export const Route = createFileRoute('/$lang/docs/skills/$skill')({
   loader: ({ params }) => {
     if (!isLang(params.lang)) throw notFound()
     const skill = skillByName[params.skill]
@@ -17,13 +17,13 @@ export const Route = createFileRoute('/$lang/skills/$skill')({
       { title: `${loaderData?.skill?.name ?? ''} — 96 Toolkit*` },
       {
         httpEquiv: 'refresh',
-        content: `0; url=${basePath()}/${loaderData?.lang}/plugins/${loaderData?.skill?.plugin}/skills/${loaderData?.skill?.name}/`,
+        content: `0; url=${basePath()}/${loaderData?.lang}/docs/plugins/${loaderData?.skill?.plugin}/skills/${loaderData?.skill?.name}/`,
       },
     ],
     links: [
       {
         rel: 'canonical',
-        href: `${basePath()}/${loaderData?.lang}/plugins/${loaderData?.skill?.plugin}/skills/${loaderData?.skill?.name}/`,
+        href: `${basePath()}/${loaderData?.lang}/docs/plugins/${loaderData?.skill?.plugin}/skills/${loaderData?.skill?.name}/`,
       },
     ],
   }),
@@ -33,7 +33,7 @@ export const Route = createFileRoute('/$lang/skills/$skill')({
 function AliasPage() {
   const { lang, skill }: any = Route.useLoaderData()
   const s = t(lang)
-  const href = `${basePath()}/${lang}/plugins/${skill.plugin}/skills/${skill.name}/`
+  const href = `${basePath()}/${lang}/docs/plugins/${skill.plugin}/skills/${skill.name}/`
   return (
     <section className="mx-auto max-w-measure px-16 py-48">
       <p className="font-mono text-small text-text-secondary">

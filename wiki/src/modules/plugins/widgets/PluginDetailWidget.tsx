@@ -5,17 +5,17 @@ import { FallbackNote } from '@leobo96/design-system/src/components/FallbackNote
 import { Typography } from '@leobo96/design-system/src/components/Typography'
 import { basePath } from '../../_shared/data/data'
 import { t, type Lang } from '../../_shared/lib/i18n'
-import { pluginSidebar, installCommand } from '../../_shared/lib/model'
+import { docsSidebar, installCommand } from '../../_shared/lib/model'
 import { prevNext } from '../../_shared/lib/sidebar.js'
 
 export function PluginDetailWidget({ lang, p, s }: { lang: Lang; p: any; s: ReturnType<typeof t> }) {
   const sec = p.sections
   const contents: Array<[string, string, number | null]> = []
-  if (sec.startHere) contents.push([s.groupGetStarted, `plugins/${p.name}/get-started/`, null])
-  if (sec.guides.length) contents.push([s.groupGuides, `plugins/${p.name}/skills/${sec.guides[0]}/`, sec.guides.length])
-  if (sec.concepts.length) contents.push([s.groupConcepts, `concepts/${sec.concepts[0]}/`, sec.concepts.length])
-  if (sec.reference.length) contents.push([s.groupReference, `plugins/${p.name}/skills/${[...sec.reference].sort()[0]}/`, sec.reference.length])
-  if (sec.agents.length) contents.push([s.groupAgents, `agents/${sec.agents[0]}/`, sec.agents.length])
+  if (sec.startHere) contents.push([s.groupGetStarted, `docs/plugins/${p.name}/get-started/`, null])
+  if (sec.guides.length) contents.push([s.groupGuides, `docs/plugins/${p.name}/skills/${sec.guides[0]}/`, sec.guides.length])
+  if (sec.concepts.length) contents.push([s.groupConcepts, `docs/concepts/${sec.concepts[0]}/`, sec.concepts.length])
+  if (sec.reference.length) contents.push([s.groupReference, `docs/plugins/${p.name}/skills/${[...sec.reference].sort()[0]}/`, sec.reference.length])
+  if (sec.agents.length) contents.push([s.groupAgents, `docs/agents/${sec.agents[0]}/`, sec.agents.length])
   const headings = [
     { id: 'install', title: s.install },
     { id: 'purpose', title: s.purpose },
@@ -25,9 +25,9 @@ export function PluginDetailWidget({ lang, p, s }: { lang: Lang; p: any; s: Retu
   return (
     <DocsPageLayout
       lang={lang}
-      sidebar={pluginSidebar(p)}
-      href={`plugins/${p.name}/`}
-      crumbs={[{ title: s.navPlugins, href: 'plugins/' }, { title: p.displayName }]}
+      sidebar={docsSidebar(p)}
+      href={`docs/plugins/${p.name}/`}
+      crumbs={[{ title: s.navPlugins, href: 'docs/plugins/' }, { title: p.displayName }]}
       type={s.typeOverview}
       where={[[s.whereLabelPlugin, `${p.name}@96-toolkit`], [s.whereLabelType, p.ownerOnly ? 'owner' : p.kind]]}
       title={p.displayName}
@@ -41,24 +41,24 @@ export function PluginDetailWidget({ lang, p, s }: { lang: Lang; p: any; s: Retu
       headings={headings}
     >
       {lang === 'it' ? <FallbackNote text={s.fallback} /> : null}
-      <section className="flex flex-col gap-16">
+      <section className="flex flex-col gap-24">
         <Typography preset="jobTitle" weight="semibold" as="h2" id="install">{s.install}</Typography>
         {p.ownerOnly ? (
           <Typography preset="body" tone="secondary" as="p">{s.noInstallOwner} ({p.ownerPieceCount} {s.ownerPieces}.)</Typography>
         ) : (
-          <InstallCommand command={installCommand(p.name)} />
+          <InstallCommand command={installCommand(p.name)} copyLabel={s.copy} copiedLabel={s.copied} />
         )}
       </section>
-      <section className="flex flex-col gap-16">
+      <section className="flex flex-col gap-24">
         <Typography preset="jobTitle" weight="semibold" as="h2" id="purpose">{s.purpose}</Typography>
         <Typography preset="body" tone="secondary" as="p">{p.description}</Typography>
-        {p.note ? <p>{p.note}</p> : null}
+        {p.note ? <Typography preset="body" tone="secondary" as="p">{p.note}</Typography> : null}
         <Typography preset="small" fontVariant="mono" tone="secondary" as="p">
-          {p.skillCount} {s.skillsCount} · {sec.agents.length} {s.groupAgents.toLowerCase()} · {s.version} {p.version}
+          {p.skillCount} {p.skillCount === 1 ? s.skillCountOne : s.skillsCount} · {sec.agents.length} {sec.agents.length === 1 ? s.agentCountOne : s.groupAgents.toLowerCase()} · {s.version} {p.version}
         </Typography>
       </section>
       {contents.length ? (
-        <section className="flex flex-col gap-16">
+        <section className="flex flex-col gap-24">
           <Typography preset="jobTitle" weight="semibold" as="h2" id="contents">{s.contentsTitle}</Typography>
           <GroupedLinkList
             items={contents.map(([label, href, n]) => ({
@@ -72,7 +72,7 @@ export function PluginDetailWidget({ lang, p, s }: { lang: Lang; p: any; s: Retu
         </section>
       ) : null}
       {p.name === 'guard' ? (
-        <section className="flex flex-col gap-16">
+        <section className="flex flex-col gap-24">
           <Typography preset="jobTitle" weight="semibold" as="h2" id="hooks">{s.hooks}</Typography>
           <ul className="flex flex-col font-mono text-regular">
             {p.hooks.map((h: string) => (

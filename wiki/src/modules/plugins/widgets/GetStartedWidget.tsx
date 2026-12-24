@@ -4,7 +4,7 @@ import { InstallCommand } from '@leobo96/design-system/src/components/InstallCom
 import { Typography } from '@leobo96/design-system/src/components/Typography'
 import { basePath } from '../../_shared/data/data'
 import { t, type Lang } from '../../_shared/lib/i18n'
-import { MARKETPLACE_COMMAND, installCommand, pluginSidebar } from '../../_shared/lib/model'
+import { MARKETPLACE_COMMAND, installCommand, docsSidebar } from '../../_shared/lib/model'
 import { prevNext } from '../../_shared/lib/sidebar.js'
 
 export function GetStartedWidget({
@@ -21,11 +21,11 @@ export function GetStartedWidget({
   return (
     <DocsPageLayout
       lang={lang}
-      sidebar={pluginSidebar(p)}
-      href={`plugins/${p.name}/get-started/`}
+      sidebar={docsSidebar(p)}
+      href={`docs/plugins/${p.name}/get-started/`}
       crumbs={[
-        { title: s.navPlugins, href: 'plugins/' },
-        { title: p.displayName, href: `plugins/${p.name}/` },
+        { title: s.navPlugins, href: 'docs/plugins/' },
+        { title: p.displayName, href: `docs/plugins/${p.name}/` },
         { title: s.typeGetStarted },
       ]}
       type={s.typeGetStarted}
@@ -43,22 +43,22 @@ export function GetStartedWidget({
       headings={[{ id: 'install', title: s.install }, { id: 'first', title: s.startHereCard }]}
     >
       {lang === 'it' ? <FallbackNote text={s.fallback} /> : null}
-      <section className="flex flex-col gap-16">
+      <section className="flex flex-col gap-24">
         <Typography preset="jobTitle" weight="semibold" as="h2" id="install">{s.install}</Typography>
         {p.ownerOnly ? (
           <Typography preset="body" tone="secondary" as="p">{s.noInstallOwner}</Typography>
         ) : (
           <>
-            <InstallCommand command={MARKETPLACE_COMMAND} />
-            <InstallCommand command={installCommand(p.name)} />
+            <InstallCommand command={MARKETPLACE_COMMAND} copyLabel={s.copy} copiedLabel={s.copied} />
+            <InstallCommand command={installCommand(p.name)} copyLabel={s.copy} copiedLabel={s.copied} />
           </>
         )}
       </section>
-      <section className="flex flex-col gap-16">
+      <section className="flex flex-col gap-24">
         <Typography preset="jobTitle" weight="semibold" as="h2" id="first">{s.startHereCard}</Typography>
         <a
-          href={`${basePath()}/${lang}/plugins/${p.name}/skills/${skill.name}/`}
-          className="flex flex-col gap-8 border border-border-subtle bg-surface-card p-16 text-text-primary no-underline"
+          href={`${basePath()}/${lang}/docs/plugins/${p.name}/skills/${skill.name}/`}
+          className="flex flex-col gap-8 border-0 border-y border-solid border-border-subtle py-16 text-text-primary no-underline hover:text-accent-text-small"
         >
           <Typography preset="body" weight="semibold" as="span">{skill.name}</Typography>
           <Typography preset="body" tone="secondary" as="span">{skill.description}</Typography>

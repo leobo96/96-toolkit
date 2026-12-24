@@ -31,21 +31,13 @@ const Wiki = () => {
     searchEntries={searchEntries}
     shim={SHIM}
     themeScript={THEME}
-    navItems={[
-      ['start', 'navStart'],
-      ['plugins', 'navPlugins'],
-      ['concepts', 'navConcepts'],
-      ['skills', 'navReference'],
-      ['resources/faq', 'navResources'],
-    ]}
+    navItems={[['docs', 'navDocs']]}
     siteName="96 Toolkit"
     openEvent="wiki:open-palette"
     suggestions={['qa', 'use-case-bugfix', 'sign-off']}
     sourceUrl="https://github.com/leobo96/96-toolkit/edit/main/"
     headExtra={
       <>
-        <meta name="theme-color" media="(prefers-color-scheme: light)" content="#EDE6DA" />
-        <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#2D292E" />
         <meta name="color-scheme" content="light dark" />
         <HeadContent />
         {consent === true && <UmamiScript />}
@@ -53,8 +45,8 @@ const Wiki = () => {
     }
     bodyScripts={<Scripts />}
   >
-    <CookieBanner />
     <Outlet />
+    <CookieBanner lang={location.pathname.split('/').includes('it') ? 'it' : 'en'} />
   </WikiLayout>
   )
 }
@@ -65,11 +57,10 @@ const Wiki = () => {
 // hash, maps it through the generated redirects.json (from
 // scripts/renames.tsv) and replaces the location. Works identically on
 // GitHub Pages and Vercel.
-const SHIM = `(function(){var h=location.hash;if(!h||h.length<3||h[1]!=='/')return;var m=location.pathname.match(/^(.*?)\\\\\\\\/(en|it)\\\\\\\\/?$/);var base=m?m[1]:location.pathname.replace(/\\\\\\\\/$/,'');var lang=m?m[2]:'en';fetch(base+'/redirects.json').then(function(r){return r.json()}).then(function(map){var p=h.slice(2).replace(/\\\\\\\\.md$/,'');var parts=p.split('/');var target=null;if(parts[0]==='skills')target=map.skills[parts[1]];else if(parts[0]==='agents')target=map.agents[parts[1]];else if(parts[0]==='plugins')target=(parts[2]==='skills'&&parts[3])?map.skills[parts[3]]:map.plugins[parts[1]];else target=map.pages[p];if(target!==null&&target!==undefined)location.replace(base+'/'+lang+'/'+target)}).catch(function(){})})()`;
-// Resolves the saved choice (light | dark | auto) into data-theme before first paint.
-// The shared theme's dark: variant follows [data-theme="dark"] only, so Auto is
-// resolved here from the OS preference, and re-resolved when it changes.
-const THEME = `(function(){var d=document.documentElement,m=matchMedia('(prefers-color-scheme: dark)');function c(){try{var v=localStorage.getItem('wiki-theme');return v==='light'||v==='dark'?v:'auto'}catch(e){return'auto'}}function a(){var v=c();d.dataset.theme=v==='auto'?(m.matches?'dark':'light'):v}a();m.addEventListener('change',function(){if(c()==='auto')a()})})()`;
+const SHIM = `(function(){var h=location.hash;if(!h||h.length<3||h[1]!=='/')return;var m=location.pathname.match(/^(.*?)\\/(en|it)\\/?$/);var base=m?m[1]:location.pathname.replace(/\\/$/,'');var lang=m?m[2]:'en';fetch(base+'/redirects.json').then(function(r){return r.json()}).then(function(map){var p=h.slice(2).replace(/\\.md$/,'');var parts=p.split('/');var target=null;if(parts[0]==='skills')target=map.skills[parts[1]];else if(parts[0]==='agents')target=map.agents[parts[1]];else if(parts[0]==='plugins')target=(parts[2]==='skills'&&parts[3])?map.skills[parts[3]]:map.plugins[parts[1]];else target=map.pages[p];if(target!==null&&target!==undefined)location.replace(base+'/'+lang+'/'+target)}).catch(function(){})})()`;
+// Light first (R-light-first): dark only when the visitor chose it. Applied before
+// first paint; the shared theme's dark: variant follows [data-theme="dark"].
+const THEME = `(function(){var v;try{v=localStorage.getItem('wiki-theme')}catch(e){}document.documentElement.dataset.theme=v==='dark'?'dark':'light';try{if(localStorage.getItem('cookie-consent'))document.documentElement.dataset.consent='set'}catch(e){}})()`;
 
 export const Route = createRootRoute({
   head: () => ({
@@ -92,22 +83,27 @@ export const Route = createRootRoute({
       { property: 'og:url', content: 'https://leobo96.github.io/96-toolkit/' },
       // Absolute URL: scrapers ignore relative og:image.
       { property: 'og:image', content: 'https://leobo96.github.io/96-toolkit/logo.svg' },
-      { name: 'theme-color', media: '(prefers-color-scheme: light)', content: '#EDE6DA' },
-      { name: 'theme-color', media: '(prefers-color-scheme: dark)', content: '#2D292E' },
+      { name: 'theme-color', content: '#EDE6DA' },
       { name: 'color-scheme', content: 'light dark' },
       { name: 'twitter:card', content: 'summary' },
     ],
     links: [{ rel: 'icon', href: `${basePath()}/favicon.svg`, type: 'image/svg+xml' }],
   }),
   component: Wiki,
-  notFoundComponent: () => (
+  notFoundComponent: () => <NotFound />,
+});
+
+function NotFound() {
+  const lang = useLocation().pathname.split('/').includes('it') ? 'it' : 'en'
+  const s = t(lang)
+  return (
     <section className="mx-auto flex max-w-measure flex-col gap-16 px-16 py-48">
       <Typography preset="sectionHeading" weight="semibold" as="h1" id="page-title" tabIndex={-1}>
         96 Toolkit<Ast />
       </Typography>
       <p className="text-text-secondary">
-        Not in the index. <a href={`${basePath()}/en/`}>home</a>
+        {s.notFound} <a href={`${basePath()}/${lang}/`}>{s.home}</a>
       </p>
     </section>
-  ),
-});
+  )
+}

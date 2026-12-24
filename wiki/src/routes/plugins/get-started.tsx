@@ -3,7 +3,7 @@ import { GetStartedWidget } from '../../modules/plugins/widgets/GetStartedWidget
 import { pluginByName, skillByName } from '../../modules/_shared/data/data'
 import { isLang, t, type Lang } from '../../modules/_shared/lib/i18n'
 
-export const Route = createFileRoute('/$lang/plugins/$plugin/get-started')({
+export const Route = createFileRoute('/$lang/docs/plugins/$plugin/get-started')({
   loader: ({ params }) => {
     if (!isLang(params.lang)) throw notFound()
     const plugin = pluginByName[params.plugin]

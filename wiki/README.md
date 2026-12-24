@@ -2,13 +2,16 @@
 
 The public reading/decision surface of 96 Toolkit: what to install, which
 piece does the thing you need, how the system reasons. Each plugin is its own
-docs area (Overview, Get started, Guides, Concepts, Reference, Agents) with an
-on-this-page rail and prev/next links; the home page is browse-by-job.
+part of one docs sidebar (Get started, Guides, Reference, Agents), with an
+on-this-page column and prev/next links. Two top-level places: the home page (a
+landing: install commands, a dark chapter with a real session, browse-by-job and
+the plugin index) and the docs.
 
 ## Routes and content
 
-- `/{en,it}/` home (jobs), `/start/`, `/plugins/<id>/` (+ `get-started/`, `skills/<skill>/`),
-  `/agents/`, `/concepts/`, `/skills/`, `/resources/{faq,troubleshooting,changelog}/`.
+- `/{en,it}/` home; `/{en,it}/docs/` start page, and under it `plugins/<id>/`
+  (+ `get-started/`, `skills/<skill>/`), `agents/`, `concepts/`, `skills/`,
+  `resources/{faq,troubleshooting,changelog}/`.
 - `content/en/sections.json` declares sections, groups and jobs; a plugin missing
   from a group fails the build. `faq.md` and `troubleshooting.md` feed Resources.
 - Data fields are derived by `scripts/generate.mjs` into `src/generated/*.json`.
@@ -72,20 +75,10 @@ unambiguous. `scripts/verify.mjs` asserts this against the registry.
 
 ## Information architecture
 
-Nav: `01 Plugins · 02 Skills · 03 Agents · 04 Concepts · 05 Start`, under
-`/<lang>/` with identical slugs. Home is an annotated index of the 19
-plugins (stable alphabetical numbering: qa is 15 and stays 15). Skill
-pages are nested (`/en/plugins/qa/skills/sign-off/`) with a flat alias
-redirect. Soul skills appear as sections of the agent page (the two
-manager-entry template layers on the manager-entry page). `admin` is
-visible in the index with an `owner — listed, not offered` note and no
-install command. Search is client-side over the generated index
-(19 plugins + 129 skills + 18 agents + 4 concepts), shortcut `/`, in the
-header of every page. `domains/` and `infrastructure/` are merged per the
-IA (guard hooks on the guard page, setup as Start, lint as an appendix of
-Policy and mechanism, routing-doing on the management page; the superseded and
-internal pages are out). Concepts are the 4 living ones; routing-doing is not a
-fifth concept by default.
+The header holds the wordmark, Docs, search, theme and language. Skill pages
+are nested (`/en/docs/plugins/qa/skills/sign-off/`) with a flat alias redirect.
+Soul skills appear on the agent page. Search is client-side over the generated
+index, shortcut `/`.
 
 English is canonical and the default (`/` → `/en/`). Italian covers the
 chrome, home and Start; names, commands and frontmatter descriptions stay
@@ -97,26 +90,19 @@ No piece is marked paid and no paid promise is made (decision A,
 2026-12-17): the asterisk is only the family mark in `96 Toolkit*`, with
 no footnote and no legend entry.
 
-## Redirects from the old wiki
+## Redirects
 
-Old public URLs are hash-based (`/en/#/skills/leo-....md`): the fragment
-never reaches a server, so no host can redirect them server-side. A
-client shim on every page reads the hash, maps it through the generated
-`redirects.json` (from `scripts/renames.tsv`, plus the IA section merges)
-and `location.replace`s to the new path. Path-based old plugin ids
-(`/en/plugins/qa/`) and flat skill aliases are static redirect
-pages, so GitHub Pages works without server rules; `vercel.json` carries
-the same redirects as host rules (168, far under the 2,048 limit).
+Old public URLs are hash-based (`/en/#/skills/leo-....md`): the fragment never
+reaches a server, so a client shim on every page maps it through the generated
+`redirects.json`. Addresses from before `docs/`, renamed plugins and the flat
+skill aliases are host rules in the generated `vercel.json`
+(`tests/redirects.test.mjs`); hosts without rules serve `404.html`, which
+redirects the pre-`docs/` paths.
 
 ## Deploy
 
-GitHub Pages now (`.github/workflows/wiki-pages.yml`, prepared but gated:
-it deploys on manual dispatch, or on push once the repository variable
-`WIKI_PAGES_ENABLED` is `true` — flip it only after deleting the two old
-Pages workflows, so deploys never compete). Vercel later if pieces ever
-become real sales: Hobby is non-commercial only by its terms, so
-the conforming tier is Pro; `vercel.json` here is ready (static output,
-root directory = `wiki/`), no account or project exists yet.
+Vercel, from `vercel.json` (root directory `wiki/`, static output). `BASE_PATH`
+builds a copy under a sub-path.
 
 ## Open decisions (defaults adopted, all reversible)
 

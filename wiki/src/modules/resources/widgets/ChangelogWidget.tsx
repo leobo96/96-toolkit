@@ -5,6 +5,7 @@ import { basePath } from '../../_shared/data/data'
 import { t, type Lang } from '../../_shared/lib/i18n'
 import { sanitizeHtml } from '../../_shared/lib/sanitize'
 import { prevNext } from '../../_shared/lib/sidebar.js'
+import { docsSidebar } from '../../_shared/lib/model'
 
 export function ChangelogWidget({ lang, changelog, s }: { lang: Lang; changelog: any[]; s: ReturnType<typeof t> }) {
   const taken = new Set<string>()
@@ -15,19 +16,20 @@ export function ChangelogWidget({ lang, changelog, s }: { lang: Lang; changelog:
       t={t}
       basePath={basePath}
       prevNext={prevNext}
-      sidebar={{ groups: [] }}
-      href="resources/changelog/"
+      sidebar={docsSidebar()}
+      href="docs/resources/changelog/"
       crumbs={[{ title: s.navResources }, { title: s.changelog }]}
       type={s.typeChangelog}
       where={[[s.whereLabelSection, s.navResources], [s.whereLabelType, s.typeChangelog]]}
       title={s.changelog}
       tracked={false}
       edit="CHANGELOG.md"
+      editBase="https://github.com/leobo96/96-toolkit/edit/main/"
       headings={entries.map((e: any) => ({ id: e.id, title: e.title }))}
     >
       {lang === 'it' ? <FallbackNote text={s.fallback} /> : null}
       {entries.map((e: any) => (
-        <section key={e.id} className="flex flex-col gap-12">
+        <section key={e.id} className="flex flex-col gap-24">
           <Typography preset="body" weight="semibold" as="h2" id={e.id}>
             {e.title}
           </Typography>

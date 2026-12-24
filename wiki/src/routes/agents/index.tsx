@@ -3,7 +3,7 @@ import { AgentsListWidget } from '../../modules/agents/widgets/AgentsListWidget'
 import { agents } from '../../modules/_shared/data/data'
 import { isLang, type Lang } from '../../modules/_shared/lib/i18n'
 
-export const Route = createFileRoute('/$lang/agents/')({
+export const Route = createFileRoute('/$lang/docs/agents/')({
   loader: ({ params }) => {
     if (!isLang(params.lang)) throw notFound()
     return { lang: params.lang as Lang }

@@ -1,64 +1,34 @@
-import { Ast } from '../../_shared/ui/ui'
-import { GroupedLinkList } from '@leobo96/design-system/src/components/GroupedLinkList'
+import { HomeHero } from './HomeHero'
 import { Typography } from '@leobo96/design-system/src/components/Typography'
-import { InstallCommand } from '@leobo96/design-system/src/components/InstallCommand'
-import { FallbackNote } from '@leobo96/design-system/src/components/FallbackNote'
-import { curated } from '../../_shared/lib/curated'
+import { curated, pluginSummary } from '../../_shared/lib/curated'
 import { t, type Lang } from '../../_shared/lib/i18n'
-import { MARKETPLACE_COMMAND, installCommand } from '../../_shared/lib/model'
 import { basePath } from '../../_shared/data/data'
+
+/** "1 skill", "8 skills"; nothing for a plugin with none. */
+const skillMeta = (count: number, s: ReturnType<typeof t>) =>
+  count === 0 ? undefined : `${count} ${count === 1 ? s.skillCountOne : s.skillsCount}`
 
 const hrefFor = (lang: Lang, href: string) => `${basePath()}/${lang}/${href}`
 
 export function HomeWidget({ lang, data, pluginByName }: { lang: Lang; data: any; pluginByName: any }) {
   const s = t(lang)
-  const paths: Array<[string, string, string]> = [
-    [s.start, s.pathStart, 'start/'],
-    [s.browseByJob, s.pathJobsSub, '#jobs'],
-    [s.navPlugins, s.pathPlugins, 'plugins/'],
-  ]
   return (
-    <div className="mx-auto flex max-w-page flex-col gap-48 px-16 py-48">
-      <header className="flex max-w-measure flex-col gap-16">
-        <Typography preset="sectionHeading" weight="semibold" as="h1" id="page-title" tabIndex={-1}>
-          96 Toolkit<Ast />
-        </Typography>
-        <Typography preset="body" tone="secondary">{s.lede}</Typography>
-        <Typography preset="body" tone="secondary">{s.sublede}</Typography>
-        <InstallCommand command={`${MARKETPLACE_COMMAND} && ${installCommand('qa')}`} />
-        {lang === 'it' ? <FallbackNote text={s.fallback} /> : null}
-      </header>
-      <section aria-labelledby="start-here" className="flex flex-col gap-16 scroll-mt-header">
-        <Typography preset="small" fontVariant="mono" uppercase spaced tone="secondary" weight="normal" as="h2" id="start-here">{s.homeStartHere}</Typography>
-        <ul className="flex max-w-measure flex-col">
-          {paths.map(([title, sub, href]) => (
-            <li key={href}>
-              <a
-                href={href.startsWith('#') ? href : hrefFor(lang, href)}
-                className="flex min-h-44 items-baseline justify-between gap-16 border-b border-border-subtle py-12 text-text-primary no-underline"
-              >
-                <Typography preset="body" weight="semibold" as="span">{title}</Typography>
-                <span className="shrink-0">
-                  <Typography preset="small" fontVariant="mono" tone="secondary" as="span">{sub}</Typography>
-                </span>
-              </a>
-            </li>
-          ))}
-        </ul>
-        </section>
-        <section id="jobs" aria-labelledby="jobs-title" className="flex max-w-measure flex-col gap-16 scroll-mt-header">
-        <Typography preset="small" fontVariant="mono" uppercase spaced tone="secondary" weight="normal" as="h2" id="jobs-title">{s.browseByJob}</Typography>
-        <ul className="flex flex-col">
+    <>
+      <HomeHero lang={lang} />
+      <div className="mx-auto flex max-w-page flex-col gap-section-y px-32 py-section-y max-phone:px-16 tiny:px-8">
+        <section id="jobs" aria-labelledby="jobs-title" className="flex flex-col gap-32 scroll-mt-header">
+        <Typography preset="sectionHeading" weight="semibold" as="h2" id="jobs-title">{s.browseByJob}</Typography>
+        <ul className="grid gap-x-48 lg:grid-cols-2">
           {data.jobs.map(([label, plugin, skill]: [string, string, string | null]) => (
             <li key={label}>
               <a
-                href={hrefFor(lang, skill ? `plugins/${plugin}/skills/${skill}/` : `plugins/${plugin}/`)}
-                className="flex min-h-44 items-baseline justify-between gap-16 border-b border-border-subtle py-12 text-text-primary no-underline"
+                href={hrefFor(lang, skill ? `docs/plugins/${plugin}/skills/${skill}/` : `docs/plugins/${plugin}/`)}
+                className="flex min-h-44 items-baseline justify-between gap-16 border-b border-border-subtle py-16 text-text-primary no-underline hover:text-accent-text-small max-phone:flex-col max-phone:gap-2"
               >
                 <span>{curated(lang, label, label)}</span>
                 <span className="shrink-0">
                   <Typography preset="small" fontVariant="mono" tone="secondary" as="span">
-                    {skill ? plugin : `${plugin} · ${s.noGuideYet}`}
+                    {plugin}
                   </Typography>
                 </span>
               </a>
@@ -66,25 +36,49 @@ export function HomeWidget({ lang, data, pluginByName }: { lang: Lang; data: any
           ))}
         </ul>
         </section>
-        <section id="by-purpose" aria-labelledby="by-purpose-title" className="flex flex-col gap-24">
-        <Typography preset="small" fontVariant="mono" uppercase spaced tone="secondary" weight="normal" as="h2" id="by-purpose-title">{s.pluginsByPurpose}</Typography>
+        <section id="by-purpose" aria-labelledby="by-purpose-title" className="flex flex-col gap-40">
+        <Typography preset="sectionHeading" weight="semibold" as="h2" id="by-purpose-title">{s.pluginsByPurpose}</Typography>
+        <div className="max-w-measure">
+          <Typography preset="body" tone="secondary">{s.sublede}</Typography>
+        </div>
         {data.groups.map((g: any) => (
-          <div key={g.id} className="flex flex-col gap-8">
-            <Typography preset="body" weight="semibold" as="h3">{curated(lang, g.id, g.title)}</Typography>
-            <GroupedLinkList
-              items={g.plugins.map((name: string) => ({
-                href: `${basePath()}/${lang}/plugins/${name}/`,
-                label: pluginByName[name].displayName,
-                description: pluginByName[name].description,
-                meta: pluginByName[name].ownerOnly ? `owner · ${s.listedNotOffered}` : `${pluginByName[name].skillCount} ${s.skillsCount}`,
-              }))}
-            />
+          <div key={g.id} className="grid gap-x-32 gap-y-8 border-0 border-t border-solid border-border-subtle pt-32 lg:grid-cols-label">
+            <Typography preset="jobTitle" weight="semibold" as="h3">{curated(lang, g.id, g.title)}</Typography>
+            <ul className="m-0 grid list-none content-start gap-x-32 p-0 md:grid-cols-2">
+              {g.plugins.map((name: string) => {
+                const plugin = pluginByName[name]
+                const meta = plugin.ownerOnly ? s.ownerShort : skillMeta(plugin.skillCount, s)
+                return (
+                  <li key={name}>
+                    <a href={hrefFor(lang, `docs/plugins/${name}/`)} className="flex min-h-44 flex-col gap-4 py-12 text-text-primary no-underline hover:text-accent-text-small">
+                      <span className="flex min-h-24 items-baseline justify-between gap-12">
+                        <Typography preset="regular" fontVariant="mono" weight="semibold" tone="inherit" as="span">{plugin.displayName}</Typography>
+                        {meta ? (
+                          <span className="flex shrink-0">
+                            <Typography preset="small" fontVariant="mono" tone="secondary" as="span">{meta}</Typography>
+                          </span>
+                        ) : null}
+                      </span>
+                      <Typography preset="body" tone="secondary" as="span">{pluginSummary(lang, name, plugin.description)}</Typography>
+                    </a>
+                  </li>
+                )
+              })}
+            </ul>
           </div>
         ))}
-        <Typography preset="body" tone="secondary" as="p">{s.ownerLine}</Typography>
         {lang === 'it' ? <Typography preset="body" tone="secondary" as="p">{s.dataInEnglish}</Typography> : null}
-        <Typography preset="body" tone="secondary" as="p">{s.history}</Typography>
       </section>
-    </div>
+        <section aria-labelledby="docs-title" className="flex flex-col items-start gap-24 border-0 border-t border-solid border-border-subtle pt-section-y">
+          <Typography preset="sectionHeading" weight="semibold" as="h2" id="docs-title">{s.docsTitle}</Typography>
+          <div className="max-w-measure">
+            <Typography preset="body" tone="secondary" as="p">{s.docsLede}</Typography>
+          </div>
+          <a href={hrefFor(lang, 'docs/')} className="inline-flex min-h-44 items-center">
+            <Typography preset="small" fontVariant="mono" tone="inherit" as="span">{s.readDocs}</Typography>
+          </a>
+        </section>
+      </div>
+    </>
   )
 }

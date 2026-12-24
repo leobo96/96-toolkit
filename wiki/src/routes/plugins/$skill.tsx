@@ -3,7 +3,7 @@ import { SkillDetailWidget } from '../../modules/skills/widgets/SkillDetailWidge
 import { agents, loadBody, pluginByName, skillByName } from '../../modules/_shared/data/data'
 import { isLang, t, type Lang } from '../../modules/_shared/lib/i18n'
 
-export const Route = createFileRoute('/$lang/plugins/$plugin/skills/$skill')({
+export const Route = createFileRoute('/$lang/docs/plugins/$plugin/skills/$skill')({
   loader: async ({ params }) => {
     if (!isLang(params.lang)) throw notFound()
     const skill = skillByName[params.skill]

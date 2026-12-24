@@ -4,7 +4,7 @@ import { GroupedLinkList } from '@leobo96/design-system/src/components/GroupedLi
 import { basePath } from '../../_shared/data/data'
 import { Typography } from '@leobo96/design-system/src/components/Typography'
 import { t, type Lang } from '../../_shared/lib/i18n'
-import { toolkitSidebar } from '../../_shared/lib/model'
+import { docsSidebar } from '../../_shared/lib/model'
 import { searchEntries } from '../../_shared/lib/search.js'
 import { prevNext } from '../../_shared/lib/sidebar.js'
 
@@ -17,8 +17,8 @@ export function SkillsListWidget({ lang, entries, plugins, counts }: { lang: Lan
   return (
     <DocsPageLayout
       lang={lang}
-      sidebar={toolkitSidebar()}
-      href="skills/"
+      sidebar={docsSidebar()}
+      href="docs/skills/"
       crumbs={[{ title: s.navReference }, { title: s.allSkills }]}
       type={s.typeReference}
       where={[[s.whereLabelSection, s.navReference], [s.whereLabelType, s.typeReference]]}
@@ -40,7 +40,7 @@ export function SkillsListWidget({ lang, entries, plugins, counts }: { lang: Lan
           value={q}
           onChange={(e: any) => setQ(e.target.value)}
           placeholder={s.searchSkills}
-          className="min-h-44 w-full max-w-measure rounded-2 border border-border-subtle bg-surface-page px-12 font-mono text-body text-text-primary"
+          className="min-h-44 w-full max-w-measure rounded-8 border border-border-subtle bg-surface-page px-12 font-mono text-body text-text-primary"
         />
       </label>
       <Typography preset="small" fontVariant="mono" tone="secondary" as="p" aria-live="polite">
@@ -55,7 +55,7 @@ export function SkillsListWidget({ lang, entries, plugins, counts }: { lang: Lan
           items: shown
             .filter((e: any) => e.plugin === p.name)
             .map((sk: any) => ({
-              href: `${basePath()}/${lang}/plugins/${sk.plugin}/skills/${sk.name}/`,
+              href: `${basePath()}/${lang}/docs/plugins/${sk.plugin}/skills/${sk.name}/`,
               label: sk.name,
               description: sk.description,
               titleClassName: "font-mono text-regular break-words",

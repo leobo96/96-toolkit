@@ -8,7 +8,7 @@ export function headingsOf(html: string): Array<{ id: string; title: string }> {
 
 // Root-relative internal links from the generator get the language and base path.
 export function localize(html: string, lang: string, base: string): string {
-  return html.replace(/<a data-internal href="\//g, `<a href="${base}/${lang}/`)
+  return html.replace(/<a data-internal href="\/(start\/)?/g, `<a href="${base}/${lang}/docs/`)
 }
 
 export function slugify(text: string, taken: Set<string>): string {
