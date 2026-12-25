@@ -62,7 +62,7 @@ pre{white-space:pre-wrap;word-break:break-word;font:inherit}
 .item summary{display:flex;gap:8px;flex-wrap:wrap;align-items:baseline;font-weight:400}.item summary .ti{flex:1;min-width:220px}
 .rail{display:flex;gap:8px;align-items:center;overflow-x:auto;padding:12px 16px;border-bottom:1px solid var(--line)}
 .rail h2{display:none}
-.rail button{display:flex;gap:8px;align-items:center;flex:none;border-color:transparent;background:none;color:var(--ink2);text-align:left;white-space:nowrap}
+.rail button{position:relative;display:flex;gap:8px;align-items:center;flex:none;border-color:transparent;background:none;color:var(--ink2);text-align:left;white-space:nowrap}
 .rail button[aria-current=true]{background:var(--tint);color:var(--blue-h)}
 .rail .count{margin-left:auto;font-size:12px;font-weight:400;color:var(--ink3);font-variant-numeric:tabular-nums}
 .rail .mark{width:16px;height:16px;flex:none;color:var(--ok)}
@@ -141,10 +141,10 @@ const fmt = at => at ? new Date(at).toLocaleString('it-IT',{day:'numeric',month:
 const slug = s => s.normalize('NFD').replace(/[^a-zA-Z0-9]+/g,'-');
 
 const answers = {}, notes = {}, plans = {};
-let sub = 'open', ready = false, db = null, nodes = {}, tab = 'piano', lane = groups[0]?.id ?? null;
+let sub = 'open', ready = false, db = null, nodes = {}, tab = 'piano', lane = '';  /* '' is the all-lanes view */
 const lanes = {};
 const decided = id => !!(answers[id] && answers[id].choice && answers[id].reopened !== true);
-const group = () => lane;
+const group = () => lane || null;
 const inGroup = c => !group() || (c.groups||[]).includes(group());
 const groupItems = () => items.filter(i => !group() || i.group === group());
 
@@ -159,10 +159,10 @@ function checkMark(){
   svg.append(path); return svg;
 }
 if (groups.length){
-  $('rail').hidden = false; $('shell').classList.add('has-lanes'); $('railtitle').textContent = D.groupsLabel || 'Gruppi';
-  for (const g of groups){
+  $('rail').hidden = false; $('shell').classList.add('has-lanes'); $('railtitle').textContent = D.groupsLabel || 'Corsie';
+  for (const g of [{id:'', label:D.allLabel || 'Tutte le corsie'}, ...groups]){
     const mark = checkMark(), count = el('span',{class:'count'}), said = el('span',{class:'sr'});
-    const b = el('button',{type:'button'}, mark, el('span',{text:g.label||g.id}), count, said);
+    const b = el('button',{type:'button'}, mark, el('span',{text:String(g.label||g.id).replace(/\s*\(\d+ issue[^)]*\)$/,'').trim()}), count, said);
     b.addEventListener('click',()=>setLane(g.id));
     lanes[g.id] = {b,mark,count,said};
     $('rail').append(b);
@@ -170,10 +170,10 @@ if (groups.length){
 }
 function updateLanes(){
   for (const [id,l] of Object.entries(lanes)){
-    const list = cards.filter(c=>(c.groups||[]).includes(id));
+    const list = id ? cards.filter(c=>(c.groups||[]).includes(id)) : cards;
     const done = list.filter(c=>decided(c.id)).length, all = ready && list.length > 0 && done === list.length;
-    l.count.textContent = ready ? done+'/'+list.length : list.length;
-    l.said.textContent = all ? 'tutte decise' : ready ? 'decise' : 'schede';
+    l.count.textContent = !list.length ? '–' : ready ? done+'/'+list.length : list.length;
+    l.said.textContent = !list.length ? 'nessuna scheda' : all ? 'tutte decise' : ready ? 'decise' : 'schede';
     l.mark.classList.toggle('done', all);
     l.b.setAttribute('aria-current', id === lane);
   }
@@ -184,7 +184,7 @@ function fillOwners(){
   $('who').append(el('option',{value:'',text:'Chiunque decida'}), ...owners.map(w=>el('option',{value:w,text:w})));
 }
 function setLane(id){
-  if (!groups.some(g=>g.id===id)) return;
+  if (id && !groups.some(g=>g.id===id)) return;
   lane = id;
   try{ localStorage.setItem('group',id); }catch(e){}
   fillOwners(); update(); renderPlan(); renderSpecs();
@@ -208,14 +208,23 @@ function savingNote(store, col, id, label){
 function renderPlan(){
   const p = $('tab-piano'); p.textContent = '';
   if (D.tldr?.length) p.append(el('div',{class:'callout lead'}, D.tldr.map(t=>el('p',{text:t}))));
-  const g = groups.find(x=>x.id===group());
-  const steps = g?.plan || D.plan || [];
   const key = slug(group() || 'piano');
   p.append(H('🗒️','Note sul piano'), savingNote(plans,'plans',key,'Ordine, perimetro, chi fa cosa'));
-  const openCards = cards.filter(c=>inGroup(c) && !decided(c.id));
+  const g = groups.find(x=>x.id===group());
+  if (g) renderSteps(p, g.plan || D.plan || [], c=>(c.groups||[]).includes(g.id), i=>i.group===g.id);
+  else if (D.plan || !groups.length) renderSteps(p, D.plan || [], ()=>true, ()=>true);
+  else for (const x of groups){
+    if (!x.plan?.length) continue;
+    const box = el('details',{class:'lane'}, el('summary',{text:x.label||x.id}));
+    p.append(box);
+    renderSteps(box, x.plan, c=>(c.groups||[]).includes(x.id), i=>i.group===x.id);
+  }
+}
+function renderSteps(p, steps, hasCard, hasItem){
+  const openCards = cards.filter(c=>hasCard(c) && !decided(c.id));
   const waiting = new Set(steps.some(s=>s.decide) ? openCards.flatMap(c=>c.issues||[]) : []);
   for (const s of steps){
-    const list = s.decide ? groupItems().filter(i=>waiting.has(i.id)).map(i=>i.id) : (s.ids||[]).filter(id=>!waiting.has(id));
+    const list = s.decide ? items.filter(hasItem).filter(i=>waiting.has(i.id)).map(i=>i.id) : (s.ids||[]).filter(id=>!waiting.has(id));
     const art = el('article',{class:'card step'},
       el('h3',{}, el('span',{'aria-hidden':'true',text:(s.icon||'▫️')+' '}), s.title+' ('+(s.decide?openCards.length+' schede, '+list.length+' issue':list.length)+')'),
       s.hint?el('p',{class:'cap',text:s.hint}):null);
@@ -341,10 +350,10 @@ function route(){
 try { const s = localStorage.getItem('group'); if (groups.some(g=>g.id===s)) lane = s; } catch(e){}
 addEventListener('hashchange',route); renderAll(); route();
 
-window.claude?.hot?.snapshot(()=>({sub, group:group(), drafts:Object.fromEntries(Object.values(nodes).filter(n=>n.dirty).map(n=>[n.c.id,{note:n.note.value,choice:n.radios.find(r=>r.checked)?.value}])), general:noteDirty?$('general').value:null}));
+window.claude?.hot?.snapshot(()=>({sub, group:lane, drafts:Object.fromEntries(Object.values(nodes).filter(n=>n.dirty).map(n=>[n.c.id,{note:n.note.value,choice:n.radios.find(r=>r.checked)?.value}])), general:noteDirty?$('general').value:null}));
 function restore(s){
   if (!s) return;
-  if (s.group) setLane(s.group);
+  if (s.group != null) setLane(s.group);
   for (const [id,d] of Object.entries(s.drafts||{})){ const n = nodes[id]; if (!n) continue; n.note.value = d.note; for (const r of n.radios) r.checked = r.value === d.choice; n.dirty = true; }
   if (s.general != null){ $('general').value = s.general; noteDirty = true; }
   if (s.sub) setSub(s.sub);

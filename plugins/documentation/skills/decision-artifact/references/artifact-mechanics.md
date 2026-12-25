@@ -44,7 +44,7 @@ Hosted: `db_list` with the artifact slug and collection `answers` (and `notes`);
   "plan": [] }
 ```
 
-- `groups` adds a lane sidebar (heading `groupsLabel`, decided count and completion mark per lane) that filters every tab; without it `plan` is the whole page's plan.
+- `groups` adds a lane sidebar (heading `groupsLabel`, an all-lanes entry named `allLabel`, decided count and completion mark per lane) that filters every tab; without it `plan` is the whole page's plan.
 - `items` adds the «Specifiche» tab. Without it the tab is hidden.
 - The step with `decide: true` lists the open cards and holds their issues back from the later steps.
 - The page also writes `notes/<item id>` and `plans/<group or "piano">`, each `{text, at}`.
