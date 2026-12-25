@@ -23,7 +23,7 @@ This file only adds what is the wiki's own (`wiki/`).
 - Soft corners: every box, control and framed item has an 8px radius; no sharp corners. Hairline dividers stay straight.
 - The home is a landing page: an opening on the drafting field (title, italic
   lede, the two install commands), a `Slab` with the four steps of a request and
-  one real session in a framed panel, then paper with browse by
+  one feature built this way (a Plannix feature, no link: private repo) in a framed panel, then paper with browse by
   job and the plugin index.
 - Two top-level places: the landing page and the docs (`/<lang>/docs/...`). The
   header is the name (home), "Docs", search, theme and language; no section

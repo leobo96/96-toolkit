@@ -6,11 +6,7 @@ import { t, type Lang } from '../../_shared/lib/i18n'
 import { MARKETPLACE_COMMAND, installCommand } from '../../_shared/lib/model'
 import { basePath } from '../../_shared/data/data'
 
-/* The quote stays as typed, in both languages. */
-const ASK = '“we do not design if first we haven\'t checked design references with mobbin and refero”'
-const SOURCE = 'https://github.com/leobo96/96-toolkit/pull/239'
-
-/** The opening on the drafting field, then the dark chapter: how a request runs, and a real one. */
+/** The opening on the drafting field, then the dark chapter: how a request runs, and a feature built this way. */
 export function HomeHero({ lang }: { lang: Lang }) {
   const s = t(lang)
   const steps = [
@@ -21,7 +17,7 @@ export function HomeHero({ lang }: { lang: Lang }) {
   ]
   /* Each line carries the number of the step above that it belongs to. */
   const session = [
-    ['01', 'you', ASK],
+    ['01', 'you', s.sessionAsk],
     ['01', 'route', s.sessionRoute],
     ['02', 'skill', s.sessionSkill],
     ['03', 'check', s.sessionCheck],
@@ -74,9 +70,9 @@ export function HomeHero({ lang }: { lang: Lang }) {
               <span className="py-12">
                 <Typography preset="small" fontVariant="mono" as="span">{s.sessionTitle}</Typography>
               </span>
-              <a href={SOURCE} className="inline-flex min-h-44 items-center">
-                <Typography preset="small" fontVariant="mono" tone="inherit" as="span">{s.sessionSource} ↗</Typography>
-              </a>
+              <span className="py-12 text-text-secondary">
+                <Typography preset="small" fontVariant="mono" tone="inherit" as="span">{s.sessionSource}</Typography>
+              </span>
             </figcaption>
             <dl className="m-0 grid grid-cols-session items-baseline gap-x-16 gap-y-20 px-24 py-32 max-phone:px-16">
               {session.map(([step, who, text]) => (

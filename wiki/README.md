@@ -4,7 +4,7 @@ The public reading/decision surface of 96 Toolkit: what to install, which
 piece does the thing you need, how the system reasons. Each plugin is its own
 part of one docs sidebar (Get started, Guides, Reference, Agents), with an
 on-this-page column and prev/next links. Two top-level places: the home page (a
-landing: install commands, a dark chapter with a real session, browse-by-job and
+landing: install commands, a dark chapter with one feature built this way, browse-by-job and
 the plugin index) and the docs.
 
 ## Routes and content
