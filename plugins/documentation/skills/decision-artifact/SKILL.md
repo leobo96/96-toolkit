@@ -44,6 +44,7 @@ A decision artifact is one private page that holds the decisions waiting on the 
 ## Rules
 - **Start from the template, never from a blank page.** `references/plan-decisions-template.html` is the page: copy it, fill its data block (or ship `data.json` beside it), publish. Do not write new CSS, a new layout or a new card. This holds for every plan or decision page, a quick skeleton included. A change of look is made in the template first, then in the page.
 - **One card per decision.** Each card has an id (`D1`, `D2`...), a title, the source (issue key or conversation id) with a link, two or three sentences of context, the proposal, the owner when someone else must vote, and 2 to 4 options. The recommended option is preselected and tagged, each option carries one line on why.
+- **A choice about how something looks is shown, not described.** Layout, component, visible wording or behaviour: give each of 2 to 3 options a render, as `references/ui-renders.md` says. Process and code decisions stay text.
 - **Every card has a free note field.** The user's wording is data the session must read, not decoration.
 - **Answers and notes are stored in the page's database, never only copied, on the hosted and the local adapter alike.** Open the database through the artifact port's `db-open` before the code that uses it runs (hosted: declare it; local: the localhost database server, the page opened at its `http://127.0.0.1` address), and resolve it in the page with the port's `openDb()`. One document per decision at `answers/<id>` with `choice`, `note` and `at`; the general note is the single document `notes/general` with `text` and `at`. Save on change, never on load, never seed starter data. A card with no stored document is undecided: the preselected default is a proposal, never an answer.
 - **The «Note» tab is one free field with its own «Salva note», saved to `notes/general`; «Copia risposte» includes it.** A note on a card is that card's `note`; the general one is the person's words for the whole sheet and is data a session must read, like any card note.
@@ -74,4 +75,5 @@ The sheet link, the table of answers, the conflicts, then one ask-user for the n
 - `references/artifact-mechanics.md`: database shape, page code, rules and the tools that read it.
 - `references/plan-decisions-template.html`: the page itself; its data shape is in `references/artifact-mechanics.md`.
 - `references/decision-sheet-layout.md`: the page structure, tokens, card anatomy and data rules to mimic from the PRD artifact.
+- `references/ui-renders.md`: how to make the renders of a UI choice; read it before adding one.
 - `references/prd-layout.md`: the document tab of a PRD page; read it before writing or restructuring a PRD.

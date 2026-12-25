@@ -70,6 +70,15 @@ pre{white-space:pre-wrap;word-break:break-word;font:inherit}
 .who-group h2{font-size:16px;line-height:24px;letter-spacing:0;margin:32px 0 0}
 .owner{display:flex;gap:6px;align-items:center;margin-left:auto;font-size:12px;color:var(--ink3)}
 .owner select{font-size:12px;padding:3px 6px}
+.renders{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-top:8px}
+.renders label.opt{flex-wrap:wrap;align-content:flex-start;border:1px solid var(--line);border-radius:8px;padding:8px}
+.renders label.opt>span{flex:1;min-width:0}
+.renders label.opt>.render{flex:none;width:100%}
+.render img{display:block;width:100%;aspect-ratio:4/3;object-fit:contain;object-position:top;background:var(--ground);border-radius:6px}
+.render button{margin-top:4px;font-size:12px;padding:2px 8px}
+.renders .ref{display:block;font-size:12px}
+dialog{max-width:96vw;max-height:92vh;padding:12px;border:1px solid var(--line-strong);border-radius:12px;background:var(--paper);color:var(--ink)}
+dialog img{display:block;max-width:100%;margin-top:8px}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 @media (min-width:1040px){
 .shell.has-lanes{display:grid;grid-template-columns:minmax(0,1fr) 264px}
@@ -122,6 +131,7 @@ pre{white-space:pre-wrap;word-break:break-word;font:inherit}
 </main>
 </div>
 </div>
+<dialog id="zoom"><form method="dialog"><button>Chiudi</button></form><img id="zoomimg" alt=""></dialog>
 <!-- DATA: inline JSON here, or leave empty and ship data.json beside the page. -->
 <script id="data" type="application/json"></script>
 <script>
@@ -207,6 +217,13 @@ function savingNote(store, col, id, label){
   return el('div',{}, t, state);
 }
 
+/* An option's render: a picture beside the page, with a larger view that does not pick the option. */
+function render(o){
+  const alt = o.alt || o.label, big = el('button',{type:'button',text:'Ingrandisci'});
+  big.addEventListener('click',e=>{ e.preventDefault(); $('zoomimg').src = o.image; $('zoomimg').alt = alt; $('zoom').showModal(); });
+  return el('span',{class:'render'}, el('img',{src:o.image,alt,loading:'lazy'}), big);
+}
+
 /* Piano */
 function renderPlan(){
   const p = $('tab-piano'); p.textContent = '';
@@ -268,7 +285,7 @@ function buildCards(){
     const who = el('select',{id:'owner-'+c.id,'aria-label':'Chi decide '+c.id}, el('option',{value:'',text:NOBODY}), people.map(w=>el('option',{value:w,text:w})));
     const saved = el('span',{class:'cap'}), err = el('span',{class:'err',role:'alert'});
     const form = el('fieldset',{}, el('legend',{class:'cap',text:'Scegli'}),
-      c.options.map((o,i)=>el('label',{class:'opt'}, radios[i], el('span',{}, el('b',{text:o.label}), ' ', i===c.rec?el('span',{class:'tag',text:'consigliata'}):null, el('br'), el('span',{class:'cap',text:o.why})))));
+      el('div',{class:c.options.some(o=>o.image)?'renders':null}, c.options.map((o,i)=>el('label',{class:'opt'}, o.image?render(o):null, radios[i], el('span',{}, el('b',{text:o.label}), ' ', i===c.rec?el('span',{class:'tag',text:'consigliata'}):null, el('br'), el('span',{class:'cap',text:o.why}), o.ref?el('a',{class:'ref',href:o.ref,target:'_blank',rel:'noopener',text:'Riferimento'}):null)))));
     const art = el('article',{class:'card dec',id:'dec-'+c.id},
       el('header',{}, el('span',{class:'mono',text:c.id}), pill, c.area?el('span',{class:'cap',text:c.area}):null, el('label',{class:'owner'}, 'Decide', who)),
       el('h3',{text:c.title}), el('p',{text:c.context}),
