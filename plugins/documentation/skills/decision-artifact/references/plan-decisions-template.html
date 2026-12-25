@@ -67,6 +67,9 @@ pre{white-space:pre-wrap;word-break:break-word;font:inherit}
 .rail .count{margin-left:auto;font-size:12px;font-weight:400;color:var(--ink3);font-variant-numeric:tabular-nums}
 .rail .mark{width:16px;height:16px;flex:none;color:var(--ok)}
 .rail .mark:not(.done){visibility:hidden}
+.who-group h2{font-size:16px;line-height:24px;letter-spacing:0;margin:32px 0 0}
+.owner{display:flex;gap:6px;align-items:center;margin-left:auto;font-size:12px;color:var(--ink3)}
+.owner select{font-size:12px;padding:3px 6px}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 @media (min-width:1040px){
 .shell.has-lanes{display:grid;grid-template-columns:minmax(0,1fr) 264px}
@@ -140,7 +143,12 @@ const H = (mark,text) => el('h2',{}, el('span',{'aria-hidden':'true',text:mark+'
 const fmt = at => at ? new Date(at).toLocaleString('it-IT',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'}) : '';
 const slug = s => s.normalize('NFD').replace(/[^a-zA-Z0-9]+/g,'-');
 
-const answers = {}, notes = {}, plans = {};
+const answers = {}, notes = {}, plans = {}, assigned = {};
+/* Who has to decide: the saved choice on the page wins over the card's own `owner`. */
+const ownerOf = c => assigned[c.id] ? assigned[c.id].owner : c.owner || '';
+const people = [...new Set([...(D.owners || ['Leo','Jimmy','Dario']), ...cards.map(c=>c.owner).filter(Boolean)])];
+const NOBODY = 'Da assegnare';
+let sections = {};
 let sub = 'open', ready = false, db = null, nodes = {}, tab = 'piano', lane = '';  /* '' is the all-lanes view */
 const lanes = {};
 const decided = id => !!(answers[id] && answers[id].choice && answers[id].reopened !== true);
@@ -178,16 +186,11 @@ function updateLanes(){
     l.b.setAttribute('aria-current', id === lane);
   }
 }
-function fillOwners(){
-  const owners = [...new Set(cards.filter(inGroup).map(c=>c.owner).filter(Boolean))];
-  $('who').textContent = '';
-  $('who').append(el('option',{value:'',text:'Chiunque decida'}), ...owners.map(w=>el('option',{value:w,text:w})));
-}
 function setLane(id){
   if (id && !groups.some(g=>g.id===id)) return;
   lane = id;
   try{ localStorage.setItem('group',id); }catch(e){}
-  fillOwners(); update(); renderPlan(); renderSpecs();
+  update(); renderPlan(); renderSpecs();
 }
 if (!items.length) document.querySelector('[data-tab="specifiche"]').hidden = true;
 
@@ -250,30 +253,50 @@ function renderSpecs(){
 
 /* Decisioni: every card is built once, then only updated, so drafts survive a lane change. */
 function buildCards(){
-  $('cards').textContent = ''; nodes = {};
-  for (const c of cards){
+  $('cards').textContent = ''; nodes = {}; sections = {};
+  for (const name of [...people, '']){
+    const head = el('h2'), box = el('section',{class:'who-group'}, head);
+    sections[name] = {box,head};
+    $('cards').append(box);
+  }
+  for (const [index,c] of cards.entries()){
     const pill = el('span',{class:'tag warn',text:'Da decidere'});
     const radios = c.options.map((o,i)=>el('input',{type:'radio',name:c.id,value:'abcd'[i],checked:i===c.rec?'':null}));
     const note = el('textarea',{'aria-label':'Nota per '+c.id,placeholder:'Nota (facoltativa)'});
     const save = el('button',{type:'button',class:'primary',text:'Salva decisione'});
     const reopen = el('button',{type:'button',text:'Riapri'}); reopen.hidden = true;
+    const who = el('select',{id:'owner-'+c.id,'aria-label':'Chi decide '+c.id}, el('option',{value:'',text:NOBODY}), people.map(w=>el('option',{value:w,text:w})));
     const saved = el('span',{class:'cap'}), err = el('span',{class:'err',role:'alert'});
     const form = el('fieldset',{}, el('legend',{class:'cap',text:'Scegli'}),
       c.options.map((o,i)=>el('label',{class:'opt'}, radios[i], el('span',{}, el('b',{text:o.label}), ' ', i===c.rec?el('span',{class:'tag',text:'consigliata'}):null, el('br'), el('span',{class:'cap',text:o.why})))));
     const art = el('article',{class:'card dec',id:'dec-'+c.id},
-      el('header',{}, el('span',{class:'mono',text:c.id}), pill, c.area?el('span',{class:'cap',text:c.area}):null, c.owner?el('span',{class:'tag',text:'decide: '+c.owner}):null),
+      el('header',{}, el('span',{class:'mono',text:c.id}), pill, c.area?el('span',{class:'cap',text:c.area}):null, el('label',{class:'owner'}, 'Decide', who)),
       el('h3',{text:c.title}), el('p',{text:c.context}),
       c.issues?.length?el('p',{}, el('span',{class:'cap',text:'Sblocca: '}), ids(c.issues)):null,
       form, note,
       el('div',{class:'actions'}, save, reopen, saved, err),
       c.evidence?el('details',{}, el('summary',{class:'cap',text:'Dove ho guardato'}), el('p',{class:'cap',text:c.evidence})):null);
-    const n = nodes[c.id] = {c,art,pill,radios,note,save,reopen,saved,err,dirty:false};
+    const n = nodes[c.id] = {c,index,art,pill,radios,note,save,reopen,saved,err,who,dirty:false};
+    who.addEventListener('change',()=>assign(n));
     form.addEventListener('change',()=>n.dirty=true);
     note.addEventListener('input',()=>n.dirty=true);
     save.addEventListener('click',()=>write(n,{choice:radios.find(r=>r.checked)?.value,note:note.value,at:new Date().toISOString()}));
     reopen.addEventListener('click',()=>write(n,{...answers[c.id],reopened:true,at:new Date().toISOString()}));
-    $('cards').append(art);
   }
+}
+/* Keep each card under its owner, in data order; a card only moves when its owner changes. */
+function place(n){
+  const {box} = sections[ownerOf(n.c)] || sections[''];
+  if (n.art.parentNode === box) return;
+  const next = [...box.children].find(e=>e !== box.firstChild && nodes[e.id.slice(4)].index > n.index);
+  box.insertBefore(n.art, next || null);
+}
+async function assign(n){
+  n.err.textContent = '';
+  const doc = {owner:n.who.value, at:new Date().toISOString()};
+  if (!db || !ready){ n.who.value = ownerOf(n.c); n.err.textContent = 'Database non disponibile: non salvata.'; return; }
+  try { await db.doc('owners/'+n.c.id).set(doc); assigned[n.c.id] = doc; update(); n.who.focus(); }
+  catch(e){ n.who.value = ownerOf(n.c); n.err.textContent = 'Non salvata: riprova.'; }
 }
 async function write(n, doc){
   n.err.textContent = '';
@@ -287,7 +310,10 @@ function update(){
   let open = 0, done = 0, shown = 0;
   for (const n of Object.values(nodes)){
     const a = answers[n.c.id], isDone = decided(n.c.id);
-    const here = inGroup(n.c);
+    const here = inGroup(n.c), owner = ownerOf(n.c);
+    place(n);
+    if (document.activeElement !== n.who) n.who.value = owner;
+    n.who.disabled = !db || !ready;
     if (here) isDone ? done++ : open++;
     n.pill.textContent = isDone ? 'Decisa' : 'Da decidere';
     n.pill.className = 'tag ' + (isDone ? 'ok' : 'warn');
@@ -297,22 +323,27 @@ function update(){
       n.note.value = a.note || '';
       for (const r of n.radios) r.checked = r.value === a.choice;
     }
-    const vis = here && (sub === 'done') === isDone && (!$('who').value || n.c.owner === $('who').value);
+    const vis = here && (sub === 'done') === isDone && (!$('who').value || (owner || NOBODY) === $('who').value);
     n.art.hidden = !vis; if (vis) shown++;
   }
   $('n-open').textContent = open; $('n-done').textContent = done; $('badge').textContent = open;
   $('empty').hidden = shown > 0;
   $('empty').textContent = sub === 'done' ? 'Nessuna decisione salvata qui.' : 'Niente da decidere qui.';
+  for (const [name,s] of Object.entries(sections)){
+    const k = [...s.box.children].slice(1).filter(e=>!e.hidden).length;
+    s.box.hidden = !k;
+    s.head.textContent = (name || NOBODY) + ' (' + k + ')';
+  }
   updateLanes();
 }
 function setSub(v){ sub = v; $('sub-open').setAttribute('aria-pressed',v==='open'); $('sub-done').setAttribute('aria-pressed',v==='done'); update(); }
-function renderAll(){ buildCards(); fillOwners(); update(); renderPlan(); renderSpecs(); }
+function renderAll(){ $('who').textContent = ''; $('who').append(el('option',{value:'',text:'Chiunque decida'}), ...[...people, NOBODY].map(w=>el('option',{value:w,text:w}))); buildCards(); update(); renderPlan(); renderSpecs(); }
 
 $('sub-open').addEventListener('click',()=>setSub('open'));
 $('sub-done').addEventListener('click',()=>setSub('done'));
 $('who').addEventListener('change',update);
 $('copy').addEventListener('click', async ()=>{
-  const lines = cards.filter(c=>decided(c.id)).map(c=>{ const a=answers[c.id]; return c.id+' ['+(c.issues||[]).join(', ')+'] '+a.choice+') '+(c.options['abcd'.indexOf(a.choice)]||{}).label+(a.note?' — nota: '+a.note:''); });
+  const lines = cards.filter(c=>decided(c.id)).map(c=>{ const a=answers[c.id]; return c.id+' ['+(c.issues||[]).join(', ')+'] '+a.choice+') '+(c.options['abcd'.indexOf(a.choice)]||{}).label+(a.note?' — nota: '+a.note:'')+(ownerOf(c)?' (decide: '+ownerOf(c)+')':''); });
   if ($('general').value.trim()) lines.push('Nota generale: '+$('general').value.trim());
   const text = lines.join('\n') || 'Nessuna risposta salvata.';
   try { await navigator.clipboard.writeText(text); $('dbstatus').textContent = 'Risposte copiate.'; }
@@ -372,6 +403,10 @@ const watch = (col, store) => db.collection(col).onSnapshot(s=>{
   if (!typing()){ renderPlan(); renderSpecs(); }
 }, ()=>{ $('dbstatus').textContent = 'Errore nel leggere le risposte: ricarica la pagina.'; });
 watch('answers', answers); watch('notes', notes); watch('plans', plans);
+db.collection('owners').onSnapshot(s=>{
+  for (const d of s.docs) assigned[d.id] = d.data();
+  update();
+}, ()=>{});
 db.doc('notes/general').onSnapshot(s=>{
   if (!s.exists || noteDirty || document.activeElement === $('general')) return;
   const d = s.data(); $('general').value = d.text || ''; $('notesaved').textContent = 'Salvata il '+fmt(d.at);

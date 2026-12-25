@@ -44,6 +44,7 @@ Hosted: `db_list` with the artifact slug and collection `answers` (and `notes`);
   "plan": [] }
 ```
 
+- `owners/<id>` holds `{owner, at}` when the person changed who decides a card: read it together with `answers`.
 - `groups` adds a lane sidebar (heading `groupsLabel`, an all-lanes entry named `allLabel`, decided count and completion mark per lane) that filters every tab; without it `plan` is the whole page's plan.
 - `items` adds the «Specifiche» tab. Without it the tab is hidden.
 - The step with `decide: true` lists the open cards and holds their issues back from the later steps.
