@@ -21,6 +21,7 @@ Every command a person can type. Each loads the owning skill in another plugin a
 - command `init-product`
 - command `write-plan`
 - command `plan-my-cycle`
+- command `product-discovery`
 - command `promote`
 - command `redesign-brief`
 - command `refresh-web-page`

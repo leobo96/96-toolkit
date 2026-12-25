@@ -53,6 +53,8 @@ capabilities:
     timeout: 3600
 ---
 
+Asked to do this task itself (not loaded only for its rules): run `../../workflows/use-case-product-discovery.yml` (from this skill's folder) in `depends_on` order. These rules govern its steps and win on a conflict; a step naming this skill means these rules, so do not load it again.
+
 # use-case-product-discovery: from a request to a decision
 
 Discovery answers one question: **what is worth building, and what must be

@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased: product discovery command
+
+New command `/admin:product-discovery`: runs `use-case-product-discovery` from the `/` menu.
+
 ## Unreleased: redesign brief from an approved PRD
 
 New command `/admin:redesign-brief`. `use-case-redesign-brief` takes an optional approved PRD: the audit stays, every requirement is traced, and the deck carries the PRD's screen list and the reuse/change/add table of its drawing.

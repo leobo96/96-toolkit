@@ -1108,6 +1108,13 @@
       "path": "plugins/admin/commands/plan-my-cycle/SKILL.md"
     },
     {
+      "name": "product-discovery",
+      "description": "Use when a feature request, a batch of customer asks or a \"should we redesign this?\" discussion needs product discovery before any spec, design or issue - runs the use-case-product-discovery workflow. Not for a redesign already decided.",
+      "plugin": "admin",
+      "kind": "command",
+      "path": "plugins/admin/commands/product-discovery/SKILL.md"
+    },
+    {
       "name": "promote",
       "description": "Use when opening or updating a promotion draft PR between long-lived branches — runs the use-case-promote workflow.",
       "plugin": "admin",
