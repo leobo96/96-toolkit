@@ -161,7 +161,9 @@ const ownerOf = c => assigned[c.id] ? assigned[c.id].owner : c.owner || '';
 const people = [...new Set([...(D.owners || ['Leo','Jimmy','Dario']), ...cards.map(c=>c.owner).filter(Boolean)])];
 const NOBODY = 'Da assegnare';
 let sections = {};
-let whoFilter = '';  /* '' is anyone */
+const whoSel = new Set();  /* the filter adds up; empty is anyone */
+/* «Jimmy e Dario» on a card means both: it has no button of its own and shows under each. */
+const deciders = name => (name || NOBODY).split(/\s+e\s+/);
 let sub = 'open', ready = false, db = null, nodes = {}, tab = 'piano', lane = '';  /* '' is the all-lanes view */
 const lanes = {};
 const decided = id => !!(answers[id] && answers[id].choice && answers[id].reopened !== true);
@@ -348,7 +350,7 @@ function update(){
       n.note.value = a.note || '';
       for (const r of n.radios) r.checked = r.value === a.choice;
     }
-    const vis = here && (sub === 'done') === isDone && (!whoFilter || (owner || NOBODY) === whoFilter);
+    const vis = here && (sub === 'done') === isDone && (!whoSel.size || deciders(owner).some(w=>whoSel.has(w)));
     n.art.hidden = !vis; if (vis) shown++;
   }
   $('n-open').textContent = open; $('n-done').textContent = done; $('badge').textContent = open;
@@ -362,8 +364,8 @@ function update(){
   updateLanes();
 }
 function setSub(v){ sub = v; $('sub-open').setAttribute('aria-pressed',v==='open'); $('sub-done').setAttribute('aria-pressed',v==='done'); update(); }
-function setWho(v){ whoFilter = v; for (const b of $('who').children) b.setAttribute('aria-pressed', b.dataset.who === v); update(); }
-function renderAll(){ $('who').textContent = ''; $('who').append(...['', ...people, NOBODY].map(w=>{ const b = el('button',{type:'button','data-who':w,'aria-pressed':String(w===whoFilter),text:w||'Chiunque decida'}); b.addEventListener('click',()=>setWho(w)); return b; })); buildCards(); update(); renderPlan(); renderSpecs(); }
+function setWho(v){ if (!v) whoSel.clear(); else if (!whoSel.delete(v)) whoSel.add(v); for (const b of $('who').children) b.setAttribute('aria-pressed', b.dataset.who ? whoSel.has(b.dataset.who) : !whoSel.size); update(); }
+function renderAll(){ $('who').textContent = ''; $('who').append(...['', ...new Set(people.flatMap(deciders)), NOBODY].map(w=>{ const b = el('button',{type:'button','data-who':w,'aria-pressed':String(w ? whoSel.has(w) : !whoSel.size),text:w||'Chiunque decida'}); b.addEventListener('click',()=>setWho(w)); return b; })); buildCards(); update(); renderPlan(); renderSpecs(); }
 
 $('sub-open').addEventListener('click',()=>setSub('open'));
 $('sub-done').addEventListener('click',()=>setSub('done'));
