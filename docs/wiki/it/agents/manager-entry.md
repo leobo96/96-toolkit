@@ -8,7 +8,7 @@ Session entry shell and tech lead: holds the session tools and permissions, size
 
 Plugin: `souls`
 Model: inherit
-Tools: Read, Grep, Glob, Edit, Write, Bash, Agent, AskUserQuestion, Skill, TodoWrite, WebFetch, WebSearch, Monitor, EnterWorktree, ToolSearch, Artifact, ArtifactData, ArtifactComments, mcp__claude-in-chrome__*
+Tools: Read, Grep, Glob, Edit, Write, Bash, Agent, AskUserQuestion, Skill, TodoWrite, WebFetch, WebSearch, Monitor, EnterWorktree, ToolSearch, Artifact, ArtifactData, ArtifactComments, mcp__claude-in-chrome__*, mcp__browseros-neo__*
 
 ## Source
 Location: `plugins/souls/agents/manager-entry.md`
