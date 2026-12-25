@@ -24,6 +24,8 @@ capabilities:
       reason: References walking-journey in skill body
     - skill: verification-bug-fixing
       reason: References verification-bug-fixing in skill body
+    - skill: ui-done
+      reason: References ui-done in skill body
   effects:
     - asks_user: false
       writes_outside: false
@@ -49,6 +51,7 @@ Impersonating this role loads these skills:
 - `test-architecture-rules` — Test layers, spies and mocks, result-over-interaction style.
 - `auditing-test-suite` — Test suite audit and speed.
 - `walking-journey` — Journey walks on a deployed stage.
+- `ui-done` — Renders and tries a user-visible change before it is called done.
 - `use-case-pre-launch-sweep` — Whole-app launch-readiness pass (accessibility, performance, mobile, forms, states, motion, theming, content) before a launch.
 - `use-case-ci-failure-fixing` — Failing CI on a PR or branch.
 

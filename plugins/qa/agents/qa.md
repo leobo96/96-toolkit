@@ -11,6 +11,7 @@ skills:
   - test-architecture-rules
   - auditing-test-suite
   - walking-journey
+  - ui-done
   - browser-port
 disallowedTools: mcp__*
 ---

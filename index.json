@@ -1969,6 +1969,13 @@
       "path": "plugins/qa/skills/test-architecture-rules/SKILL.md"
     },
     {
+      "name": "ui-done",
+      "description": "Use when a user-visible change is about to be called done or go into a PR - pages, drawers, components, emails and transactional texts.",
+      "plugin": "qa",
+      "kind": "skill",
+      "path": "plugins/qa/skills/ui-done/SKILL.md"
+    },
+    {
       "name": "verification-bug-fixing",
       "description": "Use when asked to fix or investigate a bug or failing test, to prove something exists, is still used or is gone (a repo-wide search, logs, data), or before claiming work is done, fixed or passing (typecheck, lint, tests, UI checks).",
       "plugin": "qa",
