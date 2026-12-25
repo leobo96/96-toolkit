@@ -60,16 +60,32 @@ label.opt b{color:var(--ink);font-weight:500}
 .step li{margin:4px 0}.step ul{margin:8px 0;padding-left:18px}
 pre{white-space:pre-wrap;word-break:break-word;font:inherit}
 .item summary{display:flex;gap:8px;flex-wrap:wrap;align-items:baseline;font-weight:400}.item summary .ti{flex:1;min-width:220px}
-.groupbar{margin-top:16px}
+.rail{display:flex;gap:8px;align-items:center;overflow-x:auto;padding:12px 16px;border-bottom:1px solid var(--line)}
+.rail h2{display:none}
+.rail button{display:flex;gap:8px;align-items:center;flex:none;border-color:transparent;background:none;color:var(--ink2);text-align:left;white-space:nowrap}
+.rail button[aria-current=true]{background:var(--tint);color:var(--blue-h)}
+.rail .count{margin-left:auto;font-size:12px;font-weight:400;color:var(--ink3);font-variant-numeric:tabular-nums}
+.rail .mark{width:16px;height:16px;flex:none;color:var(--ok)}
+.rail .mark:not(.done){visibility:hidden}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+@media (min-width:1040px){
+.shell.has-lanes{display:grid;grid-template-columns:minmax(0,1fr) 264px}
+.has-lanes .col{grid-column:1;grid-row:1;min-width:0}
+.has-lanes .rail{grid-column:2;grid-row:1;position:sticky;top:0;align-self:start;height:100vh;flex-direction:column;align-items:stretch;gap:2px;overflow-y:auto;overflow-x:hidden;padding:32px 12px;border-bottom:0;border-left:1px solid var(--line)}
+.has-lanes .rail h2{display:block;font-size:12px;line-height:16px;font-weight:500;text-transform:uppercase;letter-spacing:0;color:var(--ink3);margin:0 0 8px;padding:0 14px}
+.rail button{white-space:normal}
+}
 </style>
 </head>
 <body>
+<div class="shell" id="shell">
+<nav class="rail" id="rail" aria-labelledby="railtitle" hidden><h2 id="railtitle"></h2></nav>
+<div class="col">
 <header class="top">
   <div class="eyebrow" id="eyebrow"></div>
   <h1 id="title"></h1>
   <p class="lead" id="subtitle"></p>
   <p class="cap" id="meta"></p>
-  <div class="groupbar" id="groupbar" hidden><select id="group" aria-label="Gruppo"></select></div>
 </header>
 <nav class="bar" aria-label="Sezioni"><div>
   <a href="#piano" data-tab="piano">Piano</a>
@@ -101,6 +117,8 @@ pre{white-space:pre-wrap;word-break:break-word;font:inherit}
   </section>
   <section id="tab-versioni" hidden></section>
 </main>
+</div>
+</div>
 <!-- DATA: inline JSON here, or leave empty and ship data.json beside the page. -->
 <script id="data" type="application/json"></script>
 <script>
@@ -123,18 +141,53 @@ const fmt = at => at ? new Date(at).toLocaleString('it-IT',{day:'numeric',month:
 const slug = s => s.normalize('NFD').replace(/[^a-zA-Z0-9]+/g,'-');
 
 const answers = {}, notes = {}, plans = {};
-let sub = 'open', ready = false, db = null, nodes = {}, tab = 'piano';
+let sub = 'open', ready = false, db = null, nodes = {}, tab = 'piano', lane = groups[0]?.id ?? null;
+const lanes = {};
 const decided = id => !!(answers[id] && answers[id].choice && answers[id].reopened !== true);
-const group = () => groups.length ? $('group').value : null;
+const group = () => lane;
 const inGroup = c => !group() || (c.groups||[]).includes(group());
 const groupItems = () => items.filter(i => !group() || i.group === group());
 
 document.title = D.title || document.title;
 $('title').textContent = D.title || ''; $('eyebrow').textContent = D.eyebrow || '';
 $('subtitle').textContent = D.subtitle || ''; $('meta').textContent = D.meta || '';
+/* Lanes: one button per group in the sidebar, with decided/total and a mark when all are decided. */
+function checkMark(){
+  const ns = 'http://www.w3.org/2000/svg', svg = document.createElementNS(ns,'svg'), path = document.createElementNS(ns,'path');
+  for (const [k,v] of Object.entries({class:'mark',viewBox:'0 0 24 24',fill:'none',stroke:'currentColor','stroke-width':'2','stroke-linecap':'round','stroke-linejoin':'round','aria-hidden':'true'})) svg.setAttribute(k,v);
+  path.setAttribute('d','M22 12a10 10 0 1 1-20 0 10 10 0 0 1 20 0Zm-14 0 3 3 5-6');
+  svg.append(path); return svg;
+}
 if (groups.length){
-  $('groupbar').hidden = false;
-  for (const g of groups) $('group').append(el('option',{value:g.id, text:g.label||g.id}));
+  $('rail').hidden = false; $('shell').classList.add('has-lanes'); $('railtitle').textContent = D.groupsLabel || 'Gruppi';
+  for (const g of groups){
+    const mark = checkMark(), count = el('span',{class:'count'}), said = el('span',{class:'sr'});
+    const b = el('button',{type:'button'}, mark, el('span',{text:g.label||g.id}), count, said);
+    b.addEventListener('click',()=>setLane(g.id));
+    lanes[g.id] = {b,mark,count,said};
+    $('rail').append(b);
+  }
+}
+function updateLanes(){
+  for (const [id,l] of Object.entries(lanes)){
+    const list = cards.filter(c=>(c.groups||[]).includes(id));
+    const done = list.filter(c=>decided(c.id)).length, all = ready && list.length > 0 && done === list.length;
+    l.count.textContent = ready ? done+'/'+list.length : list.length;
+    l.said.textContent = all ? 'tutte decise' : ready ? 'decise' : 'schede';
+    l.mark.classList.toggle('done', all);
+    l.b.setAttribute('aria-current', id === lane);
+  }
+}
+function fillOwners(){
+  const owners = [...new Set(cards.filter(inGroup).map(c=>c.owner).filter(Boolean))];
+  $('who').textContent = '';
+  $('who').append(el('option',{value:'',text:'Chiunque decida'}), ...owners.map(w=>el('option',{value:w,text:w})));
+}
+function setLane(id){
+  if (!groups.some(g=>g.id===id)) return;
+  lane = id;
+  try{ localStorage.setItem('group',id); }catch(e){}
+  fillOwners(); update(); renderPlan(); renderSpecs();
 }
 if (!items.length) document.querySelector('[data-tab="specifiche"]').hidden = true;
 
@@ -186,10 +239,10 @@ function renderSpecs(){
   }
 }
 
-/* Decisioni: cards are built once per group, then only updated. */
+/* Decisioni: every card is built once, then only updated, so drafts survive a lane change. */
 function buildCards(){
   $('cards').textContent = ''; nodes = {};
-  for (const c of cards.filter(inGroup)){
+  for (const c of cards){
     const pill = el('span',{class:'tag warn',text:'Da decidere'});
     const radios = c.options.map((o,i)=>el('input',{type:'radio',name:c.id,value:'abcd'[i],checked:i===c.rec?'':null}));
     const note = el('textarea',{'aria-label':'Nota per '+c.id,placeholder:'Nota (facoltativa)'});
@@ -212,9 +265,6 @@ function buildCards(){
     reopen.addEventListener('click',()=>write(n,{...answers[c.id],reopened:true,at:new Date().toISOString()}));
     $('cards').append(art);
   }
-  const owners = [...new Set(cards.filter(inGroup).map(c=>c.owner).filter(Boolean))];
-  $('who').textContent = '';
-  $('who').append(el('option',{value:'',text:'Chiunque decida'}), ...owners.map(w=>el('option',{value:w,text:w})));
 }
 async function write(n, doc){
   n.err.textContent = '';
@@ -228,7 +278,8 @@ function update(){
   let open = 0, done = 0, shown = 0;
   for (const n of Object.values(nodes)){
     const a = answers[n.c.id], isDone = decided(n.c.id);
-    isDone ? done++ : open++;
+    const here = inGroup(n.c);
+    if (here) isDone ? done++ : open++;
     n.pill.textContent = isDone ? 'Decisa' : 'Da decidere';
     n.pill.className = 'tag ' + (isDone ? 'ok' : 'warn');
     n.reopen.hidden = !isDone;
@@ -237,20 +288,20 @@ function update(){
       n.note.value = a.note || '';
       for (const r of n.radios) r.checked = r.value === a.choice;
     }
-    const vis = (sub === 'done') === isDone && (!$('who').value || n.c.owner === $('who').value);
+    const vis = here && (sub === 'done') === isDone && (!$('who').value || n.c.owner === $('who').value);
     n.art.hidden = !vis; if (vis) shown++;
   }
   $('n-open').textContent = open; $('n-done').textContent = done; $('badge').textContent = open;
   $('empty').hidden = shown > 0;
   $('empty').textContent = sub === 'done' ? 'Nessuna decisione salvata qui.' : 'Niente da decidere qui.';
+  updateLanes();
 }
 function setSub(v){ sub = v; $('sub-open').setAttribute('aria-pressed',v==='open'); $('sub-done').setAttribute('aria-pressed',v==='done'); update(); }
-function renderAll(){ buildCards(); update(); renderPlan(); renderSpecs(); }
+function renderAll(){ buildCards(); fillOwners(); update(); renderPlan(); renderSpecs(); }
 
 $('sub-open').addEventListener('click',()=>setSub('open'));
 $('sub-done').addEventListener('click',()=>setSub('done'));
 $('who').addEventListener('change',update);
-$('group').addEventListener('change',()=>{ try{ localStorage.setItem('group',$('group').value); }catch(e){} renderAll(); });
 $('copy').addEventListener('click', async ()=>{
   const lines = cards.filter(c=>decided(c.id)).map(c=>{ const a=answers[c.id]; return c.id+' ['+(c.issues||[]).join(', ')+'] '+a.choice+') '+(c.options['abcd'.indexOf(a.choice)]||{}).label+(a.note?' — nota: '+a.note:''); });
   if ($('general').value.trim()) lines.push('Nota generale: '+$('general').value.trim());
@@ -281,19 +332,19 @@ function route(){
   let card = null;
   if (h.startsWith('dec-')){
     const c = cards.find(x=>x.id===h.slice(4));
-    if (c){ if (!inGroup(c)){ $('group').value = c.groups[0]; renderAll(); } card = nodes[c.id]; }
+    if (c){ if (!inGroup(c)) setLane(c.groups[0]); card = nodes[c.id]; }
   }
   tab = card ? 'decisioni' : ['piano','specifiche','decisioni','note','versioni'].includes(h) ? h : 'piano';
   for (const a of document.querySelectorAll('.bar a')){ const on = a.dataset.tab === tab; a.setAttribute('aria-selected',on); $('tab-'+a.dataset.tab).hidden = !on; }
   if (card){ $('who').value = ''; setSub(decided(card.c.id) ? 'done' : 'open'); card.art.scrollIntoView(); }
 }
-try { const s = localStorage.getItem('group'); if (groups.some(g=>g.id===s)) $('group').value = s; } catch(e){}
+try { const s = localStorage.getItem('group'); if (groups.some(g=>g.id===s)) lane = s; } catch(e){}
 addEventListener('hashchange',route); renderAll(); route();
 
 window.claude?.hot?.snapshot(()=>({sub, group:group(), drafts:Object.fromEntries(Object.values(nodes).filter(n=>n.dirty).map(n=>[n.c.id,{note:n.note.value,choice:n.radios.find(r=>r.checked)?.value}])), general:noteDirty?$('general').value:null}));
 function restore(s){
   if (!s) return;
-  if (s.group){ $('group').value = s.group; renderAll(); }
+  if (s.group) setLane(s.group);
   for (const [id,d] of Object.entries(s.drafts||{})){ const n = nodes[id]; if (!n) continue; n.note.value = d.note; for (const r of n.radios) r.checked = r.value === d.choice; n.dirty = true; }
   if (s.general != null){ $('general').value = s.general; noteDirty = true; }
   if (s.sub) setSub(s.sub);
