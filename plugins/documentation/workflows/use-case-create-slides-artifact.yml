@@ -9,19 +9,19 @@ outputs:
   - name: report
     type: string
 depends_on:
-  - skill: slide-deck
+  - skill: slide-artifact-creating
     reason: "Holds the rules for every step"
 steps:
   - id: brief
-    skill: slide-deck
+    skill: slide-artifact-creating
     description: "Settle topic, audience and design system."
     depends_on: []
   - id: build
-    skill: slide-deck
+    skill: slide-artifact-creating
     description: "Build the deck."
     depends_on: [brief]
   - id: review
-    skill: slide-deck
+    skill: slide-artifact-creating
     description: "Check it and hand over the link."
     depends_on: [build]
 timeout: 1800

@@ -14,17 +14,20 @@ inputs:
     type: string
     description: "Known constraints (budget, timeline, tech, users)"
     required: false
-depends_on: []
+depends_on:
+  - skill: plan-braining
+    reason: "Holds the rules for every step"
 steps:
-  - id: read-size-and-goal
-    inputs:
-      goal: "{{ inputs.goal }}"
-      size: "{{ inputs.size }}"
-      constraints: "{{ inputs.constraints }}"
-    outputs:
-      - plan_result
+  - id: read_size_and_goal
+    description: "Infer or ask the size; confirm the goal and constraints."
     depends_on: []
-timeout: 600
+  - id: write_plan
+    description: "Small: one line. Medium: five bullets. Large: spec first, then the plan."
+    depends_on: [read_size_and_goal]
+  - id: go_ahead
+    description: "Medium and large: ask through ask-user and wait; small: return 'skipped: small task'. Never implement."
+    depends_on: [write_plan]
+timeout: 86400
 retries: 1
 on_failure: escalate_to_user
 idempotency_key: "{{ workflow_id }}:write-plan"

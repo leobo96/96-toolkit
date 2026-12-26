@@ -1,0 +1,45 @@
+name: use-case-plan-from-prototype
+kind: workflow
+description: "Job: a change to a screen, flow, navigation or information structure must be prototyped and picked before its plan is written."
+inputs:
+  - name: argument
+    type: string
+    description: "The argument given to the job"
+outputs:
+  - name: report
+    type: string
+depends_on:
+  - skill: prototype-planning
+    reason: "Holds the rules for every step"
+steps:
+  - id: references
+    description: "Pass the design references gate."
+    depends_on: []
+  - id: design
+    description: "Check the design document exists; do not prototype before it."
+    depends_on: [references]
+  - id: standard
+    description: "Read the industry standard for this surface when one is published."
+    depends_on: [design]
+  - id: brief
+    description: "Write the prototype brief from DESIGN.md and the tokens."
+    depends_on: [standard]
+  - id: build
+    description: "Dispatch the prototype builder; throwaway code only."
+    depends_on: [brief]
+  - id: publish
+    description: "Publish through the artifact port."
+    depends_on: [build]
+  - id: review
+    description: "A different agent reviews; fix every P0 and P1 and republish."
+    depends_on: [publish]
+  - id: decide
+    description: "Give the link, ask which variant, and record the pick."
+    depends_on: [review]
+  - id: plan
+    description: "Only now write the plan, naming the prototype and variant."
+    depends_on: [decide]
+timeout: 86400
+retries: 0
+on_failure: escalate_to_user
+idempotency_key: "{{ workflow_id }}:plan-from-prototype"

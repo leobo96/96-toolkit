@@ -12,28 +12,18 @@ capabilities:
   preconditions:
     - skill: releases-releasing
       reason: References releases-releasing in skill body
-    - skill: use-case-retarget-branch
-      reason: References retarget-branch in skill body
     - skill: sst-stage-operating
       reason: References sst-stage-operating in skill body
-    - skill: use-case-hotfix
-      reason: References hotfix in skill body
-    - skill: use-case-promote
-      reason: References promote in skill body
-    - skill: use-case-ship
-      reason: References ship in skill body
     - skill: migration-schema-persisting
       reason: References migration-schema-persisting in skill body
     - skill: satellite-app-linking
       reason: References satellite-app-linking in skill body
     - skill: merge-gating
       reason: References merge-gating in skill body
-    - skill: use-case-backport
-      reason: References backport in skill body
     - skill: pr-hygiene-gating
       reason: References pr-hygiene-gating in skill body
-    - skill: use-case-checks-preflight
-      reason: References use-case-checks-preflight in skill body
+    - skill: preflight-checking
+      reason: References preflight-checking in skill body
   effects:
     - asks_user: false
       writes_outside: false
@@ -63,9 +53,11 @@ Impersonating this role loads these skills:
 - `use-case-retarget-branch` — Rebase conflicting PRs and move feature branches to another base.
 - `migration-schema-persisting` — Multi-PR migration with deploy-safe gates when a persisted row's stored shape changes.
 - `sst-stage-operating` — CloudFormation export removal, secret fixes, full stage wipes.
-- `use-case-checks-preflight` — Before a branch or hotfix: overlapping work, stale base, cloud account, ownership.
+- `preflight-checking` — Before a branch or hotfix: overlapping work, stale base, cloud account, ownership.
 - `pr-hygiene-gating` — Pre-PR gate and PR body lint, report only.
 - `satellite-app-linking` — A new web app the main app sends users to: per-stage address, env, sign-in redirect, backend origin.
+
+`use-case-*` names are workflows, not skills: read `workflows/<name>.yml` in the owning plugin's folder (ship, promote, hotfix, backport and retarget are in the `release` plugin) (`claude plugin list --json`, `installPath`) and run its steps.
 
 ## Rules
 

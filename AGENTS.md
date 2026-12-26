@@ -11,11 +11,11 @@
 ## Skill naming and plugin convention
 
 - Skill, agent, hook and script names carry no brand prefix: `<skill-name>`, not `<plugin-name>-<skill-name>`. The brand lives in the marketplace namespace (`96-toolkit`) and the plugin `displayName` labels. Every command a person can type lives in the `admin` plugin; no other plugin has a `commands/` folder or a user-invocable skill.
-- A command name is verb-first (`audit-prompts`, `auq`), never a `-ing` form. It loads the owning skill in its plugin, which runs that plugin's `workflows/use-case-<command>.yml`: plugins install into separate folders, so a command never reaches another plugin by path.
+- A command name is verb-first (`audit-prompts`, `auq`), never a `-ing` form. It runs `workflows/use-case-<command>.yml` of the owning plugin, found through the installed-plugin list (`claude plugin list --json`, `installPath`): plugins install into separate folders, so a command never reaches another plugin by relative path.
 - One skill per folder; plugin membership is declared by location, not by name prefix.
 - Plugin ids are descriptive, with the brand carried by the marketplace namespace and the `displayName` label (`qa@96-toolkit`, "96 QA"). Conceptually they still follow three layers:
   - Domain plugins (`admin`, `copywriting`, `dev-ex`, `documentation`, `engineering`, `delivery`, `management`, `platform`, `integrations`, `product-research`, `qa`, `release`, `security`, `session`, `triage`, `ui-design`, `visual`) — core orchestratable skills, the atomic capabilities that use cases compose.
-  - Use cases are slices too: a use-case skill (named `use-case-*`, e.g. `use-case-triage-inbox`) and its workflow live in the plugin of the capability they deliver (`delivery`, `triage`, `product-research`, `documentation`), never in a generic use-case plugin.
+  - Use cases are slices too: a use-case workflow (named `use-case-*`, e.g. `use-case-triage-inbox`) lives in the plugin of the capability it delivers (`delivery`, `triage`, `product-research`, `documentation`), never in a generic use-case plugin.
   - Infra plugin (`guard`) — cross-repo adaptation plumbing: hooks and lint rules. These adapt the repository to work in a different host repository (e.g. Plannix).
 
 ## Agent naming and soul skills
@@ -26,7 +26,7 @@
 
 ## Workflows
 
-- Use-case workflows live in `plugins/<plugin>/workflows/*.yml` (beside the use-case skill they run). A workflow is a DAG of skill invocations with declared `inputs`, `outputs`, `depends_on`, `timeout`, `retries` and `on_failure`.
+- Use-case workflows live in `plugins/<plugin>/workflows/*.yml` (a rules skill named under `depends_on` links back to them). A workflow is a DAG of skill invocations with declared `inputs`, `outputs`, `depends_on`, `timeout`, `retries` and `on_failure`.
 - The orchestrator reads workflow definitions, resolves skill aliases through `plugins/management/registry.md`, reads each skill's input/output schema from `SKILL.md` frontmatter, and executes steps sequentially or in parallel based on `depends_on`.
 - Workflows are brief-in, report-out: every step receives a structured brief and returns a structured report. Skills never execute outside calls directly; they return `outside_requests` that the orchestrator fulfills.
 

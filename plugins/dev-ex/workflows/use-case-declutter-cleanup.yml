@@ -6,7 +6,9 @@ inputs:
     type: array
     description: "Areas to clean up (branches, dead-code, stale-comments, claude-setup)"
     required: true
-depends_on: []
+depends_on:
+  - skill: repo-decluttering
+    reason: "Holds the rules for every step"
 steps:
   - id: scope-first
     inputs:
@@ -21,13 +23,19 @@ steps:
       - deletion_list
     depends_on:
       - scope-first
+  - id: approve
+    description: "Show every item with its proof and ask once; delete and edit only what was shown and approved."
+    outputs:
+      - approved_list
+    depends_on:
+      - dry-run-scout
   - id: apply-cleanup
     inputs:
-      deletion_list: "{{ steps.dry-run-scout.outputs.deletion_list }}"
+      deletion_list: "{{ steps.approve.outputs.approved_list }}"
     outputs:
       - cleanup_result
     depends_on:
-      - dry-run-scout
+      - approve
 timeout: 600
 retries: 1
 on_failure: escalate_to_user

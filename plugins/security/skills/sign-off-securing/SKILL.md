@@ -19,8 +19,6 @@ capabilities:
       type: string
       description: Result of the skill execution
   preconditions:
-    - skill: use-case-security-pre-launch-sweep
-      reason: References use-case-security-pre-launch-sweep in skill body
     - skill: repo-vocabulary
       reason: Requires repo-vocabulary dependency port
   effects:

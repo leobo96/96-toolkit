@@ -1,0 +1,36 @@
+name: use-case-link-satellite-app
+kind: workflow
+description: "Job: the whole job of wiring a new satellite app to the main app in every stage is asked."
+inputs:
+  - name: argument
+    type: string
+    description: "The argument given to the job"
+outputs:
+  - name: report
+    type: string
+depends_on:
+  - skill: satellite-app-linking
+    reason: "Holds the rules for every step"
+steps:
+  - id: settle
+    description: "Settle hand-off path, stages and branches, sign-in and hosting; ask what is unknown."
+    depends_on: []
+  - id: project
+    description: "Create the hosting project, set the region and the build rule."
+    depends_on: [settle]
+  - id: addresses_and_env
+    description: "For each non-production stage, give it its address and scope the satellite's env."
+    depends_on: [project]
+  - id: handoff_and_sign_in
+    description: "For each non-production stage, add the hand-off variable, have the person register the sign-in redirects and allow the origins."
+    depends_on: [addresses_and_env]
+  - id: verify
+    description: "Verify each non-production stage and post the result on the tracker."
+    depends_on: [handoff_and_sign_in]
+  - id: production
+    description: "Ask for a separate yes, then set up and verify production."
+    depends_on: [verify]
+timeout: 86400
+retries: 0
+on_failure: escalate_to_user
+idempotency_key: "{{ workflow_id }}:link-satellite-app"

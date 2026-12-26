@@ -7,7 +7,7 @@ for s in 'Outside data' 'Outside requests' 'Outside writes' 'delete' 'more than 
 done
 check "the orchestrator points at the outside-requests rule" "$(grep -c 'outside-requests' "$CTPO")" "1"
 check "the orchestrator agent stays under 10 KB" "$([[ $(wc -c < "$CTPO") -gt 10240 ]] && echo big)" ""
-for pair in "product-research/skills/issue-tracker-creating:tracker" "product-research/skills/use-case-prd-to-tracker-work:tracker" "documentation/skills/use-case-write-support-articles:support-inbox"; do
+for pair in "product-research/skills/issue-tracker-creating:tracker" "product-research/skills/prd-work-planning:tracker" "documentation/skills/support-article-writing:support-inbox"; do
   d="$SRC/plugins/${pair%%:*}/SKILL.md"; al="${pair##*:}"
   for needle in 'Outside requests' 'main session' "\`$al\` dependency"; do
     check "${pair%%:*} says: $needle" "$(grep -qF -- "$needle" "$d" && echo yes)" "yes"
@@ -33,7 +33,7 @@ for pair in "mobbin-design-repo:mcp__mobbin__ mcp__claude_ai_Mobbin__" "refero-d
 done
 check "the orchestrator can call every design repository tool its adapters name" "$missing" ""
 check "the orchestrator gets no Mobbin write tool" "$(printf '%s' "$TOOLS" | grep -oE 'mcp__(claude_ai_Mobbin|mobbin)__([*]|(add|create|save)[a-z_]*)' | tr '\n' ' ')" ""
-check "every design skill passes the references gate" "$(for s in visual/skills/{visual-designing,use-case-create-web-page,use-case-refresh-web-page,web-design-rules,slide-design-rules,visual-design-builder-agent-soul,visual-direction-agent-soul,visual-design-reviewer-agent-soul} ui-design/skills/{ui-design-rules,prototype-designing,canvas-spec-writing,mockup-builder-agent-soul,prototype-builder-agent-soul,design-flow-agent-soul,mockup-reviewer-agent-soul,prototype-reviewer-agent-soul} documentation/skills/slide-artifact-creating visual/skills/use-case-refresh-site-ui ui-design/skills/{ui-template-building,prototype-planning,component-library-agent-soul,journey-flow-designing,templates-designing,tokens-designing,components-designing,ui-critiquing} visual/skills/visual-critiquing; do { grep -q 'skill: design-repository' "$SRC/plugins/$s/SKILL.md" && grep -q '`design-repository`' "$SRC/plugins/$s/SKILL.md"; } || echo "$s"; done | tr '\n' ' ')" ""
+check "every design skill passes the references gate" "$(for s in visual/skills/{visual-designing,web-page-building,web-design-rules,slide-design-rules,visual-design-builder-agent-soul,visual-direction-agent-soul,visual-design-reviewer-agent-soul} ui-design/skills/{ui-design-rules,prototype-designing,canvas-spec-writing,mockup-builder-agent-soul,prototype-builder-agent-soul,design-flow-agent-soul,mockup-reviewer-agent-soul,prototype-reviewer-agent-soul} documentation/skills/slide-artifact-creating visual/skills/site-ui-refreshing ui-design/skills/{ui-template-building,prototype-planning,component-library-agent-soul,journey-flow-designing,templates-designing,tokens-designing,components-designing,ui-critiquing} visual/skills/visual-critiquing; do { grep -q 'skill: design-repository' "$SRC/plugins/$s/SKILL.md" && grep -q '`design-repository`' "$SRC/plugins/$s/SKILL.md"; } || echo "$s"; done | tr '\n' ' ')" ""
 check "no skill outside adapters allowlists an outside tool" "$(grep -lE '^allowed-tools:.*mcp__' "$SRC"/plugins/*/skills/*/SKILL.md | grep -v '/adapters/' | grep -v 'chrome-browsing-claude\|browser-port' | tr '\n' ' ')" ""
 for a in ui-design/agents/ux-researcher.md; do
   check "$a asks for outside changes in its report (Outside requests)" "$(grep -qF 'Outside requests' "$SRC/plugins/$a" && echo yes)" "yes"

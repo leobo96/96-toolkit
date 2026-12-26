@@ -13,7 +13,7 @@ depends_on:
     reason: "Holds the rules for every step"
 steps:
   - id: classify-input
-    description: "Read the argument: one rule sentence, or a PR whose review comments become rules."
+    description: "Read the argument: one rule sentence, or a PR whose review comments become rules; this is the add-one-rule mode of the rules skill."
     depends_on: []
   - id: find-owner
     description: "Find the one skill that owns the rule; ask on a tie."

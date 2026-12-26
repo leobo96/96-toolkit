@@ -13,7 +13,7 @@ Machine-readable index of all agents in the repository. Each agent is defined by
 | `ui-designer-reviewer` | souls | ui-designer-reviewer-agent-soul | manager-entry | false | ui-critiquing |
 | `qa` | qa | qa-agent-soul | manager-entry | false | sign-off-giving, test-suite-auditing |
 | `security` | security | security-agent-soul | manager-entry | false | sign-off-securing |
-| `platform` | platform | platform-agent-soul | manager-entry | false | releases-releasing, use-case-checks-preflight |
+| `platform` | platform | platform-agent-soul | manager-entry | false | releases-releasing, preflight-checking |
 | `dev-ex` | souls | dev-ex-agent-soul | manager-entry | false | skills-organization-adding |
 | `dev-ex-reviewer` | souls | dev-ex-reviewer-agent-soul | manager-entry | false | monorepo-health-check |
 | `copywriter-builder` | copywriting | copywriter-builder-agent-soul | manager-entry | false | copy-building |

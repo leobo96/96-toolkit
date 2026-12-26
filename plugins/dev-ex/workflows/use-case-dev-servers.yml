@@ -7,6 +7,8 @@ inputs:
     description: "Path to the worktree"
     required: true
 depends_on:
+  - skill: dev-server-starting
+    reason: "Holds the rules for every step"
   - skill: repo-vocabulary
     reason: "Requires repo-vocabulary dependency port"
 steps:

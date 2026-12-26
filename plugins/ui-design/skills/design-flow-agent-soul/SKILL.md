@@ -38,6 +38,8 @@ capabilities:
 
 # Design-flow hand (design-flow)
 
+Asked to do the whole job (not loaded only for its rules): run `../../workflows/use-case-run-design-flow.yml` (from this skill's folder) in `depends_on` order; a step naming this skill means these rules.
+
 **References first.** Do not design until the gate of the `design-repository` dependency has passed: references from Mobbin and from Refero, searched and recorded.
 
 ## Capabilities

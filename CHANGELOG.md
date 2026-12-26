@@ -1,5 +1,12 @@
 # Changelog
 
+## Unreleased: workflows for every job
+
+- No `use-case-` skills any more: `use-case-<name>` is a workflow. Each `/admin:` command runs its workflow directly, and the rules live in `-ing`, rules or soul skills that link back to it (16 new `-ing` skills, for example `web-page-building`, `error-triaging`, `inbox-triaging`).
+- Fixed workflows that did not match their skill: `triage-inbox` (order), `write-support-articles` (human review), `refresh-site-ui`, `prd-to-tracker-work`, `curate-wiki`, `product-discovery`, `write-plan`.
+- New jobs: `migrate-stored-shape`, `link-satellite-app`, `plan-from-prototype`, `run-design-flow`, `build-component-library`.
+- The seven `dev-ex` workflows with no way in got their rules back and a `/admin` command: `wizard`, `scaffold-exercises`, `declutter-cleanup`, `dev-servers`, `feature-map`, `monorepo-health-check`, and `resume-e2e-audit` (now in `qa`, without its repo-specific history).
+
 ## Unreleased: the feature workflow runs cleanly
 
 `use-case-create-feature` writes its spec, no longer reviews a design before one exists, and the merge gate stops on a blocking QA or security verdict. A fix made after a gate repeats the steps it touches, and a draft PR with no CI run no longer blocks the QA sign-off. The security gate runs after QA, a step creates the tracker issue when none was given, the prototype reviewer gets Bash to click through prototypes, and under a 'no subagents' budget each required gate asks before it spawns. A declined or stopped gate blocks the merge, verdicts name the head they cover, and the prototype reviewer serves the file on localhost.

@@ -10,6 +10,24 @@ git merge-base --is-ancestor <sha> origin/<release>
 
 and a green production deploy run for that SHA (`Release deploy checks`). A merge to `<base>` alone is not enough.
 
+## Step 0 — Spec (local, never committed)
+
+1. Write a local spec with: the target row, the stored-shape table (detect by an explicit `shape_version` marker, never by key names), the rule that nulls fields outside the current branch, and the PR split.
+2. State in the spec that rollback is unavailable once PR 1 ships (roll forward only).
+3. Create a tracker parent issue plus one sub-issue per PR.
+
+## Step 1 — One plan and one PR per step
+
+Write a plan per step (it links the spec and does not restate it), run one review, then ship. PRs target `<base>` as drafts and back-port as the repo requires.
+
+| Step | Wire | Merge only when |
+|------|------|-----------------|
+| PR 1: backend storage, heal command, reconcile call | unchanged; pin it with a characterization test first | none |
+| PR 2a: backend dual wire (GET emits both shapes; edit accepts either and rejects a mixed payload) | old and new | PR 1 live in prod |
+| PR 2b: web moves to the new shape (API, forms, optimistic update, stories, tests) | new | 2a live in prod |
+| PR 3: drop the old wire; old input keys become `z.never()` | new | 2b live in prod (stale tabs: ask about a 24 h wait) |
+| PR 4: cleanup (delete legacy read paths and heal; keep the marker and a warning on unmarked reads) | none | the classify gate below, re-run right before merge |
+
 ## Step 2 — Test one user
 
 1. Pick one legacy row (read-only scan), reconcile it, read it back (key names only) and confirm the marker, the new keys and no old keys.

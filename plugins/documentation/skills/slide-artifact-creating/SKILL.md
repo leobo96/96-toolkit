@@ -37,6 +37,8 @@ capabilities:
 
 # Create a slides artifact
 
+Asked to do the whole job (not loaded only for its rules): run `../../workflows/use-case-create-slides-artifact.yml` (from this skill's folder) in `depends_on` order; a step naming this skill means these rules.
+
 **References first.** Do not design until the gate of the `design-repository` dependency has passed: references from Mobbin and from Refero, searched and recorded.
 
 Build a deck from the Slides artifact type. This skill owns the audience,

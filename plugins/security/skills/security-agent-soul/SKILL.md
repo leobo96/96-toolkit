@@ -10,8 +10,6 @@ capabilities:
       type: string
       description: Result of the skill execution
   preconditions:
-    - skill: use-case-security-pre-launch-sweep
-      reason: References use-case-security-pre-launch-sweep in skill body
     - skill: sign-off-securing
       reason: References sign-off-securing in skill body
   effects:
@@ -36,6 +34,8 @@ Impersonating this role loads these skills:
 
 - `use-case-security-pre-launch-sweep` — Pre-launch security sweep.
 - `sign-off-securing` — Security sign-off gate before ship, advisory, run after QA sign-off.
+
+`use-case-*` names are workflows, not skills: read `workflows/<name>.yml` in the owning plugin's folder (`claude plugin list --json`, `installPath`) and run its steps.
 
 ## Rules
 - **A fresh session is independent by default; spawning an extra subagent is not required for reviews.**

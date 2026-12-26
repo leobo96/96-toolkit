@@ -9,19 +9,19 @@ outputs:
   - name: report
     type: string
 depends_on:
-  - skill: decision-page
+  - skill: decision-artifact-creating
     reason: "Holds the rules for every step"
 steps:
   - id: collect
-    skill: decision-page
+    skill: decision-artifact-creating
     description: "Gather the decisions, or read the existing page."
     depends_on: []
   - id: publish
-    skill: decision-page
+    skill: decision-artifact-creating
     description: "Build or update the page."
     depends_on: [collect]
   - id: act
-    skill: decision-page
+    skill: decision-artifact-creating
     description: "Read the answers before acting on them."
     depends_on: [publish]
 timeout: 1800

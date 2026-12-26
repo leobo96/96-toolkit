@@ -10,8 +10,8 @@ capabilities:
       type: string
       description: Result of the skill execution
   preconditions:
-    - skill: use-case-curate-wiki
-      reason: References use-case-curate-wiki in skill body
+    - skill: wiki-curating
+      reason: References wiki-curating in skill body
     - skill: docs-rules
       reason: References docs-rules in skill body
   effects:
@@ -35,7 +35,7 @@ Audits docs under `docs/raw_sources/` and wiki pages against docs governance —
 Impersonating this role loads these skills:
 
 - `docs-rules` → Audit where docs live; audit a skill doc against its references.
-- `use-case-curate-wiki` → Audit a curated page against raw sources.
+- `wiki-curating` → Audit a curated page against raw sources.
 - `wiki-rules` → Judge a wiki against the industry-standards review checklist (P0-P3), with what was exercised in a browser and what was only read.
 
 ## Rules

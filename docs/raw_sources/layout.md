@@ -7,7 +7,7 @@
 | Layer | Prefix | What | Where |
 |---|---|---|---|
 | Domain | `domain-*` | Core orchestratable skills — atomic capabilities that use cases compose. Each skill has a `SKILL.md` (policy + frontmatter capabilities block) and optional `references/` and `scripts/`. | `plugins/domain-<name>/skills/<skill-name>/` |
-| Application | `application` | Use-case workflows that orchestrate domain skills. All use-case skills named `use-case-*`. Workflow DAGs in `workflows/*.yml`. | `plugins/application/skills/<skill-name>/` and `plugins/application/workflows/` |
+| Application | `application` | Use-case workflows that orchestrate domain skills. Workflow DAGs in `workflows/use-case-*.yml`, no skills of their own. | `plugins/application/workflows/` |
 | Infra | `infra-*` | Cross-repo adaptation plumbing — adapters, administration, guard, souls. Adapts this repository to work in a different host repository (e.g. Plannix). | `plugins/infra-<name>/` |
 
 **Plugins:** twenty-one across the three layers, listed with their contents in `FEATURE_MAP.md`. The hooks and Biome guard rules are in `guard` (`plugins/guard/`). Plannix values live in the plannix repo (`.claude/skills/working-with-plannix/`), not in a plugin here. A test fails if a plugin ever mentions Plannix.
@@ -15,7 +15,7 @@
 | Layer | Plugins |
 |---|---|
 | Domain | copywriting, dev-ex, documentation, engineering, management, platform, ports, product-research, product, qa, security, shared, ui-design, visual |
-| Application | application (all use-case skills under `plugins/application/skills/`) |
+| Application | application (use-case workflows under `plugins/application/workflows/`) |
 | Infra | adapters, administration, guard, souls |
 
 **Skill contract (machine-readable):** Every `SKILL.md` frontmatter includes a `capabilities` block declaring `inputs`, `outputs`, `preconditions`, `effects` and `eval`. The orchestrator reads this frontmatter (not prose) to validate preconditions before dispatching and to parse structured input/output between workflow steps.

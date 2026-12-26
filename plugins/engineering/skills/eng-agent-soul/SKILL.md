@@ -28,7 +28,7 @@ capabilities:
       reason: References app-routing-rules in skill body
     - skill: typescript-rules
       reason: References typescript-rules in skill body
-    - skill: use-case-extract-components
+    - skill: component-extracting
       reason: References extract-components in skill body
     - skill: serverless-rules
       reason: References serverless-rules in skill body
@@ -77,7 +77,7 @@ Additional lane skills:
 - `email-rules` — React Email templates, Resend.
 - `zod-schema-rules` — Zod schemas for entities.
 - `typescript-rules` — TypeScript naming, constants, enums, money.
-- `use-case-extract-components` — Extract reusable components.
+- `component-extracting` — Extract reusable components.
 
 ## Rules
 

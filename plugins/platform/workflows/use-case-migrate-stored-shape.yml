@@ -1,0 +1,36 @@
+name: use-case-migrate-stored-shape
+kind: workflow
+description: "Job: the whole job of changing a persisted row or DAO shape is asked, from the first PR to close-out."
+inputs:
+  - name: argument
+    type: string
+    description: "The argument given to the job"
+outputs:
+  - name: report
+    type: string
+depends_on:
+  - skill: migration-schema-persisting
+    reason: "Holds the rules for every step"
+steps:
+  - id: spec
+    description: "Write the local spec of the stored-shape change; never commit it."
+    depends_on: []
+  - id: first_pr
+    description: "Plan the first PR (storage and heal), ask, and ship it; wait until it is live in production."
+    depends_on: [spec]
+  - id: heal
+    description: "Ask before each data write, then heal: one row first, then all, per environment."
+    depends_on: [first_pr]
+  - id: classify
+    description: "Read-only: classify the rows that are left."
+    depends_on: [heal]
+  - id: later_prs
+    description: "One plan and one PR per later step, asking before each and waiting until the previous one is live; the cleanup PR needs zero unmarked rows with a real identity."
+    depends_on: [classify]
+  - id: close_out
+    description: "Close the tracker issues and report the rulings."
+    depends_on: [later_prs]
+timeout: 86400
+retries: 0
+on_failure: escalate_to_user
+idempotency_key: "{{ workflow_id }}:migrate-stored-shape"

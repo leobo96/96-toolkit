@@ -10,6 +10,8 @@ inputs:
     description: Output language
     default: en
 depends_on:
+  - skill: product-context-initializing
+    reason: "Holds the rules for every step"
   - skill: repo-vocabulary
     reason: Requires repo-vocabulary dependency port
   - skill: product-context

@@ -6,11 +6,21 @@ inputs:
     type: string
     description: "The request, discussion link or feature"
     required: true
+  - name: report
+    type: string
+    description: "Later run: the provisional report link"
+    required: false
+  - name: questionnaire
+    type: string
+    description: "Later run: the questionnaire with its answers"
+    required: false
   - name: sources
     type: string
     description: "Links to existing maps, drafts, questionnaires or issues"
     required: false
 depends_on:
+  - skill: product-discovering
+    reason: "Holds the rules for every step"
   - skill: feature-evidence
     reason: "Source exploration, triage, evidence grades and the audit of what exists"
   - skill: artifact-publishing
@@ -19,7 +29,8 @@ depends_on:
     reason: "Builds the report deck"
   - skill: slide-design
     reason: "Rules for how the report deck reads"
-# A step that does not apply returns "skipped: <reason>".
+# A step that does not apply returns "skipped: <reason>". When report and questionnaire are given, the
+# first five steps return "skipped: resumed run" and the run starts at learn.
 steps:
   - id: kickoff
     inputs:
@@ -64,6 +75,12 @@ steps:
     depends_on:
       - frame
       - ask_users
+  - id: learn
+    description: "Later run only, with report and questionnaire given: read the answers and run the cheapest test of the riskiest assumption. On the first run return 'skipped: first run'."
+    depends_on: [provisional_report]
+  - id: final
+    description: "Later run only: re-score, update the same report and ask once about the handover. On the first run return 'skipped: first run'."
+    depends_on: [learn]
 timeout: 86400
 retries: 0
 on_failure: escalate_to_user

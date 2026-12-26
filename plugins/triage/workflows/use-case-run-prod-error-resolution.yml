@@ -7,11 +7,11 @@ inputs:
     description: "Error-monitoring issue IDs, or empty to use findings in conversation"
     required: false
 depends_on:
-  - skill: use-case-triage-sentry-prod
+  - skill: error-triaging
     reason: "References use-case-triage-sentry-prod in skill body"
 steps:
   - id: plan-fixes
-    skill: use-case-triage-sentry-prod
+    skill: error-triaging
     inputs:
       error_issue_ids: "{{ inputs.error_issue_ids }}"
     outputs:

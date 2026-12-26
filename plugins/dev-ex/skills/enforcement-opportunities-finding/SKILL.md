@@ -31,6 +31,8 @@ capabilities:
 
 # Explore enforcement opportunities
 
+Asked to do the whole job (not loaded only for its rules): run `../../workflows/use-case-find-enforcement-opportunities.yml` (from this skill's folder) in `depends_on` order; a step naming this skill means these rules.
+
 Explore enforcement opportunities for: ${ARGUMENTS:-all skills}
 
 Report only. Write no file until the user says "go".

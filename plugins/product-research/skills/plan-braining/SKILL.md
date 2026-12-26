@@ -22,8 +22,6 @@ capabilities:
       type: string
       description: A plan sized to the task, with go-ahead status when required
   preconditions:
-    - skill: use-case-write-plan
-      reason: References write-plan in skill body
   effects:
     - asks_user: true
       writes_outside: false
@@ -35,6 +33,8 @@ capabilities:
 ---
 
 # Plan
+
+Asked to do the whole job (not loaded only for its rules): run `../../workflows/use-case-write-plan.yml` (from this skill's folder) in `depends_on` order; a step naming this skill means these rules.
 
 One planning skill for every task size. It decides *what* to build and *how* to ship it, then waits for the user's go-ahead when the size requires it.
 

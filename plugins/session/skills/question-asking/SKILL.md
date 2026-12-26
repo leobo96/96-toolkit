@@ -41,6 +41,8 @@ capabilities:
 
 # Ask user question (question-asking)
 
+Asked to do the whole job (not loaded only for its rules): run `../../workflows/use-case-auq.yml` (from this skill's folder) in `depends_on` order; a step naming this skill means these rules.
+
 Call the `AskUserQuestion` tool now, as your next action, with no prose before it.
 
 1. **What to ask:** the argument if one is given; otherwise the decision or next step currently pending in this session (the open points, the next independent task, a plan to approve).

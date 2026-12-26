@@ -33,6 +33,13 @@ capabilities:
 
 # Add skills to organization
 
+Asked to do a whole job (not loaded only for its rules), run its workflow in `depends_on` order (paths from this skill's folder):
+
+- add rule: `../../workflows/use-case-add-rule.yml`
+- add skills: `../../workflows/use-case-add-skills.yml`
+
+A step naming this skill means these rules.
+
 The one knowledge-entry skill. Classify the input, run exactly one mode:
 **place** a skill or set, **fold** a rule corpus, **extract** from an
 external package, or **add one rule**. The mode is chosen by what the input

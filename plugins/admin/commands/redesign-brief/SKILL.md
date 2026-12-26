@@ -1,12 +1,12 @@
 ---
 name: redesign-brief
-description: Use when the redesign of an existing feature is decided and the designer needs the design brief - a presentation with the current UX audit, the constraints and, when given, the approved PRD. Not for deciding whether to build.
+description: "Use when the redesign of an existing feature is decided and the designer needs the design brief - a presentation with the current UX audit, the constraints and, when given, the approved PRD. Not for deciding whether to build. Runs the use-case-redesign-brief workflow."
 argument-hint: "<the feature> [PRD link] [sources...]"
 disable-model-invocation: true
 ---
 
-Load the skill `product-research:use-case-redesign-brief`, passing it the argument given to this command: $ARGUMENTS
+Run the `use-case-redesign-brief` workflow of the `product-research` plugin with this argument: $ARGUMENTS
 
-Then run the `use-case-redesign-brief` workflow of the `product-research` plugin, as that skill says. It sits at `../../workflows/use-case-redesign-brief.yml` from the skill's base directory.
+Read `workflows/use-case-redesign-brief.yml` in that plugin's folder, taken from the harness's installed-plugin list (`claude plugin list --json`, `installPath`); never pick a version folder by searching. Load the skills its `depends_on` names, passing this argument to the one that holds the rules, then run its steps in `depends_on` order; a rules skill wins over a step that disagrees with it.
 
-If that skill is not available, say that the `product-research` plugin must be installed (`claude plugin install product-research@96-toolkit`) and stop.
+If the plugin is not installed, say that it must be (`claude plugin install product-research@96-toolkit`) and stop.

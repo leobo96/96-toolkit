@@ -40,22 +40,28 @@ capabilities:
 
 # Component-library hand (component-library)
 
+Asked to do the whole job (not loaded only for its rules): run `../../workflows/use-case-build-component-library.yml` (from this skill's folder) in `depends_on` order; a step naming this skill means these rules.
+
 **References first.** Do not design until the gate of the `design-repository` dependency has passed: references from Mobbin and from Refero, searched and recorded.
 
 ## Capabilities
 
 Builds a base design-system component library when the DESIGN.md gate finds the theme/design-system/component library missing:
 
-1. **Design tokens** — color (oklch), typography (Newsreader/system font stacks), spacing scale, rounded, borders, motion. Token names, not raw values.
-2. **Components** — base set (scope decided at the library decision page, e.g. button, input, card, modal, dropdown). Every control has every state: default, hover, focus, active, disabled, loading, error, empty.
-3. **Contracts** — per-component "use for / instead" lines that feed the design-system decision map.
-4. **Harness** — a way to render and review components in isolation.
+First, research and decisions:
 
-After building the library, the agent does **not** build the original screen prototype. Instead it:
+1. **Restarts UX research** — asks the entry shell for Mobbin/Refero results scoped to component-library patterns (component variants, state UI, composition).
+2. **Produces a library decision page** — single HTML page for library scope and tokens.
 
-5. **Restarts UX research** — asks the entry shell for Mobbin/Refero results scoped to component-library patterns (component variants, state UI, composition).
-6. **Produces a library decision page** — single HTML page for library tokens/components.
+Then the library, from the recorded choices:
+
+3. **Design tokens** — color (oklch), typography (Newsreader/system font stacks), spacing scale, rounded, borders, motion. Token names, not raw values.
+4. **Components** — base set, scope as decided on the decision page (e.g. button, input, card, modal, dropdown). Every control has every state: default, hover, focus, active, disabled, loading, error, empty.
+5. **Contracts** — per-component "use for / instead" lines that feed the design-system decision map.
+6. **Harness** — a way to render and review components in isolation.
 7. **Builds a library prototype** — HTML showcase of base components with all states, scripted for review.
+
+It does **not** build the original screen prototype.
 
 The completed library is handed back to the design-flow agent, which restarts its own flow now that the design system exists.
 

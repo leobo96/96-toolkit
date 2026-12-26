@@ -2,6 +2,8 @@ name: use-case-triage-pr-comments
 kind: workflow
 description: "Triage comments on the user's own PRs and linked tracker issues. Fix what they raise in one umbrella PR, reply on PR and tracker."
 depends_on:
+  - skill: pr-comment-triaging
+    reason: "Holds the rules for every step"
   - skill: tracker-port
     reason: "Reads linked tracker issues and PR comments"
 steps:

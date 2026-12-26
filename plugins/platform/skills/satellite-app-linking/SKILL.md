@@ -11,7 +11,7 @@ capabilities:
   preconditions:
   effects:
     - asks_user: true
-      writes_outside: false
+      writes_outside: true
   eval:
     pass_criteria:
       - Skill completes without error
@@ -21,6 +21,8 @@ capabilities:
 
 
 # Link a new app to the main app, stage by stage
+
+Asked to do the whole job (not loaded only for its rules): run `../../workflows/use-case-link-satellite-app.yml` (from this skill's folder) in `depends_on` order; a step naming this skill means these rules.
 
 A satellite app is a separate deployment the main app hands users to. Everything below is about making that hand-off correct in **every stage**, not just the first one you test.
 

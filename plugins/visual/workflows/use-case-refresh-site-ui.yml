@@ -9,19 +9,33 @@ outputs:
   - name: report
     type: string
 depends_on:
+  - skill: site-ui-refreshing
+    reason: "Holds the rules for every step"
   - skill: design-repository
     reason: "No design before Mobbin and Refero references"
 steps:
   - id: references
     description: "Pass the design references gate."
     depends_on: []
-  - id: refresh
-    description: "Refresh the site inside DESIGN.md."
+  - id: product_decision
+    description: "Scope which surfaces change and the trade-offs, before any code."
     depends_on: [references]
-  - id: verify
-    description: "Check the rendered pages and report."
-    depends_on: [refresh]
-timeout: 1800
+  - id: design
+    description: "Visual spec inside DESIGN.md tokens, approved by the design reviewer."
+    depends_on: [product_decision]
+  - id: implement
+    description: "Edit styles and components only, inside DESIGN.md."
+    depends_on: [design]
+  - id: qa_sign_off
+    description: "Typecheck, build, lint and browser check: light, dark, mobile."
+    depends_on: [implement]
+  - id: security_review
+    description: "Review any new dependency or external link; otherwise return 'skipped: <reason>'."
+    depends_on: [qa_sign_off]
+  - id: ship
+    description: "Ask the person before any push or PR; then ship and report."
+    depends_on: [security_review]
+timeout: 7200
 retries: 1
 on_failure: escalate_to_user
 idempotency_key: "{{ workflow_id }}:refresh-site-ui"
