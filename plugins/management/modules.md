@@ -239,8 +239,8 @@ UI design as a library: design-system rules, tokens, components and contracts, c
 
 - agent `prototype-builder`
 - agent `prototype-reviewer`
-- agent `ui-design-builder`
-- agent `ui-design-reviewer`
+- agent `mockup-builder`
+- agent `mockup-reviewer`
 - skill `spec-canvas`
 - skill `agents-md-designing`
 - skill `auditing-current-ux`
@@ -259,8 +259,8 @@ UI design as a library: design-system rules, tokens, components and contracts, c
 - skill `ui-copy-rules`
 - skill `reviewing-critique-ui`
 - skill `ui-design`
-- skill `ui-design-builder-agent-soul`
-- skill `ui-design-reviewer-agent-soul`
+- skill `mockup-builder-agent-soul`
+- skill `mockup-reviewer-agent-soul`
 - skill `planning-prototype`
 - skill `ui-motion-rules`
 - skill `designing-prototype`

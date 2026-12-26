@@ -34,7 +34,7 @@ Scope: the interaction layer (flows, screens, prototype behavior). The look of a
 Deliver a critique review report with:
 
 1. **Verdict** — Blocked, Approve with changes, or Ship it
-2. **Visual score** — 0–100 across six dimensions (surfaces, color, typography, layout, hierarchy, edge cases, icons)
+2. **Visual score** — V as computed by `visual:reviewing-critique-visual` from the screen principles; never redefined here
 3. **Findings** — P0 first, each with where, evidence, rule broken and fix
 4. **Checks** — contrast, hierarchy, spacing, surface, token checks
 

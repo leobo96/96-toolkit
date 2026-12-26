@@ -1,20 +1,33 @@
 # Scoring and report
 
-One visual number V out of 100, built from the seven critique dimensions,
-gated by the floor and the concept veto. This is the shared visual base:
-on communication surfaces V is the review score; on Operate surfaces the
+One visual number V out of 100, built from the broken principles in
+`visual:foundations-rules`, gated by the
+floor and the concept veto. This is the only scoring table: on
+communication surfaces V is the review score; on Operate surfaces the
 product review composes V with its usability score U (design score =
 round(0.5·U + 0.5·V)) and completeness findings cap without a second
 visual vote. Show every step of the arithmetic.
 
 ## Dimensions
 
-Each dimension scores 0–4: 4 genuinely excellent, nothing to add; 3 good,
-minor gaps; 2 partial, real gaps; 1 mostly failing; 0 absent. A finding
-caps its dimension: P0 or P1 caps at 2, P2 at 3, P3 never caps. Most
-real surfaces land at 50–80%.
+A dimension's 0 to 4 score is computed, never chosen:
 
-Weights change by mode; the dimensions do not.
+| Broken in the dimension | Score |
+|---|---|
+| Nothing, or P3 only | 4 |
+| One P2 | 3 |
+| Any P1, or two or more P2 | 2 |
+| Any P0 | 1 |
+| What the dimension covers was not delivered at all | 0 |
+
+A finding cites one principle, gate or detector ID and counts in that
+dimension only. A remark with no ID is a note and costs nothing. What the
+artifact cannot show (motion on a still board, a width nobody drew a
+claim about) goes under "not verified" and costs nothing; a state that
+should be drawn and is not is a finding. Three or more broken P3
+principles in one dimension are one P2 finding that names them.
+
+Screen set weights change by mode; the dimensions do not.
 
 | Dimension | Persuade/Read/Experience | Operate |
 |---|---|---|
@@ -26,6 +39,12 @@ Weights change by mode; the dimensions do not.
 | Colour | 10% | 10% |
 | Affordance | 10% | 25% |
 
+System set weights, for a `DESIGN.md`:
+
+| Surfaces | Colour | Typography | Layout | Hierarchy | Edge cases | Icons |
+|---|---|---|---|---|---|---|
+| 18% | 22% | 18% | 18% | 9% | 5% | 10% |
+
 Operate weights affordance and density because the surface is a tool:
 state visibility, target clarity and scanability under real data outrank
 brand expression. Floor gates are identical in every mode; Reflex
@@ -33,9 +52,7 @@ defaults keep their waiver rule, and conventional Operate layout is not a
 Reflex hit.
 
 Score = Σ weight × (dimension / 4 × 100), rounded. A dimension with
-nothing to judge (no colour decision to make on a text-only Read page)
-scores 4, not n/a; a dimension that should exist and does not is a
-finding, not an exemption.
+nothing to judge scores 4, not n/a.
 
 ## Caps and verdict
 

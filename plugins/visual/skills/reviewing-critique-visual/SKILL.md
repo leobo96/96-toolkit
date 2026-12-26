@@ -153,13 +153,12 @@ ignore — one whose hit no longer exists — is itself reported.
 
 ## 6. Seven-dimension critique
 
-Score the surface on hierarchy, brand consistency, composition,
-typography, colour, affordance and information density, each as
-observation → problem → fix. Criteria per dimension, including the slide
-form of each: `references/critique-dimensions.md`. For decks the same
-dimensions read at distance and in sequence: legibility floor, one idea
-per slide, action titles that tell the story in order, pacing relief
-after dense runs, speaker notes carrying what the slide must not.
+Judge every principle of the set that fits the target, from
+`visual:foundations-rules`: the screen set
+for anything drawn or rendered (hierarchy, brand consistency,
+composition, typography, colour, affordance, information density), the
+system set for a `DESIGN.md`. Write each broken one as observation →
+problem → fix under its ID. The severity comes from the principle.
 
 ## 7. Severity, score, verdict
 
@@ -167,7 +166,7 @@ Severity, one scale: **P0** blocks shipping (floor failure, concept veto,
 invented proof); **P1** major (cold pass fails, mirror test fails, a
 dimension collapsing); **P2** minor friction with a workaround; **P3**
 polish, noted, never graded. Every finding carries ID, severity,
-dimension or rule id, where (section or slide, element), evidence,
+principle or rule id, where (section or slide, element), evidence,
 what is wrong, why it hurts this audience, the concrete fix, and
 confidence. Merge duplicates across passes into one finding.
 

@@ -18,11 +18,12 @@ not the path for judging something that already exists.
    it is a check, not a blocker.
 3. **Spawn the reviewer(s) in parallel** — never sequentially, and never
    impersonating the session that produced the artifact:
-   - UI screen, flow or prototype → `ui-design-reviewer` (U/V, composed design
-     score, exercises the prototype when one exists; never judges code, never
-     scores a canvas board).
-   - Visual surface, deck or illustration → `visual-design-reviewer`
-     (seven-dimension V, band, verdict, slop grade).
+   - Canvas boards or a static screen → `mockup-reviewer` (V from the screen
+     principles; `visual:reviewing-critique-visual`).
+   - Interactive prototype → `prototype-reviewer` (owns U, exercises it; never
+     judges code, never scores a canvas board).
+   - `DESIGN.md` or a design system → `visual-design-reviewer` (V from the
+     system principles, component completeness).
    - Both apply → both spawned together, merged into one report, no second
      visual score.
 4. **Check the brief**: the report must state whether the artifact makes

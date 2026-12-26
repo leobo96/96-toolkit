@@ -20,10 +20,10 @@ Machine-readable index of all agents in the repository. Each agent is defined by
 | `copywriter-reviewer` | copywriting | copywriter-reviewer-agent-soul | manager-entry | false | copy-reviewing |
 | `librarian-builder` | documentation | librarian-builder-agent-soul | manager-entry | false | docs-governance, wiki-guidelines |
 | `librarian-reviewer` | documentation | librarian-reviewer-agent-soul | manager-entry | false | docs-governance, wiki-guidelines |
-| `visual-design-builder` | visual | visual-design-builder-agent-soul | manager-entry | false | designing-visual |
-| `visual-design-reviewer` | visual | visual-design-reviewer-agent-soul | manager-entry | false | reviewing-critique-visual |
-| `ui-design-builder` | ui-design | ui-design-builder-agent-soul | manager-entry | false | designing-prototype |
-| `ui-design-reviewer` | ui-design | ui-design-reviewer-agent-soul | manager-entry | false | reviewing-critique-ui |
+| `visual-design-builder` | visual | visual-design-builder-agent-soul | manager-entry | false | designing-visual, foundations-rules |
+| `visual-design-reviewer` | visual | visual-design-reviewer-agent-soul | manager-entry | false | designing-visual, foundations-rules, reviewing-critique-visual |
+| `mockup-builder` | ui-design | mockup-builder-agent-soul | manager-entry | false | designing-prototype |
+| `mockup-reviewer` | ui-design | mockup-reviewer-agent-soul | manager-entry | false | reviewing-critique-ui |
 | `prototype-builder` | ui-design | prototype-builder-agent-soul | manager-entry | false | designing-prototype |
 | `prototype-reviewer` | ui-design | prototype-reviewer-agent-soul | manager-entry | false | reviewing-critique-ui |
 | `design-flow` | ui-design | design-flow-agent-soul | manager-entry | false | designing-prototype, tokens-designing, components-designing, contracts-designing, harness-designing, ux-rules |

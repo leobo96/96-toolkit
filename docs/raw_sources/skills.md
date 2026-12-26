@@ -146,8 +146,8 @@ Agents (preloaded skills per agent are in each plugin's `agents/` folder): `mana
 | `opendesign-artifact` | integrations | infra | Adapters |
 | `ui-design-reviewer-template` | ui-design | infra | Souls |
 | `template-building-ui` | ui-design | infra | Souls |
-| `ui-design-builder-agent-soul` | ui-design | infra | Souls |
-| `ui-design-reviewer-agent-soul` | ui-design | infra | Souls |
+| `mockup-builder-agent-soul` | ui-design | infra | Souls |
+| `mockup-reviewer-agent-soul` | ui-design | infra | Souls |
 | `ux-researcher-agent-soul` | product-research | infra | Souls |
 | `agents-md-designing` | ui-design | domain | Designer |
 | `checks-components-designing` | ui-design | domain | Designer |

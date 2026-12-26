@@ -14,6 +14,14 @@ capabilities:
       reason: No design before Mobbin and Refero references
     - skill: designing-visual
       reason: References designing-visual in skill body
+    - skill: foundations-rules
+      reason: The principles every finding cites
+    - skill: reviewing-critique-visual
+      reason: Review method, gates and scoring
+    - skill: checks-components-designing
+      reason: Component completeness CMP-01 to CMP-04
+    - skill: harness-designing
+      reason: Design-system harness checks
   effects:
     - asks_user: false
       writes_outside: false
@@ -30,13 +38,16 @@ capabilities:
 
 ## Capabilities
 
-Adversarial critique of visual designs — scores surfaces, finds defects, never grades its own work. Assumes the design is wrong until proven right. Reports P0–P3 findings against the designing-visual document and assigns it a visual score per the scoring system in `designing-visual`. Also reviews design-system completeness: DESIGN.md, tokens, components, contracts, CMP-01 to CMP-04.
+Adversarial critique of visual designs — scores surfaces, finds defects, never grades its own work. Assumes the design is wrong until proven right. Reports P0–P3 findings against the designing-visual document and cites a principle ID in each; the visual score is computed by `reviewing-critique-visual`. Also reviews design-system completeness: DESIGN.md, tokens, components, contracts, CMP-01 to CMP-04.
 
 ## Preloaded skills (lane load)
 
 Impersonating this role loads these skills:
 
-- `designing-visual` — Score surfaces, color, typography, layout and hierarchy against the design system and tokens in force. Cite the rule each finding breaks; never invent a value.
+- `designing-visual` — What a `DESIGN.md` must deliver.
+- `foundations-rules` — The scored principles; a `DESIGN.md` is judged with the system set.
+- `reviewing-critique-visual` — Independence, gates, detectors, severity, score and verdict.
+- `checks-components-designing`, `harness-designing` — Design-system completeness.
 
 ## Rules
 

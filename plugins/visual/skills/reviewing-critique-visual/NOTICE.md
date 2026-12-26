@@ -13,7 +13,7 @@ are reformulated and adapted to this repo's conventions.
   seven-dimension critique (hierarchy, brand consistency, composition,
   typography, colour, affordance, information density) judged as
   observation, problem, fix, and the systematic builder/critique
-  separation (`references/critique-dimensions.md`). Not taken: the
+  separation (now the principles of `visual:foundations-rules`). Not taken: the
   research, ops and leadership breadth of the collection.
 - huashu-design (alchaincyf, https://github.com/alchaincyf/huashu-design,
   MIT since 2026-05-14): the facts-only lint in red, yellow and
@@ -29,7 +29,7 @@ are reformulated and adapted to this repo's conventions.
 - emil-unslop-design (mechanism credit): the subtract-first pass and
   point-of-view criteria, rewritten in this repo's words; no text copied.
 - Impeccable craft thresholds (Apache-2.0, as above): measurable visual
-  thresholds inside the dimensions (measure, tracking, shadow geometry,
+  thresholds inside the principles (measure, tracking, shadow geometry,
   motion moment, intensity dial).
 
 The gate tiers, severity scale, scoring weights and report shape are

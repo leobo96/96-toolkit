@@ -39,9 +39,9 @@ feature, and only identity drift or template decoration counts.
 
 Spacing rhythm, alignment drift, image crop and treatment, radius
 consistency, hover and selection states, divider treatment. P2 when
-isolated and cheap to fix in the same pass, P3 when noted only. A pile
-of Finish findings in one dimension is a dimension problem, not ten
-polish notes: merge and grade the dimension.
+isolated and cheap to fix in the same pass, P3 when noted only. Three or
+more P3 Finish findings in one dimension are one P2 finding that names
+them, never a lower grade with no finding behind it.
 
 ## Facts-only lint (red / yellow / collision)
 
