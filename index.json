@@ -438,16 +438,6 @@
       "need": "optional"
     },
     {
-      "alias": "local-servers",
-      "type": "knowledge",
-      "plugin": "dev-ex",
-      "module_kind": "library",
-      "target": "source-driven-developing",
-      "target_kind": "skill",
-      "target_path": "plugins/dev-ex/skills/source-driven-developing/SKILL.md",
-      "need": "optional"
-    },
-    {
       "alias": "owner-preferences",
       "type": "knowledge",
       "plugin": "session",

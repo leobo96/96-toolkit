@@ -42,7 +42,6 @@ The only place an alias is bound to a plugin. A plugin's text says "the `<alias>
 | `library-docs` | capability | `integrations` | `library-docs-port` | optional |
 | `opendesign-artifact` | capability | `integrations` | `opendesign-artifact` | optional |
 | `local-artifact` | capability | `integrations` | `artifact-local-serving` | optional |
-| `local-servers` | knowledge | `dev-ex` | `source-driven-developing` | optional |
 | `owner-preferences` | knowledge | `session` | `preferences-reading` | optional |
 | `plan-gate` | knowledge | `product-research` | `plan-braining` | optional |
 | `completion-evidence` | knowledge | `dev-ex` | `verification-before-completing` | optional |

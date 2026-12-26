@@ -29,6 +29,8 @@ depends_on:
     reason: "Fresh evidence before any done claim"
   - skill: ui-check
     reason: "Render-and-try check of a visible change"
+  - skill: quality-gate
+    reason: "Independent QA sign-off before the ship"
   - skill: shipping
     reason: "Opens, gates and merges the pull request"
 steps:
@@ -107,6 +109,16 @@ steps:
       - evidence
     depends_on:
       - check-ui
+  - id: sign-off-feature
+    skill: quality-gate
+    inputs:
+      diff: "{{ steps.implement-feature.outputs.files_changed }}"
+      evidence: "{{ steps.verify-feature.outputs.evidence }}"
+      ui_verdict: "{{ steps.check-ui.outputs.ui_verdict }}"
+    outputs:
+      - sign_off
+    depends_on:
+      - verify-feature
   - id: ship-feature
     skill: shipping
     inputs:
@@ -114,11 +126,12 @@ steps:
       evidence: "{{ steps.verify-feature.outputs.evidence }}"
       ui_verdict: "{{ steps.check-ui.outputs.ui_verdict }}"
       review: "{{ steps.review-feature.outputs.findings }}"
+      sign_off: "{{ steps.sign-off-feature.outputs.sign_off }}"
     outputs:
       - shipped
       - backport_needed
     depends_on:
-      - verify-feature
+      - sign-off-feature
 timeout: 3600
 retries: 2
 on_failure: escalate_to_user
