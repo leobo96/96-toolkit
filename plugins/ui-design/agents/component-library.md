@@ -6,10 +6,7 @@ reports_to: manager-entry
 can_spawn: false
 tools: Read, Grep, Glob, Write, Bash, Agent, AskUserQuestion, Skill, TodoWrite, WebFetch, WebSearch, Artifact, ArtifactData, ArtifactComments
 skills:
-  - tokens-designing
-  - components-designing
-  - contracts-designing
-  - harness-designing
+  - design-system-authoring
   - prototype-designing
   - ux-rules
 soul_skill: component-library-agent-soul

@@ -18,10 +18,8 @@ capabilities:
       reason: The principles every finding cites
     - skill: visual-critiquing
       reason: Review method, gates and scoring
-    - skill: checks-components-designing
+    - skill: design-system-authoring
       reason: Component completeness CMP-01 to CMP-04
-    - skill: harness-designing
-      reason: Design-system harness checks
   effects:
     - asks_user: false
       writes_outside: false
@@ -47,7 +45,7 @@ Impersonating this role loads these skills:
 - `visual-designing` — What a `DESIGN.md` must deliver.
 - `foundations-rules` — The scored principles; a `DESIGN.md` is judged with the system set.
 - `visual-critiquing` — Independence, gates, detectors, severity, score and verdict.
-- `checks-components-designing`, `harness-designing` — Design-system completeness.
+- `design-system-authoring` — Design-system completeness.
 
 ## Rules
 

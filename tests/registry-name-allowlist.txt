@@ -65,22 +65,13 @@ plugins/qa/skills/test-architecture-rules/SKILL.md|main
 plugins/qa/skills/test-architecture-rules/references/layers-and-e2e.md|main
 plugins/qa/skills/test-suite-auditing/references/import-time-mode.md|main
 plugins/designing-ui/skills/canvas-spec-writing/SKILL.md|model-designing
-plugins/designing-ui/skills/checks-components-designing/SKILL.md|model-designing
-plugins/designing-ui/skills/components-designing/SKILL.md|model-designing
-plugins/designing-ui/skills/contracts-designing/SKILL.md|model-designing
-plugins/designing-ui/skills/harness-designing/SKILL.md|model-designing
-plugins/designing-ui/skills/design-system-rules/SKILL.md|model-designing
-plugins/designing-ui/skills/tokens-designing/SKILL.md|model-designing
 plugins/designing-ui/skills/ui-critiquing/SKILL.md|model-designing
 plugins/designing-ui/skills/designing-ui/SKILL.md|model-designing
 plugins/designing-ui/skills/designing-ui/SKILL.md|visual
 plugins/designing-ui/skills/ui-motion-rules/SKILL.md|model-designing
 plugins/designing-ui/skills/prototype-designing/SKILL.md|model-designing
 plugins/visual/skills/model-designing/references/parts-map.md|canvas-spec-writing
-plugins/visual/skills/model-designing/references/parts-map.md|components-designing
-plugins/visual/skills/model-designing/references/parts-map.md|harness-designing
-plugins/visual/skills/model-designing/references/parts-map.md|design-system-rules
-plugins/visual/skills/model-designing/references/parts-map.md|tokens-designing
+plugins/visual/skills/model-designing/references/parts-map.md|design-system-authoring
 plugins/visual/skills/model-designing/references/parts-map.md|ui-critiquing
 plugins/visual/skills/model-designing/references/parts-map.md|ui-motion-rules
 plugins/visual/skills/model-designing/references/parts-map.md|prototype-designing
@@ -99,20 +90,13 @@ plugins/visual/skills/site-ui-refreshing/SKILL.md|opendesign-artifact
 plugins/qa/skills/test-architecture-rules/SKILL.md|spec-driven-coding
 plugins/qa/skills/test-architecture-rules/references/test-traps.md|spec-driven-coding
 plugins/qa/skills/test-architecture-rules/references/where-tests-run.md|spec-driven-coding
-plugins/session/skills/decisions-consolidating/SKILL.md|plan-braining
 # ui-design skills reference visual plugin skills (pre-existing cross-references)
-plugins/ui-design/skills/design-system-rules/SKILL.md|model-designing
 plugins/ui-design/skills/ui-design-rules/SKILL.md|model-designing
 plugins/ui-design/skills/ui-design-rules/SKILL.md|visual
-plugins/ui-design/skills/tokens-designing/SKILL.md|model-designing
-plugins/ui-design/skills/harness-designing/SKILL.md|model-designing
 plugins/ui-design/skills/prototype-designing/SKILL.md|model-designing
-plugins/ui-design/skills/contracts-designing/SKILL.md|model-designing
 plugins/ui-design/skills/ui-motion-rules/SKILL.md|model-designing
 plugins/ui-design/skills/canvas-spec-writing/SKILL.md|model-designing
 plugins/ui-design/skills/ui-critiquing/SKILL.md|model-designing
-plugins/ui-design/skills/components-designing/SKILL.md|model-designing
-plugins/ui-design/skills/checks-components-designing/SKILL.md|model-designing
 # `plan` here is the planning step, not the product-research command of the same name.
 plugins/ui-design/skills/prototype-planning/SKILL.md|plan
 # the naming rules and the command conventions name the command plugin; the hand-off use case names its registry alias, which is also a command name
@@ -121,3 +105,4 @@ plugins/dev-ex/skills/skills-writing/references/skill-conventions.md|admin
 plugins/documentation/skills/use-case-handoff/SKILL.md|handoff
 plugins/dev-ex/skills/feature-mapping/NOTICE.md|feature-map
 plugins/platform/skills/releases-releasing/SKILL.md|release
+plugins/ui-design/skills/design-system-authoring/SKILL.md|model-designing

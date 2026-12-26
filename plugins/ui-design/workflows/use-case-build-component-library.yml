@@ -23,19 +23,19 @@ steps:
     depends_on: [references]
   - id: tokens
     description: "Define the semantic tokens."
-    skill: tokens-designing
+    skill: design-system-authoring
     depends_on: [decision_page]
   - id: components
     description: "Define the base components with every state."
-    skill: components-designing
+    skill: design-system-authoring
     depends_on: [tokens]
   - id: contracts
     description: "Write the use-for and instead lines per component."
-    skill: contracts-designing
+    skill: design-system-authoring
     depends_on: [components]
   - id: harness
     description: "Set up the isolated render and review harness."
-    skill: harness-designing
+    skill: design-system-authoring
     depends_on: [contracts]
   - id: library_prototype
     description: "Build the showcase of all components and states."
