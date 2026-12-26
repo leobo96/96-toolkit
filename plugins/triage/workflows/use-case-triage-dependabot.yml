@@ -1,6 +1,11 @@
 name: use-case-triage-dependabot
 kind: workflow
 description: "Triage open Dependabot PRs. One verdict per PR (READY, NEEDS-WORK or BLOCK) from manifest diff, pin leaks, hazard packages and CI by head SHA. Report-only."
+inputs:
+  - name: pr_numbers
+    type: string
+    description: "Empty: every open Dependabot PR"
+    required: false
 depends_on:
   - skill: dependabot-triaging
     reason: "Holds the rules for every step"

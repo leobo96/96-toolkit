@@ -7,7 +7,7 @@ Commands assume the CLI is signed in and the team is the repo's team. `vercel ap
 | Setting | Field | Note |
 | -- | -- | -- |
 | Region | `serverlessFunctionRegion` | Default is `iad1`; use the backend's region (EU example: `fra1`). Applies to **new** deployments only: redeploy |
-| Build rule | `commandForIgnoringBuildStep` | Exit 1 builds, exit 0 skips: `case "$VERCEL_GIT_COMMIT_REF" in staging\|dev\|master) exit 1;; *) exit 0;; esac` |
+| Build rule | `commandForIgnoringBuildStep` | Exit 1 builds, exit 0 skips: `case "$VERCEL_GIT_COMMIT_REF" in staging\|dev) exit 1;; *) exit 0;; esac` |
 | Skip unaffected | `enableAffectedProjectsDeployments` | `false` keeps stage deployments on the same commit when a commit does not touch the app |
 | Login wall | `ssoProtection` | `{"deploymentType":"all_except_custom_domains"}` locks previews behind the hosting login; `null` turns it off |
 
@@ -15,7 +15,7 @@ Send the body with `--input file.json`.
 
 ## Git link
 
-`POST /v9/projects/<name>/link` with `{"type":"github","repo":"<org>/<repo>"}`. The production branch is the repo default branch.
+`POST /v9/projects/<name>/link` with `{"type":"github","repo":"<org>/<repo>"}`. The production branch is the repo default branch, which may not be the release branch: check it. Before this link the build rule skips every branch (`exit 0`); after it, set and read back the production branch, then allow the non-production branches. The release branch joins the rule only after the production yes.
 
 ## Addresses
 

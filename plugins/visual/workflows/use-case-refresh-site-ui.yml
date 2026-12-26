@@ -11,7 +11,7 @@ outputs:
 depends_on:
   - skill: site-ui-refreshing
     reason: "Holds the rules for every step"
-  - skill: design-repository
+  - skill: design-repository-port
     reason: "No design before Mobbin and Refero references"
 steps:
   - id: references
@@ -33,7 +33,7 @@ steps:
     description: "Review any new dependency or external link; otherwise return 'skipped: <reason>'."
     depends_on: [qa_sign_off]
   - id: ship
-    description: "Ask the person before any push or PR; then ship and report."
+    description: "Ask the person before any push or PR, and ask again before the merge, which deploys; then report."
     depends_on: [security_review]
 timeout: 7200
 retries: 1

@@ -9,7 +9,10 @@ inputs:
     type: string
     description: Issue type
 depends_on:
+  - skill: issue-tracker-creating
+    reason: "Holds the rules for every step"
   - skill: tracker
+    reason: "Saves the issue"
 steps:
   - id: create
     skill: issue-tracker-creating

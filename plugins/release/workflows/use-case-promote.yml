@@ -1,15 +1,20 @@
 name: use-case-promote
 kind: workflow
-description: "Promote a change by opening/updating a draft PR between long-lived branches (e.g., integration to release). Ask the person through ask-user before any step that merges, pushes to a shared branch or deletes."
+description: "Promote a change by opening/updating a draft PR between long-lived branches (e.g., integration to release). Ask the person through ask-user before any step that merges, pushes to a shared branch or deletes, unless a saved preference waives that confirm."
 inputs:
   - name: source_branch
     type: string
+    description: "Empty: the repo's Base branch"
+    required: false
   - name: target_branch
     type: string
+    description: "Empty: the repo's Release branch"
+    required: false
 depends_on:
   - skill: preflight-checking
     reason: "Verifies repository state before promoting"
   - skill: releases-releasing
+    reason: "Holds the rules for every step"
 steps:
   - id: preflight
     skill: preflight-checking
@@ -26,4 +31,4 @@ steps:
 timeout: 1200
 retries: 1
 on_failure: escalate_to_user
-idempotency_key: "{{ workflow_id }}:promote-{{ inputs.source_branch }}-{{ inputs.target_branch }}"
+idempotency_key: "{{ workflow_id }}:promote"

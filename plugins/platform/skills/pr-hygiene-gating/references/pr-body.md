@@ -7,8 +7,8 @@ Check each, one line per result (PASS/FAIL + evidence):
 
 1. **No parent issue key.** Body must not link a parent/umbrella key of the repo's `Tracker` (for example "part of KEY-123", "closes KEY-123" for a parent). A parent link can move it to the `Status after base merge` and auto-close all sub-issues. Look up each key with the `tracker` dependency's get-issue; FAIL if it has children. Skip this check when `Tracker` is unset.
 2. **Attribution.** Last line is the attribution line for PR bodies given in the session's system-reminder (none given: no check).
-3. **Base.** `baseRefName` is the `Base branch` (never the `Release branch` unless a promotion PR).
-4. **Draft.** `isDraft` is true unless told otherwise.
+3. **Base.** `baseRefName` is the `Base branch` (never the `Release branch` unless a promotion PR). A sub-PR into an umbrella branch is based on the umbrella: PASS.
+4. **Draft.** `isDraft` is true unless told otherwise. Inside a release job (ship, hotfix) report it, never fail on it.
 5. **True to the code.** Compare the description against `gh pr diff`; flag claims the diff no longer supports.
 6. **Topic naming.** Any `#NNNN` reference carries a one/two-word topic.
 

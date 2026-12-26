@@ -14,7 +14,7 @@ steps:
     description: "Propose the milestones, get the person's confirmation, then create them."
     depends_on: [find_state]
   - id: issues
-    description: "One macro issue per milestone and its sub-issues by package, each with a due date."
+    description: "List every change stages 2-5 would make, ask once, then fill each milestone's macro issue (create only a missing one) and its sub-issues by package, each with a due date."
     depends_on: [milestones]
   - id: triage
     description: "Check every project issue against the current page version."

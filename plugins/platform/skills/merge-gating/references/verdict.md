@@ -8,6 +8,8 @@ Run the checks in order. A hit in section 1 or 2 decides the verdict. Report eve
 - The developer's own saved preferences-reading for merging their own PRs.
 - The developer's GitHub login: `gh api user --jq .login`.
 
+**A sub-PR into an umbrella branch** (the base is not a long-lived branch and is itself the head of an open PR) lands on the local gates: its base, its draft state, its missing CI run and a missing saved preference are never hits.
+
 ## 1. STOP (the developer fixes, nobody reviews yet)
 - `state` is not `OPEN`: already merged or closed. Go to cleanup if the branch still exists.
 - `headRefName` is the Base, Integration or Release branch: a long-lived head is never squashed.
@@ -24,10 +26,12 @@ Run the checks in order. A hit in section 1 or 2 decides the verdict. Report eve
 - No tracker issue key in the PR title or branch when `Tracker` is set: ask which issue it belongs to.
 - A title, body or branch that names a parent or series key plus child keys. Name only the issue this PR closes.
 
+- A hygiene report given to this run with a failed row (typecheck, lint, reviewer pass, PR body): name the row.
+
 ## 2. HUMAN-REVIEW (a person must look)
 - Base is the `Release branch`. Always. Name the release owner (the owner of the release domain in the `Domains` map, else "ask the team") and say the promotion PR stays a draft.
-- The diff touches a domain whose owner is not the developer. Ask that owner. A finished PR with no prior alignment is also reported as a process miss.
-- The developer's preference does not cover the merge: the PR is not theirs, the base is not one they allow, or no preference is saved. Ask a reviewer from the owning domain, or the lead.
+- The diff touches a domain whose owner is not the developer. Ask that owner, unless the exception under "Domain owners" in `SKILL.md` applies (then report it as information). A finished PR with no prior alignment is also reported as a process miss.
+- The developer's preference does not cover the merge: the PR is not theirs, the base is not one they allow, or no preference is saved. Inside a release job, whose merge step asks, a missing preference alone is not a reason for the developer's own PR into the base branch: the yes at that ask stands for it. Ask a reviewer from the owning domain, or the lead.
 - `reviewDecision` is `CHANGES_REQUESTED`, or a review thread is open.
 - A user-visible diff where the review or the UI check is not done, or a UI choice not covered by a recorded decision.
 - The Tests section lists a money, auth or redirect path as "not verified", "not run" or "to try by hand": ask the product owner whether it ships unverified, and name the path.
@@ -38,10 +42,10 @@ Run the checks in order. A hit in section 1 or 2 decides the verdict. Report eve
 
 ## 3. AUTO-MERGE
 Only when sections 1 and 2 are clean. State each fact in the output:
-- The author is the developer and their preference allows merging their own PRs into this base once checks pass on the head and the state is CLEAN.
+- The author is the developer and their preference allows merging their own PRs into this base once checks pass on the head and the state is CLEAN (inside a release job, the yes at its merge ask stands for it).
 - Checks are green on the SHA read now: name the run id and its `headSha`.
-- No domain owner is missing: every touched domain is the developer's own, or the owner already approved.
+- No domain owner is missing: every touched domain is the developer's own, the owner already approved, or the ownership exception in `SKILL.md` applies.
 - A sub-PR into an umbrella branch squashes on the local gates; full CI runs once, on the umbrella PR.
 
 ## Hard limits
-Never override the hooks, the lint rules, the prod-data rules, anything that reaches the release branch, or the domain owners. Never set a `Human-only statuses` value.
+Never override the hooks, the lint rules, the prod-data rules, anything that reaches the release branch, or the domain owners (except as "Domain owners" in `SKILL.md` says). Never set a `Human-only statuses` value.

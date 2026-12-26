@@ -1,6 +1,15 @@
 name: use-case-triage-pr-comments
 kind: workflow
 description: "Triage comments on the user's own PRs and linked tracker issues. Fix what they raise in one umbrella PR, reply on PR and tracker."
+inputs:
+  - name: repo
+    type: string
+    description: "Empty: the current repo"
+    required: false
+  - name: since
+    type: string
+    description: "Empty: every unanswered comment"
+    required: false
 depends_on:
   - skill: pr-comment-triaging
     reason: "Holds the rules for every step"
@@ -25,6 +34,7 @@ steps:
     depends_on:
       - pull-pr-comments
   - id: plan
+    description: "One table of comments and proposed actions; ask before fixing."
     depends_on:
       - categorize-comments
   - id: fix
@@ -33,6 +43,7 @@ steps:
     depends_on:
       - plan
   - id: reply
+    description: "Show the final replies and ask before posting."
     outputs:
       - tracker_updates
     depends_on:

@@ -34,7 +34,7 @@ Drive the migration for `$ARGUMENTS` (the row or DAO being reshaped). Roles and 
 
 ## Confirmation gates
 
-This migration changes data in shared stores, so each step asks first. Before every step below (opening each PR in step 1, the heal in step 2, and each backfill or data-store write run), state the step, what it changes, the deploy-safe gate it depends on (the previous PR is live, the heal result is clean) and whether that gate is met, then ask once via ask-user. A no, or a gate that is not met, stops the run. Read-only work (the spec, the row classification in step 3) needs no ask. A yes covers that one step only.
+This migration changes data in shared stores, so each step asks first. Before every step below (opening each PR in step 1; again at merge time, naming the merge, the branch delete and the back-port; the heal in step 2, and each backfill or data-store write run), state the step, what it changes, the deploy-safe gate it depends on (the previous PR is live, the heal result is clean) and whether that gate is met, then ask once via ask-user. A no, or a gate that is not met, stops the run. Read-only work (the spec, the row classification in step 3) needs no ask. A yes covers that one step only.
 
 ## 0. Spec (local, never committed)
 

@@ -13,10 +13,10 @@ depends_on:
     reason: "Holds the rules for every step"
 steps:
   - id: settle
-    description: "Settle hand-off path, stages and branches, sign-in and hosting; ask what is unknown."
+    description: "Settle hand-off path, stages and branches, sign-in and hosting; ask what is unknown, then one yes for the non-production changes."
     depends_on: []
   - id: project
-    description: "Create the hosting project, set the region and the build rule."
+    description: "Create the hosting project, set the region, connect git with nothing building, verify the production branch, then allow the non-production branches."
     depends_on: [settle]
   - id: addresses_and_env
     description: "For each non-production stage, give it its address and scope the satellite's env."

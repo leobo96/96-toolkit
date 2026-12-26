@@ -1,14 +1,16 @@
 name: use-case-retarget-branch
 kind: workflow
-description: "Rebase a conflicting PR onto its base and/or retarget the feature branch to another base. Ask the person through ask-user before any step that merges, pushes to a shared branch or deletes."
+description: "Rebase a conflicting PR onto its base and/or retarget the feature branch to another base. Ask the person through ask-user before any step that merges, pushes to a shared branch or deletes, unless a saved preference waives that confirm."
 inputs:
   - name: pr_number
     type: string
   - name: new_base
     type: string
     description: "The new base branch (optional if only rebasing)"
+    required: false
 depends_on:
   - skill: releases-releasing
+    reason: "Holds the rules for every step"
 steps:
   - id: rebase
     skill: releases-releasing

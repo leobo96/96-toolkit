@@ -29,12 +29,12 @@ may exist nowhere else. Only a positive landed proof authorizes deletion.
 
 ```bash
 git -C <repo> fetch --prune
-git -C <repo> worktree prune -v
+git -C <repo> worktree prune -v --dry-run
 git -C <repo> worktree list --porcelain
 git -C <repo> for-each-ref --format='%(refname:short)' refs/heads
 ```
 
-`worktree prune` clears registrations whose directory vanished (free, no branch risk).
+`worktree prune` clears registrations whose directory vanished (free, no branch risk): the inventory only lists them, and after the approval run `git -C <repo> worktree prune -v`.
 Record which branches are held by a worktree — they need the worktree removed first.
 
 ## Steps in references

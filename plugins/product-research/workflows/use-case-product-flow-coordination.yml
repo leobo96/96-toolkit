@@ -1,6 +1,15 @@
 name: use-case-product-flow-coordination
 kind: workflow
 description: "Coordinate the product flow across roles: specs, reviews, canvas, prototype, code and review steps. Each step is brief in, report + artifact out. The manager owns the flow and never does the step's work itself."
+inputs:
+  - name: idea_description
+    type: string
+    description: "Empty: take it from the request"
+    required: false
+  - name: target_audience
+    type: string
+    description: "Empty: take it from PRODUCT.md"
+    required: false
 depends_on:
   - skill: tracker-port
     reason: "Creates and updates tracker issues for flow steps"

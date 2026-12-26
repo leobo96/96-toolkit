@@ -1,6 +1,11 @@
 name: use-case-triage-sentry-prod
 kind: workflow
 description: "Triage unresolved PROD error-monitoring issues. Ranked by user and revenue impact, root-caused and grouped, with specs drafted in the report. Investigation only, report-only. This job is the \"Prod\" section of its rules skill, plus what comes before the two job sections."
+inputs:
+  - name: time_window
+    type: string
+    description: "Empty: 30d"
+    required: false
 depends_on:
   - skill: error-triaging
     reason: "Holds the rules for every step"

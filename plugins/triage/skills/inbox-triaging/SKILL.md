@@ -39,7 +39,7 @@ capabilities:
 
 Asked to do the whole job (not loaded only for its rules): run `../../workflows/use-case-triage-inbox.yml` (from this skill's folder) in `depends_on` order; a step naming this skill means these rules.
 
-Dispatcher over four inboxes — CI, error monitoring (Sentry), support inbox (Intercom), Linear inbox (not review requests). Always in that order. Opens an umbrella issue, documents every item, ranks and groups into spec sub-issues, then stops. Never implements: no worktree, no code edit, no branch, no PR.
+Dispatcher over four inboxes — CI, error monitoring (Sentry), support inbox (Intercom), Linear inbox (not review requests). Always in that order. Opens an umbrella issue, documents every item, ranks and groups into spec sub-issues, then stops. Never implements: no code edit, no branch, no PR; the only worktree is a detached, throwaway one to reproduce a cause.
 
 Values: repo vocabulary keys Error monitoring, Support inbox, Tracker, Tracker key, Base branch, Release branch, Issue language. Commands in `references/triage-inbox-execution.md`.
 
@@ -65,7 +65,7 @@ Unattended, trigger to report: no ask-user, no wait, never ends on a question. E
 
 ## 1. Collect (read-only, no ask)
 
-Pull the four inboxes in parallel and **completely**: every page of every source, never a first page or a sample; a source that cannot be pulled whole is "not collected: <why>", not a partial table. Then hand off per row: failing CI to the CI-failure fixing skill; error monitoring to `error-triaging` (its Prod or Non-prod section, classification only); support tickets to the `support-articles` dependency when recurring, else a bug row; Linear PR rows are classified with `pr-comment-triaging` (never fix or reply from here). Pull mechanics: `references/triage-inbox-execution.md`, "Pulls". Zero items anywhere: report it, create nothing, stop.
+Pull the four inboxes in parallel and **completely**: every page of every source, never a first page or a sample; a source that cannot be pulled whole is "not collected: <why>", not a partial table. Then hand off per row: failing CI is classified only (never fixed or pushed from here); error monitoring to `error-triaging` (its Prod or Non-prod section, classification only); a recurring support ticket is noted as an article candidate (nothing is written from here), else a bug row; Linear PR rows are classified with `pr-comment-triaging` (never fix or reply from here). Pull mechanics: `references/triage-inbox-execution.md`, "Pulls". Zero items anywhere: report it, create nothing, stop.
 
 ## 2. Open the umbrella issue (first write)
 

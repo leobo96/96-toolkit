@@ -1,12 +1,23 @@
 name: use-case-hotfix
 kind: workflow
-description: "Apply a hotfix straight to the base branch via a draft PR, then back-port it. Ask the person through ask-user before any step that merges, pushes to a shared branch or deletes."
+description: "Apply a hotfix to the base branch through a PR, then back-port it. Ask the person through ask-user before any step that merges, pushes to a shared branch or deletes, unless a saved preference waives that confirm."
 inputs:
+  - name: argument
+    type: string
+    description: "What to fix"
   - name: base_branch
     type: string
+    description: "Empty: the repo's Base branch"
+    required: false
 depends_on:
-  - skill: preflight-checking
   - skill: releases-releasing
+    reason: "Holds the rules for every step"
+  - skill: preflight-checking
+    reason: "Verifies repository state before branching"
+  - skill: pr-hygiene-gating
+    reason: "Pre-PR hygiene gate"
+  - skill: merge-gating
+    reason: "Validates merge readiness"
 steps:
   - id: preflight
     skill: preflight-checking
@@ -17,18 +28,57 @@ steps:
     skill: releases-releasing
     inputs:
       action: "hotfix"
+      argument: "{{ inputs.argument }}"
       base: "{{ inputs.base_branch }}"
+    outputs:
+      - pr_number
     depends_on:
       - preflight
+  - id: hygiene
+    skill: pr-hygiene-gating
+    outputs:
+      - report
+    inputs:
+      pr_number: "{{ steps.hotfix.outputs.pr_number }}"
+    depends_on:
+      - hotfix
+  - id: ready
+    skill: releases-releasing
+    description: "Skip for a sub-PR into an umbrella, a PR into the Release branch and a failed hygiene row. Otherwise mark a draft ready (ask first, unless the request was an explicit ship or merge, or a saved preference waives it), then wait for the checks on the head."
+    inputs:
+      action: "ready-and-wait"
+      hygiene: "{{ steps.hygiene.outputs.report }}"
+      pr_number: "{{ steps.hotfix.outputs.pr_number }}"
+    depends_on:
+      - hygiene
+  - id: merge-gating
+    skill: merge-gating
+    description: "Verdict only."
+    inputs:
+      hygiene: "{{ steps.hygiene.outputs.report }}"
+      pr_number: "{{ steps.hotfix.outputs.pr_number }}"
+    outputs:
+      - verdict
+    depends_on:
+      - ready
+  - id: merge
+    skill: releases-releasing
+    description: "Only on AUTO-MERGE: ask once, naming the merge, the branch delete and the back-port, then run the merge steps of merge-gating."
+    inputs:
+      action: "ship"
+      pr_number: "{{ steps.hotfix.outputs.pr_number }}"
+      verdict: "{{ steps.merge-gating.outputs.verdict }}"
+    depends_on:
+      - merge-gating
   - id: backport
     skill: releases-releasing
+    description: "Skip unless this run merged the PR; skip when no Integration branch is set."
     inputs:
       action: "backport"
       source: "{{ inputs.base_branch }}"
-      target: "integration"
     depends_on:
-      - hotfix
+      - merge
 timeout: 1800
 retries: 1
 on_failure: escalate_to_user
-idempotency_key: "{{ workflow_id }}:hotfix-{{ inputs.base_branch }}"
+idempotency_key: "{{ workflow_id }}:hotfix"

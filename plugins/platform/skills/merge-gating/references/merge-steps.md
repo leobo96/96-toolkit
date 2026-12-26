@@ -8,7 +8,7 @@ gh pr view <n> --json number,title,state,isDraft,baseRefName,headRefName,headRef
 git -C <repo root> rev-list --count HEAD..origin/<baseRefName>
 ```
 - A sub-PR into an umbrella branch: record `headRefOid` as `MERGED_TIP` and fetch the branch now; cleanup uses it after the branch is gone.
-- More than about 10 commits behind: fetch, rebase in the branch's own worktree (never the primary tree) onto `origin/<baseRefName>`, re-fetch right before the push and use `--force-with-lease`. A rebase conflict stops the run: `rebase conflict (<files>) -> resolve manually`.
+- More than about 10 commits behind: fetch, rebase in the branch's own worktree (never the primary tree) onto `origin/<baseRefName>`, re-fetch right before the push and use `--force-with-lease`. A rebase changes the head: run the verdict and its ask again before merging. A rebase conflict stops the run: `rebase conflict (<files>) -> resolve manually`.
 
 ## 2. Wait for checks
 ```bash
@@ -35,7 +35,7 @@ gh pr view <n> --json state,mergedAt,mergeCommit
 `--delete-branch` often reports a local sync failure (the branch used by a worktree) while the merge succeeded. Check that `state` is `MERGED` and do not merge again. Delete the local and the remote branch yourself.
 
 ## 5. Hand off
-- Base is `Base branch` and an `Integration branch` is set: run the back-port in the same turn (`use-case-backport`).
+- Base is `Base branch` and an `Integration branch` is set: run the back-port in the same turn (the `releases-releasing` skill, "Back-port" in its `references/branches-and-merges.md`). When the running workflow has its own back-port step, leave it to that step.
 - Link the PR and move the issue in the `Tracker` (never to a `Human-only statuses` value).
 - Open the promotion PR as a draft when none is open (`use-case-promote`). Never mark it ready or merge it.
 

@@ -37,7 +37,7 @@ A vendor-neutral set of operations on the repo's support inbox. Callers say "the
 | create-article | write | create an article |
 | update-article | write | update an article |
 
-Writes change state in the outside tool and always prompt; never pre-approve them.
+Writes change state in the outside tool and always prompt; never pre-approve them. The one unprompted write a job may declare is an internal note, never seen by the customer (the inbox triage draft replies). If the harness still prompts and the prompt is refused or unanswered, the draft stays on the tracker and the run goes on.
 
 ## Choosing the adapter
 Read the repo's `Support inbox` key straight from its vocabulary (the `Repo values` section of CLAUDE.md); no other plugin is needed.

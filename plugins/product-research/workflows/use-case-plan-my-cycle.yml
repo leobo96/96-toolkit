@@ -19,6 +19,7 @@ inputs:
     description: Publish the plan page
 depends_on:
   - skill: cycle-planning
+    reason: "Holds the rules for every step"
 steps:
   - id: plan
     skill: cycle-planning

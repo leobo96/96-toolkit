@@ -15,7 +15,7 @@ depends_on:
     reason: "Canvas boards and static screens, scored with V"
   - skill: prototype-review
     reason: "Exercised prototypes, scored with U/V and a design score"
-  - skill: visual-design-reviewer
+  - skill: visual-review
     reason: "Visual adversarial critique with the seven-dimension visual score V"
   - skill: design-model
     reason: "DESIGN.md existence and compliance gate before scoring"

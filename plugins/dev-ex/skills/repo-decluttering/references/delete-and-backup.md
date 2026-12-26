@@ -15,9 +15,8 @@ git -C <repo> branch -D <br>
   Storybook MCP servers then connect and 500 on every call, every session, until the
   process is killed by hand. Match on the **full worktree path** with a trailing
   slash, never the bare directory name: a short name like `overlay` would also match
-  `overlay-phase4`. Kill every PID that matches, re-run the `pgrep` to confirm none
-  survive, then remove. This needs no extra consent — the processes belong to the
-  worktree this run is already deleting.
+  `overlay-phase4`. Kill every approved PID (a new match goes back to the ask), re-run the `pgrep` to confirm none
+  survive, then remove. List each PID and path in the dry-run; kill only the approved ones.
 - **Worktree directory name ≠ branch name.** Resolve the path from
   `worktree list --porcelain`; never construct it from the branch name.
 - `-D` not `-d` — a squash-merged branch makes `-d` refuse even though it landed.

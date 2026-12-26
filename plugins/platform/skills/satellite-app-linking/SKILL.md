@@ -39,9 +39,11 @@ A satellite app is a separate deployment the main app hands users to. Everything
 
 ## Steps
 
+Before step 1, list what the non-production stages will change (the project, git link, addresses, env, redirects, origins, the main app's redeploy) and ask once via ask-user.
+
 1. **Create the project, root directory and build.** Set the app's root directory, install command and build command (a `vercel.json` in the app folder holds the build command), and allow source files outside the root when the app imports workspace packages. Match the Node version of the main app.
 2. **Pick the function region next to the backend and the main app.** The platform default is a US region; a satellite left there adds a transatlantic round trip to every dynamic request for EU users. Measure before and after.
-3. **Connect git and set the build rule.** Production branch, and an ignore rule that builds exactly the stage branches. A branch the rule skips never gets an address. Leave a branch out on purpose only while its code is missing the build config (a failed build there is noise).
+3. **Connect git with nothing building.** First a build rule that skips every branch, then the git link, then set the host's production branch to the release branch and read it back (the link may set it to the repository's default branch), then allow the non-production stage branches. The release branch joins the rule only with the production yes. A branch the rule skips never gets an address. Leave a branch out on purpose only while its code is missing the build config (a failed build there is noise).
 4. **Give each stage its address.** Production alias for the release branch, the stable branch alias for staging and dev (or a custom domain). Check the project's deployment protection: a login wall on previews locks out staff who are not on the hosting team. Decide it on purpose.
 5. **Scope the satellite's env per stage.** Backend address, auth secrets and base URL, each scoped to its branch or production. A single value for every scope is the trap: if production and preview both point at staging, prod users read staging data. Never point a scope at a backend of another stage unless that is the stage being tested.
 6. **Add the hand-off link to the main app, per stage.** One env var on the main app holding the satellite's address, scoped per stage (staging value on the staging branch, the production alias on production). A redirect rule is added only while the var is set, so unset means no hand-off. Do the same on every main-app deployment that serves users, then redeploy: env changes reach a deployment only when it is rebuilt.
@@ -66,6 +68,6 @@ Unset the hand-off env var on the main app and redeploy; the redirect disappears
 - A skipped deployment ("commit did not affect this project") leaves the satellite behind the main app; turn off the skip-unaffected setting when stages must match.
 - Never print or commit secret values; copy env through a scratch file outside the repo and delete it.
 - A change that makes a stage live (hand-off var, OAuth, CORS) goes one stage at a time, staging first.
-- **Production needs its own yes.** Finish and verify staging (and dev) first. Before creating the production satellite address, scoping its env, setting the main app's production hand-off var, or asking for production OAuth redirects and CORS origins, list those changes and ask once via ask-user; a yes for staging never covers production. No saved preference waives this.
+- **Production needs its own yes.** Finish and verify staging (and dev) first. Before creating the production satellite address, scoping its env, setting the main app's production hand-off var, or asking for production OAuth redirects and CORS origins, list those changes (adding the release branch to the build rule included) and ask once via ask-user; a yes for staging never covers production. No saved preference waives this.
 
 The repo's own names, addresses and env vars for its satellite apps live in its `working-with-<repo>` skill; read it first, and add the new app there when you finish.

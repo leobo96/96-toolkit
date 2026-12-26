@@ -37,11 +37,13 @@ A vendor-neutral set of operations on the repo's issue tracker. Callers say "the
 | list-issues | read | issues matching a filter |
 | list-comments | read | comments on an issue |
 | list-projects | read | projects |
+| list-milestones | read | milestones of a project |
 | list-teams | read | teams |
 | list-statuses | read | statuses of a team |
 | list-labels | read | labels of a team |
 | get-attachment | read | one attachment |
 | extract-images | read | images embedded in an issue or comment |
+| create-milestone | write | create a project milestone with target date and description |
 | save-issue | write | create or update an issue |
 | save-comment | write | create or update a comment |
 

@@ -53,7 +53,7 @@ Run it with `npm install -g @intercom/cli` (or `npx --yes @intercom/cli`). Brows
 The token file lives outside any repo with mode 600 (`chmod 600`). Check with `fin me --json`. Never print, paste or commit the token, and never put it in a repo `.env`. A session that is not interactive cannot do this step: the person creates the file, the agent only reads it through the redirect above.
 
 ## Permissions
-The read-only commands are allowlisted in this skill's `allowed-tools`, for both `fin` and `npx --yes @intercom/cli`. The mutating commands are intentionally not allowlisted: they always prompt. Never run `conversations reply` unasked.
+The read-only commands are allowlisted in this skill's `allowed-tools`, for both `fin` and `npx --yes @intercom/cli`. The mutating commands are intentionally not allowlisted: they always prompt. Never run `conversations reply` unasked, with one exception: an internal note (`message_type=note`), never seen by the customer, that a job declares as its draft reply (inbox triage).
 
 ## Mechanics
 Read `references/mechanics.md` before editing in Intercom.
