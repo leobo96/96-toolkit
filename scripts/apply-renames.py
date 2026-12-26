@@ -1,10 +1,11 @@
 #!/usr/bin/env python3
 """Apply archive/renames.tsv to one or more paths: rename files, folders and symlinks, then rewrite references.
 Usage: apply-renames.py <path>... [--dry-run]   (paths: repo roots, folders or single files; .git and node_modules are skipped)"""
-import os, re, subprocess, sys
+import glob, os, re, subprocess, sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 SKIP = {".git", "node_modules", ".turbo", ".next", "pilot", "worktrees"}
+MOVED_FROM = {"refresh-site-ui": "product-research"}  # renames-skip
 TEXT_EXT = {".md", ".mdx", ".json", ".jsonc", ".yml", ".yaml", ".sh", ".py", ".ts", ".tsx", ".js", ".mjs", ".cjs", ".txt", ".toml", ".tsv"}
 
 def load():
@@ -26,6 +27,17 @@ def build_patterns(rows):
         pats.append((re.compile(look), lambda x, m=m: m[x.group(0)]))
     for old, new, _ in slash:
         pats.append((re.compile(r"(?<=/)%s(?![A-Za-z0-9_-])|(?<![A-Za-z0-9_/-])%s(?=\.md)" % (re.escape(old), re.escape(old))), lambda x, n=new: n))
+    refs = {r[0]: r[1] for r in rows if r[2] == "ref"}
+    if refs:
+        # only the skill's own `plugin:name`: a bare name, a path or another owner may be someone else's
+        owner = {new: os.path.basename(os.path.dirname(os.path.dirname(d))) for new in refs.values()
+                 for d in glob.glob(os.path.join(HERE, "..", "plugins", "*", "skills", new))}
+        m = {}
+        for old, new in refs.items():
+            for plugin in {owner[new], MOVED_FROM.get(old, owner[new])}:
+                m[plugin + ":" + old] = owner[new] + ":" + new
+        rx = r"(?<![A-Za-z0-9_/-])(?:%s)(?![A-Za-z0-9_-]|:[A-Za-z0-9_$])" % "|".join(re.escape(k) for k in sorted(m, key=len, reverse=True))
+        pats.append((re.compile(rx), lambda x, m=m: m[x.group(0)]))
     return pats
 
 def rewrite(text, pats):
@@ -54,6 +66,8 @@ def main():
     rows = load(); pats = build_patterns(rows)
     names = {}
     for old, new, mode in rows:
+        if mode == "ref":
+            continue  # references only: a command folder keeps the old name
         names[old] = new; names[old + ".md"] = new + ".md"
     changed = []
     def note(kind, a, b=""):
