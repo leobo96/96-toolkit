@@ -6,7 +6,7 @@ Source: `./plugins/ui-design`
 
 ## Skills (24)
 
-- [`spec-canvas`](skills/spec-canvas/) — Use when creating canvas component specs — slots, props, responsive behavior, variants and edge cases as a consumable document.
+- [`canvas-spec-writing`](skills/canvas-spec-writing/) — Use when creating canvas component specs — slots, props, responsive behavior, variants and edge cases as a consumable document.
 - [`agents-md-designing`](skills/agents-md-designing/) — Use when writing AGENTS.md — the ordered read list for AI coding tools: rules, decision map, then relevant contracts.
 - [`checks-components-designing`](skills/checks-components-designing/) — Use when enforcing CMP-01 to CMP-04 — build only from contracted components, no new variants, no restyling, labelled new parts only.
 - [`components-designing`](skills/components-designing/) — Use when defining React/TypeScript components — each built only from tokens, typed props limited to contract variants, no className or style prop.
@@ -17,18 +17,18 @@ Source: `./plugins/ui-design`
 - [`templates-designing`](skills/templates-designing/) — Use when defining whole-screen templates — list, detail, form — each built from components and carrying its own contract.
 - [`tokens-designing`](skills/tokens-designing/) — Use when defining semantic design tokens — the only place raw values live. Each name says what the value is for, not how it looks.
 - [`triage-designing`](skills/triage-designing/) — Use when routing-doing labelled new parts to triage — each labelled part reaches the design-system owner, who decides whether a component changes.
-- [`template-building-ui`](skills/template-building-ui/) — Use when designing canvas specs, UI motion, prototypes, journeys and UX rules (template entry). Designer hand: owns UI design work end to end. Designs in canvas first. Outputs template-agentic-design documents for the coder to implement; every output is audited by the design reviewer.
+- [`ui-template-building`](skills/ui-template-building/) — Use when designing canvas specs, UI motion, prototypes, journeys and UX rules (template entry). Designer hand: owns UI design work end to end. Designs in canvas first. Outputs template-agentic-design documents for the coder to implement; every output is audited by the design reviewer.
 - [`mockup-reviewer-template`](skills/mockup-reviewer-template/) — Use when running adversarial design reviews and critiques (template entry). Design-review hand: runs adversarial design reviews and critiques (rendered and usability lenses; the code lens is run by the code reviewer), scores screens, flows and prototypes with an adversarial stance, and outputs the designer audit reports. Sidecar oversight of the designer work — never downstream, never writes production code.
 - [`prototype-builder-agent-soul`](skills/prototype-builder-agent-soul/) — Use when building interactive prototype artifacts from canvas specs
 - [`prototype-reviewer-agent-soul`](skills/prototype-reviewer-agent-soul/) — Use when reviewing prototype artifacts — usability scoring
 - [`ui-copy-rules`](skills/ui-copy-rules/) — Use when writing or reviewing user-facing copy, translation/glossary content, and Italian copy: voice, tone and language conventions.
-- [`reviewing-critique-ui`](skills/reviewing-critique-ui/) — Use when running adversarial design reviews and critiques — scores screens, flows and prototypes with an adversarial stance.
-- [`ui-design`](skills/ui-design/) — Common knowledge for UI design and design-system work — references every skill in the plugin: canvas spec, motion, prototypes, journeys, UX rules, copy, critique review, and design system (tokens, components, templates, contracts, rules, harness, CMP checks, triage).
+- [`ui-critiquing`](skills/ui-critiquing/) — Use when running adversarial design reviews and critiques — scores screens, flows and prototypes with an adversarial stance.
+- [`ui-design-rules`](skills/ui-design-rules/) — Common knowledge for UI design and design-system work — references every skill in the plugin: canvas spec, motion, prototypes, journeys, UX rules, copy, critique review, and design system (tokens, components, templates, contracts, rules, harness, CMP checks, triage).
 - [`mockup-builder-agent-soul`](skills/mockup-builder-agent-soul/) — Use when designing UIs — visual design, canvas specs, motion, prototypes, journeys, UX, copy.
 - [`mockup-reviewer-agent-soul`](skills/mockup-reviewer-agent-soul/) — Use when reviewing UI designs — adversarial critique, scoring, design-system completeness.
 - [`ui-motion-rules`](skills/ui-motion-rules/) — Use when defining UI animation and motion — whether to animate, easing, duration, springs, press feedback, popovers, drawers, reduced motion.
-- [`designing-prototype`](skills/designing-prototype/) — Use when prototyping a page or feature from meeting notes or requirements as a decision aid.
-- [`designing-journey-flow`](skills/designing-journey-flow/) — Use when designing interaction flows — states, transitions, edge cases before implementation.
+- [`prototype-designing`](skills/prototype-designing/) — Use when prototyping a page or feature from meeting notes or requirements as a decision aid.
+- [`journey-flow-designing`](skills/journey-flow-designing/) — Use when designing interaction flows — states, transitions, edge cases before implementation.
 - [`ux-rules`](skills/ux-rules/) — Use when defining user-facing forms, entity add/edit/remove flows, empty states, destructive actions, info callouts, validation and submit buttons.
 
 ## Agents (4)

@@ -40,6 +40,6 @@ About 1 hour per sub-PR; items 1 to 3 are tier S/M, item 4 depends on what the g
 - [`migration-schema-persisting`](skills/migration-schema-persisting.md)
 - [`platform-agent-soul`](skills/platform-agent-soul.md)
 - [`pr-hygiene-gating`](skills/pr-hygiene-gating.md)
-- [`checks-preflight`](skills/checks-preflight.md)
+- [`use-case-checks-preflight`](skills/use-case-checks-preflight.md)
 - [`satellite-app-linking`](skills/satellite-app-linking.md)
 - [`sst-stage-operating`](skills/sst-stage-operating.md)

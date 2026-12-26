@@ -112,9 +112,9 @@
       "type": "knowledge",
       "plugin": "engineering",
       "module_kind": "role",
-      "target": "auth",
+      "target": "auth-rules",
       "target_kind": "skill",
-      "target_path": "plugins/engineering/skills/auth/SKILL.md",
+      "target_path": "plugins/engineering/skills/auth-rules/SKILL.md",
       "need": "optional"
     },
     {
@@ -262,9 +262,9 @@
       "type": "knowledge",
       "plugin": "visual",
       "module_kind": "role",
-      "target": "designing-visual",
+      "target": "visual-designing",
       "target_kind": "skill",
-      "target_path": "plugins/visual/skills/designing-visual/SKILL.md",
+      "target_path": "plugins/visual/skills/visual-designing/SKILL.md",
       "need": "optional"
     },
     {
@@ -282,9 +282,9 @@
       "type": "knowledge",
       "plugin": "ui-design",
       "module_kind": "role",
-      "target": "reviewing-critique-ui",
+      "target": "ui-critiquing",
       "target_kind": "skill",
-      "target_path": "plugins/ui-design/skills/reviewing-critique-ui/SKILL.md",
+      "target_path": "plugins/ui-design/skills/ui-critiquing/SKILL.md",
       "need": "optional"
     },
     {
@@ -342,9 +342,9 @@
       "type": "knowledge",
       "plugin": "documentation",
       "module_kind": "role",
-      "target": "docs-governance",
+      "target": "docs-rules",
       "target_kind": "skill",
-      "target_path": "plugins/documentation/skills/docs-governance/SKILL.md",
+      "target_path": "plugins/documentation/skills/docs-rules/SKILL.md",
       "need": "optional"
     },
     {
@@ -362,9 +362,9 @@
       "type": "knowledge",
       "plugin": "product-research",
       "module_kind": "role",
-      "target": "gathering-feature-evidence",
+      "target": "feature-evidence-gathering",
       "target_kind": "skill",
-      "target_path": "plugins/product-research/skills/gathering-feature-evidence/SKILL.md",
+      "target_path": "plugins/product-research/skills/feature-evidence-gathering/SKILL.md",
       "need": "optional"
     },
     {
@@ -372,9 +372,9 @@
       "type": "knowledge",
       "plugin": "documentation",
       "module_kind": "role",
-      "target": "handoff",
+      "target": "handoff-giving",
       "target_kind": "skill",
-      "target_path": "plugins/documentation/skills/handoff/SKILL.md",
+      "target_path": "plugins/documentation/skills/handoff-giving/SKILL.md",
       "need": "optional"
     },
     {
@@ -502,9 +502,9 @@
       "type": "capability",
       "plugin": "ui-design",
       "module_kind": "role",
-      "target": "planning-prototype",
+      "target": "prototype-planning",
       "target_kind": "skill",
-      "target_path": "plugins/ui-design/skills/planning-prototype/SKILL.md",
+      "target_path": "plugins/ui-design/skills/prototype-planning/SKILL.md",
       "need": "optional"
     },
     {
@@ -762,9 +762,9 @@
       "type": "knowledge",
       "plugin": "engineering",
       "module_kind": "role",
-      "target": "serverless-backend",
+      "target": "serverless-rules",
       "target_kind": "skill",
-      "target_path": "plugins/engineering/skills/serverless-backend/SKILL.md",
+      "target_path": "plugins/engineering/skills/serverless-rules/SKILL.md",
       "need": "optional"
     },
     {
@@ -782,9 +782,9 @@
       "type": "knowledge",
       "plugin": "documentation",
       "module_kind": "role",
-      "target": "create-slides-artifact",
+      "target": "slide-artifact-creating",
       "target_kind": "skill",
-      "target_path": "plugins/documentation/skills/create-slides-artifact/SKILL.md",
+      "target_path": "plugins/documentation/skills/slide-artifact-creating/SKILL.md",
       "need": "optional"
     },
     {
@@ -822,9 +822,9 @@
       "type": "knowledge",
       "plugin": "documentation",
       "module_kind": "role",
-      "target": "write-team-messages",
+      "target": "team-message-writing",
       "target_kind": "skill",
-      "target_path": "plugins/documentation/skills/write-team-messages/SKILL.md",
+      "target_path": "plugins/documentation/skills/team-message-writing/SKILL.md",
       "need": "optional"
     },
     {
@@ -852,9 +852,9 @@
       "type": "knowledge",
       "plugin": "ui-design",
       "module_kind": "role",
-      "target": "auditing-current-ux",
+      "target": "current-ux-auditing",
       "target_kind": "skill",
-      "target_path": "plugins/ui-design/skills/auditing-current-ux/SKILL.md",
+      "target_path": "plugins/ui-design/skills/current-ux-auditing/SKILL.md",
       "need": "optional"
     },
     {
@@ -912,9 +912,9 @@
       "type": "knowledge",
       "plugin": "visual",
       "module_kind": "role",
-      "target": "reviewing-critique-visual",
+      "target": "visual-critiquing",
       "target_kind": "skill",
-      "target_path": "plugins/visual/skills/reviewing-critique-visual/SKILL.md",
+      "target_path": "plugins/visual/skills/visual-critiquing/SKILL.md",
       "need": "optional"
     },
     {
@@ -942,19 +942,19 @@
       "type": "knowledge",
       "plugin": "documentation",
       "module_kind": "role",
-      "target": "docs-governance",
+      "target": "docs-rules",
       "target_kind": "skill",
-      "target_path": "plugins/documentation/skills/docs-governance/SKILL.md",
+      "target_path": "plugins/documentation/skills/docs-rules/SKILL.md",
       "need": "optional"
     },
     {
-      "alias": "wiki-guidelines",
+      "alias": "wiki-rules",
       "type": "knowledge",
       "plugin": "documentation",
       "module_kind": "role",
-      "target": "wiki-guidelines",
+      "target": "wiki-rules",
       "target_kind": "skill",
-      "target_path": "plugins/documentation/skills/wiki-guidelines/SKILL.md",
+      "target_path": "plugins/documentation/skills/wiki-rules/SKILL.md",
       "need": "optional"
     },
     {
@@ -982,9 +982,9 @@
       "type": "knowledge",
       "plugin": "visual",
       "module_kind": "role",
-      "target": "designing-diagrams",
+      "target": "diagram-designing",
       "target_kind": "skill",
-      "target_path": "plugins/visual/skills/designing-diagrams/SKILL.md",
+      "target_path": "plugins/visual/skills/diagram-designing/SKILL.md",
       "need": "optional"
     },
     {
@@ -1002,9 +1002,9 @@
       "type": "knowledge",
       "plugin": "documentation",
       "module_kind": "role",
-      "target": "decision-artifact",
+      "target": "decision-artifact-creating",
       "target_kind": "skill",
-      "target_path": "plugins/documentation/skills/decision-artifact/SKILL.md",
+      "target_path": "plugins/documentation/skills/decision-artifact-creating/SKILL.md",
       "need": "optional"
     },
     {
@@ -1055,6 +1055,13 @@
       "path": "plugins/admin/commands/backport/SKILL.md"
     },
     {
+      "name": "create-slides-artifact",
+      "description": "Use when a slide deck artifact is wanted — runs the use-case-create-slides-artifact workflow.",
+      "plugin": "admin",
+      "kind": "command",
+      "path": "plugins/admin/commands/create-slides-artifact/SKILL.md"
+    },
+    {
       "name": "create-tracker-issue",
       "description": "Use when authoring a tracker issue in two parts (engineer view, then agent context); tracker, key and language come from the parent issue or the repo's vocabulary, with the tracker's tools reached through the `tracker` dependency.",
       "plugin": "admin",
@@ -1076,6 +1083,13 @@
       "path": "plugins/admin/commands/curate-wiki/SKILL.md"
     },
     {
+      "name": "decision-artifact",
+      "description": "Use when decisions are to be collected on an artifact page — runs the use-case-decision-artifact workflow.",
+      "plugin": "admin",
+      "kind": "command",
+      "path": "plugins/admin/commands/decision-artifact/SKILL.md"
+    },
+    {
       "name": "extract-components",
       "description": "Use when extracting reusable components or ui-designer tokens from an app codebase, consolidating duplicated UI, or setting up or restructuring a component library or ui-designer system (tokens, variants, a11y, Storybook, packaging, adoption).",
       "plugin": "admin",
@@ -1088,6 +1102,13 @@
       "plugin": "admin",
       "kind": "command",
       "path": "plugins/admin/commands/find-enforcement-opportunities/SKILL.md"
+    },
+    {
+      "name": "handoff",
+      "description": "Use when work is handed to a teammate — runs the use-case-handoff workflow.",
+      "plugin": "admin",
+      "kind": "command",
+      "path": "plugins/admin/commands/handoff/SKILL.md"
     },
     {
       "name": "hotfix",
@@ -1137,6 +1158,13 @@
       "plugin": "admin",
       "kind": "command",
       "path": "plugins/admin/commands/redesign-brief/SKILL.md"
+    },
+    {
+      "name": "refresh-site-ui",
+      "description": "Use when the personal site UI is to be refreshed — runs the use-case-refresh-site-ui workflow.",
+      "plugin": "admin",
+      "kind": "command",
+      "path": "plugins/admin/commands/refresh-site-ui/SKILL.md"
     },
     {
       "name": "refresh-web-page",
@@ -1307,6 +1335,13 @@
       "path": "plugins/dev-ex/skills/questionnaire-sending/SKILL.md"
     },
     {
+      "name": "skills-naming-rules",
+      "description": "Use when adding, renaming, splitting, merging, moving or deleting a skill or a command, so its type, name, home and checks follow one system.",
+      "plugin": "dev-ex",
+      "kind": "skill",
+      "path": "plugins/dev-ex/skills/skills-naming-rules/SKILL.md"
+    },
+    {
       "name": "skills-organization-adding",
       "description": "Use when new knowledge enters the organization — placing skills in their owning plugin and agents, folding a rule corpus into references, extracting from an external package, or adding one rule bullet to a skill (including PR review comments into rules).",
       "plugin": "dev-ex",
@@ -1349,13 +1384,6 @@
       "path": "plugins/dev-ex/skills/verification-before-completing/SKILL.md"
     },
     {
-      "name": "create-slides-artifact",
-      "description": "Use when asked to make a slide deck, presentation or handoff deck as a Claude artifact, or to restyle or extend one, so the design system is resolved before any colour or typeface is chosen.",
-      "plugin": "documentation",
-      "kind": "skill",
-      "path": "plugins/documentation/skills/create-slides-artifact/SKILL.md"
-    },
-    {
       "name": "curate-wiki",
       "description": "Use when asked to curate or refresh a repo's LLM wiki from its raw sources. Runs the use-case-curate-wiki workflow.",
       "plugin": "documentation",
@@ -1363,25 +1391,25 @@
       "path": "plugins/documentation/skills/curate-wiki/SKILL.md"
     },
     {
-      "name": "decision-artifact",
+      "name": "decision-artifact-creating",
       "description": "Use when the user's decisions from a triage, audit or plan are collected on an artifact page (a plan document with a decisions tab, options and notes), when asked to build, update or check one, or when told to \"check the decision artifact\" before acting.",
       "plugin": "documentation",
       "kind": "skill",
-      "path": "plugins/documentation/skills/decision-artifact/SKILL.md"
+      "path": "plugins/documentation/skills/decision-artifact-creating/SKILL.md"
     },
     {
-      "name": "docs-governance",
+      "name": "docs-rules",
       "description": "Use when auditing that every doc produced is saved in docs/raw_sources/ (committed) or .docs/ (gitignored working docs) as the source of truth, and that the use-case-curate-wiki process reads from raw_sources to keep the wiki updated.",
       "plugin": "documentation",
       "kind": "skill",
-      "path": "plugins/documentation/skills/docs-governance/SKILL.md"
+      "path": "plugins/documentation/skills/docs-rules/SKILL.md"
     },
     {
-      "name": "handoff",
+      "name": "handoff-giving",
       "description": "Use when writing a handoff note for a human teammate taking over this work - TL;DR, what is done, risks, open items with owners, how to verify and gotchas, with secrets redacted.",
       "plugin": "documentation",
       "kind": "skill",
-      "path": "plugins/documentation/skills/handoff/SKILL.md"
+      "path": "plugins/documentation/skills/handoff-giving/SKILL.md"
     },
     {
       "name": "librarian-builder-agent-soul",
@@ -1398,6 +1426,41 @@
       "path": "plugins/documentation/skills/librarian-reviewer-agent-soul/SKILL.md"
     },
     {
+      "name": "slide-artifact-creating",
+      "description": "Use when asked to make a slide deck, presentation or handoff deck as a Claude artifact, or to restyle or extend one, so the design system is resolved before any colour or typeface is chosen.",
+      "plugin": "documentation",
+      "kind": "skill",
+      "path": "plugins/documentation/skills/slide-artifact-creating/SKILL.md"
+    },
+    {
+      "name": "team-message-writing",
+      "description": "Use when drafting a team-channel message or transactional email copy that introduces a sequence with a colon; writes drafts for user consent before sending.",
+      "plugin": "documentation",
+      "kind": "skill",
+      "path": "plugins/documentation/skills/team-message-writing/SKILL.md"
+    },
+    {
+      "name": "use-case-create-slides-artifact",
+      "description": "Use when a person asks for a slide deck artifact from start to finish. Runs the use-case-create-slides-artifact workflow.",
+      "plugin": "documentation",
+      "kind": "skill",
+      "path": "plugins/documentation/skills/use-case-create-slides-artifact/SKILL.md"
+    },
+    {
+      "name": "use-case-decision-artifact",
+      "description": "Use when the person's pending decisions are to be collected on, or read from, one artifact page. Runs the use-case-decision-artifact workflow.",
+      "plugin": "documentation",
+      "kind": "skill",
+      "path": "plugins/documentation/skills/use-case-decision-artifact/SKILL.md"
+    },
+    {
+      "name": "use-case-handoff",
+      "description": "Use when a person asks to hand their work over to a teammate. Runs the use-case-handoff workflow.",
+      "plugin": "documentation",
+      "kind": "skill",
+      "path": "plugins/documentation/skills/use-case-handoff/SKILL.md"
+    },
+    {
       "name": "use-case-write-support-articles",
       "description": "Use when writing or revising support-center articles so the inbox's AI agent can auto-answer recurring tickets, or when mining resolved conversations for that content. Evidence-based authoring and ticket-versus-bug triage; needs the `Support inbox` key.",
       "plugin": "documentation",
@@ -1405,25 +1468,11 @@
       "path": "plugins/documentation/skills/use-case-write-support-articles/SKILL.md"
     },
     {
-      "name": "wiki-guidelines",
+      "name": "wiki-rules",
       "description": "Use when writing or reviewing any wiki page: charts are the main way to explain concepts, words serve the chart, and every page follows the page-style reference.",
       "plugin": "documentation",
       "kind": "skill",
-      "path": "plugins/documentation/skills/wiki-guidelines/SKILL.md"
-    },
-    {
-      "name": "write-team-messages",
-      "description": "Use when drafting a team-channel message or transactional email copy that introduces a sequence with a colon; writes drafts for user consent before sending.",
-      "plugin": "documentation",
-      "kind": "skill",
-      "path": "plugins/documentation/skills/write-team-messages/SKILL.md"
-    },
-    {
-      "name": "add-catalog-cache",
-      "description": "Use when adding or changing a cache for backend reads (a catalog, rates, a directory, a slow shared lookup), or when asked to speed up a route \"with a cache\". Redis through the repo's cache wrapper, never a hand-written in-memory cache, and a request in the API collection that invalidates it.",
-      "plugin": "engineering",
-      "kind": "skill",
-      "path": "plugins/engineering/skills/add-catalog-cache/SKILL.md"
+      "path": "plugins/documentation/skills/wiki-rules/SKILL.md"
     },
     {
       "name": "app-routing-rules",
@@ -1433,11 +1482,18 @@
       "path": "plugins/engineering/skills/app-routing-rules/SKILL.md"
     },
     {
-      "name": "auth",
+      "name": "auth-rules",
       "description": "Use when implementing authentication with Better Auth in a TypeScript app - sign-in, email and password, two-factor, organizations and roles, session and CSRF security, or creating an auth layer.",
       "plugin": "engineering",
       "kind": "skill",
-      "path": "plugins/engineering/skills/auth/SKILL.md"
+      "path": "plugins/engineering/skills/auth-rules/SKILL.md"
+    },
+    {
+      "name": "cache-adding",
+      "description": "Use when adding or changing a cache for backend reads (a catalog, rates, a directory, a slow shared lookup), or when asked to speed up a route \"with a cache\". Redis through the repo's cache wrapper, never a hand-written in-memory cache, and a request in the API collection that invalidates it.",
+      "plugin": "engineering",
+      "kind": "skill",
+      "path": "plugins/engineering/skills/cache-adding/SKILL.md"
     },
     {
       "name": "convention-auditing",
@@ -1447,18 +1503,18 @@
       "path": "plugins/engineering/skills/convention-auditing/SKILL.md"
     },
     {
-      "name": "ddd-cqrs-backend",
+      "name": "ddd-cqrs-rules",
       "description": "Use when writing or reviewing backend TypeScript organised as DDD/CQRS modules with constructor DI - module folders, public index, aggregates, entities, serializers, repositories, command and query handlers, engines, module interfaces, read-schema naming.",
       "plugin": "engineering",
       "kind": "skill",
-      "path": "plugins/engineering/skills/ddd-cqrs-backend/SKILL.md"
+      "path": "plugins/engineering/skills/ddd-cqrs-rules/SKILL.md"
     },
     {
-      "name": "email",
+      "name": "email-rules",
       "description": "Use when building email features in code - templates, sending and receiving through the repo's email provider, webhooks, retries and idempotency, suppression, deliverability and sender authentication.",
       "plugin": "engineering",
       "kind": "skill",
-      "path": "plugins/engineering/skills/email/SKILL.md"
+      "path": "plugins/engineering/skills/email-rules/SKILL.md"
     },
     {
       "name": "eng-agent-soul",
@@ -1482,11 +1538,11 @@
       "path": "plugins/engineering/skills/extract-components/SKILL.md"
     },
     {
-      "name": "frontend-api-layer",
+      "name": "frontend-api-rules",
       "description": "Use when writing or reviewing TanStack Query hooks, query/command files, cache keys, mock fixtures for fetched shapes, optimistic mutations, mutation toasts, react-hook-form field naming, or frontend error reporting. The user's API-layer conventions.",
       "plugin": "engineering",
       "kind": "skill",
-      "path": "plugins/engineering/skills/frontend-api-layer/SKILL.md"
+      "path": "plugins/engineering/skills/frontend-api-rules/SKILL.md"
     },
     {
       "name": "frontend-craft-rules",
@@ -1531,11 +1587,11 @@
       "path": "plugins/engineering/skills/security-rules/SKILL.md"
     },
     {
-      "name": "serverless-backend",
+      "name": "serverless-rules",
       "description": "Use when writing or reviewing AWS Lambda entry points, SST stacks/env wiring, Hono routes, DynamoDB repositories (keys, query vs scan, filters, read-boundary normalization), or tests that touch DI/router/listener wiring. The user's backend glue rules.",
       "plugin": "engineering",
       "kind": "skill",
-      "path": "plugins/engineering/skills/serverless-backend/SKILL.md"
+      "path": "plugins/engineering/skills/serverless-rules/SKILL.md"
     },
     {
       "name": "spec-driven-coding",
@@ -1734,11 +1790,11 @@
       "path": "plugins/integrations/skills/vocabulary-port/SKILL.md"
     },
     {
-      "name": "assign-issue",
+      "name": "issue-assigning",
       "description": "Use when a set of issues or use-cases is owned by manager-entry: size each one, decide which role one layer below is responsible, load that role's lane before it acts, and verify each task is completed before reporting.",
       "plugin": "management",
       "kind": "skill",
-      "path": "plugins/management/skills/assign-issue/SKILL.md"
+      "path": "plugins/management/skills/issue-assigning/SKILL.md"
     },
     {
       "name": "manager-entry-agent-soul",
@@ -1767,13 +1823,6 @@
       "plugin": "management",
       "kind": "skill",
       "path": "plugins/management/skills/routing-doing/SKILL.md"
-    },
-    {
-      "name": "checks-preflight",
-      "description": "Use when starting or shipping a ticket, opening a branch for a tracker issue, or before a hotfix, checking overlapping work on the base branch, stale local base, active cloud account, branch and worktree ownership and issue status. Report-only.",
-      "plugin": "platform",
-      "kind": "skill",
-      "path": "plugins/platform/skills/checks-preflight/SKILL.md"
     },
     {
       "name": "merge-gating",
@@ -1825,6 +1874,13 @@
       "path": "plugins/platform/skills/sst-stage-operating/SKILL.md"
     },
     {
+      "name": "use-case-checks-preflight",
+      "description": "Use when starting or shipping a ticket, opening a branch for a tracker issue, or before a hotfix, checking overlapping work on the base branch, stale local base, active cloud account, branch and worktree ownership and issue status. Report-only.",
+      "plugin": "platform",
+      "kind": "skill",
+      "path": "plugins/platform/skills/use-case-checks-preflight/SKILL.md"
+    },
+    {
       "name": "cycle-planning",
       "description": "Use when listing assigned cycle issues (Todo/In Progress, all teams) and proposing a ranked plan, optionally laid out by day of the week (--week). Ends with a Plan/Decisions HTML page for approval. Never implements; an approved plan is implemented with one umbrella PR per day.",
       "plugin": "product-research",
@@ -1832,18 +1888,11 @@
       "path": "plugins/product-research/skills/cycle-planning/SKILL.md"
     },
     {
-      "name": "gathering-feature-evidence",
+      "name": "feature-evidence-gathering",
       "description": "Use when what users asked about a feature, how strong the evidence is and what the feature does today must be collected, before a product discovery report or a redesign brief.",
       "plugin": "product-research",
       "kind": "skill",
-      "path": "plugins/product-research/skills/gathering-feature-evidence/SKILL.md"
-    },
-    {
-      "name": "generating-plg",
-      "description": "Use when planning or reviewing product-led growth for a feature - design a PLG strategy from an issue, or audit an implementation against PLG principles.",
-      "plugin": "product-research",
-      "kind": "skill",
-      "path": "plugins/product-research/skills/generating-plg/SKILL.md"
+      "path": "plugins/product-research/skills/feature-evidence-gathering/SKILL.md"
     },
     {
       "name": "init-product",
@@ -1874,6 +1923,13 @@
       "path": "plugins/product-research/skills/plan-my-cycle/SKILL.md"
     },
     {
+      "name": "plg-generating",
+      "description": "Use when planning or reviewing product-led growth for a feature - design a PLG strategy from an issue, or audit an implementation against PLG principles.",
+      "plugin": "product-research",
+      "kind": "skill",
+      "path": "plugins/product-research/skills/plg-generating/SKILL.md"
+    },
+    {
       "name": "pm-reviewer-agent-soul",
       "description": "Use when auditing PM output — PRD pages, tracker completeness, acceptance criteria",
       "plugin": "product-research",
@@ -1893,13 +1949,6 @@
       "plugin": "product-research",
       "kind": "skill",
       "path": "plugins/product-research/skills/product-researcher-agent-soul/SKILL.md"
-    },
-    {
-      "name": "refresh-site-ui",
-      "description": "Use when refreshing the UI of the leobo96.github.io personal site per DESIGN.md tokens.",
-      "plugin": "product-research",
-      "kind": "skill",
-      "path": "plugins/product-research/skills/refresh-site-ui/SKILL.md"
     },
     {
       "name": "reviewing",
@@ -1937,25 +1986,18 @@
       "path": "plugins/qa/skills/accessibility-engineering/SKILL.md"
     },
     {
-      "name": "auditing-test-suite",
-      "description": "Use when auditing or speeding up a test suite (strategy, CI speed, flaky tests, import-time slowness, scoring a large UI/e2e corpus), or when CI shows red UI/e2e specs after merges and the specs a merged change may have broken must be found.",
-      "plugin": "qa",
-      "kind": "skill",
-      "path": "plugins/qa/skills/auditing-test-suite/SKILL.md"
-    },
-    {
-      "name": "browser-testing-with-devtools",
+      "name": "browser-devtools-testing",
       "description": "Use when verifying UI behavior in a real browser using browser dev tools tooling.",
       "plugin": "qa",
       "kind": "skill",
-      "path": "plugins/qa/skills/browser-testing-with-devtools/SKILL.md"
+      "path": "plugins/qa/skills/browser-devtools-testing/SKILL.md"
     },
     {
-      "name": "e2e-score-to-max",
-      "description": "Use when raising a large Playwright e2e corpus to the top score on the five-criteria rubric, or rescoring it and publishing the audit. Covers checking edits before a test run, what worked, and when agents pay off.",
+      "name": "journey-walking",
+      "description": "Use when a feature with a purchase, redeem, sign-up, invite or transactional email is planned, finished or about to be promoted; walks every persona from each entry point to its end state on a deployed stage. Report-only.",
       "plugin": "qa",
       "kind": "skill",
-      "path": "plugins/qa/skills/e2e-score-to-max/SKILL.md"
+      "path": "plugins/qa/skills/journey-walking/SKILL.md"
     },
     {
       "name": "qa-agent-soul",
@@ -1965,11 +2007,11 @@
       "path": "plugins/qa/skills/qa-agent-soul/SKILL.md"
     },
     {
-      "name": "sign-off",
+      "name": "sign-off-giving",
       "description": "Use when asked to sign off a PR before shipping to prod — independent QA verification that the change is tested, verified, and safe to release. Blocks ship until QA signs off.",
       "plugin": "qa",
       "kind": "skill",
-      "path": "plugins/qa/skills/sign-off/SKILL.md"
+      "path": "plugins/qa/skills/sign-off-giving/SKILL.md"
     },
     {
       "name": "test-architecture-rules",
@@ -1979,11 +2021,25 @@
       "path": "plugins/qa/skills/test-architecture-rules/SKILL.md"
     },
     {
-      "name": "ui-done",
+      "name": "test-suite-auditing",
+      "description": "Use when auditing or speeding up a test suite (strategy, CI speed, flaky tests, import-time slowness, scoring a large UI/e2e corpus), or when CI shows red UI/e2e specs after merges and the specs a merged change may have broken must be found.",
+      "plugin": "qa",
+      "kind": "skill",
+      "path": "plugins/qa/skills/test-suite-auditing/SKILL.md"
+    },
+    {
+      "name": "ui-done-rules",
       "description": "Use when a user-visible change is about to be called done or go into a PR - pages, drawers, components, emails and transactional texts.",
       "plugin": "qa",
       "kind": "skill",
-      "path": "plugins/qa/skills/ui-done/SKILL.md"
+      "path": "plugins/qa/skills/ui-done-rules/SKILL.md"
+    },
+    {
+      "name": "use-case-e2e-score-to-max",
+      "description": "Use when raising a large Playwright e2e corpus to the top score on the five-criteria rubric, or rescoring it and publishing the audit. Covers checking edits before a test run, what worked, and when agents pay off.",
+      "plugin": "qa",
+      "kind": "skill",
+      "path": "plugins/qa/skills/use-case-e2e-score-to-max/SKILL.md"
     },
     {
       "name": "verification-bug-fixing",
@@ -1991,13 +2047,6 @@
       "plugin": "qa",
       "kind": "skill",
       "path": "plugins/qa/skills/verification-bug-fixing/SKILL.md"
-    },
-    {
-      "name": "walking-journey",
-      "description": "Use when a feature with a purchase, redeem, sign-up, invite or transactional email is planned, finished or about to be promoted; walks every persona from each entry point to its end state on a deployed stage. Report-only.",
-      "plugin": "qa",
-      "kind": "skill",
-      "path": "plugins/qa/skills/walking-journey/SKILL.md"
     },
     {
       "name": "backport",
@@ -2008,14 +2057,14 @@
     },
     {
       "name": "hotfix",
-      "description": "Use when asked to branch from the base branch, fix, and merge a hotfix. Command alias: the rules live in the platform skills `releases-releasing, checks-preflight`; follow them.",
+      "description": "Use when asked to branch from the base branch, fix, and merge a hotfix. Command alias: the rules live in the platform skills `releases-releasing, use-case-checks-preflight`; follow them.",
       "plugin": "release",
       "kind": "skill",
       "path": "plugins/release/skills/hotfix/SKILL.md"
     },
     {
       "name": "promote",
-      "description": "Use when asked to open the staging-to-master promotion PR as a draft and hand it over. Command alias: the rules live in the platform skills `releases-releasing, checks-preflight`; follow them.",
+      "description": "Use when asked to open the staging-to-master promotion PR as a draft and hand it over. Command alias: the rules live in the platform skills `releases-releasing, use-case-checks-preflight`; follow them.",
       "plugin": "release",
       "kind": "skill",
       "path": "plugins/release/skills/promote/SKILL.md"
@@ -2056,13 +2105,6 @@
       "path": "plugins/session/skills/agent-behavior-rules/SKILL.md"
     },
     {
-      "name": "asking-questions",
-      "description": "Use when the agent must put a pending decision or next step to the user through the AskUserQuestion tool instead of prose, so the person decides before any write.",
-      "plugin": "session",
-      "kind": "skill",
-      "path": "plugins/session/skills/asking-questions/SKILL.md"
-    },
-    {
       "name": "context-engineering",
       "description": "Use when curating agent context — rules first, then spec, then relevant source files — and managing the context budget.",
       "plugin": "session",
@@ -2096,6 +2138,13 @@
       "plugin": "session",
       "kind": "skill",
       "path": "plugins/session/skills/progress-showing/SKILL.md"
+    },
+    {
+      "name": "question-asking",
+      "description": "Use when the agent must put a pending decision or next step to the user through the AskUserQuestion tool instead of prose, so the person decides before any write.",
+      "plugin": "session",
+      "kind": "skill",
+      "path": "plugins/session/skills/question-asking/SKILL.md"
     },
     {
       "name": "triage-dependabot",
@@ -2140,11 +2189,11 @@
       "path": "plugins/ui-design/skills/agents-md-designing/SKILL.md"
     },
     {
-      "name": "auditing-current-ux",
-      "description": "Use when the screens of an existing feature must be audited for where users struggle - a friction inventory before a redesign, or a \"why is this hard to use?\" question. Not for scoring a proposed design or a prototype.",
+      "name": "canvas-spec-writing",
+      "description": "Use when creating canvas component specs — slots, props, responsive behavior, variants and edge cases as a consumable document.",
       "plugin": "ui-design",
       "kind": "skill",
-      "path": "plugins/ui-design/skills/auditing-current-ux/SKILL.md"
+      "path": "plugins/ui-design/skills/canvas-spec-writing/SKILL.md"
     },
     {
       "name": "checks-components-designing",
@@ -2175,6 +2224,13 @@
       "path": "plugins/ui-design/skills/contracts-designing/SKILL.md"
     },
     {
+      "name": "current-ux-auditing",
+      "description": "Use when the screens of an existing feature must be audited for where users struggle - a friction inventory before a redesign, or a \"why is this hard to use?\" question. Not for scoring a proposed design or a prototype.",
+      "plugin": "ui-design",
+      "kind": "skill",
+      "path": "plugins/ui-design/skills/current-ux-auditing/SKILL.md"
+    },
+    {
       "name": "decision-map-deciding",
       "description": "Use when building the decision map — contracts indexed by job (\"Use | Instead\"), regenerated from contracts, never hand-edited.",
       "plugin": "ui-design",
@@ -2196,25 +2252,18 @@
       "path": "plugins/ui-design/skills/design-system-rules/SKILL.md"
     },
     {
-      "name": "designing-journey-flow",
-      "description": "Use when designing interaction flows — states, transitions, edge cases before implementation.",
-      "plugin": "ui-design",
-      "kind": "skill",
-      "path": "plugins/ui-design/skills/designing-journey-flow/SKILL.md"
-    },
-    {
-      "name": "designing-prototype",
-      "description": "Use when prototyping a page or feature from meeting notes or requirements as a decision aid.",
-      "plugin": "ui-design",
-      "kind": "skill",
-      "path": "plugins/ui-design/skills/designing-prototype/SKILL.md"
-    },
-    {
       "name": "harness-designing",
       "description": "Use when running the design-system harness — headless browser checks at desktop and phone widths, scoring, failure output naming rule and file.",
       "plugin": "ui-design",
       "kind": "skill",
       "path": "plugins/ui-design/skills/harness-designing/SKILL.md"
+    },
+    {
+      "name": "journey-flow-designing",
+      "description": "Use when designing interaction flows — states, transitions, edge cases before implementation.",
+      "plugin": "ui-design",
+      "kind": "skill",
+      "path": "plugins/ui-design/skills/journey-flow-designing/SKILL.md"
     },
     {
       "name": "mockup-builder-agent-soul",
@@ -2231,13 +2280,6 @@
       "path": "plugins/ui-design/skills/mockup-reviewer-agent-soul/SKILL.md"
     },
     {
-      "name": "planning-prototype",
-      "description": "Use when a task changes what a person sees or how information is organised (UI, redesign, site or wiki structure) at tier L: a reviewed prototype artifact and the person's pick come before the implementation plan.",
-      "plugin": "ui-design",
-      "kind": "skill",
-      "path": "plugins/ui-design/skills/planning-prototype/SKILL.md"
-    },
-    {
       "name": "prototype-builder-agent-soul",
       "description": "Use when building interactive prototype artifacts from canvas specs",
       "plugin": "ui-design",
@@ -2245,32 +2287,25 @@
       "path": "plugins/ui-design/skills/prototype-builder-agent-soul/SKILL.md"
     },
     {
+      "name": "prototype-designing",
+      "description": "Use when prototyping a page or feature from meeting notes or requirements as a decision aid.",
+      "plugin": "ui-design",
+      "kind": "skill",
+      "path": "plugins/ui-design/skills/prototype-designing/SKILL.md"
+    },
+    {
+      "name": "prototype-planning",
+      "description": "Use when a task changes what a person sees or how information is organised (UI, redesign, site or wiki structure) at tier L: a reviewed prototype artifact and the person's pick come before the implementation plan.",
+      "plugin": "ui-design",
+      "kind": "skill",
+      "path": "plugins/ui-design/skills/prototype-planning/SKILL.md"
+    },
+    {
       "name": "prototype-reviewer-agent-soul",
       "description": "Use when reviewing prototype artifacts — usability scoring",
       "plugin": "ui-design",
       "kind": "skill",
       "path": "plugins/ui-design/skills/prototype-reviewer-agent-soul/SKILL.md"
-    },
-    {
-      "name": "reviewing-critique-ui",
-      "description": "Use when running adversarial design reviews and critiques — scores screens, flows and prototypes with an adversarial stance.",
-      "plugin": "ui-design",
-      "kind": "skill",
-      "path": "plugins/ui-design/skills/reviewing-critique-ui/SKILL.md"
-    },
-    {
-      "name": "spec-canvas",
-      "description": "Use when creating canvas component specs — slots, props, responsive behavior, variants and edge cases as a consumable document.",
-      "plugin": "ui-design",
-      "kind": "skill",
-      "path": "plugins/ui-design/skills/spec-canvas/SKILL.md"
-    },
-    {
-      "name": "template-building-ui",
-      "description": "Use when designing canvas specs, UI motion, prototypes, journeys and UX rules (template entry). Designer hand: owns UI design work end to end. Designs in canvas first. Outputs template-agentic-design documents for the coder to implement; every output is audited by the design reviewer.",
-      "plugin": "ui-design",
-      "kind": "skill",
-      "path": "plugins/ui-design/skills/template-building-ui/SKILL.md"
     },
     {
       "name": "templates-designing",
@@ -2301,11 +2336,18 @@
       "path": "plugins/ui-design/skills/ui-copy-rules/SKILL.md"
     },
     {
-      "name": "ui-design",
+      "name": "ui-critiquing",
+      "description": "Use when running adversarial design reviews and critiques — scores screens, flows and prototypes with an adversarial stance.",
+      "plugin": "ui-design",
+      "kind": "skill",
+      "path": "plugins/ui-design/skills/ui-critiquing/SKILL.md"
+    },
+    {
+      "name": "ui-design-rules",
       "description": "Use when starting UI design or design-system work and you need the map of every skill in the plugin: canvas spec, motion, prototypes, journeys, UX rules, copy, critique review, and design system (tokens, components, templates, contracts, rules, harness, CMP checks, triage).",
       "plugin": "ui-design",
       "kind": "skill",
-      "path": "plugins/ui-design/skills/ui-design/SKILL.md"
+      "path": "plugins/ui-design/skills/ui-design-rules/SKILL.md"
     },
     {
       "name": "ui-motion-rules",
@@ -2313,6 +2355,13 @@
       "plugin": "ui-design",
       "kind": "skill",
       "path": "plugins/ui-design/skills/ui-motion-rules/SKILL.md"
+    },
+    {
+      "name": "ui-template-building",
+      "description": "Use when designing canvas specs, UI motion, prototypes, journeys and UX rules (template entry). Designer hand: owns UI design work end to end. Designs in canvas first. Outputs template-agentic-design documents for the coder to implement; every output is audited by the design reviewer.",
+      "plugin": "ui-design",
+      "kind": "skill",
+      "path": "plugins/ui-design/skills/ui-template-building/SKILL.md"
     },
     {
       "name": "ux-researcher-agent-soul",
@@ -2343,18 +2392,11 @@
       "path": "plugins/visual/skills/create-web-page/SKILL.md"
     },
     {
-      "name": "designing-diagrams",
+      "name": "diagram-designing",
       "description": "Use when creating charts and diagrams (architecture flows, flowcharts, sequence diagrams, state machines, data models, timelines, bar/line/pie/scatter charts) as self-contained HTML/SVG artifacts with an editorial design system.",
       "plugin": "visual",
       "kind": "skill",
-      "path": "plugins/visual/skills/designing-diagrams/SKILL.md"
-    },
-    {
-      "name": "designing-visual",
-      "description": "Use when asked to do visual design before implementation, or DESIGN.md init from real code. Outputs DESIGN.md, never source code.",
-      "plugin": "visual",
-      "kind": "skill",
-      "path": "plugins/visual/skills/designing-visual/SKILL.md"
+      "path": "plugins/visual/skills/diagram-designing/SKILL.md"
     },
     {
       "name": "foundations-rules",
@@ -2385,13 +2427,6 @@
       "path": "plugins/visual/skills/refresh-web-page/SKILL.md"
     },
     {
-      "name": "reviewing-critique-visual",
-      "description": "Use when reviewing or critiquing a visual layer — landing, docs, blog, portfolio, slide deck, app screen or form. Reports findings P0-P3 and score; never grades its own work.",
-      "plugin": "visual",
-      "kind": "skill",
-      "path": "plugins/visual/skills/reviewing-critique-visual/SKILL.md"
-    },
-    {
       "name": "slide-design-rules",
       "description": "Use when designing, restyling or auditing a slide deck or presentation - cover, section dividers, action titles, diagrams, pacing, speaker notes. Not for a landing or web page, and not for app UI.",
       "plugin": "visual",
@@ -2406,6 +2441,20 @@
       "path": "plugins/visual/skills/typography-rules/SKILL.md"
     },
     {
+      "name": "use-case-refresh-site-ui",
+      "description": "Use when refreshing the UI of the leobo96.github.io personal site per DESIGN.md tokens.",
+      "plugin": "visual",
+      "kind": "skill",
+      "path": "plugins/visual/skills/use-case-refresh-site-ui/SKILL.md"
+    },
+    {
+      "name": "visual-critiquing",
+      "description": "Use when reviewing or critiquing a visual layer — landing, docs, blog, portfolio, slide deck, app screen or form. Reports findings P0-P3 and score; never grades its own work.",
+      "plugin": "visual",
+      "kind": "skill",
+      "path": "plugins/visual/skills/visual-critiquing/SKILL.md"
+    },
+    {
       "name": "visual-design-builder-agent-soul",
       "description": "Use when building visual designs from briefs — surfaces, color, typography",
       "plugin": "visual",
@@ -2418,6 +2467,13 @@
       "plugin": "visual",
       "kind": "skill",
       "path": "plugins/visual/skills/visual-design-reviewer-agent-soul/SKILL.md"
+    },
+    {
+      "name": "visual-designing",
+      "description": "Use when asked to do visual design before implementation, or DESIGN.md init from real code. Outputs DESIGN.md, never source code.",
+      "plugin": "visual",
+      "kind": "skill",
+      "path": "plugins/visual/skills/visual-designing/SKILL.md"
     },
     {
       "name": "visual-direction-agent-soul",
@@ -2570,7 +2626,7 @@
     },
     {
       "name": "visual-design-builder",
-      "description": "Visual-design builder: produces visual designs — surfaces, color, typography, layout and hierarchy — from a brief. Verifies the design system is initialized before designing; closes gaps in DESIGN.md, tokens, components, contracts and rules when missing. Outputs designing-visual documents, never production code.",
+      "description": "Visual-design builder: produces visual designs — surfaces, color, typography, layout and hierarchy — from a brief. Verifies the design system is initialized before designing; closes gaps in DESIGN.md, tokens, components, contracts and rules when missing. Outputs visual design documents, never production code.",
       "plugin": "visual",
       "kind": "agent",
       "path": "plugins/visual/agents/visual-design-builder.md"

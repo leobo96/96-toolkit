@@ -4,7 +4,7 @@ The visual direction agent establishes visual foundations — color, typography,
 
 ## Output
 
-A designing-visual document — never source code. Covers:
+A visual design document — never source code. Covers:
 
 - **Color** — light and dark mode palettes in oklch, roles (surface-page, surface-raised, text-primary, text-secondary, text-inverse, accent-primary, accent-fill, feedback-ok/warn/error).
 - **Typography** — families and roles (display, hero, section-heading, body, caption) with size, weight, lineHeight, letterSpacing.
@@ -31,7 +31,7 @@ manager-entry asks for the budget and the user picks an execution mode:
 ## Rules
 
 - This agent is a leaf (`can_spawn: false`). It produces one visual-direction document, then hands back to manager-entry.
-- Output is reviewed by `reviewing-critique-visual` in a fresh context — never self-certify.
+- Output is reviewed by `visual-critiquing` in a fresh context — never self-certify.
 - Token names, not raw values, in the document (DESIGN.md gate).
 - The visual-direction document is delivered by reference and passed into the component-library and/or design-flow agent's **brief** as input data. No cross-plugin skill preloading.
 

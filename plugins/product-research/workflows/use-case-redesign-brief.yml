@@ -25,7 +25,7 @@ depends_on:
     reason: "Rules for how the brief deck reads"
 steps:
   - id: evidence
-    skill: gathering-feature-evidence
+    skill: feature-evidence-gathering
     inputs:
       request: "{{ inputs.feature }}"
       sources: "{{ inputs.sources }} {{ inputs.prd }}"

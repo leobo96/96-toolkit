@@ -15,11 +15,11 @@ inputs:
     description: "Operation mode: 'refresh' to update existing, 'rebuild' to regenerate from scratch"
     default: "refresh"
 depends_on:
-  - skill: wiki-guidelines
+  - skill: wiki-rules
     reason: "Ensures wiki follows industry standards and governance rules"
 steps:
   - id: read-guidelines
-    skill: wiki-guidelines
+    skill: wiki-rules
     inputs:
       action: "read"
     outputs:

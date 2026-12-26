@@ -7,7 +7,7 @@ inputs:
     description: "Routes to sweep"
     required: true
 depends_on:
-  - skill: sign-off
+  - skill: sign-off-giving
     reason: "References sign-off in skill body"
   - skill: design-reviewer
     reason: "Requires design-reviewer dependency port"
@@ -41,7 +41,7 @@ steps:
     depends_on:
       - sweep-lanes
   - id: report
-    skill: sign-off
+    skill: sign-off-giving
     inputs:
       fixed_items: "{{ steps.vet-and-fix.outputs.fixed_items }}"
     outputs:

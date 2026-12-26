@@ -27,7 +27,7 @@ plugins/delivery/skills/use-case-create-feature/SKILL.md|eng
 plugins/delivery/skills/use-case-create-feature/SKILL.md|eng-reviewer
 plugins/delivery/skills/use-case-create-feature/SKILL.md|pm-reviewer
 plugins/delivery/skills/use-case-create-feature/SKILL.md|ux-researcher
-plugins/documentation/skills/use-case-docs-consistency-audit/SKILL.md|docs-governance
+plugins/documentation/skills/use-case-docs-consistency-audit/SKILL.md|docs-rules
 plugins/product-research/skills/use-case-prd-to-tracker-work/SKILL.md|issue-tracker-creating
 plugins/delivery/skills/use-case-refactor/SKILL.md|eng
 plugins/delivery/skills/use-case-refactor/SKILL.md|eng-reviewer
@@ -36,16 +36,16 @@ plugins/delivery/skills/use-case-refresh-ui/SKILL.md|eng
 plugins/delivery/skills/use-case-refresh-ui/SKILL.md|eng-reviewer
 plugins/delivery/skills/use-case-refresh-ui/SKILL.md|prototype-reviewer
 plugins/triage/skills/use-case-triage-inbox/references/triage-inbox-execution.md|main
-plugins/documentation/skills/use-case-write-docs/SKILL.md|docs-governance
-plugins/session/skills/asking-questions/SKILL.md|preferences-reading
+plugins/documentation/skills/use-case-write-docs/SKILL.md|docs-rules
+plugins/session/skills/question-asking/SKILL.md|preferences-reading
 plugins/dev-ex/skills/skills-organization-adding/references/organization-map.md|agent-behavior-rules
 plugins/dev-ex/skills/skills-organization-adding/references/organization-map.md|routing-doing
-plugins/documentation/skills/docs-governance/SKILL.md|handoff
-plugins/engineering/skills/email/SKILL.md|practices-emailing
+plugins/documentation/skills/docs-rules/SKILL.md|handoff
+plugins/engineering/skills/email-rules/SKILL.md|practices-emailing
 plugins/engineering/skills/frontend-craft-rules/references/ui-code-review.md|eng-reviewer
 plugins/engineering/skills/convention-auditing/references/reviewer-areas.md|eng-reviewer
-plugins/engineering/skills/serverless-backend/SKILL.md|main
-plugins/engineering/skills/serverless-backend/references/testing-wiring.md|main
+plugins/engineering/skills/serverless-rules/SKILL.md|main
+plugins/engineering/skills/serverless-rules/references/testing-wiring.md|main
 plugins/guard/hooks/guard-contract.md|preferences-reading
 plugins/platform/skills/releases-releasing/SKILL.md|backport
 plugins/platform/skills/releases-releasing/SKILL.md|main
@@ -59,31 +59,31 @@ plugins/platform/skills/pr-hygiene-gating/references/stale-pr-triage.md|ship
 plugins/platform/skills/sst-stage-operating/references/fix-secret-issue.md|ship
 plugins/product-research/skills/practices-emailing/SKILL.md|email
 plugins/product-research/skills/reviewing/references/scope-challenge.md|principles-coding
-plugins/product-research/skills/refresh-site-ui/SKILL.md|model-designing
-plugins/qa/skills/e2e-score-to-max/SKILL.md|decision-artifact
+plugins/visual/skills/use-case-refresh-site-ui/SKILL.md|model-designing
+plugins/qa/skills/use-case-e2e-score-to-max/SKILL.md|decision-artifact
 plugins/qa/skills/test-architecture-rules/SKILL.md|main
 plugins/qa/skills/test-architecture-rules/references/layers-and-e2e.md|main
-plugins/qa/skills/auditing-test-suite/references/import-time-mode.md|main
-plugins/designing-ui/skills/spec-canvas/SKILL.md|model-designing
+plugins/qa/skills/test-suite-auditing/references/import-time-mode.md|main
+plugins/designing-ui/skills/canvas-spec-writing/SKILL.md|model-designing
 plugins/designing-ui/skills/checks-components-designing/SKILL.md|model-designing
 plugins/designing-ui/skills/components-designing/SKILL.md|model-designing
 plugins/designing-ui/skills/contracts-designing/SKILL.md|model-designing
 plugins/designing-ui/skills/harness-designing/SKILL.md|model-designing
 plugins/designing-ui/skills/design-system-rules/SKILL.md|model-designing
 plugins/designing-ui/skills/tokens-designing/SKILL.md|model-designing
-plugins/designing-ui/skills/reviewing-critique-ui/SKILL.md|model-designing
+plugins/designing-ui/skills/ui-critiquing/SKILL.md|model-designing
 plugins/designing-ui/skills/designing-ui/SKILL.md|model-designing
 plugins/designing-ui/skills/designing-ui/SKILL.md|visual
 plugins/designing-ui/skills/ui-motion-rules/SKILL.md|model-designing
-plugins/designing-ui/skills/designing-prototype/SKILL.md|model-designing
-plugins/visual/skills/model-designing/references/parts-map.md|spec-canvas
+plugins/designing-ui/skills/prototype-designing/SKILL.md|model-designing
+plugins/visual/skills/model-designing/references/parts-map.md|canvas-spec-writing
 plugins/visual/skills/model-designing/references/parts-map.md|components-designing
 plugins/visual/skills/model-designing/references/parts-map.md|harness-designing
 plugins/visual/skills/model-designing/references/parts-map.md|design-system-rules
 plugins/visual/skills/model-designing/references/parts-map.md|tokens-designing
-plugins/visual/skills/model-designing/references/parts-map.md|reviewing-critique-ui
+plugins/visual/skills/model-designing/references/parts-map.md|ui-critiquing
 plugins/visual/skills/model-designing/references/parts-map.md|ui-motion-rules
-plugins/visual/skills/model-designing/references/parts-map.md|designing-prototype
+plugins/visual/skills/model-designing/references/parts-map.md|prototype-designing
 # the owner preferences-reading name the release command `promote` as the human-only step.
 plugins/session/skills/preferences-reading/references/preferences-reading.md|promote
 # triage-inbox hands support-article work to the support-articles use case (cross-slice by design until that skill gets a home of its own).
@@ -91,12 +91,12 @@ plugins/triage/skills/use-case-triage-inbox/SKILL.md|use-case-write-support-arti
 # triage-inbox references the intercom-support adapter and decision-artifact skill by name (pre-existing cross-references; candidates for registry alias dependencies).
 plugins/triage/skills/use-case-triage-inbox/SKILL.md|intercom-support
 plugins/triage/skills/use-case-triage-inbox/references/triage-inbox-execution.md|decision-artifact
-plugins/designing-ui/skills/planning-prototype/SKILL.md|plan
+plugins/designing-ui/skills/prototype-planning/SKILL.md|plan
 # resume-e2e-audit resumes the qa e2e audit; it names that skill on purpose.
-plugins/dev-ex/skills/resume-e2e-audit/SKILL.md|e2e-score-to-max
+plugins/dev-ex/skills/resume-e2e-audit/SKILL.md|use-case-e2e-score-to-max
 
 # cross-plugin references from renamed skills (2026-12-21)
-plugins/product-research/skills/refresh-site-ui/SKILL.md|opendesign-artifact
+plugins/visual/skills/use-case-refresh-site-ui/SKILL.md|opendesign-artifact
 plugins/qa/skills/test-architecture-rules/SKILL.md|spec-driven-coding
 plugins/qa/skills/test-architecture-rules/references/test-traps.md|spec-driven-coding
 plugins/qa/skills/test-architecture-rules/references/where-tests-run.md|spec-driven-coding
@@ -106,16 +106,20 @@ plugins/session/skills/decisions-consolidating/SKILL.md|plan-braining
 
 # ui-design skills reference visual plugin skills (pre-existing cross-references)
 plugins/ui-design/skills/design-system-rules/SKILL.md|model-designing
-plugins/ui-design/skills/ui-design/SKILL.md|model-designing
-plugins/ui-design/skills/ui-design/SKILL.md|visual
+plugins/ui-design/skills/ui-design-rules/SKILL.md|model-designing
+plugins/ui-design/skills/ui-design-rules/SKILL.md|visual
 plugins/ui-design/skills/tokens-designing/SKILL.md|model-designing
 plugins/ui-design/skills/harness-designing/SKILL.md|model-designing
-plugins/ui-design/skills/designing-prototype/SKILL.md|model-designing
+plugins/ui-design/skills/prototype-designing/SKILL.md|model-designing
 plugins/ui-design/skills/contracts-designing/SKILL.md|model-designing
 plugins/ui-design/skills/ui-motion-rules/SKILL.md|model-designing
-plugins/ui-design/skills/spec-canvas/SKILL.md|model-designing
-plugins/ui-design/skills/reviewing-critique-ui/SKILL.md|model-designing
+plugins/ui-design/skills/canvas-spec-writing/SKILL.md|model-designing
+plugins/ui-design/skills/ui-critiquing/SKILL.md|model-designing
 plugins/ui-design/skills/components-designing/SKILL.md|model-designing
 plugins/ui-design/skills/checks-components-designing/SKILL.md|model-designing
 # `plan` here is the planning step, not the product-research command of the same name.
-plugins/ui-design/skills/planning-prototype/SKILL.md|plan
+plugins/ui-design/skills/prototype-planning/SKILL.md|plan
+# the naming rules and the command conventions name the command plugin; the hand-off use case names its registry alias, which is also a command name
+plugins/dev-ex/skills/skills-naming-rules/SKILL.md|admin
+plugins/dev-ex/skills/skills-writing/references/skill-conventions.md|admin
+plugins/documentation/skills/use-case-handoff/SKILL.md|handoff

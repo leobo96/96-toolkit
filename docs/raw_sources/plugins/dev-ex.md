@@ -6,6 +6,7 @@ Source: `./plugins/dev-ex`
 
 ## Skills (10)
 
+- [`skills-naming-rules`](skills/skills-naming-rules/) — Use when adding, renaming, splitting, merging, moving or deleting a skill or a command, so its type, name, home and checks follow one system.
 - [`analytics-tracking-auditing`](skills/analytics-tracking-auditing/) — Use when auditing, planning or implementing product-analytics tracking for a feature, or when asked whether a flow's tracking works, scores or reconciles. Three modes (plan, implement, audit) with a scorecard; needs the repo's `Analytics` key.
 - [`command-skill-aliasing`](skills/command-skill-aliasing/) — Use when converting a user-invoked command into a skill with an alias command.
 - [`text-cutting`](skills/text-cutting/) — Use when text must get shorter without losing a fact - a skill, agent prompt, CLAUDE.md block, README, doc or bloated reply that is too long, or a length check rejected it.

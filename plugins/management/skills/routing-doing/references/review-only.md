@@ -22,7 +22,7 @@ not the path for judging something that already exists.
    impersonating the session that produced the artifact:
    - Canvas boards, or a static screen (built page, deck, wiki, diagram or
      illustration) → `mockup-reviewer` (V from the screen principles;
-     `visual:reviewing-critique-visual`).
+     `visual:visual-critiquing`).
    - Interactive prototype → `prototype-reviewer` (owns U, exercises it; never
      judges code, never scores a canvas board).
    - `DESIGN.md` or a design system → `visual-design-reviewer` (V from the

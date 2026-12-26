@@ -33,6 +33,6 @@ See `SKILL.md` frontmatter `capabilities` block for inputs, outputs, preconditio
 - [`migration-schema-persisting`](skills/migration-schema-persisting.md)
 - [`platform-agent-soul`](skills/platform-agent-soul.md)
 - [`pr-hygiene-gating`](skills/pr-hygiene-gating.md)
-- [`checks-preflight`](skills/checks-preflight.md)
+- [`use-case-checks-preflight`](skills/use-case-checks-preflight.md)
 - [`satellite-app-linking`](skills/satellite-app-linking.md)
 - [`sst-stage-operating`](skills/sst-stage-operating.md)

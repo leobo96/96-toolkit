@@ -14,14 +14,14 @@
 - **A form-to-command mapper with no cross-consumer reuse is inlined in each submit handler of the form that owns `useForm`**, not a module-level `toXCommandInput`. Repeating a 2-3 line object literal across add/edit beats a hop for the reader tracing what `mutate()` sends.
 - **A non-trivial optimistic-update mapper** (currency conversion, multi-field coalescing, cross-field invariants) is a static method on a shared class, taking collaborators as plain params so it stays pure and unit-testable. Call it directly at each use site, never wrapped in a container-local `toRow`.
 - **Section components render only the form**: `<Layout> -> <Form> -> <form> -> fields + submit`. No width-clamping wrapper div, no `<h1>`, no decorative chrome; those belong to the layout or orchestrator.
-- **Data logic lives in hooks, not component bodies.** The component owns state (`useState`), the hook receives it as a param. `useQuery` with `enabled` for reads (even user-triggered); `useMutation` only for writes. Query/select/backend-calculation rules: see skill `frontend-api-layer`.
+- **Data logic lives in hooks, not component bodies.** The component owns state (`useState`), the hook receives it as a param. `useQuery` with `enabled` for reads (even user-triggered); `useMutation` only for writes. Query/select/backend-calculation rules: see skill `frontend-api-rules`.
 - **Co-locate schemas and hooks.** No separate `schema.ts` or `lib/`.
 - **Nav/section constants carry their own `url`**: `{ id, step, url }`. No `sectionHref(id)` lookup that re-derives it; the URL builder runs once, at the constant.
 - **Surface folders mirror the page they back** (`report-page/`, `pending-page/`), siblings of each other, not a generic `_common/components/customer/` bucket. `_common/` is for assets shared across surfaces.
 
 ## Module and folder structure
 - **A module hosting several user-facing features has one folder per feature plus `_common/`** for assets shared across all. A feature's own sub-components live in `<feature>/_common/components/`, never the module-root `_common/`.
-- **A read-model type used by 2+ files across the FE/BE seam (or 2+ features)** lives in `_common/schemas/<name>.schema.ts` as a hand-written TS type; a fetched shape keeps its `Get<Name>Output` in the hook file (`frontend-api-layer`). A one-consumer type stays co-located; don't pre-split speculatively.
+- **A read-model type used by 2+ files across the FE/BE seam (or 2+ features)** lives in `_common/schemas/<name>.schema.ts` as a hand-written TS type; a fetched shape keeps its `Get<Name>Output` in the hook file (`frontend-api-rules`). A one-consumer type stays co-located; don't pre-split speculatively.
 - **Picker/option constants** consumed by one section's form or sheet get their own file (`<section>-options.tsx`), not folded into the form schema file.
 - **Derived/scored business logic** (adequacy, attainment, thresholds) reading output data is an output/report-layer concern, living beside the renderer that displays it. A data-entry section only collects; it doesn't also score.
 - **Prefer importing a shared enum directly over a local narrowed re-export**, unless 2+ files consume the narrowed type; then one shared export beside the type it narrows, never the same `Exclude<...>` at each call site.

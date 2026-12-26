@@ -16,7 +16,7 @@ capabilities:
   preconditions:
     - skill: design-repository-port
       reason: Searches design repositories through the vendor-neutral port
-    - skill: designing-prototype
+    - skill: prototype-designing
       reason: Understands decision-page structure so research feeds the right decisions
     - skill: ux-rules
       reason: User-facing forms, entity add/edit/remove flows inform pattern categories
@@ -40,7 +40,7 @@ Curates design references from Mobbin and Refero. The entry shell searches them 
 Impersonating this role loads these skills:
 
 - `design-repository-port` — searches design repositories through the vendor-neutral port; the registry binds it to Refero or Mobbin adapters.
-- `designing-prototype` — understands the decision-page structure so research references feed the right decisions.
+- `prototype-designing` — understands the decision-page structure so research references feed the right decisions.
 - `ux-rules` — user-facing forms, entity add/edit/remove flows inform pattern categories.
 
 ## Rules

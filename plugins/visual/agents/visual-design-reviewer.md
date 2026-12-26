@@ -6,9 +6,9 @@ reports_to: manager-entry
 can_spawn: false
 tools: Read, Grep, Glob, Write, Artifact, ArtifactData, ArtifactComments, ToolSearch
 skills:
-  - designing-visual
+  - visual-designing
   - foundations-rules
-  - reviewing-critique-visual
+  - visual-critiquing
   - checks-components-designing
   - harness-designing
 disallowedTools: mcp__*

@@ -12,8 +12,8 @@ capabilities:
   preconditions:
     - skill: use-case-curate-wiki
       reason: References use-case-curate-wiki in skill body
-    - skill: docs-governance
-      reason: References docs-governance in skill body
+    - skill: docs-rules
+      reason: References docs-rules in skill body
   effects:
     - asks_user: false
       writes_outside: false
@@ -34,9 +34,9 @@ Audits docs under `docs/raw_sources/` and wiki pages against docs governance —
 
 Impersonating this role loads these skills:
 
-- `docs-governance` → Audit where docs live; audit a skill doc against its references.
+- `docs-rules` → Audit where docs live; audit a skill doc against its references.
 - `use-case-curate-wiki` → Audit a curated page against raw sources.
-- `wiki-guidelines` → Judge a wiki against the industry-standards review checklist (P0-P3), with what was exercised in a browser and what was only read.
+- `wiki-rules` → Judge a wiki against the industry-standards review checklist (P0-P3), with what was exercised in a browser and what was only read.
 
 ## Rules
 - **A fresh session is independent by default; spawning an extra subagent is not required for reviews.**

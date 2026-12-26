@@ -9,7 +9,7 @@ outputs:
   - name: report
     type: string
 depends_on:
-  - skill: asking-questions
+  - skill: question-asking
     reason: "Holds the rules for every step"
 steps:
   - id: pick-decision

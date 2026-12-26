@@ -98,7 +98,7 @@ Mapping each flowchart use-case step to the skill that covers it, and identifyin
 
 | Step | Flowchart node | Skill | Status | Notes |
 |---|---|---|---|---|
-| Preflight checks | Report-only | `checks-preflight` | COVERED | Report-only checks before a ticket |
+| Preflight checks | Report-only | `use-case-checks-preflight` | COVERED | Report-only checks before a ticket |
 | Spec-driven build | Brief → research → red | `spec-driven-coding` | COVERED | Research, scope, test-first, verify and report rules |
 | Write tests | Layer rules, asserts | `test-architecture-rules` | COVERED | Static → unit → UI layer placement |
 | Pre-PR gate | Typecheck, lint, review | `pr-hygiene-gating` | COVERED | Report-only pre-PR gate |

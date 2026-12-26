@@ -16,7 +16,7 @@ capabilities:
   preconditions:
     - skill: design-repository
       reason: No design before Mobbin and Refero references
-    - skill: designing-prototype
+    - skill: prototype-designing
       reason: Builds the HTML decision page and prototype structure
     - skill: tokens-designing
       reason: DESIGN.md gate checks for tokens
@@ -55,7 +55,7 @@ Execution mode is set by manager-entry's budget gate before this agent runs: imp
 
 Impersonating this role loads these skills:
 
-- `designing-prototype` — HTML decision page + prototype structure.
+- `prototype-designing` — HTML decision page + prototype structure.
 - `tokens-designing` — DESIGN.md gate: token names, not raw values.
 - `components-designing` — DESIGN.md gate: component inventory.
 - `contracts-designing` — DESIGN.md gate: per-component use-for/instead lines.

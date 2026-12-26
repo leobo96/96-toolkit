@@ -6,10 +6,10 @@ reports_to: manager-entry
 can_spawn: false
 tools: Read, Grep, Glob, Write, Artifact, ArtifactData, ArtifactComments, ToolSearch, Skill
 skills:
-  - designing-prototype
-  - designing-journey-flow
+  - prototype-designing
+  - journey-flow-designing
   - ux-rules
-  - spec-canvas
+  - canvas-spec-writing
   - ui-motion-rules
   - browser-port
 ---

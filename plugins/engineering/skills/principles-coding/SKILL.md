@@ -13,8 +13,8 @@ capabilities:
       type: string
       description: Result of the skill execution
   preconditions:
-    - skill: ddd-cqrs-backend
-      reason: References ddd-cqrs-backend in skill body
+    - skill: ddd-cqrs-rules
+      reason: References ddd-cqrs-rules in skill body
     - skill: ui-copy-rules
       reason: References ui-copy-rules in skill body
     - skill: library-docs
@@ -74,7 +74,7 @@ Project rules override these wherever they conflict.
 - **When a fix needs a new dependency, say so before installing:** name, why, footprint, channel and the no-dependency alternative, then get buy-in. Never let it surface only in the diff.
 - **Never delete a script because grep finds no caller:** hosting and CI configs live out of tree (`build:*`, `vercel-build`). Confirm with the developer first.
 - **Log only what an operator would act on.** An expected, handled branch (a soft-fail lookup, a skipped no-op, a missing optional record) logs nothing, never `info`; a real anomaly that needs a human (data in a state it should never reach) is a `warn` with ids only.
-- **Abstract as an object with one responsibility, never as a wrapper function.** A method that only renames, forwards to or chains ONE existing call is a wrapper, even with fixed literal arguments: call it at the site (chain about 3 calls at most). A chain repeated at 3+ production sites, or one that keeps growing, is a missing object (a value object or class owning the concept). Not wrappers: a handler's named FCIS step methods, a module implementation's one-line surface methods (`ddd-cqrs-backend`), and the static methods of static classes (DateFormat, NumberFormat). A static fixing arguments is fine only when its body holds logic (null guard, cache, fallback) or it has 3+ production call sites and inlining would repeat a decision (format string, option set, rounding rule); otherwise inline it.
+- **Abstract as an object with one responsibility, never as a wrapper function.** A method that only renames, forwards to or chains ONE existing call is a wrapper, even with fixed literal arguments: call it at the site (chain about 3 calls at most). A chain repeated at 3+ production sites, or one that keeps growing, is a missing object (a value object or class owning the concept). Not wrappers: a handler's named FCIS step methods, a module implementation's one-line surface methods (`ddd-cqrs-rules`), and the static methods of static classes (DateFormat, NumberFormat). A static fixing arguments is fine only when its body holds logic (null guard, cache, fallback) or it has 3+ production call sites and inlining would repeat a decision (format string, option set, rounding rule); otherwise inline it.
 
 ## Surgical changes
 - **Change only what the request requires**, bug fixes included. If it would touch more files than the request implies, proceed only where needed and list the extra files in the report.

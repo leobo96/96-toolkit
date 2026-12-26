@@ -12,19 +12,19 @@ capabilities:
   preconditions:
     - skill: use-case-pre-launch-sweep
       reason: References use-case-pre-launch-sweep in skill body
-    - skill: sign-off
+    - skill: sign-off-giving
       reason: References sign-off in skill body
     - skill: use-case-ci-failure-fixing
       reason: References use-case-ci-failure-fixing in skill body
-    - skill: auditing-test-suite
-      reason: References auditing-test-suite in skill body
+    - skill: test-suite-auditing
+      reason: References test-suite-auditing in skill body
     - skill: test-architecture-rules
       reason: References test-architecture-rules in skill body
-    - skill: walking-journey
-      reason: References walking-journey in skill body
+    - skill: journey-walking
+      reason: References journey-walking in skill body
     - skill: verification-bug-fixing
       reason: References verification-bug-fixing in skill body
-    - skill: ui-done
+    - skill: ui-done-rules
       reason: References ui-done in skill body
   effects:
     - asks_user: false
@@ -46,12 +46,12 @@ Independent verification before completion: test architecture and audits, journe
 
 Impersonating this role loads these skills:
 
-- `sign-off` — Blocks the ship until QA signs off.
+- `sign-off-giving` — Blocks the ship until QA signs off.
 - `verification-bug-fixing` — Verification before completion, bug and failing-test investigation.
 - `test-architecture-rules` — Test layers, spies and mocks, result-over-interaction style.
-- `auditing-test-suite` — Test suite audit and speed.
-- `walking-journey` — Journey walks on a deployed stage.
-- `ui-done` — Renders and tries a user-visible change before it is called done.
+- `test-suite-auditing` — Test suite audit and speed.
+- `journey-walking` — Journey walks on a deployed stage.
+- `ui-done-rules` — Renders and tries a user-visible change before it is called done.
 - `use-case-pre-launch-sweep` — Whole-app launch-readiness pass (accessibility, performance, mobile, forms, states, motion, theming, content) before a launch.
 - `use-case-ci-failure-fixing` — Failing CI on a PR or branch.
 
