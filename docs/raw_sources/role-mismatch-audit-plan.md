@@ -59,11 +59,11 @@ Run `bash tests/run.sh` — only pre-existing failures allowed. No new failures.
 
 - [`ci-failure-fixing`](skills/ci-failure-fixing/)
 - [`verification-bug-fixing`](skills/verification-bug-fixing/)
-- [`walking-journey`](skills/walking-journey/)
+- [`journey-walking`](skills/journey-walking/)
 - [`sweep-pre-launch`](skills/sweep-pre-launch/)
-- [`sign-off`](skills/sign-off/)
+- [`sign-off-giving`](skills/sign-off-giving/)
 - [`test-architecture-rules`](skills/test-architecture-rules/)
-- [`auditing-test-suite`](skills/auditing-test-suite/)
+- [`test-suite-auditing`](skills/test-suite-auditing/)
 
 ## Plugin: `security`
 

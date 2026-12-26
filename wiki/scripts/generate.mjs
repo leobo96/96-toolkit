@@ -238,7 +238,7 @@ const conceptDefs = [
   { slug: 'policy-and-mechanism', title: 'Policy and mechanism', file: 'policy-and-mechanism.md' },
   { slug: 'repo-vocabulary', title: 'Repo vocabulary', file: 'repo-vocabulary.md' },
   { slug: 'how-skills-work', title: 'How skills work', file: 'how-skills-work.md' },
-  { slug: 'designing-visual', title: 'Visual design', file: 'designing-visual.md' },
+  { slug: 'visual-designing', title: 'Visual design', file: 'visual-designing.md' },
   { slug: 'visual-direction-agent', title: 'Visual direction agent', file: 'visual-direction-agent.md' },
   { slug: 'design-flow-agent', title: 'Design-flow agent', file: 'design-flow-agent.md' },
   { slug: 'component-library-agent', title: 'Component-library agent', file: 'component-library-agent.md' },
@@ -346,6 +346,46 @@ const skillTarget = (name) => {
   return 'skills/'
 }
 const shim = { skills: {}, agents: {}, plugins: {}, pages: {} }
+// Skills renamed to fit dev-ex:skills-naming-rules: their old addresses keep working.
+const movedSkills = {
+  'docs-governance': 'docs-rules', // renames-skip
+  'wiki-guidelines': 'wiki-rules', // renames-skip
+  'write-team-messages': 'team-message-writing', // renames-skip
+  'add-catalog-cache': 'cache-adding', // renames-skip
+  'assign-issue': 'issue-assigning', // renames-skip
+  'checks-preflight': 'use-case-checks-preflight', // renames-skip
+  'e2e-score-to-max': 'use-case-e2e-score-to-max', // renames-skip
+  'ddd-cqrs-backend': 'ddd-cqrs-rules', // renames-skip
+  'frontend-api-layer': 'frontend-api-rules', // renames-skip
+  'serverless-backend': 'serverless-rules', // renames-skip
+  'spec-canvas': 'canvas-spec-writing', // renames-skip
+  'designing-visual': 'visual-designing', // renames-skip
+  'designing-diagrams': 'diagram-designing', // renames-skip
+  'reviewing-critique-visual': 'visual-critiquing', // renames-skip
+  'reviewing-critique-ui': 'ui-critiquing', // renames-skip
+  'designing-prototype': 'prototype-designing', // renames-skip
+  'planning-prototype': 'prototype-planning', // renames-skip
+  'designing-journey-flow': 'journey-flow-designing', // renames-skip
+  'auditing-current-ux': 'current-ux-auditing', // renames-skip
+  'template-building-ui': 'ui-template-building', // renames-skip
+  'auditing-test-suite': 'test-suite-auditing', // renames-skip
+  'browser-testing-with-devtools': 'browser-devtools-testing', // renames-skip
+  'walking-journey': 'journey-walking', // renames-skip
+  'gathering-feature-evidence': 'feature-evidence-gathering', // renames-skip
+  'generating-plg': 'plg-generating', // renames-skip
+  'asking-questions': 'question-asking', // renames-skip
+  'auth': 'auth-rules', // renames-skip
+  'email': 'email-rules', // renames-skip
+  'handoff': 'handoff-giving', // renames-skip
+  'sign-off': 'sign-off-giving', // renames-skip
+  'ui-done': 'ui-done-rules', // renames-skip
+  'ui-design': 'ui-design-rules', // renames-skip
+  'decision-artifact': 'decision-artifact-creating', // renames-skip
+  'create-slides-artifact': 'slide-artifact-creating', // renames-skip
+  'refresh-site-ui': 'use-case-refresh-site-ui', // renames-skip
+}
+const movedFromPlugin = { 'refresh-site-ui': 'product-research' } // renames-skip
+for (const [oldName, newName] of Object.entries(movedSkills)) shim.skills[oldName] = skillTarget(newName)
 for (const [kind, oldName, newName] of renames) {
   if (kind === 'skill' || kind === 'command') shim.skills[oldName] = skillTarget(newName)
   else if (kind === 'agent') shim.agents[oldName] = agentNames.has(newName) ? `agents/${newName}/` : 'agents/'
@@ -376,7 +416,8 @@ Object.assign(shim.pages, {
   'concepts/how-the-repo-evolved': '',
   'concepts/policy-and-mechanism': 'concepts/policy-and-mechanism/',
   'concepts/repo-vocabulary': 'concepts/repo-vocabulary/',
-  'concepts/designing-visual': 'concepts/designing-visual/',
+  'concepts/visual-designing': 'concepts/visual-designing/',
+  'concepts/designing-visual': 'concepts/visual-designing/', // renames-skip
   README: '',
 })
 for (const map of Object.values(shim)) for (const key of Object.keys(map)) map[key] = docsPath(map[key])
@@ -427,6 +468,28 @@ const vercel = {
         })),
       ),
     ),
+    // Renamed skills and concept pages. Before the rules below, which keep the old name.
+    ...Object.entries(movedSkills).flatMap(([oldName, newName]) => {
+      const { plugin } = skillByName[newName]
+      const from = movedFromPlugin[oldName] ?? plugin
+      const to = (lang) => `/${lang}/docs/plugins/${plugin}/skills/${newName}/`
+      return [
+        { source: `/skills/${oldName}{/}?`, destination: to('en'), permanent: true },
+        ...['en', 'it'].flatMap((lang) =>
+          [`/${lang}/skills/${oldName}`, `/${lang}/docs/skills/${oldName}`,
+            `/${lang}/plugins/${from}/skills/${oldName}`, `/${lang}/docs/plugins/${from}/skills/${oldName}`].map((source) => ({
+            source: `${source}{/}?`,
+            destination: to(lang),
+            permanent: true,
+          })),
+        ),
+      ]
+    }),
+    ...['en', 'it'].flatMap((lang) => ['', '/docs'].map((base) => ({
+      source: `/${lang}${base}/concepts/designing-visual{/}?`, // renames-skip
+      destination: `/${lang}/docs/concepts/visual-designing/`,
+      permanent: true,
+    }))),
     // Addresses from before docs/.
     ...['en', 'it'].flatMap((lang) => [
       { source: `/${lang}/start{/}?`, destination: `/${lang}/docs/`, permanent: true },

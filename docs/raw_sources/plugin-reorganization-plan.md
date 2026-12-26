@@ -43,14 +43,14 @@ Deleted or emptied: `orchestrator-review`, `orchestrator-plan` (replaced by `ctp
 | issue-tracker-creating | product-ux-research-create-tracker-issue |
 | design-canvas-spec | agentic-manager-product-design-canvas-spec |
 | ui-motion-rules | agentic-manager-product-design-ui-motion-rules |
-| designing-prototype | agentic-manager-product-design-ui-prototype-design |
-| designing-journey-flow | agentic-manager-product-design-user-journey-flow-design |
+| prototype-designing | agentic-manager-product-design-ui-prototype-design |
+| journey-flow-designing | agentic-manager-product-design-user-journey-flow-design |
 | ux-rules | agentic-manager-product-design-ux-rules |
 | design-critique-review | agentic-manager-product-design-reviewer-critique-review |
 | spec-driven-coding | spec-driven-coding |
-| ddd-cqrs-backend | ddd-cqrs-backend |
-| serverless-backend | serverless-backend |
-| frontend-api-layer | frontend-api-layer |
+| ddd-cqrs-rules | ddd-cqrs-rules |
+| serverless-rules | serverless-rules |
+| frontend-api-rules | frontend-api-rules |
 | react-component-rules | react-component-rules |
 | app-routing-rules | app-routing-rules |
 | typescript-rules | typescript-rules |
@@ -60,13 +60,13 @@ Deleted or emptied: `orchestrator-review`, `orchestrator-plan` (replaced by `ctp
 | extract-components | extract-components |
 | satellite-app-handoff | satellite-app-linking |
 | ci-failure-fixing | ci-failure-fixing |
-| checks-preflight | checks-preflight |
+| use-case-checks-preflight | use-case-checks-preflight |
 | pr-hygiene-gating | pr-hygiene-gating |
 | convention-audit | convention-auditing |
 | frontend-load-speed | load-speed-reviewing |
 | verification-bug-fixing | verification-bug-fixing |
 | test-architecture-rules | test-architecture-rules |
-| auditing-test-suite | auditing-test-suite |
+| test-suite-auditing | test-suite-auditing |
 | ship | ship |
 | promote | promote |
 | releases-releasing | releases-releasing |
@@ -135,7 +135,7 @@ Run `bash tests/run.sh` — only pre-existing failures allowed (`coder-build` na
 - [`issue-tracker-creating`](skills/issue-tracker-creating/)
 - [`practices-emailing`](skills/practices-emailing/)
 - [`init-product-context`](skills/init-product-context/)
-- [`generating-plg`](skills/generating-plg/)
+- [`plg-generating`](skills/plg-generating/)
 - [`reviewing`](skills/reviewing/)
-- [`refresh-site-ui`](skills/refresh-site-ui/)
+- [`use-case-refresh-site-ui`](skills/use-case-refresh-site-ui/)
 

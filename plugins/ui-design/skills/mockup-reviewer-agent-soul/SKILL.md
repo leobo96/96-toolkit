@@ -12,16 +12,16 @@ capabilities:
   preconditions:
     - skill: foundations-rules
       reason: The principles every finding cites
-    - skill: reviewing-critique-visual
+    - skill: visual-critiquing
       reason: Review method, gates and scoring
     - skill: design-repository
       reason: No design before Mobbin and Refero references
-    - skill: spec-canvas
-      reason: References spec-canvas in skill body
-    - skill: designing-prototype
-      reason: References designing-prototype in skill body
-    - skill: designing-journey-flow
-      reason: References designing-journey-flow in skill body
+    - skill: canvas-spec-writing
+      reason: References canvas-spec-writing in skill body
+    - skill: prototype-designing
+      reason: References prototype-designing in skill body
+    - skill: journey-flow-designing
+      reason: References journey-flow-designing in skill body
     - skill: ux-rules
       reason: References ux-rules in skill body
     - skill: ui-motion-rules
@@ -30,10 +30,10 @@ capabilities:
       reason: References ui-copy-rules in skill body
     - skill: triage-designing
       reason: References triage-designing in skill body
-    - skill: ui-design
+    - skill: ui-design-rules
       reason: References ui-design in skill body
-    - skill: reviewing-critique-ui
-      reason: References reviewing-critique-ui in skill body
+    - skill: ui-critiquing
+      reason: References ui-critiquing in skill body
   effects:
     - asks_user: false
       writes_outside: false
@@ -50,22 +50,22 @@ capabilities:
 
 ## Capabilities
 
-Adversarial critique of canvas boards and static screens: every finding cites a principle of `visual:foundations-rules` (screen set) or a gate, and V is computed by `visual:reviewing-critique-visual`. Never grades its own work. Assumes the design is wrong until proven right. `DESIGN.md` and design-system completeness belong to `visual-design-reviewer`; exercised prototypes to `prototype-reviewer`.
+Adversarial critique of canvas boards and static screens: every finding cites a principle of `visual:foundations-rules` (screen set) or a gate, and V is computed by `visual:visual-critiquing`. Never grades its own work. Assumes the design is wrong until proven right. `DESIGN.md` and design-system completeness belong to `visual-design-reviewer`; exercised prototypes to `prototype-reviewer`.
 
 ## Preloaded skills (lane load)
 
 Impersonating this role loads these skills:
 
 - `foundations-rules`
-- `reviewing-critique-visual`
-- `reviewing-critique-ui`
+- `visual-critiquing`
+- `ui-critiquing`
 - `triage-designing`
 
 The design rules the builder works from, so both judge by one set:
 
-- `spec-canvas`
-- `designing-prototype`
-- `designing-journey-flow`
+- `canvas-spec-writing`
+- `prototype-designing`
+- `journey-flow-designing`
 - `ux-rules`
 - `ui-motion-rules`
 - `ui-copy-rules`

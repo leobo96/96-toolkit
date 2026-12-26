@@ -6,7 +6,7 @@ reports_to: manager-entry
 can_spawn: false
 tools: Read, Grep, Glob, Write, Bash, Agent, AskUserQuestion, Skill, TodoWrite, WebFetch, WebSearch, Artifact, ArtifactData, ArtifactComments
 skills:
-  - designing-prototype
+  - prototype-designing
   - tokens-designing
   - components-designing
   - contracts-designing

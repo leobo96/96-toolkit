@@ -117,7 +117,7 @@ From the recorded decisions, build an HTML prototype of the screen/feature:
 To be finalized against the registry. Likely:
 
 - `ux-researcher` — Mobbin/Refero research via design-repository port, curated list (delegated research phase).
-- `designing-prototype` — HTML decision page + prototype structure.
+- `prototype-designing` — HTML decision page + prototype structure.
 - `tokens-designing`, `components-designing`, `contracts-designing`, `harness-designing` — DESIGN.md gate checks.
 - `visual-design-builder-agent-soul` / `prototype-builder-agent-soul` — build phase (delegation mode).
 

@@ -9,27 +9,27 @@ Machine-readable index of all agents in the repository. Each agent is defined by
 | `eng-reviewer` | engineering | eng-reviewer-agent-soul | manager-entry | false | convention-auditing |
 | `product-researcher` | product-research | product-researcher-agent-soul | manager-entry | false | issue-tracker-creating |
 | `pm-reviewer` | product-research | pm-reviewer-agent-soul | manager-entry | false | convention-auditing |
-| `ui-designer` | souls | ui-designer-agent-soul | manager-entry | false | spec-canvas |
-| `ui-designer-reviewer` | souls | ui-designer-reviewer-agent-soul | manager-entry | false | reviewing-critique-ui |
-| `qa` | qa | qa-agent-soul | manager-entry | false | sign-off, auditing-test-suite |
+| `ui-designer` | souls | ui-designer-agent-soul | manager-entry | false | canvas-spec-writing |
+| `ui-designer-reviewer` | souls | ui-designer-reviewer-agent-soul | manager-entry | false | ui-critiquing |
+| `qa` | qa | qa-agent-soul | manager-entry | false | sign-off-giving, test-suite-auditing |
 | `security` | security | security-agent-soul | manager-entry | false | sign-off-securing |
-| `platform` | platform | platform-agent-soul | manager-entry | false | releases-releasing, checks-preflight |
+| `platform` | platform | platform-agent-soul | manager-entry | false | releases-releasing, use-case-checks-preflight |
 | `dev-ex` | souls | dev-ex-agent-soul | manager-entry | false | skills-organization-adding |
 | `dev-ex-reviewer` | souls | dev-ex-reviewer-agent-soul | manager-entry | false | monorepo-health-check |
 | `copywriter-builder` | copywriting | copywriter-builder-agent-soul | manager-entry | false | copy-building |
 | `copywriter-reviewer` | copywriting | copywriter-reviewer-agent-soul | manager-entry | false | copy-reviewing |
-| `librarian-builder` | documentation | librarian-builder-agent-soul | manager-entry | false | docs-governance, wiki-guidelines |
-| `librarian-reviewer` | documentation | librarian-reviewer-agent-soul | manager-entry | false | docs-governance, wiki-guidelines |
-| `visual-design-builder` | visual | visual-design-builder-agent-soul | manager-entry | false | designing-visual, foundations-rules |
-| `visual-design-reviewer` | visual | visual-design-reviewer-agent-soul | manager-entry | false | designing-visual, foundations-rules, reviewing-critique-visual |
-| `mockup-builder` | ui-design | mockup-builder-agent-soul | manager-entry | false | spec-canvas, foundations-rules |
-| `mockup-reviewer` | ui-design | mockup-reviewer-agent-soul | manager-entry | false | foundations-rules, reviewing-critique-visual, reviewing-critique-ui |
-| `prototype-builder` | ui-design | prototype-builder-agent-soul | manager-entry | false | designing-prototype |
-| `prototype-reviewer` | ui-design | prototype-reviewer-agent-soul | manager-entry | false | reviewing-critique-ui |
-| `design-flow` | ui-design | design-flow-agent-soul | manager-entry | false | designing-prototype, tokens-designing, components-designing, contracts-designing, harness-designing, ux-rules |
-| `component-library` | ui-design | component-library-agent-soul | manager-entry | false | tokens-designing, components-designing, contracts-designing, harness-designing, designing-prototype, ux-rules |
-| `ux-researcher` | ui-design | ux-researcher-agent-soul | manager-entry | false | design-repository-port, designing-prototype, ux-rules |
-| `visual-direction` | visual | visual-direction-agent-soul | manager-entry | false | designing-visual, foundations-rules, color-rules, typography-rules, model-designing, reviewing-critique-visual |
+| `librarian-builder` | documentation | librarian-builder-agent-soul | manager-entry | false | docs-rules, wiki-rules |
+| `librarian-reviewer` | documentation | librarian-reviewer-agent-soul | manager-entry | false | docs-rules, wiki-rules |
+| `visual-design-builder` | visual | visual-design-builder-agent-soul | manager-entry | false | visual-designing, foundations-rules |
+| `visual-design-reviewer` | visual | visual-design-reviewer-agent-soul | manager-entry | false | visual-designing, foundations-rules, visual-critiquing |
+| `mockup-builder` | ui-design | mockup-builder-agent-soul | manager-entry | false | canvas-spec-writing, foundations-rules |
+| `mockup-reviewer` | ui-design | mockup-reviewer-agent-soul | manager-entry | false | foundations-rules, visual-critiquing, ui-critiquing |
+| `prototype-builder` | ui-design | prototype-builder-agent-soul | manager-entry | false | prototype-designing |
+| `prototype-reviewer` | ui-design | prototype-reviewer-agent-soul | manager-entry | false | ui-critiquing |
+| `design-flow` | ui-design | design-flow-agent-soul | manager-entry | false | prototype-designing, tokens-designing, components-designing, contracts-designing, harness-designing, ux-rules |
+| `component-library` | ui-design | component-library-agent-soul | manager-entry | false | tokens-designing, components-designing, contracts-designing, harness-designing, prototype-designing, ux-rules |
+| `ux-researcher` | ui-design | ux-researcher-agent-soul | manager-entry | false | design-repository-port, prototype-designing, ux-rules |
+| `visual-direction` | visual | visual-direction-agent-soul | manager-entry | false | visual-designing, foundations-rules, color-rules, typography-rules, model-designing, visual-critiquing |
 
 ## Dispatch rules
 

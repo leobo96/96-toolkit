@@ -9,6 +9,8 @@ capabilities:
       type: string
       description: Result of the skill execution
   preconditions:
+    - skill: skills-naming-rules
+      reason: Type, name and checklist of every skill and command
     - skill: test-driven-development
       reason: REQUIRED BACKGROUND - MUST understand test-driven-development before using this skill
   effects:
@@ -22,6 +24,8 @@ capabilities:
 ---
 
 # Writing Skills
+
+**Name first.** Before creating or renaming a skill, follow `skills-naming-rules`.
 
 ## Overview
 

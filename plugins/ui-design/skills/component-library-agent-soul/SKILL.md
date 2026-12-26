@@ -24,9 +24,9 @@ capabilities:
       reason: Defines per-component contracts
     - skill: harness-designing
       reason: Defines the component review harness
-    - skill: designing-visual
+    - skill: visual-designing
       reason: Visual-design document for the library
-    - skill: designing-prototype
+    - skill: prototype-designing
       reason: Builds the library prototype HTML
   effects:
     - asks_user: true
@@ -67,7 +67,7 @@ Impersonating this role loads these skills:
 - `components-designing` — base components for the library.
 - `contracts-designing` — per-component contracts.
 - `harness-designing` — component review harness.
-- `designing-prototype` — library prototype HTML (layout, flow, variants).
+- `prototype-designing` — library prototype HTML (layout, flow, variants).
 - `ux-rules` — user-facing forms, entity add/edit/remove flows.
 
 **Cross-plugin input:** the visual-direction document (produced by the `visual-direction` agent in the `visual` plugin) is passed into this agent's **brief** as input data — not preloaded as a skill. No component or token is defined without it.
@@ -91,6 +91,6 @@ Reports to manager-entry. Outcome first:
 - **Decisions:** token names chosen, component set, states covered, alternatives rejected.
 - **Checks:** states exercised per component, contrast, responsive behavior, DESIGN.md gate result.
 - **Unverified:** what was not checked, or `none`.
-- **Open risks:** for the designing-visual reviewer / next flow iteration.
+- **Open risks:** for the visual design reviewer / next flow iteration.
 - **Next steps:** hand the completed library back to the design-flow agent to restart its flow; or `none`.
 - **Outside requests:** any outside-system changes the entry shell must fulfill.

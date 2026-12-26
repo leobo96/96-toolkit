@@ -28,7 +28,7 @@ steps:
       - brief
     depends_on: []
   - id: explore
-    skill: gathering-feature-evidence
+    skill: feature-evidence-gathering
     inputs:
       request: "{{ inputs.request }}"
       sources: "{{ inputs.sources }}"

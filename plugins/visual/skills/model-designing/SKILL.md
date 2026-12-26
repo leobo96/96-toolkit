@@ -62,7 +62,7 @@ When a task moves component CSS into Tailwind v4 utilities over `DESIGN.md` toke
 
 ## Guard rails
 
-- This skill reads and checks. Writing `DESIGN.md` belongs to `designing-visual`; writing code to the coder.
+- This skill reads and checks. Writing `DESIGN.md` belongs to `visual-designing`; writing code to the coder.
 - Never self-certify: the review of a `DESIGN.md` you wrote runs in a fresh session.
 
 ## Deeper references

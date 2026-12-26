@@ -4,11 +4,18 @@
 
 The bugfix, create-feature, refactor and refresh-ui workflows call bug diagnosis, prototype and plan gates, code review, completion evidence, the UI check and shipping as steps. The entry shell now reads and runs these workflow files, and the pre-PR gate reuses a review of the same diff. The routing-doing references no longer cite an implementation skill and prompt templates that are not in the repo, and `use-case-add-content` passes only outputs its steps declare. The rules stay in their skills, and the change's tier still decides which gates run. New aliases: `plan-gate`, `completion-evidence`, `ui-check`. The delivery workflows declare the inputs they use, the `eng` and `eng-reviewer` agents declare their Brief, a role without one takes goal, acceptance, constraints and paths, and the modules map calls a workflow a workflow. `use-case-create-feature` runs the QA sign-off before it ships, the unused `local-servers` alias is gone, and `verification-bug-fixing` no longer points to a reference that points back to it.
 
+## Unreleased: one naming system for skills
+
+- New `dev-ex:skills-naming-rules`: one type per skill, a checklist for every change, enforced by `tests/cases/51-skill-names.sh` with a list of pending names that only shrinks.
+- 35 skills renamed to fit it (the old names are in `scripts/renames.tsv`, plus the common words listed below). <!-- renames-skip -->
+- `auth`, `email`, `handoff`, `sign-off`, `ui-done`, `ui-design` are now `auth-rules`, `email-rules`, `handoff-giving`, `sign-off-giving`, `ui-done-rules`, `ui-design-rules`; `decision-artifact`, `create-slides-artifact` are now `decision-artifact-creating`, `slide-artifact-creating`. <!-- renames-skip -->
+- New commands `/admin:create-slides-artifact`, `/admin:decision-artifact`, `/admin:handoff`, `/admin:refresh-site-ui`; the site refresh moved from product research to `visual`.
+
 ## Unreleased: one set of design principles, mockup builder and reviewer
 
 - `ui-design-builder` and `ui-design-reviewer` are now `mockup-builder` and `mockup-reviewer`, limited to canvas boards and static screens. <!-- renames-skip -->
 - The scored principles live in `foundations-rules`, with an ID and a severity each. Builders check against them; reviewers cite them.
-- A dimension score is computed from the broken principles (one or two P3 never lower it), and only `reviewing-critique-visual` holds the weights.
+- A dimension score is computed from the broken principles (one or two P3 never lower it), and only `reviewing-critique-visual` holds the weights. <!-- renames-skip -->
 - `visual-design-reviewer` scores `DESIGN.md` and now preloads the review method it was supposed to use.
 
 ## Unreleased: product discovery command
@@ -63,7 +70,7 @@ Renamed commands (skills keep their names): `/dev-ex:enforcement-opportunities-f
 
 Plugins are named for what they do and hold their whole slice (commands, agents, skills, workflows). Old plugin ids still resolve through the marketplace `renames` map, but a slash command or agent id now carries its new plugin.
 
-- Commands moved: `/admin:ship`, `/admin:promote`, `/admin:backport`, `/admin:hotfix`, `/admin:retarget-branch` are now `/release:*`; the five `/admin:triage-*` are `/triage:*`; `/admin:add-rule`, `/admin:skills-organization-adding`, `/admin:enforcement-opportunities-finding`, `/admin:prompt-auditing` are `/dev-ex:*`; `/admin:issue-tracker-creating`, `/admin:init-product`, `/admin:plan-my-cycle` are `/product-research:*`; `/admin:curate-wiki` is `/documentation:curate-wiki`; `/admin:extract-components` is `/engineering:extract-components`; `/admin:asking-questions`, `/admin:main`, `/admin:next-optimizing` are `/session:*`.
+- Commands moved: `/admin:ship`, `/admin:promote`, `/admin:backport`, `/admin:hotfix`, `/admin:retarget-branch` are now `/release:*`; the five `/admin:triage-*` are `/triage:*`; `/admin:add-rule`, `/admin:skills-organization-adding`, `/admin:enforcement-opportunities-finding`, `/admin:prompt-auditing` are `/dev-ex:*`; `/admin:issue-tracker-creating`, `/admin:init-product`, `/admin:plan-my-cycle` are `/product-research:*`; `/admin:curate-wiki` is `/documentation:curate-wiki`; `/admin:extract-components` is `/engineering:extract-components`; `/admin:asking-questions`, `/admin:main`, `/admin:next-optimizing` are `/session:*`. <!-- renames-skip -->
 - Agents moved: `souls:<agent>` is now `<plugin>:<agent>` (for example `souls:manager-entry` is `management:manager-entry`, `souls:eng` is `engineering:eng`); update a session-agent setting that names the old id.
 - Plugins removed: `admin`, `common`, `application`, `souls`, `ports`, `adapters`, `product`. New: `release`, `triage`, `session`, `delivery`, `integrations`.
 - Skill names lost their brand and layer prefixes (`product-eng-auth` is `auth`; `port-tracker` is `tracker-port`; `adapters-linear` is `tracker-linear`). <!-- renames-skip -->
@@ -130,7 +137,7 @@ Wiki viewer: default theme is light (no longer follows OS preference); every lan
 
 `leo-wiki-guidelines` updated: charts must fit the page width (38rem measure), labels kept short with `<br/>` line breaks, no long node text that overflows, subgraphs used to group instead of wide flat nodes. <!-- renames-skip -->
 
-## Unreleased: curate-wiki and rebuild-wiki follow wiki-guidelines
+## Unreleased: curate-wiki and rebuild-wiki follow wiki-guidelines <!-- renames-skip -->
 
 `leo-curate-wiki` and `leo-rebuild-wiki` rewritten chart-first: every page that explains a concept, flow, structure or relationship opens with a Mermaid diagram; words serve the chart, never replace it. Both skills follow `leo-wiki-guidelines` (standfirst, sentence case, max ~10 nodes, no `timeline`, index pointers on one line, viewer rebuilt once after all writes). <!-- renames-skip -->
 

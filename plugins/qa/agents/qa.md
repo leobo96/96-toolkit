@@ -6,12 +6,12 @@ reports_to: manager-entry
 can_spawn: false
 tools: Read, Grep, Glob, Edit, Write, Bash, Skill, TodoWrite, WebFetch, WebSearch, Monitor, ToolSearch
 skills:
-  - sign-off
+  - sign-off-giving
   - verification-bug-fixing
   - test-architecture-rules
-  - auditing-test-suite
-  - walking-journey
-  - ui-done
+  - test-suite-auditing
+  - journey-walking
+  - ui-done-rules
   - browser-port
 disallowedTools: mcp__*
 ---

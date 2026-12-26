@@ -8,12 +8,12 @@ tools: Read, Grep, Glob, Write, Artifact, ArtifactData, ArtifactComments, ToolSe
 skills:
   - mockup-reviewer-agent-soul
   - foundations-rules
-  - reviewing-critique-visual
-  - reviewing-critique-ui
+  - visual-critiquing
+  - ui-critiquing
   - triage-designing
-  - spec-canvas
-  - designing-prototype
-  - designing-journey-flow
+  - canvas-spec-writing
+  - prototype-designing
+  - journey-flow-designing
   - ux-rules
   - ui-motion-rules
   - ui-copy-rules

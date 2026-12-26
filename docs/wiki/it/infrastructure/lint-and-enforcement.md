@@ -12,33 +12,33 @@ A rule is **stated** when a skill carries the same rule in prose, **lint-only** 
 
 | Rule | What it flags | Stated in |
 |---|---|---|
-| `handler-deps-repositories-only` | A module handler is injected with repositories only; another module's facts are read-only repos in core/repos; the current time is `now` on  | `../engineering/skills/ddd-cqrs-backend/references/di-and-module-interfaces.md` |
+| `handler-deps-repositories-only` | A module handler is injected with repositories only; another module's facts are read-only repos in core/repos; the current time is `now` on  | `../engineering/skills/ddd-cqrs-rules/references/di-and-module-interfaces.md` |
 | `no-arbitrary-tailwind-size` | Arbitrary Tailwind size (e.g. max-w-[560px]); use a named size token. | `../engineering/skills/react-component-rules/SKILL.md` |
 | `no-as-cast` | No `as` casts except `as const`; narrow with safeParse or fix the upstream type. | `../engineering/skills/typescript-rules/SKILL.md` |
-| `no-bare-use-require-permission` | Bare .use(requirePermission(...)); scope it with a path: .use("/x", ...) and "/x/*". | `../engineering/skills/serverless-backend/references/hono-routes.md` |
-| `no-bare-uuid-entity-id` | Entity ids carry a domain prefix: `prefix_${randomUUID()}`. | `../engineering/skills/ddd-cqrs-backend/references/aggregates-entities-serializers.md` |
+| `no-bare-use-require-permission` | Bare .use(requirePermission(...)); scope it with a path: .use("/x", ...) and "/x/*". | `../engineering/skills/serverless-rules/references/hono-routes.md` |
+| `no-bare-uuid-entity-id` | Entity ids carry a domain prefix: `prefix_${randomUUID()}`. | `../engineering/skills/ddd-cqrs-rules/references/aggregates-entities-serializers.md` |
 | `no-called-with-assertion` | Interaction assertion in a UI test; assert the visible result instead (scope this rule to UI test globs). Spies on boundary names (Slack, St | `../qa/skills/test-architecture-rules/SKILL.md` |
 | `no-camelcase-numeric-constant` | Exported numeric constants are SCREAMING_SNAKE_CASE (`MAX_RETRIES`). | `../engineering/skills/typescript-rules/SKILL.md` |
 | `no-card-secondary` | Card feedback="secondary" is the page grey: it hides a subtle panel inside it and blends into the page. Use the default paper card; group in | lint-only |
 | `no-command-execute-payload` | A command's execute returns void or an object with a status field, never a payload; if it reads or derives, make it a query handler with a d | lint-only |
-| `no-console-log-warn` | No console.log/warn in production code; use the Logger port, or delete debug chatter. Apply to non-test files via biome overrides and scope  | `../engineering/skills/serverless-backend/SKILL.md` |
-| `no-declare-then-assign-constructor` | Declare-then-assign constructor; use a parameter property (`private readonly deps: XDeps`). | `../engineering/skills/ddd-cqrs-backend/references/di-and-module-interfaces.md` |
+| `no-console-log-warn` | No console.log/warn in production code; use the Logger port, or delete debug chatter. Apply to non-test files via biome overrides and scope  | `../engineering/skills/serverless-rules/SKILL.md` |
+| `no-declare-then-assign-constructor` | Declare-then-assign constructor; use a parameter property (`private readonly deps: XDeps`). | `../engineering/skills/ddd-cqrs-rules/references/di-and-module-interfaces.md` |
 | `no-destructure-input` | Don't destructure the input parameter; read input.field so each field names the object it comes from. | `../engineering/skills/typescript-rules/SKILL.md` |
-| `no-dynamic-error-message` | Error messages are static; carry variable data in fields or `cause`, not in the message string. | `../engineering/skills/serverless-backend/SKILL.md` |
-| `no-dynamodb-scan` | No DynamoDB Scan; use Query against a key or index. | `../engineering/skills/serverless-backend/SKILL.md` |
+| `no-dynamic-error-message` | Error messages are static; carry variable data in fields or `cause`, not in the message string. | `../engineering/skills/serverless-rules/SKILL.md` |
+| `no-dynamodb-scan` | No DynamoDB Scan; use Query against a key or index. | `../engineering/skills/serverless-rules/SKILL.md` |
 | `no-enabled-on-is-valid` | `enabled` gated on isValid alone lags useWatch; gate on a predicate derived from the watched values. | `../engineering/skills/react-component-rules/references/react19-and-traps.md` |
 | `no-enum-type-from-z-infer` | Enum types come from the const array: `(typeof X)[number]`, not z.infer of a z.enum schema. | `../engineering/skills/typescript-rules/SKILL.md` |
-| `no-envelope-typed-execute` | execute() takes a minimal named-fields input, never the envelope type. | `../engineering/skills/ddd-cqrs-backend/references/cqrs-and-fcis.md` |
+| `no-envelope-typed-execute` | execute() takes a minimal named-fields input, never the envelope type. | `../engineering/skills/ddd-cqrs-rules/references/cqrs-and-fcis.md` |
 | `no-expect-in-story-play` | Story play functions drive UI state and do not assert; move the assertion to a CT or e2e test. | `../engineering/skills/storybook-rules/SKILL.md` |
 | `no-fields-update` | No useFieldArray fields.update(); it remounts the row. Use setValue on the item path. | lint-only |
 | `no-handler-construction-in-route` | A route never builds a handler, service or repository inline; resolve it from the DependencyRegistry (registry.get) so wiring stays in one p | lint-only |
-| `no-handler-deps-on-handler` | A handler never takes another handler as a dep; merge the commands or compose a read view. | `../engineering/skills/ddd-cqrs-backend/references/di-and-module-interfaces.md` |
-| `no-handler-free-function-with-deps` | Handlers are classes with constructor deps; no exported run<Thing>(deps, arg) function. | `../engineering/skills/ddd-cqrs-backend/references/di-and-module-interfaces.md` |
+| `no-handler-deps-on-handler` | A handler never takes another handler as a dep; merge the commands or compose a read view. | `../engineering/skills/ddd-cqrs-rules/references/di-and-module-interfaces.md` |
+| `no-handler-free-function-with-deps` | Handlers are classes with constructor deps; no exported run<Thing>(deps, arg) function. | `../engineering/skills/ddd-cqrs-rules/references/di-and-module-interfaces.md` |
 | `no-hex-color-literal` | Hex color literal; use a design token (exempt the token file via biome overrides). | `../engineering/skills/react-component-rules/references/design-tokens-and-layout.md` |
 | `no-inline-query-key` | Inline queryKey array; build keys in the feature's query-key factory (exempt *.qk.* via biome overrides). | lint-only |
 | `no-legacy-vocab-in-persistence-file` | Legacy*/Deprecated*/LEGACY_* migration vocabulary belongs in the parallel <name>.sanitizer.ts, not in a .dao/.serializer/.model file; move i | lint-only |
 | `no-link-onclick-without-href` | Link with onClick and no href is a button; use Button, or give Link an href. | lint-only |
-| `no-list-by-method` | No list_by_x methods; filter through list options (a filter expression), or justify the extra method in one line. | `../engineering/skills/ddd-cqrs-backend/references/repositories.md` |
+| `no-list-by-method` | No list_by_x methods; filter through list options (a filter expression), or justify the extra method in one line. | `../engineering/skills/ddd-cqrs-rules/references/repositories.md` |
 | `no-literal-motion-duration` | Literal motion duration; use the motion duration tokens. | `../engineering/skills/react-component-rules/SKILL.md` |
 | `no-locale-string-methods` | Don't call toLocale*String; format through the project's date/number formatters. | `../engineering/skills/react-component-rules/references/components.md` |
 | `no-maybe-prefix` | Name a lookup that can return nothing find<Thing>, not maybe<Thing>. | `../engineering/skills/typescript-rules/SKILL.md` |
@@ -46,26 +46,26 @@ A rule is **stated** when a skill carries the same rule in prose, **lint-only** 
 | `no-onclick-navigate` | Navigate with Link href (wrapping Button), not onClick router.push/navigate. | `../engineering/skills/app-routing-rules/references/nextjs.md` |
 | `no-original-display-wrapper` | No { original, display } wrapper; use two sibling keys `xxx` + `xxx_in_display_currency`. | `../engineering/skills/typescript-rules/SKILL.md` |
 | `no-partial-on-nullable-schema` | .partial() on a Nullable schema half; build the command with Required.extend(unwrapNullable(Nullable).shape). | `../engineering/skills/zod-schema-rules/SKILL.md` |
-| `no-process-env-in-core` | No process.env in core/: take the value in through the module factory arguments. | `../engineering/skills/ddd-cqrs-backend/references/overview.md` |
-| `no-randomness-in-mutator` | A mutator never mints randomness: generate the id or token in the handler and pass it in; only static create mints its own id. | `../engineering/skills/ddd-cqrs-backend/references/overview.md` |
+| `no-process-env-in-core` | No process.env in core/: take the value in through the module factory arguments. | `../engineering/skills/ddd-cqrs-rules/references/overview.md` |
+| `no-randomness-in-mutator` | A mutator never mints randomness: generate the id or token in the handler and pass it in; only static create mints its own id. | `../engineering/skills/ddd-cqrs-rules/references/overview.md` |
 | `no-raw-form-elements` | No raw input/select/textarea/label; use the shared form primitives (exempt the primitive package via biome overrides). | `../engineering/skills/react-component-rules/references/components.md` |
 | `no-raw-table-elements` | No raw table markup; use the shared Table primitive (exempt the primitive itself via biome overrides). | `../engineering/skills/react-component-rules/references/components.md` |
 | `no-raw-tailwind-spacing` | Raw numeric Tailwind spacing in className; use the semantic spacing tokens. | `../engineering/skills/react-component-rules/references/design-tokens-and-layout.md` |
 | `no-render-smoke-test-name` | Render-only smoke test; assert a behavior or a state the user can see change. | `../qa/skills/test-architecture-rules/SKILL.md` |
-| `no-repo-extends-persistence` | Repo composes the Db handle through its constructor; it never inherits persistence. | `../engineering/skills/ddd-cqrs-backend/references/overview.md` |
-| `no-repo-private-normalize` | Repo owns no private normalize/heal; read-boundary reconciliation lives on the Sanitizer. | `../engineering/skills/ddd-cqrs-backend/references/overview.md` |
+| `no-repo-extends-persistence` | Repo composes the Db handle through its constructor; it never inherits persistence. | `../engineering/skills/ddd-cqrs-rules/references/overview.md` |
+| `no-repo-private-normalize` | Repo owns no private normalize/heal; read-boundary reconciliation lives on the Sanitizer. | `../engineering/skills/ddd-cqrs-rules/references/overview.md` |
 | `no-returntype-of-module-factory` | Declare the module interface; never ReturnType<typeof createXModule>. | lint-only |
-| `no-route-factory-test-deps-seam` | No makeXRoutes(deps?) seam that exists only for tests; extract a pure function instead. | `../engineering/skills/serverless-backend/references/hono-routes.md` |
+| `no-route-factory-test-deps-seam` | No makeXRoutes(deps?) seam that exists only for tests; extract a pure function instead. | `../engineering/skills/serverless-rules/references/hono-routes.md` |
 | `no-screaming-case-list` | ALL_CAPS is for numbers, never lists; name taxonomy arrays in camelCase (`coverageTypes`). | `../engineering/skills/typescript-rules/SKILL.md` |
-| `no-sentry-capture` | No Sentry.capture* in app code; report through the Logger port (the Logger adapter file itself is exempt). | `../engineering/skills/serverless-backend/SKILL.md` |
+| `no-sentry-capture` | No Sentry.capture* in app code; report through the Logger port (the Logger adapter file itself is exempt). | `../engineering/skills/serverless-rules/SKILL.md` |
 | `no-silent-pass-catch` | Silent-pass guard: .catch(() => false/true/undefined) swallows the failure; assert the state instead. | `../qa/skills/test-architecture-rules/SKILL.md` |
 | `no-single-letter-identifier` | No single-letter names (`_` is allowed); name the value for what it is. | `../engineering/skills/typescript-rules/SKILL.md` |
 | `no-sst-stage-branching-in-stack` | No process.env.SST_STAGE comparison in a stack file; STAGE-derived values go in sst-config (static-config.ts / table-config.ts). | lint-only |
-| `no-state-reexposing-getter` | Getter only re-exposes private state (`return this.#field`, `this.#state.<same name>`, `this._field`); expose behavior or a readonly field i | `../engineering/skills/ddd-cqrs-backend/references/aggregates-entities-serializers.md` |
+| `no-state-reexposing-getter` | Getter only re-exposes private state (`return this.#field`, `this.#state.<same name>`, `this._field`); expose behavior or a readonly field i | `../engineering/skills/ddd-cqrs-rules/references/aggregates-entities-serializers.md` |
 | `no-static-async-method` | Candidate: static async method; prefer an injected instance method. | lint-only |
 | `no-svg-import` | No ad hoc .svg imports; use the project's icon set. | `../engineering/skills/react-component-rules/references/components.md` |
-| `no-switch-default-without-never` | Switch `default` must assign the value to a never-typed const (`const exhaustive: never = value`) so new cases fail to compile. | `../engineering/skills/ddd-cqrs-backend/references/cqrs-and-fcis.md` |
-| `no-switch-without-default` | Switch needs `default: { const _exhaustive: never = value; ... }` so new cases fail to compile. When switching on a property of a union (`x. | `../engineering/skills/ddd-cqrs-backend/references/cqrs-and-fcis.md` |
+| `no-switch-default-without-never` | Switch `default` must assign the value to a never-typed const (`const exhaustive: never = value`) so new cases fail to compile. | `../engineering/skills/ddd-cqrs-rules/references/cqrs-and-fcis.md` |
+| `no-switch-without-default` | Switch needs `default: { const _exhaustive: never = value; ... }` so new cases fail to compile. When switching on a property of a union (`x. | `../engineering/skills/ddd-cqrs-rules/references/cqrs-and-fcis.md` |
 | `no-testing-library-render` | No new jsdom render tests: extract the pure logic, or cover the behavior in the UI suite. | `../qa/skills/test-architecture-rules/SKILL.md` |
 | `no-undefined-assignment` | Never assign undefined; omit the key with a conditional spread: ...(x != null && { key: x }). | `../engineering/skills/typescript-rules/SKILL.md` |
 | `no-use-mock-data-toggle` | No USE_MOCK_DATA toggle; mock at the network boundary (MSW / Playwright route) instead. | `../qa/skills/test-architecture-rules/references/mocks-and-seams.md` |

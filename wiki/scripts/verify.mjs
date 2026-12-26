@@ -164,7 +164,7 @@ check('release owner listed-not-offered, no install command',
   adminPage.includes('listed, not offered') && !commandText(adminPage).includes('claude plugin install release'))
 const qaPage = readFileSync(join(dist, 'en/docs/plugins/qa/index.html'), 'utf8')
 check('qa page has install + sign-off skill',
-  commandText(qaPage).includes('claude plugin install qa@96-toolkit') && qaPage.includes('sign-off'))
+  commandText(qaPage).includes('claude plugin install qa@96-toolkit') && qaPage.includes('sign-off-giving'))
 const itConcept = readFileSync(join(dist, 'it/docs/concepts/policy-and-mechanism/index.html'), 'utf8')
 check('it fallback declared in Italian', itConcept.includes('non ancora tradotto'))
 
@@ -172,7 +172,7 @@ check('it fallback declared in Italian', itConcept.includes('non ancora tradotto
 const searchIndex = JSON.parse(readFileSync(join(dist, 'search-index.json'), 'utf8'))
 console.log(`search index: ${searchIndex.length} entries`)
 const samples = [
-  ['sign-off', 'sign-off'],
+  ['sign-off', 'sign-off-giving'],
   ['dependabot', 'triage-dependabot'],
   ['qa', 'qa'],
   ['release', null],
@@ -344,7 +344,7 @@ for (const [q, expected] of samples) {
 {
   const root = dist
   const page = (rel) => (existsSync(join(root, rel, 'index.html')) ? readFileSync(join(root, rel, 'index.html'), 'utf8') : '')
-  const sample = [['plugin', 'docs/plugins/qa'], ['skill', 'docs/plugins/qa/skills/sign-off']]
+  const sample = [['plugin', 'docs/plugins/qa'], ['skill', 'docs/plugins/qa/skills/sign-off-giving']]
   const bad = []
   for (const [label, rel] of sample) {
     const it = page(`it/${rel}`)
@@ -361,7 +361,7 @@ for (const [q, expected] of samples) {
 {
   const root = dist
   const has = (rel) => existsSync(join(root, rel, 'index.html'))
-  check('skill alias and canonical pages both exist', has('en/docs/skills/sign-off') && has('en/docs/plugins/qa/skills/sign-off'))
+  check('skill alias and canonical pages both exist', has('en/docs/skills/sign-off-giving') && has('en/docs/plugins/qa/skills/sign-off-giving'))
   const [oldId, newId] = Object.entries(marketplace.renames || {}).find(([o, n]) => o !== n) ?? []
   const oldPlugin = has(`en/docs/plugins/${oldId}`) ? readFileSync(join(root, `en/docs/plugins/${oldId}/index.html`), 'utf8') : ''
   check('an old plugin id still redirects', new RegExp(`http-equiv="refresh"[^>]*plugins/${newId}/`).test(oldPlugin), oldPlugin ? '' : 'page missing')

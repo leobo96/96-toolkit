@@ -1,0 +1,30 @@
+name: use-case-create-slides-artifact
+kind: workflow
+description: "When a person asks for a slide deck artifact from start to finish"
+inputs:
+  - name: argument
+    type: string
+    description: "The argument given to the command"
+outputs:
+  - name: report
+    type: string
+depends_on:
+  - skill: slide-deck
+    reason: "Holds the rules for every step"
+steps:
+  - id: brief
+    skill: slide-deck
+    description: "Settle topic, audience and design system."
+    depends_on: []
+  - id: build
+    skill: slide-deck
+    description: "Build the deck."
+    depends_on: [brief]
+  - id: review
+    skill: slide-deck
+    description: "Check it and hand over the link."
+    depends_on: [build]
+timeout: 1800
+retries: 1
+on_failure: escalate_to_user
+idempotency_key: "{{ workflow_id }}:create-slides-artifact"
