@@ -14,11 +14,10 @@ and a green production deploy run for that SHA (`Release deploy checks`). A merg
 
 1. Write a local spec with: the target row, the stored-shape table (detect by an explicit `shape_version` marker, never by key names), the rule that nulls fields outside the current branch, and the PR split.
 2. State in the spec that rollback is unavailable once PR 1 ships (roll forward only).
-3. Create a tracker parent issue plus one sub-issue per PR.
 
 ## Step 1 — One plan and one PR per step
 
-Write a plan per step (it links the spec and does not restate it), run one review, then ship. PRs target `<base>` as drafts and back-port as the repo requires.
+After the first yes, create a tracker parent issue plus one sub-issue per PR. Write a plan per step (it links the spec and does not restate it), run one review, then ship behind the two asks in `SKILL.md`: one to open, one to merge. PRs target `<base>` as drafts and back-port as the repo requires.
 
 | Step | Wire | Merge only when |
 |------|------|-----------------|
@@ -35,7 +34,7 @@ Write a plan per step (it links the spec and does not restate it), run one revie
 
 ## Step 3 — Classify rows (read-only)
 
-For each unmarked row check the `Identity stores`: a real user gets a single-user reconcile; an orphan (in no identity store), an email key or a literal placeholder key is ignored. The PR 4 gate is zero unmarked rows with a real identity on every environment. Use the read-only profile only; print key names, flags and dates, never personal data.
+For each unmarked row check the `Identity stores`: a real user is listed for a single-user reconcile, a data write run only after the ask in `SKILL.md`; an orphan (in no identity store), an email key or a literal placeholder key is ignored. The PR 4 gate is zero unmarked rows with a real identity on every environment. Use the read-only profile only; print key names, flags and dates, never personal data.
 
 ## Step 4 — Close out
 

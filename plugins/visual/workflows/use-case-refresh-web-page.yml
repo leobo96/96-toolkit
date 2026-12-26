@@ -11,7 +11,7 @@ outputs:
 depends_on:
   - skill: web-page-building
     reason: "Holds the rules for every step"
-  - skill: design-repository
+  - skill: design-repository-port
     reason: "No design before Mobbin and Refero references"
   - skill: web-design-rules
     reason: "Holds the design rules and gates"

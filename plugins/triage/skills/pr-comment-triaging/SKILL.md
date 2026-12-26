@@ -42,12 +42,14 @@ The user's PRs, open and merged; human comments only (issue comments, inline rev
 Per comment: question, bug or regression, decision needed, nit, or already handled. Verify the claim in code or with a read-only run before believing it. Red CI or e2e is classed regression, outdated, flaky or unclear, with evidence.
 
 ## 3. Plan
-One table: comment, author, class, proposed action. Ask the agent budget once and size the work (tier S, M, L). A product or UI decision goes to its owner, not to a code change.
+One table: comment, author, class, proposed action. Ask the agent budget once and size the work (tier S, M, L); the same ask approves the table, and nothing is fixed before the yes. A product or UI decision goes to its owner, not to a code change.
 
 ## 4. Fix
 All fixes of one triage go in ONE umbrella draft PR into the `Base branch` unless the user says otherwise, built in a temp worktree off the fetched base (check the current branch first). A push from another session to the umbrella is fast-forward only. Narrow checks; no e2e without consent.
 
 ## 5. Reply (after the push, not before)
+Show every reply's final text (PR thread and tracker), then ask once via ask-user; post only what was approved.
+
 On each PR thread: in the `Issue language`, tag the author, say what changed, the commit, and what stays unproven. On the tracker: comment on the issue (threaded when replying), mention the person with notify. Never move an issue to a human-only status; Done only when the work is finished.
 
 ## Report

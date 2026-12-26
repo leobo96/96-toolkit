@@ -40,7 +40,7 @@ and anti-goals.
 The user asks for a UI refresh, redesign pass, or visual polish of the
 leobo96.github.io personal site, and wants the result to stay inside the
 DESIGN.md design system (oklch tokens, light base, dark full remap, serif +
-mono only, no Tailwind/CDN/sans).
+mono only, no CDN/sans).
 
 ## Preconditions
 
@@ -65,7 +65,7 @@ orchestrator, not straight to code:
 5. **Security (security):** dependency/audit review of any new dependency or
    external link surface introduced.
 6. **Platform (platform):** ship/promote to production — PR, merge, deploy,
-   release notes if any.
+   release notes if any. Opening the PR and merging it are two asks; say that the merge deploys the site.
 
 Only step 3 touches source files. This skill owns step 3; steps 1, 2, 4, 5, 6
 are owned by the other roles and invoked by the main orchestrator after each
@@ -81,7 +81,7 @@ preceding step completes.
   derived from prefers-color-scheme.
 - One signature per screen: LB mark + magenta rule + "notes, late" — never
   hero and rail together.
-- No Tailwind, no webfont CDN, no sans, no third font family. One self-hosted
+- No webfont CDN, no sans, no third font family. One self-hosted
   serif (Newsreader) plus system mono.
 - text-muted only for texts >= 18px; small labels use text-secondary.
 - Focus ring 2px with 2px offset, accent-primary on light, accent-on-dark on
@@ -114,7 +114,8 @@ preceding step completes.
 ## Consent boundary
 
 - This skill edits source files only; it does not commit, push, or deploy.
-- Ask the user before opening a PR or pushing to origin/main.
+- Ask the user before opening a PR.
+- Ask again, separately, before merging it or pushing to origin/main: that deploys the live site.
 
 ## Report
 

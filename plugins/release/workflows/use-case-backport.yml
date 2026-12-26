@@ -1,15 +1,18 @@
 name: use-case-backport
 kind: workflow
-description: "Back-port a merged change from the base branch into the integration branch. Ask the person through ask-user before any step that merges, pushes to a shared branch or deletes."
+description: "Back-port a merged change from the base branch into the integration branch. Ask the person through ask-user before any step that merges, pushes to a shared branch or deletes, unless a saved preference waives that confirm."
 inputs:
   - name: target_branch
     type: string
-    description: "The integration branch to merge into"
+    description: "Empty: the repo's Integration branch"
+    required: false
   - name: source_branch
     type: string
-    description: "The base branch to merge from"
+    description: "Empty: the repo's Base branch"
+    required: false
 depends_on:
   - skill: releases-releasing
+    reason: "Holds the rules for every step"
 steps:
   - id: backport
     skill: releases-releasing
@@ -21,4 +24,4 @@ steps:
 timeout: 1200
 retries: 1
 on_failure: escalate_to_user
-idempotency_key: "{{ workflow_id }}:backport-{{ inputs.source_branch }}-{{ inputs.target_branch }}"
+idempotency_key: "{{ workflow_id }}:backport"

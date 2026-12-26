@@ -1,13 +1,15 @@
 name: use-case-ship
 kind: workflow
-description: "Ship a feature PR end to end: run local gates, squash-merge, clean up, back-port, and document in the tracker. Ask the person through ask-user before any step that merges, pushes to a shared branch or deletes."
+description: "Ship a feature PR end to end: run local gates, squash-merge, clean up, back-port, and document in the tracker. Ask the person through ask-user before any step that merges, pushes to a shared branch or deletes, unless a saved preference waives that confirm."
 inputs:
   - name: pr_number
     type: string
-    description: "The PR number to ship"
+    description: "The PR number to ship; empty: the PR of the current branch, opened if needed"
+    required: false
   - name: base_branch
     type: string
-    description: "The base branch to target"
+    description: "The base branch to target; empty: the repo's Base branch"
+    required: false
   - name: review
     type: string
     description: "Independent review of this diff, when one exists"
@@ -36,7 +38,7 @@ depends_on:
   - skill: merge-gating
     reason: "Validates merge readiness"
   - skill: releases-releasing
-    reason: "Performs git operations"
+    reason: "Holds the rules for every step"
 steps:
   - id: preflight
     skill: preflight-checking
@@ -47,35 +49,57 @@ steps:
     skill: releases-releasing
     inputs:
       action: "open-pr-if-needed"
+      pr_number: "{{ inputs.pr_number }}"
       base: "{{ inputs.base_branch }}"
+    outputs:
+      - pr_number
     depends_on:
       - preflight
   - id: hygiene
     skill: pr-hygiene-gating
+    outputs:
+      - report
+    description: "The whole gate and the PR body checks."
     inputs:
-      pr_number: "{{ inputs.pr_number }}"
+      pr_number: "{{ steps.open-pr.outputs.pr_number }}"
       review: "{{ inputs.review }}"
     depends_on:
       - open-pr
+  - id: ready
+    skill: releases-releasing
+    description: "Skip for a sub-PR into an umbrella, a PR into the Release branch and a failed hygiene row. Otherwise mark a draft ready (ask first, unless the request was an explicit ship or merge, or a saved preference waives it), then wait for the checks on the head."
+    inputs:
+      action: "ready-and-wait"
+      hygiene: "{{ steps.hygiene.outputs.report }}"
+      pr_number: "{{ steps.open-pr.outputs.pr_number }}"
+    depends_on:
+      - hygiene
   - id: merge-gating
     skill: merge-gating
+    description: "Verdict only."
     inputs:
-      pr_number: "{{ inputs.pr_number }}"
+      hygiene: "{{ steps.hygiene.outputs.report }}"
+      pr_number: "{{ steps.open-pr.outputs.pr_number }}"
       evidence: "{{ inputs.evidence }}"
       ui_verdict: "{{ inputs.ui_verdict }}"
       sign_off: "{{ inputs.sign_off }}"
       security_verdict: "{{ inputs.security_verdict }}"
+    outputs:
+      - verdict
     depends_on:
-      - hygiene
+      - ready
   - id: ship-pr
     skill: releases-releasing
+    description: "Only on AUTO-MERGE: ask once, naming the merge, the branch delete and the back-port, then run the merge steps of merge-gating."
     inputs:
       action: "ship"
-      pr_number: "{{ inputs.pr_number }}"
+      pr_number: "{{ steps.open-pr.outputs.pr_number }}"
+      verdict: "{{ steps.merge-gating.outputs.verdict }}"
     depends_on:
       - merge-gating
   - id: backport
     skill: releases-releasing
+    description: "Skip unless this run merged the PR; skip when no Integration branch is set or the PR went into an umbrella branch."
     inputs:
       action: "backport"
       source: "{{ inputs.base_branch }}"
@@ -84,4 +108,4 @@ steps:
 timeout: 1800
 retries: 1
 on_failure: escalate_to_user
-idempotency_key: "{{ workflow_id }}:ship-{{ inputs.pr_number }}"
+idempotency_key: "{{ workflow_id }}:ship"

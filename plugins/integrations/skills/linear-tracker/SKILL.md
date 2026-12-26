@@ -1,7 +1,7 @@
 ---
 name: linear-tracker
 description: "Use when the repo's `Tracker` is Linear and a tracker operation is needed: which `linear` CLI command serves each port operation, the helper scripts for recurring queries, and the permissions."
-allowed-tools: 'Bash(linear issue query:*), Bash(linear issue view:*), Bash(linear issue comment list:*), Bash(linear issue mine:*), Bash(linear team:*), Bash(linear cycle:*), Bash(linear user:*), Bash(linear project:*), Bash(linear label:*), Bash(linear auth whoami:*), Bash(linear schema:*)'
+allowed-tools: 'Bash(linear issue query:*), Bash(linear issue view:*), Bash(linear issue comment list:*), Bash(linear issue mine:*), Bash(linear team list:*), Bash(linear team members:*), Bash(linear team states:*), Bash(linear team id:*), Bash(linear cycle list:*), Bash(linear cycle view:*), Bash(linear user list:*), Bash(linear project list:*), Bash(linear project view:*), Bash(linear label list:*), Bash(linear milestone list:*), Bash(linear auth whoami:*), Bash(linear schema:*)'
 user-invocable: false
 capabilities:
   inputs:
@@ -36,11 +36,13 @@ Binds the tracker port to the `linear` CLI (installed, logged in with `linear au
 | list-issues | `linear issue query --team <KEY> [--search T] [-s STATE] [-l LABEL]` | read |
 | list-comments | `linear issue comment list <ID>` | read |
 | list-projects | `linear project list` | read |
+| list-milestones | `linear milestone list --project P` | read |
 | list-teams | `linear team list` | read |
 | list-statuses | `linear team states <KEY>` | read |
 | list-labels | `linear label list` | read |
 | get-attachment | `linear issue view <ID>` (attachments are listed in the view); upload with `linear issue attach <ID> <FILE>`, link with `linear issue link <ID> <URL>` | read / write |
 | extract-images | `linear issue view <ID>` and `linear issue comment list <ID>` print image URLs; download them with `curl` | read |
+| create-milestone | `linear milestone create --project P --name N --target-date YYYY-MM-DD --description D` | write |
 | save-issue (create) | `linear issue create --team <KEY> -t T --description-file F` | write |
 | save-issue (update) | `linear issue update <ID> [-s STATE] [-d D]` | write |
 | save-comment (create) | `linear issue comment add <ID> -b TEXT` (reply: see `comment add --help`) | write |

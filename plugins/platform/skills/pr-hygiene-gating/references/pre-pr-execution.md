@@ -13,7 +13,7 @@ Command mechanics behind the `pr-hygiene-gating` policy. `SKILL.md` carries the 
 4. **Git state.** `git status --porcelain` (dirty?). Current branch vs `origin/<branch>`. Base is the repo's `Base branch` (vocabulary key).
 
 ## PR body checks (when `$ARGUMENTS` names a PR number or body file)
-Read `references/pr-body.md` and run the checks there, adding one row per check to the table. With `$ARGUMENTS` and nothing else asked, run only those checks.
+Read `references/pr-body.md` and run the checks there, adding one row per check to the table. When the person gave only a PR number or body file and asked for nothing else, run only those checks. A workflow step that passes `pr_number` runs the whole gate and then these checks.
 
 ## Output
 Table: step | pass/fail | first failing line (`error TS…`, `Failed:`, `ELIFECYCLE`). If something could not run, say why and what stays unverified. End with the single first fix.

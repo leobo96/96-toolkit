@@ -3,9 +3,18 @@
 ## Merge shape follows branch shape
 - **Long-lived into long-lived** (promotion, back-port, either direction; only when the repo's vocabulary sets an Integration or Release branch): merge commit (`gh pr merge --merge`). Squashing collapses shared history and causes spurious divergence on the next promotion.
 - **Feature or hotfix branch into its base**: `git rebase --onto origin/<base> origin/<other-long-lived>` so only your commits replay, then squash. Squashing a branch carrying the other long-lived branch's commits is the real danger.
-- **Hotfix**: verify `git log origin/<base>..HEAD` shows only your commits; re-verify on the base with the root check (`Typecheck command`, per `Typecheck policy`; it may run more tasks than the other branch, so green elsewhere does not carry); `--force-with-lease`, `gh pr edit --base`, squash.
-- **Back-port = merge** (`git merge --no-ff origin/<base>` into the integration branch), never cherry-pick (a divergent duplicate). A base-only commit is absent downstream, so the bug looks unfixed there: always flag the need and offer to do it.
+- **Hotfix**: verify `git log origin/<base>..HEAD` shows only your commits; re-verify on the base with the root check (`Typecheck command`, per `Typecheck policy`; it may run more tasks than the other branch, so green elsewhere does not carry); `--force-with-lease`, `gh pr edit --base`. The squash-merge comes after the verdict and the ask.
+- **Back-port = merge by default** (steps below); a saved preference or a repo rule may choose cherry-pick instead. A base-only commit is absent downstream, so the bug looks unfixed there: always flag the need and offer to do it.
 - **Never force-push a shared long-lived branch to unwind a mistake**; recover with a fast-forward or a new commit.
+
+## Back-port
+Only with an Integration branch set. `<base>` and `<integration>` are the job's source and target branches when given, else the repo's Base and Integration branch. In a temporary worktree, never the primary tree.
+
+1. `git fetch`, then create a worktree off `origin/<integration>` and run the install command in the same command.
+2. `git merge --no-ff origin/<base>`. When a saved preference or repo rule chooses cherry-pick, `git cherry-pick` the merged commit(s) instead. A conflict stops the run and is reported.
+3. Inspect what will go out (`git log --oneline origin/<integration>..HEAD`); inside a release job, apply its gate (`SKILL.md`).
+4. `git push origin HEAD:<integration>`, never forced. A rejected push: fetch, redo from step 1.
+5. Verify the change is on `origin/<integration>`, then remove the worktree.
 
 ## Before landing a fix on branch X
 - Branch is a dedicated fix branch off `origin/X`. `merge-base --is-ancestor origin/X HEAD` alone is not proof (another branch satisfies it through periodic merges).
@@ -34,7 +43,7 @@
 
 ## Direct pushes of test and CI fixes
 - A verified fix to a test, test-runner or CI config, or a red CI run on a shared branch may be fast-forward pushed to the red branch without a PR, then back-ported if the branch is the base branch and an Integration branch is set. Scope covers every test/story/CI fix; a fix whose only purpose is turning a run green counts even when it touches source. Product-behavior changes still use a draft PR.
-- Verify first (root check (`Typecheck command`, per `Typecheck policy`), branch CI via `workflow_dispatch` on a scratch branch is fine). Detached worktree at `origin/<red branch>`, confirm ancestor, `git push origin HEAD:<red branch>`, never force, eyeball the `To` line. An already-open PR for the fix is rebased, pushed, then closed with a one-line comment. This overrides a skill's "stop and ask before pushing" gate for this case only.
+- Verify first (root check (`Typecheck command`, per `Typecheck policy`), branch CI via `workflow_dispatch` on a scratch branch is fine). Detached worktree at `origin/<red branch>`, confirm ancestor, `git push origin HEAD:<red branch>`, never force, eyeball the `To` line. An already-open PR for the fix is rebased, pushed, then closed with a one-line comment. This overrides a skill's "stop and ask before pushing" gate for this case only, never the gate of the five release jobs.
 - **Deferring UI tests until after push is feature-branch-only.** A direct push to a shared branch must be green locally first; no gate exists after it.
 
 ## Branch and release flow
@@ -42,9 +51,9 @@
 - **Check the PR base before opening it**, and verify with `gh pr view --json baseRefName` before a squash-merge. Feature PRs target the base branch.
 - **When a Release branch is set, release PRs go base to release, as drafts.** Never merge one or mark it ready unless explicitly told to.
 - **Wait for CI to finish before merging** unless told to skip. If the repo's CI skips drafts, a draft has no check results: mark the PR ready when CI needs to run.
-- **Back-port after every base-branch merge or direct push**, when an Integration branch is set, in the same turn and without waiting to be asked. Never abandon the back-port.
+- **Back-port after every base-branch merge or direct push**, when an Integration branch is set, in the same turn and without waiting to be asked (inside the five release jobs, their gate still applies). Never abandon the back-port.
 - **Check every worktree before work that will end in a merge**: `git worktree list`, then `git -C <path> status --porcelain` each; report dirty trees.
-- **A dirty primary tree does not block a back-port**: the back-port always runs in a temporary worktree (steps in `use-case-backport`). Never touch, stash or commit dirty files.
+- **A dirty primary tree does not block a back-port**: the back-port always runs in a temporary worktree (steps: "Back-port" above). Never touch, stash or commit dirty files.
 - **After merge**: delete the remote and local branch, remove the worktree, kill any dev servers started from it.
 - **Name PRs with a topic.** Never a bare `PR #NNN` or `#NNN` in a reply; add one or two words saying what it is about, e.g. `#4590 (retry on timeout)`, `#4615 (release promotion)`.
 - **Keep PR descriptions true without asking.** When a description no longer matches its code, rewrite it (`gh pr edit --body`) and say so in one line.

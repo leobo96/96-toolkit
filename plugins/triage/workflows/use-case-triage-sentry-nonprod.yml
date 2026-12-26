@@ -1,6 +1,15 @@
 name: use-case-triage-sentry-nonprod
 kind: workflow
 description: "Triage unresolved NON-PROD error-monitoring issues. Grouped by stage then category, to catch regressions before promotion; report-only. This job is the \"Non-prod\" section of its rules skill, plus what comes before the two job sections."
+inputs:
+  - name: stages
+    type: string
+    description: "Empty: every non-prod stage"
+    required: false
+  - name: time_window
+    type: string
+    description: "Empty: the rules skill's default"
+    required: false
 depends_on:
   - skill: error-triaging
     reason: "Holds the rules for every step"

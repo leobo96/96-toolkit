@@ -1,6 +1,15 @@
 name: use-case-write-docs
 kind: workflow
 description: "Write documentation for a change, decision, or feature, saved as source of truth."
+inputs:
+  - name: change_description
+    type: string
+    description: "What changed; empty: take it from the request"
+    required: false
+  - name: change_type
+    type: string
+    description: "change, decision or feature"
+    required: false
 depends_on:
   - skill: docs-rules
     reason: "Ensures docs follow governance rules"

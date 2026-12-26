@@ -11,12 +11,16 @@ outputs:
 depends_on:
   - skill: migration-schema-persisting
     reason: "Holds the rules for every step"
+  - skill: releases-releasing
+    reason: "Opens, merges and back-ports each PR"
+  - skill: merge-gating
+    reason: "Verdict before each merge"
 steps:
   - id: spec
     description: "Write the local spec of the stored-shape change; never commit it."
     depends_on: []
   - id: first_pr
-    description: "Plan the first PR (storage and heal), ask, and ship it; wait until it is live in production."
+    description: "Plan the first PR (storage and heal); ask; create the tracker issues; open it; ask again before the merge and back-port; wait until it is live in production."
     depends_on: [spec]
   - id: heal
     description: "Ask before each data write, then heal: one row first, then all, per environment."
