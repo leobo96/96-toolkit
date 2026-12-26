@@ -53,6 +53,7 @@ Repo values (the diff base, the integrations checklist, the audit command) come 
 7. **Open decisions are not silently decided:** retention, deletion and consent policy appear as open items with an owner, never as a choice made in the diff.
 
 ## Output
+- **Head:** every verdict names the commit SHA it reviewed.
 - **PASS:** security signs off; the merge step may proceed.
 - **BLOCK:** lists concrete defects as `path:line | kind | one-line fix`; the author fixes and requests sign-off again.
 - **PASS WITH OPEN ITEMS:** the change is safe to ship; the listed decisions or deployed-stage checks have owners and are tracked.

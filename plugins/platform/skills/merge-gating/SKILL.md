@@ -9,6 +9,14 @@ capabilities:
       type: string
       required: false
       description: PR number or empty to infer from current branch
+    - name: sign_off
+      type: string
+      required: false
+      description: QA sign-off verdict with the head it covers
+    - name: security_verdict
+      type: string
+      required: false
+      description: Security verdict with the head it covers
   outputs:
     - name: report
       type: string
@@ -41,7 +49,7 @@ Output one verdict per PR: `AUTO-MERGE`, `HUMAN-REVIEW` (name the person to ask)
   - state `CLEAN`;
   - no domain owner missing.
 - **Domain owners.** Work in an owned area (the `Domains` key) needs that owner, and a personal preference never overrides it. Anything a hook or the repo places with a human stays with a human, including `Human-only statuses`.
-- **Evidence comes from the PR body**, never from memory. A user-visible diff (emails included) needs the review and the UI check done first, with the screenshots the `UI PR screenshot policy` requires. A journey feature needs its walk result in the body.
+- **Evidence comes from the PR body**, or a gate verdict passed to this run, never from memory. A user-visible diff (emails included) needs the review and the UI check done first, with the screenshots the `UI PR screenshot policy` requires. A journey feature needs its walk result in the body.
 - **Invoking this skill is not consent to merge despite red checks.** Only an explicit "merge despite red checks" in the current turn overrides, and the report keeps the checks line failed.
 - **Report every hit**, not only the first, so the developer sees all blockers at once.
 

@@ -59,6 +59,7 @@ Impersonating this role loads these skills:
 - `canvas-spec-writing` — The slot, prop and responsive rules the builder worked from.
 
 ## Rules
+- **Exercise it with `playwright-cli` through Bash**, on the local file the brief gives. `file:` is blocked, so copy it to a scratch folder, serve that folder on localhost and stop the server by PID. Bash does this and nothing else: no project file is edited and no project command run. No local file, or no `playwright-cli`, means report `blocked`.
 - **A fresh session is independent by default; spawning an extra subagent is not required for reviews.**
 
 - Never score canvas boards or stills — the visual you judge is the exercised prototype in its states.

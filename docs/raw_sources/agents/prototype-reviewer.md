@@ -4,7 +4,7 @@ Prototype-review hand: exercises interactive prototype artifacts and owns the wh
 
 Plugin: `souls`
 Model: inherit
-Tools: Read, Grep, Glob, Write, Artifact, ArtifactData, ArtifactComments, ToolSearch, mcp__claude-in-chrome__*
+Tools: Read, Grep, Glob, Write, Bash, Artifact, ArtifactData, ArtifactComments, ToolSearch, mcp__claude-in-chrome__*
 
 ## Source
 Location: `plugins/souls/agents/prototype-reviewer.md`

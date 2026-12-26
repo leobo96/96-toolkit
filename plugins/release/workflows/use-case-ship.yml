@@ -24,6 +24,10 @@ inputs:
     type: string
     description: "QA sign-off"
     required: false
+  - name: security_verdict
+    type: string
+    description: "Security gate verdict"
+    required: false
 depends_on:
   - skill: use-case-checks-preflight
     reason: "Verifies repository state before shipping"
@@ -60,6 +64,7 @@ steps:
       evidence: "{{ inputs.evidence }}"
       ui_verdict: "{{ inputs.ui_verdict }}"
       sign_off: "{{ inputs.sign_off }}"
+      security_verdict: "{{ inputs.security_verdict }}"
     depends_on:
       - hygiene
   - id: ship-pr

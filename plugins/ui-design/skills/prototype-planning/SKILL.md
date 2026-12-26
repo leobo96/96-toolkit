@@ -60,7 +60,7 @@ The task changes a screen, a flow, a navigation or the way information is organi
 3. **Brief.** Read `DESIGN.md` and the design-system tokens when the repo has them. Write the prototype brief as a canvas spec of the surfaces that carry the decision (`canvas-spec-writing`, `prototype-designing`): which screens, which states, which variants.
 4. **Build.** Dispatch `prototype-builder` with the brief. The prototype is throwaway artifact code, never production code.
 5. **Publish.** Publish through the artifact port (`artifact-publishing` dependency): the adapter for the repo's `Artifacts` value binds it to Claude, OpenDesign or a local file. Update an earlier version of the same prototype instead of creating a duplicate.
-6. **Review.** Dispatch `prototype-reviewer` on the published artifact (a different agent from the builder). Fix every P0 and P1 finding, republish.
+6. **Review.** Dispatch `prototype-reviewer` on the published artifact (a different agent from the builder), passing it the local source file too. Fix every P0 and P1 finding, republish. That one review is enough to go on: the person's pick decides.
 7. **Decide.** Give the person the link and ask which variant to take, or what to change, through the ask-user tool. Their pick is recorded in the design document.
 8. **Plan.** Only now is the plan written: a caller with its own plan step writes it there, otherwise invoke `plan`. The plan names the prototype and the chosen variant as its source of truth for the interface.
 

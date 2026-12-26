@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased: the feature workflow runs cleanly
+
+`use-case-create-feature` writes its spec, no longer reviews a design before one exists, and the merge gate stops on a blocking QA or security verdict. A fix made after a gate repeats the steps it touches, and a draft PR with no CI run no longer blocks the QA sign-off. The security gate runs after QA, a step creates the tracker issue when none was given, the prototype reviewer gets Bash to click through prototypes, and under a 'no subagents' budget each required gate asks before it spawns. A declined or stopped gate blocks the merge, verdicts name the head they cover, and the prototype reviewer serves the file on localhost.
+
 ## Unreleased: every command has its own use case
 
 - Each `/admin:` command now loads a `use-case-<command>` skill; the pending-names list is empty.
