@@ -52,6 +52,8 @@ capabilities:
 
 # Redesign briefing
 
+Asked to do the whole job (not loaded only for its rules): run `../../workflows/use-case-redesign-brief.yml` (from this skill's folder) in `depends_on` order; a step naming this skill means these rules.
+
 The reader is the UI designer and the report is where their work starts. It
 answers **what is wrong today and what the new design must satisfy**, not
 whether to build: that is a product discovery.

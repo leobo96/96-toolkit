@@ -19,8 +19,6 @@ capabilities:
       type: string
       description: Result of the skill execution
   preconditions:
-    - skill: use-case-ci-failure-fixing
-      reason: References use-case-ci-failure-fixing in skill body
     - skill: test-architecture-rules
       reason: References test-architecture-rules in skill body
     - skill: journey-walking

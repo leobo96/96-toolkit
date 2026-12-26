@@ -1,6 +1,6 @@
 name: use-case-refresh-web-page
 kind: workflow
-description: "Refresh or redesign an existing web page without losing content or wiring."
+description: "Refresh or redesign an existing web page without losing content or wiring. This job is the \"Changing a page that exists\" section of its rules skill, plus what comes before the two job sections."
 inputs:
   - name: argument
     type: string

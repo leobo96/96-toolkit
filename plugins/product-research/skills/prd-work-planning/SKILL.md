@@ -11,8 +11,6 @@ capabilities:
   preconditions:
     - skill: issue-tracker-creating
       reason: References issue-tracker-creating in skill body
-    - skill: use-case-run-idea-to-prd
-      reason: References use-case-run-idea-to-prd in skill body
     - skill: tracker
       reason: Requires tracker dependency port
   effects:
@@ -27,6 +25,8 @@ capabilities:
 
 
 # PRD work planning
+
+Asked to do the whole job (not loaded only for its rules): run `../../workflows/use-case-prd-to-tracker-work.yml` (from this skill's folder) in `depends_on` order; a step naming this skill means these rules.
 
 The **PRD page** built by `use-case-run-idea-to-prd` is the source of truth; the tracker mirrors it. This skill owns everything in the tracker and nothing on the page: it **reads** the page and its decisions, never edits them. A product question found here goes back to `use-case-run-idea-to-prd`, not into an issue.
 

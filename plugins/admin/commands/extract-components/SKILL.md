@@ -1,11 +1,11 @@
 ---
 name: extract-components
-description: Use when extracting reusable components or ui-designer tokens from an app codebase, consolidating duplicated UI, or setting up or restructuring a component library or ui-designer system (tokens, variants, a11y, Storybook, packaging, adoption).
+description: "Use when extracting reusable components or ui-designer tokens from an app codebase, consolidating duplicated UI, or setting up or restructuring a component library or ui-designer system (tokens, variants, a11y, Storybook, packaging, adoption). Runs the use-case-extract-components workflow."
 disable-model-invocation: true
 ---
 
-Load the skill `engineering:use-case-extract-components`, passing it the argument given to this command: $ARGUMENTS
+Run the `use-case-extract-components` workflow of the `engineering` plugin with this argument: $ARGUMENTS
 
-Then run the `use-case-extract-components` workflow of the `engineering` plugin, as that skill says. It sits at `../../workflows/use-case-extract-components.yml` from the skill's base directory.
+Read `workflows/use-case-extract-components.yml` in that plugin's folder, taken from the harness's installed-plugin list (`claude plugin list --json`, `installPath`); never pick a version folder by searching. Load the skills its `depends_on` names, then run its steps in `depends_on` order; a rules skill wins over a step that disagrees with it.
 
-If that skill is not available, say that the `engineering` plugin must be installed (`claude plugin install engineering@96-toolkit`) and stop.
+If the plugin is not installed, say that it must be (`claude plugin install engineering@96-toolkit`) and stop.

@@ -28,6 +28,8 @@ capabilities:
 
 # Stored-shape migration
 
+Asked to do the whole job (not loaded only for its rules): run `../../workflows/use-case-migrate-stored-shape.yml` (from this skill's folder) in `depends_on` order; a step naming this skill means these rules.
+
 Drive the migration for `$ARGUMENTS` (the row or DAO being reshaped). Roles and tools come from the repo's vocabulary (the `repo-vocabulary` dependency): `<base>`, `<release>` (the branch production ships from), the `Data store` and the `Identity stores`. An undefined key follows the `repo-vocabulary` dependency.
 
 ## Confirmation gates

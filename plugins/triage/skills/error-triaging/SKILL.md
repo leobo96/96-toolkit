@@ -31,6 +31,13 @@ capabilities:
 
 # Error triaging
 
+Asked to do a whole job (not loaded only for its rules), run its workflow in `depends_on` order (paths from this skill's folder):
+
+- triage sentry nonprod: `../../workflows/use-case-triage-sentry-nonprod.yml`
+- triage sentry prod: `../../workflows/use-case-triage-sentry-prod.yml`
+
+A step naming this skill means these rules.
+
 Two jobs share this skill: **Prod** and **Non-prod**. Follow only the section of the environment asked.
 
 # Prod

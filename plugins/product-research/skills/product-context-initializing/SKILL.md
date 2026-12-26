@@ -7,6 +7,8 @@ argument-hint: <project path>
 
 # Product context initializing
 
+Asked to do the whole job (not loaded only for its rules): run `../../workflows/use-case-init-product.yml` (from this skill's folder) in `depends_on` order; a step naming this skill means these rules.
+
 ## Common init protocol
 
 The canonical protocol lives in `references/init-protocol.md`; the short form:

@@ -1,12 +1,12 @@
 ---
 name: ship
-description: Use when asked to ship or merge and clean up a PR — runs the use-case-ship workflow.
-argument-hint: "[PR number, or empty = infer from current branch]"
+description: "Use when asked to ship or merge and clean up a PR \u2014 runs the use-case-ship workflow. Runs the use-case-ship workflow."
+argument-hint: "[PR number or branch]"
 disable-model-invocation: true
 ---
 
-Load the skill `release:use-case-ship`, passing it the argument given to this command: $ARGUMENTS
+Run the `use-case-ship` workflow of the `release` plugin with this argument: $ARGUMENTS
 
-Then run the `use-case-ship` workflow of the `release` plugin, as that skill says. It sits at `../../workflows/use-case-ship.yml` from the skill's base directory.
+Read `workflows/use-case-ship.yml` in that plugin's folder, taken from the harness's installed-plugin list (`claude plugin list --json`, `installPath`); never pick a version folder by searching. Load the skills its `depends_on` names, then run its steps in `depends_on` order; a rules skill wins over a step that disagrees with it.
 
-If that skill is not available, say that the `release` plugin must be installed (`claude plugin install release@96-toolkit`) and stop.
+If the plugin is not installed, say that it must be (`claude plugin install release@96-toolkit`) and stop.

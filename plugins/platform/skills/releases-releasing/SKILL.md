@@ -1,6 +1,6 @@
 ---
 name: releases-releasing
-description: Use when committing, branching, rebasing, force-pushing, opening or merging a PR, working with git worktrees, or running destructive git commands (promotion, back-port and CI triage have their own skills).
+description: "Use when committing, branching, rebasing, force-pushing, shipping, merging, promoting, back-porting, retargeting or hotfixing a PR, working with git worktrees, or running destructive git commands."
 user-invocable: false
 capabilities:
   inputs:
@@ -9,12 +9,6 @@ capabilities:
       type: string
       description: Result of the skill execution
   preconditions:
-    - skill: use-case-promote
-      reason: References promote in skill body
-    - skill: use-case-ship
-      reason: References ship in skill body
-    - skill: use-case-backport
-      reason: References backport in skill body
     - skill: preflight-checking
       reason: References preflight-checking in skill body
     - skill: repo-vocabulary
@@ -34,13 +28,23 @@ capabilities:
 
 # Git and release workflow
 
+Asked to do a whole job (not loaded only for its rules), run its workflow in `depends_on` order (paths from this skill's folder):
+
+- backport: the `release` plugin's `workflows/use-case-backport.yml`
+- hotfix: the `release` plugin's `workflows/use-case-hotfix.yml`
+- promote: the `release` plugin's `workflows/use-case-promote.yml`
+- retarget branch: the `release` plugin's `workflows/use-case-retarget-branch.yml`
+- ship: the `release` plugin's `workflows/use-case-ship.yml`
+
+A step naming this skill means these rules. Another plugin's folder comes from `claude plugin list --json` (`installPath`).
+
 ## Fallback flow (by roles)
 This flow applies unless the repo's CLAUDE.md specifies its own flow, or the user has a personal preference for the base (saved memory or personal CLAUDE.md), which wins. It is described by three roles, named by the repo's vocabulary (`- **Key:** value` lines):
 - **Base branch:** where feature PRs land (the PR target).
 - **Integration branch (optional):** a long-lived branch that must receive every base-branch merge.
 - **Release branch (optional):** where production ships from.
 
-The concepts and keys the git-flow skills read (`use-case-promote`, `use-case-backport`, the hotfix skill, `use-case-ship`, `preflight-checking`) are defined in the `repo-vocabulary` dependency.
+The concepts and keys the git-flow workflows read (`use-case-promote`, `use-case-backport`, the hotfix skill, `use-case-ship`, `preflight-checking`) are defined in the `repo-vocabulary` dependency.
 
 If `Base branch` has no value, ask the user once via ask-user and suggest saving the answer under that key. Flows that need an Integration or Release branch (promotion PRs, back-port) apply only when the repo's vocabulary sets it, and are skipped otherwise.
 

@@ -698,6 +698,11 @@
       "permanent": true
     },
     {
+      "source": "/skills/use-case-add-content{/}?",
+      "destination": "/en/docs/plugins/delivery/skills/use-case-add-content/",
+      "permanent": true
+    },
+    {
       "source": "/skills/use-case-add-rule{/}?",
       "destination": "/en/docs/plugins/dev-ex/skills/use-case-add-rule/",
       "permanent": true
@@ -723,6 +728,11 @@
       "permanent": true
     },
     {
+      "source": "/skills/use-case-bugfix{/}?",
+      "destination": "/en/docs/plugins/delivery/skills/use-case-bugfix/",
+      "permanent": true
+    },
+    {
       "source": "/skills/use-case-build-component-library{/}?",
       "destination": "/en/docs/plugins/ui-design/skills/use-case-build-component-library/",
       "permanent": true
@@ -730,6 +740,16 @@
     {
       "source": "/skills/use-case-checks-preflight{/}?",
       "destination": "/en/docs/plugins/platform/skills/use-case-checks-preflight/",
+      "permanent": true
+    },
+    {
+      "source": "/skills/use-case-ci-failure-fixing{/}?",
+      "destination": "/en/docs/plugins/qa/skills/use-case-ci-failure-fixing/",
+      "permanent": true
+    },
+    {
+      "source": "/skills/use-case-create-feature{/}?",
+      "destination": "/en/docs/plugins/delivery/skills/use-case-create-feature/",
       "permanent": true
     },
     {
@@ -838,8 +858,18 @@
       "permanent": true
     },
     {
+      "source": "/skills/use-case-pre-launch-sweep{/}?",
+      "destination": "/en/docs/plugins/qa/skills/use-case-pre-launch-sweep/",
+      "permanent": true
+    },
+    {
       "source": "/skills/use-case-product-discovery{/}?",
       "destination": "/en/docs/plugins/product-research/skills/use-case-product-discovery/",
+      "permanent": true
+    },
+    {
+      "source": "/skills/use-case-product-flow-coordination{/}?",
+      "destination": "/en/docs/plugins/product-research/skills/use-case-product-flow-coordination/",
       "permanent": true
     },
     {
@@ -853,8 +883,18 @@
       "permanent": true
     },
     {
+      "source": "/skills/use-case-refactor{/}?",
+      "destination": "/en/docs/plugins/delivery/skills/use-case-refactor/",
+      "permanent": true
+    },
+    {
       "source": "/skills/use-case-refresh-site-ui{/}?",
       "destination": "/en/docs/plugins/visual/skills/use-case-refresh-site-ui/",
+      "permanent": true
+    },
+    {
+      "source": "/skills/use-case-refresh-ui{/}?",
+      "destination": "/en/docs/plugins/delivery/skills/use-case-refresh-ui/",
       "permanent": true
     },
     {
@@ -873,13 +913,43 @@
       "permanent": true
     },
     {
+      "source": "/skills/use-case-review-only{/}?",
+      "destination": "/en/docs/plugins/delivery/skills/use-case-review-only/",
+      "permanent": true
+    },
+    {
       "source": "/skills/use-case-run-design-flow{/}?",
       "destination": "/en/docs/plugins/ui-design/skills/use-case-run-design-flow/",
       "permanent": true
     },
     {
+      "source": "/skills/use-case-run-designer-quality-review{/}?",
+      "destination": "/en/docs/plugins/delivery/skills/use-case-run-designer-quality-review/",
+      "permanent": true
+    },
+    {
+      "source": "/skills/use-case-run-idea-to-prd{/}?",
+      "destination": "/en/docs/plugins/product-research/skills/use-case-run-idea-to-prd/",
+      "permanent": true
+    },
+    {
+      "source": "/skills/use-case-run-prod-error-resolution{/}?",
+      "destination": "/en/docs/plugins/triage/skills/use-case-run-prod-error-resolution/",
+      "permanent": true
+    },
+    {
+      "source": "/skills/use-case-run-umbrella-pr-ship{/}?",
+      "destination": "/en/docs/plugins/delivery/skills/use-case-run-umbrella-pr-ship/",
+      "permanent": true
+    },
+    {
       "source": "/skills/use-case-scaffold-exercises{/}?",
       "destination": "/en/docs/plugins/dev-ex/skills/use-case-scaffold-exercises/",
+      "permanent": true
+    },
+    {
+      "source": "/skills/use-case-security-pre-launch-sweep{/}?",
+      "destination": "/en/docs/plugins/security/skills/use-case-security-pre-launch-sweep/",
       "permanent": true
     },
     {
@@ -915,6 +985,11 @@
     {
       "source": "/skills/use-case-wizard{/}?",
       "destination": "/en/docs/plugins/dev-ex/skills/use-case-wizard/",
+      "permanent": true
+    },
+    {
+      "source": "/skills/use-case-write-docs{/}?",
+      "destination": "/en/docs/plugins/documentation/skills/use-case-write-docs/",
       "permanent": true
     },
     {

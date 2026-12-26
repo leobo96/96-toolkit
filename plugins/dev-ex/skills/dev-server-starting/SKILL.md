@@ -25,6 +25,8 @@ capabilities:
 
 # Dev servers for this worktree
 
+Asked to do the whole job (not loaded only for its rules): run `../../workflows/use-case-dev-servers.yml` (from this skill's folder) in `depends_on` order; a step naming this skill means these rules.
+
 Keys: `Dev servers` (one command per server, with its ready and failure log patterns), `Local env files` (gitignored files a worktree needs, copied from the primary checkout), `Dev server preflight` (extra repo checks, optional), `Install command`. One undefined: the `repo-vocabulary` dependency.
 
 "Start dev servers" means ALL servers in `Dev servers`, run from the worktree the session works in. Absolute paths: see `references/dev-servers-execution.md`. Never echo a secret value; check files by existence, never `cat` them.

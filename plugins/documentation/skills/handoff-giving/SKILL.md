@@ -32,6 +32,8 @@ capabilities:
 
 # Handoff note
 
+Asked to do the whole job (not loaded only for its rules): run `../../workflows/use-case-handoff.yml` (from this skill's folder) in `depends_on` order; a step naming this skill means these rules.
+
 Write a handoff note for a human teammate who will pick up the work from this conversation. They have not seen the session, so the note must stand on its own.
 
 Open the message with one line naming the audience as you understood it ("Written for: <who>"), outside the note itself. Then deliver the note in chat, ready to paste into the team chat or a PR comment. Do not write it to a file.

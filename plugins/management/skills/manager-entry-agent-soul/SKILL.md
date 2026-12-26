@@ -20,16 +20,10 @@ capabilities:
       reason: References vocabulary-port in skill body
     - skill: sentry-monitoring
       reason: References sentry-monitoring in skill body
-    - skill: use-case-add-content
-      reason: References use-case-add-content in skill body
-    - skill: use-case-create-feature
-      reason: References use-case-create-feature in skill body
     - skill: error-monitor-port
       reason: References error-monitor-port in skill body
     - skill: linear-tracker
       reason: References linear-tracker in skill body
-    - skill: use-case-write-docs
-      reason: References use-case-write-docs in skill body
     - skill: support-inbox-port
       reason: References support-inbox-port in skill body
     - skill: artifact-port
@@ -38,14 +32,6 @@ capabilities:
       reason: References artifact-claude-generating in skill body
     - skill: artifact-local-serving
       reason: References artifact-local-serving in skill body
-    - skill: use-case-bugfix
-      reason: References use-case-bugfix in skill body
-    - skill: use-case-refresh-ui
-      reason: References use-case-refresh-ui in skill body
-    - skill: use-case-run-umbrella-pr-ship
-      reason: References use-case-run-umbrella-pr-ship in skill body
-    - skill: use-case-refactor
-      reason: References use-case-refactor in skill body
     - skill: slack-chatting
       reason: References slack-chatting in skill body
     - skill: airtable-tables
@@ -56,8 +42,6 @@ capabilities:
       reason: References tracker-port in skill body
     - skill: library-docs-port
       reason: References library-docs-port in skill body
-    - skill: use-case-run-designer-quality-review
-      reason: References use-case-run-designer-quality-review in skill body
     - skill: analytics-port
       reason: References analytics-port in skill body
     - skill: design-repository-port

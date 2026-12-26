@@ -5,7 +5,6 @@ import glob, os, re, subprocess, sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 SKIP = {".git", "node_modules", ".turbo", ".next", "pilot", "worktrees"}
-MOVED_FROM = {"refresh-site-ui": "product-research"}  # renames-skip
 TEXT_EXT = {".md", ".mdx", ".json", ".jsonc", ".yml", ".yaml", ".sh", ".py", ".ts", ".tsx", ".js", ".mjs", ".cjs", ".txt", ".toml", ".tsv"}
 
 def load():
@@ -34,8 +33,7 @@ def build_patterns(rows):
                  for d in glob.glob(os.path.join(HERE, "..", "plugins", "*", "skills", new))}
         m = {}
         for old, new in refs.items():
-            for plugin in {owner[new], MOVED_FROM.get(old, owner[new])}:
-                m[plugin + ":" + old] = owner[new] + ":" + new
+            m[owner[new] + ":" + old] = owner[new] + ":" + new
         rx = r"(?<![A-Za-z0-9_/-])(?:%s)(?![A-Za-z0-9_-]|:[A-Za-z0-9_$])" % "|".join(re.escape(k) for k in sorted(m, key=len, reverse=True))
         pats.append((re.compile(rx), lambda x, m=m: m[x.group(0)]))
     return pats

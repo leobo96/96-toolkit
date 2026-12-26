@@ -37,6 +37,8 @@ capabilities:
 
 # Inbox triaging
 
+Asked to do the whole job (not loaded only for its rules): run `../../workflows/use-case-triage-inbox.yml` (from this skill's folder) in `depends_on` order; a step naming this skill means these rules.
+
 Dispatcher over four inboxes — CI, error monitoring (Sentry), support inbox (Intercom), Linear inbox (not review requests). Always in that order. Opens an umbrella issue, documents every item, ranks and groups into spec sub-issues, then stops. Never implements: no worktree, no code edit, no branch, no PR.
 
 Values: repo vocabulary keys Error monitoring, Support inbox, Tracker, Tracker key, Base branch, Release branch, Issue language. Commands in `references/triage-inbox-execution.md`.

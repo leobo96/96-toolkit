@@ -1,12 +1,12 @@
 ---
 name: triage-pr-comments
-description: Use when asked to triage the comments on your own PRs and tracker issues. Runs the use-case-triage-pr-comments workflow.
+description: "Use when asked to triage the comments on your own PRs and tracker issues. Runs the use-case-triage-pr-comments workflow."
 argument-hint: "[repo (default: current)] [--since 14d]"
 disable-model-invocation: true
 ---
 
-Load the skill `triage:use-case-triage-pr-comments`, passing it the argument given to this command: $ARGUMENTS
+Run the `use-case-triage-pr-comments` workflow of the `triage` plugin with this argument: $ARGUMENTS
 
-Then run the `use-case-triage-pr-comments` workflow of the `triage` plugin, as that skill says. It sits at `../../workflows/use-case-triage-pr-comments.yml` from the skill's base directory.
+Read `workflows/use-case-triage-pr-comments.yml` in that plugin's folder, taken from the harness's installed-plugin list (`claude plugin list --json`, `installPath`); never pick a version folder by searching. Load the skills its `depends_on` names, then run its steps in `depends_on` order; a rules skill wins over a step that disagrees with it.
 
-If that skill is not available, say that the `triage` plugin must be installed (`claude plugin install triage@96-toolkit`) and stop.
+If the plugin is not installed, say that it must be (`claude plugin install triage@96-toolkit`) and stop.

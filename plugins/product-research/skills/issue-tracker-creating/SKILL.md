@@ -23,6 +23,8 @@ capabilities:
 
 # Create Issue
 
+Asked to do the whole job (not loaded only for its rules): run `../../workflows/use-case-create-tracker-issue.yml` (from this skill's folder) in `depends_on` order; a step naming this skill means these rules.
+
 How to author issues in the repo's tracker. The `Tracker` (its adapter is chosen by the `tracker` dependency), its `Tracker key` (the issue-id prefix) and the `Issue language` come from the repo's vocabulary; when one is unset, ask the user once via ask-user and suggest saving the answer under that key.
 
 ## Prerequisite: the `tracker` dependency

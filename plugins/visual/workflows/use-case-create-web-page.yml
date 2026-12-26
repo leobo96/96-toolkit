@@ -1,6 +1,6 @@
 name: use-case-create-web-page
 kind: workflow
-description: "Build a new web page from brief to independently reviewed result."
+description: "Build a new web page from brief to independently reviewed result. This job is the \"New page\" section of its rules skill, plus what comes before the two job sections."
 inputs:
   - name: argument
     type: string

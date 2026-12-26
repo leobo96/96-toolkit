@@ -48,8 +48,12 @@ const allSkills = index.skills.filter((s) => s.path.includes('/skills/'))
 const isSoul = (s) => /(-agent-soul|-soul|-template)$/.test(s.name)
 const soulSkills = allSkills.filter(isSoul)
 const publicSkills = allSkills.filter((s) => !isSoul(s))
-const publicNames = new Set(publicSkills.map((s) => s.name))
-if (publicNames.size !== publicSkills.length)
+const workflows = readdirSync(join(repo, 'plugins')).flatMap((plugin) => {
+  const dir = join(repo, 'plugins', plugin, 'workflows')
+  return existsSync(dir) ? readdirSync(dir).filter((f) => f.endsWith('.yml')).map((file) => ({ plugin, file })) : []
+})
+const publicNames = new Set([...publicSkills.map((s) => s.name), ...workflows.map((w) => w.file.replace(/\.yml$/, ''))])
+if (publicNames.size !== publicSkills.length + workflows.length)
   throw new Error('public skill names are not unique; flat alias would be ambiguous')
 
 // intent phrases from skills-by-intent (index, not prose: IA §4)
@@ -108,7 +112,37 @@ function skillRecord(s) {
     _bodyHtml: mdToHtml(body, 1, `${s.name}--`),
   }
 }
-const skills = publicSkills.map(skillRecord).sort((a, b) => a.name.localeCompare(b.name))
+// Use cases are workflow files, not skills: each gets the same kind of page.
+const workflowRecord = ({ plugin, file }) => {
+  const name = file.replace(/\.yml$/, '')
+  const path = `plugins/${plugin}/workflows/${file}`
+  const text = read(join(repo, path))
+  const unquote = (v) => (v.startsWith('"') ? JSON.parse(v) : v)
+  const description = unquote(text.match(/^description: (.*)$/m)?.[1] ?? name)
+  const steps = (text.split(/^steps:$/m)[1] ?? '').split(/^(?=  - id: )/m).slice(1).map((block) => {
+    const id = block.match(/- id: ([\w-]+)/)[1]
+    const what = block.match(/^    description: (.*)$/m)?.[1]
+    const uses = block.match(/^    (?:skill|workflow): ([\w-]+)/m)?.[1]
+    return `1. **${id.replace(/[-_]/g, ' ')}**${what ? `: ${unquote(what)}` : ''}${uses ? ` (\`${uses}\`)` : ''}`
+  })
+  return {
+    name,
+    plugin,
+    description: plain(description),
+    invocable: existsSync(join(repo, 'plugins/admin/commands', name.replace('use-case-', ''))) ? 'user' : 'agent',
+    argumentHint: null,
+    inputs: [],
+    outputs: [],
+    source: path,
+    updated: gitDate(repo, path),
+    edit: path,
+    intents: intents.get(name) || [],
+    _bodyHtml: mdToHtml(`## Steps\n\n${steps.join('\n')}\n`, 1, `${name}--`),
+  }
+}
+const skills = [...publicSkills.map(skillRecord), ...workflows.map(workflowRecord)].sort((a, b) =>
+  a.name.localeCompare(b.name),
+)
 for (const s of skills)
   writeFileSync(join(bodiesDir, `skill--${s.plugin}--${s.name}.json`), JSON.stringify({ html: s._bodyHtml }))
 const skillByName = Object.fromEntries(skills.map((s) => [s.name, s]))

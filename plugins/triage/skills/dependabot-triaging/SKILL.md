@@ -31,6 +31,8 @@ capabilities:
 
 # Dependabot triaging
 
+Asked to do the whole job (not loaded only for its rules): run `../../workflows/use-case-triage-dependabot.yml` (from this skill's folder) in `depends_on` order; a step naming this skill means these rules.
+
 see `references/triage-dependabot-execution.md`.
 
 Print one verdict per open Dependabot PR. `$ARGUMENTS` = PR numbers, or empty for all. **Report-only:** never merge, approve, close, rebase, push or post `@dependabot` comments. Each row ends with ONE suggested command, printed and not run.

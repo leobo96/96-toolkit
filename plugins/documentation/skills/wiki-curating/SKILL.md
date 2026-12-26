@@ -6,6 +6,8 @@ user-invocable: false
 
 # Wiki curating
 
+Asked to do the whole job (not loaded only for its rules): run `../../workflows/use-case-curate-wiki.yml` (from this skill's folder) in `depends_on` order; a step naming this skill means these rules.
+
 Curates the wiki from raw sources. The wiki is curated from `docs/raw_sources/` — each raw markdown file is organized into an organized wiki page with plugin navigation sections listing every skill in the relevant plugin(s), linked to their skill folders.
 
 ## How it works

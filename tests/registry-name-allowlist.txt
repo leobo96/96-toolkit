@@ -94,16 +94,12 @@ plugins/triage/skills/inbox-triaging/references/triage-inbox-execution.md|decisi
 plugins/designing-ui/skills/prototype-planning/SKILL.md|plan
 # resume-e2e-audit resumes the qa e2e audit; it names that skill on purpose.
 plugins/dev-ex/skills/resume-e2e-audit/SKILL.md|use-case-e2e-score-to-max
-
 # cross-plugin references from renamed skills (2026-12-21)
 plugins/visual/skills/site-ui-refreshing/SKILL.md|opendesign-artifact
 plugins/qa/skills/test-architecture-rules/SKILL.md|spec-driven-coding
 plugins/qa/skills/test-architecture-rules/references/test-traps.md|spec-driven-coding
 plugins/qa/skills/test-architecture-rules/references/where-tests-run.md|spec-driven-coding
-plugins/release/skills/use-case-backport/SKILL.md|releases-releasing
-plugins/release/skills/use-case-retarget-branch/SKILL.md|releases-releasing
 plugins/session/skills/decisions-consolidating/SKILL.md|plan-braining
-
 # ui-design skills reference visual plugin skills (pre-existing cross-references)
 plugins/ui-design/skills/design-system-rules/SKILL.md|model-designing
 plugins/ui-design/skills/ui-design-rules/SKILL.md|model-designing
@@ -124,3 +120,4 @@ plugins/dev-ex/skills/skills-naming-rules/SKILL.md|admin
 plugins/dev-ex/skills/skills-writing/references/skill-conventions.md|admin
 plugins/documentation/skills/use-case-handoff/SKILL.md|handoff
 plugins/dev-ex/skills/feature-mapping/NOTICE.md|feature-map
+plugins/platform/skills/releases-releasing/SKILL.md|release

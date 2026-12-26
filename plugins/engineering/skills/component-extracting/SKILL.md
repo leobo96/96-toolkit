@@ -23,6 +23,8 @@ capabilities:
 
 # Component extracting
 
+Asked to do the whole job (not loaded only for its rules): run `../../workflows/use-case-extract-components.yml` (from this skill's folder) in `depends_on` order; a step naming this skill means these rules.
+
 Sources and standards (Metz/AHA, Atomic Design, DTCG, WAI-ARIA APG, WCAG 2.2, Changesets): [references/standards.md](references/standards.md).
 
 **Core rule:** extract on the 3rd same-intent use (promoting a component to the shared library is a separate step, once a second unrelated domain needs it: `react-component-rules`); a wrong abstraction costs more than duplication. Extend the repo's existing library and conventions; never impose a new system.

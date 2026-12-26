@@ -55,6 +55,8 @@ capabilities:
 
 # Product discovering
 
+Asked to do the whole job (not loaded only for its rules): run `../../workflows/use-case-product-discovery.yml` (from this skill's folder) in `depends_on` order; a step naming this skill means these rules.
+
 Discovery answers one question: **what is worth building, and what must be
 true for it to work?** The team does the discovery; the product owner takes
 the decision and is not a research subject. It never designs screens and

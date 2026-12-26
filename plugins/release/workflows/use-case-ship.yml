@@ -1,6 +1,6 @@
 name: use-case-ship
 kind: workflow
-description: "Ship a feature PR end to end: run local gates, squash-merge, clean up, back-port, and document in the tracker."
+description: "Ship a feature PR end to end: run local gates, squash-merge, clean up, back-port, and document in the tracker. Ask the person through ask-user before any step that merges, pushes to a shared branch or deletes."
 inputs:
   - name: pr_number
     type: string

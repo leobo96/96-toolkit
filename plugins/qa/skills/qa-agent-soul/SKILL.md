@@ -10,12 +10,8 @@ capabilities:
       type: string
       description: Result of the skill execution
   preconditions:
-    - skill: use-case-pre-launch-sweep
-      reason: References use-case-pre-launch-sweep in skill body
     - skill: sign-off-giving
       reason: References sign-off in skill body
-    - skill: use-case-ci-failure-fixing
-      reason: References use-case-ci-failure-fixing in skill body
     - skill: test-suite-auditing
       reason: References test-suite-auditing in skill body
     - skill: test-architecture-rules
@@ -54,6 +50,8 @@ Impersonating this role loads these skills:
 - `ui-done-rules` — Renders and tries a user-visible change before it is called done.
 - `use-case-pre-launch-sweep` — Whole-app launch-readiness pass (accessibility, performance, mobile, forms, states, motion, theming, content) before a launch.
 - `use-case-ci-failure-fixing` — Failing CI on a PR or branch.
+
+`use-case-*` names are workflows, not skills: read `workflows/<name>.yml` in the owning plugin's folder (`claude plugin list --json`, `installPath`) and run its steps.
 
 ## Rules
 - **A fresh session is independent by default; spawning an extra subagent is not required for reviews.**

@@ -1,11 +1,11 @@
 ---
 name: resume-e2e-audit
-description: Use when asked to resume an e2e spec audit. Runs the use-case-resume-e2e-audit workflow.
+description: "Use when asked to resume an e2e spec audit. Runs the use-case-resume-e2e-audit workflow."
 disable-model-invocation: true
 ---
 
-Load the skill `qa:use-case-resume-e2e-audit`, passing it the argument given to this command: $ARGUMENTS
+Run the `use-case-resume-e2e-audit` workflow of the `qa` plugin with this argument: $ARGUMENTS
 
-Then run the `use-case-resume-e2e-audit` workflow of the `qa` plugin, as that skill says. It sits at `../../workflows/use-case-resume-e2e-audit.yml` from the skill's base directory.
+Read `workflows/use-case-resume-e2e-audit.yml` in that plugin's folder, taken from the harness's installed-plugin list (`claude plugin list --json`, `installPath`); never pick a version folder by searching. Load the skills its `depends_on` names, then run its steps in `depends_on` order; a rules skill wins over a step that disagrees with it.
 
-If that skill is not available, say that the `qa` plugin must be installed (`claude plugin install qa@96-toolkit`) and stop.
+If the plugin is not installed, say that it must be (`claude plugin install qa@96-toolkit`) and stop.

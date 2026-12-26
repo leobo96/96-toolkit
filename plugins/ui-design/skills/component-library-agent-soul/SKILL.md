@@ -40,6 +40,8 @@ capabilities:
 
 # Component-library hand (component-library)
 
+Asked to do the whole job (not loaded only for its rules): run `../../workflows/use-case-build-component-library.yml` (from this skill's folder) in `depends_on` order; a step naming this skill means these rules.
+
 **References first.** Do not design until the gate of the `design-repository` dependency has passed: references from Mobbin and from Refero, searched and recorded.
 
 ## Capabilities

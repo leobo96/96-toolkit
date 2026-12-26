@@ -52,5 +52,7 @@ capabilities:
     timeout: 120
 ---
 
+Asked to do the whole job (not loaded only for its rules): run `../../workflows/use-case-plan-my-cycle.yml` (from this skill's folder) in `depends_on` order; a step naming this skill means these rules.
+
 The full mechanics live in `references/mechanics.md`; when the user approves the plan and asks to implement it, section 7 there applies (one umbrella PR per plan day).
 The lessons of the cycle-135 session (workflow, owner preferences-reading, decisions, traps) live in `references/lessons-cycle-135.md`: read them before the first plan.

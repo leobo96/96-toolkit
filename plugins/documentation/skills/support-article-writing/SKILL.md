@@ -27,6 +27,8 @@ capabilities:
 
 # Support article writing
 
+Asked to do the whole job (not loaded only for its rules): run `../../workflows/use-case-write-support-articles.yml` (from this skill's folder) in `depends_on` order; a step naming this skill means these rules.
+
 Keys come from the repo's vocabulary (the `repo-vocabulary` dependency): `Support inbox` (the tool), `Product knowledge` (the repo's reference for how its product works, read before writing about it), `Support knowledge ids` (collections, teams, author), `Issue language`. Tool calls and traps are in the `support-inbox` dependency's adapter. The published articles are the AI agent's only retrieval source, so article quality is deflection quality.
 
 ## Core principles (non-negotiable)

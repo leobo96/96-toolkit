@@ -1,6 +1,6 @@
 name: use-case-hotfix
 kind: workflow
-description: "Apply a hotfix straight to the base branch via a draft PR, then back-port it."
+description: "Apply a hotfix straight to the base branch via a draft PR, then back-port it. Ask the person through ask-user before any step that merges, pushes to a shared branch or deletes."
 inputs:
   - name: base_branch
     type: string

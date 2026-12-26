@@ -25,6 +25,8 @@ capabilities:
 
 # Wizard
 
+Asked to do the whole job (not loaded only for its rules): run `../../workflows/use-case-wizard.yml` (from this skill's folder) in `depends_on` order; a step naming this skill means these rules.
+
 Generate an interactive bash wizard that walks a human through steps only they can perform: provisioning infrastructure, setting up credentials or CI secrets, walking an unfamiliar third-party dashboard, or running a one-off migration or cutover. Don't invoke this for steps the agent can perform itself.
 
 A wizard opens each URL, says exactly what to click and copy, captures the values, writes them where they belong (`.env`, GitHub secrets), confirms at every stage, and shows how many stages are left.

@@ -6,24 +6,12 @@ Agents (preloaded skills per agent are in each plugin's `agents/` folder): `mana
 
 | Skill | Plugin | Layer | Role |
 |---|---|---|---|
-| `use-case-migrate-stored-shape` | platform | application | platform |
-| `use-case-link-satellite-app` | platform | application | platform |
-| `use-case-plan-from-prototype` | ui-design | application | ui-design |
-| `use-case-run-design-flow` | ui-design | application | ui-design |
-| `use-case-build-component-library` | ui-design | application | ui-design |
 | `wizard-script-writing` | dev-ex | domain | dev-ex |
 | `exercise-scaffolding` | dev-ex | domain | dev-ex |
 | `repo-decluttering` | dev-ex | domain | dev-ex |
 | `dev-server-starting` | dev-ex | domain | dev-ex |
 | `feature-mapping` | dev-ex | domain | dev-ex |
 | `monorepo-health-checking` | dev-ex | domain | dev-ex |
-| `use-case-wizard` | dev-ex | application | dev-ex |
-| `use-case-scaffold-exercises` | dev-ex | application | dev-ex |
-| `use-case-declutter-cleanup` | dev-ex | application | dev-ex |
-| `use-case-dev-servers` | dev-ex | application | dev-ex |
-| `use-case-feature-map` | dev-ex | application | dev-ex |
-| `use-case-monorepo-health-check` | dev-ex | application | dev-ex |
-| `use-case-resume-e2e-audit` | qa | application | qa |
 | `wiki-curating` | documentation | domain | librarian |
 | `support-article-writing` | documentation | domain | Product Ops |
 | `component-extracting` | engineering | domain | eng |
@@ -40,12 +28,8 @@ Agents (preloaded skills per agent are in each plugin's `agents/` folder): `mana
 | `error-triaging` | triage | domain | platform |
 | `web-page-building` | visual | domain | visual |
 | `site-ui-refreshing` | visual | domain | visual |
-| `use-case-idea-to-prd` | product-research | domain | ux-researcher |
 | `init-product-context` | product-research | domain | ux-researcher |
-| `use-case-prd-to-tracker-work` | product-research | application | ux-researcher |
-| `use-case-product-discovery` | product-research | application | ux-researcher |
 | `feature-evidence-gathering` | product-research | domain | ux-researcher |
-| `use-case-redesign-brief` | product-research | application | ux-researcher |
 | `current-ux-auditing` | ui-design | domain | ui-designer |
 | `issue-tracker-creating` | product-research | domain | ux-researcher |
 | `prd-reviewing` | product-research | domain | ux-researcher |
@@ -54,7 +38,6 @@ Agents (preloaded skills per agent are in each plugin's `agents/` folder): `mana
 | `cycle-planning` | product-research | domain | ux-researcher |
 | `decisions-consolidating` | session | domain | session |
 | `plg-generating` | product-research | domain | ux-researcher |
-| `use-case-refresh-site-ui` | visual | domain | ux-researcher |
 | `canvas-spec-writing` | ui-design | domain | ui-designer |
 | `ui-motion-rules` | ui-design | domain | ui-designer |
 | `prototype-designing` | ui-design | domain | ui-designer |
@@ -63,8 +46,6 @@ Agents (preloaded skills per agent are in each plugin's `agents/` folder): `mana
 | `color-rules` | visual | domain | library (visual foundations) |
 | `typography-rules` | visual | domain | library (visual foundations) |
 | `web-design-rules` | visual | domain | library (web design) |
-| `use-case-create-web-page` | visual | domain | library (web design) |
-| `use-case-refresh-web-page` | visual | domain | library (web design) |
 | `slide-design-rules` | visual | domain | library (slide design) |
 | `visual-critiquing` | visual | domain | library (visual review) |
 | `journey-flow-designing` | ui-design | domain | ui-designer |
@@ -94,17 +75,14 @@ Agents (preloaded skills per agent are in each plugin's `agents/` folder): `mana
 | `scaffold-exercises` | dev-ex | domain | DevEx |
 | `questionnaire-sending` | dev-ex | domain | DevEx |
 | `wizard` | dev-ex | domain | DevEx |
-| `use-case-extract-components` | engineering | domain | eng |
 | `satellite-app-linking` | platform | domain | eng |
 | `ci-failure-fixing` | qa | domain | eng |
-| `use-case-checks-preflight` | platform | domain | eng |
 | `pr-hygiene-gating` | platform | domain | eng |
 | `convention-auditing` | engineering | domain | eng-reviewer |
 | `load-speed-reviewing` | engineering | domain | eng-reviewer |
 | `verification-bug-fixing` | qa | domain | QA |
 | `test-architecture-rules` | qa | domain | QA |
 | `test-suite-auditing` | qa | domain | QA |
-| `use-case-e2e-score-to-max` | qa | domain | QA |
 | `sign-off-giving` | qa | domain | QA |
 | `sweep-pre-launch` | qa | domain | QA |
 | `ui-done-rules` | qa | domain | QA |
@@ -118,26 +96,8 @@ Agents (preloaded skills per agent are in each plugin's `agents/` folder): `mana
 || `code-simplifying` | dev-ex | domain | DevEx ||
 || `constraint-driven-developing` | dev-ex | domain | DevEx ||
 || `source-driven-developing` | dev-ex | domain | DevEx ||
-| `use-case-triage-sentry-nonprod` | triage | application | Product Ops |
-| `use-case-triage-sentry-prod` | triage | application | Product Ops |
-| `use-case-prod-error-resolution` | triage | application | Product Ops |
-| `use-case-triage-dependabot` | triage | application | Product Ops |
-| `use-case-triage-inbox` | triage | application | Product Ops |
-| `use-case-plan-my-cycle` | product-research | application | Product Ops |
-| `use-case-triage-pr-comments` | triage | application | Product Ops |
-| `use-case-write-support-articles` | documentation | application | Product Ops |
-| `use-case-ship` | release | domain | platform |
 | `preferences-reading` | session | infra | Personal |
-| `use-case-auq` | session | application | Use cases |
-| `use-case-audit-prompts` | dev-ex | application | Use cases |
-| `use-case-create-tracker-issue` | product-research | application | Use cases |
-| `use-case-find-enforcement-opportunities` | dev-ex | application | Use cases |
-| `use-case-write-plan` | product-research | application | Use cases |
-| `use-case-add-skills` | dev-ex | application | Use cases |
 | `skills-naming-rules` | dev-ex | domain | Skills |
-| `use-case-create-slides-artifact` | documentation | domain | Communication |
-| `use-case-decision-artifact` | documentation | domain | Communication |
-| `use-case-handoff` | documentation | domain | Communication |
 | `handoff-giving` | documentation | domain | Communication |
 | `team-message-writing` | documentation | domain | Communication |
 | `slide-artifact-creating` | documentation | domain | Communication |
@@ -165,16 +125,6 @@ Agents (preloaded skills per agent are in each plugin's `agents/` folder): `mana
 || `merge-gating` | platform | domain | platform ||
 || `analytics-port` | integrations | domain | Registry ||
 | `vocabulary-port` | integrations | domain | Registry |
-| `use-case-refresh-ui` | delivery | application | Tech Lead / EM |
-| `use-case-bugfix` | delivery | application | Tech Lead / EM |
-| `use-case-create-feature` | delivery | application | Tech Lead / EM |
-| `use-case-refactor` | delivery | application | Tech Lead / EM |
-| `use-case-write-docs` | documentation | application | Tech Lead / EM |
-| `use-case-add-content` | delivery | application | Tech Lead / EM |
-| `use-case-docs-consistency-audit` | documentation | application | Tech Lead / EM |
-| `use-case-umbrella-pr-ship` | delivery | application | Tech Lead / EM |
-| `use-case-designer-quality-review` | delivery | application | Tech Lead / EM |
-| `use-case-review-only` | delivery | application | Tech Lead / EM |
 | `issue-assigning` | management | domain | Tech Lead / EM |
 | `docs-rules` | documentation | domain | Librarian (docs governance) |
 | `copy-building` | copywriting | domain | Personal copy |
@@ -206,7 +156,6 @@ Agents (preloaded skills per agent are in each plugin's `agents/` folder): `mana
 | `ui-copy-rules` | ui-design | domain | Designer |
 | `ui-critiquing` | ui-design | domain | Designer |
 | `visual-designing` | visual | domain | visual-designer-builder / visual-designer-reviewer |
-| `use-case-init-design` | visual | domain | visual-designer-builder / visual-designer-reviewer |
 | `diagram-designing` | visual | domain | visual-designer-builder |
 | `model-designing` | visual | domain | library (DESIGN.md model and compliance gate) |
 | `eng-agent-soul` | engineering | infra | eng |
@@ -234,32 +183,11 @@ All use-case skills are named `use-case-*` and live in `plugins/application/skil
 
 | Skill | What it does | Workflow |
 |---|---|---|
-| `use-case-add-content` | Add a page/post/note to the site | `workflows/add-content.yml` |
-| `use-case-bugfix` | Reproduce, root-cause, fix, verify a bug | `workflows/bugfix.yml` |
-| `use-case-create-feature` | Spec, design, implement, review, ship a feature | `workflows/create-feature.yml` |
-| `use-case-triage-sentry-prod` | Triage unresolved PROD errors | `workflows/prod-error-triage.yml` |
-| `use-case-triage-sentry-nonprod` | Triage unresolved NON-PROD errors | `workflows/nonprod-error-triage.yml` |
-| `use-case-prod-error-resolution` | Fix triaged errors (umbrella PR) | — |
-| `use-case-triage-inbox` | Triage CI, errors, support, Linear inboxes | `workflows/triage-inbox.yml` |
-| `use-case-plan-my-cycle` | List my Todo and In Progress issues of the current cycle across teams, propose a plan, stop for approval | — |
-| `use-case-triage-pr-comments` | Triage comments on PRs and tracker issues | `workflows/triage-pr-comments.yml` |
-| `use-case-triage-dependabot` | Triage open Dependabot PRs | `workflows/triage-dependabot.yml` |
-| `use-case-write-support-articles` | Write support-center articles from inbox themes | `workflows/write-support-articles.yml` |
-| `use-case-write-docs` | Write documentation for a change or feature | `workflows/write-docs.yml` |
-| `use-case-refactor` | Restructure code without adding capability | `workflows/refactor.yml` |
-| `use-case-refresh-ui` | UI refresh / visual polish of a surface | `workflows/refresh-ui.yml` |
-| `use-case-review-only` | Review an existing artifact without a designing workflow | `workflows/review-only.yml` |
-| `use-case-designer-quality-review` | Review design quality before implementation | — |
 
 ## Workflow skills (no separate skill, invoked via workflow)
 
 | Skill | Plugin | Layer | Role |
 |---|---|---|---|
-| `use-case-idea-to-prd` | product-research | application | ux-researcher |
-| `use-case-prd-to-tracker-work` | product-research | application | ux-researcher |
-| `use-case-product-discovery` | product-research | application | ux-researcher |
-| `use-case-redesign-brief` | product-research | application | ux-researcher |
-| `use-case-product-flow-coordination` | product-research | application | Product flow coordination |
 
 Every command is verb-first, lives in the `admin` plugin and runs the workflow of the same name in the owning plugin.
 
@@ -278,6 +206,8 @@ Every command is verb-first, lives in the `admin` plugin and runs the workflow o
 | `/admin:promote` | `use-case-promote` |
 | `/admin:retarget-branch` | `use-case-retarget-branch` |
 | `/admin:ship` | `use-case-ship` |
+| `/admin:create-slides-artifact` | `use-case-create-slides-artifact` |
+| `/admin:refresh-site-ui` | `use-case-refresh-site-ui` |
 | `/admin:auq` | `use-case-auq` |
 | `/admin:triage-dependabot` | `use-case-triage-dependabot` |
 | `/admin:triage-inbox` | `use-case-triage-inbox` |

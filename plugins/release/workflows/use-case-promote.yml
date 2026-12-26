@@ -1,6 +1,6 @@
 name: use-case-promote
 kind: workflow
-description: "Promote a change by opening/updating a draft PR between long-lived branches (e.g., integration to release)."
+description: "Promote a change by opening/updating a draft PR between long-lived branches (e.g., integration to release). Ask the person through ask-user before any step that merges, pushes to a shared branch or deletes."
 inputs:
   - name: source_branch
     type: string

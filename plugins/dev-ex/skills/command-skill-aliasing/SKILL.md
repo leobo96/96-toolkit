@@ -68,12 +68,12 @@ argument-hint: <hint>
 disable-model-invocation: true
 ---
 
-Load the skill `<plugin>:use-case-<command>`, passing it the argument given to this command: $ARGUMENTS
-Then run the `use-case-<command>` workflow of the `<plugin>` plugin, as that skill says.
-If that skill is not available, say that the `<plugin>` plugin must be installed and stop.
+Run the `use-case-<command>` workflow of the `<plugin>` plugin with this argument: $ARGUMENTS
+Read `workflows/use-case-<command>.yml` in that plugin's folder, taken from `claude plugin list --json` (`installPath`).
+If the plugin is not installed, say that it must be and stop.
 ```
 
-In the owning plugin add the skill `use-case-<command>` and `workflows/use-case-<command>.yml`, and point that skill's body at `../../workflows/use-case-<command>.yml`. `tests/run.sh` checks all of it.
+In the owning plugin add `workflows/use-case-<command>.yml`, naming its rules skill under `depends_on`, and link the workflow from that rules skill. No `use-case-` skill is created. `tests/run.sh` checks all of it.
 
 ### 4. Update `plugin-reorganization-plan.md`
 

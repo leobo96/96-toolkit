@@ -6,6 +6,13 @@ user-invocable: false
 
 # E2E score raising
 
+Asked to do a whole job (not loaded only for its rules), run its workflow in `depends_on` order (paths from this skill's folder):
+
+- e2e score to max: `../../workflows/use-case-e2e-score-to-max.yml`
+- resume e2e audit: `../../workflows/use-case-resume-e2e-audit.yml`
+
+A step naming this skill means these rules.
+
 Process for taking a big Playwright corpus from "many rows below 10" to the cap, in the least wall-clock time. Learned on Plannix `apps/web` (about 5,000 tests, 900 spec files): 808 rows below 10 at the full rescore, about 330 fixed in one parallel round. Repo values (ports, config, contexts) come from the repo's CLAUDE.md and `working-with-plannix`; the rubric and decided rules live in the `test-architecture-rules` skill (its layers-and-e2e reference, section "Mistakes that lower a spec's score"). Read that section before scoring or fixing.
 
 ## Agent budget: implement myself is the standard

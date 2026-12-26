@@ -37,6 +37,8 @@ capabilities:
 
 # Feature map
 
+Asked to do the whole job (not loaded only for its rules): run `../../workflows/use-case-feature-map.yml` (from this skill's folder) in `depends_on` order; a step naming this skill means these rules.
+
 One file maps each user-facing feature to its routes, backend modules, data, events, specs, owner and domain terms. Planning and coding start from its entries instead of searching the whole repo. The file is at the path the `Feature map` key names (fallback `FEATURE_MAP.md`). Owners come from the `Domains` key.
 
 ## Rules

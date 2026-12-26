@@ -1,12 +1,12 @@
 ---
 name: create-web-page
-description: Use when building a new landing, marketing, pricing, docs, blog or portfolio page from a brief, including one with immersive scroll. Not for changing a page that exists, app screens or decks.
-argument-hint: "<the page to build, its audience and action>"
+description: "Use when building a new landing, marketing, pricing, docs, blog or portfolio page from a brief, including one with immersive scroll. Not for changing a page that exists, app screens or decks. Runs the use-case-create-web-page workflow."
+argument-hint: <the page to build, its audience and action>
 disable-model-invocation: true
 ---
 
-Load the skill `visual:use-case-create-web-page`, passing it the argument given to this command: $ARGUMENTS
+Run the `use-case-create-web-page` workflow of the `visual` plugin with this argument: $ARGUMENTS
 
-Then run the `use-case-create-web-page` workflow of the `visual` plugin, as that skill says. It sits at `../../workflows/use-case-create-web-page.yml` from the skill's base directory.
+Read `workflows/use-case-create-web-page.yml` in that plugin's folder, taken from the harness's installed-plugin list (`claude plugin list --json`, `installPath`); never pick a version folder by searching. Load the skills its `depends_on` names, then run its steps in `depends_on` order; a rules skill wins over a step that disagrees with it.
 
-If that skill is not available, say that the `visual` plugin must be installed (`claude plugin install visual@96-toolkit`) and stop.
+If the plugin is not installed, say that it must be (`claude plugin install visual@96-toolkit`) and stop.

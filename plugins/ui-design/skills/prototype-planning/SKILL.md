@@ -45,6 +45,8 @@ capabilities:
 
 # Prototype before plan
 
+Asked to do the whole job (not loaded only for its rules): run `../../workflows/use-case-plan-from-prototype.yml` (from this skill's folder) in `depends_on` order; a step naming this skill means these rules.
+
 **References first.** Do not design until the gate of the `design-repository` dependency has passed: references from Mobbin and from Refero, searched and recorded.
 
 For work whose result is something people look at and move around in, the plan is written from a prototype the person has reacted to, not from a design document alone. A document describes a structure; a prototype lets the person feel whether it works. This skill is the gate between the approved design and the implementation plan.

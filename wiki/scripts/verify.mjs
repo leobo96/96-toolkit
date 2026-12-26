@@ -25,10 +25,15 @@ const marketplace = JSON.parse(
 )
 const skillRows = index.skills.filter((s) => s.path.includes('/skills/'))
 const souls = skillRows.filter((s) => /(-agent-soul|-soul|-template)$/.test(s.name)).length
-const publicSkills = skillRows.length - souls
+// use-case workflows have skill-style pages too
+const workflowCount = marketplace.plugins.reduce((n, p) => {
+  const dir = join(wiki, '../plugins', p.name, 'workflows')
+  return n + (existsSync(dir) ? readdirSync(dir).filter((f) => f.endsWith('.yml')).length : 0)
+}, 0)
+const publicSkills = skillRows.length - souls + workflowCount
 console.log(
   `registry: ${marketplace.plugins.length} plugins, ${skillRows.length} index skills ` +
-    `- ${souls} souls = ${publicSkills} public, ${index.agents.length} agents`,
+    `- ${souls} souls + ${workflowCount} workflows = ${publicSkills} public, ${index.agents.length} agents`,
 )
 
 

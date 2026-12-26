@@ -7,6 +7,8 @@ argument-hint: <project path>
 
 # Design system initializing
 
+Asked to do the whole job (not loaded only for its rules): run `../../workflows/use-case-init-design.yml` (from this skill's folder) in `depends_on` order; a step naming this skill means these rules.
+
 DESIGN.md is the visual-identity layer of the three-layer model: **context**
 (the `product-context` dependency writes PRODUCT.md: who, why, proof) →
 **visual identity** (this skill: tokens and visual rules) → **surface

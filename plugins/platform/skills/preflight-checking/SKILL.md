@@ -32,6 +32,8 @@ capabilities:
 
 # Preflight checking
 
+Asked to do the whole job (not loaded only for its rules): run `../../workflows/use-case-checks-preflight.yml` (from this skill's folder) in `depends_on` order; a step naming this skill means these rules.
+
 Report-only: change nothing. Input: a ticket key, a keyword, or nothing (use the current branch name). Use absolute paths. `<base>` is the repo's `Base branch` (the `repo-vocabulary` dependency).
 
 ## Checks

@@ -27,6 +27,8 @@ capabilities:
 
 # Declutter
 
+Asked to do the whole job (not loaded only for its rules): run `../../workflows/use-case-declutter-cleanup.yml` (from this skill's folder) in `depends_on` order; a step naming this skill means these rules.
+
 ## 0. Scope first
 
 The request rarely names a target ("go wild" still doesn't). Before any investigation, ask via ask-user (multiSelect) which areas, each with a time/cost estimate. Skip the rest.

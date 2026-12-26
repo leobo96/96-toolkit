@@ -24,8 +24,6 @@ capabilities:
       reason: References prd-work-planning in skill body
     - skill: prd-reviewing
       reason: References reviewing in skill body
-    - skill: use-case-run-idea-to-prd
-      reason: References use-case-run-idea-to-prd in skill body
     - skill: practices-emailing
       reason: References practices-emailing in skill body
   effects:
@@ -48,12 +46,15 @@ Decides PRDs from ideas: scope, priorities and trade-offs (idea → decided PRD 
 Impersonating this role loads these skills:
 
 - `use-case-run-idea-to-prd` — turn a product or marketing idea into a decided PRD page.
+- `use-case-product-flow-coordination` — run a product flow from spec through design review to ship.
 - `prd-work-planning` — turn a decided PRD into tracker milestones and issues.
 - `issue-tracker-creating` — author one tracker issue (engineer view, then agent context).
 - `practices-emailing` — decide product email strategy: transactional catalog, lifecycle and compliance.
 - `plg-generating` — plan or review product-led growth for a feature.
 - `product-context-initializing` — initialise a project's PRODUCT.md context layer.
 - `prd-reviewing` — review a PRD (checks, P0 to P3).
+
+`use-case-*` names are workflows, not skills: read `workflows/<name>.yml` in the owning plugin's folder (`claude plugin list --json`, `installPath`) and run its steps.
 
 ## Rules
 

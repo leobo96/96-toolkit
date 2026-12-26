@@ -1041,49 +1041,49 @@
   "skills": [
     {
       "name": "add-rule",
-      "description": "Use when adding one rule bullet to a skill, or turning PR review comments into rules — alias for the add-one-rule mode of the `skills-organization-adding` skill; see that skill for full rules, steps and output.",
+      "description": "Use when asked to add one rule bullet to a skill, or to turn PR review comments into rules. Runs the use-case-add-rule workflow.",
       "plugin": "admin",
       "kind": "command",
       "path": "plugins/admin/commands/add-rule/SKILL.md"
     },
     {
       "name": "audit-prompts",
-      "description": "Use when auditing session logs for prompts the user always answers the same way, or making the orchestrator ask less: finds options accepted every time, manual approvals, one-word replies and hook denials, delivers an HTML report with the findings and proposed edits. Applies nothing.",
+      "description": "Use when asked to audit session logs for prompt patterns that waste tokens. Runs the use-case-audit-prompts workflow.",
       "plugin": "admin",
       "kind": "command",
       "path": "plugins/admin/commands/audit-prompts/SKILL.md"
     },
     {
       "name": "auq",
-      "description": "Use when a pending decision or next step must be put to the user as a question instead of prose, before any write.",
+      "description": "Use when a pending decision or next step must be put to the user as a question instead of prose, before any write. Runs the use-case-auq workflow.",
       "plugin": "admin",
       "kind": "command",
       "path": "plugins/admin/commands/auq/SKILL.md"
     },
     {
       "name": "backport",
-      "description": "Use when the base branch must be merged back into the integration branch — runs the use-case-backport workflow.",
+      "description": "Use when the base branch must be merged back into the integration branch \\u2014 runs the use-case-backport workflow. Runs the use-case-backport workflow.",
       "plugin": "admin",
       "kind": "command",
       "path": "plugins/admin/commands/backport/SKILL.md"
     },
     {
       "name": "create-slides-artifact",
-      "description": "Use when a slide deck artifact is wanted — runs the use-case-create-slides-artifact workflow.",
+      "description": "Use when a slide deck artifact is wanted \\u2014 runs the use-case-create-slides-artifact workflow. Runs the use-case-create-slides-artifact workflow.",
       "plugin": "admin",
       "kind": "command",
       "path": "plugins/admin/commands/create-slides-artifact/SKILL.md"
     },
     {
       "name": "create-tracker-issue",
-      "description": "Use when authoring a tracker issue in two parts (engineer view, then agent context); tracker, key and language come from the parent issue or the repo's vocabulary, with the tracker's tools reached through the `tracker` dependency.",
+      "description": "Use when authoring a tracker issue in two parts (engineer view, then agent context); tracker, key and language come from the parent issue or the repo's vocabulary, with the tracker's tools reached through the `tracker` dependency. Runs the use-case-create-tracker-issue workflow.",
       "plugin": "admin",
       "kind": "command",
       "path": "plugins/admin/commands/create-tracker-issue/SKILL.md"
     },
     {
       "name": "create-web-page",
-      "description": "Use when building a new landing, marketing, pricing, docs, blog or portfolio page from a brief, including one with immersive scroll. Not for changing a page that exists, app screens or decks.",
+      "description": "Use when building a new landing, marketing, pricing, docs, blog or portfolio page from a brief, including one with immersive scroll. Not for changing a page that exists, app screens or decks. Runs the use-case-create-web-page workflow.",
       "plugin": "admin",
       "kind": "command",
       "path": "plugins/admin/commands/create-web-page/SKILL.md"
@@ -1097,7 +1097,7 @@
     },
     {
       "name": "decision-artifact",
-      "description": "Use when decisions are to be collected on an artifact page — runs the use-case-decision-artifact workflow.",
+      "description": "Use when decisions are to be collected on an artifact page \\u2014 runs the use-case-decision-artifact workflow. Runs the use-case-decision-artifact workflow.",
       "plugin": "admin",
       "kind": "command",
       "path": "plugins/admin/commands/decision-artifact/SKILL.md"
@@ -1118,7 +1118,7 @@
     },
     {
       "name": "extract-components",
-      "description": "Use when extracting reusable components or ui-designer tokens from an app codebase, consolidating duplicated UI, or setting up or restructuring a component library or ui-designer system (tokens, variants, a11y, Storybook, packaging, adoption).",
+      "description": "Use when extracting reusable components or ui-designer tokens from an app codebase, consolidating duplicated UI, or setting up or restructuring a component library or ui-designer system (tokens, variants, a11y, Storybook, packaging, adoption). Runs the use-case-extract-components workflow.",
       "plugin": "admin",
       "kind": "command",
       "path": "plugins/admin/commands/extract-components/SKILL.md"
@@ -1132,21 +1132,21 @@
     },
     {
       "name": "find-enforcement-opportunities",
-      "description": "Use when looking for skill rules that a Grit lint rule or a post-edit hook could enforce, measuring existing hits and proposing the cheapest enforcement; report only, writes nothing.",
+      "description": "Use when looking for skill rules that a Grit lint rule or a post-edit hook could enforce, measuring existing hits and proposing the cheapest enforcement; report only, writes nothing. Runs the use-case-find-enforcement-opportunities workflow.",
       "plugin": "admin",
       "kind": "command",
       "path": "plugins/admin/commands/find-enforcement-opportunities/SKILL.md"
     },
     {
       "name": "handoff",
-      "description": "Use when work is handed to a teammate — runs the use-case-handoff workflow.",
+      "description": "Use when work is handed to a teammate \\u2014 runs the use-case-handoff workflow. Runs the use-case-handoff workflow.",
       "plugin": "admin",
       "kind": "command",
       "path": "plugins/admin/commands/handoff/SKILL.md"
     },
     {
       "name": "init-design",
-      "description": "Use when initializing or updating a project's DESIGN.md visual identity layer - tokens and rules extracted from real code and assets. Not for designing or reviewing a page or deck, or inventing a brand.",
+      "description": "Use when initializing or updating a project's DESIGN.md visual identity layer - tokens and rules extracted from real code and assets. Not for designing or reviewing a page or deck, or inventing a brand. Runs the use-case-init-design workflow.",
       "plugin": "admin",
       "kind": "command",
       "path": "plugins/admin/commands/init-design/SKILL.md"
@@ -1167,42 +1167,42 @@
     },
     {
       "name": "plan-my-cycle",
-      "description": "Use when running the `cycle-planning` skill by command (plan the current cycle, page in the user's language). Alias for that skill. See the skill for full rules, steps and output.",
+      "description": "Use when asked to plan the current cycle by command. Runs the use-case-plan-my-cycle workflow.",
       "plugin": "admin",
       "kind": "command",
       "path": "plugins/admin/commands/plan-my-cycle/SKILL.md"
     },
     {
       "name": "product-discovery",
-      "description": "Use when a feature request, a batch of customer asks or a \"should we redesign this?\" discussion needs product discovery before any spec, design or issue - runs the use-case-product-discovery workflow. Not for a redesign already decided.",
+      "description": "Use when a feature request, a batch of customer asks or a \"should we redesign this?\" discussion needs product discovery before any spec, design or issue - runs the use-case-product-discovery workflow. Not for a redesign already decided. Runs the use-case-product-discovery workflow.",
       "plugin": "admin",
       "kind": "command",
       "path": "plugins/admin/commands/product-discovery/SKILL.md"
     },
     {
       "name": "promote",
-      "description": "Use when opening or updating a promotion draft PR between long-lived branches — runs the use-case-promote workflow.",
+      "description": "Use when opening or updating a promotion draft PR between long-lived branches \\u2014 runs the use-case-promote workflow. Runs the use-case-promote workflow.",
       "plugin": "admin",
       "kind": "command",
       "path": "plugins/admin/commands/promote/SKILL.md"
     },
     {
       "name": "redesign-brief",
-      "description": "Use when the redesign of an existing feature is decided and the designer needs the design brief - a presentation with the current UX audit, the constraints and, when given, the approved PRD. Not for deciding whether to build.",
+      "description": "Use when the redesign of an existing feature is decided and the designer needs the design brief - a presentation with the current UX audit, the constraints and, when given, the approved PRD. Not for deciding whether to build. Runs the use-case-redesign-brief workflow.",
       "plugin": "admin",
       "kind": "command",
       "path": "plugins/admin/commands/redesign-brief/SKILL.md"
     },
     {
       "name": "refresh-site-ui",
-      "description": "Use when the personal site UI is to be refreshed — runs the use-case-refresh-site-ui workflow.",
+      "description": "Use when the personal site UI is to be refreshed \\u2014 runs the use-case-refresh-site-ui workflow. Runs the use-case-refresh-site-ui workflow.",
       "plugin": "admin",
       "kind": "command",
       "path": "plugins/admin/commands/refresh-site-ui/SKILL.md"
     },
     {
       "name": "refresh-web-page",
-      "description": "Use when refreshing or redesigning an existing public web page or site - landing, marketing, pricing, docs, blog, portfolio. Not for a new page, app screens, or the leobo96 personal site, which has its own refresh rules.",
+      "description": "Use when refreshing or redesigning an existing public web page or site - landing, marketing, pricing, docs, blog, portfolio. Not for a new page, app screens, or the leobo96 personal site, which has its own refresh rules. Runs the use-case-refresh-web-page workflow.",
       "plugin": "admin",
       "kind": "command",
       "path": "plugins/admin/commands/refresh-web-page/SKILL.md"
@@ -1216,7 +1216,7 @@
     },
     {
       "name": "retarget-branch",
-      "description": "Use when a PR is CONFLICTING and must be rebased, or when a feature branch and its PR must move to another base — runs the use-case-retarget-branch workflow.",
+      "description": "Use when a PR is CONFLICTING and must be rebased, or when a feature branch and its PR must move to another base \\u2014 runs the use-case-retarget-branch workflow. Runs the use-case-retarget-branch workflow.",
       "plugin": "admin",
       "kind": "command",
       "path": "plugins/admin/commands/retarget-branch/SKILL.md"
@@ -1230,7 +1230,7 @@
     },
     {
       "name": "ship",
-      "description": "Use when asked to ship or merge and clean up a PR — runs the use-case-ship workflow.",
+      "description": "Use when asked to ship or merge and clean up a PR \\u2014 runs the use-case-ship workflow. Runs the use-case-ship workflow.",
       "plugin": "admin",
       "kind": "command",
       "path": "plugins/admin/commands/ship/SKILL.md"
@@ -1244,7 +1244,7 @@
     },
     {
       "name": "triage-inbox",
-      "description": "Use when asked to triage CI, error monitoring, support inbox and Linear inbox together. Opens tracker umbrella issue with 3-line TL;DR plus one table per inbox, root-causes every item, specs rest as related issues, then stops. Never implements.",
+      "description": "Use when asked to triage CI, error monitoring, support inbox and Linear inbox together. Opens tracker umbrella issue with 3-line TL;DR plus one table per inbox, root-causes every item, specs rest as related issues, then stops. Never implements. Runs the use-case-triage-inbox workflow.",
       "plugin": "admin",
       "kind": "command",
       "path": "plugins/admin/commands/triage-inbox/SKILL.md"
@@ -1279,7 +1279,7 @@
     },
     {
       "name": "write-plan",
-      "description": "Use when a request needs a plan before implementation: one-line, 5-bullet or spec-first plan by task size, with go-ahead at medium and large.",
+      "description": "Use when a request needs a plan before implementation: one-line, 5-bullet or spec-first plan by task size, with go-ahead at medium and large. Runs the use-case-write-plan workflow.",
       "plugin": "admin",
       "kind": "command",
       "path": "plugins/admin/commands/write-plan/SKILL.md"
@@ -1446,76 +1446,6 @@
       "path": "plugins/dev-ex/skills/text-cutting/SKILL.md"
     },
     {
-      "name": "use-case-add-rule",
-      "description": "Use when adding one rule bullet to a skill, or turning PR review comments into rules — alias for the add-one-rule mode of the `skills-organization-adding` skill; see that skill for full rules, steps and output.",
-      "plugin": "dev-ex",
-      "kind": "skill",
-      "path": "plugins/dev-ex/skills/use-case-add-rule/SKILL.md"
-    },
-    {
-      "name": "use-case-add-skills",
-      "description": "Use when a person asks for the add skills job from start to finish. Runs the use-case-add-skills workflow.",
-      "plugin": "dev-ex",
-      "kind": "skill",
-      "path": "plugins/dev-ex/skills/use-case-add-skills/SKILL.md"
-    },
-    {
-      "name": "use-case-audit-prompts",
-      "description": "Use when a person asks for the audit prompts job from start to finish. Runs the use-case-audit-prompts workflow.",
-      "plugin": "dev-ex",
-      "kind": "skill",
-      "path": "plugins/dev-ex/skills/use-case-audit-prompts/SKILL.md"
-    },
-    {
-      "name": "use-case-declutter-cleanup",
-      "description": "Use when the whole job is asked: judging what in a repo and its setup can go: landed branches and worktrees, dead code, stale comments, setup files. Runs the use-case-declutter-cleanup workflow.",
-      "plugin": "dev-ex",
-      "kind": "skill",
-      "path": "plugins/dev-ex/skills/use-case-declutter-cleanup/SKILL.md"
-    },
-    {
-      "name": "use-case-dev-servers",
-      "description": "Use when the whole job is asked: starting dev servers or Storybook for a worktree: env files, preflight checks, ports and readiness. Runs the use-case-dev-servers workflow.",
-      "plugin": "dev-ex",
-      "kind": "skill",
-      "path": "plugins/dev-ex/skills/use-case-dev-servers/SKILL.md"
-    },
-    {
-      "name": "use-case-feature-map",
-      "description": "Use when the whole job is asked: reading, building or updating the map from user-facing features to routes, modules, data, events, specs and owners. Runs the use-case-feature-map workflow.",
-      "plugin": "dev-ex",
-      "kind": "skill",
-      "path": "plugins/dev-ex/skills/use-case-feature-map/SKILL.md"
-    },
-    {
-      "name": "use-case-find-enforcement-opportunities",
-      "description": "Use when a person asks for the find enforcement opportunities job from start to finish. Runs the use-case-find-enforcement-opportunities workflow.",
-      "plugin": "dev-ex",
-      "kind": "skill",
-      "path": "plugins/dev-ex/skills/use-case-find-enforcement-opportunities/SKILL.md"
-    },
-    {
-      "name": "use-case-monorepo-health-check",
-      "description": "Use when the whole job is asked: auditing monorepo health: typechecking, dependency resolution, lockfile conflicts, workspace exports and plugin cost. Runs the use-case-monorepo-health-check workflow.",
-      "plugin": "dev-ex",
-      "kind": "skill",
-      "path": "plugins/dev-ex/skills/use-case-monorepo-health-check/SKILL.md"
-    },
-    {
-      "name": "use-case-scaffold-exercises",
-      "description": "Use when the whole job is asked: creating or moving exercise directories with sections, problems, solutions and explainers that must pass linting. Runs the use-case-scaffold-exercises workflow.",
-      "plugin": "dev-ex",
-      "kind": "skill",
-      "path": "plugins/dev-ex/skills/use-case-scaffold-exercises/SKILL.md"
-    },
-    {
-      "name": "use-case-wizard",
-      "description": "Use when the whole job is asked: writing an interactive bash script that walks a human through steps only they can perform, capturing each value. Runs the use-case-wizard workflow.",
-      "plugin": "dev-ex",
-      "kind": "skill",
-      "path": "plugins/dev-ex/skills/use-case-wizard/SKILL.md"
-    },
-    {
       "name": "verification-before-completing",
       "description": "Use when about to claim work is complete, fixed, or passing, before committing or creating PRs — requires running verification commands and confirming output before making any success claims; evidence before assertions always",
       "plugin": "dev-ex",
@@ -1531,7 +1461,7 @@
     },
     {
       "name": "decision-artifact-creating",
-      "description": "Use when the user's decisions from a triage, audit or plan are collected on an artifact page (a plan document with a decisions tab, options and notes), when asked to build, update or check one, or when told to \"check the decision artifact\" before acting.",
+      "description": "Use when a triage, audit or plan collects decisions on an artifact page (decisions tab, options, notes), when asked to build, update or check one, or told to \"check the decision artifact\".",
       "plugin": "documentation",
       "kind": "skill",
       "path": "plugins/documentation/skills/decision-artifact-creating/SKILL.md"
@@ -1584,41 +1514,6 @@
       "plugin": "documentation",
       "kind": "skill",
       "path": "plugins/documentation/skills/team-message-writing/SKILL.md"
-    },
-    {
-      "name": "use-case-create-slides-artifact",
-      "description": "Use when a person asks for a slide deck artifact from start to finish. Runs the use-case-create-slides-artifact workflow.",
-      "plugin": "documentation",
-      "kind": "skill",
-      "path": "plugins/documentation/skills/use-case-create-slides-artifact/SKILL.md"
-    },
-    {
-      "name": "use-case-curate-wiki",
-      "description": "Use when asked to curate or refresh a repo's LLM wiki from its raw sources. Runs the use-case-curate-wiki workflow.",
-      "plugin": "documentation",
-      "kind": "skill",
-      "path": "plugins/documentation/skills/use-case-curate-wiki/SKILL.md"
-    },
-    {
-      "name": "use-case-decision-artifact",
-      "description": "Use when the person's pending decisions are to be collected on, or read from, one artifact page. Runs the use-case-decision-artifact workflow.",
-      "plugin": "documentation",
-      "kind": "skill",
-      "path": "plugins/documentation/skills/use-case-decision-artifact/SKILL.md"
-    },
-    {
-      "name": "use-case-handoff",
-      "description": "Use when a person asks to hand their work over to a teammate. Runs the use-case-handoff workflow.",
-      "plugin": "documentation",
-      "kind": "skill",
-      "path": "plugins/documentation/skills/use-case-handoff/SKILL.md"
-    },
-    {
-      "name": "use-case-write-support-articles",
-      "description": "Use when the whole job of writing support-center articles from resolved tickets is asked. Runs the use-case-write-support-articles workflow.",
-      "plugin": "documentation",
-      "kind": "skill",
-      "path": "plugins/documentation/skills/use-case-write-support-articles/SKILL.md"
     },
     {
       "name": "wiki-curating",
@@ -1773,13 +1668,6 @@
       "plugin": "engineering",
       "kind": "skill",
       "path": "plugins/engineering/skills/typescript-rules/SKILL.md"
-    },
-    {
-      "name": "use-case-extract-components",
-      "description": "Use when extracting reusable components or ui-designer tokens from an app codebase, consolidating duplicated UI, or setting up or restructuring a component library or ui-designer system (tokens, variants, a11y, Storybook, packaging, adoption). Runs the use-case-extract-components workflow.",
-      "plugin": "engineering",
-      "kind": "skill",
-      "path": "plugins/engineering/skills/use-case-extract-components/SKILL.md"
     },
     {
       "name": "zod-schema-rules",
@@ -2028,7 +1916,7 @@
     },
     {
       "name": "releases-releasing",
-      "description": "Use when committing, branching, rebasing, force-pushing, opening or merging a PR, working with git worktrees, or running destructive git commands (promotion, back-port and CI triage have their own skills).",
+      "description": "Use when committing, branching, rebasing, force-pushing, shipping, merging, promoting, back-porting, retargeting or hotfixing a PR, working with git worktrees, or running destructive git commands.",
       "plugin": "platform",
       "kind": "skill",
       "path": "plugins/platform/skills/releases-releasing/SKILL.md"
@@ -2046,27 +1934,6 @@
       "plugin": "platform",
       "kind": "skill",
       "path": "plugins/platform/skills/sst-stage-operating/SKILL.md"
-    },
-    {
-      "name": "use-case-checks-preflight",
-      "description": "Use when starting or shipping a ticket, opening a branch for a tracker issue, or before a hotfix, checking overlapping work on the base branch, stale local base, active cloud account, branch and worktree ownership and issue status. Report-only. Runs the use-case-checks-preflight workflow.",
-      "plugin": "platform",
-      "kind": "skill",
-      "path": "plugins/platform/skills/use-case-checks-preflight/SKILL.md"
-    },
-    {
-      "name": "use-case-link-satellite-app",
-      "description": "Use when the whole job of wiring a new satellite app to the main app in every stage is asked. Runs the use-case-link-satellite-app workflow.",
-      "plugin": "platform",
-      "kind": "skill",
-      "path": "plugins/platform/skills/use-case-link-satellite-app/SKILL.md"
-    },
-    {
-      "name": "use-case-migrate-stored-shape",
-      "description": "Use when the whole job of changing a persisted row or DAO shape is asked, from the first PR to close-out. Runs the use-case-migrate-stored-shape workflow.",
-      "plugin": "platform",
-      "kind": "skill",
-      "path": "plugins/platform/skills/use-case-migrate-stored-shape/SKILL.md"
     },
     {
       "name": "cycle-planning",
@@ -2160,55 +2027,6 @@
       "path": "plugins/product-research/skills/redesign-briefing/SKILL.md"
     },
     {
-      "name": "use-case-create-tracker-issue",
-      "description": "Use when a person asks for the create tracker issue job from start to finish. Runs the use-case-create-tracker-issue workflow.",
-      "plugin": "product-research",
-      "kind": "skill",
-      "path": "plugins/product-research/skills/use-case-create-tracker-issue/SKILL.md"
-    },
-    {
-      "name": "use-case-init-product",
-      "description": "Use when initializing or updating a project's PRODUCT.md context layer - audience and jobs, surfaces and modes, proof ledger, constraints, anti-goals, success signals. Runs the use-case-init-product workflow.",
-      "plugin": "product-research",
-      "kind": "skill",
-      "path": "plugins/product-research/skills/use-case-init-product/SKILL.md"
-    },
-    {
-      "name": "use-case-plan-my-cycle",
-      "description": "Use when running the `cycle-planning` skill by command (plan the current cycle, page in the user's language). Alias for that skill. See the skill for full rules, steps and output.",
-      "plugin": "product-research",
-      "kind": "skill",
-      "path": "plugins/product-research/skills/use-case-plan-my-cycle/SKILL.md"
-    },
-    {
-      "name": "use-case-prd-to-tracker-work",
-      "description": "Use when a feature with a PRD page has to become or stay tracker work (milestones, macro issues, sub-issues, triage, due dates), or when the PRD page version changed and the tracker must follow. Runs the use-case-prd-to-tracker-work workflow.",
-      "plugin": "product-research",
-      "kind": "skill",
-      "path": "plugins/product-research/skills/use-case-prd-to-tracker-work/SKILL.md"
-    },
-    {
-      "name": "use-case-product-discovery",
-      "description": "Use when a feature request, customer asks or a \"should we redesign this?\" question needs product discovery before any spec, design or issue. Runs the use-case-product-discovery workflow.",
-      "plugin": "product-research",
-      "kind": "skill",
-      "path": "plugins/product-research/skills/use-case-product-discovery/SKILL.md"
-    },
-    {
-      "name": "use-case-redesign-brief",
-      "description": "Use when a decided redesign needs its starting report for the designer. Not for deciding whether to build or for changing the PRD. Runs the use-case-redesign-brief workflow.",
-      "plugin": "product-research",
-      "kind": "skill",
-      "path": "plugins/product-research/skills/use-case-redesign-brief/SKILL.md"
-    },
-    {
-      "name": "use-case-write-plan",
-      "description": "Use when a person asks for the write plan job from start to finish. Runs the use-case-write-plan workflow.",
-      "plugin": "product-research",
-      "kind": "skill",
-      "path": "plugins/product-research/skills/use-case-write-plan/SKILL.md"
-    },
-    {
       "name": "accessibility-engineering",
       "description": "Use when auditing an interface for WCAG 2.2 AA conformance and remediating the violations found.",
       "plugin": "qa",
@@ -2272,60 +2090,11 @@
       "path": "plugins/qa/skills/ui-done-rules/SKILL.md"
     },
     {
-      "name": "use-case-e2e-score-to-max",
-      "description": "Use when raising a large Playwright e2e corpus to the top score on the five-criteria rubric, or rescoring it and publishing the audit. Covers checking edits before a test run, what worked, and when agents pay off. Runs the use-case-e2e-score-to-max workflow.",
-      "plugin": "qa",
-      "kind": "skill",
-      "path": "plugins/qa/skills/use-case-e2e-score-to-max/SKILL.md"
-    },
-    {
-      "name": "use-case-resume-e2e-audit",
-      "description": "Use when an e2e spec audit already under way has to be resumed: rebuild its state from the artifact votes, apply them and rescore. Runs the use-case-resume-e2e-audit workflow.",
-      "plugin": "qa",
-      "kind": "skill",
-      "path": "plugins/qa/skills/use-case-resume-e2e-audit/SKILL.md"
-    },
-    {
       "name": "verification-bug-fixing",
       "description": "Use when asked to fix or investigate a bug or failing test, to prove something exists, is still used or is gone (a repo-wide search, logs, data), or before claiming work is done, fixed or passing (typecheck, lint, tests, UI checks).",
       "plugin": "qa",
       "kind": "skill",
       "path": "plugins/qa/skills/verification-bug-fixing/SKILL.md"
-    },
-    {
-      "name": "use-case-backport",
-      "description": "Use when asked to back-port a merged change into the integration branch through a temp worktree. Command alias: the rules live in the platform skills `releases-releasing`; follow them.",
-      "plugin": "release",
-      "kind": "skill",
-      "path": "plugins/release/skills/use-case-backport/SKILL.md"
-    },
-    {
-      "name": "use-case-hotfix",
-      "description": "Use when asked to branch from the base branch, fix, and merge a hotfix. Command alias: the rules live in the platform skills `releases-releasing, preflight-checking`; follow them.",
-      "plugin": "release",
-      "kind": "skill",
-      "path": "plugins/release/skills/use-case-hotfix/SKILL.md"
-    },
-    {
-      "name": "use-case-promote",
-      "description": "Use when asked to open the staging-to-master promotion PR as a draft and hand it over. Command alias: the rules live in the platform skills `releases-releasing, preflight-checking`; follow them.",
-      "plugin": "release",
-      "kind": "skill",
-      "path": "plugins/release/skills/use-case-promote/SKILL.md"
-    },
-    {
-      "name": "use-case-retarget-branch",
-      "description": "Use when asked to retarget a branch or PR to another base without losing commits. Command alias: the rules live in the platform skills `releases-releasing`; follow them.",
-      "plugin": "release",
-      "kind": "skill",
-      "path": "plugins/release/skills/use-case-retarget-branch/SKILL.md"
-    },
-    {
-      "name": "use-case-ship",
-      "description": "Use when asked to open the PR if needed, gate the merge, merge to the base branch. Command alias: the rules live in the platform skills `merge-gating, pr-hygiene-gating, releases-releasing`; follow them.",
-      "plugin": "release",
-      "kind": "skill",
-      "path": "plugins/release/skills/use-case-ship/SKILL.md"
     },
     {
       "name": "security-agent-soul",
@@ -2384,13 +2153,6 @@
       "path": "plugins/session/skills/question-asking/SKILL.md"
     },
     {
-      "name": "use-case-auq",
-      "description": "Use when a person asks for the auq job from start to finish. Runs the use-case-auq workflow.",
-      "plugin": "session",
-      "kind": "skill",
-      "path": "plugins/session/skills/use-case-auq/SKILL.md"
-    },
-    {
       "name": "dependabot-triaging",
       "description": "Use when giving a verdict on an open Dependabot PR: the checks, the script and the output format.",
       "plugin": "triage",
@@ -2417,41 +2179,6 @@
       "plugin": "triage",
       "kind": "skill",
       "path": "plugins/triage/skills/pr-comment-triaging/SKILL.md"
-    },
-    {
-      "name": "use-case-triage-dependabot",
-      "description": "Use when asked to triage open Dependabot PRs, giving one verdict per PR. Runs the use-case-triage-dependabot workflow.",
-      "plugin": "triage",
-      "kind": "skill",
-      "path": "plugins/triage/skills/use-case-triage-dependabot/SKILL.md"
-    },
-    {
-      "name": "use-case-triage-inbox",
-      "description": "Use when asked to triage CI, error monitoring, support inbox and Linear inbox together. Opens tracker umbrella issue with 3-line TL;DR plus one table per inbox, root-causes every item, specs rest as related issues, then stops. Never implements. Runs the use-case-triage-inbox workflow.",
-      "plugin": "triage",
-      "kind": "skill",
-      "path": "plugins/triage/skills/use-case-triage-inbox/SKILL.md"
-    },
-    {
-      "name": "use-case-triage-pr-comments",
-      "description": "Use when asked to triage the comments on your own PRs and tracker issues. Runs the use-case-triage-pr-comments workflow.",
-      "plugin": "triage",
-      "kind": "skill",
-      "path": "plugins/triage/skills/use-case-triage-pr-comments/SKILL.md"
-    },
-    {
-      "name": "use-case-triage-sentry-nonprod",
-      "description": "Use when listing and triaging unresolved NON-PROD error-monitoring issues. Runs the use-case-triage-sentry-nonprod workflow.",
-      "plugin": "triage",
-      "kind": "skill",
-      "path": "plugins/triage/skills/use-case-triage-sentry-nonprod/SKILL.md"
-    },
-    {
-      "name": "use-case-triage-sentry-prod",
-      "description": "Use when triaging unresolved PROD error-monitoring issues. Runs the use-case-triage-sentry-prod workflow.",
-      "plugin": "triage",
-      "kind": "skill",
-      "path": "plugins/triage/skills/use-case-triage-sentry-prod/SKILL.md"
     },
     {
       "name": "agents-md-designing",
@@ -2636,27 +2363,6 @@
       "path": "plugins/ui-design/skills/ui-template-building/SKILL.md"
     },
     {
-      "name": "use-case-build-component-library",
-      "description": "Use when a base component library has to be built because the design system gate found none. Runs the use-case-build-component-library workflow.",
-      "plugin": "ui-design",
-      "kind": "skill",
-      "path": "plugins/ui-design/skills/use-case-build-component-library/SKILL.md"
-    },
-    {
-      "name": "use-case-plan-from-prototype",
-      "description": "Use when a change to a screen, flow, navigation or information structure must be prototyped and picked before its plan is written. Runs the use-case-plan-from-prototype workflow.",
-      "plugin": "ui-design",
-      "kind": "skill",
-      "path": "plugins/ui-design/skills/use-case-plan-from-prototype/SKILL.md"
-    },
-    {
-      "name": "use-case-run-design-flow",
-      "description": "Use when the whole design flow is asked: references, a decision page and a prototype from the recorded choices. Runs the use-case-run-design-flow workflow.",
-      "plugin": "ui-design",
-      "kind": "skill",
-      "path": "plugins/ui-design/skills/use-case-run-design-flow/SKILL.md"
-    },
-    {
       "name": "ux-researcher-agent-soul",
       "description": "Use when gathering design inspiration through design repositories (Refero, Mobbin) via the design-repository port — returns curated references feeding the design-flow decision page.",
       "plugin": "ui-design",
@@ -2725,34 +2431,6 @@
       "plugin": "visual",
       "kind": "skill",
       "path": "plugins/visual/skills/typography-rules/SKILL.md"
-    },
-    {
-      "name": "use-case-create-web-page",
-      "description": "Use when building a new landing, marketing, pricing, docs, blog or portfolio page from a brief, including one with immersive scroll. Not for changing a page that exists, app screens or decks. Runs the use-case-create-web-page workflow.",
-      "plugin": "visual",
-      "kind": "skill",
-      "path": "plugins/visual/skills/use-case-create-web-page/SKILL.md"
-    },
-    {
-      "name": "use-case-init-design",
-      "description": "Use when initializing or updating a project's DESIGN.md visual identity layer - tokens and rules extracted from real code and assets. Not for designing or reviewing a page or deck, or inventing a brand. Runs the use-case-init-design workflow.",
-      "plugin": "visual",
-      "kind": "skill",
-      "path": "plugins/visual/skills/use-case-init-design/SKILL.md"
-    },
-    {
-      "name": "use-case-refresh-site-ui",
-      "description": "Use when refreshing the UI of the leobo96.github.io personal site per DESIGN.md tokens. Runs the use-case-refresh-site-ui workflow.",
-      "plugin": "visual",
-      "kind": "skill",
-      "path": "plugins/visual/skills/use-case-refresh-site-ui/SKILL.md"
-    },
-    {
-      "name": "use-case-refresh-web-page",
-      "description": "Use when refreshing or redesigning an existing public web page or site - landing, marketing, pricing, docs, blog, portfolio. Not for a new page, app screens, or the leobo96 personal site, which has its own refresh rules. Runs the use-case-refresh-web-page workflow.",
-      "plugin": "visual",
-      "kind": "skill",
-      "path": "plugins/visual/skills/use-case-refresh-web-page/SKILL.md"
     },
     {
       "name": "visual-critiquing",

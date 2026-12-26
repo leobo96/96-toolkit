@@ -1,6 +1,6 @@
 ---
 name: decision-artifact-creating
-description: Use when the user's decisions from a triage, audit or plan are collected on an artifact page (a plan document with a decisions tab, options and notes), when asked to build, update or check one, or when told to "check the decision artifact" before acting.
+description: Use when a triage, audit or plan collects decisions on an artifact page (decisions tab, options, notes), when asked to build, update or check one, or told to "check the decision artifact".
 argument-hint: "Artifact link or slug, or the decisions to put on a new sheet"
 user-invocable: false
 capabilities:
@@ -38,6 +38,8 @@ capabilities:
 
 
 # Decision artifact
+
+Asked to do the whole job (not loaded only for its rules): run `../../workflows/use-case-decision-artifact.yml` (from this skill's folder) in `depends_on` order; a step naming this skill means these rules.
 
 A decision artifact is one private page that holds the decisions waiting on the user, one card each, with the answers stored in the page itself. This skill owns what goes on a card, how answers are stored and how a session reads them. The page and call mechanics are in `references/artifact-mechanics.md`.
 

@@ -25,6 +25,8 @@ capabilities:
 
 # Scaffold exercises
 
+Asked to do the whole job (not loaded only for its rules): run `../../workflows/use-case-scaffold-exercises.yml` (from this skill's folder) in `depends_on` order; a step naming this skill means these rules.
+
 Create exercise directory structures with sections, problems, solutions, and explainers that pass linting.
 
 ## Directory naming

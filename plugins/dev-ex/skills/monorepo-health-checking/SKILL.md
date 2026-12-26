@@ -23,6 +23,8 @@ capabilities:
 
 # Monorepo and dependencies
 
+Asked to do the whole job (not loaded only for its rules): run `../../workflows/use-case-monorepo-health-check.yml` (from this skill's folder) in `depends_on` order; a step naming this skill means these rules.
+
 ## Typechecking
 
 see `references/monorepo-execution.md`.

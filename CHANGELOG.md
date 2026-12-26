@@ -2,7 +2,7 @@
 
 ## Unreleased: workflows for every job
 
-- Every `use-case-` skill that carried rules is now a thin entry that runs its workflow; the rules moved to 16 new `-ing` skills (for example `web-page-building`, `error-triaging`, `inbox-triaging`).
+- No `use-case-` skills any more: `use-case-<name>` is a workflow. Each `/admin:` command runs its workflow directly, and the rules live in `-ing`, rules or soul skills that link back to it (16 new `-ing` skills, for example `web-page-building`, `error-triaging`, `inbox-triaging`).
 - Fixed workflows that did not match their skill: `triage-inbox` (order), `write-support-articles` (human review), `refresh-site-ui`, `prd-to-tracker-work`, `curate-wiki`, `product-discovery`, `write-plan`.
 - New jobs: `migrate-stored-shape`, `link-satellite-app`, `plan-from-prototype`, `run-design-flow`, `build-component-library`.
 - The seven `dev-ex` workflows with no way in got their rules back and a `/admin` command: `wizard`, `scaffold-exercises`, `declutter-cleanup`, `dev-servers`, `feature-map`, `monorepo-health-check`, and `resume-e2e-audit` (now in `qa`, without its repo-specific history).

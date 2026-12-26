@@ -40,6 +40,13 @@ capabilities:
 
 # Web page building
 
+Asked to do a whole job (not loaded only for its rules), run its workflow in `depends_on` order (paths from this skill's folder):
+
+- create web page: `../../workflows/use-case-create-web-page.yml`
+- refresh web page: `../../workflows/use-case-refresh-web-page.yml`
+
+A step naming this skill means these rules.
+
 **References first.** Do not design until the gate of the `design-repository` dependency has passed: references from Mobbin and from Refero, searched and recorded.
 
 Two jobs share this skill: "New page" and "Changing a page that exists". Follow "Both workflows" and then only the section of your job. Design rules are
