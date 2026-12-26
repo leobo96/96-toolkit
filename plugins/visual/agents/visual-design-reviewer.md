@@ -9,8 +9,7 @@ skills:
   - visual-designing
   - foundations-rules
   - visual-critiquing
-  - checks-components-designing
-  - harness-designing
+  - design-system-authoring
 disallowedTools: mcp__*
 ---
 ---

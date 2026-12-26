@@ -1,0 +1,13 @@
+# AGENTS.md
+
+Every AI coding tool starts at `AGENTS.md` in the repository root. Read order: rules → decision map → relevant contracts.
+
+## Output shape
+
+AGENTS.md lists what to read, in order: rules, decision map, then relevant contracts.
+
+## Rules
+
+- The AI reads only what the screen needs
+- Each contract is under 2 KB
+- Read order: rules → decision map → relevant contracts

@@ -28,8 +28,8 @@ capabilities:
       reason: References ui-motion-rules in skill body
     - skill: ui-copy-rules
       reason: References ui-copy-rules in skill body
-    - skill: triage-designing
-      reason: References triage-designing in skill body
+    - skill: design-system-authoring
+      reason: References design-system-authoring in skill body
     - skill: ui-design-rules
       reason: References ui-design in skill body
     - skill: ui-critiquing
@@ -59,7 +59,7 @@ Impersonating this role loads these skills:
 - `foundations-rules`
 - `visual-critiquing`
 - `ui-critiquing`
-- `triage-designing`
+- `design-system-authoring`
 
 The design rules the builder works from, so both judge by one set:
 

@@ -36,7 +36,6 @@ Agents (preloaded skills per agent are in each plugin's `agents/` folder): `mana
 | `practices-emailing` | product-research | domain | ui-designer |
 | `adapt-skills-library` | dev-ex | domain | dev-ex |
 | `cycle-planning` | product-research | domain | ux-researcher |
-| `decisions-consolidating` | session | domain | session |
 | `plg-generating` | product-research | domain | ux-researcher |
 | `canvas-spec-writing` | ui-design | domain | ui-designer |
 | `ui-motion-rules` | ui-design | domain | ui-designer |
@@ -64,11 +63,9 @@ Agents (preloaded skills per agent are in each plugin's `agents/` folder): `mana
 | `typescript-rules` | engineering | domain | eng |
 | `zod-schema-rules` | engineering | domain | eng |
 | `principles-coding` | engineering | domain | eng |
-| `frontend-engineering` | engineering | domain | eng |
 | `command-skill-aliasing` | dev-ex | domain | DevEx |
 | `text-cutting` | dev-ex | domain | DevEx |
 | `resume-e2e-audit` | dev-ex | domain | DevEx |
-| `code-review-receiving` | dev-ex | domain | DevEx |
 | `git-worktrees-using` | dev-ex | domain | DevEx |
 | `verification-before-completing` | dev-ex | domain | DevEx |
 | `skills-writing` | dev-ex | domain | DevEx |
@@ -87,15 +84,10 @@ Agents (preloaded skills per agent are in each plugin's `agents/` folder): `mana
 | `sweep-pre-launch` | qa | domain | QA |
 | `ui-done-rules` | qa | domain | QA |
 || `journey-walking` | qa | domain | QA ||
-|| `accessibility-engineering` | qa | domain | QA ||
-|| `browser-devtools-testing` | qa | domain | QA ||
 | `security-rules` | engineering | domain | eng |
 | `security-pre-launch-sweep` | security | domain | Security |
 | `sign-off-securing` | security | domain | Security |
 || `analytics-tracking-auditing` | dev-ex | domain | DevEx ||
-|| `code-simplifying` | dev-ex | domain | DevEx ||
-|| `constraint-driven-developing` | dev-ex | domain | DevEx ||
-|| `source-driven-developing` | dev-ex | domain | DevEx ||
 | `preferences-reading` | session | infra | Personal |
 | `skills-naming-rules` | dev-ex | domain | Skills |
 | `handoff-giving` | documentation | domain | Communication |
@@ -116,7 +108,6 @@ Agents (preloaded skills per agent are in each plugin's `agents/` folder): `mana
 | `posthog-analytics` | integrations | infra | Adapters |
 | `adapters-vocabulary` | integrations | infra | Registry |
 ||| `agent-behavior-rules` | session | domain | Soft skills ||
-||| `context-engineering` | session | domain | Soft skills ||
 || `routing-doing` | management | domain | Soft skills ||
 || `dev-servers` | dev-ex | domain | Soft skills ||
 || `role-impersonating` | management | domain | Soft skills ||
@@ -139,20 +130,10 @@ Agents (preloaded skills per agent are in each plugin's `agents/` folder): `mana
 | `artifact-local-serving` | integrations | infra | Adapters |
 | `opendesign-artifact` | integrations | infra | Adapters |
 | `ui-design-reviewer-template` | ui-design | infra | Souls |
-| `ui-template-building` | ui-design | infra | Souls |
 | `mockup-builder-agent-soul` | ui-design | infra | Souls |
 | `mockup-reviewer-agent-soul` | ui-design | infra | Souls |
 | `ux-researcher-agent-soul` | product-research | infra | Souls |
-| `agents-md-designing` | ui-design | domain | Designer |
-| `checks-components-designing` | ui-design | domain | Designer |
-| `components-designing` | ui-design | domain | Designer |
-| `contracts-designing` | ui-design | domain | Designer |
-| `decision-map-deciding` | ui-design | domain | Designer |
-| `harness-designing` | ui-design | domain | Designer |
-| `design-system-rules` | ui-design | domain | Designer |
-| `templates-designing` | ui-design | domain | Designer |
-| `tokens-designing` | ui-design | domain | Designer |
-| `triage-designing` | ui-design | domain | Designer |
+| `design-system-authoring` | ui-design | domain | Designer |
 | `ui-copy-rules` | ui-design | domain | Designer |
 | `ui-critiquing` | ui-design | domain | Designer |
 | `visual-designing` | visual | domain | visual-designer-builder / visual-designer-reviewer |

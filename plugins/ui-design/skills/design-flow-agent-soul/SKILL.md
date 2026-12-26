@@ -18,14 +18,8 @@ capabilities:
       reason: No design before Mobbin and Refero references
     - skill: prototype-designing
       reason: Builds the HTML decision page and prototype structure
-    - skill: tokens-designing
+    - skill: design-system-authoring
       reason: DESIGN.md gate checks for tokens
-    - skill: components-designing
-      reason: DESIGN.md gate checks for components
-    - skill: contracts-designing
-      reason: DESIGN.md gate checks for contracts
-    - skill: harness-designing
-      reason: DESIGN.md gate checks for harness
   effects:
     - asks_user: true
       writes_outside: false
@@ -58,10 +52,7 @@ Execution mode is set by manager-entry's budget gate before this agent runs: imp
 Impersonating this role loads these skills:
 
 - `prototype-designing` — HTML decision page + prototype structure.
-- `tokens-designing` — DESIGN.md gate: token names, not raw values.
-- `components-designing` — DESIGN.md gate: component inventory.
-- `contracts-designing` — DESIGN.md gate: per-component use-for/instead lines.
-- `harness-designing` — DESIGN.md gate: component review harness.
+- `design-system-authoring` — DESIGN.md gate: token names, component inventory, use-for/instead lines and the review harness.
 - `ux-rules` — user-facing forms, entity add/edit/remove flows.
 - `ux-researcher` — curates the Mobbin/Refero results from the brief (delegated research phase).
 

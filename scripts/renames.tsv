@@ -811,3 +811,13 @@ skill	ui-design	ui-design-rules	ref
 skill	decision-artifact	decision-artifact-creating	ref
 skill	create-slides-artifact	slide-artifact-creating	ref
 skill	handoff	handoff-giving	ref
+skill	tokens-designing	design-system-authoring	word
+skill	components-designing	design-system-authoring	word
+skill	contracts-designing	design-system-authoring	word
+skill	templates-designing	design-system-authoring	word
+skill	design-system-rules	design-system-authoring	word
+skill	decision-map-deciding	design-system-authoring	word
+skill	agents-md-designing	design-system-authoring	word
+skill	harness-designing	design-system-authoring	word
+skill	checks-components-designing	design-system-authoring	word
+skill	triage-designing	design-system-authoring	word

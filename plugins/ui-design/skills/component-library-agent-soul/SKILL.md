@@ -16,14 +16,8 @@ capabilities:
   preconditions:
     - skill: design-repository
       reason: No design before Mobbin and Refero references
-    - skill: tokens-designing
+    - skill: design-system-authoring
       reason: Defines design tokens for the library
-    - skill: components-designing
-      reason: Defines base components for the library
-    - skill: contracts-designing
-      reason: Defines per-component contracts
-    - skill: harness-designing
-      reason: Defines the component review harness
     - skill: visual-designing
       reason: Visual-design document for the library
     - skill: prototype-designing
@@ -69,10 +63,7 @@ The completed library is handed back to the design-flow agent, which restarts it
 
 Impersonating this role loads these skills:
 
-- `tokens-designing` — design tokens for the library.
-- `components-designing` — base components for the library.
-- `contracts-designing` — per-component contracts.
-- `harness-designing` — component review harness.
+- `design-system-authoring` — tokens, base components, their contracts and the review harness.
 - `prototype-designing` — library prototype HTML (layout, flow, variants).
 - `ux-rules` — user-facing forms, entity add/edit/remove flows.
 
