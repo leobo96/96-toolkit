@@ -1,5 +1,5 @@
 # Rename dictionary for skills, commands and agents. Columns: kind, old, new, mode.
-# mode `word`: replace the name wherever it stands as a whole token. mode `slash`: replace only `/old` and `old.md` (short names that are also plain words). Mode `ref`: replace only skill references (`plugin:old` outside admin, `skills/old`, `skill: old`, skill `old`), for a name that a command or plain prose still uses; files and bare list items are left to hand.
+# mode `word`: replace the name wherever it stands as a whole token. mode `slash`: replace only `/old` and `old.md` (short names that are also plain words). Mode `ref`: replace only the skill's own `plugin:old` (not a `/command`), for a name that a command or plain prose still uses; bare names, paths, files and folders are left to hand.
 # Convention: `px-` = tied to Plannix; skill, agent and script names carry no brand prefix. Add a row for every rename, then run:
 #   python3 scripts/apply-renames.py <path>... [--dry-run]
 # on this repo and on every repo or memory folder that vendors the plugin. The script is idempotent: a second run changes nothing.
@@ -97,7 +97,7 @@ command	leo-curate-knowledge-wiki	curate-wiki	word
 command	leo-extract-shared-ui-components	extract-components	word
 command	leo-merge-base-to-integration	backport-to-staging	word
 command	leo-production-hotfix	use-case-hotfix	word
-command	leo-rank-next-actions	whats-next	word
+command	leo-rank-next-actions	progress-showing	word
 command	leo-ship-feature-pr	ship	word
 command	leo-write-handoff-note	handoff	word
 
@@ -829,3 +829,4 @@ skill	ui-design	ui-design-rules	ref
 skill	decision-artifact	decision-artifact-creating	ref
 skill	create-slides-artifact	slide-artifact-creating	ref
 skill	refresh-site-ui	use-case-refresh-site-ui	ref
+skill	handoff	handoff-giving	ref
