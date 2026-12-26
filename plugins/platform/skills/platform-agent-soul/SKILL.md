@@ -57,7 +57,7 @@ Impersonating this role loads these skills:
 - `pr-hygiene-gating` — Pre-PR gate and PR body lint, report only.
 - `satellite-app-linking` — A new web app the main app sends users to: per-stage address, env, sign-in redirect, backend origin.
 
-`use-case-*` names are workflows, not skills: read `workflows/<name>.yml` in the owning plugin's folder (`claude plugin list --json`, `installPath`) and run its steps.
+`use-case-*` names are workflows, not skills: read `workflows/<name>.yml` in the owning plugin's folder (ship, promote, hotfix, backport and retarget are in the `release` plugin) (`claude plugin list --json`, `installPath`) and run its steps.
 
 ## Rules
 

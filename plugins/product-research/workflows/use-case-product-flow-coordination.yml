@@ -7,9 +7,13 @@ depends_on:
   - workflow: use-case-run-idea-to-prd
     reason: "Spec step of product flow"
   - workflow: use-case-run-designer-quality-review
+    plugin: delivery
     reason: "Design review step of product flow"
   - skill: spec-driven-coding
     reason: "Code implementation step of product flow"
+  - workflow: use-case-run-umbrella-pr-ship
+    plugin: delivery
+    reason: "Ship step of product flow"
 steps:
   - id: spec-step
     workflow: use-case-run-idea-to-prd
@@ -22,6 +26,7 @@ steps:
     depends_on: []
   - id: design-review-step
     workflow: use-case-run-designer-quality-review
+    plugin: delivery
     inputs:
       prd_page: "{{ steps.spec-step.outputs.prd_page }}"
     outputs:
@@ -41,6 +46,7 @@ steps:
       - design-review-step
   - id: ship-step
     workflow: use-case-run-umbrella-pr-ship
+    plugin: delivery
     inputs:
       pr_url: "{{ steps.implement-step.outputs.pr_url }}"
     outputs:

@@ -1909,7 +1909,7 @@
     },
     {
       "name": "preflight-checking",
-      "description": "Use when checking repository state before work: overlapping changes on the base branch, stale local base, active cloud account, branch and worktree ownership and issue status. Report-only.",
+      "description": "Use when starting or shipping a ticket, opening a branch for a tracker issue, or before a hotfix: overlapping work, stale local base, active cloud account, branch and worktree ownership, issue status. Report-only.",
       "plugin": "platform",
       "kind": "skill",
       "path": "plugins/platform/skills/preflight-checking/SKILL.md"
@@ -2476,7 +2476,7 @@
     },
     {
       "name": "web-page-building",
-      "description": "Use when building or changing a public web page - landing, marketing, pricing, docs, blog, portfolio: the gates, renders, reviews and report every such job shares.",
+      "description": "Use when building or changing a public web page - landing, marketing, pricing, docs, blog, portfolio. Not for app screens, decks or the leobo96 personal site, which has its own refresh rules.",
       "plugin": "visual",
       "kind": "skill",
       "path": "plugins/visual/skills/web-page-building/SKILL.md"

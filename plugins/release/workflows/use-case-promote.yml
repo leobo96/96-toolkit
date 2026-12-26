@@ -7,15 +7,22 @@ inputs:
   - name: target_branch
     type: string
 depends_on:
+  - skill: preflight-checking
+    reason: "Verifies repository state before promoting"
   - skill: releases-releasing
 steps:
+  - id: preflight
+    skill: preflight-checking
+    inputs:
+      action: "check"
+    depends_on: []
   - id: open-promote-pr
     skill: releases-releasing
     inputs:
       action: "promote"
       source: "{{ inputs.source_branch }}"
       target: "{{ inputs.target_branch }}"
-    depends_on: []
+    depends_on: [preflight]
 timeout: 1200
 retries: 1
 on_failure: escalate_to_user

@@ -36,6 +36,8 @@ Asked to do a whole job (not loaded only for its rules), run its workflow in `de
 - retarget branch: the `release` plugin's `workflows/use-case-retarget-branch.yml`
 - ship: the `release` plugin's `workflows/use-case-ship.yml`
 
+These five jobs ask through ask-user before every merge, shared-branch push or delete; this overrides the back-port and CI-fix exceptions below.
+
 A step naming this skill means these rules. Another plugin's folder comes from `claude plugin list --json` (`installPath`).
 
 ## Fallback flow (by roles)
@@ -44,7 +46,7 @@ This flow applies unless the repo's CLAUDE.md specifies its own flow, or the use
 - **Integration branch (optional):** a long-lived branch that must receive every base-branch merge.
 - **Release branch (optional):** where production ships from.
 
-The concepts and keys the git-flow workflows read (`use-case-promote`, `use-case-backport`, the hotfix skill, `use-case-ship`, `preflight-checking`) are defined in the `repo-vocabulary` dependency.
+The concepts and keys the git-flow workflows read (`use-case-promote`, `use-case-backport`, `use-case-hotfix`, `use-case-ship`, `preflight-checking`) are defined in the `repo-vocabulary` dependency.
 
 If `Base branch` has no value, ask the user once via ask-user and suggest saving the answer under that key. Flows that need an Integration or Release branch (promotion PRs, back-port) apply only when the repo's vocabulary sets it, and are skipped otherwise.
 

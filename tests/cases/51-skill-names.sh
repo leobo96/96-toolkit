@@ -22,4 +22,7 @@ for w in "$SRC"/plugins/*/workflows/*.yml; do
 done
 check "every workflow is linked by a command, a skill or another workflow" "$unreached" ""
 check "no workflow step or dependency names a workflow as a skill" "$(grep -lE '^[[:space:]]*-?[[:space:]]*skill: use-case-' "$SRC"/plugins/*/workflows/*.yml "$SRC"/plugins/*/skills/*/SKILL.md | tr '\n' ' ')" ""
+listed_wf="$(awk '/^## `/{m=$2; gsub(/`/,"",m)} /^- workflow `/{n=$3; gsub(/`/,"",n); print m "/" n}' "$SRC/plugins/management/modules.md" | sort)"
+real_wf="$(for w in "$SRC"/plugins/*/workflows/*.yml; do d="${w%/workflows/*}"; n="$(basename "$w" .yml)"; echo "${d##*/}/$n"; done | sort)"
+check "the module map lists every workflow under its plugin, and no other" "$(comm -3 <(echo "$listed_wf") <(echo "$real_wf") | tr '\n\t' '  ')" ""
 ok

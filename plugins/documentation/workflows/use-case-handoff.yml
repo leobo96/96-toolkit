@@ -9,15 +9,15 @@ outputs:
   - name: report
     type: string
 depends_on:
-  - skill: handoff
+  - skill: handoff-giving
     reason: "Holds the rules for every step"
 steps:
   - id: gather
-    skill: handoff
+    skill: handoff-giving
     description: "Gather what is done, open and risky, from the session."
     depends_on: []
   - id: write
-    skill: handoff
+    skill: handoff-giving
     description: "Write the note with secrets redacted."
     depends_on: [gather]
 timeout: 1800

@@ -94,12 +94,9 @@ DevEx skills: improve agent capabilities, set context, change model mix, codebas
 - skill `command-skill-aliasing`
 - skill `text-cutting`
 - skill `enforcement-opportunities-finding`
-- workflow `use-case-monorepo-health-check`
-- workflow `use-case-declutter-cleanup`
 - skill `prompt-auditing`
 - skill `verification-before-completing`
-- workflow `use-case-dev-servers`
-- workflow `use-case-feature-map`
+- workflow `use-case-add-rule`
 
 Depends on: none
 
@@ -217,7 +214,6 @@ Product platform and product-feature skills: code review conventions, frontend l
 - skill `principles-coding`
 - skill `ddd-cqrs-rules`
 - skill `email-rules`
-- workflow `use-case-extract-components`
 - skill `component-extracting`
 - skill `frontend-api-rules`
 - skill `frontend-craft-rules`
@@ -229,8 +225,6 @@ Product platform and product-feature skills: code review conventions, frontend l
 - skill `storybook-rules`
 - skill `typescript-rules`
 - skill `zod-schema-rules`
-- workflow `use-case-ci-failure-fixing`
-- workflow `use-case-checks-preflight`
 - skill `preflight-checking`
 - skill `pr-hygiene-gating`
 - skill `satellite-app-linking`
@@ -239,8 +233,13 @@ Depends on: none
 
 ## `release` (library)
 
-Release commands for the plugin owner: ship, promote, backport, hotfix and retarget a branch. User-invoked only (disable-model-invocation: true); each aliases the platform skill that holds the rules.
+Release workflows: ship, promote, backport, hotfix and retarget a branch. Their rules live in the platform plugin.
 
+- workflow `use-case-backport`
+- workflow `use-case-hotfix`
+- workflow `use-case-promote`
+- workflow `use-case-retarget-branch`
+- workflow `use-case-ship`
 
 Depends on: none
 
@@ -372,7 +371,6 @@ Depends on: none
 
 Quality assurance skills: independent verification before completion, test architecture and layers, test suite auditing, QA sign-off gate before shipping.
 
-- workflow `use-case-resume-e2e-audit`
 - workflow `use-case-resume-e2e-audit`
 - agent `qa`
 - workflow `use-case-ci-failure-fixing`

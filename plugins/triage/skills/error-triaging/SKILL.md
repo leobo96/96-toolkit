@@ -50,7 +50,7 @@ Input = `$ARGUMENTS` if given, else the unresolved error-monitoring issues of ev
 1. List and rank the issues (`references/triage-errors.md`).
 2. Root-cause each cluster from the code and the events: what emits it, since when, who is hit, what the evidence proves and what is still a hypothesis (say so).
 3. Class each finding (regression, flaky, log-only, data coverage, unclear) and name the outcome it points to: fix, defer, resolve, decision.
-4. Hand the findings to `use-case-run-prod-error-resolution` when the user wants them fixed.
+4. Hand the findings to `../../workflows/use-case-run-prod-error-resolution.yml` when the user wants them fixed.
 
 ## Output
 Findings per cluster (one line each), the TL;DR table, then the ask-user. No per-issue essays in chat.

@@ -25,11 +25,13 @@ steps:
       - scope-first
   - id: approve
     description: "Show every item with its proof and ask once; delete and edit only what was shown and approved."
+    outputs:
+      - approved_list
     depends_on:
       - dry-run-scout
   - id: apply-cleanup
     inputs:
-      deletion_list: "{{ steps.dry-run-scout.outputs.deletion_list }}"
+      deletion_list: "{{ steps.approve.outputs.approved_list }}"
     outputs:
       - cleanup_result
     depends_on:

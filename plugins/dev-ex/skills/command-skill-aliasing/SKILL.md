@@ -42,7 +42,7 @@ A user-invoked command that needs implementation lives as a skill in its role's 
 git mv plugins/<owner-plugin>/commands/<name> plugins/<target-plugin>/skills/<skill>
 ```
 
-`<skill>` is `use-case-<command>` for a job with several steps (it is then the skill of step 3, not a second one), otherwise the technique's `<noun>-<verb-ing>` name.
+`<skill>` is the technique's `<noun>-<verb-ing>` name. A job with several steps is not a skill: it becomes the workflow of step 3, and only its rules move to a skill.
 
 Move all contents: `SKILL.md`, `references/`, `scripts/`.
 

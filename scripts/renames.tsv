@@ -717,7 +717,7 @@ skill	reviewer-convention-audit	convention-auditing	word
 skill	reviewer-frontend-load-speed	load-speed-reviewing	word
 skill	git-flow-release	releases-releasing	word
 skill	persisted-schema-migration	migration-schema-persisting	word
-skill	preflight-checks	use-case-checks-preflight	word
+skill	preflight-checks	preflight-checking	word
 skill	sst-stage-ops	sst-stage-operating	word
 skill	merge-gate	merge-gating	word
 skill	pr-hygiene-gate	pr-hygiene-gating	word
@@ -781,8 +781,8 @@ skill	wiki-guidelines	wiki-rules	word
 skill	write-team-messages	team-message-writing	word
 skill	add-catalog-cache	cache-adding	word
 skill	assign-issue	issue-assigning	word
-skill	checks-preflight	use-case-checks-preflight	word
-skill	e2e-score-to-max	use-case-e2e-score-to-max	word
+skill	checks-preflight	preflight-checking	word
+skill	e2e-score-to-max	e2e-score-raising	word
 skill	ddd-cqrs-backend	ddd-cqrs-rules	word
 skill	frontend-api-layer	frontend-api-rules	word
 skill	serverless-backend	serverless-rules	word

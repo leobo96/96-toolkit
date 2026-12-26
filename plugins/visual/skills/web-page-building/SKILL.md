@@ -1,6 +1,6 @@
 ---
 name: web-page-building
-description: "Use when building or changing a public web page - landing, marketing, pricing, docs, blog, portfolio: the gates, renders, reviews and report every such job shares."
+description: "Use when building or changing a public web page - landing, marketing, pricing, docs, blog, portfolio. Not for app screens, decks or the leobo96 personal site, which has its own refresh rules."
 user-invocable: false
 argument-hint: <the page to build or change, and its audience or what should improve>
 capabilities:
@@ -83,7 +83,7 @@ Before the plan or the depth choice, the `references` step runs: pass the `desig
 
 1. **Ground.** Product context (`product-context` dependency), project facts,
    and the `design-model` gate on DESIGN.md. A missing file does not stop here,
-   whatever the gate says: with existing code, run `use-case-init-design` first; with
+   whatever the gate says: with existing code, run `../../workflows/use-case-init-design.yml` first; with
    none, the token plan of step 4 is the proposal. Any other P0 stops the run.
 2. **Frame.** Mode per section, kind, one primary action, audience, traffic
    source. Where it lives: repo, path, stack, URL, and whether it replaces,
@@ -125,7 +125,7 @@ checked on a real render and on which widths, and what was not.
 Before the plan or the depth choice, the `references` step runs: pass the `design-repository` gate and write the record in the decision log, starting that file then.
 
 1. **Ground.** Product context (`product-context` dependency), project facts,
-   and the `design-model` gate on DESIGN.md. Missing file: run `use-case-init-design`
+   and the `design-model` gate on DESIGN.md. Missing file: run `../../workflows/use-case-init-design.yml`
    from the existing code, then continue. Any other P0 stops the run. Changing
    the page needs its source. With only a URL, skip the DESIGN.md gate and the
    visual review: report the baseline and the three answers test, then stop.
