@@ -23,6 +23,8 @@ depends_on:
     reason: "Implements feature code"
   - skill: routing-doing
     reason: "Sizes the change; the tier decides which gates below run"
+  - skill: pre-work-checks
+    reason: "Stale base and overlapping work, before any code"
   - skill: prototype-gate
     reason: "Reviewed prototype and pick before the plan of a visible change"
   - skill: plan-gate
@@ -40,6 +42,14 @@ depends_on:
   - skill: shipping
     reason: "Opens, gates and merges the pull request"
 steps:
+  - id: preflight-feature
+    skill: pre-work-checks
+    description: "Check the base and overlapping work before anything is written."
+    inputs:
+      feature_description: "{{ inputs.feature_description }}"
+    outputs:
+      - preflight
+    depends_on: []
   - id: spec-feature
     description: "Research, scope, and write the spec (goals, non-goals, structure, acceptance) to the Plans folder; it is the design document the next steps read."
     skill: spec-driven-coding
@@ -49,9 +59,11 @@ steps:
     outputs:
       - spec_path
       - feature_scope
-    depends_on: []
+    depends_on:
+      - preflight-feature
   - id: prototype-feature
     skill: prototype-gate
+    description: "prototype_pick is the decision the gate records."
     inputs:
       design_doc: "{{ steps.spec-feature.outputs.spec_path }}"
     outputs:
@@ -60,7 +72,9 @@ steps:
       - spec-feature
   - id: plan-feature
     skill: plan-gate
+    description: "Name the e2e specs to write, and propose the e2e run as the routing-doing rules say."
     inputs:
+      spec_path: "{{ steps.spec-feature.outputs.spec_path }}"
       goal: "{{ steps.spec-feature.outputs.feature_scope }}"
       constraints: "{{ steps.prototype-feature.outputs.prototype_pick }}"
     outputs:
@@ -69,9 +83,11 @@ steps:
       - prototype-feature
   - id: issue-feature
     skill: issue-creation
-    description: "Only when the repo sets a Tracker: use the given issue, else create one from the spec and plan."
+    description: "Only when the repo sets a Tracker: use the given issue, else create one from the request, the spec when there is one, and the plan."
     inputs:
       issue: "{{ inputs.issue }}"
+      feature_description: "{{ inputs.feature_description }}"
+      acceptance_criteria: "{{ inputs.acceptance_criteria }}"
       spec_path: "{{ steps.spec-feature.outputs.spec_path }}"
       plan: "{{ steps.plan-feature.outputs.plan_result }}"
     outputs:
@@ -108,6 +124,7 @@ steps:
       - review-feature
   - id: verify-feature
     skill: completion-evidence
+    description: "A file or message the feature produces is opened and checked."
     inputs:
       diff: "{{ steps.implement-feature.outputs.files_changed }}"
       findings: "{{ steps.review-feature.outputs.findings }}"
@@ -118,8 +135,11 @@ steps:
       - check-ui
   - id: open-pr-feature
     skill: shipping
-    description: "Commit, push and open the pull request, naming the issue key; no merge."
+    description: "Only when the UI check is done or skipped: run the pre-PR gate, then commit, push and open the pull request with the issue key in its title or branch and the evidence in its body; no merge."
     inputs:
+      review: "{{ steps.review-feature.outputs.findings }}"
+      ui_verdict: "{{ steps.check-ui.outputs.ui_verdict }}"
+      evidence: "{{ steps.verify-feature.outputs.evidence }}"
       issue_key: "{{ steps.issue-feature.outputs.issue_key }}"
       diff: "{{ steps.implement-feature.outputs.files_changed }}"
     outputs:
@@ -129,6 +149,9 @@ steps:
   - id: sign-off-feature
     skill: quality-gate
     inputs:
+      spec_path: "{{ steps.spec-feature.outputs.spec_path }}"
+      plan: "{{ steps.plan-feature.outputs.plan_result }}"
+      acceptance_criteria: "{{ inputs.acceptance_criteria }}"
       pr_url: "{{ steps.open-pr-feature.outputs.pr_url }}"
       diff: "{{ steps.implement-feature.outputs.files_changed }}"
       evidence: "{{ steps.verify-feature.outputs.evidence }}"
@@ -141,6 +164,7 @@ steps:
     skill: security-gate
     description: "Only for a change touching auth, record ownership, personal data, headers, an integration or a dependency."
     inputs:
+      pr_url: "{{ steps.open-pr-feature.outputs.pr_url }}"
       diff: "{{ steps.implement-feature.outputs.files_changed }}"
     outputs:
       - security_verdict
@@ -148,7 +172,7 @@ steps:
       - sign-off-feature
   - id: ship-feature
     skill: shipping
-    description: "Merge only when the sign-off passes, and the security gate when it ran."
+    description: "Merge only with a passing QA sign-off, and a passing security verdict when the change needs one; a declined or stopped gate is not a pass."
     inputs:
       pr_url: "{{ steps.open-pr-feature.outputs.pr_url }}"
       evidence: "{{ steps.verify-feature.outputs.evidence }}"

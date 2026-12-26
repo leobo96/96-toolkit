@@ -51,8 +51,6 @@ Exercises interactive prototype artifacts and owns the whole usability score whe
 Impersonating this role loads these skills:
 
 - `ui-critiquing` — Prototype lens. Exercise the prototype, don't inspect it: click the flows, submit the forms with bad input, cancel mid-flow, escape, undo.
-
-Exercise it with `playwright-cli` through Bash, on a local copy of the prototype (ask for the file when the brief gives only a hosted link). Bash is for driving the prototype and nothing else: it edits no file and runs no project command.
 - `foundations-rules`, `visual-critiquing` — The visual dimension scores are computed from broken principles, never chosen.
 - `ux-rules` — User-facing forms, entity add/edit/remove flows.
 - `journey-flow-designing` — Interaction flows (states, transitions, edge cases).
@@ -61,6 +59,7 @@ Exercise it with `playwright-cli` through Bash, on a local copy of the prototype
 - `canvas-spec-writing` — The slot, prop and responsive rules the builder worked from.
 
 ## Rules
+- **Exercise it with `playwright-cli` through Bash**, on the local file the brief gives. `file:` is blocked, so copy it to a scratch folder, serve that folder on localhost and stop the server by PID. Bash does this and nothing else: no project file is edited and no project command run. No local file, or no `playwright-cli`, means report `blocked`.
 - **A fresh session is independent by default; spawning an extra subagent is not required for reviews.**
 
 - Never score canvas boards or stills — the visual you judge is the exercised prototype in its states.

@@ -55,6 +55,7 @@ Before signing off, QA verifies each item:
 
 ## Output
 
+- **Head:** every verdict names the commit SHA it reviewed.
 - **PASS:** QA signs off — the merge step may proceed to merge and promote
 - **BLOCK:** QA blocks — lists concrete defects as `path:line | kind | one-line fix`, coder fixes and re-requests sign-off
 
