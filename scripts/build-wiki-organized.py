@@ -146,7 +146,7 @@ PAGE_MAP = [
     ("ORGANOGRAM_TARGET_STATE.md", "concepts/org-model.md", "Organigram — target state", []),
     ("layout.md", "concepts/policy-and-mechanism.md", "Policy and mechanism", []),
     ("enforcement.md", "concepts/policy-and-mechanism.md", "Rule to enforcer map", ["dev-ex"]),
-    ("designing-visual.md", "concepts/designing-visual.md", "Visual design", ["visual"]),
+    ("visual-designing.md", "concepts/visual-designing.md", "Visual design", ["visual"]),
     ("skills.md", "concepts/skills.md", "Skills", []),
     ("skills-by-intent.md", "concepts/skills-by-intent.md", "Skills by intent", []),
     ("harness-mapping.md", "concepts/repo-vocabulary.md", "Repo vocabulary", ["dev-ex"]),
@@ -294,7 +294,7 @@ The wiki is curated from `docs/raw_sources/` and from the skills and agents of t
 - [Org model](concepts/org-model.md)
 - [Policy and mechanism](concepts/policy-and-mechanism.md)
 - [Repo vocabulary](concepts/repo-vocabulary.md)
-- [Visual design](concepts/designing-visual.md)
+- [Visual design](concepts/visual-designing.md)
 - [Skills](concepts/skills.md)
 - [Skills by intent](concepts/skills-by-intent.md)
 

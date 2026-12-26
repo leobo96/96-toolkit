@@ -1,0 +1,21 @@
+name: use-case-checks-preflight
+kind: workflow
+description: "Use when starting or shipping a ticket, opening a branch for a tracker issue, or before a hotfix, checking overlapping work on the base branch, stale local base, active cloud account, branch and worktree ownership and issue status"
+inputs:
+  - name: argument
+    type: string
+    description: "The argument given to the command"
+outputs:
+  - name: report
+    type: string
+steps:
+  - id: check
+    description: "Run the report-only checks."
+    depends_on: []
+  - id: report
+    description: "Table of results and the single first action."
+    depends_on: [check]
+timeout: 1800
+retries: 1
+on_failure: escalate_to_user
+idempotency_key: "{{ workflow_id }}:use-case-checks-preflight"

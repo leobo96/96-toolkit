@@ -10,7 +10,7 @@
 
 ## 1. Purpose
 
-Establish visual direction (color, typography, spacing, surfaces, motion, dark mode) as a **precondition gate** for both the component-library agent and the design-flow agent. Neither may proceed without a visual direction document. Outputs a designing-visual document — never production code.
+Establish visual direction (color, typography, spacing, surfaces, motion, dark mode) as a **precondition gate** for both the component-library agent and the design-flow agent. Neither may proceed without a visual direction document. Outputs a visual-designing document — never production code.
 
 This is distinct from UX research (Mobbin/Refero references) and from component-library builds. Visual direction decides *how it looks*; component library decides *what blocks exist*; design flow decides *which options the user picks*.
 
@@ -40,7 +40,7 @@ No agent hands work to another agent directly; all hand-offs go through manager-
 
 ## 4. What the agent produces
 
-A **visual-direction document** (per the `designing-visual` skill contract) covering:
+A **visual-direction document** (per the `visual-designing` skill contract) covering:
 
 1. **Color** — light and dark mode palettes in oklch, roles (surface-page, surface-raised, text-primary, text-secondary, text-inverse, accent-primary, accent-fill, feedback-ok/warn/error).
 2. **Typography** — families (ui, display, mono), roles (display, hero, section-heading, body, caption) with size, weight, lineHeight, letterSpacing.
@@ -50,7 +50,7 @@ A **visual-direction document** (per the `designing-visual` skill contract) cove
 6. **Borders & depth** — shadows over borders for elevation; nested radii derived from parent radius; dark mode flattens shadows to rings.
 7. **Rules (Do's and Don'ts)** — hierarchy before decoration, space is the layout, every control has every state, restraint.
 
-**Output shape:** a designing-visual document (per `plugins/visual/skills/designing-visual/SKILL.md`), by reference. Never source code, never React, never Tailwind classes.
+**Output shape:** a visual-designing document (per `plugins/visual/skills/visual-designing/SKILL.md`), by reference. Never source code, never React, never Tailwind classes.
 
 ---
 
@@ -87,12 +87,12 @@ Per `model-designing`: if `DESIGN.md` is missing or a placeholder (P0), stop and
 
 ## 8. Preloaded skills / tools (lane load)
 
-- `designing-visual` — produces the designing-visual document (surfaces, color, typography, layout, hierarchy).
+- `visual-designing` — produces the visual-designing document (surfaces, color, typography, layout, hierarchy).
 - `foundations-rules` — hierarchy, spacing, icons, shadows, borders, nested radii, dark-mode depth.
 - `color-rules` — color token selection and auditing.
 - `typography-rules` — type token selection and auditing.
 - `model-designing` — DESIGN.md existence and compliance gate.
-- `reviewing-critique-visual` — fresh-context review of the visual-direction document (never self-score).
+- `visual-critiquing` — fresh-context review of the visual-direction document (never self-score).
 
 **Tools:** Read, Grep, Glob, Write, Bash, Agent, AskUserQuestion, Skill, TodoWrite, WebFetch, WebSearch, Artifact, ArtifactData, ArtifactComments. (No `mcp__*` unless the user grants.)
 
@@ -103,11 +103,11 @@ Per `model-designing`: if `DESIGN.md` is missing or a placeholder (P0), stop and
 Outcome first:
 
 - **Outcome:** done / partial / blocked.
-- **Delivered:** visual-direction document (per `designing-visual`), by reference.
+- **Delivered:** visual-direction document (per `visual-designing`), by reference.
 - **Decisions:** color roles, typography roles, spacing scale, rounded values, motion durations, border/depth rules; alternatives rejected.
 - **Checks:** DESIGN.md gate result (P0/P1/P2/P3), contrast, dark-mode depth, every-control-every-state.
 - **Unverified:** what was not checked, or `none`.
-- **Open risks:** for the designing-visual reviewer (fresh-context review required — never self-certify).
+- **Open risks:** for the visual-designing reviewer (fresh-context review required — never self-certify).
 - **Next steps:** hand visual-direction document to component-library agent and/or design-flow agent to unblock them; or `none`.
 - **Outside requests:** any outside-system changes the entry shell must fulfill.
 
@@ -118,10 +118,10 @@ Outcome first:
 - [ ] manager-entry can dispatch the visual direction agent and receive a structured report.
 - [ ] Budget gate offers the 4 modes; chosen mode drives who produces the document.
 - [ ] Visual-direction document covers color, typography, spacing, rounded, motion, borders/depth, rules.
-- [ ] Document is a designing-visual document per `designing-visual` skill contract — never production code.
+- [ ] Document is a visual-designing document per `visual-designing` skill contract — never production code.
 - [ ] DESIGN.md gate: missing/placeholder DESIGN.md (P0) stops flow and routes to this agent.
 - [ ] Component-library agent and design-flow agent cannot start without the visual-direction document (enforced as a reported precondition, not silently bypassed).
-- [ ] Output is reviewed by `reviewing-critique-visual` in a fresh context — never self-scored.
+- [ ] Output is reviewed by `visual-critiquing` in a fresh context — never self-scored.
 - [ ] Token names, not raw values, in the document (DESIGN.md gate).
 
 ---
@@ -130,5 +130,5 @@ Outcome first:
 
 - Where does the visual-direction document live (comms/, docs/raw_sources/, or alongside DESIGN.md)?
 - Registration of this agent in `plugins/management/agents.md` and `plugins/management/registry.md` (to be added after PRD sign-off).
-- Whether the visual direction agent also writes DESIGN.md frontmatter or only the designing-visual document (proposed: document only; DESIGN.md writing is a separate step owned by the consumer or the user).
+- Whether the visual direction agent also writes DESIGN.md frontmatter or only the visual-designing document (proposed: document only; DESIGN.md writing is a separate step owned by the consumer or the user).
 

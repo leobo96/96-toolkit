@@ -24,7 +24,7 @@ flowchart TB
     classDef step fill:#e3f2fd,stroke:#1565c0,stroke-width:2px
 ```
 
-0. **Standards first.** Read the `wiki-guidelines` skill and the industry standards it holds. For a redesign or a new structure, refresh that reference first (explore industry standards, open every source you quote, date it), then prototype (`prototype-gate`), then build. Its build checklist is the acceptance for the result.
+0. **Standards first.** Read the `wiki-rules` skill and the industry standards it holds. For a redesign or a new structure, refresh that reference first (explore industry standards, open every source you quote, date it), then prototype (`prototype-gate`), then build. Its build checklist is the acceptance for the result.
 
 1. **Read raw sources.** Each wiki page maps to one or more files in `docs/raw_sources/`. Those files are the source of content.
 

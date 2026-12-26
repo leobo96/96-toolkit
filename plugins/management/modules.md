@@ -33,6 +33,10 @@ Every command a person can type. Each loads the owning skill in another plugin a
 - command `triage-sentry-nonprod`
 - command `triage-sentry-prod`
 - command `whats-next`
+- command `create-slides-artifact`
+- command `decision-artifact`
+- command `handoff`
+- command `refresh-site-ui`
 
 ## `copywriting` (role)
 
@@ -65,6 +69,7 @@ Depends on: none
 
 DevEx skills: improve agent capabilities, set context, change model mix, codebase health (monorepo, declutter), enforcement discovery.
 
+- skill `skills-naming-rules`
 - skill `skills-organization-adding`
 - skill `analytics-tracking-auditing`
 - skill `command-skill-aliasing`
@@ -85,21 +90,21 @@ Engineering skills catalogue: product-engineering rules for backend (serverless,
 - agent `eng-reviewer`
 - agent `eng`
 - skill `app-routing-rules`
-- skill `auth`
+- skill `auth-rules`
 - skill `spec-driven-coding`
 - skill `principles-coding`
-- skill `ddd-cqrs-backend`
-- skill `email`
+- skill `ddd-cqrs-rules`
+- skill `email-rules`
 - skill `eng-agent-soul`
 - skill `eng-reviewer-agent-soul`
 - skill `extract-components`
-- skill `frontend-api-layer`
+- skill `frontend-api-rules`
 - skill `frontend-craft-rules`
 - skill `react-component-rules`
 - skill `convention-auditing`
 - skill `load-speed-reviewing`
 - skill `security-rules`
-- skill `serverless-backend`
+- skill `serverless-rules`
 - skill `storybook-rules`
 - skill `typescript-rules`
 - skill `zod-schema-rules`
@@ -118,17 +123,20 @@ Documentation skills: docs governance — every doc produced is saved in docs/ra
 
 - agent `librarian-builder`
 - agent `librarian-reviewer`
-- skill `create-slides-artifact`
+- skill `use-case-create-slides-artifact`
+- skill `use-case-decision-artifact`
+- skill `use-case-handoff`
+- skill `slide-artifact-creating`
 - skill `use-case-curate-wiki`
-- skill `decision-artifact`
-- skill `docs-governance`
-- skill `handoff`
+- skill `decision-artifact-creating`
+- skill `docs-rules`
+- skill `handoff-giving`
 - skill `librarian-builder-agent-soul`
 - skill `librarian-reviewer-agent-soul`
 - skill `use-case-write-docs`
 - skill `use-case-write-support-articles`
-- skill `wiki-guidelines`
-- skill `write-team-messages`
+- skill `wiki-rules`
+- skill `team-message-writing`
 
 Depends on: none
 
@@ -167,7 +175,7 @@ Platform and release skills: SST stage ops, cloud infrastructure management, shi
 - skill `migration-schema-persisting`
 - skill `platform-agent-soul`
 - skill `pr-hygiene-gating`
-- skill `checks-preflight`
+- skill `use-case-checks-preflight`
 - skill `satellite-app-linking`
 - skill `sst-stage-operating`
 
@@ -178,24 +186,24 @@ Depends on: none
 Product platform and product-feature skills: code review conventions, frontend load speed, coder spec-driven workflow, DDD/CQRS backend, serverless backend, frontend API layer, React components, routing-doing, TypeScript/Zod, Storybook, security rules, coding principles, component extraction, scaffold, CI failure fixing, preflight checks, PR hygiene gate.
 
 - skill `app-routing-rules`
-- skill `auth`
+- skill `auth-rules`
 - skill `spec-driven-coding`
 - skill `principles-coding`
-- skill `ddd-cqrs-backend`
-- skill `email`
+- skill `ddd-cqrs-rules`
+- skill `email-rules`
 - skill `extract-components`
-- skill `frontend-api-layer`
+- skill `frontend-api-rules`
 - skill `frontend-craft-rules`
 - skill `react-component-rules`
 - skill `convention-auditing`
 - skill `load-speed-reviewing`
 - skill `security-rules`
-- skill `serverless-backend`
+- skill `serverless-rules`
 - skill `storybook-rules`
 - skill `typescript-rules`
 - skill `zod-schema-rules`
 - skill `use-case-ci-failure-fixing`
-- skill `checks-preflight`
+- skill `use-case-checks-preflight`
 - skill `pr-hygiene-gating`
 - skill `satellite-app-linking`
 
@@ -210,10 +218,10 @@ Depends on: none
 
 ## `session` (library)
 
-Session habits for working with the person: ask-user decisions, the main working loop, what is next, the progress bar, agent conduct rules and the owner's personal preferences-reading. Includes the asking-questions, main and next-optimizing commands.
+Session habits for working with the person: ask-user decisions, the main working loop, what is next, the progress bar, agent conduct rules and the owner's personal preferences-reading. Includes the question-asking, main and next-optimizing commands.
 
 - skill `agent-behavior-rules`
-- skill `asking-questions`
+- skill `question-asking`
 - skill `preferences-reading`
 - skill `progress-showing`
 - skill `next-optimizing`
@@ -241,9 +249,9 @@ UI design as a library: design-system rules, tokens, components and contracts, c
 - agent `prototype-reviewer`
 - agent `mockup-builder`
 - agent `mockup-reviewer`
-- skill `spec-canvas`
+- skill `canvas-spec-writing`
 - skill `agents-md-designing`
-- skill `auditing-current-ux`
+- skill `current-ux-auditing`
 - skill `checks-components-designing`
 - skill `components-designing`
 - skill `contracts-designing`
@@ -253,37 +261,36 @@ UI design as a library: design-system rules, tokens, components and contracts, c
 - skill `templates-designing`
 - skill `tokens-designing`
 - skill `triage-designing`
-- skill `template-building-ui`
+- skill `ui-template-building`
 - skill `prototype-builder-agent-soul`
 - skill `prototype-reviewer-agent-soul`
 - skill `ui-copy-rules`
-- skill `reviewing-critique-ui`
-- skill `ui-design`
+- skill `ui-critiquing`
+- skill `ui-design-rules`
 - skill `mockup-builder-agent-soul`
 - skill `mockup-reviewer-agent-soul`
-- skill `planning-prototype`
+- skill `prototype-planning`
 - skill `ui-motion-rules`
-- skill `designing-prototype`
-- skill `designing-journey-flow`
+- skill `prototype-designing`
+- skill `journey-flow-designing`
 - skill `ux-rules`
 
 Depends on: none
 
 ## `product-research` (role)
 
-Product research skills catalogue: idea to PRD, PRD to tracker work, tracker issues, PRODUCT.md context, product email practices, PLG, site UI refresh and PRD review. The `ux-researcher` role is delegated to the `ux-researcher-agent-soul` skill in `souls`.
+Product research skills catalogue: idea to PRD, PRD to tracker work, tracker issues, PRODUCT.md context, product email practices, PLG and PRD review. The `ux-researcher` role is delegated to the `ux-researcher-agent-soul` skill in `souls`.
 
 - agent `pm-reviewer`
 - agent `ux-researcher`
 - skill `issue-tracker-creating`
 - skill `practices-emailing`
-- skill `gathering-feature-evidence`
+- skill `feature-evidence-gathering`
 - skill `init-product`
 - skill `plan-braining`
-- skill `generating-plg`
+- skill `plg-generating`
 - skill `pm-reviewer-agent-soul`
 - skill `reviewing`
-- skill `refresh-site-ui`
 - skill `use-case-run-idea-to-prd`
 - skill `use-case-plan-my-cycle`
 - skill `use-case-prd-to-tracker-work`
@@ -300,13 +307,14 @@ Visual design shared by every surface, as a library: visual foundations (hierarc
 
 - agent `visual-design-builder`
 - agent `visual-design-reviewer`
+- skill `use-case-refresh-site-ui`
 - skill `color-rules`
 - skill `model-designing`
 - skill `foundations-rules`
 - skill `slide-design-rules`
 - skill `typography-rules`
-- skill `reviewing-critique-visual`
-- skill `designing-visual`
+- skill `visual-critiquing`
+- skill `visual-designing`
 - skill `visual-design-builder-agent-soul`
 - skill `visual-design-reviewer-agent-soul`
 - skill `init-design`
@@ -323,13 +331,13 @@ Quality assurance skills: independent verification before completion, test archi
 - agent `qa`
 - skill `use-case-ci-failure-fixing`
 - skill `verification-bug-fixing`
-- skill `e2e-score-to-max`
-- skill `walking-journey`
+- skill `use-case-e2e-score-to-max`
+- skill `journey-walking`
 - skill `use-case-pre-launch-sweep`
 - skill `qa-agent-soul`
-- skill `sign-off`
+- skill `sign-off-giving`
 - skill `test-architecture-rules`
-- skill `auditing-test-suite`
+- skill `test-suite-auditing`
 
 Depends on: none
 
@@ -338,7 +346,7 @@ Depends on: none
 Orchestration: sizing and routing-doing a request, the composition root (alias table and modules map), issue assignment and role impersonation.
 
 - agent `manager-entry`
-- skill `assign-issue`
+- skill `issue-assigning`
 - skill `roots-composing`
 - skill `role-impersonating`
 - skill `manager-entry-agent-soul`

@@ -19,8 +19,8 @@ capabilities:
       reason: References frontend-craft-rules in skill body
     - skill: ui-copy-rules
       reason: References ui-copy-rules in skill body
-    - skill: frontend-api-layer
-      reason: References frontend-api-layer in skill body
+    - skill: frontend-api-rules
+      reason: References frontend-api-rules in skill body
   effects:
     - asks_user: false
       writes_outside: false
@@ -46,7 +46,7 @@ Assumes TypeScript, React 19 (compiler on), Tailwind, react-hook-form + zod. Det
 - **Inline single-consumer indirection** (hook, helper, wrapper) unless it names a real concept or a second surface reuses it.
 - **Dumb components receive data as props, not hooks.** Pass `query.data.results`, never the whole query object.
 - **Semantic HTML**: `<ul>/<li>`, `<header>`, `<footer>`, never `<div>` for them. Navigation is a link wrapping the control, not `onClick={() => navigate(url)}`. A "link" with only `onClick` is a button.
-- **Container + Presentational in one file**, container first (for a routed page the page is the container, `references/page-architecture.md`). Presentational is `<Name>`, container `<Name>Container`. The container owns data: it calls the custom query hook (`frontend-api-layer`) and passes `query.data.results` down as props. Stories target the presentational. Props typing: see `references/page-architecture.md`.
+- **Container + Presentational in one file**, container first (for a routed page the page is the container, `references/page-architecture.md`). Presentational is `<Name>`, container `<Name>Container`. The container owns data: it calls the custom query hook (`frontend-api-rules`) and passes `query.data.results` down as props. Stories target the presentational. Props typing: see `references/page-architecture.md`.
 - **Layout vs content folders.** Layout shells (page chrome, sidebars, wrappers carrying no domain data) live in a `layout/` folder; content components (what the page shows) live in a sibling `components/` folder under the module/feature folder. A layout file never reads domain data or calls a query hook; a content component never renders page chrome. Never mix the two in one folder.
 - **The routing-doing layer owns routing-doing, query params and auth.** A module never imports a router hook; it takes the resolved value or an `onBack` callback as a prop.
 - **One source of truth for derived state.** A prop that seeds state goes in the `useState` initializer or `useForm({ defaultValues })`, never a `useEffect` that copies prop to state (async exception: `references/forms-and-validation.md`).
@@ -67,7 +67,7 @@ Assumes TypeScript, React 19 (compiler on), Tailwind, react-hook-form + zod. Det
 - `references/forms-and-validation.md`: RHF + form-schema setup, hydrate/submit mapping, validation placement.
 - `references/design-tokens-and-layout.md`: color/spacing/sizing/typography tokens, dates, layout, motion, Tailwind token traps.
 - `references/react19-and-traps.md`: react-hook-form render-lag trap, debugging UI/layout bugs.
-- Sibling skills: `zod-schema-rules` (schema shapes), `frontend-api-layer` (queries, mutations, optimistic updates, toasts), `storybook-rules` (stories), the `interface-copy` dependency (copy), the `ux-patterns` dependency (interaction patterns).
+- Sibling skills: `zod-schema-rules` (schema shapes), `frontend-api-rules` (queries, mutations, optimistic updates, toasts), `storybook-rules` (stories), the `interface-copy` dependency (copy), the `ux-patterns` dependency (interaction patterns).
 - `references/loading-states.md`: one loading state per surface (own markup with loading leaves), the `Loading` story, keeping it level with the loaded layout.
 - `references/component-api.md`: designing a component's public API, composition over configuration, compound components, controlled and uncontrolled state, slots, props that are hard to misuse. Working code in `references/component-api-implementation.md`.
 - Sibling: `frontend-craft-rules` (performance, forms, touch, mobile-web, AI-code cleanup).

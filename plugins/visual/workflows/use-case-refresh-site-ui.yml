@@ -1,0 +1,27 @@
+name: use-case-refresh-site-ui
+kind: workflow
+description: "When refreshing the UI of the leobo96.github.io personal site per DESIGN.md tokens"
+inputs:
+  - name: argument
+    type: string
+    description: "The argument given to the command"
+outputs:
+  - name: report
+    type: string
+depends_on:
+  - skill: design-repository
+    reason: "No design before Mobbin and Refero references"
+steps:
+  - id: references
+    description: "Pass the design references gate."
+    depends_on: []
+  - id: refresh
+    description: "Refresh the site inside DESIGN.md."
+    depends_on: [references]
+  - id: verify
+    description: "Check the rendered pages and report."
+    depends_on: [refresh]
+timeout: 1800
+retries: 1
+on_failure: escalate_to_user
+idempotency_key: "{{ workflow_id }}:refresh-site-ui"

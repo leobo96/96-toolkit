@@ -12,8 +12,8 @@ capabilities:
   preconditions:
     - skill: use-case-curate-wiki
       reason: References use-case-curate-wiki in skill body
-    - skill: docs-governance
-      reason: References docs-governance in skill body
+    - skill: docs-rules
+      reason: References docs-rules in skill body
   effects:
     - asks_user: false
       writes_outside: false
@@ -35,8 +35,8 @@ Drafts docs under `docs/raw_sources/`, wiki articles and skill docs from raw sou
 Impersonating this role loads these skills:
 
 - `use-case-curate-wiki` → Curate a domain page from raw sources.
-- `wiki-guidelines` → Build a wiki to the industry-standards build checklist; refresh the standards first for a redesign.
-- `docs-governance` → Save a doc in `docs/raw_sources/`.
+- `wiki-rules` → Build a wiki to the industry-standards build checklist; refresh the standards first for a redesign.
+- `docs-rules` → Save a doc in `docs/raw_sources/`.
 
 ## Rules
 

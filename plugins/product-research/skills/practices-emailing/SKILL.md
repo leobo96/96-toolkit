@@ -11,7 +11,7 @@ capabilities:
   preconditions:
     - skill: ui-copy-rules
       reason: References ui-copy-rules in skill body
-    - skill: email
+    - skill: email-rules
       reason: References email in skill body
   effects:
     - asks_user: false

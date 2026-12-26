@@ -23,11 +23,6 @@
       "permanent": true
     },
     {
-      "source": "/skills/add-catalog-cache{/}?",
-      "destination": "/en/docs/plugins/engineering/skills/add-catalog-cache/",
-      "permanent": true
-    },
-    {
       "source": "/skills/add-rule{/}?",
       "destination": "/en/docs/plugins/dev-ex/skills/add-rule/",
       "permanent": true
@@ -78,28 +73,8 @@
       "permanent": true
     },
     {
-      "source": "/skills/asking-questions{/}?",
-      "destination": "/en/docs/plugins/session/skills/asking-questions/",
-      "permanent": true
-    },
-    {
-      "source": "/skills/assign-issue{/}?",
-      "destination": "/en/docs/plugins/management/skills/assign-issue/",
-      "permanent": true
-    },
-    {
-      "source": "/skills/auditing-current-ux{/}?",
-      "destination": "/en/docs/plugins/ui-design/skills/auditing-current-ux/",
-      "permanent": true
-    },
-    {
-      "source": "/skills/auditing-test-suite{/}?",
-      "destination": "/en/docs/plugins/qa/skills/auditing-test-suite/",
-      "permanent": true
-    },
-    {
-      "source": "/skills/auth{/}?",
-      "destination": "/en/docs/plugins/engineering/skills/auth/",
+      "source": "/skills/auth-rules{/}?",
+      "destination": "/en/docs/plugins/engineering/skills/auth-rules/",
       "permanent": true
     },
     {
@@ -108,23 +83,28 @@
       "permanent": true
     },
     {
+      "source": "/skills/browser-devtools-testing{/}?",
+      "destination": "/en/docs/plugins/qa/skills/browser-devtools-testing/",
+      "permanent": true
+    },
+    {
       "source": "/skills/browser-port{/}?",
       "destination": "/en/docs/plugins/integrations/skills/browser-port/",
       "permanent": true
     },
     {
-      "source": "/skills/browser-testing-with-devtools{/}?",
-      "destination": "/en/docs/plugins/qa/skills/browser-testing-with-devtools/",
+      "source": "/skills/cache-adding{/}?",
+      "destination": "/en/docs/plugins/engineering/skills/cache-adding/",
+      "permanent": true
+    },
+    {
+      "source": "/skills/canvas-spec-writing{/}?",
+      "destination": "/en/docs/plugins/ui-design/skills/canvas-spec-writing/",
       "permanent": true
     },
     {
       "source": "/skills/checks-components-designing{/}?",
       "destination": "/en/docs/plugins/ui-design/skills/checks-components-designing/",
-      "permanent": true
-    },
-    {
-      "source": "/skills/checks-preflight{/}?",
-      "destination": "/en/docs/plugins/platform/skills/checks-preflight/",
       "permanent": true
     },
     {
@@ -188,11 +168,6 @@
       "permanent": true
     },
     {
-      "source": "/skills/create-slides-artifact{/}?",
-      "destination": "/en/docs/plugins/documentation/skills/create-slides-artifact/",
-      "permanent": true
-    },
-    {
       "source": "/skills/create-web-page{/}?",
       "destination": "/en/docs/plugins/visual/skills/create-web-page/",
       "permanent": true
@@ -203,18 +178,23 @@
       "permanent": true
     },
     {
+      "source": "/skills/current-ux-auditing{/}?",
+      "destination": "/en/docs/plugins/ui-design/skills/current-ux-auditing/",
+      "permanent": true
+    },
+    {
       "source": "/skills/cycle-planning{/}?",
       "destination": "/en/docs/plugins/product-research/skills/cycle-planning/",
       "permanent": true
     },
     {
-      "source": "/skills/ddd-cqrs-backend{/}?",
-      "destination": "/en/docs/plugins/engineering/skills/ddd-cqrs-backend/",
+      "source": "/skills/ddd-cqrs-rules{/}?",
+      "destination": "/en/docs/plugins/engineering/skills/ddd-cqrs-rules/",
       "permanent": true
     },
     {
-      "source": "/skills/decision-artifact{/}?",
-      "destination": "/en/docs/plugins/documentation/skills/decision-artifact/",
+      "source": "/skills/decision-artifact-creating{/}?",
+      "destination": "/en/docs/plugins/documentation/skills/decision-artifact-creating/",
       "permanent": true
     },
     {
@@ -238,38 +218,18 @@
       "permanent": true
     },
     {
-      "source": "/skills/designing-diagrams{/}?",
-      "destination": "/en/docs/plugins/visual/skills/designing-diagrams/",
+      "source": "/skills/diagram-designing{/}?",
+      "destination": "/en/docs/plugins/visual/skills/diagram-designing/",
       "permanent": true
     },
     {
-      "source": "/skills/designing-journey-flow{/}?",
-      "destination": "/en/docs/plugins/ui-design/skills/designing-journey-flow/",
+      "source": "/skills/docs-rules{/}?",
+      "destination": "/en/docs/plugins/documentation/skills/docs-rules/",
       "permanent": true
     },
     {
-      "source": "/skills/designing-prototype{/}?",
-      "destination": "/en/docs/plugins/ui-design/skills/designing-prototype/",
-      "permanent": true
-    },
-    {
-      "source": "/skills/designing-visual{/}?",
-      "destination": "/en/docs/plugins/visual/skills/designing-visual/",
-      "permanent": true
-    },
-    {
-      "source": "/skills/docs-governance{/}?",
-      "destination": "/en/docs/plugins/documentation/skills/docs-governance/",
-      "permanent": true
-    },
-    {
-      "source": "/skills/e2e-score-to-max{/}?",
-      "destination": "/en/docs/plugins/qa/skills/e2e-score-to-max/",
-      "permanent": true
-    },
-    {
-      "source": "/skills/email{/}?",
-      "destination": "/en/docs/plugins/engineering/skills/email/",
+      "source": "/skills/email-rules{/}?",
+      "destination": "/en/docs/plugins/engineering/skills/email-rules/",
       "permanent": true
     },
     {
@@ -288,13 +248,18 @@
       "permanent": true
     },
     {
+      "source": "/skills/feature-evidence-gathering{/}?",
+      "destination": "/en/docs/plugins/product-research/skills/feature-evidence-gathering/",
+      "permanent": true
+    },
+    {
       "source": "/skills/foundations-rules{/}?",
       "destination": "/en/docs/plugins/visual/skills/foundations-rules/",
       "permanent": true
     },
     {
-      "source": "/skills/frontend-api-layer{/}?",
-      "destination": "/en/docs/plugins/engineering/skills/frontend-api-layer/",
+      "source": "/skills/frontend-api-rules{/}?",
+      "destination": "/en/docs/plugins/engineering/skills/frontend-api-rules/",
       "permanent": true
     },
     {
@@ -308,23 +273,13 @@
       "permanent": true
     },
     {
-      "source": "/skills/gathering-feature-evidence{/}?",
-      "destination": "/en/docs/plugins/product-research/skills/gathering-feature-evidence/",
-      "permanent": true
-    },
-    {
-      "source": "/skills/generating-plg{/}?",
-      "destination": "/en/docs/plugins/product-research/skills/generating-plg/",
-      "permanent": true
-    },
-    {
       "source": "/skills/git-worktrees-using{/}?",
       "destination": "/en/docs/plugins/dev-ex/skills/git-worktrees-using/",
       "permanent": true
     },
     {
-      "source": "/skills/handoff{/}?",
-      "destination": "/en/docs/plugins/documentation/skills/handoff/",
+      "source": "/skills/handoff-giving{/}?",
+      "destination": "/en/docs/plugins/documentation/skills/handoff-giving/",
       "permanent": true
     },
     {
@@ -353,8 +308,23 @@
       "permanent": true
     },
     {
+      "source": "/skills/issue-assigning{/}?",
+      "destination": "/en/docs/plugins/management/skills/issue-assigning/",
+      "permanent": true
+    },
+    {
       "source": "/skills/issue-tracker-creating{/}?",
       "destination": "/en/docs/plugins/product-research/skills/issue-tracker-creating/",
+      "permanent": true
+    },
+    {
+      "source": "/skills/journey-flow-designing{/}?",
+      "destination": "/en/docs/plugins/ui-design/skills/journey-flow-designing/",
+      "permanent": true
+    },
+    {
+      "source": "/skills/journey-walking{/}?",
+      "destination": "/en/docs/plugins/qa/skills/journey-walking/",
       "permanent": true
     },
     {
@@ -423,8 +393,8 @@
       "permanent": true
     },
     {
-      "source": "/skills/planning-prototype{/}?",
-      "destination": "/en/docs/plugins/ui-design/skills/planning-prototype/",
+      "source": "/skills/plg-generating{/}?",
+      "destination": "/en/docs/plugins/product-research/skills/plg-generating/",
       "permanent": true
     },
     {
@@ -468,6 +438,21 @@
       "permanent": true
     },
     {
+      "source": "/skills/prototype-designing{/}?",
+      "destination": "/en/docs/plugins/ui-design/skills/prototype-designing/",
+      "permanent": true
+    },
+    {
+      "source": "/skills/prototype-planning{/}?",
+      "destination": "/en/docs/plugins/ui-design/skills/prototype-planning/",
+      "permanent": true
+    },
+    {
+      "source": "/skills/question-asking{/}?",
+      "destination": "/en/docs/plugins/session/skills/question-asking/",
+      "permanent": true
+    },
+    {
       "source": "/skills/questionnaire-sending{/}?",
       "destination": "/en/docs/plugins/dev-ex/skills/questionnaire-sending/",
       "permanent": true
@@ -480,11 +465,6 @@
     {
       "source": "/skills/refero-design-repo{/}?",
       "destination": "/en/docs/plugins/integrations/skills/refero-design-repo/",
-      "permanent": true
-    },
-    {
-      "source": "/skills/refresh-site-ui{/}?",
-      "destination": "/en/docs/plugins/product-research/skills/refresh-site-ui/",
       "permanent": true
     },
     {
@@ -505,16 +485,6 @@
     {
       "source": "/skills/reviewing{/}?",
       "destination": "/en/docs/plugins/product-research/skills/reviewing/",
-      "permanent": true
-    },
-    {
-      "source": "/skills/reviewing-critique-ui{/}?",
-      "destination": "/en/docs/plugins/ui-design/skills/reviewing-critique-ui/",
-      "permanent": true
-    },
-    {
-      "source": "/skills/reviewing-critique-visual{/}?",
-      "destination": "/en/docs/plugins/visual/skills/reviewing-critique-visual/",
       "permanent": true
     },
     {
@@ -548,8 +518,8 @@
       "permanent": true
     },
     {
-      "source": "/skills/serverless-backend{/}?",
-      "destination": "/en/docs/plugins/engineering/skills/serverless-backend/",
+      "source": "/skills/serverless-rules{/}?",
+      "destination": "/en/docs/plugins/engineering/skills/serverless-rules/",
       "permanent": true
     },
     {
@@ -558,13 +528,18 @@
       "permanent": true
     },
     {
-      "source": "/skills/sign-off{/}?",
-      "destination": "/en/docs/plugins/qa/skills/sign-off/",
+      "source": "/skills/sign-off-giving{/}?",
+      "destination": "/en/docs/plugins/qa/skills/sign-off-giving/",
       "permanent": true
     },
     {
       "source": "/skills/sign-off-securing{/}?",
       "destination": "/en/docs/plugins/security/skills/sign-off-securing/",
+      "permanent": true
+    },
+    {
+      "source": "/skills/skills-naming-rules{/}?",
+      "destination": "/en/docs/plugins/dev-ex/skills/skills-naming-rules/",
       "permanent": true
     },
     {
@@ -583,6 +558,11 @@
       "permanent": true
     },
     {
+      "source": "/skills/slide-artifact-creating{/}?",
+      "destination": "/en/docs/plugins/documentation/skills/slide-artifact-creating/",
+      "permanent": true
+    },
+    {
       "source": "/skills/slide-design-rules{/}?",
       "destination": "/en/docs/plugins/visual/skills/slide-design-rules/",
       "permanent": true
@@ -590,11 +570,6 @@
     {
       "source": "/skills/source-driven-developing{/}?",
       "destination": "/en/docs/plugins/dev-ex/skills/source-driven-developing/",
-      "permanent": true
-    },
-    {
-      "source": "/skills/spec-canvas{/}?",
-      "destination": "/en/docs/plugins/ui-design/skills/spec-canvas/",
       "permanent": true
     },
     {
@@ -623,8 +598,8 @@
       "permanent": true
     },
     {
-      "source": "/skills/template-building-ui{/}?",
-      "destination": "/en/docs/plugins/ui-design/skills/template-building-ui/",
+      "source": "/skills/team-message-writing{/}?",
+      "destination": "/en/docs/plugins/documentation/skills/team-message-writing/",
       "permanent": true
     },
     {
@@ -635,6 +610,11 @@
     {
       "source": "/skills/test-architecture-rules{/}?",
       "destination": "/en/docs/plugins/qa/skills/test-architecture-rules/",
+      "permanent": true
+    },
+    {
+      "source": "/skills/test-suite-auditing{/}?",
+      "destination": "/en/docs/plugins/qa/skills/test-suite-auditing/",
       "permanent": true
     },
     {
@@ -698,18 +678,53 @@
       "permanent": true
     },
     {
-      "source": "/skills/ui-design{/}?",
-      "destination": "/en/docs/plugins/ui-design/skills/ui-design/",
+      "source": "/skills/ui-critiquing{/}?",
+      "destination": "/en/docs/plugins/ui-design/skills/ui-critiquing/",
       "permanent": true
     },
     {
-      "source": "/skills/ui-done{/}?",
-      "destination": "/en/docs/plugins/qa/skills/ui-done/",
+      "source": "/skills/ui-design-rules{/}?",
+      "destination": "/en/docs/plugins/ui-design/skills/ui-design-rules/",
+      "permanent": true
+    },
+    {
+      "source": "/skills/ui-done-rules{/}?",
+      "destination": "/en/docs/plugins/qa/skills/ui-done-rules/",
       "permanent": true
     },
     {
       "source": "/skills/ui-motion-rules{/}?",
       "destination": "/en/docs/plugins/ui-design/skills/ui-motion-rules/",
+      "permanent": true
+    },
+    {
+      "source": "/skills/ui-template-building{/}?",
+      "destination": "/en/docs/plugins/ui-design/skills/ui-template-building/",
+      "permanent": true
+    },
+    {
+      "source": "/skills/use-case-checks-preflight{/}?",
+      "destination": "/en/docs/plugins/platform/skills/use-case-checks-preflight/",
+      "permanent": true
+    },
+    {
+      "source": "/skills/use-case-create-slides-artifact{/}?",
+      "destination": "/en/docs/plugins/documentation/skills/use-case-create-slides-artifact/",
+      "permanent": true
+    },
+    {
+      "source": "/skills/use-case-decision-artifact{/}?",
+      "destination": "/en/docs/plugins/documentation/skills/use-case-decision-artifact/",
+      "permanent": true
+    },
+    {
+      "source": "/skills/use-case-e2e-score-to-max{/}?",
+      "destination": "/en/docs/plugins/qa/skills/use-case-e2e-score-to-max/",
+      "permanent": true
+    },
+    {
+      "source": "/skills/use-case-handoff{/}?",
+      "destination": "/en/docs/plugins/documentation/skills/use-case-handoff/",
       "permanent": true
     },
     {
@@ -725,6 +740,11 @@
     {
       "source": "/skills/use-case-redesign-brief{/}?",
       "destination": "/en/docs/plugins/product-research/skills/use-case-redesign-brief/",
+      "permanent": true
+    },
+    {
+      "source": "/skills/use-case-refresh-site-ui{/}?",
+      "destination": "/en/docs/plugins/visual/skills/use-case-refresh-site-ui/",
       "permanent": true
     },
     {
@@ -748,13 +768,18 @@
       "permanent": true
     },
     {
-      "source": "/skills/vocabulary-port{/}?",
-      "destination": "/en/docs/plugins/integrations/skills/vocabulary-port/",
+      "source": "/skills/visual-critiquing{/}?",
+      "destination": "/en/docs/plugins/visual/skills/visual-critiquing/",
       "permanent": true
     },
     {
-      "source": "/skills/walking-journey{/}?",
-      "destination": "/en/docs/plugins/qa/skills/walking-journey/",
+      "source": "/skills/visual-designing{/}?",
+      "destination": "/en/docs/plugins/visual/skills/visual-designing/",
+      "permanent": true
+    },
+    {
+      "source": "/skills/vocabulary-port{/}?",
+      "destination": "/en/docs/plugins/integrations/skills/vocabulary-port/",
       "permanent": true
     },
     {
@@ -763,13 +788,8 @@
       "permanent": true
     },
     {
-      "source": "/skills/wiki-guidelines{/}?",
-      "destination": "/en/docs/plugins/documentation/skills/wiki-guidelines/",
-      "permanent": true
-    },
-    {
-      "source": "/skills/write-team-messages{/}?",
-      "destination": "/en/docs/plugins/documentation/skills/write-team-messages/",
+      "source": "/skills/wiki-rules{/}?",
+      "destination": "/en/docs/plugins/documentation/skills/wiki-rules/",
       "permanent": true
     },
     {
@@ -895,6 +915,1601 @@
     {
       "source": "/it/docs/plugins/product{/}?",
       "destination": "/it/docs/plugins/product-research/",
+      "permanent": true
+    },
+    {
+      "source": "/skills/docs-governance{/}?",
+      "destination": "/en/docs/plugins/documentation/skills/docs-rules/",
+      "permanent": true
+    },
+    {
+      "source": "/en/skills/docs-governance{/}?",
+      "destination": "/en/docs/plugins/documentation/skills/docs-rules/",
+      "permanent": true
+    },
+    {
+      "source": "/en/docs/skills/docs-governance{/}?",
+      "destination": "/en/docs/plugins/documentation/skills/docs-rules/",
+      "permanent": true
+    },
+    {
+      "source": "/en/plugins/documentation/skills/docs-governance{/}?",
+      "destination": "/en/docs/plugins/documentation/skills/docs-rules/",
+      "permanent": true
+    },
+    {
+      "source": "/en/docs/plugins/documentation/skills/docs-governance{/}?",
+      "destination": "/en/docs/plugins/documentation/skills/docs-rules/",
+      "permanent": true
+    },
+    {
+      "source": "/it/skills/docs-governance{/}?",
+      "destination": "/it/docs/plugins/documentation/skills/docs-rules/",
+      "permanent": true
+    },
+    {
+      "source": "/it/docs/skills/docs-governance{/}?",
+      "destination": "/it/docs/plugins/documentation/skills/docs-rules/",
+      "permanent": true
+    },
+    {
+      "source": "/it/plugins/documentation/skills/docs-governance{/}?",
+      "destination": "/it/docs/plugins/documentation/skills/docs-rules/",
+      "permanent": true
+    },
+    {
+      "source": "/it/docs/plugins/documentation/skills/docs-governance{/}?",
+      "destination": "/it/docs/plugins/documentation/skills/docs-rules/",
+      "permanent": true
+    },
+    {
+      "source": "/skills/wiki-guidelines{/}?",
+      "destination": "/en/docs/plugins/documentation/skills/wiki-rules/",
+      "permanent": true
+    },
+    {
+      "source": "/en/skills/wiki-guidelines{/}?",
+      "destination": "/en/docs/plugins/documentation/skills/wiki-rules/",
+      "permanent": true
+    },
+    {
+      "source": "/en/docs/skills/wiki-guidelines{/}?",
+      "destination": "/en/docs/plugins/documentation/skills/wiki-rules/",
+      "permanent": true
+    },
+    {
+      "source": "/en/plugins/documentation/skills/wiki-guidelines{/}?",
+      "destination": "/en/docs/plugins/documentation/skills/wiki-rules/",
+      "permanent": true
+    },
+    {
+      "source": "/en/docs/plugins/documentation/skills/wiki-guidelines{/}?",
+      "destination": "/en/docs/plugins/documentation/skills/wiki-rules/",
+      "permanent": true
+    },
+    {
+      "source": "/it/skills/wiki-guidelines{/}?",
+      "destination": "/it/docs/plugins/documentation/skills/wiki-rules/",
+      "permanent": true
+    },
+    {
+      "source": "/it/docs/skills/wiki-guidelines{/}?",
+      "destination": "/it/docs/plugins/documentation/skills/wiki-rules/",
+      "permanent": true
+    },
+    {
+      "source": "/it/plugins/documentation/skills/wiki-guidelines{/}?",
+      "destination": "/it/docs/plugins/documentation/skills/wiki-rules/",
+      "permanent": true
+    },
+    {
+      "source": "/it/docs/plugins/documentation/skills/wiki-guidelines{/}?",
+      "destination": "/it/docs/plugins/documentation/skills/wiki-rules/",
+      "permanent": true
+    },
+    {
+      "source": "/skills/write-team-messages{/}?",
+      "destination": "/en/docs/plugins/documentation/skills/team-message-writing/",
+      "permanent": true
+    },
+    {
+      "source": "/en/skills/write-team-messages{/}?",
+      "destination": "/en/docs/plugins/documentation/skills/team-message-writing/",
+      "permanent": true
+    },
+    {
+      "source": "/en/docs/skills/write-team-messages{/}?",
+      "destination": "/en/docs/plugins/documentation/skills/team-message-writing/",
+      "permanent": true
+    },
+    {
+      "source": "/en/plugins/documentation/skills/write-team-messages{/}?",
+      "destination": "/en/docs/plugins/documentation/skills/team-message-writing/",
+      "permanent": true
+    },
+    {
+      "source": "/en/docs/plugins/documentation/skills/write-team-messages{/}?",
+      "destination": "/en/docs/plugins/documentation/skills/team-message-writing/",
+      "permanent": true
+    },
+    {
+      "source": "/it/skills/write-team-messages{/}?",
+      "destination": "/it/docs/plugins/documentation/skills/team-message-writing/",
+      "permanent": true
+    },
+    {
+      "source": "/it/docs/skills/write-team-messages{/}?",
+      "destination": "/it/docs/plugins/documentation/skills/team-message-writing/",
+      "permanent": true
+    },
+    {
+      "source": "/it/plugins/documentation/skills/write-team-messages{/}?",
+      "destination": "/it/docs/plugins/documentation/skills/team-message-writing/",
+      "permanent": true
+    },
+    {
+      "source": "/it/docs/plugins/documentation/skills/write-team-messages{/}?",
+      "destination": "/it/docs/plugins/documentation/skills/team-message-writing/",
+      "permanent": true
+    },
+    {
+      "source": "/skills/add-catalog-cache{/}?",
+      "destination": "/en/docs/plugins/engineering/skills/cache-adding/",
+      "permanent": true
+    },
+    {
+      "source": "/en/skills/add-catalog-cache{/}?",
+      "destination": "/en/docs/plugins/engineering/skills/cache-adding/",
+      "permanent": true
+    },
+    {
+      "source": "/en/docs/skills/add-catalog-cache{/}?",
+      "destination": "/en/docs/plugins/engineering/skills/cache-adding/",
+      "permanent": true
+    },
+    {
+      "source": "/en/plugins/engineering/skills/add-catalog-cache{/}?",
+      "destination": "/en/docs/plugins/engineering/skills/cache-adding/",
+      "permanent": true
+    },
+    {
+      "source": "/en/docs/plugins/engineering/skills/add-catalog-cache{/}?",
+      "destination": "/en/docs/plugins/engineering/skills/cache-adding/",
+      "permanent": true
+    },
+    {
+      "source": "/it/skills/add-catalog-cache{/}?",
+      "destination": "/it/docs/plugins/engineering/skills/cache-adding/",
+      "permanent": true
+    },
+    {
+      "source": "/it/docs/skills/add-catalog-cache{/}?",
+      "destination": "/it/docs/plugins/engineering/skills/cache-adding/",
+      "permanent": true
+    },
+    {
+      "source": "/it/plugins/engineering/skills/add-catalog-cache{/}?",
+      "destination": "/it/docs/plugins/engineering/skills/cache-adding/",
+      "permanent": true
+    },
+    {
+      "source": "/it/docs/plugins/engineering/skills/add-catalog-cache{/}?",
+      "destination": "/it/docs/plugins/engineering/skills/cache-adding/",
+      "permanent": true
+    },
+    {
+      "source": "/skills/assign-issue{/}?",
+      "destination": "/en/docs/plugins/management/skills/issue-assigning/",
+      "permanent": true
+    },
+    {
+      "source": "/en/skills/assign-issue{/}?",
+      "destination": "/en/docs/plugins/management/skills/issue-assigning/",
+      "permanent": true
+    },
+    {
+      "source": "/en/docs/skills/assign-issue{/}?",
+      "destination": "/en/docs/plugins/management/skills/issue-assigning/",
+      "permanent": true
+    },
+    {
+      "source": "/en/plugins/management/skills/assign-issue{/}?",
+      "destination": "/en/docs/plugins/management/skills/issue-assigning/",
+      "permanent": true
+    },
+    {
+      "source": "/en/docs/plugins/management/skills/assign-issue{/}?",
+      "destination": "/en/docs/plugins/management/skills/issue-assigning/",
+      "permanent": true
+    },
+    {
+      "source": "/it/skills/assign-issue{/}?",
+      "destination": "/it/docs/plugins/management/skills/issue-assigning/",
+      "permanent": true
+    },
+    {
+      "source": "/it/docs/skills/assign-issue{/}?",
+      "destination": "/it/docs/plugins/management/skills/issue-assigning/",
+      "permanent": true
+    },
+    {
+      "source": "/it/plugins/management/skills/assign-issue{/}?",
+      "destination": "/it/docs/plugins/management/skills/issue-assigning/",
+      "permanent": true
+    },
+    {
+      "source": "/it/docs/plugins/management/skills/assign-issue{/}?",
+      "destination": "/it/docs/plugins/management/skills/issue-assigning/",
+      "permanent": true
+    },
+    {
+      "source": "/skills/checks-preflight{/}?",
+      "destination": "/en/docs/plugins/platform/skills/use-case-checks-preflight/",
+      "permanent": true
+    },
+    {
+      "source": "/en/skills/checks-preflight{/}?",
+      "destination": "/en/docs/plugins/platform/skills/use-case-checks-preflight/",
+      "permanent": true
+    },
+    {
+      "source": "/en/docs/skills/checks-preflight{/}?",
+      "destination": "/en/docs/plugins/platform/skills/use-case-checks-preflight/",
+      "permanent": true
+    },
+    {
+      "source": "/en/plugins/platform/skills/checks-preflight{/}?",
+      "destination": "/en/docs/plugins/platform/skills/use-case-checks-preflight/",
+      "permanent": true
+    },
+    {
+      "source": "/en/docs/plugins/platform/skills/checks-preflight{/}?",
+      "destination": "/en/docs/plugins/platform/skills/use-case-checks-preflight/",
+      "permanent": true
+    },
+    {
+      "source": "/it/skills/checks-preflight{/}?",
+      "destination": "/it/docs/plugins/platform/skills/use-case-checks-preflight/",
+      "permanent": true
+    },
+    {
+      "source": "/it/docs/skills/checks-preflight{/}?",
+      "destination": "/it/docs/plugins/platform/skills/use-case-checks-preflight/",
+      "permanent": true
+    },
+    {
+      "source": "/it/plugins/platform/skills/checks-preflight{/}?",
+      "destination": "/it/docs/plugins/platform/skills/use-case-checks-preflight/",
+      "permanent": true
+    },
+    {
+      "source": "/it/docs/plugins/platform/skills/checks-preflight{/}?",
+      "destination": "/it/docs/plugins/platform/skills/use-case-checks-preflight/",
+      "permanent": true
+    },
+    {
+      "source": "/skills/e2e-score-to-max{/}?",
+      "destination": "/en/docs/plugins/qa/skills/use-case-e2e-score-to-max/",
+      "permanent": true
+    },
+    {
+      "source": "/en/skills/e2e-score-to-max{/}?",
+      "destination": "/en/docs/plugins/qa/skills/use-case-e2e-score-to-max/",
+      "permanent": true
+    },
+    {
+      "source": "/en/docs/skills/e2e-score-to-max{/}?",
+      "destination": "/en/docs/plugins/qa/skills/use-case-e2e-score-to-max/",
+      "permanent": true
+    },
+    {
+      "source": "/en/plugins/qa/skills/e2e-score-to-max{/}?",
+      "destination": "/en/docs/plugins/qa/skills/use-case-e2e-score-to-max/",
+      "permanent": true
+    },
+    {
+      "source": "/en/docs/plugins/qa/skills/e2e-score-to-max{/}?",
+      "destination": "/en/docs/plugins/qa/skills/use-case-e2e-score-to-max/",
+      "permanent": true
+    },
+    {
+      "source": "/it/skills/e2e-score-to-max{/}?",
+      "destination": "/it/docs/plugins/qa/skills/use-case-e2e-score-to-max/",
+      "permanent": true
+    },
+    {
+      "source": "/it/docs/skills/e2e-score-to-max{/}?",
+      "destination": "/it/docs/plugins/qa/skills/use-case-e2e-score-to-max/",
+      "permanent": true
+    },
+    {
+      "source": "/it/plugins/qa/skills/e2e-score-to-max{/}?",
+      "destination": "/it/docs/plugins/qa/skills/use-case-e2e-score-to-max/",
+      "permanent": true
+    },
+    {
+      "source": "/it/docs/plugins/qa/skills/e2e-score-to-max{/}?",
+      "destination": "/it/docs/plugins/qa/skills/use-case-e2e-score-to-max/",
+      "permanent": true
+    },
+    {
+      "source": "/skills/ddd-cqrs-backend{/}?",
+      "destination": "/en/docs/plugins/engineering/skills/ddd-cqrs-rules/",
+      "permanent": true
+    },
+    {
+      "source": "/en/skills/ddd-cqrs-backend{/}?",
+      "destination": "/en/docs/plugins/engineering/skills/ddd-cqrs-rules/",
+      "permanent": true
+    },
+    {
+      "source": "/en/docs/skills/ddd-cqrs-backend{/}?",
+      "destination": "/en/docs/plugins/engineering/skills/ddd-cqrs-rules/",
+      "permanent": true
+    },
+    {
+      "source": "/en/plugins/engineering/skills/ddd-cqrs-backend{/}?",
+      "destination": "/en/docs/plugins/engineering/skills/ddd-cqrs-rules/",
+      "permanent": true
+    },
+    {
+      "source": "/en/docs/plugins/engineering/skills/ddd-cqrs-backend{/}?",
+      "destination": "/en/docs/plugins/engineering/skills/ddd-cqrs-rules/",
+      "permanent": true
+    },
+    {
+      "source": "/it/skills/ddd-cqrs-backend{/}?",
+      "destination": "/it/docs/plugins/engineering/skills/ddd-cqrs-rules/",
+      "permanent": true
+    },
+    {
+      "source": "/it/docs/skills/ddd-cqrs-backend{/}?",
+      "destination": "/it/docs/plugins/engineering/skills/ddd-cqrs-rules/",
+      "permanent": true
+    },
+    {
+      "source": "/it/plugins/engineering/skills/ddd-cqrs-backend{/}?",
+      "destination": "/it/docs/plugins/engineering/skills/ddd-cqrs-rules/",
+      "permanent": true
+    },
+    {
+      "source": "/it/docs/plugins/engineering/skills/ddd-cqrs-backend{/}?",
+      "destination": "/it/docs/plugins/engineering/skills/ddd-cqrs-rules/",
+      "permanent": true
+    },
+    {
+      "source": "/skills/frontend-api-layer{/}?",
+      "destination": "/en/docs/plugins/engineering/skills/frontend-api-rules/",
+      "permanent": true
+    },
+    {
+      "source": "/en/skills/frontend-api-layer{/}?",
+      "destination": "/en/docs/plugins/engineering/skills/frontend-api-rules/",
+      "permanent": true
+    },
+    {
+      "source": "/en/docs/skills/frontend-api-layer{/}?",
+      "destination": "/en/docs/plugins/engineering/skills/frontend-api-rules/",
+      "permanent": true
+    },
+    {
+      "source": "/en/plugins/engineering/skills/frontend-api-layer{/}?",
+      "destination": "/en/docs/plugins/engineering/skills/frontend-api-rules/",
+      "permanent": true
+    },
+    {
+      "source": "/en/docs/plugins/engineering/skills/frontend-api-layer{/}?",
+      "destination": "/en/docs/plugins/engineering/skills/frontend-api-rules/",
+      "permanent": true
+    },
+    {
+      "source": "/it/skills/frontend-api-layer{/}?",
+      "destination": "/it/docs/plugins/engineering/skills/frontend-api-rules/",
+      "permanent": true
+    },
+    {
+      "source": "/it/docs/skills/frontend-api-layer{/}?",
+      "destination": "/it/docs/plugins/engineering/skills/frontend-api-rules/",
+      "permanent": true
+    },
+    {
+      "source": "/it/plugins/engineering/skills/frontend-api-layer{/}?",
+      "destination": "/it/docs/plugins/engineering/skills/frontend-api-rules/",
+      "permanent": true
+    },
+    {
+      "source": "/it/docs/plugins/engineering/skills/frontend-api-layer{/}?",
+      "destination": "/it/docs/plugins/engineering/skills/frontend-api-rules/",
+      "permanent": true
+    },
+    {
+      "source": "/skills/serverless-backend{/}?",
+      "destination": "/en/docs/plugins/engineering/skills/serverless-rules/",
+      "permanent": true
+    },
+    {
+      "source": "/en/skills/serverless-backend{/}?",
+      "destination": "/en/docs/plugins/engineering/skills/serverless-rules/",
+      "permanent": true
+    },
+    {
+      "source": "/en/docs/skills/serverless-backend{/}?",
+      "destination": "/en/docs/plugins/engineering/skills/serverless-rules/",
+      "permanent": true
+    },
+    {
+      "source": "/en/plugins/engineering/skills/serverless-backend{/}?",
+      "destination": "/en/docs/plugins/engineering/skills/serverless-rules/",
+      "permanent": true
+    },
+    {
+      "source": "/en/docs/plugins/engineering/skills/serverless-backend{/}?",
+      "destination": "/en/docs/plugins/engineering/skills/serverless-rules/",
+      "permanent": true
+    },
+    {
+      "source": "/it/skills/serverless-backend{/}?",
+      "destination": "/it/docs/plugins/engineering/skills/serverless-rules/",
+      "permanent": true
+    },
+    {
+      "source": "/it/docs/skills/serverless-backend{/}?",
+      "destination": "/it/docs/plugins/engineering/skills/serverless-rules/",
+      "permanent": true
+    },
+    {
+      "source": "/it/plugins/engineering/skills/serverless-backend{/}?",
+      "destination": "/it/docs/plugins/engineering/skills/serverless-rules/",
+      "permanent": true
+    },
+    {
+      "source": "/it/docs/plugins/engineering/skills/serverless-backend{/}?",
+      "destination": "/it/docs/plugins/engineering/skills/serverless-rules/",
+      "permanent": true
+    },
+    {
+      "source": "/skills/spec-canvas{/}?",
+      "destination": "/en/docs/plugins/ui-design/skills/canvas-spec-writing/",
+      "permanent": true
+    },
+    {
+      "source": "/en/skills/spec-canvas{/}?",
+      "destination": "/en/docs/plugins/ui-design/skills/canvas-spec-writing/",
+      "permanent": true
+    },
+    {
+      "source": "/en/docs/skills/spec-canvas{/}?",
+      "destination": "/en/docs/plugins/ui-design/skills/canvas-spec-writing/",
+      "permanent": true
+    },
+    {
+      "source": "/en/plugins/ui-design/skills/spec-canvas{/}?",
+      "destination": "/en/docs/plugins/ui-design/skills/canvas-spec-writing/",
+      "permanent": true
+    },
+    {
+      "source": "/en/docs/plugins/ui-design/skills/spec-canvas{/}?",
+      "destination": "/en/docs/plugins/ui-design/skills/canvas-spec-writing/",
+      "permanent": true
+    },
+    {
+      "source": "/it/skills/spec-canvas{/}?",
+      "destination": "/it/docs/plugins/ui-design/skills/canvas-spec-writing/",
+      "permanent": true
+    },
+    {
+      "source": "/it/docs/skills/spec-canvas{/}?",
+      "destination": "/it/docs/plugins/ui-design/skills/canvas-spec-writing/",
+      "permanent": true
+    },
+    {
+      "source": "/it/plugins/ui-design/skills/spec-canvas{/}?",
+      "destination": "/it/docs/plugins/ui-design/skills/canvas-spec-writing/",
+      "permanent": true
+    },
+    {
+      "source": "/it/docs/plugins/ui-design/skills/spec-canvas{/}?",
+      "destination": "/it/docs/plugins/ui-design/skills/canvas-spec-writing/",
+      "permanent": true
+    },
+    {
+      "source": "/skills/designing-visual{/}?",
+      "destination": "/en/docs/plugins/visual/skills/visual-designing/",
+      "permanent": true
+    },
+    {
+      "source": "/en/skills/designing-visual{/}?",
+      "destination": "/en/docs/plugins/visual/skills/visual-designing/",
+      "permanent": true
+    },
+    {
+      "source": "/en/docs/skills/designing-visual{/}?",
+      "destination": "/en/docs/plugins/visual/skills/visual-designing/",
+      "permanent": true
+    },
+    {
+      "source": "/en/plugins/visual/skills/designing-visual{/}?",
+      "destination": "/en/docs/plugins/visual/skills/visual-designing/",
+      "permanent": true
+    },
+    {
+      "source": "/en/docs/plugins/visual/skills/designing-visual{/}?",
+      "destination": "/en/docs/plugins/visual/skills/visual-designing/",
+      "permanent": true
+    },
+    {
+      "source": "/it/skills/designing-visual{/}?",
+      "destination": "/it/docs/plugins/visual/skills/visual-designing/",
+      "permanent": true
+    },
+    {
+      "source": "/it/docs/skills/designing-visual{/}?",
+      "destination": "/it/docs/plugins/visual/skills/visual-designing/",
+      "permanent": true
+    },
+    {
+      "source": "/it/plugins/visual/skills/designing-visual{/}?",
+      "destination": "/it/docs/plugins/visual/skills/visual-designing/",
+      "permanent": true
+    },
+    {
+      "source": "/it/docs/plugins/visual/skills/designing-visual{/}?",
+      "destination": "/it/docs/plugins/visual/skills/visual-designing/",
+      "permanent": true
+    },
+    {
+      "source": "/skills/designing-diagrams{/}?",
+      "destination": "/en/docs/plugins/visual/skills/diagram-designing/",
+      "permanent": true
+    },
+    {
+      "source": "/en/skills/designing-diagrams{/}?",
+      "destination": "/en/docs/plugins/visual/skills/diagram-designing/",
+      "permanent": true
+    },
+    {
+      "source": "/en/docs/skills/designing-diagrams{/}?",
+      "destination": "/en/docs/plugins/visual/skills/diagram-designing/",
+      "permanent": true
+    },
+    {
+      "source": "/en/plugins/visual/skills/designing-diagrams{/}?",
+      "destination": "/en/docs/plugins/visual/skills/diagram-designing/",
+      "permanent": true
+    },
+    {
+      "source": "/en/docs/plugins/visual/skills/designing-diagrams{/}?",
+      "destination": "/en/docs/plugins/visual/skills/diagram-designing/",
+      "permanent": true
+    },
+    {
+      "source": "/it/skills/designing-diagrams{/}?",
+      "destination": "/it/docs/plugins/visual/skills/diagram-designing/",
+      "permanent": true
+    },
+    {
+      "source": "/it/docs/skills/designing-diagrams{/}?",
+      "destination": "/it/docs/plugins/visual/skills/diagram-designing/",
+      "permanent": true
+    },
+    {
+      "source": "/it/plugins/visual/skills/designing-diagrams{/}?",
+      "destination": "/it/docs/plugins/visual/skills/diagram-designing/",
+      "permanent": true
+    },
+    {
+      "source": "/it/docs/plugins/visual/skills/designing-diagrams{/}?",
+      "destination": "/it/docs/plugins/visual/skills/diagram-designing/",
+      "permanent": true
+    },
+    {
+      "source": "/skills/reviewing-critique-visual{/}?",
+      "destination": "/en/docs/plugins/visual/skills/visual-critiquing/",
+      "permanent": true
+    },
+    {
+      "source": "/en/skills/reviewing-critique-visual{/}?",
+      "destination": "/en/docs/plugins/visual/skills/visual-critiquing/",
+      "permanent": true
+    },
+    {
+      "source": "/en/docs/skills/reviewing-critique-visual{/}?",
+      "destination": "/en/docs/plugins/visual/skills/visual-critiquing/",
+      "permanent": true
+    },
+    {
+      "source": "/en/plugins/visual/skills/reviewing-critique-visual{/}?",
+      "destination": "/en/docs/plugins/visual/skills/visual-critiquing/",
+      "permanent": true
+    },
+    {
+      "source": "/en/docs/plugins/visual/skills/reviewing-critique-visual{/}?",
+      "destination": "/en/docs/plugins/visual/skills/visual-critiquing/",
+      "permanent": true
+    },
+    {
+      "source": "/it/skills/reviewing-critique-visual{/}?",
+      "destination": "/it/docs/plugins/visual/skills/visual-critiquing/",
+      "permanent": true
+    },
+    {
+      "source": "/it/docs/skills/reviewing-critique-visual{/}?",
+      "destination": "/it/docs/plugins/visual/skills/visual-critiquing/",
+      "permanent": true
+    },
+    {
+      "source": "/it/plugins/visual/skills/reviewing-critique-visual{/}?",
+      "destination": "/it/docs/plugins/visual/skills/visual-critiquing/",
+      "permanent": true
+    },
+    {
+      "source": "/it/docs/plugins/visual/skills/reviewing-critique-visual{/}?",
+      "destination": "/it/docs/plugins/visual/skills/visual-critiquing/",
+      "permanent": true
+    },
+    {
+      "source": "/skills/reviewing-critique-ui{/}?",
+      "destination": "/en/docs/plugins/ui-design/skills/ui-critiquing/",
+      "permanent": true
+    },
+    {
+      "source": "/en/skills/reviewing-critique-ui{/}?",
+      "destination": "/en/docs/plugins/ui-design/skills/ui-critiquing/",
+      "permanent": true
+    },
+    {
+      "source": "/en/docs/skills/reviewing-critique-ui{/}?",
+      "destination": "/en/docs/plugins/ui-design/skills/ui-critiquing/",
+      "permanent": true
+    },
+    {
+      "source": "/en/plugins/ui-design/skills/reviewing-critique-ui{/}?",
+      "destination": "/en/docs/plugins/ui-design/skills/ui-critiquing/",
+      "permanent": true
+    },
+    {
+      "source": "/en/docs/plugins/ui-design/skills/reviewing-critique-ui{/}?",
+      "destination": "/en/docs/plugins/ui-design/skills/ui-critiquing/",
+      "permanent": true
+    },
+    {
+      "source": "/it/skills/reviewing-critique-ui{/}?",
+      "destination": "/it/docs/plugins/ui-design/skills/ui-critiquing/",
+      "permanent": true
+    },
+    {
+      "source": "/it/docs/skills/reviewing-critique-ui{/}?",
+      "destination": "/it/docs/plugins/ui-design/skills/ui-critiquing/",
+      "permanent": true
+    },
+    {
+      "source": "/it/plugins/ui-design/skills/reviewing-critique-ui{/}?",
+      "destination": "/it/docs/plugins/ui-design/skills/ui-critiquing/",
+      "permanent": true
+    },
+    {
+      "source": "/it/docs/plugins/ui-design/skills/reviewing-critique-ui{/}?",
+      "destination": "/it/docs/plugins/ui-design/skills/ui-critiquing/",
+      "permanent": true
+    },
+    {
+      "source": "/skills/designing-prototype{/}?",
+      "destination": "/en/docs/plugins/ui-design/skills/prototype-designing/",
+      "permanent": true
+    },
+    {
+      "source": "/en/skills/designing-prototype{/}?",
+      "destination": "/en/docs/plugins/ui-design/skills/prototype-designing/",
+      "permanent": true
+    },
+    {
+      "source": "/en/docs/skills/designing-prototype{/}?",
+      "destination": "/en/docs/plugins/ui-design/skills/prototype-designing/",
+      "permanent": true
+    },
+    {
+      "source": "/en/plugins/ui-design/skills/designing-prototype{/}?",
+      "destination": "/en/docs/plugins/ui-design/skills/prototype-designing/",
+      "permanent": true
+    },
+    {
+      "source": "/en/docs/plugins/ui-design/skills/designing-prototype{/}?",
+      "destination": "/en/docs/plugins/ui-design/skills/prototype-designing/",
+      "permanent": true
+    },
+    {
+      "source": "/it/skills/designing-prototype{/}?",
+      "destination": "/it/docs/plugins/ui-design/skills/prototype-designing/",
+      "permanent": true
+    },
+    {
+      "source": "/it/docs/skills/designing-prototype{/}?",
+      "destination": "/it/docs/plugins/ui-design/skills/prototype-designing/",
+      "permanent": true
+    },
+    {
+      "source": "/it/plugins/ui-design/skills/designing-prototype{/}?",
+      "destination": "/it/docs/plugins/ui-design/skills/prototype-designing/",
+      "permanent": true
+    },
+    {
+      "source": "/it/docs/plugins/ui-design/skills/designing-prototype{/}?",
+      "destination": "/it/docs/plugins/ui-design/skills/prototype-designing/",
+      "permanent": true
+    },
+    {
+      "source": "/skills/planning-prototype{/}?",
+      "destination": "/en/docs/plugins/ui-design/skills/prototype-planning/",
+      "permanent": true
+    },
+    {
+      "source": "/en/skills/planning-prototype{/}?",
+      "destination": "/en/docs/plugins/ui-design/skills/prototype-planning/",
+      "permanent": true
+    },
+    {
+      "source": "/en/docs/skills/planning-prototype{/}?",
+      "destination": "/en/docs/plugins/ui-design/skills/prototype-planning/",
+      "permanent": true
+    },
+    {
+      "source": "/en/plugins/ui-design/skills/planning-prototype{/}?",
+      "destination": "/en/docs/plugins/ui-design/skills/prototype-planning/",
+      "permanent": true
+    },
+    {
+      "source": "/en/docs/plugins/ui-design/skills/planning-prototype{/}?",
+      "destination": "/en/docs/plugins/ui-design/skills/prototype-planning/",
+      "permanent": true
+    },
+    {
+      "source": "/it/skills/planning-prototype{/}?",
+      "destination": "/it/docs/plugins/ui-design/skills/prototype-planning/",
+      "permanent": true
+    },
+    {
+      "source": "/it/docs/skills/planning-prototype{/}?",
+      "destination": "/it/docs/plugins/ui-design/skills/prototype-planning/",
+      "permanent": true
+    },
+    {
+      "source": "/it/plugins/ui-design/skills/planning-prototype{/}?",
+      "destination": "/it/docs/plugins/ui-design/skills/prototype-planning/",
+      "permanent": true
+    },
+    {
+      "source": "/it/docs/plugins/ui-design/skills/planning-prototype{/}?",
+      "destination": "/it/docs/plugins/ui-design/skills/prototype-planning/",
+      "permanent": true
+    },
+    {
+      "source": "/skills/designing-journey-flow{/}?",
+      "destination": "/en/docs/plugins/ui-design/skills/journey-flow-designing/",
+      "permanent": true
+    },
+    {
+      "source": "/en/skills/designing-journey-flow{/}?",
+      "destination": "/en/docs/plugins/ui-design/skills/journey-flow-designing/",
+      "permanent": true
+    },
+    {
+      "source": "/en/docs/skills/designing-journey-flow{/}?",
+      "destination": "/en/docs/plugins/ui-design/skills/journey-flow-designing/",
+      "permanent": true
+    },
+    {
+      "source": "/en/plugins/ui-design/skills/designing-journey-flow{/}?",
+      "destination": "/en/docs/plugins/ui-design/skills/journey-flow-designing/",
+      "permanent": true
+    },
+    {
+      "source": "/en/docs/plugins/ui-design/skills/designing-journey-flow{/}?",
+      "destination": "/en/docs/plugins/ui-design/skills/journey-flow-designing/",
+      "permanent": true
+    },
+    {
+      "source": "/it/skills/designing-journey-flow{/}?",
+      "destination": "/it/docs/plugins/ui-design/skills/journey-flow-designing/",
+      "permanent": true
+    },
+    {
+      "source": "/it/docs/skills/designing-journey-flow{/}?",
+      "destination": "/it/docs/plugins/ui-design/skills/journey-flow-designing/",
+      "permanent": true
+    },
+    {
+      "source": "/it/plugins/ui-design/skills/designing-journey-flow{/}?",
+      "destination": "/it/docs/plugins/ui-design/skills/journey-flow-designing/",
+      "permanent": true
+    },
+    {
+      "source": "/it/docs/plugins/ui-design/skills/designing-journey-flow{/}?",
+      "destination": "/it/docs/plugins/ui-design/skills/journey-flow-designing/",
+      "permanent": true
+    },
+    {
+      "source": "/skills/auditing-current-ux{/}?",
+      "destination": "/en/docs/plugins/ui-design/skills/current-ux-auditing/",
+      "permanent": true
+    },
+    {
+      "source": "/en/skills/auditing-current-ux{/}?",
+      "destination": "/en/docs/plugins/ui-design/skills/current-ux-auditing/",
+      "permanent": true
+    },
+    {
+      "source": "/en/docs/skills/auditing-current-ux{/}?",
+      "destination": "/en/docs/plugins/ui-design/skills/current-ux-auditing/",
+      "permanent": true
+    },
+    {
+      "source": "/en/plugins/ui-design/skills/auditing-current-ux{/}?",
+      "destination": "/en/docs/plugins/ui-design/skills/current-ux-auditing/",
+      "permanent": true
+    },
+    {
+      "source": "/en/docs/plugins/ui-design/skills/auditing-current-ux{/}?",
+      "destination": "/en/docs/plugins/ui-design/skills/current-ux-auditing/",
+      "permanent": true
+    },
+    {
+      "source": "/it/skills/auditing-current-ux{/}?",
+      "destination": "/it/docs/plugins/ui-design/skills/current-ux-auditing/",
+      "permanent": true
+    },
+    {
+      "source": "/it/docs/skills/auditing-current-ux{/}?",
+      "destination": "/it/docs/plugins/ui-design/skills/current-ux-auditing/",
+      "permanent": true
+    },
+    {
+      "source": "/it/plugins/ui-design/skills/auditing-current-ux{/}?",
+      "destination": "/it/docs/plugins/ui-design/skills/current-ux-auditing/",
+      "permanent": true
+    },
+    {
+      "source": "/it/docs/plugins/ui-design/skills/auditing-current-ux{/}?",
+      "destination": "/it/docs/plugins/ui-design/skills/current-ux-auditing/",
+      "permanent": true
+    },
+    {
+      "source": "/skills/template-building-ui{/}?",
+      "destination": "/en/docs/plugins/ui-design/skills/ui-template-building/",
+      "permanent": true
+    },
+    {
+      "source": "/en/skills/template-building-ui{/}?",
+      "destination": "/en/docs/plugins/ui-design/skills/ui-template-building/",
+      "permanent": true
+    },
+    {
+      "source": "/en/docs/skills/template-building-ui{/}?",
+      "destination": "/en/docs/plugins/ui-design/skills/ui-template-building/",
+      "permanent": true
+    },
+    {
+      "source": "/en/plugins/ui-design/skills/template-building-ui{/}?",
+      "destination": "/en/docs/plugins/ui-design/skills/ui-template-building/",
+      "permanent": true
+    },
+    {
+      "source": "/en/docs/plugins/ui-design/skills/template-building-ui{/}?",
+      "destination": "/en/docs/plugins/ui-design/skills/ui-template-building/",
+      "permanent": true
+    },
+    {
+      "source": "/it/skills/template-building-ui{/}?",
+      "destination": "/it/docs/plugins/ui-design/skills/ui-template-building/",
+      "permanent": true
+    },
+    {
+      "source": "/it/docs/skills/template-building-ui{/}?",
+      "destination": "/it/docs/plugins/ui-design/skills/ui-template-building/",
+      "permanent": true
+    },
+    {
+      "source": "/it/plugins/ui-design/skills/template-building-ui{/}?",
+      "destination": "/it/docs/plugins/ui-design/skills/ui-template-building/",
+      "permanent": true
+    },
+    {
+      "source": "/it/docs/plugins/ui-design/skills/template-building-ui{/}?",
+      "destination": "/it/docs/plugins/ui-design/skills/ui-template-building/",
+      "permanent": true
+    },
+    {
+      "source": "/skills/auditing-test-suite{/}?",
+      "destination": "/en/docs/plugins/qa/skills/test-suite-auditing/",
+      "permanent": true
+    },
+    {
+      "source": "/en/skills/auditing-test-suite{/}?",
+      "destination": "/en/docs/plugins/qa/skills/test-suite-auditing/",
+      "permanent": true
+    },
+    {
+      "source": "/en/docs/skills/auditing-test-suite{/}?",
+      "destination": "/en/docs/plugins/qa/skills/test-suite-auditing/",
+      "permanent": true
+    },
+    {
+      "source": "/en/plugins/qa/skills/auditing-test-suite{/}?",
+      "destination": "/en/docs/plugins/qa/skills/test-suite-auditing/",
+      "permanent": true
+    },
+    {
+      "source": "/en/docs/plugins/qa/skills/auditing-test-suite{/}?",
+      "destination": "/en/docs/plugins/qa/skills/test-suite-auditing/",
+      "permanent": true
+    },
+    {
+      "source": "/it/skills/auditing-test-suite{/}?",
+      "destination": "/it/docs/plugins/qa/skills/test-suite-auditing/",
+      "permanent": true
+    },
+    {
+      "source": "/it/docs/skills/auditing-test-suite{/}?",
+      "destination": "/it/docs/plugins/qa/skills/test-suite-auditing/",
+      "permanent": true
+    },
+    {
+      "source": "/it/plugins/qa/skills/auditing-test-suite{/}?",
+      "destination": "/it/docs/plugins/qa/skills/test-suite-auditing/",
+      "permanent": true
+    },
+    {
+      "source": "/it/docs/plugins/qa/skills/auditing-test-suite{/}?",
+      "destination": "/it/docs/plugins/qa/skills/test-suite-auditing/",
+      "permanent": true
+    },
+    {
+      "source": "/skills/browser-testing-with-devtools{/}?",
+      "destination": "/en/docs/plugins/qa/skills/browser-devtools-testing/",
+      "permanent": true
+    },
+    {
+      "source": "/en/skills/browser-testing-with-devtools{/}?",
+      "destination": "/en/docs/plugins/qa/skills/browser-devtools-testing/",
+      "permanent": true
+    },
+    {
+      "source": "/en/docs/skills/browser-testing-with-devtools{/}?",
+      "destination": "/en/docs/plugins/qa/skills/browser-devtools-testing/",
+      "permanent": true
+    },
+    {
+      "source": "/en/plugins/qa/skills/browser-testing-with-devtools{/}?",
+      "destination": "/en/docs/plugins/qa/skills/browser-devtools-testing/",
+      "permanent": true
+    },
+    {
+      "source": "/en/docs/plugins/qa/skills/browser-testing-with-devtools{/}?",
+      "destination": "/en/docs/plugins/qa/skills/browser-devtools-testing/",
+      "permanent": true
+    },
+    {
+      "source": "/it/skills/browser-testing-with-devtools{/}?",
+      "destination": "/it/docs/plugins/qa/skills/browser-devtools-testing/",
+      "permanent": true
+    },
+    {
+      "source": "/it/docs/skills/browser-testing-with-devtools{/}?",
+      "destination": "/it/docs/plugins/qa/skills/browser-devtools-testing/",
+      "permanent": true
+    },
+    {
+      "source": "/it/plugins/qa/skills/browser-testing-with-devtools{/}?",
+      "destination": "/it/docs/plugins/qa/skills/browser-devtools-testing/",
+      "permanent": true
+    },
+    {
+      "source": "/it/docs/plugins/qa/skills/browser-testing-with-devtools{/}?",
+      "destination": "/it/docs/plugins/qa/skills/browser-devtools-testing/",
+      "permanent": true
+    },
+    {
+      "source": "/skills/walking-journey{/}?",
+      "destination": "/en/docs/plugins/qa/skills/journey-walking/",
+      "permanent": true
+    },
+    {
+      "source": "/en/skills/walking-journey{/}?",
+      "destination": "/en/docs/plugins/qa/skills/journey-walking/",
+      "permanent": true
+    },
+    {
+      "source": "/en/docs/skills/walking-journey{/}?",
+      "destination": "/en/docs/plugins/qa/skills/journey-walking/",
+      "permanent": true
+    },
+    {
+      "source": "/en/plugins/qa/skills/walking-journey{/}?",
+      "destination": "/en/docs/plugins/qa/skills/journey-walking/",
+      "permanent": true
+    },
+    {
+      "source": "/en/docs/plugins/qa/skills/walking-journey{/}?",
+      "destination": "/en/docs/plugins/qa/skills/journey-walking/",
+      "permanent": true
+    },
+    {
+      "source": "/it/skills/walking-journey{/}?",
+      "destination": "/it/docs/plugins/qa/skills/journey-walking/",
+      "permanent": true
+    },
+    {
+      "source": "/it/docs/skills/walking-journey{/}?",
+      "destination": "/it/docs/plugins/qa/skills/journey-walking/",
+      "permanent": true
+    },
+    {
+      "source": "/it/plugins/qa/skills/walking-journey{/}?",
+      "destination": "/it/docs/plugins/qa/skills/journey-walking/",
+      "permanent": true
+    },
+    {
+      "source": "/it/docs/plugins/qa/skills/walking-journey{/}?",
+      "destination": "/it/docs/plugins/qa/skills/journey-walking/",
+      "permanent": true
+    },
+    {
+      "source": "/skills/gathering-feature-evidence{/}?",
+      "destination": "/en/docs/plugins/product-research/skills/feature-evidence-gathering/",
+      "permanent": true
+    },
+    {
+      "source": "/en/skills/gathering-feature-evidence{/}?",
+      "destination": "/en/docs/plugins/product-research/skills/feature-evidence-gathering/",
+      "permanent": true
+    },
+    {
+      "source": "/en/docs/skills/gathering-feature-evidence{/}?",
+      "destination": "/en/docs/plugins/product-research/skills/feature-evidence-gathering/",
+      "permanent": true
+    },
+    {
+      "source": "/en/plugins/product-research/skills/gathering-feature-evidence{/}?",
+      "destination": "/en/docs/plugins/product-research/skills/feature-evidence-gathering/",
+      "permanent": true
+    },
+    {
+      "source": "/en/docs/plugins/product-research/skills/gathering-feature-evidence{/}?",
+      "destination": "/en/docs/plugins/product-research/skills/feature-evidence-gathering/",
+      "permanent": true
+    },
+    {
+      "source": "/it/skills/gathering-feature-evidence{/}?",
+      "destination": "/it/docs/plugins/product-research/skills/feature-evidence-gathering/",
+      "permanent": true
+    },
+    {
+      "source": "/it/docs/skills/gathering-feature-evidence{/}?",
+      "destination": "/it/docs/plugins/product-research/skills/feature-evidence-gathering/",
+      "permanent": true
+    },
+    {
+      "source": "/it/plugins/product-research/skills/gathering-feature-evidence{/}?",
+      "destination": "/it/docs/plugins/product-research/skills/feature-evidence-gathering/",
+      "permanent": true
+    },
+    {
+      "source": "/it/docs/plugins/product-research/skills/gathering-feature-evidence{/}?",
+      "destination": "/it/docs/plugins/product-research/skills/feature-evidence-gathering/",
+      "permanent": true
+    },
+    {
+      "source": "/skills/generating-plg{/}?",
+      "destination": "/en/docs/plugins/product-research/skills/plg-generating/",
+      "permanent": true
+    },
+    {
+      "source": "/en/skills/generating-plg{/}?",
+      "destination": "/en/docs/plugins/product-research/skills/plg-generating/",
+      "permanent": true
+    },
+    {
+      "source": "/en/docs/skills/generating-plg{/}?",
+      "destination": "/en/docs/plugins/product-research/skills/plg-generating/",
+      "permanent": true
+    },
+    {
+      "source": "/en/plugins/product-research/skills/generating-plg{/}?",
+      "destination": "/en/docs/plugins/product-research/skills/plg-generating/",
+      "permanent": true
+    },
+    {
+      "source": "/en/docs/plugins/product-research/skills/generating-plg{/}?",
+      "destination": "/en/docs/plugins/product-research/skills/plg-generating/",
+      "permanent": true
+    },
+    {
+      "source": "/it/skills/generating-plg{/}?",
+      "destination": "/it/docs/plugins/product-research/skills/plg-generating/",
+      "permanent": true
+    },
+    {
+      "source": "/it/docs/skills/generating-plg{/}?",
+      "destination": "/it/docs/plugins/product-research/skills/plg-generating/",
+      "permanent": true
+    },
+    {
+      "source": "/it/plugins/product-research/skills/generating-plg{/}?",
+      "destination": "/it/docs/plugins/product-research/skills/plg-generating/",
+      "permanent": true
+    },
+    {
+      "source": "/it/docs/plugins/product-research/skills/generating-plg{/}?",
+      "destination": "/it/docs/plugins/product-research/skills/plg-generating/",
+      "permanent": true
+    },
+    {
+      "source": "/skills/asking-questions{/}?",
+      "destination": "/en/docs/plugins/session/skills/question-asking/",
+      "permanent": true
+    },
+    {
+      "source": "/en/skills/asking-questions{/}?",
+      "destination": "/en/docs/plugins/session/skills/question-asking/",
+      "permanent": true
+    },
+    {
+      "source": "/en/docs/skills/asking-questions{/}?",
+      "destination": "/en/docs/plugins/session/skills/question-asking/",
+      "permanent": true
+    },
+    {
+      "source": "/en/plugins/session/skills/asking-questions{/}?",
+      "destination": "/en/docs/plugins/session/skills/question-asking/",
+      "permanent": true
+    },
+    {
+      "source": "/en/docs/plugins/session/skills/asking-questions{/}?",
+      "destination": "/en/docs/plugins/session/skills/question-asking/",
+      "permanent": true
+    },
+    {
+      "source": "/it/skills/asking-questions{/}?",
+      "destination": "/it/docs/plugins/session/skills/question-asking/",
+      "permanent": true
+    },
+    {
+      "source": "/it/docs/skills/asking-questions{/}?",
+      "destination": "/it/docs/plugins/session/skills/question-asking/",
+      "permanent": true
+    },
+    {
+      "source": "/it/plugins/session/skills/asking-questions{/}?",
+      "destination": "/it/docs/plugins/session/skills/question-asking/",
+      "permanent": true
+    },
+    {
+      "source": "/it/docs/plugins/session/skills/asking-questions{/}?",
+      "destination": "/it/docs/plugins/session/skills/question-asking/",
+      "permanent": true
+    },
+    {
+      "source": "/skills/auth{/}?",
+      "destination": "/en/docs/plugins/engineering/skills/auth-rules/",
+      "permanent": true
+    },
+    {
+      "source": "/en/skills/auth{/}?",
+      "destination": "/en/docs/plugins/engineering/skills/auth-rules/",
+      "permanent": true
+    },
+    {
+      "source": "/en/docs/skills/auth{/}?",
+      "destination": "/en/docs/plugins/engineering/skills/auth-rules/",
+      "permanent": true
+    },
+    {
+      "source": "/en/plugins/engineering/skills/auth{/}?",
+      "destination": "/en/docs/plugins/engineering/skills/auth-rules/",
+      "permanent": true
+    },
+    {
+      "source": "/en/docs/plugins/engineering/skills/auth{/}?",
+      "destination": "/en/docs/plugins/engineering/skills/auth-rules/",
+      "permanent": true
+    },
+    {
+      "source": "/it/skills/auth{/}?",
+      "destination": "/it/docs/plugins/engineering/skills/auth-rules/",
+      "permanent": true
+    },
+    {
+      "source": "/it/docs/skills/auth{/}?",
+      "destination": "/it/docs/plugins/engineering/skills/auth-rules/",
+      "permanent": true
+    },
+    {
+      "source": "/it/plugins/engineering/skills/auth{/}?",
+      "destination": "/it/docs/plugins/engineering/skills/auth-rules/",
+      "permanent": true
+    },
+    {
+      "source": "/it/docs/plugins/engineering/skills/auth{/}?",
+      "destination": "/it/docs/plugins/engineering/skills/auth-rules/",
+      "permanent": true
+    },
+    {
+      "source": "/skills/email{/}?",
+      "destination": "/en/docs/plugins/engineering/skills/email-rules/",
+      "permanent": true
+    },
+    {
+      "source": "/en/skills/email{/}?",
+      "destination": "/en/docs/plugins/engineering/skills/email-rules/",
+      "permanent": true
+    },
+    {
+      "source": "/en/docs/skills/email{/}?",
+      "destination": "/en/docs/plugins/engineering/skills/email-rules/",
+      "permanent": true
+    },
+    {
+      "source": "/en/plugins/engineering/skills/email{/}?",
+      "destination": "/en/docs/plugins/engineering/skills/email-rules/",
+      "permanent": true
+    },
+    {
+      "source": "/en/docs/plugins/engineering/skills/email{/}?",
+      "destination": "/en/docs/plugins/engineering/skills/email-rules/",
+      "permanent": true
+    },
+    {
+      "source": "/it/skills/email{/}?",
+      "destination": "/it/docs/plugins/engineering/skills/email-rules/",
+      "permanent": true
+    },
+    {
+      "source": "/it/docs/skills/email{/}?",
+      "destination": "/it/docs/plugins/engineering/skills/email-rules/",
+      "permanent": true
+    },
+    {
+      "source": "/it/plugins/engineering/skills/email{/}?",
+      "destination": "/it/docs/plugins/engineering/skills/email-rules/",
+      "permanent": true
+    },
+    {
+      "source": "/it/docs/plugins/engineering/skills/email{/}?",
+      "destination": "/it/docs/plugins/engineering/skills/email-rules/",
+      "permanent": true
+    },
+    {
+      "source": "/skills/handoff{/}?",
+      "destination": "/en/docs/plugins/documentation/skills/handoff-giving/",
+      "permanent": true
+    },
+    {
+      "source": "/en/skills/handoff{/}?",
+      "destination": "/en/docs/plugins/documentation/skills/handoff-giving/",
+      "permanent": true
+    },
+    {
+      "source": "/en/docs/skills/handoff{/}?",
+      "destination": "/en/docs/plugins/documentation/skills/handoff-giving/",
+      "permanent": true
+    },
+    {
+      "source": "/en/plugins/documentation/skills/handoff{/}?",
+      "destination": "/en/docs/plugins/documentation/skills/handoff-giving/",
+      "permanent": true
+    },
+    {
+      "source": "/en/docs/plugins/documentation/skills/handoff{/}?",
+      "destination": "/en/docs/plugins/documentation/skills/handoff-giving/",
+      "permanent": true
+    },
+    {
+      "source": "/it/skills/handoff{/}?",
+      "destination": "/it/docs/plugins/documentation/skills/handoff-giving/",
+      "permanent": true
+    },
+    {
+      "source": "/it/docs/skills/handoff{/}?",
+      "destination": "/it/docs/plugins/documentation/skills/handoff-giving/",
+      "permanent": true
+    },
+    {
+      "source": "/it/plugins/documentation/skills/handoff{/}?",
+      "destination": "/it/docs/plugins/documentation/skills/handoff-giving/",
+      "permanent": true
+    },
+    {
+      "source": "/it/docs/plugins/documentation/skills/handoff{/}?",
+      "destination": "/it/docs/plugins/documentation/skills/handoff-giving/",
+      "permanent": true
+    },
+    {
+      "source": "/skills/sign-off{/}?",
+      "destination": "/en/docs/plugins/qa/skills/sign-off-giving/",
+      "permanent": true
+    },
+    {
+      "source": "/en/skills/sign-off{/}?",
+      "destination": "/en/docs/plugins/qa/skills/sign-off-giving/",
+      "permanent": true
+    },
+    {
+      "source": "/en/docs/skills/sign-off{/}?",
+      "destination": "/en/docs/plugins/qa/skills/sign-off-giving/",
+      "permanent": true
+    },
+    {
+      "source": "/en/plugins/qa/skills/sign-off{/}?",
+      "destination": "/en/docs/plugins/qa/skills/sign-off-giving/",
+      "permanent": true
+    },
+    {
+      "source": "/en/docs/plugins/qa/skills/sign-off{/}?",
+      "destination": "/en/docs/plugins/qa/skills/sign-off-giving/",
+      "permanent": true
+    },
+    {
+      "source": "/it/skills/sign-off{/}?",
+      "destination": "/it/docs/plugins/qa/skills/sign-off-giving/",
+      "permanent": true
+    },
+    {
+      "source": "/it/docs/skills/sign-off{/}?",
+      "destination": "/it/docs/plugins/qa/skills/sign-off-giving/",
+      "permanent": true
+    },
+    {
+      "source": "/it/plugins/qa/skills/sign-off{/}?",
+      "destination": "/it/docs/plugins/qa/skills/sign-off-giving/",
+      "permanent": true
+    },
+    {
+      "source": "/it/docs/plugins/qa/skills/sign-off{/}?",
+      "destination": "/it/docs/plugins/qa/skills/sign-off-giving/",
+      "permanent": true
+    },
+    {
+      "source": "/skills/ui-done{/}?",
+      "destination": "/en/docs/plugins/qa/skills/ui-done-rules/",
+      "permanent": true
+    },
+    {
+      "source": "/en/skills/ui-done{/}?",
+      "destination": "/en/docs/plugins/qa/skills/ui-done-rules/",
+      "permanent": true
+    },
+    {
+      "source": "/en/docs/skills/ui-done{/}?",
+      "destination": "/en/docs/plugins/qa/skills/ui-done-rules/",
+      "permanent": true
+    },
+    {
+      "source": "/en/plugins/qa/skills/ui-done{/}?",
+      "destination": "/en/docs/plugins/qa/skills/ui-done-rules/",
+      "permanent": true
+    },
+    {
+      "source": "/en/docs/plugins/qa/skills/ui-done{/}?",
+      "destination": "/en/docs/plugins/qa/skills/ui-done-rules/",
+      "permanent": true
+    },
+    {
+      "source": "/it/skills/ui-done{/}?",
+      "destination": "/it/docs/plugins/qa/skills/ui-done-rules/",
+      "permanent": true
+    },
+    {
+      "source": "/it/docs/skills/ui-done{/}?",
+      "destination": "/it/docs/plugins/qa/skills/ui-done-rules/",
+      "permanent": true
+    },
+    {
+      "source": "/it/plugins/qa/skills/ui-done{/}?",
+      "destination": "/it/docs/plugins/qa/skills/ui-done-rules/",
+      "permanent": true
+    },
+    {
+      "source": "/it/docs/plugins/qa/skills/ui-done{/}?",
+      "destination": "/it/docs/plugins/qa/skills/ui-done-rules/",
+      "permanent": true
+    },
+    {
+      "source": "/skills/ui-design{/}?",
+      "destination": "/en/docs/plugins/ui-design/skills/ui-design-rules/",
+      "permanent": true
+    },
+    {
+      "source": "/en/skills/ui-design{/}?",
+      "destination": "/en/docs/plugins/ui-design/skills/ui-design-rules/",
+      "permanent": true
+    },
+    {
+      "source": "/en/docs/skills/ui-design{/}?",
+      "destination": "/en/docs/plugins/ui-design/skills/ui-design-rules/",
+      "permanent": true
+    },
+    {
+      "source": "/en/plugins/ui-design/skills/ui-design{/}?",
+      "destination": "/en/docs/plugins/ui-design/skills/ui-design-rules/",
+      "permanent": true
+    },
+    {
+      "source": "/en/docs/plugins/ui-design/skills/ui-design{/}?",
+      "destination": "/en/docs/plugins/ui-design/skills/ui-design-rules/",
+      "permanent": true
+    },
+    {
+      "source": "/it/skills/ui-design{/}?",
+      "destination": "/it/docs/plugins/ui-design/skills/ui-design-rules/",
+      "permanent": true
+    },
+    {
+      "source": "/it/docs/skills/ui-design{/}?",
+      "destination": "/it/docs/plugins/ui-design/skills/ui-design-rules/",
+      "permanent": true
+    },
+    {
+      "source": "/it/plugins/ui-design/skills/ui-design{/}?",
+      "destination": "/it/docs/plugins/ui-design/skills/ui-design-rules/",
+      "permanent": true
+    },
+    {
+      "source": "/it/docs/plugins/ui-design/skills/ui-design{/}?",
+      "destination": "/it/docs/plugins/ui-design/skills/ui-design-rules/",
+      "permanent": true
+    },
+    {
+      "source": "/skills/decision-artifact{/}?",
+      "destination": "/en/docs/plugins/documentation/skills/decision-artifact-creating/",
+      "permanent": true
+    },
+    {
+      "source": "/en/skills/decision-artifact{/}?",
+      "destination": "/en/docs/plugins/documentation/skills/decision-artifact-creating/",
+      "permanent": true
+    },
+    {
+      "source": "/en/docs/skills/decision-artifact{/}?",
+      "destination": "/en/docs/plugins/documentation/skills/decision-artifact-creating/",
+      "permanent": true
+    },
+    {
+      "source": "/en/plugins/documentation/skills/decision-artifact{/}?",
+      "destination": "/en/docs/plugins/documentation/skills/decision-artifact-creating/",
+      "permanent": true
+    },
+    {
+      "source": "/en/docs/plugins/documentation/skills/decision-artifact{/}?",
+      "destination": "/en/docs/plugins/documentation/skills/decision-artifact-creating/",
+      "permanent": true
+    },
+    {
+      "source": "/it/skills/decision-artifact{/}?",
+      "destination": "/it/docs/plugins/documentation/skills/decision-artifact-creating/",
+      "permanent": true
+    },
+    {
+      "source": "/it/docs/skills/decision-artifact{/}?",
+      "destination": "/it/docs/plugins/documentation/skills/decision-artifact-creating/",
+      "permanent": true
+    },
+    {
+      "source": "/it/plugins/documentation/skills/decision-artifact{/}?",
+      "destination": "/it/docs/plugins/documentation/skills/decision-artifact-creating/",
+      "permanent": true
+    },
+    {
+      "source": "/it/docs/plugins/documentation/skills/decision-artifact{/}?",
+      "destination": "/it/docs/plugins/documentation/skills/decision-artifact-creating/",
+      "permanent": true
+    },
+    {
+      "source": "/skills/create-slides-artifact{/}?",
+      "destination": "/en/docs/plugins/documentation/skills/slide-artifact-creating/",
+      "permanent": true
+    },
+    {
+      "source": "/en/skills/create-slides-artifact{/}?",
+      "destination": "/en/docs/plugins/documentation/skills/slide-artifact-creating/",
+      "permanent": true
+    },
+    {
+      "source": "/en/docs/skills/create-slides-artifact{/}?",
+      "destination": "/en/docs/plugins/documentation/skills/slide-artifact-creating/",
+      "permanent": true
+    },
+    {
+      "source": "/en/plugins/documentation/skills/create-slides-artifact{/}?",
+      "destination": "/en/docs/plugins/documentation/skills/slide-artifact-creating/",
+      "permanent": true
+    },
+    {
+      "source": "/en/docs/plugins/documentation/skills/create-slides-artifact{/}?",
+      "destination": "/en/docs/plugins/documentation/skills/slide-artifact-creating/",
+      "permanent": true
+    },
+    {
+      "source": "/it/skills/create-slides-artifact{/}?",
+      "destination": "/it/docs/plugins/documentation/skills/slide-artifact-creating/",
+      "permanent": true
+    },
+    {
+      "source": "/it/docs/skills/create-slides-artifact{/}?",
+      "destination": "/it/docs/plugins/documentation/skills/slide-artifact-creating/",
+      "permanent": true
+    },
+    {
+      "source": "/it/plugins/documentation/skills/create-slides-artifact{/}?",
+      "destination": "/it/docs/plugins/documentation/skills/slide-artifact-creating/",
+      "permanent": true
+    },
+    {
+      "source": "/it/docs/plugins/documentation/skills/create-slides-artifact{/}?",
+      "destination": "/it/docs/plugins/documentation/skills/slide-artifact-creating/",
+      "permanent": true
+    },
+    {
+      "source": "/skills/refresh-site-ui{/}?",
+      "destination": "/en/docs/plugins/visual/skills/use-case-refresh-site-ui/",
+      "permanent": true
+    },
+    {
+      "source": "/en/skills/refresh-site-ui{/}?",
+      "destination": "/en/docs/plugins/visual/skills/use-case-refresh-site-ui/",
+      "permanent": true
+    },
+    {
+      "source": "/en/docs/skills/refresh-site-ui{/}?",
+      "destination": "/en/docs/plugins/visual/skills/use-case-refresh-site-ui/",
+      "permanent": true
+    },
+    {
+      "source": "/en/plugins/product-research/skills/refresh-site-ui{/}?",
+      "destination": "/en/docs/plugins/visual/skills/use-case-refresh-site-ui/",
+      "permanent": true
+    },
+    {
+      "source": "/en/docs/plugins/product-research/skills/refresh-site-ui{/}?",
+      "destination": "/en/docs/plugins/visual/skills/use-case-refresh-site-ui/",
+      "permanent": true
+    },
+    {
+      "source": "/it/skills/refresh-site-ui{/}?",
+      "destination": "/it/docs/plugins/visual/skills/use-case-refresh-site-ui/",
+      "permanent": true
+    },
+    {
+      "source": "/it/docs/skills/refresh-site-ui{/}?",
+      "destination": "/it/docs/plugins/visual/skills/use-case-refresh-site-ui/",
+      "permanent": true
+    },
+    {
+      "source": "/it/plugins/product-research/skills/refresh-site-ui{/}?",
+      "destination": "/it/docs/plugins/visual/skills/use-case-refresh-site-ui/",
+      "permanent": true
+    },
+    {
+      "source": "/it/docs/plugins/product-research/skills/refresh-site-ui{/}?",
+      "destination": "/it/docs/plugins/visual/skills/use-case-refresh-site-ui/",
+      "permanent": true
+    },
+    {
+      "source": "/en/concepts/designing-visual{/}?",
+      "destination": "/en/docs/concepts/visual-designing/",
+      "permanent": true
+    },
+    {
+      "source": "/en/docs/concepts/designing-visual{/}?",
+      "destination": "/en/docs/concepts/visual-designing/",
+      "permanent": true
+    },
+    {
+      "source": "/it/concepts/designing-visual{/}?",
+      "destination": "/it/docs/concepts/visual-designing/",
+      "permanent": true
+    },
+    {
+      "source": "/it/docs/concepts/designing-visual{/}?",
+      "destination": "/it/docs/concepts/visual-designing/",
       "permanent": true
     },
     {

@@ -26,7 +26,7 @@ See `SKILL.md` frontmatter `capabilities` block for inputs, outputs, preconditio
 
 **24 skill(s):**
 
-- [`spec-canvas`](skills/spec-canvas.md)
+- [`canvas-spec-writing`](skills/canvas-spec-writing.md)
 - [`agents-md-designing`](skills/agents-md-designing.md)
 - [`checks-components-designing`](skills/checks-components-designing.md)
 - [`components-designing`](skills/components-designing.md)
@@ -40,13 +40,13 @@ See `SKILL.md` frontmatter `capabilities` block for inputs, outputs, preconditio
 - [`prototype-builder-agent-soul`](skills/prototype-builder-agent-soul.md)
 - [`prototype-reviewer-agent-soul`](skills/prototype-reviewer-agent-soul.md)
 - [`ui-copy-rules`](skills/ui-copy-rules.md)
-- [`reviewing-critique-ui`](skills/reviewing-critique-ui.md)
-- [`ui-design`](skills/ui-design.md)
+- [`ui-critiquing`](skills/ui-critiquing.md)
+- [`ui-design-rules`](skills/ui-design-rules.md)
 - [`ui-design-builder-agent-soul`](skills/ui-design-builder-agent-soul.md)
-- [`template-building-ui`](skills/template-building-ui.md)
+- [`ui-template-building`](skills/ui-template-building.md)
 - [`ui-design-reviewer-agent-soul`](skills/ui-design-reviewer-agent-soul.md)
 - [`ui-design-reviewer-template`](skills/ui-design-reviewer-template.md)
 - [`ui-motion-rules`](skills/ui-motion-rules.md)
-- [`designing-prototype`](skills/designing-prototype.md)
-- [`designing-journey-flow`](skills/designing-journey-flow.md)
+- [`prototype-designing`](skills/prototype-designing.md)
+- [`journey-flow-designing`](skills/journey-flow-designing.md)
 - [`ux-rules`](skills/ux-rules.md)

@@ -12,8 +12,8 @@ capabilities:
   preconditions:
     - skill: spec-driven-coding
       reason: References spec-driven-coding in skill body
-    - skill: ddd-cqrs-backend
-      reason: References ddd-cqrs-backend in skill body
+    - skill: ddd-cqrs-rules
+      reason: References ddd-cqrs-rules in skill body
     - skill: zod-schema-rules
       reason: References zod-schema-rules in skill body
     - skill: principles-coding
@@ -30,15 +30,15 @@ capabilities:
       reason: References typescript-rules in skill body
     - skill: extract-components
       reason: References extract-components in skill body
-    - skill: serverless-backend
-      reason: References serverless-backend in skill body
+    - skill: serverless-rules
+      reason: References serverless-rules in skill body
     - skill: security-rules
       reason: References security-rules in skill body
-    - skill: auth
+    - skill: auth-rules
       reason: References auth in skill body
-    - skill: frontend-api-layer
-      reason: References frontend-api-layer in skill body
-    - skill: email
+    - skill: frontend-api-rules
+      reason: References frontend-api-rules in skill body
+    - skill: email-rules
       reason: References email in skill body
   effects:
     - asks_user: false
@@ -65,16 +65,16 @@ Impersonating this role loads these skills:
 
 Additional lane skills:
 
-- `ddd-cqrs-backend` — DDD/CQRS/FCIS backend TypeScript.
-- `serverless-backend` — AWS Lambda entry points.
+- `ddd-cqrs-rules` — DDD/CQRS/FCIS backend TypeScript.
+- `serverless-rules` — AWS Lambda entry points.
 - `app-routing-rules` — TanStack routing-doing.
-- `auth` — Authentication with Better Auth.
+- `auth-rules` — Authentication with Better Auth.
 - `security-rules` — Untrusted input, record ownership, personal data, headers and CORS.
 - `react-component-rules` — React 19 + TypeScript components.
-- `frontend-api-layer` — TanStack Query hooks.
+- `frontend-api-rules` — TanStack Query hooks.
 - `frontend-craft-rules` — Frontend UI code for speed, forms, access, animation code and failure states.
 - `storybook-rules` — Stories, test providers, test copy.
-- `email` — React Email templates, Resend.
+- `email-rules` — React Email templates, Resend.
 - `zod-schema-rules` — Zod schemas for entities.
 - `typescript-rules` — TypeScript naming, constants, enums, money.
 - `extract-components` — Extract reusable components.

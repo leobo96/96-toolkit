@@ -2,7 +2,7 @@ name: use-case-write-docs
 kind: workflow
 description: "Write documentation for a change, decision, or feature, saved as source of truth."
 depends_on:
-  - skill: docs-governance
+  - skill: docs-rules
     reason: "Ensures docs follow governance rules"
 steps:
   - id: gather-info

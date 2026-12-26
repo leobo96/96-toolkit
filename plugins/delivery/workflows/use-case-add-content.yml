@@ -25,7 +25,7 @@ steps:
       content_type: "{{ steps.scope-content.outputs.content_type }}"
     outputs:
       - draft
-      - handoff
+      - handoff-giving
     depends_on:
       - scope-content
   - id: review-content

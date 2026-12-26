@@ -89,7 +89,7 @@ The design-flow agent then consumes this library and continues its own flow (res
 
 - `tokens-designing`, `components-designing`, `contracts-designing`, `harness-designing`, `decision-map-deciding`
 - `ux-researcher` (for the restarted research scoped to the library)
-- `designing-prototype` (for the library prototype)
+- `prototype-designing` (for the library prototype)
 
 **Cross-plugin input:** the visual-direction document (produced by the `visual-direction` agent in the `visual` plugin) is passed into this agent's **brief** as input data — not preloaded as a skill. No component or token is defined without visual direction.
 
@@ -105,7 +105,7 @@ Outcome first:
 - **Decisions:** token names chosen, component set, states covered, alternatives rejected.
 - **Checks:** states exercised per component, contrast, responsive behavior.
 - **Unverified:** what was not checked.
-- **Open risks:** for the designing-visual reviewer / next flow iteration.
+- **Open risks:** for the visual-designing reviewer / next flow iteration.
 - **Next steps:** hand library back to design-flow agent to restart its flow.
 
 ---

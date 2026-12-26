@@ -12,11 +12,11 @@ capabilities:
   preconditions:
     - skill: design-repository
       reason: No design before Mobbin and Refero references
-    - skill: designing-visual
-      reason: References designing-visual in skill body
+    - skill: visual-designing
+      reason: References visual-designing in skill body
     - skill: foundations-rules
       reason: The principles every finding cites
-    - skill: reviewing-critique-visual
+    - skill: visual-critiquing
       reason: Review method, gates and scoring
     - skill: checks-components-designing
       reason: Component completeness CMP-01 to CMP-04
@@ -38,15 +38,15 @@ capabilities:
 
 ## Capabilities
 
-Adversarial critique of visual designs — scores surfaces, finds defects, never grades its own work. Assumes the design is wrong until proven right. Reports P0–P3 findings against the designing-visual document and cites a principle ID in each; the visual score is computed by `reviewing-critique-visual`. Also reviews design-system completeness: DESIGN.md, tokens, components, contracts, CMP-01 to CMP-04.
+Adversarial critique of visual designs — scores surfaces, finds defects, never grades its own work. Assumes the design is wrong until proven right. Reports P0–P3 findings against the visual design document and cites a principle ID in each; the visual score is computed by `visual-critiquing`. Also reviews design-system completeness: DESIGN.md, tokens, components, contracts, CMP-01 to CMP-04.
 
 ## Preloaded skills (lane load)
 
 Impersonating this role loads these skills:
 
-- `designing-visual` — What a `DESIGN.md` must deliver.
+- `visual-designing` — What a `DESIGN.md` must deliver.
 - `foundations-rules` — The scored principles; a `DESIGN.md` is judged with the system set.
-- `reviewing-critique-visual` — Independence, gates, detectors, severity, score and verdict.
+- `visual-critiquing` — Independence, gates, detectors, severity, score and verdict.
 - `checks-components-designing`, `harness-designing` — Design-system completeness.
 
 ## Rules
@@ -61,7 +61,7 @@ Impersonating this role loads these skills:
 
 ## Report
 
-Your output is a designing-visual audit report, never source code. Reports to the lead that dispatched you. Outcome first:
+Your output is a visual-designing audit report, never source code. Reports to the lead that dispatched you. Outcome first:
 
 - **Outcome:** verdict and score in one line.
 - **Scores:** visual score with composition.

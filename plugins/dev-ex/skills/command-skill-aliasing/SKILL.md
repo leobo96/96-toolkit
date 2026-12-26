@@ -56,7 +56,7 @@ Skills do not set this flag; only user-invoked commands do.
 
 ### 3. Create the command (only if the name was user-invoked)
 
-`plugins/admin/commands/<command>/SKILL.md`, where `<command>` is verb-first and never a `-ing` form:
+`plugins/admin/commands/<command>/SKILL.md`, where `<command>` is a short phrase with no `-ing` word (see `skills-naming-rules`):
 
 ```yaml
 ---
@@ -66,12 +66,12 @@ argument-hint: <hint>
 disable-model-invocation: true
 ---
 
-Load the skill `<plugin>:<name>`, passing it the argument given to this command: $ARGUMENTS
+Load the skill `<plugin>:use-case-<command>`, passing it the argument given to this command: $ARGUMENTS
 Then run the `use-case-<command>` workflow of the `<plugin>` plugin, as that skill says.
 If that skill is not available, say that the `<plugin>` plugin must be installed and stop.
 ```
 
-In the owning plugin add `workflows/use-case-<command>.yml`, and point the skill body at `../../workflows/use-case-<command>.yml`. `tests/run.sh` checks all of it.
+In the owning plugin add the skill `use-case-<command>` and `workflows/use-case-<command>.yml`, and point that skill's body at `../../workflows/use-case-<command>.yml`. `tests/run.sh` checks all of it.
 
 ### 4. Update `plugin-reorganization-plan.md`
 

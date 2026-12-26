@@ -9,7 +9,7 @@ The only place an alias is bound to a plugin. A plugin's text says "the `<alias>
 |---|---|---|---|---|
 | `agent-conduct` | knowledge | `session` | `agent-behavior-rules` | optional |
 | `artifact-publishing` | capability | `integrations` | `artifact-port` | optional |
-| `authentication` | knowledge | `engineering` | `auth` | optional |
+| `authentication` | knowledge | `engineering` | `auth-rules` | optional |
 | `branch-retargeting` | capability | `platform` | `platform` | optional |
 | `branch-workflow` | capability | `platform` | `platform` | optional |
 | `bug-diagnosis` | knowledge | `qa` | `verification-bug-fixing` | optional |
@@ -24,18 +24,18 @@ The only place an alias is bound to a plugin. A plugin's text says "the `<alias>
 | `copy-review` | capability | `copywriting` | `copywriter-reviewer` | optional |
 | `data-migration` | capability | `platform` | `platform` | optional |
 | `designer` | capability | `ui-design` | `mockup-builder` | optional |
-| `design-context` | knowledge | `visual` | `designing-visual` | optional |
+| `design-context` | knowledge | `visual` | `visual-designing` | optional |
 | `design-model` | knowledge | `visual` | `model-designing` | optional |
-| `design-critique` | knowledge | `ui-design` | `reviewing-critique-ui` | optional |
+| `design-critique` | knowledge | `ui-design` | `ui-critiquing` | optional |
 | `design-reviewer` | capability | `ui-design` | `mockup-reviewer` | optional |
 | `prototype-review` | capability | `ui-design` | `prototype-reviewer` | optional |
 | `design-repository` | knowledge | `integrations` | `design-repository-port` | required |
 | `refero-design-repo` | capability | `integrations` | `refero-design-repo` | optional |
 | `mobbin-design-repo` | capability | `integrations` | `mobbin-design-repo` | optional |
-| `docs-policy` | knowledge | `documentation` | `docs-governance` | optional |
+| `docs-policy` | knowledge | `documentation` | `docs-rules` | optional |
 | `error-monitor` | capability | `integrations` | `error-monitor-port` | optional |
-| `feature-evidence` | knowledge | `product-research` | `gathering-feature-evidence` | optional |
-| `handoff` | knowledge | `documentation` | `handoff` | optional |
+| `feature-evidence` | knowledge | `product-research` | `feature-evidence-gathering` | optional |
+| `handoff` | knowledge | `documentation` | `handoff-giving` | optional |
 | `interface-copy` | knowledge | `ui-design` | `ui-copy-rules` | optional |
 | `issue-creation` | capability | `product-research` | `product-researcher` | optional |
 | `launch-readiness` | capability | `qa` | `qa` | optional |
@@ -48,7 +48,7 @@ The only place an alias is bound to a plugin. A plugin's text says "the `<alias>
 | `platform-operator` | capability | `platform` | `platform` | optional |
 | `pr-readiness` | capability | `platform` | `platform` | optional |
 | `pre-work-checks` | capability | `platform` | `platform` | optional |
-| `prototype-gate` | capability | `ui-design` | `planning-prototype` | optional |
+| `prototype-gate` | capability | `ui-design` | `prototype-planning` | optional |
 | `product-manager` | capability | `product-research` | `product-researcher` | optional |
 | `product-flow` | knowledge | `product-research` | `issue-tracker-creating` | optional |
 | `product-context` | knowledge | `product-research` | `init-product` | optional |
@@ -74,35 +74,35 @@ The only place an alias is bound to a plugin. A plugin's text says "the `<alias>
 | `secure-coding` | knowledge | `engineering` | `security-rules` | optional |
 | `security-assurance` | capability | `security` | `security` | optional |
 | `security-gate` | capability | `security` | `security` | optional |
-| `serverless-hosting` | knowledge | `engineering` | `serverless-backend` | optional |
+| `serverless-hosting` | knowledge | `engineering` | `serverless-rules` | optional |
 | `shipping` | capability | `platform` | `platform` | optional |
-| `slide-deck` | knowledge | `documentation` | `create-slides-artifact` | optional |
+| `slide-deck` | knowledge | `documentation` | `slide-artifact-creating` | optional |
 | `slide-design` | knowledge | `visual` | `slide-design-rules` | optional |
 | `spec-driven-coding` | knowledge | `engineering` | `spec-driven-coding` | optional |
 | `support-inbox` | capability | `integrations` | `support-inbox-port` | optional |
-| `team-messaging` | knowledge | `documentation` | `write-team-messages` | optional |
+| `team-messaging` | knowledge | `documentation` | `team-message-writing` | optional |
 | `test-strategy` | knowledge | `qa` | `test-architecture-rules` | optional |
 | `tracker` | capability | `integrations` | `tracker-port` | optional |
-| `ux-audit` | knowledge | `ui-design` | `auditing-current-ux` | optional |
+| `ux-audit` | knowledge | `ui-design` | `current-ux-auditing` | optional |
 | `typed-language-rules` | knowledge | `engineering` | `typescript-rules` | optional |
 | `urgent-fix` | capability | `platform` | `platform` | optional |
 | `user-journey-check` | capability | `qa` | `qa` | optional |
 | `visual-color` | knowledge | `visual` | `color-rules` | optional |
 | `visual-foundations` | knowledge | `visual` | `foundations-rules` | optional |
-| `visual-review` | knowledge | `visual` | `reviewing-critique-visual` | optional |
+| `visual-review` | knowledge | `visual` | `visual-critiquing` | optional |
 | `visual-typography` | knowledge | `visual` | `typography-rules` | optional |
 | `web-design` | knowledge | `visual` | `web-design-rules` | optional |
-| `wiki-curation` | knowledge | `documentation` | `docs-governance` | optional |
-| `wiki-guidelines` | knowledge | `documentation` | `wiki-guidelines` | optional |
+| `wiki-curation` | knowledge | `documentation` | `docs-rules` | optional |
+| `wiki-rules` | knowledge | `documentation` | `wiki-rules` | optional |
 | `ux-patterns` | knowledge | `ui-design` | `ux-rules` | optional |
 | `motion-rules` | knowledge | `ui-design` | `ui-motion-rules` | optional |
-| `diagrams` | knowledge | `visual` | `designing-diagrams` | optional |
+| `diagrams` | knowledge | `visual` | `diagram-designing` | optional |
 | `support-articles` | knowledge | `documentation` | `use-case-write-support-articles` | optional |
-| `decision-page` | knowledge | `documentation` | `decision-artifact` | optional |
+| `decision-page` | knowledge | `documentation` | `decision-artifact-creating` | optional |
 | `intercom-adapter` | knowledge | `integrations` | `intercom-support` | optional |
 
 Names that stay literal because the harness needs them: an agent's `skills:` preload, hook scripts, templates and config values, and the commands. A slash command needs a fixed target, so each command names the skill it aliases. A command lives in the `commands/` folder of the plugin that owns the capability.
 
 Commands, all in `admin`:
 
-- `admin`: `add-rule`, `add-skills`, `auq`, `audit-prompts`, `backport`, `create-tracker-issue`, `create-web-page`, `curate-wiki`, `extract-components`, `find-enforcement-opportunities`, `hotfix`, `init-design`, `init-product`, `write-plan`, `plan-my-cycle`, `product-discovery`, `promote`, `redesign-brief`, `refresh-web-page`, `retarget-branch`, `ship`, `triage-dependabot`, `triage-inbox`, `triage-pr-comments`, `triage-sentry-nonprod`, `triage-sentry-prod`, `whats-next`.
+- `admin`: `add-rule`, `add-skills`, `auq`, `audit-prompts`, `backport`, `create-tracker-issue`, `create-web-page`, `curate-wiki`, `extract-components`, `find-enforcement-opportunities`, `hotfix`, `init-design`, `init-product`, `write-plan`, `plan-my-cycle`, `product-discovery`, `promote`, `redesign-brief`, `refresh-web-page`, `retarget-branch`, `ship`, `triage-dependabot`, `triage-inbox`, `triage-pr-comments`, `triage-sentry-nonprod`, `triage-sentry-prod`, `whats-next`, `create-slides-artifact`, `decision-artifact`, `handoff`, `refresh-site-ui`.

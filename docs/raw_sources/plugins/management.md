@@ -6,7 +6,7 @@ Source: `./plugins/management`
 
 ## Skills (5)
 
-- [`assign-issue`](skills/assign-issue/) — Use when a set of issues or use-cases is owned by manager-entry: size each one, decide which role one layer below is responsible, load that role's lane before it acts, and verify each task is completed before reporting.
+- [`issue-assigning`](skills/issue-assigning/) — Use when a set of issues or use-cases is owned by manager-entry: size each one, decide which role one layer below is responsible, load that role's lane before it acts, and verify each task is completed before reporting.
 - [`roots-composing`](skills/roots-composing/) — Use when you meet "the `<alias>` dependency" in any 96 Toolkit plugin and need the module and skill or agent it stands for, what to do when it is not installed, or when adding a dependency; also to see how the modules compose.
 - [`role-impersonating`](skills/role-impersonating/) — Use when a lead must carry a role's work, when choosing between impersonating a role and spawning it as a subagent, or when switching roles inside one session.
 - [`manager-entry-agent-soul`](skills/manager-entry-agent-soul/) — Use when running the entry shell and tech lead role — sizes and routes the person's request, owns the composition root (alias table, modules map), dispatches to port contracts and use cases, coordinates code review and QA sign-off.
