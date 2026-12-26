@@ -4,7 +4,7 @@ description: Prototype-review agent: exercises interactive prototype artifacts a
 model: inherit
 reports_to: manager-entry
 can_spawn: false
-tools: Read, Grep, Glob, Write, Artifact, ArtifactData, ArtifactComments, ToolSearch
+tools: Read, Grep, Glob, Write, Bash, Artifact, ArtifactData, ArtifactComments, ToolSearch
 skills:
   - foundations-rules
   - visual-critiquing

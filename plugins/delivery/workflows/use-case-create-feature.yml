@@ -2,6 +2,10 @@ name: use-case-create-feature
 kind: workflow
 description: "Create a new feature end-to-end: spec, prototype, plan, implement, review, sign off, ship."
 inputs:
+  - name: issue
+    type: string
+    required: false
+    description: "Tracker issue key, when one already exists"
   - name: feature_description
     type: string
     required: true
@@ -12,7 +16,9 @@ inputs:
     description: "What must be true when done"
 depends_on:
   - skill: tracker-port
-    reason: "Creates tracker issues for feature work"
+    reason: "Holds the issue of the feature work"
+  - skill: issue-creation
+    reason: "Creates the issue when none was given"
   - skill: spec-driven-coding
     reason: "Implements feature code"
   - skill: routing-doing
@@ -61,6 +67,17 @@ steps:
       - plan_result
     depends_on:
       - prototype-feature
+  - id: issue-feature
+    skill: issue-creation
+    description: "Only when the repo sets a Tracker: use the given issue, else create one from the spec and plan."
+    inputs:
+      issue: "{{ inputs.issue }}"
+      spec_path: "{{ steps.spec-feature.outputs.spec_path }}"
+      plan: "{{ steps.plan-feature.outputs.plan_result }}"
+    outputs:
+      - issue_key
+    depends_on:
+      - plan-feature
   - id: implement-feature
     skill: spec-driven-coding
     inputs:
@@ -70,7 +87,7 @@ steps:
     outputs:
       - files_changed
     depends_on:
-      - plan-feature
+      - issue-feature
   - id: review-feature
     skill: code-reviewer
     inputs:
@@ -101,8 +118,9 @@ steps:
       - check-ui
   - id: open-pr-feature
     skill: shipping
-    description: "Commit, push and open the pull request; no merge."
+    description: "Commit, push and open the pull request, naming the issue key; no merge."
     inputs:
+      issue_key: "{{ steps.issue-feature.outputs.issue_key }}"
       diff: "{{ steps.implement-feature.outputs.files_changed }}"
     outputs:
       - pr_url
@@ -127,7 +145,7 @@ steps:
     outputs:
       - security_verdict
     depends_on:
-      - open-pr-feature
+      - sign-off-feature
   - id: ship-feature
     skill: shipping
     description: "Merge only when the sign-off passes, and the security gate when it ran."
@@ -142,7 +160,6 @@ steps:
       - shipped
       - backport_needed
     depends_on:
-      - sign-off-feature
       - security-feature
 timeout: 3600
 retries: 2
