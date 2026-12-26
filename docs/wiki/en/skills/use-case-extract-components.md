@@ -11,17 +11,17 @@ User-invocable: false
 Allowed tools: 
 
 ## Source
-Location: `plugins/engineering/skills/extract-components`
+Location: `plugins/engineering/skills/use-case-extract-components`
 
 ## Capabilities
 
 See `SKILL.md` frontmatter `capabilities` block for inputs, outputs, preconditions, effects, and eval.
 
 ## References
-- [SKILL.md](../../../plugins/engineering/skills/extract-components/SKILL.md)
-- [advanced.md](../../../plugins/engineering/skills/extract-components/references/advanced.md)
-- [shared-code-rubric.md](../../../plugins/engineering/skills/extract-components/references/shared-code-rubric.md)
-- [standards.md](../../../plugins/engineering/skills/extract-components/references/standards.md)
+- [SKILL.md](../../../plugins/engineering/skills/use-case-extract-components/SKILL.md)
+- [advanced.md](../../../plugins/engineering/skills/use-case-extract-components/references/advanced.md)
+- [shared-code-rubric.md](../../../plugins/engineering/skills/use-case-extract-components/references/shared-code-rubric.md)
+- [standards.md](../../../plugins/engineering/skills/use-case-extract-components/references/standards.md)
 
 ---
 

@@ -11,15 +11,15 @@ User-invocable: false
 Allowed tools: ''
 
 ## Source
-Location: `plugins/product-research/skills/reviewing`
+Location: `plugins/product-research/skills/prd-reviewing`
 
 ## Capabilities
 
 See `SKILL.md` frontmatter `capabilities` block for inputs, outputs, preconditions, effects, and eval.
 
 ## References
-- [SKILL.md](../../../plugins/product-research/skills/reviewing/SKILL.md)
-- [scope-challenge.md](../../../plugins/product-research/skills/reviewing/references/scope-challenge.md)
+- [SKILL.md](../../../plugins/product-research/skills/prd-reviewing/SKILL.md)
+- [scope-challenge.md](../../../plugins/product-research/skills/prd-reviewing/references/scope-challenge.md)
 
 ---
 

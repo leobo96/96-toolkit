@@ -51,14 +51,14 @@ Depends on: none
 ## `delivery` (library)
 Delivery use cases: fix a bug, build a feature, refactor, ship work under one umbrella PR, refresh the UI, run a designer quality review, add content, and review an existing artifact on its own without a designing workflow. Each is a workflow that routes the request to the right role and ends in a verified change or a verdict.
 
-- skill `use-case-add-content`
-- skill `use-case-bugfix`
-- skill `use-case-create-feature`
-- skill `use-case-run-designer-quality-review`
-- skill `use-case-refactor`
-- skill `use-case-refresh-ui`
-- skill `use-case-review-only`
-- skill `use-case-run-umbrella-pr-ship`
+- workflow `use-case-add-content`
+- workflow `use-case-bugfix`
+- workflow `use-case-create-feature`
+- workflow `use-case-run-designer-quality-review`
+- workflow `use-case-refactor`
+- workflow `use-case-refresh-ui`
+- workflow `use-case-review-only`
+- workflow `use-case-run-umbrella-pr-ship`
 
 Depends on: none
 
@@ -75,11 +75,12 @@ DevEx skills: improve agent capabilities, set context, change model mix, codebas
 - skill `command-skill-aliasing`
 - skill `text-cutting`
 - skill `enforcement-opportunities-finding`
-- skill `use-case-monorepo-health-check`
-- skill `use-case-declutter-cleanup`
+- workflow `use-case-monorepo-health-check`
+- workflow `use-case-declutter-cleanup`
 - skill `prompt-auditing`
-- skill `use-case-dev-servers`
-- skill `use-case-feature-map`
+- skill `verification-before-completing`
+- workflow `use-case-dev-servers`
+- workflow `use-case-feature-map`
 
 Depends on: none
 
@@ -133,7 +134,7 @@ Documentation skills: docs governance — every doc produced is saved in docs/ra
 - skill `handoff-giving`
 - skill `librarian-builder-agent-soul`
 - skill `librarian-reviewer-agent-soul`
-- skill `use-case-write-docs`
+- workflow `use-case-write-docs`
 - skill `use-case-write-support-articles`
 - skill `wiki-rules`
 - skill `team-message-writing`
@@ -218,7 +219,7 @@ Depends on: none
 
 ## `session` (library)
 
-Session habits for working with the person: ask-user decisions, the main working loop, the progress bar, agent conduct rules and the owner's personal preferences-reading. Includes the question-asking, main and next-optimizing commands.
+Session habits for working with the person: ask-user decisions, the main working loop, the progress bar, agent conduct rules and the owner's personal preferences-reading.
 
 - skill `use-case-auq`
 - skill `agent-behavior-rules`
@@ -233,7 +234,7 @@ Depends on: none
 Triage slice: the unresolved prod and non-prod error-monitoring issues, Dependabot PRs, PR review comments and the combined inbox, each ending in a verdict or a tracker issue. Includes the user-invoked triage commands.
 
 - skill `use-case-triage-sentry-nonprod`
-- skill `use-case-run-prod-error-resolution`
+- workflow `use-case-run-prod-error-resolution`
 - skill `use-case-triage-sentry-prod`
 - skill `use-case-triage-dependabot`
 - skill `use-case-triage-inbox`
@@ -297,7 +298,7 @@ Product research skills catalogue: idea to PRD, PRD to tracker work, tracker iss
 - skill `use-case-plan-my-cycle`
 - skill `use-case-prd-to-tracker-work`
 - skill `use-case-product-discovery`
-- skill `use-case-product-flow-coordination`
+- workflow `use-case-product-flow-coordination`
 - skill `use-case-redesign-brief`
 - skill `ux-researcher-agent-soul`
 
@@ -331,11 +332,12 @@ Depends on: none
 Quality assurance skills: independent verification before completion, test architecture and layers, test suite auditing, QA sign-off gate before shipping.
 
 - agent `qa`
-- skill `use-case-ci-failure-fixing`
+- workflow `use-case-ci-failure-fixing`
 - skill `verification-bug-fixing`
 - skill `use-case-e2e-score-to-max`
 - skill `journey-walking`
-- skill `use-case-pre-launch-sweep`
+- skill `ui-done-rules`
+- workflow `use-case-pre-launch-sweep`
 - skill `qa-agent-soul`
 - skill `sign-off-giving`
 - skill `test-architecture-rules`
@@ -362,7 +364,7 @@ Security verification skills: pre-launch security sweep, independent security si
 
 - agent `security`
 - skill `security-agent-soul`
-- skill `use-case-security-pre-launch-sweep`
+- workflow `use-case-security-pre-launch-sweep`
 - skill `sign-off-securing`
 
 Depends on: none

@@ -408,7 +408,7 @@ const movedFromPlugin = { 'refresh-site-ui': 'product-research' } // renames-ski
 for (const [oldName, newName] of Object.entries(movedSkills)) shim.skills[oldName] = skillTarget(newName)
 for (const [name, plugin] of Object.entries(removedSkills)) shim.skills[name] = `plugins/${plugin}/`
 for (const [kind, oldName, newName] of renames) {
-  if (kind === 'skill' || kind === 'command') shim.skills[oldName] = skillTarget(newName)
+  if (kind === 'skill' || kind === 'command') shim.skills[oldName] = skillTarget(movedSkills[newName] ?? newName)
   else if (kind === 'agent') shim.agents[oldName] = agentNames.has(newName) ? `agents/${newName}/` : 'agents/'
   else if (kind === 'plugin' && plugins.some((p) => p.name === newName))
     shim.plugins[oldName] = `plugins/${newName}/`

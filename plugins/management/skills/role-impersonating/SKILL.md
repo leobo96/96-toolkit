@@ -61,7 +61,8 @@ named on every dispatch; both rules live with the routing-doing rules, not here.
    declares, before opening the role — the same block a spawn would carry as
    its dispatch prompt, transport stated. Tier S is the one-line form the agent
    file allows. A required field you cannot fill or derive means the run does
-   not start: that is the role's `blocked` report, not a guess.
+   not start: that is the role's `blocked` report, not a guess. An agent file
+   with no Brief section takes goal, acceptance, constraints and paths in scope.
 3. **Lane-load.** Load only the skill of the lane the agent file routes the
    intent to, plus the always-on skills its lane-load line names. The `skills:`
    preload is for a spawned session; loading it all in-process pays the spawn

@@ -1,6 +1,15 @@
 name: use-case-add-content
 kind: workflow
 description: "Add a new page, post, or note to the personal site. Routes markdown-only content to librarian; design/coding work to product."
+inputs:
+  - name: brief
+    type: string
+    required: true
+    description: "What the new page, post or note says"
+  - name: content_type
+    type: string
+    required: false
+    description: "Content type; markdown when not given"
 depends_on:
   - skill: vocabulary-port
     reason: "Reads repo vocabulary for base branch and content paths"
@@ -21,7 +30,7 @@ steps:
   - id: draft-content
     skill: copy-building
     inputs:
-      brief: "{{ steps.scope-content.outputs.brief }}"
+      brief: "{{ inputs.brief }}"
       content_type: "{{ steps.scope-content.outputs.content_type }}"
     outputs:
       - draft
@@ -39,8 +48,11 @@ steps:
     depends_on:
       - draft-content
   - id: publish-or-route
+    description: "Publish only on a passing verdict; otherwise return the findings to draft-content."
     inputs:
-      draft: "{{ steps.review-content.outputs.draft }}"
+      draft: "{{ steps.draft-content.outputs.draft }}"
+      verdict: "{{ steps.review-content.outputs.verdict }}"
+      findings: "{{ steps.review-content.outputs.findings }}"
       content_type: "{{ steps.scope-content.outputs.content_type }}"
       requires_design: "{{ steps.scope-content.outputs.requires_design }}"
     outputs:

@@ -27,7 +27,7 @@ steps:
       source: "{{ inputs.base_branch }}"
       target: "integration"
     depends_on:
-      - use-case-hotfix
+      - hotfix
 timeout: 1800
 retries: 1
 on_failure: escalate_to_user

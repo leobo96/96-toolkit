@@ -97,7 +97,7 @@ Rough order: preflight, then PR hygiene, then ship, with merge-gating and promot
 | I want to... | Skill |
 |---|---|
 | Hand work to a human teammate | `handoff-giving` |
-| See where things stand / progress bar | `next-optimizing` |
+| See where things stand / progress bar | `progress-showing` |
 | Draft a team message or transactional email | `team-message-writing` |
 | Make a slide deck artifact | `slide-artifact-creating` |
 | Build, update or check a decision artifact (answers stored in the page) | `decision-artifact-creating` |

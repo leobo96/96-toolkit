@@ -4,11 +4,11 @@
 
 # session (1.0.0)
 
-Session habits for working with the person: ask-user decisions, the main working loop, what is next, the progress bar, agent conduct rules and the owner's personal preferences-reading. Includes the question-asking, main and next-optimizing commands.
+Session habits for working with the person: ask-user decisions, the main working loop, the progress bar, agent conduct rules and the owner's personal preferences-reading.
 
 Source: `./plugins/session`
 
-## Skills (5)
+## Skills (4)
 
 - [`agent-behavior-rules`](skills/agent-behavior-rules.md) — Use when a request is ambiguous or large, when answering or reviewing in chat, spawning subagents, before a costly operation, for anything scheduled, headless or cloud-run, or when weighing adding a skill, rule or always-loaded instruction.
 - [`question-asking`](skills/question-asking.md) — Use when the agent must put a pending decision or next step to the user through the AskUserQuestion tool instead of prose, so the person decides before any write.
@@ -20,14 +20,13 @@ Source: `./plugins/session`
 
 - [`question-asking`](../../../plugins/session/commands/question-asking/) — Use when the agent must put a pending decision or next step to the user instead of prose — alias for the `question-asking` skill; see that skill for full rules, steps and output.
 - [`main`](../../../plugins/session/commands/main/) — Use when starting or resuming the main body of work in a session — alias for the `main` skill; see that skill for full rules, steps and output.
-- [`next-optimizing`](../../../plugins/session/commands/next-optimizing/) — Use when asked what is next, where things stand, or for a progress bar ("pb") — alias for the `next-optimizing` skill; see that skill for full rules, steps and output.
 
 
 ---
 
 ## Plugin: `session`
 
-**5 skill(s):**
+**4 skill(s):**
 
 - [`agent-behavior-rules`](skills/agent-behavior-rules.md)
 - [`question-asking`](skills/question-asking.md)
