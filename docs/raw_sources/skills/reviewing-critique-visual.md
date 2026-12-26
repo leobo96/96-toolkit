@@ -15,7 +15,7 @@ See `SKILL.md` frontmatter `capabilities` block for inputs, outputs, preconditio
 
 ## References
 - [SKILL.md](plugins/visual/skills/reviewing-critique-visual/SKILL.md)
-- [critique-dimensions.md](plugins/visual/skills/reviewing-critique-visual/references/critique-dimensions.md)
+- the principles in `foundations-rules`
 - [detector-rules.md](plugins/visual/skills/reviewing-critique-visual/references/detector-rules.md)
 - [gates-and-lint.md](plugins/visual/skills/reviewing-critique-visual/references/gates-and-lint.md)
 - [scoring-and-report.md](plugins/visual/skills/reviewing-critique-visual/references/scoring-and-report.md)

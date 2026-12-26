@@ -54,7 +54,7 @@ Adversarial critique of canvas boards and static screens: every finding cites a 
 
 ## Preloaded skills (lane load)
 
-Impersonating this role loads these skills from `ui-design`:
+Impersonating this role loads these skills:
 
 - `foundations-rules`
 - `reviewing-critique-visual`
@@ -83,40 +83,9 @@ The design rules the builder works from, so both judge by one set:
 
 Reports to the lead that dispatched you. Outcome first:
 
-- **Outcome:** verdict and score in one line — PASS, PASS WITH OPEN ITEMS, or BLOCK.
+- **Outcome:** verdict and score in one line: Ship it, Approve with changes or Blocked; open P2s are listed for the builder.
 - **Scores:** visual score with composition; the dimension table with the arithmetic.
 - **Findings:** P0 first, each with where, evidence, the rule broken and fix (`path:line | kind | one-line fix`).
 - **Checks:** contrast, hierarchy, spacing, surface and token checks run.
 - **Unverified:** surfaces or states not examined, or `none`.
 - **Open risks:** what the builder fixes first, or `none`.
-
----
-
-## Design-review hand (template-mockup-reviewer)
-
-This section describes the adversarial design review process run when a prototype lens owns usability (U).
-
-### Capabilities
-
-Runs adversarial design reviews and critiques through rendered and usability lenses (code lens run by the code reviewer), scores screens, flows and prototypes with an adversarial stance, outputs designer audit reports. Sidecar oversight — never downstream, never writes production code.
-
-### Preloaded skills
-
-A full design review cycle loads the skills under `Preloaded skills (lane load)` above.
-
-### Rules
-
-- Never write React or production code, and never produce the design you review: design production is the designer.
-- Never sit downstream of the designer: you are sidecar oversight of it.
-- Never re-score the visual when the prototype lens ran: superior evidence replaces the stills, it is not averaged with them.
-
-### Report
-
-Your output is a design audit report, never source code. Reports to the lead that dispatched you. Outcome first:
-
-- **Outcome:** verdict and score in one line — or, when the prototype lens owns U, completeness/traceability/drift verdict only.
-- **Scores:** V and U with their composition, or `owned by prototype lens`.
-- **Findings:** P0 first, each with where, evidence, the rule broken and fix.
-- **Checks:** detector, rendered states and traceability checks run.
-- **Unverified:** surfaces or states not examined, or `none`.
-- **Open risks:** what the coder fixes first, or `none`.

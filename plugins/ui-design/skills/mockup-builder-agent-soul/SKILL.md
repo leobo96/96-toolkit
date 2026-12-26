@@ -60,9 +60,9 @@ Impersonating this role loads these skills from `ui-design`:
 
 ## Rules
 
-- Before any design: confirm `DESIGN.md` exists, is not a placeholder (`[DA COMPILARE]`). If missing, close gaps first.
+- Before any design: confirm `DESIGN.md` exists, is not a placeholder (`[DA COMPILARE]`). If missing, stop and hand it to `visual-design-builder`.
 - Never write React components, Tailwind classes or production code.
-- Never partial-implement: hand off complete designing-visual documents.
+- Never partial-implement: hand off complete boards.
 
 ## Report
 

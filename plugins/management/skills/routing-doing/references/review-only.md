@@ -16,10 +16,13 @@ not the path for judging something that already exists.
    must be ready. If it is incomplete, the review still runs but the gap is a
    finding, never a silent pass on nothing. PRODUCT.md is read when present;
    it is a check, not a blocker.
+   The lead runs the gate check and the contrast and target measurements
+   and puts them in the brief: reviewers have no shell.
 3. **Spawn the reviewer(s) in parallel** — never sequentially, and never
    impersonating the session that produced the artifact:
-   - Canvas boards or a static screen → `mockup-reviewer` (V from the screen
-     principles; `visual:reviewing-critique-visual`).
+   - Canvas boards, or a static screen (built page, deck, wiki, diagram or
+     illustration) → `mockup-reviewer` (V from the screen principles;
+     `visual:reviewing-critique-visual`).
    - Interactive prototype → `prototype-reviewer` (owns U, exercises it; never
      judges code, never scores a canvas board).
    - `DESIGN.md` or a design system → `visual-design-reviewer` (V from the

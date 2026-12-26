@@ -6,6 +6,8 @@ reports_to: manager-entry
 can_spawn: false
 tools: Read, Grep, Glob, Write, Artifact, ArtifactData, ArtifactComments, ToolSearch
 skills:
+  - foundations-rules
+  - reviewing-critique-visual
   - reviewing-critique-ui
   - designing-prototype
   - spec-canvas

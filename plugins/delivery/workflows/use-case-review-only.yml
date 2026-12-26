@@ -3,7 +3,9 @@ kind: workflow
 description: "Design, visual or prototype review on an existing artifact. No designing workflow: spawn the matching adversarial reviewer and score the artifact against industry standards, best-practice rules, the common rules in the builder's own skills, and the project brief (DESIGN.md / PRODUCT.md)."
 depends_on:
   - skill: design-reviewer
-    reason: "UI and prototype adversarial critique, scored with U/V and a design score"
+    reason: "Canvas boards and static screens, scored with V"
+  - skill: prototype-review
+    reason: "Exercised prototypes, scored with U/V and a design score"
   - skill: visual-design-reviewer
     reason: "Visual adversarial critique with the seven-dimension visual score V"
   - skill: design-model

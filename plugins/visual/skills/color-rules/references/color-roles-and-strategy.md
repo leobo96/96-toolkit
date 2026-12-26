@@ -2,7 +2,7 @@
 
 Distilled from impeccable (pbakaus/impeccable v4.0.3, Apache 2.0, (c) Paul Bakaus); a rewrite of the model-usable knowledge, not a copy.
 
-Use when adding or auditing color on an existing UI without replacing its identity (a new identity goes through the `designer` dependency).
+Use when adding or auditing color on an existing UI without replacing its identity (a new identity is decided in `DESIGN.md`, through the `design-context` dependency).
 
 - **Audit first:** confirmed brand colors, current surface, text, action and semantic roles, places where grayscale hides hierarchy or state, contrast failures, color-only communication, light/dark and data-viz needs.
 - **Name the strategy before editing:** emotional temperature, dominant relationship, contrast range, dosage. Operate and Read surfaces use color to encode action, selection, status and hierarchy, so rarity gives an accent its force; Persuade may let color own large regions.

@@ -4,7 +4,7 @@
 
 - `ui-design-builder` and `ui-design-reviewer` are now `mockup-builder` and `mockup-reviewer`, limited to canvas boards and static screens. <!-- renames-skip -->
 - The scored principles live in `foundations-rules`, with an ID and a severity each. Builders check against them; reviewers cite them.
-- A dimension score is computed from the broken principles (P3 alone never lowers it), and only `reviewing-critique-visual` holds the weights.
+- A dimension score is computed from the broken principles (one or two P3 never lower it), and only `reviewing-critique-visual` holds the weights.
 - `visual-design-reviewer` scores `DESIGN.md` and now preloads the review method it was supposed to use.
 
 ## Unreleased: product discovery command

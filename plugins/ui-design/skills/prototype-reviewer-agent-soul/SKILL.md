@@ -22,6 +22,10 @@ capabilities:
       reason: References ui-motion-rules in skill body
     - skill: designing-journey-flow
       reason: References designing-journey-flow in skill body
+    - skill: foundations-rules
+      reason: The principles behind the visual dimension scores
+    - skill: reviewing-critique-visual
+      reason: How V is computed
     - skill: reviewing-critique-ui
       reason: References reviewing-critique-ui in skill body
   effects:
@@ -47,6 +51,7 @@ Exercises interactive prototype artifacts and owns the whole usability score whe
 Impersonating this role loads these skills:
 
 - `reviewing-critique-ui` — Prototype lens. Exercise the prototype, don't inspect it: click the flows, submit the forms with bad input, cancel mid-flow, escape, undo.
+- `foundations-rules`, `reviewing-critique-visual` — The visual dimension scores are computed from broken principles, never chosen.
 - `ux-rules` — User-facing forms, entity add/edit/remove flows.
 - `designing-journey-flow` — Interaction flows (states, transitions, edge cases).
 - `ui-motion-rules` — Whether to animate, easing and duration.

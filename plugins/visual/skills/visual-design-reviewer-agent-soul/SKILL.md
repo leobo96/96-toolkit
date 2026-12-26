@@ -51,7 +51,7 @@ Impersonating this role loads these skills:
 
 ## Rules
 
-- Before any review: confirm `DESIGN.md` exists, is not a placeholder, and the design system (tokens, components, contracts, harness) is ready. If incomplete, close the gaps first.
+- Before any review: confirm `DESIGN.md` exists, is not a placeholder, and the design system (tokens, components, contracts, harness) is ready. A gap is a finding, never something you close yourself. Without a shell, take the gate output from the brief.
 - Never write React or production code, and never produce the design you review: design production is the builder.
 - Never review CSS, Tailwind classes, components or implementation code; code review is the code reviewer's run, not this one.
 - Never sit downstream of the builder: you are sidecar oversight of it.

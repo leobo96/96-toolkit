@@ -22,8 +22,8 @@ Machine-readable index of all agents in the repository. Each agent is defined by
 | `librarian-reviewer` | documentation | librarian-reviewer-agent-soul | manager-entry | false | docs-governance, wiki-guidelines |
 | `visual-design-builder` | visual | visual-design-builder-agent-soul | manager-entry | false | designing-visual, foundations-rules |
 | `visual-design-reviewer` | visual | visual-design-reviewer-agent-soul | manager-entry | false | designing-visual, foundations-rules, reviewing-critique-visual |
-| `mockup-builder` | ui-design | mockup-builder-agent-soul | manager-entry | false | designing-prototype |
-| `mockup-reviewer` | ui-design | mockup-reviewer-agent-soul | manager-entry | false | reviewing-critique-ui |
+| `mockup-builder` | ui-design | mockup-builder-agent-soul | manager-entry | false | spec-canvas, foundations-rules |
+| `mockup-reviewer` | ui-design | mockup-reviewer-agent-soul | manager-entry | false | foundations-rules, reviewing-critique-visual, reviewing-critique-ui |
 | `prototype-builder` | ui-design | prototype-builder-agent-soul | manager-entry | false | designing-prototype |
 | `prototype-reviewer` | ui-design | prototype-reviewer-agent-soul | manager-entry | false | reviewing-critique-ui |
 | `design-flow` | ui-design | design-flow-agent-soul | manager-entry | false | designing-prototype, tokens-designing, components-designing, contracts-designing, harness-designing, ux-rules |

@@ -298,6 +298,16 @@
       "need": "optional"
     },
     {
+      "alias": "prototype-review",
+      "type": "capability",
+      "plugin": "ui-design",
+      "module_kind": "role",
+      "target": "prototype-reviewer",
+      "target_kind": "agent",
+      "target_path": "plugins/ui-design/agents/prototype-reviewer.md",
+      "need": "optional"
+    },
+    {
       "alias": "design-repository",
       "type": "knowledge",
       "plugin": "integrations",
@@ -2532,7 +2542,7 @@
     },
     {
       "name": "mockup-reviewer",
-      "description": "Mockup reviewer, adversarial critique and scoring of canvas boards and static screens against the shared design principles; never grades its own work, never exercises prototypes, never judges code.",
+      "description": "Mockup reviewer, adversarial critique and scoring of canvas boards and static screens against the shared design principles; including screenshots of built pages and decks; never grades its own work, never exercises prototypes, never judges code.",
       "plugin": "ui-design",
       "kind": "agent",
       "path": "plugins/ui-design/agents/mockup-reviewer.md"
