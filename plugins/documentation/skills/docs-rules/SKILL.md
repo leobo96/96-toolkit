@@ -11,7 +11,7 @@ capabilities:
   preconditions:
     - skill: repo-vocabulary
       reason: Requires repo-vocabulary dependency port
-    - skill: handoff-giving
+    - skill: handoff
       reason: Requires handoff dependency port
     - skill: wiki-curation
       reason: Requires wiki-curation dependency port
