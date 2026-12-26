@@ -1,6 +1,15 @@
 name: use-case-review-only
 kind: workflow
 description: "Design, visual or prototype review on an existing artifact. No designing workflow: spawn the matching adversarial reviewer and score the artifact against industry standards, best-practice rules, the common rules in the builder's own skills, and the project brief (DESIGN.md / PRODUCT.md)."
+inputs:
+  - name: artifact_path
+    type: string
+    required: true
+    description: "Artifact to review"
+  - name: artifact_kind
+    type: string
+    required: false
+    description: "Board, screen, prototype or visual design"
 depends_on:
   - skill: design-reviewer
     reason: "Canvas boards and static screens, scored with V"

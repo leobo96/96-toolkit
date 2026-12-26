@@ -108,8 +108,11 @@ Impersonating this role loads these skills:
 - `use-case-refactor` — route refactor requests
 - `use-case-refresh-ui` — route refresh-ui requests
 - `use-case-run-umbrella-pr-ship` — route umbrella PR ship requests
+- `use-case-review-only` — route review-only requests
 - `use-case-write-docs` — route write-docs requests
 - `adapters-vocabulary` — adapter vocabulary (Linear project key, Sentry org slug, Intercom workspace id)
+
+The `use-case-*` entries above are workflow files. For a request of that type, read `workflows/<name>.yml` in the plugin the modules map (`modules.md`) lists it under, and run its steps in `depends_on` order. Take that plugin's folder from the harness's installed-plugin list (`claude plugin list --json`, `installPath`); never pick a version folder by searching.
 
 Additional lane skills (adapter skills for outside systems):
 

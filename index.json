@@ -438,16 +438,6 @@
       "need": "optional"
     },
     {
-      "alias": "local-servers",
-      "type": "knowledge",
-      "plugin": "dev-ex",
-      "module_kind": "library",
-      "target": "source-driven-developing",
-      "target_kind": "skill",
-      "target_path": "plugins/dev-ex/skills/source-driven-developing/SKILL.md",
-      "need": "optional"
-    },
-    {
       "alias": "owner-preferences",
       "type": "knowledge",
       "plugin": "session",
@@ -455,6 +445,36 @@
       "target": "preferences-reading",
       "target_kind": "skill",
       "target_path": "plugins/session/skills/preferences-reading/SKILL.md",
+      "need": "optional"
+    },
+    {
+      "alias": "plan-gate",
+      "type": "knowledge",
+      "plugin": "product-research",
+      "module_kind": "role",
+      "target": "plan-braining",
+      "target_kind": "skill",
+      "target_path": "plugins/product-research/skills/plan-braining/SKILL.md",
+      "need": "optional"
+    },
+    {
+      "alias": "completion-evidence",
+      "type": "knowledge",
+      "plugin": "dev-ex",
+      "module_kind": "library",
+      "target": "verification-before-completing",
+      "target_kind": "skill",
+      "target_path": "plugins/dev-ex/skills/verification-before-completing/SKILL.md",
+      "need": "optional"
+    },
+    {
+      "alias": "ui-check",
+      "type": "knowledge",
+      "plugin": "qa",
+      "module_kind": "role",
+      "target": "ui-done-rules",
+      "target_kind": "skill",
+      "target_path": "plugins/qa/skills/ui-done-rules/SKILL.md",
       "need": "optional"
     },
     {

@@ -1,9 +1,26 @@
 name: use-case-refactor
 kind: workflow
 description: "Improve existing code without adding capability: restructure, rename internals, clean up."
+inputs:
+  - name: target_path
+    type: string
+    required: true
+    description: "Code to restructure"
+  - name: refactor_goal
+    type: string
+    required: true
+    description: "What the restructure is for"
 depends_on:
   - skill: spec-driven-coding
     reason: "Implements refactor following spec-driven rules"
+  - skill: routing-doing
+    reason: "Sizes the change; the tier decides which gates below run"
+  - skill: plan-gate
+    reason: "Plan before implementation; go-ahead per tier"
+  - skill: code-reviewer
+    reason: "Independent review of the diff"
+  - skill: completion-evidence
+    reason: "Fresh evidence before any done claim"
 steps:
   - id: analyze-code
     inputs:
@@ -14,7 +31,9 @@ steps:
       - issues_found
     depends_on: []
   - id: plan-refactor
+    skill: plan-gate
     inputs:
+      goal: "{{ inputs.refactor_goal }}"
       current_state: "{{ steps.analyze-code.outputs.current_state }}"
       issues: "{{ steps.analyze-code.outputs.issues_found }}"
     outputs:
@@ -32,6 +51,23 @@ steps:
       - tests_passed
     depends_on:
       - plan-refactor
+  - id: review-refactor
+    skill: code-reviewer
+    inputs:
+      diff: "{{ steps.implement-refactor.outputs.files_changed }}"
+    outputs:
+      - findings
+    depends_on:
+      - implement-refactor
+  - id: verify-refactor
+    skill: completion-evidence
+    inputs:
+      diff: "{{ steps.implement-refactor.outputs.files_changed }}"
+      findings: "{{ steps.review-refactor.outputs.findings }}"
+    outputs:
+      - evidence
+    depends_on:
+      - review-refactor
 timeout: 1800
 retries: 2
 on_failure: escalate_to_user

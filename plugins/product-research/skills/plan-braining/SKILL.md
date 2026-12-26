@@ -42,6 +42,8 @@ One planning skill for every task size. It decides *what* to build and *how* to 
 
 ## Size-based dispatch
 
+When the change has already been sized by the routing-doing rules, the size follows its tier (S small, M medium, L large) and its go-ahead rule replaces the Go-ahead column below.
+
 | Size | When | Plan form | Go-ahead |
 |---|---|---|---|
 | **small** | typo, copy, constant, wiring, mechanical rename, one-file edit, exact edit known | one-line plan (what changes, which file) | none — proceed |

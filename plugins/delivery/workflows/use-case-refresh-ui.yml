@@ -1,6 +1,15 @@
 name: use-case-refresh-ui
 kind: workflow
 description: "UI refresh, redesign pass or visual polish of a surface."
+inputs:
+  - name: surface_path
+    type: string
+    required: true
+    description: "Surface to refresh"
+  - name: refresh_goal
+    type: string
+    required: true
+    description: "What should improve"
 depends_on:
   - skill: design-repository-port
     reason: "No design before Mobbin and Refero references"
@@ -8,6 +17,18 @@ depends_on:
     reason: "Scores current surface before refresh"
   - skill: react-component-rules
     reason: "Implements React component changes"
+  - skill: routing-doing
+    reason: "Sizes the change; the tier decides which gates below run"
+  - skill: code-reviewer
+    reason: "Independent review of the diff"
+  - skill: prototype-gate
+    reason: "Reviewed prototype and pick before the plan of a redesign"
+  - skill: plan-gate
+    reason: "Plan before implementation; go-ahead per tier"
+  - skill: completion-evidence
+    reason: "Fresh evidence before any done claim"
+  - skill: ui-check
+    reason: "Render-and-try check of a visible change"
 steps:
   - id: assess-ui
     inputs:
@@ -26,6 +47,7 @@ steps:
     depends_on:
       - assess-ui
   - id: refresh-design
+    description: "Score the surface and write the chosen recommendations as a short design document."
     skill: ui-critiquing
     inputs:
       surface_path: "{{ inputs.surface_path }}"
@@ -33,19 +55,65 @@ steps:
       references: "{{ steps.references.outputs.results }}"
     outputs:
       - design_recommendations
+      - design_doc
       - critique_score
     depends_on:
       - references
+  - id: prototype-refresh
+    skill: prototype-gate
+    inputs:
+      design_doc: "{{ steps.refresh-design.outputs.design_doc }}"
+    outputs:
+      - prototype_pick
+    depends_on:
+      - refresh-design
+  - id: plan-refresh
+    skill: plan-gate
+    inputs:
+      goal: "{{ inputs.refresh_goal }}"
+      constraints: "{{ steps.prototype-refresh.outputs.prototype_pick }}"
+    outputs:
+      - plan_result
+    depends_on:
+      - prototype-refresh
   - id: implement-refresh
     skill: react-component-rules
     inputs:
       recommendations: "{{ steps.refresh-design.outputs.design_recommendations }}"
       surface_path: "{{ inputs.surface_path }}"
+      plan: "{{ steps.plan-refresh.outputs.plan_result }}"
     outputs:
       - files_changed
       - preview_url
     depends_on:
-      - refresh-design
+      - plan-refresh
+  - id: review-refresh
+    skill: code-reviewer
+    inputs:
+      diff: "{{ steps.implement-refresh.outputs.files_changed }}"
+    outputs:
+      - findings
+    depends_on:
+      - implement-refresh
+  - id: check-ui
+    skill: ui-check
+    inputs:
+      diff: "{{ steps.implement-refresh.outputs.files_changed }}"
+      findings: "{{ steps.review-refresh.outputs.findings }}"
+    outputs:
+      - ui_verdict
+    depends_on:
+      - review-refresh
+  - id: verify-refresh
+    skill: completion-evidence
+    inputs:
+      diff: "{{ steps.implement-refresh.outputs.files_changed }}"
+      ui_verdict: "{{ steps.check-ui.outputs.ui_verdict }}"
+      findings: "{{ steps.review-refresh.outputs.findings }}"
+    outputs:
+      - evidence
+    depends_on:
+      - check-ui
 timeout: 1800
 retries: 2
 on_failure: escalate_to_user
