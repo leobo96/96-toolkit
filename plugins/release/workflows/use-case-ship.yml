@@ -8,6 +8,22 @@ inputs:
   - name: base_branch
     type: string
     description: "The base branch to target"
+  - name: review
+    type: string
+    description: "Independent review of this diff, when one exists"
+    required: false
+  - name: evidence
+    type: string
+    description: "Completion evidence"
+    required: false
+  - name: ui_verdict
+    type: string
+    description: "UI check verdict"
+    required: false
+  - name: sign_off
+    type: string
+    description: "QA sign-off"
+    required: false
 depends_on:
   - skill: checks-preflight
     reason: "Verifies repository state before shipping"
@@ -34,12 +50,16 @@ steps:
     skill: pr-hygiene-gating
     inputs:
       pr_number: "{{ inputs.pr_number }}"
+      review: "{{ inputs.review }}"
     depends_on:
       - open-pr
   - id: merge-gating
     skill: merge-gating
     inputs:
       pr_number: "{{ inputs.pr_number }}"
+      evidence: "{{ inputs.evidence }}"
+      ui_verdict: "{{ inputs.ui_verdict }}"
+      sign_off: "{{ inputs.sign_off }}"
     depends_on:
       - hygiene
   - id: ship-pr

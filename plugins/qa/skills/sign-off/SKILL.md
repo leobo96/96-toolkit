@@ -46,7 +46,7 @@ Independent QA verification that runs before the merge step merges a PR to prod.
 
 Before signing off, QA verifies each item:
 
-1. **Verification complete:** `verification-bug-fixing` has been run — root cause found, fix verified, failing test written first
+1. **Verification complete:** for a bug fix, `verification-bug-fixing` has been run (root cause found, fix verified, failing test written first); for any other change, the evidence is fresh and covers the final diff
 2. **Test layers correct:** `test-architecture-rules` layer rules followed — static → unit → UI, one layer per behavior, no component tests over stories
 3. **E2E coverage:** Critical journeys have Playwright specs; UI changes update or add e2e specs that cover them
 4. **No flaky tests:** No silent-pass guards, no `toHaveBeenCalledWith` on UI tests, no observability spying

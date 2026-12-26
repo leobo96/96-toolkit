@@ -47,6 +47,7 @@ steps:
     depends_on:
       - assess-ui
   - id: refresh-design
+    description: "Score the surface and write the chosen recommendations as a short design document."
     skill: reviewing-critique-ui
     inputs:
       surface_path: "{{ inputs.surface_path }}"
@@ -54,13 +55,14 @@ steps:
       references: "{{ steps.references.outputs.results }}"
     outputs:
       - design_recommendations
+      - design_doc
       - critique_score
     depends_on:
       - references
   - id: prototype-refresh
     skill: prototype-gate
     inputs:
-      recommendations: "{{ steps.refresh-design.outputs.design_recommendations }}"
+      design_doc: "{{ steps.refresh-design.outputs.design_doc }}"
     outputs:
       - prototype_pick
     depends_on:
@@ -107,6 +109,7 @@ steps:
     inputs:
       diff: "{{ steps.implement-refresh.outputs.files_changed }}"
       ui_verdict: "{{ steps.check-ui.outputs.ui_verdict }}"
+      findings: "{{ steps.review-refresh.outputs.findings }}"
     outputs:
       - evidence
     depends_on:

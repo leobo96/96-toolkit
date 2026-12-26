@@ -48,8 +48,11 @@ steps:
     depends_on:
       - draft-content
   - id: publish-or-route
+    description: "Publish only on a passing verdict; otherwise return the findings to draft-content."
     inputs:
       draft: "{{ steps.draft-content.outputs.draft }}"
+      verdict: "{{ steps.review-content.outputs.verdict }}"
+      findings: "{{ steps.review-content.outputs.findings }}"
       content_type: "{{ steps.scope-content.outputs.content_type }}"
       requires_design: "{{ steps.scope-content.outputs.requires_design }}"
     outputs:

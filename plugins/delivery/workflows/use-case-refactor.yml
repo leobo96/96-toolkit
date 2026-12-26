@@ -33,6 +33,7 @@ steps:
   - id: plan-refactor
     skill: plan-gate
     inputs:
+      goal: "{{ inputs.refactor_goal }}"
       current_state: "{{ steps.analyze-code.outputs.current_state }}"
       issues: "{{ steps.analyze-code.outputs.issues_found }}"
     outputs:

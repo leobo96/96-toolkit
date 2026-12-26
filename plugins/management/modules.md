@@ -73,6 +73,7 @@ DevEx skills: improve agent capabilities, set context, change model mix, codebas
 - workflow `use-case-monorepo-health-check`
 - workflow `use-case-declutter-cleanup`
 - skill `prompt-auditing`
+- skill `verification-before-completing`
 - workflow `use-case-dev-servers`
 - workflow `use-case-feature-map`
 
@@ -325,6 +326,7 @@ Quality assurance skills: independent verification before completion, test archi
 - skill `verification-bug-fixing`
 - skill `e2e-score-to-max`
 - skill `walking-journey`
+- skill `ui-done`
 - workflow `use-case-pre-launch-sweep`
 - skill `qa-agent-soul`
 - skill `sign-off`
