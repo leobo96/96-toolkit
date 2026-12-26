@@ -39,8 +39,10 @@ A user-invoked command that needs implementation lives as a skill in its role's 
 ### 1. Move the command folder to skills
 
 ```bash
-git mv plugins/<owner-plugin>/commands/<name> plugins/<target-plugin>/skills/<name>
+git mv plugins/<owner-plugin>/commands/<name> plugins/<target-plugin>/skills/<skill>
 ```
+
+`<skill>` is `use-case-<command>` for a job with several steps (it is then the skill of step 3, not a second one), otherwise the technique's `<noun>-<verb-ing>` name.
 
 Move all contents: `SKILL.md`, `references/`, `scripts/`.
 

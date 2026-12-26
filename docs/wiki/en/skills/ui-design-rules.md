@@ -1,8 +1,8 @@
-# ui-design
+# ui-design-rules
 
 ## ui-design
 
-# ui-design
+# ui-design-rules
 
 Common knowledge for UI design and design-system work — references every skill in the plugin: canvas spec, motion, prototypes, journeys, UX rules, copy, critique review, and design system (tokens, components, templates, contracts, rules, harness, CMP checks, triage).
 

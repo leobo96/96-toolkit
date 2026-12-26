@@ -8,7 +8,7 @@ Visual design foundations shared by every surface, as a library: visual foundati
 
 Source: `./plugins/visual`
 
-## Skills (10)
+## Skills (11)
 
 - [`color-rules`](skills/color-rules.md) — Use when picking, converting or auditing CSS colors in OKLCH - hex or HSL migration, tonal scales and palettes, dark mode, APCA and WCAG contrast, sRGB or Display P3 gamut, Tailwind v4 theme tokens.
 - [`model-designing`](skills/model-designing.md) — Use when a design or UI task needs the DESIGN.md model - to check that DESIGN.md exists and follows the model, to write or restructure one, or to verify a surface or stylesheet against its tokens and rules.
@@ -20,10 +20,11 @@ Source: `./plugins/visual`
 - [`visual-design-builder-agent-soul`](skills/visual-design-builder-agent-soul.md) — Use when building visual designs from briefs — surfaces, color, typography
 - [`visual-design-reviewer-agent-soul`](skills/visual-design-reviewer-agent-soul.md) — Use when reviewing visual designs — adversarial critique and scoring
 - [`web-design-rules`](skills/web-design-rules.md) — Use when designing, redesigning or auditing a web surface a visitor reads or acts on - landing, pricing, docs, blog, portfolio, personal site. Not for app UI, dashboards or forms, which are product design.
+- [`use-case-refresh-site-ui`](skills/use-case-refresh-site-ui.md) — Use when refreshing the site UI per DESIGN.md tokens.
 
 ## Agents (2)
 
-- [`visual-design-builder`](agents/visual-design-builder.md) — Visual-design builder: produces visual designs — surfaces, color, typography, layout and hierarchy — from a brief. Verifies the design system is initialized before designing; closes gaps in DESIGN.md, tokens, components, contracts and rules when missing. Outputs visual-designing documents, never production code.
+- [`visual-design-builder`](agents/visual-design-builder.md) — Visual-design builder: produces visual designs — surfaces, color, typography, layout and hierarchy — from a brief. Verifies the design system is initialized before designing; closes gaps in DESIGN.md, tokens, components, contracts and rules when missing. Outputs visual design documents, never production code.
 - [`visual-design-reviewer`](agents/visual-design-reviewer.md) — Visual-design reviewer: adversarial critique of visual designs — scores surfaces, finds defects, never grades its own work. Assumes the design is wrong until proven right. Also reviews design-system completeness: DESIGN.md, tokens, components, contracts, CMP-01 to CMP-04.
 
 
@@ -31,7 +32,7 @@ Source: `./plugins/visual`
 
 ## Plugin: `visual`
 
-**10 skill(s):**
+**11 skill(s):**
 
 - [`color-rules`](skills/color-rules.md)
 - [`model-designing`](skills/model-designing.md)
@@ -43,3 +44,4 @@ Source: `./plugins/visual`
 - [`visual-design-builder-agent-soul`](skills/visual-design-builder-agent-soul.md)
 - [`visual-design-reviewer-agent-soul`](skills/visual-design-reviewer-agent-soul.md)
 - [`web-design-rules`](skills/web-design-rules.md)
+- [`use-case-refresh-site-ui`](skills/use-case-refresh-site-ui.md)

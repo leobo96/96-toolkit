@@ -105,7 +105,7 @@ Outcome first:
 - **Decisions:** token names chosen, component set, states covered, alternatives rejected.
 - **Checks:** states exercised per component, contrast, responsive behavior.
 - **Unverified:** what was not checked.
-- **Open risks:** for the visual-designing reviewer / next flow iteration.
+- **Open risks:** for the visual design reviewer / next flow iteration.
 - **Next steps:** hand library back to design-flow agent to restart its flow.
 
 ---

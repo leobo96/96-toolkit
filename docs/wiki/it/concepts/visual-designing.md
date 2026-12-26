@@ -8,11 +8,11 @@ Visual design decides how a surface looks before anything is built: surfaces, co
 
 ## The builder
 
-The visual-designing builder (`visual-designer-builder`) owns visual design end to end. From a brief it defines the creative direction for a surface and produces `design.md` — the visual-designing document with surfaces, color, typography, layout and hierarchy. Every output is audited by the visual-designing reviewer. The builder never writes React components, Tailwind classes or production code, and never partial-implements: it hands off complete visual-designing documents.
+The visual design builder (`visual-designer-builder`) owns visual design end to end. From a brief it defines the creative direction for a surface and produces `design.md` — the visual design document with surfaces, color, typography, layout and hierarchy. Every output is audited by the visual design reviewer. The builder never writes React components, Tailwind classes or production code, and never partial-implements: it hands off complete visual design documents.
 
 ## The reviewer
 
-The visual-designing reviewer (`visual-designer-reviewer`) audits the builder's output adversarially: it assumes the design is wrong until the evidence proves it right. It scores `design.md` against the visual-designing skill's scoring system — one visual number from 0 to 100, built from six dimensions (surfaces, color, typography, layout, hierarchy, edge cases). It never grades its own work or this session's work, and never reviews CSS, Tailwind, components or implementation code — code review is the code reviewer's run.
+The visual design reviewer (`visual-designer-reviewer`) audits the builder's output adversarially: it assumes the design is wrong until the evidence proves it right. It scores `design.md` against the visual design skill's scoring system — one visual number from 0 to 100, built from six dimensions (surfaces, color, typography, layout, hierarchy, edge cases). It never grades its own work or this session's work, and never reviews CSS, Tailwind, components or implementation code — code review is the code reviewer's run.
 
 ## Scoring system
 

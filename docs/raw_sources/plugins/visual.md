@@ -18,9 +18,9 @@ Source: `./plugins/visual`
 - [`web-design-rules`](skills/web-design-rules/) — Use when designing, redesigning or auditing a web surface a visitor reads or acts on - landing, pricing, docs, blog, portfolio, personal site. Not for app UI, dashboards or forms, which are product design.
 - [`refresh-web-page`](skills/refresh-web-page/) — Use when refreshing or redesigning an existing public web page or site - landing, marketing, pricing, docs, blog, portfolio. Not for a new page, app screens, or the leobo96 personal site, which has its own refresh rules.
 - [`create-web-page`](skills/create-web-page/) — Use when building a new landing, marketing, pricing, docs, blog or portfolio page from a brief, including one with immersive scroll. Not for changing a page that exists, app screens or decks.
+- [`use-case-refresh-site-ui`](skills/use-case-refresh-site-ui/) — Use when refreshing the UI of the leobo96.github.io personal site per DESIGN.md tokens.
 
 ## Agents (2)
 
-- [`visual-design-builder`](agents/visual-design-builder.md) — Visual-design builder: produces visual designs — surfaces, color, typography, layout and hierarchy — from a brief. Verifies the design system is initialized before designing; closes gaps in DESIGN.md, tokens, components, contracts and rules when missing. Outputs visual-designing documents, never production code.
+- [`visual-design-builder`](agents/visual-design-builder.md) — Visual-design builder: produces visual designs — surfaces, color, typography, layout and hierarchy — from a brief. Verifies the design system is initialized before designing; closes gaps in DESIGN.md, tokens, components, contracts and rules when missing. Outputs visual design documents, never production code.
 - [`visual-design-reviewer`](agents/visual-design-reviewer.md) — Visual-design reviewer: adversarial critique of visual designs — scores surfaces, finds defects, never grades its own work. Assumes the design is wrong until proven right. Also reviews design-system completeness: DESIGN.md, tokens, components, contracts, CMP-01 to CMP-04.
-- [`use-case-refresh-site-ui`](skills/use-case-refresh-site-ui/) — Use when refreshing the UI of the leobo96.github.io personal site per DESIGN.md tokens.

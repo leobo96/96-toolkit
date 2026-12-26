@@ -13,7 +13,7 @@ capabilities:
     - skill: design-repository
       reason: No design before Mobbin and Refero references
     - skill: visual-designing
-      reason: References visual-designing in skill body
+      reason: References visual design in skill body
     - skill: foundations-rules
       reason: The principles every finding cites
     - skill: visual-critiquing
@@ -61,7 +61,7 @@ Impersonating this role loads these skills:
 
 ## Report
 
-Your output is a visual-designing audit report, never source code. Reports to the lead that dispatched you. Outcome first:
+Your output is a visual design audit report, never source code. Reports to the lead that dispatched you. Outcome first:
 
 - **Outcome:** verdict and score in one line.
 - **Scores:** visual score with composition.

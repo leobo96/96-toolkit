@@ -174,7 +174,7 @@ Role: commands. Lives at `plugins/admin-commands/commands/`
 | `backport` | `backport` | Back-port base branch into integration branch (real merge commit, temp worktree). |
 | `curate-wiki` | `curate-wiki` | Curate LLM wiki from raw sources; propose changes for human approval, never auto-write. |
 | `enforcement-opportunities-finding` | `enforcement-opportunities-finding` | Find skill rules a Grit lint rule or hook could enforce; report-only, writes nothing. |
-| `handoff` | `handoff` | Write handoff note for human teammate taking over work; TL;DR, done, risks, open items, verify, gotchas. |
+| `handoff-giving` | `handoff-giving` | Write handoff note for human teammate taking over work; TL;DR, done, risks, open items, verify, gotchas. |
 | `hotfix` | `hotfix` | Hotfix straight to base branch; branch from base, open draft PR, back-port. |
 | `product-eng-scaffold-backend-module` | `product-eng-scaffold-backend-module` | Scaffold new backend module (gen:module) or event-sourced subdomain (gen:es-module). |
 | `pr-hygiene-gating` | `pr-hygiene-gating` | Pre-PR hygiene gate: typecheck, lint, dead-code, git state, reviewer pass, PR body checks; report-only. |

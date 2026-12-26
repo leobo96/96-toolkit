@@ -17,7 +17,7 @@ capabilities:
     - skill: design-repository
       reason: No design before Mobbin and Refero references
     - skill: visual-designing
-      reason: References visual-designing in skill body
+      reason: References visual design in skill body
     - skill: foundations-rules
       reason: The principles the design is checked against
   effects:

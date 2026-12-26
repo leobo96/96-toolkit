@@ -4,7 +4,7 @@
 
 # Skills by intent
 
-Find a skill by what you want to do, not by which plugin owns it. For the skill → plugin → layer mapping see [skills.md](concepts/skills.md) (organised by owner). Names below are the current names; the plugin is the part after `` (`sign-off` lives in `qa`).
+Find a skill by what you want to do, not by which plugin owns it. For the skill → plugin → layer mapping see [skills.md](concepts/skills.md) (organised by owner). Names below are the current names; the plugin is the part after `` (`sign-off-giving` lives in `qa`).
 
 Status: draft index, written 2026-12-10 from skill names, descriptions and a read of the suspects listed under "Naming issues resolved". Regenerate it when skills are added, renamed or moved.
 
@@ -44,7 +44,7 @@ Status: draft index, written 2026-12-10 from skill names, descriptions and a rea
 | Frontend: components, API layer, routing-doing, speed | `react-component-rules`, `-frontend-api-layer`, `-app-routing-rules`, `-frontend-craft-rules` |
 | Language and schema rules | `typescript-rules`, `-zod-schema-rules` |
 | Stories and i18n glossary | `storybook-rules` |
-| Auth, email, untrusted input | `auth`, `-email`, `-security-rules` |
+| Auth, email, untrusted input | `auth-rules`, `-email`, `-security-rules` |
 | Extract components or design tokens from an app | `extract-components` |
 
 ## Verify and review
@@ -60,7 +60,7 @@ Status: draft index, written 2026-12-10 from skill names, descriptions and a rea
 | Walk a purchase, sign-up or invite journey | `journey-walking` |
 | Sweep a web app before launch (UX lens) | `sweep-pre-launch` |
 | Sweep a release before launch (security lens) | `security-pre-launch-sweep` |
-| Sign off before shipping | `sign-off`, then `sign-off-securing` for security-relevant changes |
+| Sign off before shipping | `sign-off-giving`, then `sign-off-securing` for security-relevant changes |
 
 ## Ship and release
 
@@ -96,11 +96,11 @@ Rough order: preflight, then PR hygiene, then ship, with merge-gating and promot
 
 | I want to... | Skill |
 |---|---|
-| Hand work to a human teammate | `handoff` |
+| Hand work to a human teammate | `handoff-giving` |
 | See where things stand / progress bar | `next-optimizing` |
 | Draft a team message or transactional email | `team-message-writing` |
-| Make a slide deck artifact | `create-slides-artifact` |
-| Build, update or check a decision artifact (answers stored in the page) | `decision-artifact` |
+| Make a slide deck artifact | `slide-artifact-creating` |
+| Build, update or check a decision artifact (answers stored in the page) | `decision-artifact-creating` |
 | Start dev servers or Storybook | `dev-servers` |
 | Use the repo feature map | `feature-map` |
 | Compare product and platform engineer roles | `shared-engineer-roles` |
@@ -135,7 +135,7 @@ Rough order: preflight, then PR hygiene, then ship, with merge-gating and promot
 ## Naming issues resolved (#179, 2026-12-10)
 
 - The UX pre-launch sweep is `sweep-pre-launch` (QA's launch-readiness lane); the security one is `security-pre-launch-sweep`, so the plugin prefix says which lens each covers.
-- The satellite-app skill is `satellite-app-linking`, so it no longer collides with `handoff` (a note for a human teammate). Its capability alias `satellite-app-handoff` is unchanged.
+- The satellite-app skill is `satellite-app-linking`, so it no longer collides with `handoff-giving` (a note for a human teammate). Its capability alias `satellite-app-handoff` is unchanged.
 - `leo-hotfix` lives in `leo-platform` (it was `leo-application-hotfix`); the `urgent-fix` alias moved with it. <!-- renames-skip -->
 - The PRD checks are folded into `product-ux-research-reviewing` (the former `-prd-review` skill is gone).
 - Prod-ops skills moved to `application` as `use-case-*` (e.g. `use-case-prod-error-triage`, `use-case-triage-inbox`). The old `application-prod-ops` plugin was deleted; all its skills are now in `application`.

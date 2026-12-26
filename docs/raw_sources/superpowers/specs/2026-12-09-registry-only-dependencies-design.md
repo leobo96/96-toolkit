@@ -26,7 +26,7 @@ Dependency (what a plugin needs) is a separate question from control (who direct
 
 ## Constraints (found in the repo)
 - 45 alias rows today, 27 distinct aliases, and no alias resolves to two different targets, so one global alias namespace works.
-- Constitution and soft-skills are reached through aliases (`agent-conduct`, `workflow-fallbacks`, `handoff-giving`, `role-playing`, `team-messaging`, `local-servers`); they stay required or optional as today. `repo-vocabulary` moves with the vocabulary into the registry plugin.
+- Constitution and soft-skills are reached through aliases (`agent-conduct`, `workflow-fallbacks`, `handoff`, `role-playing`, `team-messaging`, `local-servers`); they stay required or optional as today. `repo-vocabulary` moves with the vocabulary into the registry plugin.
 - The vocabulary skill `constitution-repo-concepts` (SKILL.md, `references/concepts.md`, `references/harness-mapping.md`, evals) is referenced by name in `scripts/setup/setup.py`, `scripts/setup/prereqs.py`, tests 24, 26 and 32, `tests/allowlist-claude-terms.txt`, `scripts/evals/cases.tsv`, the constitution's behavior-rules skill and docs. Plugins use only the alias.
 - `admin` commands must name a concrete skill because a slash command needs a fixed target. They stay an explicit exception, listed in the registry.
 - Draft PR #160 merges `admin-commands` and `personal` into `admin`. This work starts after it lands.
@@ -72,7 +72,7 @@ Chosen: A, because it is the only one with a single place to maintain and a test
 ## Revision: capability and knowledge aliases (hybrid)
 Chosen after PR #161 was drafted. The registry mixed two kinds of alias, so each row now has a Type.
 - **Capability** (another plugin does the work: agents, gates, ship, hotfix, triage, issue creation): the registry row names only the owning plugin. The owning plugin's dependencies skill has a `## Provides` table, `| Capability | Kind | Name |`, that maps the capability to its own skill or agent. A plugin renames its own skills without touching the registry or any caller.
-- **Knowledge** (rules the caller loads into its own context: `repo-vocabulary`, `agent-conduct`, `workflow-fallbacks`, `engineer-roles`, `secure-coding`, `spec-driven-coding`, `typed-language-rules`, `serverless-hosting`, `authentication`, `interface-copy`, `test-strategy`, `owner-preferences`, `bug-diagnosis`, `role-playing`, `handoff-giving`, `team-messaging`, `local-servers`): the registry row names the plugin and the exact skill, as before.
+- **Knowledge** (rules the caller loads into its own context: `repo-vocabulary`, `agent-conduct`, `workflow-fallbacks`, `engineer-roles`, `secure-coding`, `spec-driven-coding`, `typed-language-rules`, `serverless-hosting`, `authentication`, `interface-copy`, `test-strategy`, `owner-preferences`, `bug-diagnosis`, `role-playing`, `handoff`, `team-messaging`, `local-servers`): the registry row names the plugin and the exact skill, as before.
 - Resolution of a capability: registry gives the plugin; that plugin's Provides table gives the skill or agent; load or dispatch it.
 - Registry columns: `Alias | Type | Plugin | Name | Need`; capability rows have `-` as Name.
 - Tests: every capability row has a matching Provides row in the owning plugin and its target exists; every knowledge target exists.
