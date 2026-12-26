@@ -703,6 +703,11 @@
       "permanent": true
     },
     {
+      "source": "/skills/ui-done{/}?",
+      "destination": "/en/docs/plugins/qa/skills/ui-done/",
+      "permanent": true
+    },
+    {
       "source": "/skills/ui-motion-rules{/}?",
       "destination": "/en/docs/plugins/ui-design/skills/ui-motion-rules/",
       "permanent": true
