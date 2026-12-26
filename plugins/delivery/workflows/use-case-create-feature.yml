@@ -8,8 +8,23 @@ depends_on:
     reason: "Implements feature code"
   - skill: use-case-run-designer-quality-review
     reason: "Reviews design quality before implementation"
+  - skill: routing-doing
+    reason: "Sizes the change; the tier decides which gates below run"
+  - skill: prototype-gate
+    reason: "Reviewed prototype and pick before the plan of a visible change"
+  - skill: plan-gate
+    reason: "Plan before implementation; go-ahead per tier"
+  - skill: code-reviewer
+    reason: "Independent review of the diff"
+  - skill: completion-evidence
+    reason: "Fresh evidence before any done claim"
+  - skill: ui-check
+    reason: "Render-and-try check of a visible change"
+  - skill: shipping
+    reason: "Opens, gates and merges the pull request"
 steps:
   - id: spec-feature
+    skill: spec-driven-coding
     inputs:
       feature_description: "{{ inputs.feature_description }}"
       acceptance_criteria: "{{ inputs.acceptance_criteria }}"
@@ -26,24 +41,75 @@ steps:
       - design_changes
     depends_on:
       - spec-feature
+  - id: prototype-feature
+    skill: prototype-gate
+    inputs:
+      spec_path: "{{ steps.spec-feature.outputs.spec_path }}"
+      design_changes: "{{ steps.design-feature.outputs.design_changes }}"
+    outputs:
+      - prototype_pick
+    depends_on:
+      - design-feature
+  - id: plan-feature
+    skill: plan-gate
+    inputs:
+      goal: "{{ steps.spec-feature.outputs.feature_scope }}"
+      constraints: "{{ steps.prototype-feature.outputs.prototype_pick }}"
+    outputs:
+      - plan_result
+    depends_on:
+      - prototype-feature
   - id: implement-feature
     skill: spec-driven-coding
     inputs:
       spec_path: "{{ steps.spec-feature.outputs.spec_path }}"
       design_approved: "{{ steps.design-feature.outputs.design_approved }}"
+      plan: "{{ steps.plan-feature.outputs.plan_result }}"
     outputs:
       - files_changed
       - pr_url
     depends_on:
-      - design-feature
+      - plan-feature
+  - id: review-feature
+    skill: code-reviewer
+    inputs:
+      diff: "{{ steps.implement-feature.outputs.files_changed }}"
+      spec_path: "{{ steps.spec-feature.outputs.spec_path }}"
+    outputs:
+      - findings
+    depends_on:
+      - implement-feature
+  - id: check-ui
+    skill: ui-check
+    inputs:
+      diff: "{{ steps.implement-feature.outputs.files_changed }}"
+      findings: "{{ steps.review-feature.outputs.findings }}"
+    outputs:
+      - ui_verdict
+    depends_on:
+      - review-feature
+  - id: verify-feature
+    skill: completion-evidence
+    inputs:
+      diff: "{{ steps.implement-feature.outputs.files_changed }}"
+      findings: "{{ steps.review-feature.outputs.findings }}"
+      ui_verdict: "{{ steps.check-ui.outputs.ui_verdict }}"
+    outputs:
+      - evidence
+    depends_on:
+      - check-ui
   - id: ship-feature
+    skill: shipping
     inputs:
       pr_url: "{{ steps.implement-feature.outputs.pr_url }}"
+      evidence: "{{ steps.verify-feature.outputs.evidence }}"
+      ui_verdict: "{{ steps.check-ui.outputs.ui_verdict }}"
+      review: "{{ steps.review-feature.outputs.findings }}"
     outputs:
       - shipped
       - backport_needed
     depends_on:
-      - implement-feature
+      - verify-feature
 timeout: 3600
 retries: 2
 on_failure: escalate_to_user

@@ -21,7 +21,7 @@ steps:
   - id: draft-content
     skill: copy-building
     inputs:
-      brief: "{{ steps.scope-content.outputs.brief }}"
+      brief: "{{ inputs.brief }}"
       content_type: "{{ steps.scope-content.outputs.content_type }}"
     outputs:
       - draft
@@ -40,7 +40,7 @@ steps:
       - draft-content
   - id: publish-or-route
     inputs:
-      draft: "{{ steps.review-content.outputs.draft }}"
+      draft: "{{ steps.draft-content.outputs.draft }}"
       content_type: "{{ steps.scope-content.outputs.content_type }}"
       requires_design: "{{ steps.scope-content.outputs.requires_design }}"
     outputs:

@@ -111,6 +111,8 @@ Impersonating this role loads these skills:
 - `use-case-write-docs` — route write-docs requests
 - `adapters-vocabulary` — adapter vocabulary (Linear project key, Sentry org slug, Intercom workspace id)
 
+The `use-case-*` entries above are workflow files. For a request of that type, read `workflows/<name>.yml` in the plugin the modules map (`modules.md`) lists it under, and run its steps in `depends_on` order.
+
 Additional lane skills (adapter skills for outside systems):
 
 - `airtable-tables` — Airtable adapter

@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased: delivery workflows call the process skills
+
+The bugfix, create-feature, refactor and refresh-ui workflows call bug diagnosis, prototype and plan gates, code review, completion evidence, the UI check and shipping as steps. The entry shell now reads and runs these workflow files, and the pre-PR gate reuses a review of the same diff. The routing-doing references no longer cite an implementation skill and prompt templates that are not in the repo, and `use-case-add-content` passes only outputs its steps declare. The rules stay in their skills, and the change's tier still decides which gates run. New aliases: `plan-gate`, `completion-evidence`, `ui-check`.
+
 ## Unreleased: one set of design principles, mockup builder and reviewer
 
 - `ui-design-builder` and `ui-design-reviewer` are now `mockup-builder` and `mockup-reviewer`, limited to canvas boards and static screens. <!-- renames-skip -->

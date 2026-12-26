@@ -6,8 +6,15 @@ depends_on:
     reason: "Reads/writes tracker issues for bug records"
   - skill: spec-driven-coding
     reason: "Implements the fix following spec-driven rules"
+  - skill: routing-doing
+    reason: "Sizes the change; the tier decides which gates below run"
+  - skill: bug-diagnosis
+    reason: "Reproduction, root cause, go-ahead and verification"
+  - skill: code-reviewer
+    reason: "Independent review of the diff"
 steps:
   - id: reproduce-bug
+    skill: bug-diagnosis
     inputs:
       symptom: "{{ inputs.symptom }}"
       steps_to_reproduce: "{{ inputs.steps_to_reproduce }}"
@@ -16,6 +23,7 @@ steps:
       - failing_input
     depends_on: []
   - id: find-root-cause
+    skill: bug-diagnosis
     inputs:
       failing_input: "{{ steps.reproduce-bug.outputs.failing_input }}"
     outputs:
@@ -34,15 +42,25 @@ steps:
       - test_results
     depends_on:
       - find-root-cause
+  - id: review-fix
+    skill: code-reviewer
+    inputs:
+      diff: "{{ steps.implement-fix.outputs.files_changed }}"
+    outputs:
+      - findings
+    depends_on:
+      - implement-fix
   - id: verify-fix
+    skill: bug-diagnosis
     inputs:
       fix: "{{ steps.implement-fix.outputs.files_changed }}"
       original_symptom: "{{ inputs.symptom }}"
+      findings: "{{ steps.review-fix.outputs.findings }}"
     outputs:
       - verified
       - remaining_issues
     depends_on:
-      - implement-fix
+      - review-fix
 timeout: 1200
 retries: 2
 on_failure: escalate_to_user
