@@ -26,6 +26,14 @@ def build_patterns(rows):
         pats.append((re.compile(look), lambda x, m=m: m[x.group(0)]))
     for old, new, _ in slash:
         pats.append((re.compile(r"(?<=/)%s(?![A-Za-z0-9_-])|(?<![A-Za-z0-9_/-])%s(?=\.md)" % (re.escape(old), re.escape(old))), lambda x, n=new: n))
+    refs = {r[0]: r[1] for r in rows if r[2] == "ref"}
+    if refs:
+        # admin holds the commands, which keep their names
+        plugins = os.path.join(HERE, "..", "plugins")
+        owners = "|".join(sorted((p for p in os.listdir(plugins) if p != "admin"), key=len, reverse=True))
+        names = "|".join(re.escape(n) for n in sorted(refs, key=len, reverse=True))
+        rx = r"((?<![A-Za-z0-9_-])(?:%s):|(?<![A-Za-z0-9_-])skills/|skill:\s+[\"']?|skill `)(%s)(?![A-Za-z0-9_-])" % (owners, names)
+        pats.append((re.compile(rx), lambda x, m=refs: x.group(1) + m[x.group(2)]))
     return pats
 
 def rewrite(text, pats):
@@ -54,6 +62,8 @@ def main():
     rows = load(); pats = build_patterns(rows)
     names = {}
     for old, new, mode in rows:
+        if mode == "ref":
+            continue  # references only: a command folder keeps the old name
         names[old] = new; names[old + ".md"] = new + ".md"
     changed = []
     def note(kind, a, b=""):

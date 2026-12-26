@@ -1,5 +1,5 @@
 # Rename dictionary for skills, commands and agents. Columns: kind, old, new, mode.
-# mode `word`: replace the name wherever it stands as a whole token. mode `slash`: replace only `/old` and `old.md` (short names that are also plain words).
+# mode `word`: replace the name wherever it stands as a whole token. mode `slash`: replace only `/old` and `old.md` (short names that are also plain words). Mode `ref`: replace only skill references (`plugin:old` outside admin, `skills/old`, `skill: old`, skill `old`), for a name that a command or plain prose still uses; files and bare list items are left to hand.
 # Convention: `px-` = tied to Plannix; skill, agent and script names carry no brand prefix. Add a row for every rename, then run:
 #   python3 scripts/apply-renames.py <path>... [--dry-run]
 # on this repo and on every repo or memory folder that vendors the plugin. The script is idempotent: a second run changes nothing.
@@ -96,7 +96,7 @@ command	leo-capture-session-learnings	check-learnings	word
 command	leo-curate-knowledge-wiki	curate-wiki	word
 command	leo-extract-shared-ui-components	extract-components	word
 command	leo-merge-base-to-integration	backport-to-staging	word
-command	leo-production-hotfix	hotfix	word
+command	leo-production-hotfix	use-case-hotfix	word
 command	leo-rank-next-actions	whats-next	word
 command	leo-ship-feature-pr	ship	word
 command	leo-write-handoff-note	handoff	word
@@ -252,7 +252,7 @@ skill	leo-domain-shared-dev-servers	dev-servers	word
 skill	leo-domain-shared-feature-map	feature-map	word
 skill	leo-domain-shared-handoff	handoff-giving	word
 skill	leo-domain-shared-main	main	word
-skill	leo-domain-shared-whats-next	next-optimizing	word
+skill	leo-domain-shared-whats-next	progress-showing	word
 skill	leo-domain-shared-write-team-messages	team-message-writing	word
 skill	leo-domain-ui-design-canvas-spec	canvas-spec	word
 skill	leo-domain-ui-design-design-system-agents-md	design-system-agents-md	word
@@ -643,7 +643,7 @@ skill	leo-visual-design	visual-design	word
 skill	leo-visual-designer-visual-design-builder-agent-soul	visual-designer-visual-design-builder-agent-soul	word
 skill	leo-visual-designer-visual-design-reviewer-agent-soul	visual-designer-visual-design-reviewer-agent-soul	word
 skill	leo-web-design-rules	web-design-rules	word
-skill	leo-whats-next	next-optimizing	word
+skill	leo-whats-next	progress-showing	word
 skill	leo-wiki-guidelines	wiki-rules	word
 skill	leo-write-team-messages	team-message-writing	word
 # Wave 5 (slice reorganization): drop the brand/plugin prefix from skill names; soul skills follow <agent>-agent-soul.
@@ -802,3 +802,30 @@ skill	walking-journey	journey-walking	word
 skill	gathering-feature-evidence	feature-evidence-gathering	word
 skill	generating-plg	plg-generating	word
 skill	asking-questions	question-asking	word
+skill	add-rule	use-case-add-rule	ref
+skill	curate-wiki	use-case-curate-wiki	ref
+skill	extract-components	use-case-extract-components	ref
+skill	init-product	use-case-init-product	ref
+skill	plan-my-cycle	use-case-plan-my-cycle	ref
+skill	backport	use-case-backport	ref
+skill	hotfix	use-case-hotfix	ref
+skill	promote	use-case-promote	ref
+skill	retarget-branch	use-case-retarget-branch	ref
+skill	ship	use-case-ship	ref
+skill	triage-dependabot	use-case-triage-dependabot	ref
+skill	triage-inbox	use-case-triage-inbox	ref
+skill	triage-pr-comments	use-case-triage-pr-comments	ref
+skill	triage-sentry-nonprod	use-case-triage-sentry-nonprod	ref
+skill	triage-sentry-prod	use-case-triage-sentry-prod	ref
+skill	create-web-page	use-case-create-web-page	ref
+skill	init-design	use-case-init-design	ref
+skill	refresh-web-page	use-case-refresh-web-page	ref
+skill	reviewing	prd-reviewing	ref
+skill	auth	auth-rules	ref
+skill	email	email-rules	ref
+skill	sign-off	sign-off-giving	ref
+skill	ui-done	ui-done-rules	ref
+skill	ui-design	ui-design-rules	ref
+skill	decision-artifact	decision-artifact-creating	ref
+skill	create-slides-artifact	slide-artifact-creating	ref
+skill	refresh-site-ui	use-case-refresh-site-ui	ref

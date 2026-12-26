@@ -32,7 +32,7 @@ Adding, renaming, splitting, merging, moving or deleting:
 1. **Type**: pick the row above, then the name.
 2. **Home**: the plugin of the capability (`skills-organization-adding`).
 3. **Workflow**: a `use-case-` skill has one; a command has its `use-case-` skill.
-4. **References**: registry alias, modules list, agent skill lists, docs pages. A renamed skill that leaves no namesake gets a row in `scripts/renames.tsv`; a name kept by a command, or a common word, is rewritten by hand.
+4. **References**: registry alias, modules list, agent skill lists, docs pages. Every renamed skill gets a row in `scripts/renames.tsv`: mode `word` when the old name is gone everywhere, `ref` when a command or plain prose still uses it.
 5. **Pending names**: remove the entry from `tests/skill-names-pending.txt`. Never add one for a new skill.
 6. **Checks**: run the repo's tests.
 
