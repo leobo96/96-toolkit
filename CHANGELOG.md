@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased: every command has its own use case
+
+- Each `/admin:` command now loads a `use-case-<command>` skill; the pending-names list is empty.
+- Command skills renamed to `use-case-<command>`, `reviewing` to `prd-reviewing`. <!-- renames-skip -->
+- Removed: `/admin:add-skills` and `/admin:hotfix` (their use-case skills stay), `/admin:whats-next` with its skill and workflow, and the `teaching` skill. <!-- renames-skip -->
+
 ## Unreleased: one naming system for skills
 
 - New `dev-ex:skills-naming-rules`: one type per skill, a checklist for every change, enforced by `tests/cases/51-skill-names.sh` with a list of pending names that only shrinks.

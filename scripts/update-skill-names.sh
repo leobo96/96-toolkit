@@ -7,11 +7,11 @@ for skill in add-content bugfix create-feature refactor refresh-ui review-only w
 done
 
 # Update admin-tools skills references
-sed -i "" 's/use-case-triage-pr-comments/run-triage-pr-comments/g' plugins/admin-tools/skills/triage-pr-comments/SKILL.md
-sed -i "" 's/use-case-prod-error-triage/run-prod-error-triage/g' plugins/admin-tools/skills/triage-sentry-prod/SKILL.md
-sed -i "" 's/use-case-triage-dependabot/run-triage-dependabot/g' plugins/admin-tools/skills/triage-dependabot/SKILL.md
-sed -i "" 's/use-case-triage-inbox/run-triage-inbox/g' plugins/admin-tools/skills/triage-inbox/SKILL.md
-sed -i "" 's/use-case-nonprod-error-triage/run-nonprod-error-triage/g' plugins/admin-tools/skills/triage-sentry-nonprod/SKILL.md
+sed -i "" 's/use-case-triage-pr-comments/run-triage-pr-comments/g' plugins/admin-tools/skills/use-case-triage-pr-comments/SKILL.md
+sed -i "" 's/use-case-prod-error-triage/run-prod-error-triage/g' plugins/admin-tools/skills/use-case-triage-sentry-prod/SKILL.md
+sed -i "" 's/use-case-triage-dependabot/run-triage-dependabot/g' plugins/admin-tools/skills/use-case-triage-dependabot/SKILL.md
+sed -i "" 's/use-case-triage-inbox/run-triage-inbox/g' plugins/admin-tools/skills/use-case-triage-inbox/SKILL.md
+sed -i "" 's/use-case-nonprod-error-triage/run-nonprod-error-triage/g' plugins/admin-tools/skills/use-case-triage-sentry-nonprod/SKILL.md
 
 # Update plan-my-cycle
 sed -i "" 's/use-case-plan-my-cycle/cycle-planning/g' plugins/product-research/commands/plan-my-cycle/SKILL.md

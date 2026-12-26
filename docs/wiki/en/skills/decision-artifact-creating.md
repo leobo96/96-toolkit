@@ -29,7 +29,7 @@ See `SKILL.md` frontmatter `capabilities` block for inputs, outputs, preconditio
 **13 skill(s):**
 
 - [`slide-artifact-creating`](skills/slide-artifact-creating.md)
-- [`curate-wiki`](skills/curate-wiki.md)
+- [`use-case-curate-wiki`](skills/use-case-curate-wiki.md)
 - [`decision-artifact-creating`](skills/decision-artifact-creating.md)
 - [`docs-rules`](skills/docs-rules.md)
 - [`handoff-giving`](skills/handoff-giving.md)

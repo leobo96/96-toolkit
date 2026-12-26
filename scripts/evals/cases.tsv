@@ -9,19 +9,19 @@ dev-ex	enforcement-opportunities-finding	which of our skill rules could be enfor
 dev-ex	monorepo-health-check	run a monorepo health check: typecheck, lockfile conflicts, workspace exports	give me a recipe for pancakes
 dev-ex	declutter-cleanup	audit this repo for clutter and hygiene problems and propose cleanup batches	what year did the Berlin Wall fall?
 dev-ex	prompt-auditing	audit my session logs for prompts I always answer the same way	sort the list [3,1,2] in Python
-librarian	curate-wiki	curate and refresh the repo's LLM wiki from its raw sources	who wrote Hamlet?
+librarian	use-case-curate-wiki	curate and refresh the repo's LLM wiki from its raw sources	who wrote Hamlet?
 librarian	docs-rules	audit that every doc we produced is saved in docs/raw_sources or .docs	how many days are in a leap year?
-platform	backport	merge the base branch back into the integration branch after the squash release	what is 15 percent of 240?
+platform	use-case-backport	merge the base branch back into the integration branch after the squash release	what is 15 percent of 240?
 platform	releases-releasing	rebase my feature branch and force-push it, then open a PR	name three primary colors
 platform	merge-gating	this PR is about to be merged, give me a verdict: auto-merge, human review or stop?	what is the tallest mountain on earth?
 platform	migration-schema-persisting	i need to rename a persisted key that the web app reads from DynamoDB rows, how do we ship it safely?	explain the difference between let and const
 platform	pr-hygiene-gating	run the pre-PR hygiene gate before I open this PR	what rhymes with orange?
 platform	use-case-checks-preflight	i am starting ticket ENG-123, run the preflight checks for overlapping work and stale base	how many ounces are in a pound?
-platform	promote	open the promotion draft PR from the integration branch to main with a changelog	what is the plural of cactus?
-platform	retarget-branch	my PR is CONFLICTING and needs rebasing, it is the upper PR of a stack	what is the speed of light?
+platform	use-case-promote	open the promotion draft PR from the integration branch to main with a changelog	what is the plural of cactus?
+platform	use-case-retarget-branch	my PR is CONFLICTING and needs rebasing, it is the upper PR of a stack	what is the speed of light?
 platform	satellite-app-linking	we are creating a new internal admin web app that the main app sends users to, set up addresses per stage	what is a palindrome?
 platform	sst-stage-operating	this change removes a CloudFormation export, plan the two-wave removal	what is the square root of 144?
-prod-ops	hotfix	prod is broken, I need a hotfix reaching production without waiting for the next promotion	tell me a joke about cats
+prod-ops	use-case-hotfix	prod is broken, I need a hotfix reaching production without waiting for the next promotion	tell me a joke about cats
 prod-ops	use-case-nonprod-error-triage	triage the unresolved staging and dev error-monitoring issues before promotion	what is the largest planet?
 prod-ops	use-case-prod-error-triage	triage the unresolved production Sentry issues ranked by user impact	spell necessary backwards
 prod-ops	use-case-triage-dependabot	triage the open Dependabot PRs with a verdict for each	what is the freezing point of water in Kelvin?
@@ -45,7 +45,7 @@ product	spec-driven-coding	implement a new endpoint that returns a customer's in
 product	principles-coding	should I add a new abstraction and a config flag for this? review the scope of my change	what is the smallest prime number?
 product	ddd-cqrs-rules	add a command handler and repository to our DDD/CQRS invoices module	what is the longest river in Africa?
 product	email-rules	build a React email template and send it with Resend with webhook retries	what is a synonym for happy?
-product	extract-components	extract the duplicated UI into reusable components and design tokens	what color do you get mixing blue and yellow?
+product	use-case-extract-components	extract the duplicated UI into reusable components and design tokens	what color do you get mixing blue and yellow?
 product	frontend-api-rules	write a TanStack Query hook with cache keys and an optimistic mutation toast	what is the first letter of the Greek alphabet?
 product	frontend-craft-rules	review this long list component for speed, layout shift and touch access	what is 100 divided by 4?
 product	react-component-rules	write a React 19 TypeScript Tailwind component with a container/presentational split	what is the plural of mouse?
@@ -60,7 +60,7 @@ product-research	practices-emailing	decide our product email strategy: transacti
 application	use-case-idea-to-prd	turn this pricing idea into a spec and a PRD page with a decisions tab	what is the opposite of fast?
 product-research	plg-generating	design a product-led growth strategy for our new invite feature	what is a triangle with equal sides called?
 application	use-case-prd-to-tracker-work	turn this PRD page into milestones, macro issues and sub-issues in the tracker	what is the past tense of run?
-product-research	reviewing	review this PRD for quality and acceptance criteria clarity	what is 9 plus 10?
+product-research	prd-reviewing	review this PRD for quality and acceptance criteria clarity	what is 9 plus 10?
 qa	ci-failure-fixing	CI is failing on my PR, diagnose each failing shard and fix the new failures	what is the capital of Kenya?
 qa	verification-bug-fixing	fix this bug: the total shows NaN when the cart is empty, and prove it is fixed	what color is the sky?
 qa	journey-walking	walk every persona through the purchase and redeem flow on the deployed stage	what is 3 cubed?
@@ -76,7 +76,6 @@ shared	feature-map	we are starting work in this repo, is there a feature map? ma
 comms	handoff-giving	write a handoff note for a teammate taking over this work	what is the opposite of early?
 manager-entry	manager-entry-manager-onboard	the manager-entry is stale, layer my personal orchestrator on this repo's	what is a rectangle with equal sides called?
 shared	routing-doing	size this change as tier S, M or L and brief the coders for it	what is the capital of Norway?
-shared	next-optimizing	what is next? where do things stand?	what is 20 percent of 50?
 comms	team-message-writing	draft a team-channel message announcing the release, for my approval before sending	what is the plural of foot?
 admin	preferences-reading	check my personal preferences-reading on whether to ask me for confirmation before this local command	what is the capital of Norway?
 registry	registry	which agent or skill implements the engineering reviewer role here, and which plugin provides it?	what is the capital of Norway?
@@ -93,6 +92,6 @@ adapters	infra-adapters-slack	I need to read a Slack thread and post a reply wit
 adapters	infra-adapters-airtable	I need to list the records of an Airtable table without the Airtable MCP: which script and endpoint serve it?	name the capital of Peru
 product-research	init-product-context	initialize the PRODUCT.md context for this site before we redesign it - audience, surfaces and modes, proof ledger, anti-goals	review this landing page and score it, and rewrite the hero copy
 visual	domain-visual-init-design-context	initialize DESIGN.md for this app from the existing CSS tokens, with named rules and validated contrast pairings	critique this slide deck and tell me if it ships
-visual	create-web-page	build a new landing page for our invoicing tool with a scroll story about how an invoice gets paid	fix the failing unit test in the billing module
-visual	refresh-web-page	our pricing page looks dated, redesign it without losing the signup links or the form	add a column to the users table
+visual	use-case-create-web-page	build a new landing page for our invoicing tool with a scroll story about how an invoice gets paid	fix the failing unit test in the billing module
+visual	use-case-refresh-web-page	our pricing page looks dated, redesign it without losing the signup links or the form	add a column to the users table
 product-research	use-case-redesign-brief	the rebalance redesign is decided and the PRD approved, write the design brief for the designer	fix the failing unit test in the billing module

@@ -35,9 +35,9 @@ gh pr view <n> --json state,mergedAt,mergeCommit
 `--delete-branch` often reports a local sync failure (the branch used by a worktree) while the merge succeeded. Check that `state` is `MERGED` and do not merge again. Delete the local and the remote branch yourself.
 
 ## 5. Hand off
-- Base is `Base branch` and an `Integration branch` is set: run the back-port in the same turn (`backport`).
+- Base is `Base branch` and an `Integration branch` is set: run the back-port in the same turn (`use-case-backport`).
 - Link the PR and move the issue in the `Tracker` (never to a `Human-only statuses` value).
-- Open the promotion PR as a draft when none is open (`promote`). Never mark it ready or merge it.
+- Open the promotion PR as a draft when none is open (`use-case-promote`). Never mark it ready or merge it.
 
 ## Report lines
 `merged #<n> "<title>" -> <base> (<sha>)` and `checks <passed>/<total>`. The merge line and the back-port line are both mandatory when the merge happened; a failed line names its cause on the same line.

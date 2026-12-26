@@ -4,7 +4,7 @@ description: Use when extracting reusable components or ui-designer tokens from 
 disable-model-invocation: true
 ---
 
-Load the skill `engineering:extract-components`, passing it the argument given to this command: $ARGUMENTS
+Load the skill `engineering:use-case-extract-components`, passing it the argument given to this command: $ARGUMENTS
 
 Then run the `use-case-extract-components` workflow of the `engineering` plugin, as that skill says. It sits at `../../workflows/use-case-extract-components.yml` from the skill's base directory.
 

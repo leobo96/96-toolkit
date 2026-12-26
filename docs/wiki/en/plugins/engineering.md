@@ -18,7 +18,7 @@ Source: `./plugins/engineering`
 - [`email-rules`](skills/email-rules.md) — Use when building email features in code - templates, sending and receiving through the repo's email provider, webhooks, retries and idempotency, suppression, deliverability and sender authentication.
 - [`eng-agent-soul`](skills/eng-agent-soul.md) — Use when implementing backend and frontend code — DDD/CQRS, React, TypeScript
 - [`eng-reviewer-agent-soul`](skills/eng-reviewer-agent-soul.md) — Use when auditing code diffs against conventions and frontend load speed
-- [`extract-components`](skills/extract-components.md) — Use when extracting reusable components or ui-designer tokens from an app codebase, consolidating duplicated UI, or setting up or restructuring a component library or ui-designer system (tokens, variants, a11y, Storybook, packaging, adoption).
+- [`use-case-extract-components`](skills/use-case-extract-components.md) — Use when extracting reusable components or ui-designer tokens from an app codebase, consolidating duplicated UI, or setting up or restructuring a component library or ui-designer system (tokens, variants, a11y, Storybook, packaging, adoption).
 - [`frontend-api-rules`](skills/frontend-api-rules.md) — Use when writing or reviewing TanStack Query hooks, query/command files, cache keys, mock fixtures for fetched shapes, optimistic mutations, mutation toasts, react-hook-form field naming, or frontend error reporting. The user's API-layer conventions.
 - [`frontend-craft-rules`](skills/frontend-craft-rules.md) — Use when building or reviewing frontend UI code for speed (long lists, fonts, layout shift), forms and inputs, touch and keyboard access, mobile-web quirks, cleaning up AI-written code, or the standards a UI diff review applies.
 - [`react-component-rules`](skills/react-component-rules.md) — Use when writing or reviewing React 19 + TypeScript + Tailwind UI code - components, pages, containers/presentational splits, forms, contexts, module layout, ui-designer tokens, layout or motion. Component, page-architecture and styling conventions.
@@ -54,7 +54,7 @@ Source: `./plugins/engineering`
 - [`email-rules`](skills/email-rules.md)
 - [`eng-agent-soul`](skills/eng-agent-soul.md)
 - [`eng-reviewer-agent-soul`](skills/eng-reviewer-agent-soul.md)
-- [`extract-components`](skills/extract-components.md)
+- [`use-case-extract-components`](skills/use-case-extract-components.md)
 - [`frontend-api-rules`](skills/frontend-api-rules.md)
 - [`frontend-craft-rules`](skills/frontend-craft-rules.md)
 - [`react-component-rules`](skills/react-component-rules.md)

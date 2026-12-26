@@ -23,11 +23,6 @@
       "permanent": true
     },
     {
-      "source": "/skills/add-rule{/}?",
-      "destination": "/en/docs/plugins/dev-ex/skills/add-rule/",
-      "permanent": true
-    },
-    {
       "source": "/skills/agent-behavior-rules{/}?",
       "destination": "/en/docs/plugins/session/skills/agent-behavior-rules/",
       "permanent": true
@@ -75,11 +70,6 @@
     {
       "source": "/skills/auth-rules{/}?",
       "destination": "/en/docs/plugins/engineering/skills/auth-rules/",
-      "permanent": true
-    },
-    {
-      "source": "/skills/backport{/}?",
-      "destination": "/en/docs/plugins/release/skills/backport/",
       "permanent": true
     },
     {
@@ -168,16 +158,6 @@
       "permanent": true
     },
     {
-      "source": "/skills/create-web-page{/}?",
-      "destination": "/en/docs/plugins/visual/skills/create-web-page/",
-      "permanent": true
-    },
-    {
-      "source": "/skills/curate-wiki{/}?",
-      "destination": "/en/docs/plugins/documentation/skills/curate-wiki/",
-      "permanent": true
-    },
-    {
       "source": "/skills/current-ux-auditing{/}?",
       "destination": "/en/docs/plugins/ui-design/skills/current-ux-auditing/",
       "permanent": true
@@ -243,11 +223,6 @@
       "permanent": true
     },
     {
-      "source": "/skills/extract-components{/}?",
-      "destination": "/en/docs/plugins/engineering/skills/extract-components/",
-      "permanent": true
-    },
-    {
       "source": "/skills/feature-evidence-gathering{/}?",
       "destination": "/en/docs/plugins/product-research/skills/feature-evidence-gathering/",
       "permanent": true
@@ -285,21 +260,6 @@
     {
       "source": "/skills/harness-designing{/}?",
       "destination": "/en/docs/plugins/ui-design/skills/harness-designing/",
-      "permanent": true
-    },
-    {
-      "source": "/skills/hotfix{/}?",
-      "destination": "/en/docs/plugins/release/skills/hotfix/",
-      "permanent": true
-    },
-    {
-      "source": "/skills/init-design{/}?",
-      "destination": "/en/docs/plugins/visual/skills/init-design/",
-      "permanent": true
-    },
-    {
-      "source": "/skills/init-product{/}?",
-      "destination": "/en/docs/plugins/product-research/skills/init-product/",
       "permanent": true
     },
     {
@@ -368,11 +328,6 @@
       "permanent": true
     },
     {
-      "source": "/skills/next-optimizing{/}?",
-      "destination": "/en/docs/plugins/session/skills/next-optimizing/",
-      "permanent": true
-    },
-    {
       "source": "/skills/opendesign-artifact{/}?",
       "destination": "/en/docs/plugins/integrations/skills/opendesign-artifact/",
       "permanent": true
@@ -385,11 +340,6 @@
     {
       "source": "/skills/plan-braining{/}?",
       "destination": "/en/docs/plugins/product-research/skills/plan-braining/",
-      "permanent": true
-    },
-    {
-      "source": "/skills/plan-my-cycle{/}?",
-      "destination": "/en/docs/plugins/product-research/skills/plan-my-cycle/",
       "permanent": true
     },
     {
@@ -413,6 +363,11 @@
       "permanent": true
     },
     {
+      "source": "/skills/prd-reviewing{/}?",
+      "destination": "/en/docs/plugins/product-research/skills/prd-reviewing/",
+      "permanent": true
+    },
+    {
       "source": "/skills/preferences-reading{/}?",
       "destination": "/en/docs/plugins/session/skills/preferences-reading/",
       "permanent": true
@@ -425,11 +380,6 @@
     {
       "source": "/skills/progress-showing{/}?",
       "destination": "/en/docs/plugins/session/skills/progress-showing/",
-      "permanent": true
-    },
-    {
-      "source": "/skills/promote{/}?",
-      "destination": "/en/docs/plugins/release/skills/promote/",
       "permanent": true
     },
     {
@@ -468,23 +418,8 @@
       "permanent": true
     },
     {
-      "source": "/skills/refresh-web-page{/}?",
-      "destination": "/en/docs/plugins/visual/skills/refresh-web-page/",
-      "permanent": true
-    },
-    {
       "source": "/skills/releases-releasing{/}?",
       "destination": "/en/docs/plugins/platform/skills/releases-releasing/",
-      "permanent": true
-    },
-    {
-      "source": "/skills/retarget-branch{/}?",
-      "destination": "/en/docs/plugins/release/skills/retarget-branch/",
-      "permanent": true
-    },
-    {
-      "source": "/skills/reviewing{/}?",
-      "destination": "/en/docs/plugins/product-research/skills/reviewing/",
       "permanent": true
     },
     {
@@ -520,11 +455,6 @@
     {
       "source": "/skills/serverless-rules{/}?",
       "destination": "/en/docs/plugins/engineering/skills/serverless-rules/",
-      "permanent": true
-    },
-    {
-      "source": "/skills/ship{/}?",
-      "destination": "/en/docs/plugins/release/skills/ship/",
       "permanent": true
     },
     {
@@ -593,11 +523,6 @@
       "permanent": true
     },
     {
-      "source": "/skills/teaching{/}?",
-      "destination": "/en/docs/plugins/dev-ex/skills/teaching/",
-      "permanent": true
-    },
-    {
       "source": "/skills/team-message-writing{/}?",
       "destination": "/en/docs/plugins/documentation/skills/team-message-writing/",
       "permanent": true
@@ -633,33 +558,8 @@
       "permanent": true
     },
     {
-      "source": "/skills/triage-dependabot{/}?",
-      "destination": "/en/docs/plugins/triage/skills/triage-dependabot/",
-      "permanent": true
-    },
-    {
       "source": "/skills/triage-designing{/}?",
       "destination": "/en/docs/plugins/ui-design/skills/triage-designing/",
-      "permanent": true
-    },
-    {
-      "source": "/skills/triage-inbox{/}?",
-      "destination": "/en/docs/plugins/triage/skills/triage-inbox/",
-      "permanent": true
-    },
-    {
-      "source": "/skills/triage-pr-comments{/}?",
-      "destination": "/en/docs/plugins/triage/skills/triage-pr-comments/",
-      "permanent": true
-    },
-    {
-      "source": "/skills/triage-sentry-nonprod{/}?",
-      "destination": "/en/docs/plugins/triage/skills/triage-sentry-nonprod/",
-      "permanent": true
-    },
-    {
-      "source": "/skills/triage-sentry-prod{/}?",
-      "destination": "/en/docs/plugins/triage/skills/triage-sentry-prod/",
       "permanent": true
     },
     {
@@ -703,6 +603,31 @@
       "permanent": true
     },
     {
+      "source": "/skills/use-case-add-rule{/}?",
+      "destination": "/en/docs/plugins/dev-ex/skills/use-case-add-rule/",
+      "permanent": true
+    },
+    {
+      "source": "/skills/use-case-add-skills{/}?",
+      "destination": "/en/docs/plugins/dev-ex/skills/use-case-add-skills/",
+      "permanent": true
+    },
+    {
+      "source": "/skills/use-case-audit-prompts{/}?",
+      "destination": "/en/docs/plugins/dev-ex/skills/use-case-audit-prompts/",
+      "permanent": true
+    },
+    {
+      "source": "/skills/use-case-auq{/}?",
+      "destination": "/en/docs/plugins/session/skills/use-case-auq/",
+      "permanent": true
+    },
+    {
+      "source": "/skills/use-case-backport{/}?",
+      "destination": "/en/docs/plugins/release/skills/use-case-backport/",
+      "permanent": true
+    },
+    {
       "source": "/skills/use-case-checks-preflight{/}?",
       "destination": "/en/docs/plugins/platform/skills/use-case-checks-preflight/",
       "permanent": true
@@ -710,6 +635,21 @@
     {
       "source": "/skills/use-case-create-slides-artifact{/}?",
       "destination": "/en/docs/plugins/documentation/skills/use-case-create-slides-artifact/",
+      "permanent": true
+    },
+    {
+      "source": "/skills/use-case-create-tracker-issue{/}?",
+      "destination": "/en/docs/plugins/product-research/skills/use-case-create-tracker-issue/",
+      "permanent": true
+    },
+    {
+      "source": "/skills/use-case-create-web-page{/}?",
+      "destination": "/en/docs/plugins/visual/skills/use-case-create-web-page/",
+      "permanent": true
+    },
+    {
+      "source": "/skills/use-case-curate-wiki{/}?",
+      "destination": "/en/docs/plugins/documentation/skills/use-case-curate-wiki/",
       "permanent": true
     },
     {
@@ -723,8 +663,38 @@
       "permanent": true
     },
     {
+      "source": "/skills/use-case-extract-components{/}?",
+      "destination": "/en/docs/plugins/engineering/skills/use-case-extract-components/",
+      "permanent": true
+    },
+    {
+      "source": "/skills/use-case-find-enforcement-opportunities{/}?",
+      "destination": "/en/docs/plugins/dev-ex/skills/use-case-find-enforcement-opportunities/",
+      "permanent": true
+    },
+    {
       "source": "/skills/use-case-handoff{/}?",
       "destination": "/en/docs/plugins/documentation/skills/use-case-handoff/",
+      "permanent": true
+    },
+    {
+      "source": "/skills/use-case-hotfix{/}?",
+      "destination": "/en/docs/plugins/release/skills/use-case-hotfix/",
+      "permanent": true
+    },
+    {
+      "source": "/skills/use-case-init-design{/}?",
+      "destination": "/en/docs/plugins/visual/skills/use-case-init-design/",
+      "permanent": true
+    },
+    {
+      "source": "/skills/use-case-init-product{/}?",
+      "destination": "/en/docs/plugins/product-research/skills/use-case-init-product/",
+      "permanent": true
+    },
+    {
+      "source": "/skills/use-case-plan-my-cycle{/}?",
+      "destination": "/en/docs/plugins/product-research/skills/use-case-plan-my-cycle/",
       "permanent": true
     },
     {
@@ -738,6 +708,11 @@
       "permanent": true
     },
     {
+      "source": "/skills/use-case-promote{/}?",
+      "destination": "/en/docs/plugins/release/skills/use-case-promote/",
+      "permanent": true
+    },
+    {
       "source": "/skills/use-case-redesign-brief{/}?",
       "destination": "/en/docs/plugins/product-research/skills/use-case-redesign-brief/",
       "permanent": true
@@ -745,6 +720,51 @@
     {
       "source": "/skills/use-case-refresh-site-ui{/}?",
       "destination": "/en/docs/plugins/visual/skills/use-case-refresh-site-ui/",
+      "permanent": true
+    },
+    {
+      "source": "/skills/use-case-refresh-web-page{/}?",
+      "destination": "/en/docs/plugins/visual/skills/use-case-refresh-web-page/",
+      "permanent": true
+    },
+    {
+      "source": "/skills/use-case-retarget-branch{/}?",
+      "destination": "/en/docs/plugins/release/skills/use-case-retarget-branch/",
+      "permanent": true
+    },
+    {
+      "source": "/skills/use-case-ship{/}?",
+      "destination": "/en/docs/plugins/release/skills/use-case-ship/",
+      "permanent": true
+    },
+    {
+      "source": "/skills/use-case-triage-dependabot{/}?",
+      "destination": "/en/docs/plugins/triage/skills/use-case-triage-dependabot/",
+      "permanent": true
+    },
+    {
+      "source": "/skills/use-case-triage-inbox{/}?",
+      "destination": "/en/docs/plugins/triage/skills/use-case-triage-inbox/",
+      "permanent": true
+    },
+    {
+      "source": "/skills/use-case-triage-pr-comments{/}?",
+      "destination": "/en/docs/plugins/triage/skills/use-case-triage-pr-comments/",
+      "permanent": true
+    },
+    {
+      "source": "/skills/use-case-triage-sentry-nonprod{/}?",
+      "destination": "/en/docs/plugins/triage/skills/use-case-triage-sentry-nonprod/",
+      "permanent": true
+    },
+    {
+      "source": "/skills/use-case-triage-sentry-prod{/}?",
+      "destination": "/en/docs/plugins/triage/skills/use-case-triage-sentry-prod/",
+      "permanent": true
+    },
+    {
+      "source": "/skills/use-case-write-plan{/}?",
+      "destination": "/en/docs/plugins/product-research/skills/use-case-write-plan/",
       "permanent": true
     },
     {
@@ -915,6 +935,861 @@
     {
       "source": "/it/docs/plugins/product{/}?",
       "destination": "/it/docs/plugins/product-research/",
+      "permanent": true
+    },
+    {
+      "source": "/skills/add-rule{/}?",
+      "destination": "/en/docs/plugins/dev-ex/skills/use-case-add-rule/",
+      "permanent": true
+    },
+    {
+      "source": "/en/skills/add-rule{/}?",
+      "destination": "/en/docs/plugins/dev-ex/skills/use-case-add-rule/",
+      "permanent": true
+    },
+    {
+      "source": "/en/docs/skills/add-rule{/}?",
+      "destination": "/en/docs/plugins/dev-ex/skills/use-case-add-rule/",
+      "permanent": true
+    },
+    {
+      "source": "/en/plugins/dev-ex/skills/add-rule{/}?",
+      "destination": "/en/docs/plugins/dev-ex/skills/use-case-add-rule/",
+      "permanent": true
+    },
+    {
+      "source": "/en/docs/plugins/dev-ex/skills/add-rule{/}?",
+      "destination": "/en/docs/plugins/dev-ex/skills/use-case-add-rule/",
+      "permanent": true
+    },
+    {
+      "source": "/it/skills/add-rule{/}?",
+      "destination": "/it/docs/plugins/dev-ex/skills/use-case-add-rule/",
+      "permanent": true
+    },
+    {
+      "source": "/it/docs/skills/add-rule{/}?",
+      "destination": "/it/docs/plugins/dev-ex/skills/use-case-add-rule/",
+      "permanent": true
+    },
+    {
+      "source": "/it/plugins/dev-ex/skills/add-rule{/}?",
+      "destination": "/it/docs/plugins/dev-ex/skills/use-case-add-rule/",
+      "permanent": true
+    },
+    {
+      "source": "/it/docs/plugins/dev-ex/skills/add-rule{/}?",
+      "destination": "/it/docs/plugins/dev-ex/skills/use-case-add-rule/",
+      "permanent": true
+    },
+    {
+      "source": "/skills/curate-wiki{/}?",
+      "destination": "/en/docs/plugins/documentation/skills/use-case-curate-wiki/",
+      "permanent": true
+    },
+    {
+      "source": "/en/skills/curate-wiki{/}?",
+      "destination": "/en/docs/plugins/documentation/skills/use-case-curate-wiki/",
+      "permanent": true
+    },
+    {
+      "source": "/en/docs/skills/curate-wiki{/}?",
+      "destination": "/en/docs/plugins/documentation/skills/use-case-curate-wiki/",
+      "permanent": true
+    },
+    {
+      "source": "/en/plugins/documentation/skills/curate-wiki{/}?",
+      "destination": "/en/docs/plugins/documentation/skills/use-case-curate-wiki/",
+      "permanent": true
+    },
+    {
+      "source": "/en/docs/plugins/documentation/skills/curate-wiki{/}?",
+      "destination": "/en/docs/plugins/documentation/skills/use-case-curate-wiki/",
+      "permanent": true
+    },
+    {
+      "source": "/it/skills/curate-wiki{/}?",
+      "destination": "/it/docs/plugins/documentation/skills/use-case-curate-wiki/",
+      "permanent": true
+    },
+    {
+      "source": "/it/docs/skills/curate-wiki{/}?",
+      "destination": "/it/docs/plugins/documentation/skills/use-case-curate-wiki/",
+      "permanent": true
+    },
+    {
+      "source": "/it/plugins/documentation/skills/curate-wiki{/}?",
+      "destination": "/it/docs/plugins/documentation/skills/use-case-curate-wiki/",
+      "permanent": true
+    },
+    {
+      "source": "/it/docs/plugins/documentation/skills/curate-wiki{/}?",
+      "destination": "/it/docs/plugins/documentation/skills/use-case-curate-wiki/",
+      "permanent": true
+    },
+    {
+      "source": "/skills/extract-components{/}?",
+      "destination": "/en/docs/plugins/engineering/skills/use-case-extract-components/",
+      "permanent": true
+    },
+    {
+      "source": "/en/skills/extract-components{/}?",
+      "destination": "/en/docs/plugins/engineering/skills/use-case-extract-components/",
+      "permanent": true
+    },
+    {
+      "source": "/en/docs/skills/extract-components{/}?",
+      "destination": "/en/docs/plugins/engineering/skills/use-case-extract-components/",
+      "permanent": true
+    },
+    {
+      "source": "/en/plugins/engineering/skills/extract-components{/}?",
+      "destination": "/en/docs/plugins/engineering/skills/use-case-extract-components/",
+      "permanent": true
+    },
+    {
+      "source": "/en/docs/plugins/engineering/skills/extract-components{/}?",
+      "destination": "/en/docs/plugins/engineering/skills/use-case-extract-components/",
+      "permanent": true
+    },
+    {
+      "source": "/it/skills/extract-components{/}?",
+      "destination": "/it/docs/plugins/engineering/skills/use-case-extract-components/",
+      "permanent": true
+    },
+    {
+      "source": "/it/docs/skills/extract-components{/}?",
+      "destination": "/it/docs/plugins/engineering/skills/use-case-extract-components/",
+      "permanent": true
+    },
+    {
+      "source": "/it/plugins/engineering/skills/extract-components{/}?",
+      "destination": "/it/docs/plugins/engineering/skills/use-case-extract-components/",
+      "permanent": true
+    },
+    {
+      "source": "/it/docs/plugins/engineering/skills/extract-components{/}?",
+      "destination": "/it/docs/plugins/engineering/skills/use-case-extract-components/",
+      "permanent": true
+    },
+    {
+      "source": "/skills/init-product{/}?",
+      "destination": "/en/docs/plugins/product-research/skills/use-case-init-product/",
+      "permanent": true
+    },
+    {
+      "source": "/en/skills/init-product{/}?",
+      "destination": "/en/docs/plugins/product-research/skills/use-case-init-product/",
+      "permanent": true
+    },
+    {
+      "source": "/en/docs/skills/init-product{/}?",
+      "destination": "/en/docs/plugins/product-research/skills/use-case-init-product/",
+      "permanent": true
+    },
+    {
+      "source": "/en/plugins/product-research/skills/init-product{/}?",
+      "destination": "/en/docs/plugins/product-research/skills/use-case-init-product/",
+      "permanent": true
+    },
+    {
+      "source": "/en/docs/plugins/product-research/skills/init-product{/}?",
+      "destination": "/en/docs/plugins/product-research/skills/use-case-init-product/",
+      "permanent": true
+    },
+    {
+      "source": "/it/skills/init-product{/}?",
+      "destination": "/it/docs/plugins/product-research/skills/use-case-init-product/",
+      "permanent": true
+    },
+    {
+      "source": "/it/docs/skills/init-product{/}?",
+      "destination": "/it/docs/plugins/product-research/skills/use-case-init-product/",
+      "permanent": true
+    },
+    {
+      "source": "/it/plugins/product-research/skills/init-product{/}?",
+      "destination": "/it/docs/plugins/product-research/skills/use-case-init-product/",
+      "permanent": true
+    },
+    {
+      "source": "/it/docs/plugins/product-research/skills/init-product{/}?",
+      "destination": "/it/docs/plugins/product-research/skills/use-case-init-product/",
+      "permanent": true
+    },
+    {
+      "source": "/skills/plan-my-cycle{/}?",
+      "destination": "/en/docs/plugins/product-research/skills/use-case-plan-my-cycle/",
+      "permanent": true
+    },
+    {
+      "source": "/en/skills/plan-my-cycle{/}?",
+      "destination": "/en/docs/plugins/product-research/skills/use-case-plan-my-cycle/",
+      "permanent": true
+    },
+    {
+      "source": "/en/docs/skills/plan-my-cycle{/}?",
+      "destination": "/en/docs/plugins/product-research/skills/use-case-plan-my-cycle/",
+      "permanent": true
+    },
+    {
+      "source": "/en/plugins/product-research/skills/plan-my-cycle{/}?",
+      "destination": "/en/docs/plugins/product-research/skills/use-case-plan-my-cycle/",
+      "permanent": true
+    },
+    {
+      "source": "/en/docs/plugins/product-research/skills/plan-my-cycle{/}?",
+      "destination": "/en/docs/plugins/product-research/skills/use-case-plan-my-cycle/",
+      "permanent": true
+    },
+    {
+      "source": "/it/skills/plan-my-cycle{/}?",
+      "destination": "/it/docs/plugins/product-research/skills/use-case-plan-my-cycle/",
+      "permanent": true
+    },
+    {
+      "source": "/it/docs/skills/plan-my-cycle{/}?",
+      "destination": "/it/docs/plugins/product-research/skills/use-case-plan-my-cycle/",
+      "permanent": true
+    },
+    {
+      "source": "/it/plugins/product-research/skills/plan-my-cycle{/}?",
+      "destination": "/it/docs/plugins/product-research/skills/use-case-plan-my-cycle/",
+      "permanent": true
+    },
+    {
+      "source": "/it/docs/plugins/product-research/skills/plan-my-cycle{/}?",
+      "destination": "/it/docs/plugins/product-research/skills/use-case-plan-my-cycle/",
+      "permanent": true
+    },
+    {
+      "source": "/skills/backport{/}?",
+      "destination": "/en/docs/plugins/release/skills/use-case-backport/",
+      "permanent": true
+    },
+    {
+      "source": "/en/skills/backport{/}?",
+      "destination": "/en/docs/plugins/release/skills/use-case-backport/",
+      "permanent": true
+    },
+    {
+      "source": "/en/docs/skills/backport{/}?",
+      "destination": "/en/docs/plugins/release/skills/use-case-backport/",
+      "permanent": true
+    },
+    {
+      "source": "/en/plugins/release/skills/backport{/}?",
+      "destination": "/en/docs/plugins/release/skills/use-case-backport/",
+      "permanent": true
+    },
+    {
+      "source": "/en/docs/plugins/release/skills/backport{/}?",
+      "destination": "/en/docs/plugins/release/skills/use-case-backport/",
+      "permanent": true
+    },
+    {
+      "source": "/it/skills/backport{/}?",
+      "destination": "/it/docs/plugins/release/skills/use-case-backport/",
+      "permanent": true
+    },
+    {
+      "source": "/it/docs/skills/backport{/}?",
+      "destination": "/it/docs/plugins/release/skills/use-case-backport/",
+      "permanent": true
+    },
+    {
+      "source": "/it/plugins/release/skills/backport{/}?",
+      "destination": "/it/docs/plugins/release/skills/use-case-backport/",
+      "permanent": true
+    },
+    {
+      "source": "/it/docs/plugins/release/skills/backport{/}?",
+      "destination": "/it/docs/plugins/release/skills/use-case-backport/",
+      "permanent": true
+    },
+    {
+      "source": "/skills/hotfix{/}?",
+      "destination": "/en/docs/plugins/release/skills/use-case-hotfix/",
+      "permanent": true
+    },
+    {
+      "source": "/en/skills/hotfix{/}?",
+      "destination": "/en/docs/plugins/release/skills/use-case-hotfix/",
+      "permanent": true
+    },
+    {
+      "source": "/en/docs/skills/hotfix{/}?",
+      "destination": "/en/docs/plugins/release/skills/use-case-hotfix/",
+      "permanent": true
+    },
+    {
+      "source": "/en/plugins/release/skills/hotfix{/}?",
+      "destination": "/en/docs/plugins/release/skills/use-case-hotfix/",
+      "permanent": true
+    },
+    {
+      "source": "/en/docs/plugins/release/skills/hotfix{/}?",
+      "destination": "/en/docs/plugins/release/skills/use-case-hotfix/",
+      "permanent": true
+    },
+    {
+      "source": "/it/skills/hotfix{/}?",
+      "destination": "/it/docs/plugins/release/skills/use-case-hotfix/",
+      "permanent": true
+    },
+    {
+      "source": "/it/docs/skills/hotfix{/}?",
+      "destination": "/it/docs/plugins/release/skills/use-case-hotfix/",
+      "permanent": true
+    },
+    {
+      "source": "/it/plugins/release/skills/hotfix{/}?",
+      "destination": "/it/docs/plugins/release/skills/use-case-hotfix/",
+      "permanent": true
+    },
+    {
+      "source": "/it/docs/plugins/release/skills/hotfix{/}?",
+      "destination": "/it/docs/plugins/release/skills/use-case-hotfix/",
+      "permanent": true
+    },
+    {
+      "source": "/skills/promote{/}?",
+      "destination": "/en/docs/plugins/release/skills/use-case-promote/",
+      "permanent": true
+    },
+    {
+      "source": "/en/skills/promote{/}?",
+      "destination": "/en/docs/plugins/release/skills/use-case-promote/",
+      "permanent": true
+    },
+    {
+      "source": "/en/docs/skills/promote{/}?",
+      "destination": "/en/docs/plugins/release/skills/use-case-promote/",
+      "permanent": true
+    },
+    {
+      "source": "/en/plugins/release/skills/promote{/}?",
+      "destination": "/en/docs/plugins/release/skills/use-case-promote/",
+      "permanent": true
+    },
+    {
+      "source": "/en/docs/plugins/release/skills/promote{/}?",
+      "destination": "/en/docs/plugins/release/skills/use-case-promote/",
+      "permanent": true
+    },
+    {
+      "source": "/it/skills/promote{/}?",
+      "destination": "/it/docs/plugins/release/skills/use-case-promote/",
+      "permanent": true
+    },
+    {
+      "source": "/it/docs/skills/promote{/}?",
+      "destination": "/it/docs/plugins/release/skills/use-case-promote/",
+      "permanent": true
+    },
+    {
+      "source": "/it/plugins/release/skills/promote{/}?",
+      "destination": "/it/docs/plugins/release/skills/use-case-promote/",
+      "permanent": true
+    },
+    {
+      "source": "/it/docs/plugins/release/skills/promote{/}?",
+      "destination": "/it/docs/plugins/release/skills/use-case-promote/",
+      "permanent": true
+    },
+    {
+      "source": "/skills/retarget-branch{/}?",
+      "destination": "/en/docs/plugins/release/skills/use-case-retarget-branch/",
+      "permanent": true
+    },
+    {
+      "source": "/en/skills/retarget-branch{/}?",
+      "destination": "/en/docs/plugins/release/skills/use-case-retarget-branch/",
+      "permanent": true
+    },
+    {
+      "source": "/en/docs/skills/retarget-branch{/}?",
+      "destination": "/en/docs/plugins/release/skills/use-case-retarget-branch/",
+      "permanent": true
+    },
+    {
+      "source": "/en/plugins/release/skills/retarget-branch{/}?",
+      "destination": "/en/docs/plugins/release/skills/use-case-retarget-branch/",
+      "permanent": true
+    },
+    {
+      "source": "/en/docs/plugins/release/skills/retarget-branch{/}?",
+      "destination": "/en/docs/plugins/release/skills/use-case-retarget-branch/",
+      "permanent": true
+    },
+    {
+      "source": "/it/skills/retarget-branch{/}?",
+      "destination": "/it/docs/plugins/release/skills/use-case-retarget-branch/",
+      "permanent": true
+    },
+    {
+      "source": "/it/docs/skills/retarget-branch{/}?",
+      "destination": "/it/docs/plugins/release/skills/use-case-retarget-branch/",
+      "permanent": true
+    },
+    {
+      "source": "/it/plugins/release/skills/retarget-branch{/}?",
+      "destination": "/it/docs/plugins/release/skills/use-case-retarget-branch/",
+      "permanent": true
+    },
+    {
+      "source": "/it/docs/plugins/release/skills/retarget-branch{/}?",
+      "destination": "/it/docs/plugins/release/skills/use-case-retarget-branch/",
+      "permanent": true
+    },
+    {
+      "source": "/skills/ship{/}?",
+      "destination": "/en/docs/plugins/release/skills/use-case-ship/",
+      "permanent": true
+    },
+    {
+      "source": "/en/skills/ship{/}?",
+      "destination": "/en/docs/plugins/release/skills/use-case-ship/",
+      "permanent": true
+    },
+    {
+      "source": "/en/docs/skills/ship{/}?",
+      "destination": "/en/docs/plugins/release/skills/use-case-ship/",
+      "permanent": true
+    },
+    {
+      "source": "/en/plugins/release/skills/ship{/}?",
+      "destination": "/en/docs/plugins/release/skills/use-case-ship/",
+      "permanent": true
+    },
+    {
+      "source": "/en/docs/plugins/release/skills/ship{/}?",
+      "destination": "/en/docs/plugins/release/skills/use-case-ship/",
+      "permanent": true
+    },
+    {
+      "source": "/it/skills/ship{/}?",
+      "destination": "/it/docs/plugins/release/skills/use-case-ship/",
+      "permanent": true
+    },
+    {
+      "source": "/it/docs/skills/ship{/}?",
+      "destination": "/it/docs/plugins/release/skills/use-case-ship/",
+      "permanent": true
+    },
+    {
+      "source": "/it/plugins/release/skills/ship{/}?",
+      "destination": "/it/docs/plugins/release/skills/use-case-ship/",
+      "permanent": true
+    },
+    {
+      "source": "/it/docs/plugins/release/skills/ship{/}?",
+      "destination": "/it/docs/plugins/release/skills/use-case-ship/",
+      "permanent": true
+    },
+    {
+      "source": "/skills/triage-dependabot{/}?",
+      "destination": "/en/docs/plugins/triage/skills/use-case-triage-dependabot/",
+      "permanent": true
+    },
+    {
+      "source": "/en/skills/triage-dependabot{/}?",
+      "destination": "/en/docs/plugins/triage/skills/use-case-triage-dependabot/",
+      "permanent": true
+    },
+    {
+      "source": "/en/docs/skills/triage-dependabot{/}?",
+      "destination": "/en/docs/plugins/triage/skills/use-case-triage-dependabot/",
+      "permanent": true
+    },
+    {
+      "source": "/en/plugins/triage/skills/triage-dependabot{/}?",
+      "destination": "/en/docs/plugins/triage/skills/use-case-triage-dependabot/",
+      "permanent": true
+    },
+    {
+      "source": "/en/docs/plugins/triage/skills/triage-dependabot{/}?",
+      "destination": "/en/docs/plugins/triage/skills/use-case-triage-dependabot/",
+      "permanent": true
+    },
+    {
+      "source": "/it/skills/triage-dependabot{/}?",
+      "destination": "/it/docs/plugins/triage/skills/use-case-triage-dependabot/",
+      "permanent": true
+    },
+    {
+      "source": "/it/docs/skills/triage-dependabot{/}?",
+      "destination": "/it/docs/plugins/triage/skills/use-case-triage-dependabot/",
+      "permanent": true
+    },
+    {
+      "source": "/it/plugins/triage/skills/triage-dependabot{/}?",
+      "destination": "/it/docs/plugins/triage/skills/use-case-triage-dependabot/",
+      "permanent": true
+    },
+    {
+      "source": "/it/docs/plugins/triage/skills/triage-dependabot{/}?",
+      "destination": "/it/docs/plugins/triage/skills/use-case-triage-dependabot/",
+      "permanent": true
+    },
+    {
+      "source": "/skills/triage-inbox{/}?",
+      "destination": "/en/docs/plugins/triage/skills/use-case-triage-inbox/",
+      "permanent": true
+    },
+    {
+      "source": "/en/skills/triage-inbox{/}?",
+      "destination": "/en/docs/plugins/triage/skills/use-case-triage-inbox/",
+      "permanent": true
+    },
+    {
+      "source": "/en/docs/skills/triage-inbox{/}?",
+      "destination": "/en/docs/plugins/triage/skills/use-case-triage-inbox/",
+      "permanent": true
+    },
+    {
+      "source": "/en/plugins/triage/skills/triage-inbox{/}?",
+      "destination": "/en/docs/plugins/triage/skills/use-case-triage-inbox/",
+      "permanent": true
+    },
+    {
+      "source": "/en/docs/plugins/triage/skills/triage-inbox{/}?",
+      "destination": "/en/docs/plugins/triage/skills/use-case-triage-inbox/",
+      "permanent": true
+    },
+    {
+      "source": "/it/skills/triage-inbox{/}?",
+      "destination": "/it/docs/plugins/triage/skills/use-case-triage-inbox/",
+      "permanent": true
+    },
+    {
+      "source": "/it/docs/skills/triage-inbox{/}?",
+      "destination": "/it/docs/plugins/triage/skills/use-case-triage-inbox/",
+      "permanent": true
+    },
+    {
+      "source": "/it/plugins/triage/skills/triage-inbox{/}?",
+      "destination": "/it/docs/plugins/triage/skills/use-case-triage-inbox/",
+      "permanent": true
+    },
+    {
+      "source": "/it/docs/plugins/triage/skills/triage-inbox{/}?",
+      "destination": "/it/docs/plugins/triage/skills/use-case-triage-inbox/",
+      "permanent": true
+    },
+    {
+      "source": "/skills/triage-pr-comments{/}?",
+      "destination": "/en/docs/plugins/triage/skills/use-case-triage-pr-comments/",
+      "permanent": true
+    },
+    {
+      "source": "/en/skills/triage-pr-comments{/}?",
+      "destination": "/en/docs/plugins/triage/skills/use-case-triage-pr-comments/",
+      "permanent": true
+    },
+    {
+      "source": "/en/docs/skills/triage-pr-comments{/}?",
+      "destination": "/en/docs/plugins/triage/skills/use-case-triage-pr-comments/",
+      "permanent": true
+    },
+    {
+      "source": "/en/plugins/triage/skills/triage-pr-comments{/}?",
+      "destination": "/en/docs/plugins/triage/skills/use-case-triage-pr-comments/",
+      "permanent": true
+    },
+    {
+      "source": "/en/docs/plugins/triage/skills/triage-pr-comments{/}?",
+      "destination": "/en/docs/plugins/triage/skills/use-case-triage-pr-comments/",
+      "permanent": true
+    },
+    {
+      "source": "/it/skills/triage-pr-comments{/}?",
+      "destination": "/it/docs/plugins/triage/skills/use-case-triage-pr-comments/",
+      "permanent": true
+    },
+    {
+      "source": "/it/docs/skills/triage-pr-comments{/}?",
+      "destination": "/it/docs/plugins/triage/skills/use-case-triage-pr-comments/",
+      "permanent": true
+    },
+    {
+      "source": "/it/plugins/triage/skills/triage-pr-comments{/}?",
+      "destination": "/it/docs/plugins/triage/skills/use-case-triage-pr-comments/",
+      "permanent": true
+    },
+    {
+      "source": "/it/docs/plugins/triage/skills/triage-pr-comments{/}?",
+      "destination": "/it/docs/plugins/triage/skills/use-case-triage-pr-comments/",
+      "permanent": true
+    },
+    {
+      "source": "/skills/triage-sentry-nonprod{/}?",
+      "destination": "/en/docs/plugins/triage/skills/use-case-triage-sentry-nonprod/",
+      "permanent": true
+    },
+    {
+      "source": "/en/skills/triage-sentry-nonprod{/}?",
+      "destination": "/en/docs/plugins/triage/skills/use-case-triage-sentry-nonprod/",
+      "permanent": true
+    },
+    {
+      "source": "/en/docs/skills/triage-sentry-nonprod{/}?",
+      "destination": "/en/docs/plugins/triage/skills/use-case-triage-sentry-nonprod/",
+      "permanent": true
+    },
+    {
+      "source": "/en/plugins/triage/skills/triage-sentry-nonprod{/}?",
+      "destination": "/en/docs/plugins/triage/skills/use-case-triage-sentry-nonprod/",
+      "permanent": true
+    },
+    {
+      "source": "/en/docs/plugins/triage/skills/triage-sentry-nonprod{/}?",
+      "destination": "/en/docs/plugins/triage/skills/use-case-triage-sentry-nonprod/",
+      "permanent": true
+    },
+    {
+      "source": "/it/skills/triage-sentry-nonprod{/}?",
+      "destination": "/it/docs/plugins/triage/skills/use-case-triage-sentry-nonprod/",
+      "permanent": true
+    },
+    {
+      "source": "/it/docs/skills/triage-sentry-nonprod{/}?",
+      "destination": "/it/docs/plugins/triage/skills/use-case-triage-sentry-nonprod/",
+      "permanent": true
+    },
+    {
+      "source": "/it/plugins/triage/skills/triage-sentry-nonprod{/}?",
+      "destination": "/it/docs/plugins/triage/skills/use-case-triage-sentry-nonprod/",
+      "permanent": true
+    },
+    {
+      "source": "/it/docs/plugins/triage/skills/triage-sentry-nonprod{/}?",
+      "destination": "/it/docs/plugins/triage/skills/use-case-triage-sentry-nonprod/",
+      "permanent": true
+    },
+    {
+      "source": "/skills/triage-sentry-prod{/}?",
+      "destination": "/en/docs/plugins/triage/skills/use-case-triage-sentry-prod/",
+      "permanent": true
+    },
+    {
+      "source": "/en/skills/triage-sentry-prod{/}?",
+      "destination": "/en/docs/plugins/triage/skills/use-case-triage-sentry-prod/",
+      "permanent": true
+    },
+    {
+      "source": "/en/docs/skills/triage-sentry-prod{/}?",
+      "destination": "/en/docs/plugins/triage/skills/use-case-triage-sentry-prod/",
+      "permanent": true
+    },
+    {
+      "source": "/en/plugins/triage/skills/triage-sentry-prod{/}?",
+      "destination": "/en/docs/plugins/triage/skills/use-case-triage-sentry-prod/",
+      "permanent": true
+    },
+    {
+      "source": "/en/docs/plugins/triage/skills/triage-sentry-prod{/}?",
+      "destination": "/en/docs/plugins/triage/skills/use-case-triage-sentry-prod/",
+      "permanent": true
+    },
+    {
+      "source": "/it/skills/triage-sentry-prod{/}?",
+      "destination": "/it/docs/plugins/triage/skills/use-case-triage-sentry-prod/",
+      "permanent": true
+    },
+    {
+      "source": "/it/docs/skills/triage-sentry-prod{/}?",
+      "destination": "/it/docs/plugins/triage/skills/use-case-triage-sentry-prod/",
+      "permanent": true
+    },
+    {
+      "source": "/it/plugins/triage/skills/triage-sentry-prod{/}?",
+      "destination": "/it/docs/plugins/triage/skills/use-case-triage-sentry-prod/",
+      "permanent": true
+    },
+    {
+      "source": "/it/docs/plugins/triage/skills/triage-sentry-prod{/}?",
+      "destination": "/it/docs/plugins/triage/skills/use-case-triage-sentry-prod/",
+      "permanent": true
+    },
+    {
+      "source": "/skills/create-web-page{/}?",
+      "destination": "/en/docs/plugins/visual/skills/use-case-create-web-page/",
+      "permanent": true
+    },
+    {
+      "source": "/en/skills/create-web-page{/}?",
+      "destination": "/en/docs/plugins/visual/skills/use-case-create-web-page/",
+      "permanent": true
+    },
+    {
+      "source": "/en/docs/skills/create-web-page{/}?",
+      "destination": "/en/docs/plugins/visual/skills/use-case-create-web-page/",
+      "permanent": true
+    },
+    {
+      "source": "/en/plugins/visual/skills/create-web-page{/}?",
+      "destination": "/en/docs/plugins/visual/skills/use-case-create-web-page/",
+      "permanent": true
+    },
+    {
+      "source": "/en/docs/plugins/visual/skills/create-web-page{/}?",
+      "destination": "/en/docs/plugins/visual/skills/use-case-create-web-page/",
+      "permanent": true
+    },
+    {
+      "source": "/it/skills/create-web-page{/}?",
+      "destination": "/it/docs/plugins/visual/skills/use-case-create-web-page/",
+      "permanent": true
+    },
+    {
+      "source": "/it/docs/skills/create-web-page{/}?",
+      "destination": "/it/docs/plugins/visual/skills/use-case-create-web-page/",
+      "permanent": true
+    },
+    {
+      "source": "/it/plugins/visual/skills/create-web-page{/}?",
+      "destination": "/it/docs/plugins/visual/skills/use-case-create-web-page/",
+      "permanent": true
+    },
+    {
+      "source": "/it/docs/plugins/visual/skills/create-web-page{/}?",
+      "destination": "/it/docs/plugins/visual/skills/use-case-create-web-page/",
+      "permanent": true
+    },
+    {
+      "source": "/skills/init-design{/}?",
+      "destination": "/en/docs/plugins/visual/skills/use-case-init-design/",
+      "permanent": true
+    },
+    {
+      "source": "/en/skills/init-design{/}?",
+      "destination": "/en/docs/plugins/visual/skills/use-case-init-design/",
+      "permanent": true
+    },
+    {
+      "source": "/en/docs/skills/init-design{/}?",
+      "destination": "/en/docs/plugins/visual/skills/use-case-init-design/",
+      "permanent": true
+    },
+    {
+      "source": "/en/plugins/visual/skills/init-design{/}?",
+      "destination": "/en/docs/plugins/visual/skills/use-case-init-design/",
+      "permanent": true
+    },
+    {
+      "source": "/en/docs/plugins/visual/skills/init-design{/}?",
+      "destination": "/en/docs/plugins/visual/skills/use-case-init-design/",
+      "permanent": true
+    },
+    {
+      "source": "/it/skills/init-design{/}?",
+      "destination": "/it/docs/plugins/visual/skills/use-case-init-design/",
+      "permanent": true
+    },
+    {
+      "source": "/it/docs/skills/init-design{/}?",
+      "destination": "/it/docs/plugins/visual/skills/use-case-init-design/",
+      "permanent": true
+    },
+    {
+      "source": "/it/plugins/visual/skills/init-design{/}?",
+      "destination": "/it/docs/plugins/visual/skills/use-case-init-design/",
+      "permanent": true
+    },
+    {
+      "source": "/it/docs/plugins/visual/skills/init-design{/}?",
+      "destination": "/it/docs/plugins/visual/skills/use-case-init-design/",
+      "permanent": true
+    },
+    {
+      "source": "/skills/refresh-web-page{/}?",
+      "destination": "/en/docs/plugins/visual/skills/use-case-refresh-web-page/",
+      "permanent": true
+    },
+    {
+      "source": "/en/skills/refresh-web-page{/}?",
+      "destination": "/en/docs/plugins/visual/skills/use-case-refresh-web-page/",
+      "permanent": true
+    },
+    {
+      "source": "/en/docs/skills/refresh-web-page{/}?",
+      "destination": "/en/docs/plugins/visual/skills/use-case-refresh-web-page/",
+      "permanent": true
+    },
+    {
+      "source": "/en/plugins/visual/skills/refresh-web-page{/}?",
+      "destination": "/en/docs/plugins/visual/skills/use-case-refresh-web-page/",
+      "permanent": true
+    },
+    {
+      "source": "/en/docs/plugins/visual/skills/refresh-web-page{/}?",
+      "destination": "/en/docs/plugins/visual/skills/use-case-refresh-web-page/",
+      "permanent": true
+    },
+    {
+      "source": "/it/skills/refresh-web-page{/}?",
+      "destination": "/it/docs/plugins/visual/skills/use-case-refresh-web-page/",
+      "permanent": true
+    },
+    {
+      "source": "/it/docs/skills/refresh-web-page{/}?",
+      "destination": "/it/docs/plugins/visual/skills/use-case-refresh-web-page/",
+      "permanent": true
+    },
+    {
+      "source": "/it/plugins/visual/skills/refresh-web-page{/}?",
+      "destination": "/it/docs/plugins/visual/skills/use-case-refresh-web-page/",
+      "permanent": true
+    },
+    {
+      "source": "/it/docs/plugins/visual/skills/refresh-web-page{/}?",
+      "destination": "/it/docs/plugins/visual/skills/use-case-refresh-web-page/",
+      "permanent": true
+    },
+    {
+      "source": "/skills/reviewing{/}?",
+      "destination": "/en/docs/plugins/product-research/skills/prd-reviewing/",
+      "permanent": true
+    },
+    {
+      "source": "/en/skills/reviewing{/}?",
+      "destination": "/en/docs/plugins/product-research/skills/prd-reviewing/",
+      "permanent": true
+    },
+    {
+      "source": "/en/docs/skills/reviewing{/}?",
+      "destination": "/en/docs/plugins/product-research/skills/prd-reviewing/",
+      "permanent": true
+    },
+    {
+      "source": "/en/plugins/product-research/skills/reviewing{/}?",
+      "destination": "/en/docs/plugins/product-research/skills/prd-reviewing/",
+      "permanent": true
+    },
+    {
+      "source": "/en/docs/plugins/product-research/skills/reviewing{/}?",
+      "destination": "/en/docs/plugins/product-research/skills/prd-reviewing/",
+      "permanent": true
+    },
+    {
+      "source": "/it/skills/reviewing{/}?",
+      "destination": "/it/docs/plugins/product-research/skills/prd-reviewing/",
+      "permanent": true
+    },
+    {
+      "source": "/it/docs/skills/reviewing{/}?",
+      "destination": "/it/docs/plugins/product-research/skills/prd-reviewing/",
+      "permanent": true
+    },
+    {
+      "source": "/it/plugins/product-research/skills/reviewing{/}?",
+      "destination": "/it/docs/plugins/product-research/skills/prd-reviewing/",
+      "permanent": true
+    },
+    {
+      "source": "/it/docs/plugins/product-research/skills/reviewing{/}?",
+      "destination": "/it/docs/plugins/product-research/skills/prd-reviewing/",
       "permanent": true
     },
     {
@@ -2510,6 +3385,96 @@
     {
       "source": "/it/docs/concepts/designing-visual{/}?",
       "destination": "/it/docs/concepts/visual-designing/",
+      "permanent": true
+    },
+    {
+      "source": "/skills/teaching{/}?",
+      "destination": "/en/docs/plugins/dev-ex/",
+      "permanent": true
+    },
+    {
+      "source": "/en/skills/teaching{/}?",
+      "destination": "/en/docs/plugins/dev-ex/",
+      "permanent": true
+    },
+    {
+      "source": "/en/docs/skills/teaching{/}?",
+      "destination": "/en/docs/plugins/dev-ex/",
+      "permanent": true
+    },
+    {
+      "source": "/en/plugins/dev-ex/skills/teaching{/}?",
+      "destination": "/en/docs/plugins/dev-ex/",
+      "permanent": true
+    },
+    {
+      "source": "/en/docs/plugins/dev-ex/skills/teaching{/}?",
+      "destination": "/en/docs/plugins/dev-ex/",
+      "permanent": true
+    },
+    {
+      "source": "/it/skills/teaching{/}?",
+      "destination": "/it/docs/plugins/dev-ex/",
+      "permanent": true
+    },
+    {
+      "source": "/it/docs/skills/teaching{/}?",
+      "destination": "/it/docs/plugins/dev-ex/",
+      "permanent": true
+    },
+    {
+      "source": "/it/plugins/dev-ex/skills/teaching{/}?",
+      "destination": "/it/docs/plugins/dev-ex/",
+      "permanent": true
+    },
+    {
+      "source": "/it/docs/plugins/dev-ex/skills/teaching{/}?",
+      "destination": "/it/docs/plugins/dev-ex/",
+      "permanent": true
+    },
+    {
+      "source": "/skills/next-optimizing{/}?",
+      "destination": "/en/docs/plugins/session/",
+      "permanent": true
+    },
+    {
+      "source": "/en/skills/next-optimizing{/}?",
+      "destination": "/en/docs/plugins/session/",
+      "permanent": true
+    },
+    {
+      "source": "/en/docs/skills/next-optimizing{/}?",
+      "destination": "/en/docs/plugins/session/",
+      "permanent": true
+    },
+    {
+      "source": "/en/plugins/session/skills/next-optimizing{/}?",
+      "destination": "/en/docs/plugins/session/",
+      "permanent": true
+    },
+    {
+      "source": "/en/docs/plugins/session/skills/next-optimizing{/}?",
+      "destination": "/en/docs/plugins/session/",
+      "permanent": true
+    },
+    {
+      "source": "/it/skills/next-optimizing{/}?",
+      "destination": "/it/docs/plugins/session/",
+      "permanent": true
+    },
+    {
+      "source": "/it/docs/skills/next-optimizing{/}?",
+      "destination": "/it/docs/plugins/session/",
+      "permanent": true
+    },
+    {
+      "source": "/it/plugins/session/skills/next-optimizing{/}?",
+      "destination": "/it/docs/plugins/session/",
+      "permanent": true
+    },
+    {
+      "source": "/it/docs/plugins/session/skills/next-optimizing{/}?",
+      "destination": "/it/docs/plugins/session/",
       "permanent": true
     },
     {

@@ -9,11 +9,11 @@ capabilities:
       type: string
       description: Result of the skill execution
   preconditions:
-    - skill: promote
+    - skill: use-case-promote
       reason: References promote in skill body
-    - skill: ship
+    - skill: use-case-ship
       reason: References ship in skill body
-    - skill: backport
+    - skill: use-case-backport
       reason: References backport in skill body
     - skill: use-case-checks-preflight
       reason: References use-case-checks-preflight in skill body
@@ -40,7 +40,7 @@ This flow applies unless the repo's CLAUDE.md specifies its own flow, or the use
 - **Integration branch (optional):** a long-lived branch that must receive every base-branch merge.
 - **Release branch (optional):** where production ships from.
 
-The concepts and keys the git-flow skills read (`promote`, `backport`, the hotfix skill, `ship`, `use-case-checks-preflight`) are defined in the `repo-vocabulary` dependency.
+The concepts and keys the git-flow skills read (`use-case-promote`, `use-case-backport`, the hotfix skill, `use-case-ship`, `use-case-checks-preflight`) are defined in the `repo-vocabulary` dependency.
 
 If `Base branch` has no value, ask the user once via ask-user and suggest saving the answer under that key. Flows that need an Integration or Release branch (promotion PRs, back-port) apply only when the repo's vocabulary sets it, and are skipped otherwise.
 
@@ -64,7 +64,7 @@ Worktree/cwd drift and blanket `git add` have caused real accidents (a 206-file 
 - **Force-push only as `--force-with-lease`** (scripted: `=<branch>:<expected-sha>`), never bare `--force`.
 - **Before destructive git** (`rm`, `branch -D`, `worktree remove`, push): verify `pwd` and `git worktree list`, confirm merge status (including squash-merges), and eyeball the `To ... <branch>` line after push.
 - **No `git stash` for "does this fail clean?" checks**: pop can restore an unrelated stash and cleanup then deletes untracked files. Use a temp `git worktree add`. The same ban applies under lint-staged, whose stash cycles silently revert in-progress edits.
-- **A fresh worktree needs the repo's offline frozen install** (the `Install command`, plus any untracked local config the repo's hooks need, copied from the primary repo) in the same command that creates it, before any commit or push: the repo's pre-commit and pre-push hooks (when `Typecheck policy` is `pre-push hook`) run the lint and the root `Typecheck command`, and a bare worktree fails them with TS2307 "Cannot find module". This covers back-port, vendor-sync and hotfix temp worktrees too; never answer with `--no-verify`. The same-command rule covers every worktree you create, including a coder's feature worktree and a one-line rule edit: install before applying a patch or committing, and on a hook failure install and retry instead of bypassing (the one exception: an umbrella sub-PR coder's detached worktree, and the detached worktrees of the umbrella sub-PR rebase, commit and push with hooks off, `references/branches-and-merges.md`, `ship` step 6b).
+- **A fresh worktree needs the repo's offline frozen install** (the `Install command`, plus any untracked local config the repo's hooks need, copied from the primary repo) in the same command that creates it, before any commit or push: the repo's pre-commit and pre-push hooks (when `Typecheck policy` is `pre-push hook`) run the lint and the root `Typecheck command`, and a bare worktree fails them with TS2307 "Cannot find module". This covers back-port, vendor-sync and hotfix temp worktrees too; never answer with `--no-verify`. The same-command rule covers every worktree you create, including a coder's feature worktree and a one-line rule edit: install before applying a patch or committing, and on a hook failure install and retry instead of bypassing (the one exception: an umbrella sub-PR coder's detached worktree, and the detached worktrees of the umbrella sub-PR rebase, commit and push with hooks off, `references/branches-and-merges.md`, `use-case-ship` step 6b).
 
 ## Worktree hygiene
 - **Dirty worktrees are a precondition, not a blocker:** before a back-port or merge, check every worktree for uncommitted changes. Never auto-stash (see Git safety). If a dirty tree blocks a back-port or merge, report the exact blocking files and stop.

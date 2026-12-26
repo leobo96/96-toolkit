@@ -5,7 +5,7 @@ argument-hint: "[PR number, or empty = infer from current branch]"
 disable-model-invocation: true
 ---
 
-Load the skill `release:ship`, passing it the argument given to this command: $ARGUMENTS
+Load the skill `release:use-case-ship`, passing it the argument given to this command: $ARGUMENTS
 
 Then run the `use-case-ship` workflow of the `release` plugin, as that skill says. It sits at `../../workflows/use-case-ship.yml` from the skill's base directory.
 

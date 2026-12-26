@@ -4,7 +4,7 @@ description: Use when asked to curate or refresh a repo's LLM wiki from its raw 
 disable-model-invocation: true
 ---
 
-Load the skill `documentation:curate-wiki`, passing it the argument given to this command: $ARGUMENTS
+Load the skill `documentation:use-case-curate-wiki`, passing it the argument given to this command: $ARGUMENTS
 
 Then run the `use-case-curate-wiki` workflow of the `documentation` plugin, as that skill says. It sits at `../../workflows/use-case-curate-wiki.yml` from the skill's base directory.
 

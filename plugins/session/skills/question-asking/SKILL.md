@@ -39,8 +39,6 @@ capabilities:
     timeout: 60
 ---
 
-Asked to do this task itself (not loaded only for its rules): run `../../workflows/use-case-auq.yml` (from this skill's folder) in `depends_on` order. These rules govern its steps and win on a conflict; a step naming this skill, or an alias of it, means these rules, so do not load it again.
-
 # Ask user question (question-asking)
 
 Call the `AskUserQuestion` tool now, as your next action, with no prose before it.

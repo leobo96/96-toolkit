@@ -5,7 +5,7 @@ argument-hint: '[skill name | "all"]'
 disable-model-invocation: true
 ---
 
-Load the skill `dev-ex:enforcement-opportunities-finding`, passing it the argument given to this command: $ARGUMENTS
+Load the skill `dev-ex:use-case-find-enforcement-opportunities`, passing it the argument given to this command: $ARGUMENTS
 
 Then run the `use-case-find-enforcement-opportunities` workflow of the `dev-ex` plugin, as that skill says. It sits at `../../workflows/use-case-find-enforcement-opportunities.yml` from the skill's base directory.
 

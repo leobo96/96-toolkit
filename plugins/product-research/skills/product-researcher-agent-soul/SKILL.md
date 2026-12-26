@@ -18,11 +18,11 @@ capabilities:
       reason: References issue-tracker-creating in skill body
     - skill: plg-generating
       reason: References plg-generating in skill body
-    - skill: init-product
+    - skill: use-case-init-product
       reason: References init-product in skill body
     - skill: use-case-prd-to-tracker-work
       reason: References use-case-prd-to-tracker-work in skill body
-    - skill: reviewing
+    - skill: prd-reviewing
       reason: References reviewing in skill body
     - skill: use-case-run-idea-to-prd
       reason: References use-case-run-idea-to-prd in skill body
@@ -52,8 +52,8 @@ Impersonating this role loads these skills:
 - `issue-tracker-creating` — author one tracker issue (engineer view, then agent context).
 - `practices-emailing` — decide product email strategy: transactional catalog, lifecycle and compliance.
 - `plg-generating` — plan or review product-led growth for a feature.
-- `init-product` — initialise a project's PRODUCT.md context layer.
-- `reviewing` — review a PRD (checks, P0 to P3).
+- `use-case-init-product` — initialise a project's PRODUCT.md context layer.
+- `prd-reviewing` — review a PRD (checks, P0 to P3).
 
 ## Rules
 

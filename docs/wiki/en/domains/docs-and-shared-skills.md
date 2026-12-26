@@ -16,7 +16,7 @@ plugins cannot ship permissions, model or theme. `python3 scripts/setup/install-
 **13 skill(s):**
 
 - [`slide-artifact-creating`](skills/slide-artifact-creating.md)
-- [`curate-wiki`](skills/curate-wiki.md)
+- [`use-case-curate-wiki`](skills/use-case-curate-wiki.md)
 - [`decision-artifact-creating`](skills/decision-artifact-creating.md)
 - [`docs-rules`](skills/docs-rules.md)
 - [`handoff-giving`](skills/handoff-giving.md)

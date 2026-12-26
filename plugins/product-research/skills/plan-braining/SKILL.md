@@ -34,8 +34,6 @@ capabilities:
     timeout: 60
 ---
 
-Asked to do this task itself (not loaded only for its rules): run `../../workflows/use-case-write-plan.yml` (from this skill's folder) in `depends_on` order. These rules govern its steps and win on a conflict; a step naming this skill, or an alias of it, means these rules, so do not load it again.
-
 # Plan
 
 One planning skill for every task size. It decides *what* to build and *how* to ship it, then waits for the user's go-ahead when the size requires it.

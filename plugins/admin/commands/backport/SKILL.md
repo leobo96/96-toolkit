@@ -4,7 +4,7 @@ description: Use when the base branch must be merged back into the integration b
 disable-model-invocation: true
 ---
 
-Load the skill `release:backport`, passing it the argument given to this command: $ARGUMENTS
+Load the skill `release:use-case-backport`, passing it the argument given to this command: $ARGUMENTS
 
 Then run the `use-case-backport` workflow of the `release` plugin, as that skill says. It sits at `../../workflows/use-case-backport.yml` from the skill's base directory.
 

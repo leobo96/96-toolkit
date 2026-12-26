@@ -136,6 +136,6 @@ Run `bash tests/run.sh` — only pre-existing failures allowed (`coder-build` na
 - [`practices-emailing`](skills/practices-emailing/)
 - [`init-product-context`](skills/init-product-context/)
 - [`plg-generating`](skills/plg-generating/)
-- [`reviewing`](skills/reviewing/)
+- [`reviewing`](skills/prd-reviewing/)
 - [`use-case-refresh-site-ui`](skills/use-case-refresh-site-ui/)
 

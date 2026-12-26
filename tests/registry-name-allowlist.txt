@@ -1,8 +1,8 @@
 # path|name pairs the registry-name scan accepts. Each group has one reason.
 # dev-ex places and aliases commands, so its alias and placement skills name the command folder.
 plugins/dev-ex/skills/command-skill-aliasing/SKILL.md|admin
-plugins/dev-ex/skills/command-skill-aliasing/SKILL.md|triage-sentry-prod
-plugins/dev-ex/skills/command-skill-aliasing/SKILL.md|triage-sentry-nonprod
+plugins/dev-ex/skills/command-skill-aliasing/SKILL.md|use-case-triage-sentry-prod
+plugins/dev-ex/skills/command-skill-aliasing/SKILL.md|use-case-triage-sentry-nonprod
 plugins/dev-ex/skills/skills-organization-adding/references/organization-map.md|admin
 plugins/dev-ex/skills/skills-organization-adding/references/apply-placement.md|admin
 # enforcement targets: where a hook or lint rule lives on disk.
@@ -11,11 +11,11 @@ plugins/dev-ex/skills/skills-organization-adding/references/fold-corpus-executio
 # installed-catalog layout: a path the harness fixes.
 plugins/dev-ex/skills/skills-organization-adding/references/add-rule-execution.md|shared
 # own command/script name mentioned by the knowledge-entry skill.
-plugins/dev-ex/skills/skills-organization-adding/SKILL.md|add-rule
-plugins/dev-ex/skills/skills-organization-adding/references/add-rule.md|add-rule
-plugins/dev-ex/skills/skills-organization-adding/references/add-rule-execution.md|add-rule
-plugins/dev-ex/skills/skills-organization-adding/references/apply-pr-comments.md|add-rule
-plugins/dev-ex/skills/skills-organization-adding/scripts/add-rule.py|add-rule
+plugins/dev-ex/skills/skills-organization-adding/SKILL.md|use-case-add-rule
+plugins/dev-ex/skills/skills-organization-adding/references/add-rule.md|use-case-add-rule
+plugins/dev-ex/skills/skills-organization-adding/references/add-rule-execution.md|use-case-add-rule
+plugins/dev-ex/skills/skills-organization-adding/references/apply-pr-comments.md|use-case-add-rule
+plugins/dev-ex/skills/skills-organization-adding/scripts/add-rule.py|use-case-add-rule
 # comms hosts the entry skills; they reference manager-entry
 # composition root now lives in template-agentic-manager-entry; the entry shell skill references it
 # Pre-existing cross-references surfaced 2026-12-16 when the scan was repaired
@@ -47,18 +47,18 @@ plugins/engineering/skills/convention-auditing/references/reviewer-areas.md|eng-
 plugins/engineering/skills/serverless-rules/SKILL.md|main
 plugins/engineering/skills/serverless-rules/references/testing-wiring.md|main
 plugins/guard/hooks/guard-contract.md|preferences-reading
-plugins/platform/skills/releases-releasing/SKILL.md|backport
+plugins/platform/skills/releases-releasing/SKILL.md|use-case-backport
 plugins/platform/skills/releases-releasing/SKILL.md|main
-plugins/platform/skills/releases-releasing/SKILL.md|promote
-plugins/platform/skills/releases-releasing/SKILL.md|ship
-plugins/platform/skills/releases-releasing/references/branches-and-merges.md|backport
-plugins/platform/skills/releases-releasing/references/rebase-and-force-push.md|retarget-branch
-plugins/platform/skills/merge-gating/references/merge-steps.md|backport
-plugins/platform/skills/merge-gating/references/merge-steps.md|promote
-plugins/platform/skills/pr-hygiene-gating/references/stale-pr-triage.md|ship
-plugins/platform/skills/sst-stage-operating/references/fix-secret-issue.md|ship
+plugins/platform/skills/releases-releasing/SKILL.md|use-case-promote
+plugins/platform/skills/releases-releasing/SKILL.md|use-case-ship
+plugins/platform/skills/releases-releasing/references/branches-and-merges.md|use-case-backport
+plugins/platform/skills/releases-releasing/references/rebase-and-force-push.md|use-case-retarget-branch
+plugins/platform/skills/merge-gating/references/merge-steps.md|use-case-backport
+plugins/platform/skills/merge-gating/references/merge-steps.md|use-case-promote
+plugins/platform/skills/pr-hygiene-gating/references/stale-pr-triage.md|use-case-ship
+plugins/platform/skills/sst-stage-operating/references/fix-secret-issue.md|use-case-ship
 plugins/product-research/skills/practices-emailing/SKILL.md|email
-plugins/product-research/skills/reviewing/references/scope-challenge.md|principles-coding
+plugins/product-research/skills/prd-reviewing/references/scope-challenge.md|principles-coding
 plugins/visual/skills/use-case-refresh-site-ui/SKILL.md|model-designing
 plugins/qa/skills/use-case-e2e-score-to-max/SKILL.md|decision-artifact
 plugins/qa/skills/test-architecture-rules/SKILL.md|main
@@ -85,7 +85,7 @@ plugins/visual/skills/model-designing/references/parts-map.md|ui-critiquing
 plugins/visual/skills/model-designing/references/parts-map.md|ui-motion-rules
 plugins/visual/skills/model-designing/references/parts-map.md|prototype-designing
 # the owner preferences-reading name the release command `promote` as the human-only step.
-plugins/session/skills/preferences-reading/references/preferences-reading.md|promote
+plugins/session/skills/preferences-reading/references/preferences-reading.md|use-case-promote
 # triage-inbox hands support-article work to the support-articles use case (cross-slice by design until that skill gets a home of its own).
 plugins/triage/skills/use-case-triage-inbox/SKILL.md|use-case-write-support-articles
 # triage-inbox references the intercom-support adapter and decision-artifact skill by name (pre-existing cross-references; candidates for registry alias dependencies).
@@ -100,8 +100,8 @@ plugins/visual/skills/use-case-refresh-site-ui/SKILL.md|opendesign-artifact
 plugins/qa/skills/test-architecture-rules/SKILL.md|spec-driven-coding
 plugins/qa/skills/test-architecture-rules/references/test-traps.md|spec-driven-coding
 plugins/qa/skills/test-architecture-rules/references/where-tests-run.md|spec-driven-coding
-plugins/release/skills/backport/SKILL.md|releases-releasing
-plugins/release/skills/retarget-branch/SKILL.md|releases-releasing
+plugins/release/skills/use-case-backport/SKILL.md|releases-releasing
+plugins/release/skills/use-case-retarget-branch/SKILL.md|releases-releasing
 plugins/session/skills/decisions-consolidating/SKILL.md|plan-braining
 
 # ui-design skills reference visual plugin skills (pre-existing cross-references)

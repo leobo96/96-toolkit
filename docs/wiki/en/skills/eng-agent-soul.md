@@ -34,7 +34,7 @@ See `SKILL.md` frontmatter `capabilities` block for inputs, outputs, preconditio
 - [`email-rules`](skills/email-rules.md)
 - [`eng-agent-soul`](skills/eng-agent-soul.md)
 - [`eng-reviewer-agent-soul`](skills/eng-reviewer-agent-soul.md)
-- [`extract-components`](skills/extract-components.md)
+- [`use-case-extract-components`](skills/use-case-extract-components.md)
 - [`frontend-api-rules`](skills/frontend-api-rules.md)
 - [`frontend-craft-rules`](skills/frontend-craft-rules.md)
 - [`react-component-rules`](skills/react-component-rules.md)

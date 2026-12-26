@@ -5,7 +5,7 @@ argument-hint: "[--since 7d]"
 disable-model-invocation: true
 ---
 
-Load the skill `triage:triage-inbox`, passing it the argument given to this command: $ARGUMENTS
+Load the skill `triage:use-case-triage-inbox`, passing it the argument given to this command: $ARGUMENTS
 
 Then run the `use-case-triage-inbox` workflow of the `triage` plugin, as that skill says. It sits at `../../workflows/use-case-triage-inbox.yml` from the skill's base directory.
 

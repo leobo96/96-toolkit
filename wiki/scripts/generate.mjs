@@ -348,6 +348,25 @@ const skillTarget = (name) => {
 const shim = { skills: {}, agents: {}, plugins: {}, pages: {} }
 // Skills renamed to fit dev-ex:skills-naming-rules: their old addresses keep working.
 const movedSkills = {
+  'add-rule': 'use-case-add-rule', // renames-skip
+  'curate-wiki': 'use-case-curate-wiki', // renames-skip
+  'extract-components': 'use-case-extract-components', // renames-skip
+  'init-product': 'use-case-init-product', // renames-skip
+  'plan-my-cycle': 'use-case-plan-my-cycle', // renames-skip
+  'backport': 'use-case-backport', // renames-skip
+  'hotfix': 'use-case-hotfix', // renames-skip
+  'promote': 'use-case-promote', // renames-skip
+  'retarget-branch': 'use-case-retarget-branch', // renames-skip
+  'ship': 'use-case-ship', // renames-skip
+  'triage-dependabot': 'use-case-triage-dependabot', // renames-skip
+  'triage-inbox': 'use-case-triage-inbox', // renames-skip
+  'triage-pr-comments': 'use-case-triage-pr-comments', // renames-skip
+  'triage-sentry-nonprod': 'use-case-triage-sentry-nonprod', // renames-skip
+  'triage-sentry-prod': 'use-case-triage-sentry-prod', // renames-skip
+  'create-web-page': 'use-case-create-web-page', // renames-skip
+  'init-design': 'use-case-init-design', // renames-skip
+  'refresh-web-page': 'use-case-refresh-web-page', // renames-skip
+  'reviewing': 'prd-reviewing', // renames-skip
   'docs-governance': 'docs-rules', // renames-skip
   'wiki-guidelines': 'wiki-rules', // renames-skip
   'write-team-messages': 'team-message-writing', // renames-skip
@@ -384,8 +403,10 @@ const movedSkills = {
   'create-slides-artifact': 'slide-artifact-creating', // renames-skip
   'refresh-site-ui': 'use-case-refresh-site-ui', // renames-skip
 }
+const removedSkills = { teaching: 'dev-ex', 'next-optimizing': 'session' } // renames-skip
 const movedFromPlugin = { 'refresh-site-ui': 'product-research' } // renames-skip
 for (const [oldName, newName] of Object.entries(movedSkills)) shim.skills[oldName] = skillTarget(newName)
+for (const [name, plugin] of Object.entries(removedSkills)) shim.skills[name] = `plugins/${plugin}/`
 for (const [kind, oldName, newName] of renames) {
   if (kind === 'skill' || kind === 'command') shim.skills[oldName] = skillTarget(newName)
   else if (kind === 'agent') shim.agents[oldName] = agentNames.has(newName) ? `agents/${newName}/` : 'agents/'
@@ -490,6 +511,18 @@ const vercel = {
       destination: `/${lang}/docs/concepts/visual-designing/`,
       permanent: true,
     }))),
+    // Removed skills land on their plugin.
+    ...Object.entries(removedSkills).flatMap(([name, plugin]) => [
+      { source: `/skills/${name}{/}?`, destination: `/en/docs/plugins/${plugin}/`, permanent: true },
+      ...['en', 'it'].flatMap((lang) =>
+        [`/${lang}/skills/${name}`, `/${lang}/docs/skills/${name}`, `/${lang}/plugins/${plugin}/skills/${name}`,
+          `/${lang}/docs/plugins/${plugin}/skills/${name}`].map((source) => ({
+          source: `${source}{/}?`,
+          destination: `/${lang}/docs/plugins/${plugin}/`,
+          permanent: true,
+        })),
+      ),
+    ]),
     // Addresses from before docs/.
     ...['en', 'it'].flatMap((lang) => [
       { source: `/${lang}/start{/}?`, destination: `/${lang}/docs/`, permanent: true },

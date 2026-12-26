@@ -12,15 +12,15 @@ capabilities:
   preconditions:
     - skill: releases-releasing
       reason: References releases-releasing in skill body
-    - skill: retarget-branch
+    - skill: use-case-retarget-branch
       reason: References retarget-branch in skill body
     - skill: sst-stage-operating
       reason: References sst-stage-operating in skill body
-    - skill: hotfix
+    - skill: use-case-hotfix
       reason: References hotfix in skill body
-    - skill: promote
+    - skill: use-case-promote
       reason: References promote in skill body
-    - skill: ship
+    - skill: use-case-ship
       reason: References ship in skill body
     - skill: migration-schema-persisting
       reason: References migration-schema-persisting in skill body
@@ -28,7 +28,7 @@ capabilities:
       reason: References satellite-app-linking in skill body
     - skill: merge-gating
       reason: References merge-gating in skill body
-    - skill: backport
+    - skill: use-case-backport
       reason: References backport in skill body
     - skill: pr-hygiene-gating
       reason: References pr-hygiene-gating in skill body
@@ -54,13 +54,13 @@ Release manager for prod deployments. Owns pipeline infrastructure and release t
 
 Impersonating this role loads these skills:
 
-- `ship` — Ship a feature PR end to end — open the PR, run local gates, squash-merge, clean up branch and worktree, back-port, open the draft promotion PR, document in the tracker.
-- `merge-gating` — One verdict per PR (AUTO-MERGE, HUMAN-REVIEW, STOP) before any merge; `ship` asks it first.
-- `promote` — Open/update promotion draft PRs between long-lived branches (changelog by tracker issue), verify release deploys.
-- `hotfix` — Straight to the base branch from the repo's `Base branch`, draft PR, then back-port.
+- `use-case-ship` — Ship a feature PR end to end — open the PR, run local gates, squash-merge, clean up branch and worktree, back-port, open the draft promotion PR, document in the tracker.
+- `merge-gating` — One verdict per PR (AUTO-MERGE, HUMAN-REVIEW, STOP) before any merge; `use-case-ship` asks it first.
+- `use-case-promote` — Open/update promotion draft PRs between long-lived branches (changelog by tracker issue), verify release deploys.
+- `use-case-hotfix` — Straight to the base branch from the repo's `Base branch`, draft PR, then back-port.
 - `releases-releasing` — Committing, branching, rebasing, force-pushing, worktrees, destructive git commands.
-- `backport` — Merge the base back into the integration branch after a squash, hotfix or release.
-- `retarget-branch` — Rebase conflicting PRs and move feature branches to another base.
+- `use-case-backport` — Merge the base back into the integration branch after a squash, hotfix or release.
+- `use-case-retarget-branch` — Rebase conflicting PRs and move feature branches to another base.
 - `migration-schema-persisting` — Multi-PR migration with deploy-safe gates when a persisted row's stored shape changes.
 - `sst-stage-operating` — CloudFormation export removal, secret fixes, full stage wipes.
 - `use-case-checks-preflight` — Before a branch or hotfix: overlapping work, stale base, cloud account, ownership.

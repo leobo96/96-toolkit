@@ -5,7 +5,7 @@ argument-hint: <project path>
 disable-model-invocation: true
 ---
 
-Load the skill `product-research:init-product`, passing it the argument given to this command: $ARGUMENTS
+Load the skill `product-research:use-case-init-product`, passing it the argument given to this command: $ARGUMENTS
 
 Then run the `use-case-init-product` workflow of the `product-research` plugin, as that skill says. It sits at `../../workflows/use-case-init-product.yml` from the skill's base directory.
 

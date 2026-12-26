@@ -51,7 +51,7 @@ The only place an alias is bound to a plugin. A plugin's text says "the `<alias>
 | `prototype-gate` | capability | `ui-design` | `prototype-planning` | optional |
 | `product-manager` | capability | `product-research` | `product-researcher` | optional |
 | `product-flow` | knowledge | `product-research` | `issue-tracker-creating` | optional |
-| `product-context` | knowledge | `product-research` | `init-product` | optional |
+| `product-context` | knowledge | `product-research` | `use-case-init-product` | optional |
 | `maintainer` | capability | `management` | `manager-entry` | optional |
 | `promotion` | capability | `platform` | `platform` | optional |
 | `quality-assurance` | capability | `qa` | `qa` | optional |
@@ -105,4 +105,4 @@ Names that stay literal because the harness needs them: an agent's `skills:` pre
 
 Commands, all in `admin`:
 
-- `admin`: `add-rule`, `add-skills`, `auq`, `audit-prompts`, `backport`, `create-tracker-issue`, `create-web-page`, `curate-wiki`, `extract-components`, `find-enforcement-opportunities`, `hotfix`, `init-design`, `init-product`, `write-plan`, `plan-my-cycle`, `product-discovery`, `promote`, `redesign-brief`, `refresh-web-page`, `retarget-branch`, `ship`, `triage-dependabot`, `triage-inbox`, `triage-pr-comments`, `triage-sentry-nonprod`, `triage-sentry-prod`, `whats-next`, `create-slides-artifact`, `decision-artifact`, `handoff`, `refresh-site-ui`.
+- `admin`: `add-rule`, `auq`, `audit-prompts`, `backport`, `create-tracker-issue`, `create-web-page`, `curate-wiki`, `extract-components`, `find-enforcement-opportunities`, `init-design`, `init-product`, `write-plan`, `plan-my-cycle`, `product-discovery`, `promote`, `redesign-brief`, `refresh-web-page`, `retarget-branch`, `ship`, `triage-dependabot`, `triage-inbox`, `triage-pr-comments`, `triage-sentry-nonprod`, `triage-sentry-prod`, `create-slides-artifact`, `decision-artifact`, `handoff`, `refresh-site-ui`.

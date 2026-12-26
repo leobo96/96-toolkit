@@ -21,8 +21,6 @@ capabilities:
     timeout: 60
 ---
 
-Asked to do this task itself (not loaded only for its rules): run `../../workflows/use-case-create-tracker-issue.yml` (from this skill's folder) in `depends_on` order. These rules govern its steps and win on a conflict; a step naming this skill, or an alias of it, means these rules, so do not load it again.
-
 # Create Issue
 
 How to author issues in the repo's tracker. The `Tracker` (its adapter is chosen by the `tracker` dependency), its `Tracker key` (the issue-id prefix) and the `Issue language` come from the repo's vocabulary; when one is unset, ask the user once via ask-user and suggest saving the answer under that key.

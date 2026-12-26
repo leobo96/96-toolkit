@@ -5,7 +5,7 @@ argument-hint: <the rule, in one sentence>
 disable-model-invocation: true
 ---
 
-Load the skill `dev-ex:add-rule`, passing it the argument given to this command: $ARGUMENTS
+Load the skill `dev-ex:use-case-add-rule`, passing it the argument given to this command: $ARGUMENTS
 
 Then run the `use-case-add-rule` workflow of the `dev-ex` plugin, as that skill says. It sits at `../../workflows/use-case-add-rule.yml` from the skill's base directory.
 

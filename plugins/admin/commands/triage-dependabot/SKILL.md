@@ -5,7 +5,7 @@ argument-hint: "[PR numbers, or empty = every open Dependabot PR]"
 disable-model-invocation: true
 ---
 
-Load the skill `triage:triage-dependabot`, passing it the argument given to this command: $ARGUMENTS
+Load the skill `triage:use-case-triage-dependabot`, passing it the argument given to this command: $ARGUMENTS
 
 Then run the `use-case-triage-dependabot` workflow of the `triage` plugin, as that skill says. It sits at `../../workflows/use-case-triage-dependabot.yml` from the skill's base directory.
 

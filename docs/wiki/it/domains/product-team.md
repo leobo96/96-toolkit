@@ -30,7 +30,7 @@ Per-repo overrides: `.claude/prereqs.json` → `{ "<id>": { "path": "...", "igno
 - [`init-product-context`](skills/init-product-context.md)
 - [`plg-generating`](skills/plg-generating.md)
 - [`pm-reviewer-agent-soul`](skills/pm-reviewer-agent-soul.md)
-- [`reviewing`](skills/reviewing.md)
+- [`prd-reviewing`](skills/prd-reviewing.md)
 - [`use-case-refresh-site-ui`](skills/use-case-refresh-site-ui.md)
 - [`use-case-idea-to-prd`](skills/use-case-idea-to-prd.md)
 - [`use-case-plan-my-cycle`](skills/use-case-plan-my-cycle.md)
