@@ -16,13 +16,13 @@ Curates the wiki from raw sources. The wiki is curated from `docs/raw_sources/` 
 2. Organize into wiki pages under `docs/wiki/<lang>/` with sections and plugin navigation.
 3. Each plugin navigation section lists all skills from that plugin, linked to `skills/<name>/`.
 4. Preserve wiki structure: folders, `index.html`, JS assets, both `en/` and `it/` languages.
-5. Judge the result against the industry standards held by the `wiki-guidelines` skill: its review checklist and P0-P3 severities apply to every curated page and to the wiki's structure.
+5. Judge the result against the industry standards held by the `wiki-rules` skill: its review checklist and P0-P3 severities apply to every curated page and to the wiki's structure.
 
 ## Rebuild wiki
 
 Raw sources in `docs/raw_sources/` are the source of content. Wiki pages organize that content — they do not mirror it exactly. Each wiki page takes raw source content and structures it with plugin navigation sections that list every skill in the relevant plugin(s), linked to their skill folders.
 
-0. **Standards first.** Read the `wiki-guidelines` skill and the industry standards it holds. For a rebuild or a new structure, refresh that reference first (explore industry standards, open every source you quote, date it), then prototype (`prototype-gate`), then build. Its build checklist is the acceptance for the result.
+0. **Standards first.** Read the `wiki-rules` skill and the industry standards it holds. For a rebuild or a new structure, refresh that reference first (explore industry standards, open every source you quote, date it), then prototype (`prototype-gate`), then build. Its build checklist is the acceptance for the result.
 
 1. **Read raw sources.** Each wiki page maps to one or more files in `docs/raw_sources/`. Those files are the source of content.
 

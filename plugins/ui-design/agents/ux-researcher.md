@@ -7,7 +7,7 @@ can_spawn: false
 tools: Read, Grep, Glob, Write, Bash, Agent, AskUserQuestion, Skill, TodoWrite, WebFetch, WebSearch, Artifact, ArtifactData, ArtifactComments
 skills:
   - design-repository-port
-  - designing-prototype
+  - prototype-designing
   - ux-rules
 soul_skill: ux-researcher-agent-soul
 disallowedTools: mcp__*

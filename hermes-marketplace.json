@@ -78,7 +78,7 @@
     {
       "name": "product-research",
       "source": "./plugins/product-research",
-      "description": "Product research skills catalogue: idea to PRD, PRD to tracker work, tracker issues, PRODUCT.md context, product email practices, PLG, site UI refresh, PRD review, and the ux-researcher persona.",
+      "description": "Product research skills catalogue: idea to PRD, PRD to tracker work, tracker issues, PRODUCT.md context, product email practices, PLG, PRD review, and the ux-researcher persona.",
       "version": "1.0.0",
       "displayName": "96 Product Research"
     },
@@ -92,7 +92,7 @@
     {
       "name": "session",
       "source": "./plugins/session",
-      "description": "Session habits for working with the person: ask-user decisions, the main working loop, what is next, the progress bar, agent conduct rules and the owner's personal preferences-reading. Includes the asking-questions, main and next-optimizing commands.",
+      "description": "Session habits for working with the person: ask-user decisions, the main working loop, what is next, the progress bar, agent conduct rules and the owner's personal preferences-reading. Includes the question-asking, main and next-optimizing commands.",
       "version": "1.0.0",
       "displayName": "96 Session"
     },

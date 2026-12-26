@@ -27,7 +27,7 @@ design system) stays with the product team.
   table-first body, generated tables) and the existence and compliance gate
   every visual and UI skill runs for its own part.
 
-- `reviewing-critique-visual` — the shared visual critique base
+- `visual-critiquing` — the shared visual critique base
   for every surface: modes (Persuade, Read, Experience, Operate) declared
   before scoring, cold passes, concept veto, detector taxonomy with
   reasoned ignores, seven-dimension critique, floor-gated visual score V.

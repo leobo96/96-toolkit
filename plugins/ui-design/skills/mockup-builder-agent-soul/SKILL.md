@@ -14,20 +14,20 @@ capabilities:
       reason: The principles every board is checked against
     - skill: design-repository
       reason: No design before Mobbin and Refero references
-    - skill: ui-design
+    - skill: ui-design-rules
       reason: References ui-design in skill body
-    - skill: designing-prototype
-      reason: References designing-prototype in skill body
+    - skill: prototype-designing
+      reason: References prototype-designing in skill body
     - skill: ui-copy-rules
       reason: References ui-copy-rules in skill body
     - skill: ux-rules
       reason: References ux-rules in skill body
     - skill: ui-motion-rules
       reason: References ui-motion-rules in skill body
-    - skill: spec-canvas
-      reason: References spec-canvas in skill body
-    - skill: designing-journey-flow
-      reason: References designing-journey-flow in skill body
+    - skill: canvas-spec-writing
+      reason: References canvas-spec-writing in skill body
+    - skill: journey-flow-designing
+      reason: References journey-flow-designing in skill body
   effects:
     - asks_user: false
       writes_outside: false
@@ -51,10 +51,10 @@ Owns mockups: canvas boards of screens and flows, with their states, breakpoints
 Impersonating this role loads these skills from `ui-design`:
 
 - `foundations-rules`
-- `spec-canvas`
+- `canvas-spec-writing`
 - `ui-motion-rules`
-- `designing-prototype`
-- `designing-journey-flow`
+- `prototype-designing`
+- `journey-flow-designing`
 - `ux-rules`
 - `ui-copy-rules`
 

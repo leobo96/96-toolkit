@@ -7,12 +7,12 @@ can_spawn: false
 tools: Read, Grep, Glob, Write, Artifact, ArtifactData, ArtifactComments, ToolSearch
 skills:
   - foundations-rules
-  - reviewing-critique-visual
-  - reviewing-critique-ui
-  - designing-prototype
-  - spec-canvas
+  - visual-critiquing
+  - ui-critiquing
+  - prototype-designing
+  - canvas-spec-writing
   - ux-rules
-  - designing-journey-flow
+  - journey-flow-designing
   - ui-motion-rules
 disallowedTools: mcp__*
 ---

@@ -47,14 +47,14 @@ Deleted or emptied: `orchestrator-review`, `orchestrator-plan` (replaced by `ctp
 | issue-tracker-creating | product-ux-research-create-tracker-issue |
 | design-canvas-spec | agentic-manager-product-design-canvas-spec |
 | ui-motion-rules | agentic-manager-product-design-ui-motion-rules |
-| designing-prototype | agentic-manager-product-design-ui-prototype-design |
-| designing-journey-flow | agentic-manager-product-design-user-journey-flow-design |
+| prototype-designing | agentic-manager-product-design-ui-prototype-design |
+| journey-flow-designing | agentic-manager-product-design-user-journey-flow-design |
 | ux-rules | agentic-manager-product-design-ux-rules |
 | design-critique-review | agentic-manager-product-design-reviewer-critique-review |
 | spec-driven-coding | spec-driven-coding |
-| ddd-cqrs-backend | ddd-cqrs-backend |
-| serverless-backend | serverless-backend |
-| frontend-api-layer | frontend-api-layer |
+| ddd-cqrs-rules | ddd-cqrs-rules |
+| serverless-rules | serverless-rules |
+| frontend-api-rules | frontend-api-rules |
 | react-component-rules | react-component-rules |
 | app-routing-rules | app-routing-rules |
 | typescript-rules | typescript-rules |
@@ -64,13 +64,13 @@ Deleted or emptied: `orchestrator-review`, `orchestrator-plan` (replaced by `ctp
 | extract-components | extract-components |
 | satellite-app-handoff | satellite-app-linking |
 | ci-failure-fixing | ci-failure-fixing |
-| checks-preflight | checks-preflight |
+| use-case-checks-preflight | use-case-checks-preflight |
 | pr-hygiene-gating | pr-hygiene-gating |
 | convention-audit | convention-auditing |
 | frontend-load-speed | load-speed-reviewing |
 | verification-bug-fixing | verification-bug-fixing |
 | test-architecture-rules | test-architecture-rules |
-| auditing-test-suite | auditing-test-suite |
+| test-suite-auditing | test-suite-auditing |
 | ship | ship |
 | promote | promote |
 | releases-releasing | releases-releasing |
@@ -174,7 +174,7 @@ Role: commands. Lives at `plugins/admin-commands/commands/`
 | `backport` | `backport` | Back-port base branch into integration branch (real merge commit, temp worktree). |
 | `curate-wiki` | `curate-wiki` | Curate LLM wiki from raw sources; propose changes for human approval, never auto-write. |
 | `enforcement-opportunities-finding` | `enforcement-opportunities-finding` | Find skill rules a Grit lint rule or hook could enforce; report-only, writes nothing. |
-| `handoff` | `handoff` | Write handoff note for human teammate taking over work; TL;DR, done, risks, open items, verify, gotchas. |
+| `handoff-giving` | `handoff-giving` | Write handoff note for human teammate taking over work; TL;DR, done, risks, open items, verify, gotchas. |
 | `hotfix` | `hotfix` | Hotfix straight to base branch; branch from base, open draft PR, back-port. |
 | `product-eng-scaffold-backend-module` | `product-eng-scaffold-backend-module` | Scaffold new backend module (gen:module) or event-sourced subdomain (gen:es-module). |
 | `pr-hygiene-gating` | `pr-hygiene-gating` | Pre-PR hygiene gate: typecheck, lint, dead-code, git state, reviewer pass, PR body checks; report-only. |
@@ -193,8 +193,8 @@ Role: coder. Lives at `plugins/coder-skills/skills/`
 
 | SKILL.md name | Folder name | What it does |
 |--------------|-------------|--------------|
-| `serverless-backend` | `serverless-backend` | AWS Lambda entry points, SST stacks/env, Hono routes, DynamoDB repos. Backend glue rules. |
-| `ddd-cqrs-backend` | `ddd-cqrs-backend` | DDD/CQRS/FCIS backend: module boundaries, aggregates, repos, DI, command/query handlers, engines. |
+| `serverless-rules` | `serverless-rules` | AWS Lambda entry points, SST stacks/env, Hono routes, DynamoDB repos. Backend glue rules. |
+| `ddd-cqrs-rules` | `ddd-cqrs-rules` | DDD/CQRS/FCIS backend: module boundaries, aggregates, repos, DI, command/query handlers, engines. |
 | `verification-bug-fixing` | `verification-bug-fixing` | Find root cause of bugs/failing tests, prove fix before claiming done. Falls back to systematic debugging. |
 | `migration-schema-persisting` | `migration-schema-persisting` | Change persisted row shape, multi-PR safe deploy with heal/classify/close-out steps. |
 
@@ -202,7 +202,7 @@ Role: coder. Lives at `plugins/coder-skills/skills/`
 
 | SKILL.md name | Folder name | What it does |
 |--------------|-------------|--------------|
-| `frontend-api-layer` | `frontend-api-layer` | TanStack Query hooks, cache keys, optimistic mutations, react-hook-form naming, frontend error reporting. |
+| `frontend-api-rules` | `frontend-api-rules` | TanStack Query hooks, cache keys, optimistic mutations, react-hook-form naming, frontend error reporting. |
 | `satellite-app-linking` | `satellite-app-linking` | Link satellite app to main app: stage addresses, env, sign-in redirect, backend origin, hand-off link. |
 | `react-component-rules` | `react-component-rules` | React 19 + TypeScript + Tailwind: components, pages, containers/presentational, forms, contexts, tokens. |
 | `app-routing-rules` | `app-routing-rules` | Routing: TanStack Router route trees, layout guards, typed navigation, link wrapper, Next.js Pages Router. |
@@ -223,7 +223,7 @@ Role: coder. Lives at `plugins/coder-skills/skills/`
 | `retarget-branch` | `retarget-branch` | Rebase PR with other PRs stacked on it; retarget branch to another base; safe order, recovery. |
 || `shared-superpowers-stand-ins` | `shared-superpowers-stand-ins` | Stand-ins when superpowers skills absent: plan-braining, plans, implement, review, receive review, finish, write skills. |
 | `use-case-write-support-articles` | `use-case-write-support-articles` | Write support-center articles for AI inbox deflection; evidence-based, one use case per article. |
-| `write-team-messages` | `write-team-messages` | Draft team channel messages and email copy; no intro line, thread title format, no closing pleasantry. |
+| `team-message-writing` | `team-message-writing` | Draft team channel messages and email copy; no intro line, thread title format, no closing pleasantry. |
 | `zod-schema-rules` | `zod-schema-rules` | Zod schema conventions: Base/Read pair, optional vs nullable, Required/Clearable/Stated split, command derivation. |
 
 ---
@@ -254,7 +254,7 @@ Role: reviewer. Lives at `plugins/reviewer-skills/skills/`
 | `ci-failure-fixing` | `ci-failure-fixing` | Diagnose and fix red CI in parallel; root-cause every failure, fix only new failures, verify on CI only. |
 | `load-speed-reviewing` | `load-speed-reviewing` | Frontend perceived speed: loading states, prefetching, optimistic updates, server data flow. |
 | `monorepo-health-check` | `monorepo-health-check` | Monorepo health: typechecking, dependency resolution, lockfile conflicts, workspace exports, Biome/Grit cost. |
-| `auditing-test-suite` | `auditing-test-suite` | Audit test suite: strategy, CI speed, flaky tests, import-time slowness, UI/e2e corpus scoring. |
+| `test-suite-auditing` | `test-suite-auditing` | Audit test suite: strategy, CI speed, flaky tests, import-time slowness, UI/e2e corpus scoring. |
 | `test-architecture-rules` | `test-architecture-rules` | Write/review tests: layer rules (static→unit→UI), e2e run policy, result-over-interaction, mocks/seams. |
 | `analytics-tracking-auditing` | `analytics-tracking-auditing` | Product analytics tracking: plan (questions→events), implement (fire through hook), audit (scorecard 0-10). |
 
@@ -311,10 +311,10 @@ Role: maintainer. Lives at `plugins/maintainer-skills/skills/`
 - [`issue-tracker-creating`](skills/issue-tracker-creating.md)
 - [`practices-emailing`](skills/practices-emailing.md)
 - [`init-product-context`](skills/init-product-context.md)
-- [`generating-plg`](skills/generating-plg.md)
+- [`plg-generating`](skills/plg-generating.md)
 - [`pm-reviewer-agent-soul`](skills/pm-reviewer-agent-soul.md)
 - [`reviewing`](skills/reviewing.md)
-- [`refresh-site-ui`](skills/refresh-site-ui.md)
+- [`use-case-refresh-site-ui`](skills/use-case-refresh-site-ui.md)
 - [`use-case-idea-to-prd`](skills/use-case-idea-to-prd.md)
 - [`use-case-plan-my-cycle`](skills/use-case-plan-my-cycle.md)
 - [`use-case-prd-to-tracker-work`](skills/use-case-prd-to-tracker-work.md)

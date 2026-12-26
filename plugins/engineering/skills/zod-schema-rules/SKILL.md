@@ -9,8 +9,8 @@ capabilities:
       type: string
       description: Result of the skill execution
   preconditions:
-    - skill: frontend-api-layer
-      reason: References frontend-api-layer in skill body
+    - skill: frontend-api-rules
+      reason: References frontend-api-rules in skill body
   effects:
     - writes_file: true
       paths:
@@ -75,7 +75,7 @@ export const xBaseSchema = z.object({ ...xRequiredSchema.shape, ...xNullableSche
 
 ## Removing a persisted variant (`references/removal-and-composition.md`)
 - **Gate removal of an enum value or union kind on its producers, not its consumers**: a defensive reader proves nothing. Pure removal strips on read; a rename adding a required field drops legacy rows unless the sanitizer remaps them first.
-- Widening a command schema can silently break forms derived from it (`.shape.data.omit(...)`): grep for derived form schemas when you widen one; see `frontend-api-layer`.
+- Widening a command schema can silently break forms derived from it (`.shape.data.omit(...)`): grep for derived form schemas when you widen one; see `frontend-api-rules`.
 
 ## References — folded prereq rules
 Each file below covers detection, where to place, how to implement.

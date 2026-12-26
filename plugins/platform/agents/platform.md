@@ -11,7 +11,7 @@ skills:
   - releases-releasing
   - migration-schema-persisting
   - sst-stage-operating
-  - checks-preflight
+  - use-case-checks-preflight
   - pr-hygiene-gating
   - satellite-app-linking
 disallowedTools: mcp__*

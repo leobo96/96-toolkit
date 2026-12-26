@@ -6,7 +6,7 @@ Every plugin reaches `shared` (and every other module) only through the registry
 ## Goals
 - New plugin `registry` holds the registry (alias table, modules map) and the repo vocabulary. It depends on nothing.
 - Every other plugin, the router included, has exactly one required `registry` row pointing at `registry`.
-- `router` keeps only the orchestrator: agent, `assign-issue`, `manager-onboard`, its dependencies skill.
+- `router` keeps only the orchestrator: agent, `issue-assigning`, `manager-onboard`, its dependencies skill.
 
 ## Non-goals
 - No rename of the router in this change (a later, separate decision: `ctpo`).

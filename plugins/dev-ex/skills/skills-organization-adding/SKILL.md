@@ -19,6 +19,8 @@ capabilities:
       type: string
       description: Result of the skill execution
   preconditions:
+    - skill: skills-naming-rules
+      reason: Type, name and checklist of every skill and command
   effects:
     - asks_user: true
       writes_outside: false
@@ -40,6 +42,7 @@ is, never by which command invoked this skill.
 
 ## Guard rails (every mode)
 
+- **Names and types** follow `skills-naming-rules` and its checklist.
 - **One home per skill and per piece of knowledge.** Never copy into two
   plugins; a second consumer references the owner by name or registry alias.
 - **Screaming, feature-sliced layout.** Placement follows `references/repo-organization.md`: plugins are named for the capability they deliver and hold the whole slice; technical layers are not folders.
@@ -52,8 +55,8 @@ is, never by which command invoked this skill.
   shown and confirmed before edits to other skills. The single-rule mode is
   the one exception: its dry-run shown and clean is the confirmation.
 - **Third-party knowledge is vendored, never left as-is.** Fold it into an
-  existing skill's `references/` or make a new skill under the
-  `<plugin>-<role>-<topic>` convention; author and license travel with
+  existing skill's `references/` or make a new skill named by
+  `skills-naming-rules`; author and license travel with
   the content in `NOTICE.md`.
 - **A user-invoked source is mined, not copied.** Extract only the knowledge
   a model can use on its own; drop the command, its interview/tooling steps

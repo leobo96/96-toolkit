@@ -25,7 +25,7 @@ inputs:
     description: "QA sign-off"
     required: false
 depends_on:
-  - skill: checks-preflight
+  - skill: use-case-checks-preflight
     reason: "Verifies repository state before shipping"
   - skill: pr-hygiene-gating
     reason: "Pre-PR hygiene gate"
@@ -35,7 +35,7 @@ depends_on:
     reason: "Performs git operations"
 steps:
   - id: preflight
-    skill: checks-preflight
+    skill: use-case-checks-preflight
     inputs:
       action: "check"
     depends_on: []

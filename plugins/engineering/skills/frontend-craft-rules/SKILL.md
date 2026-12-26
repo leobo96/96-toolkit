@@ -15,8 +15,8 @@ capabilities:
       reason: References ui-motion-rules in skill body
     - skill: load-speed-reviewing
       reason: References load-speed-reviewing in skill body
-    - skill: reviewing-critique-ui
-      reason: References reviewing-critique-ui in skill body
+    - skill: ui-critiquing
+      reason: References ui-critiquing in skill body
     - skill: visual-color
       reason: Requires visual-color dependency port
     - skill: visual-typography

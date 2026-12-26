@@ -13,7 +13,7 @@ inputs:
 depends_on:
   - skill: design-repository-port
     reason: "No design before Mobbin and Refero references"
-  - skill: reviewing-critique-ui
+  - skill: ui-critiquing
     reason: "Scores current surface before refresh"
   - skill: react-component-rules
     reason: "Implements React component changes"
@@ -48,7 +48,7 @@ steps:
       - assess-ui
   - id: refresh-design
     description: "Score the surface and write the chosen recommendations as a short design document."
-    skill: reviewing-critique-ui
+    skill: ui-critiquing
     inputs:
       surface_path: "{{ inputs.surface_path }}"
       current_state: "{{ steps.assess-ui.outputs.current_state }}"

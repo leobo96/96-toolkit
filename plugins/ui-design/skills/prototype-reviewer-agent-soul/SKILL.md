@@ -12,22 +12,22 @@ capabilities:
   preconditions:
     - skill: design-repository
       reason: No design before Mobbin and Refero references
-    - skill: spec-canvas
-      reason: References spec-canvas in skill body
-    - skill: designing-prototype
-      reason: References designing-prototype in skill body
+    - skill: canvas-spec-writing
+      reason: References canvas-spec-writing in skill body
+    - skill: prototype-designing
+      reason: References prototype-designing in skill body
     - skill: ux-rules
       reason: References ux-rules in skill body
     - skill: ui-motion-rules
       reason: References ui-motion-rules in skill body
-    - skill: designing-journey-flow
-      reason: References designing-journey-flow in skill body
+    - skill: journey-flow-designing
+      reason: References journey-flow-designing in skill body
     - skill: foundations-rules
       reason: The principles behind the visual dimension scores
-    - skill: reviewing-critique-visual
+    - skill: visual-critiquing
       reason: How V is computed
-    - skill: reviewing-critique-ui
-      reason: References reviewing-critique-ui in skill body
+    - skill: ui-critiquing
+      reason: References ui-critiquing in skill body
   effects:
     - asks_user: false
       writes_outside: false
@@ -50,13 +50,13 @@ Exercises interactive prototype artifacts and owns the whole usability score whe
 
 Impersonating this role loads these skills:
 
-- `reviewing-critique-ui` — Prototype lens. Exercise the prototype, don't inspect it: click the flows, submit the forms with bad input, cancel mid-flow, escape, undo.
-- `foundations-rules`, `reviewing-critique-visual` — The visual dimension scores are computed from broken principles, never chosen.
+- `ui-critiquing` — Prototype lens. Exercise the prototype, don't inspect it: click the flows, submit the forms with bad input, cancel mid-flow, escape, undo.
+- `foundations-rules`, `visual-critiquing` — The visual dimension scores are computed from broken principles, never chosen.
 - `ux-rules` — User-facing forms, entity add/edit/remove flows.
-- `designing-journey-flow` — Interaction flows (states, transitions, edge cases).
+- `journey-flow-designing` — Interaction flows (states, transitions, edge cases).
 - `ui-motion-rules` — Whether to animate, easing and duration.
-- `designing-prototype` — The variant rules the builder followed; check each one.
-- `spec-canvas` — The slot, prop and responsive rules the builder worked from.
+- `prototype-designing` — The variant rules the builder followed; check each one.
+- `canvas-spec-writing` — The slot, prop and responsive rules the builder worked from.
 
 ## Rules
 - **A fresh session is independent by default; spawning an extra subagent is not required for reviews.**

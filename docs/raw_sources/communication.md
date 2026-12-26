@@ -121,7 +121,7 @@ Every worker's own `<plugin>-dependencies` skill states what happens when someth
 **5 skill(s):**
 
 - [`agent-behavior-rules`](skills/agent-behavior-rules/)
-- [`assign-issue`](skills/assign-issue/)
+- [`issue-assigning`](skills/issue-assigning/)
 - [`roots-composing`](skills/roots-composing/)
 - [`role-impersonating`](skills/role-impersonating/)
 - [`routing-doing`](skills/routing-doing/)

@@ -16,12 +16,12 @@ capabilities:
       reason: References ux-rules in skill body
     - skill: ui-motion-rules
       reason: References ui-motion-rules in skill body
-    - skill: designing-journey-flow
-      reason: References designing-journey-flow in skill body
-    - skill: designing-prototype
-      reason: References designing-prototype in skill body
-    - skill: spec-canvas
-      reason: References spec-canvas in skill body
+    - skill: journey-flow-designing
+      reason: References journey-flow-designing in skill body
+    - skill: prototype-designing
+      reason: References prototype-designing in skill body
+    - skill: canvas-spec-writing
+      reason: References canvas-spec-writing in skill body
   effects:
     - asks_user: false
       writes_outside: false
@@ -44,10 +44,10 @@ Builds interactive prototype artifacts — throwaway artifact code, never produc
 
 Impersonating this role loads these skills:
 
-- `designing-prototype` — Build a prototype scripted for heuristic review.
-- `designing-journey-flow` — Interaction flows (states, transitions, edge cases).
+- `prototype-designing` — Build a prototype scripted for heuristic review.
+- `journey-flow-designing` — Interaction flows (states, transitions, edge cases).
 - `ux-rules` — User-facing forms, entity add/edit/remove flows.
-- `spec-canvas` — Slots, props, responsive behavior, variants.
+- `canvas-spec-writing` — Slots, props, responsive behavior, variants.
 - `ui-motion-rules` — Whether to animate, easing and duration.
 
 ## Rules

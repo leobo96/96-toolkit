@@ -10,7 +10,7 @@ skills:
   - components-designing
   - contracts-designing
   - harness-designing
-  - designing-prototype
+  - prototype-designing
   - ux-rules
 soul_skill: component-library-agent-soul
 disallowedTools: mcp__*

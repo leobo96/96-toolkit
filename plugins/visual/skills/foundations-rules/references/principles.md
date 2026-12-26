@@ -1,6 +1,6 @@
 # Design principles
 
-The one list the builder works from and the reviewer scores. The builder checks its work against every principle before handoff and never scores it. The reviewer cites a principle ID in every finding; a remark with no principle, gate or detector ID is a note and costs no points. How a score is computed from broken principles: `visual:reviewing-critique-visual`, scoring and report.
+The one list the builder works from and the reviewer scores. The builder checks its work against every principle before handoff and never scores it. The reviewer cites a principle ID in every finding; a remark with no principle, gate or detector ID is a note and costs no points. How a score is computed from broken principles: `visual:visual-critiquing`, scoring and report.
 
 Each principle: what must be true, and the severity when it is broken. P0 blocks, P1 major, P2 minor, P3 polish. The severity here is the severity of the finding; only a floor failure (contrast, invented facts, content lost, clipped or unreachable, broken image, link or form, focus or reduced motion missing) raises it to P0.
 
