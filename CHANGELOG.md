@@ -2,7 +2,7 @@
 
 ## Unreleased: delivery workflows call the process skills
 
-The bugfix, create-feature, refactor and refresh-ui workflows call bug diagnosis, prototype and plan gates, code review, completion evidence, the UI check and shipping as steps. The entry shell now reads and runs these workflow files, and the pre-PR gate reuses a review of the same diff. The routing-doing references no longer cite an implementation skill and prompt templates that are not in the repo, and `use-case-add-content` passes only outputs its steps declare. The rules stay in their skills, and the change's tier still decides which gates run. New aliases: `plan-gate`, `completion-evidence`, `ui-check`.
+The bugfix, create-feature, refactor and refresh-ui workflows call bug diagnosis, prototype and plan gates, code review, completion evidence, the UI check and shipping as steps. The entry shell now reads and runs these workflow files, and the pre-PR gate reuses a review of the same diff. The routing-doing references no longer cite an implementation skill and prompt templates that are not in the repo, and `use-case-add-content` passes only outputs its steps declare. The rules stay in their skills, and the change's tier still decides which gates run. New aliases: `plan-gate`, `completion-evidence`, `ui-check`. The delivery workflows declare the inputs they use, the `eng` and `eng-reviewer` agents declare their Brief, a role without one takes goal, acceptance, constraints and paths, and the modules map calls a workflow a workflow.
 
 ## Unreleased: one set of design principles, mockup builder and reviewer
 

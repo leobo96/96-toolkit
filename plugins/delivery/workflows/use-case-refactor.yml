@@ -1,6 +1,15 @@
 name: use-case-refactor
 kind: workflow
 description: "Improve existing code without adding capability: restructure, rename internals, clean up."
+inputs:
+  - name: target_path
+    type: string
+    required: true
+    description: "Code to restructure"
+  - name: refactor_goal
+    type: string
+    required: true
+    description: "What the restructure is for"
 depends_on:
   - skill: spec-driven-coding
     reason: "Implements refactor following spec-driven rules"

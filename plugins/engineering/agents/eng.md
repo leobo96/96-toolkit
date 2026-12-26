@@ -17,4 +17,13 @@ Agent persona for `eng`. Full rules, preloaded skills (lane load), and report co
 
 Soul: skills/eng-agent-soul/SKILL.md
 
+## Brief
+
+- **Goal and acceptance:** what to change and what must be true when done.
+- **Files:** the exact files or the one package in scope.
+- **Conventions and diff base:** the conventions skill to load and the ref the diff is read against.
+- **Constraints:** what stays untouched.
+- **Transport:** impersonated, sole coder or parallel; a parallel coder gets its single related test file.
+- **Umbrella sub-PR only:** worktree, umbrella branch, landing and cleanup.
+
 disallowedTools: mcp__*

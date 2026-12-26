@@ -18,3 +18,11 @@ disallowedTools: mcp__*
 Agent persona for `eng-reviewer`. Full rules, preloaded skills (lane load), and report contract live in `skills/eng-reviewer-agent-soul/SKILL.md`.
 
 Soul: skills/eng-reviewer-agent-soul/SKILL.md
+
+## Brief
+
+- **Repo:** its absolute path.
+- **Diff:** the base ref or the changed files.
+- **Conventions:** the opener that names what to load.
+- **Plan or spec:** its path, when one exists; spec compliance is checked first.
+- **UI diffs:** the review inputs from the repo's vocabulary, generic text first.

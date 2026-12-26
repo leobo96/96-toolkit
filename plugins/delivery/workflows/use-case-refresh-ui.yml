@@ -1,6 +1,15 @@
 name: use-case-refresh-ui
 kind: workflow
 description: "UI refresh, redesign pass or visual polish of a surface."
+inputs:
+  - name: surface_path
+    type: string
+    required: true
+    description: "Surface to refresh"
+  - name: refresh_goal
+    type: string
+    required: true
+    description: "What should improve"
 depends_on:
   - skill: design-repository-port
     reason: "No design before Mobbin and Refero references"

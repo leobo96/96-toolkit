@@ -1,6 +1,15 @@
 name: use-case-add-content
 kind: workflow
 description: "Add a new page, post, or note to the personal site. Routes markdown-only content to librarian; design/coding work to product."
+inputs:
+  - name: brief
+    type: string
+    required: true
+    description: "What the new page, post or note says"
+  - name: content_type
+    type: string
+    required: false
+    description: "Content type; markdown when not given"
 depends_on:
   - skill: vocabulary-port
     reason: "Reads repo vocabulary for base branch and content paths"

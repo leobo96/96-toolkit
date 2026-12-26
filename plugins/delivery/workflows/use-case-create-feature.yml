@@ -1,6 +1,15 @@
 name: use-case-create-feature
 kind: workflow
 description: "Create a new feature end-to-end: spec, design, implement, review, ship."
+inputs:
+  - name: feature_description
+    type: string
+    required: true
+    description: "The new capability"
+  - name: acceptance_criteria
+    type: string
+    required: false
+    description: "What must be true when done"
 depends_on:
   - skill: tracker-port
     reason: "Creates tracker issues for feature work"
