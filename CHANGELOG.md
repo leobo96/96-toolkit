@@ -1,5 +1,12 @@
 # Changelog
 
+## Unreleased: one set of design principles, mockup builder and reviewer
+
+- `ui-design-builder` and `ui-design-reviewer` are now `mockup-builder` and `mockup-reviewer`, limited to canvas boards and static screens. <!-- renames-skip -->
+- The scored principles live in `foundations-rules`, with an ID and a severity each. Builders check against them; reviewers cite them.
+- A dimension score is computed from the broken principles (one or two P3 never lower it), and only `reviewing-critique-visual` holds the weights.
+- `visual-design-reviewer` scores `DESIGN.md` and now preloads the review method it was supposed to use.
+
 ## Unreleased: product discovery command
 
 New command `/admin:product-discovery`: runs `use-case-product-discovery` from the `/` menu.
@@ -33,7 +40,7 @@ Two new commands, `/admin:create-web-page` and `/admin:refresh-web-page`, each w
 
 ## Unreleased: design and implementation craft gaps
 
-- Design phase (`ui-design`): variant rules in `designing-prototype`, real rules in `ui-motion-rules`, flow states in `ux-rules`. `prototype-reviewer` and `ui-design-reviewer` now load the same design rules as their builders.
+- Design phase (`ui-design`): variant rules in `designing-prototype`, real rules in `ui-motion-rules`, flow states in `ux-rules`. `prototype-reviewer` and `ui-design-reviewer` now load the same design rules as their builders. <!-- renames-skip -->
 - Implementation phase (`engineering`): `frontend-craft-rules` gains `references/finishing.md`, motion building rules, focus after delete and live regions. `eng` and `eng-reviewer` both load it.
 
 ## Unreleased: one admin plugin for every command

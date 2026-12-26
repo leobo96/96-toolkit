@@ -12,7 +12,7 @@ restated here as judgement criteria.
   interactive elements; motion with no reduced-motion path.
 - Invented facts: statistics, quotes, customers, logos or testimonials
   with no source in the proof ledger; placeholders presented as real.
-- Broken phone layout, content overflowing the viewport or the slide
+- Broken phone layout (content lost, clipped or unreachable), content overflowing the viewport or the slide
   canvas, broken images or links, a form that does not submit, content
   still hidden after reveals run.
 - Slide text below the distance legibility floor.
@@ -28,7 +28,7 @@ headline, identical card grids, icon tile above every heading, gradient
 text, signup form ending every page, empty frames where a photograph
 should be, a hero that misses its screen, a closing slide that is only
 "Thank you", topic-label slide titles. Each unwaived cluster is a
-finding (P1 when it carries the surface, P2 when local). A waiver is
+finding under the principle it breaks, at that severity. A waiver is
 verified, not assumed: the decision log must name the gate and the
 reason, and the reason must be about this subject, not about effort.
 Silence means it goes. In Operate mode conventional layout, standard
@@ -38,10 +38,8 @@ feature, and only identity drift or template decoration counts.
 ## Finish — craft detail, never blocks alone
 
 Spacing rhythm, alignment drift, image crop and treatment, radius
-consistency, hover and selection states, divider treatment. P2 when
-isolated and cheap to fix in the same pass, P3 when noted only. A pile
-of Finish findings in one dimension is a dimension problem, not ten
-polish notes: merge and grade the dimension.
+consistency, hover and selection states, divider treatment. Each takes
+the severity of the principle it breaks (CO-5, AF-3, BR-3).
 
 ## Facts-only lint (red / yellow / collision)
 
@@ -58,14 +56,14 @@ grade.
   directions that are palette swaps, a page or deck with the same
   ground, palette, type voice and skeleton as the previous one in the
   look ledger. Individually fine and collectively identical is a system
-  failure, graded P1 against brand consistency.
+  failure, filed under BR-2.
 
 ## Concept veto
 
 The first of the judgements, before execution is scored: does the
 concept deserve to exist in this form? Veto when the audience is wrong
 or unnamed, when the mirror test passes unchanged under a competitor's
-name, when the proof is invented or absent where the claim needs it, or
+name and one of the other causes here also holds, when the proof is invented or absent where the claim needs it, or
 when the anatomy serves no step of the visitor's argument. A veto is
 not a low score: it stops refinement and sends the work back to concept
 and material, with the reason stated in one paragraph the owner can

@@ -23,11 +23,12 @@ The only place an alias is bound to a plugin. A plugin's text says "the `<alias>
 | `copy-build` | capability | `copywriting` | `copywriter-builder` | optional |
 | `copy-review` | capability | `copywriting` | `copywriter-reviewer` | optional |
 | `data-migration` | capability | `platform` | `platform` | optional |
-| `designer` | capability | `ui-design` | `ui-design-builder` | optional |
+| `designer` | capability | `ui-design` | `mockup-builder` | optional |
 | `design-context` | knowledge | `visual` | `designing-visual` | optional |
 | `design-model` | knowledge | `visual` | `model-designing` | optional |
 | `design-critique` | knowledge | `ui-design` | `reviewing-critique-ui` | optional |
-| `design-reviewer` | capability | `ui-design` | `ui-design-reviewer` | optional |
+| `design-reviewer` | capability | `ui-design` | `mockup-reviewer` | optional |
+| `prototype-review` | capability | `ui-design` | `prototype-reviewer` | optional |
 | `design-repository` | knowledge | `integrations` | `design-repository-port` | required |
 | `refero-design-repo` | capability | `integrations` | `refero-design-repo` | optional |
 | `mobbin-design-repo` | capability | `integrations` | `mobbin-design-repo` | optional |
