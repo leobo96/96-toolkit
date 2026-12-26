@@ -18,6 +18,8 @@ capabilities:
       reason: No design before Mobbin and Refero references
     - skill: designing-visual
       reason: References designing-visual in skill body
+    - skill: foundations-rules
+      reason: The principles the design is checked against
   effects:
     - asks_user: false
       writes_outside: false
@@ -41,6 +43,7 @@ Produces visual designs — surfaces, color, typography, layout and hierarchy �
 Impersonating this role loads these skills:
 
 - `designing-visual` — Surfaces, color, typography, layout and hierarchy as a consumable designing-visual document. Outputs a document, never source code. The coder builds from it.
+- `foundations-rules` — The scored principles. Check the work against every one before handoff; never score it.
 
 ## Rules
 

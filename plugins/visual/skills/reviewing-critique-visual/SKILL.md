@@ -101,7 +101,7 @@ set; say so instead of printing a delta across modes.
 
 ## 3. Cold passes before detailed judgement
 
-- **DESIGN.md pass.** Run the `model-designing` gate; P0 stops the review, P1/P2 join the report.
+- **DESIGN.md pass.** Run the `model-designing` gate; P0 stops the review. In a review of screens its other findings are notes outside V (`DESIGN.md` is scored on its own). A reviewer without a shell takes the gate output, contrast and target measurements from the brief; what it was not given and cannot read is not verified.
 - **Hero / cover / first task screen first, cold.** Judge the first
   screen (or cover plus first content slide) alone, at phone and desktop
   width for web: does it name the subject, the audience and the job, and
@@ -123,10 +123,8 @@ set; say so instead of printing a delta across modes.
   belongs to the Operate lens; this base reports the visual evidence for
   it and caps on floor failures only.
 
-Before detailed judgement, run the subtract pass: walk every icon, line,
-badge, caption, container and word asking what breaks if it goes; delete
-what breaks nothing, then look for the one choice only this subject would
-make — a surface with no tells and no point of view is still generic.
+Then run the subtract pass (DE-2) and look for the one choice only this
+subject would make — a surface with no tells and no point of view is still generic.
 
 ## 4. Facts-only lint, then gates
 
@@ -145,29 +143,26 @@ without a waiver entry as folklore. Finish detail never blocks alone.
 
 ## 5. Detector taxonomy
 
-Name the tells with stable rule ids so findings are searchable, waivable
-and comparable across reviews: `references/detector-rules.md`. A rule hit
-is evidence to look, not a verdict: the brief and the brand can make a
-hit deliberate. Ignores are explicit, scoped and reasoned, and a stale
-ignore — one whose hit no longer exists — is itself reported.
+Name tells with the stable rule ids of `references/detector-rules.md`. A
+hit is evidence to look, not a verdict. Ignores are explicit, scoped and
+reasoned; report a stale one.
 
 ## 6. Seven-dimension critique
 
-Score the surface on hierarchy, brand consistency, composition,
-typography, colour, affordance and information density, each as
-observation → problem → fix. Criteria per dimension, including the slide
-form of each: `references/critique-dimensions.md`. For decks the same
-dimensions read at distance and in sequence: legibility floor, one idea
-per slide, action titles that tell the story in order, pacing relief
-after dense runs, speaker notes carrying what the slide must not.
+Judge every principle of the set that fits the target, from
+`visual:foundations-rules`: the screen set
+for anything drawn or rendered (hierarchy, brand consistency,
+composition, typography, colour, affordance, information density), the
+system set for a `DESIGN.md`. Write each broken one as observation →
+problem → fix under its ID. The severity comes from the principle.
 
 ## 7. Severity, score, verdict
 
 Severity, one scale: **P0** blocks shipping (floor failure, concept veto,
 invented proof); **P1** major (cold pass fails, mirror test fails, a
 dimension collapsing); **P2** minor friction with a workaround; **P3**
-polish, noted, never graded. Every finding carries ID, severity,
-dimension or rule id, where (section or slide, element), evidence,
+polish (three distinct ones in a dimension become one P2). Every finding carries ID, severity,
+principle or rule id, where (section or slide, element), evidence,
 what is wrong, why it hurts this audience, the concrete fix, and
 confidence. Merge duplicates across passes into one finding.
 
@@ -177,17 +172,13 @@ to reach a band.
 
 ## 8. Report, blockers, handoff
 
-Report in this order: mode per section and what was not rendered or not
-verified; verdict and score with the dimension table; floor pass/fail;
-concept veto or its absence; findings P0 first, five to ten well-evidenced
-over twenty vague; detector hits waived and unwaived, with stale ignores;
-quick wins; decided-not-graded and verified waivers; regression against
-the previous baseline when one exists for the same target and mode.
+Report in the shape of `references/scoring-and-report.md`.
 
 Qualitative blockers — audience, which proof may be claimed, concept
 direction, accepting a waiver — are the owner's decisions, not the
 reviewer's. After the report and before the fix handoff, put them to the
-user with the ask-user capability, one question per blocker, each option
+user with the ask-user capability (a dispatched reviewer returns them to
+the lead instead), one question per blocker, each option
 carrying its consequence and score impact, always including the honest
 keep-or-defer option. Mechanical fixes are never asked about. An accepted
 answer becomes a recorded decision the next review judges by, not against.

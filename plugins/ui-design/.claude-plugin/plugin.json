@@ -19,7 +19,7 @@
   "agents": [
     "./agents/prototype-builder.md",
     "./agents/prototype-reviewer.md",
-    "./agents/ui-design-builder.md",
-    "./agents/ui-design-reviewer.md"
+    "./agents/mockup-builder.md",
+    "./agents/mockup-reviewer.md"
   ]
 }

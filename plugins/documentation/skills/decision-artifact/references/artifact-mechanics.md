@@ -12,7 +12,7 @@ Collection `answers`, document id = the card id. The general note is the documen
 { "choice": "fix", "note": "free text", "at": "2026-12-15T17:00:00.000Z" }
 ```
 
-`choice` is the option's `value` in the page's decision list; keep the values stable across edits.
+`choice` is the option's `value` in the page's decision list; keep the values stable across edits. `altro` is reserved for the «Altro» radio the template adds to every card: its `note` is never empty and holds what the person wants.
 
 ## Page code (the parts that matter)
 - Resolve the database with the port's `openDb()` (hosted `claude.use("db")`, else the local shim, else `null`); render the cards and the copy button even when it is `null`.

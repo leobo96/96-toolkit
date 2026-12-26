@@ -44,6 +44,7 @@ Judgment for how a surface looks, as paired right and wrong decisions. This skil
 ## Which reference
 | Symptom or task | Load |
 |---|---|
+| Before handing off a design, or reviewing one: the scored principles with their IDs | `references/principles.md` |
 | Looks off, needs an audit; hierarchy, spacing, layout, information architecture, interaction states, UI copy, common mistakes checklist | `references/foundations.md` |
 | Choosing or drawing icons, empty-state or error illustrations | `references/icons-and-illustrations.md` |
 | Defining or auditing a spacing scale, spacing token names, semantic aliases, spacing vs sizing tokens | `references/spacing-tokens.md` |

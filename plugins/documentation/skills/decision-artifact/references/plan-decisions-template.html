@@ -42,6 +42,8 @@ tr:last-child td{border-bottom:0}
 td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
 details{margin-top:8px}summary{cursor:pointer;font-weight:500;color:var(--ink);padding:8px 0}
 .filters{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:16px}
+.who{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.who button{padding:5px 12px}
 select,textarea{font:inherit;color:var(--ink);background:var(--paper);border:1px solid var(--field);border-radius:8px;padding:8px 10px;max-width:100%}
 textarea{width:100%;min-height:56px;resize:vertical}
 button{font:500 14px/20px Inter,system-ui,sans-serif;border-radius:8px;padding:7px 14px;cursor:pointer;border:1px solid var(--field);background:var(--paper);color:var(--ink)}
@@ -114,7 +116,7 @@ dialog img{display:block;max-width:100%;margin-top:8px}
     <div class="filters">
       <button type="button" id="sub-open" aria-pressed="true">Da decidere (<span id="n-open">0</span>)</button>
       <button type="button" id="sub-done" aria-pressed="false">Decise (<span id="n-done">0</span>)</button>
-      <select id="who" aria-label="Filtra per chi decide"></select>
+      <div class="who" id="who" role="group" aria-label="Filtra per chi decide"></div>
       <button type="button" id="copy">Copia risposte</button>
     </div>
     <textarea id="copyout" hidden readonly rows="8" aria-label="Risposte da copiare"></textarea>
@@ -159,6 +161,9 @@ const ownerOf = c => assigned[c.id] ? assigned[c.id].owner : c.owner || '';
 const people = [...new Set([...(D.owners || ['Leo','Jimmy','Dario']), ...cards.map(c=>c.owner).filter(Boolean)])];
 const NOBODY = 'Da assegnare';
 let sections = {};
+const whoSel = new Set();  /* the filter adds up; empty is anyone */
+/* «Jimmy e Dario» on a card means both: it has no button of its own and shows under each. */
+const deciders = name => (name || NOBODY).split(/\s+e\s+/);
 let sub = 'open', ready = false, db = null, nodes = {}, tab = 'piano', lane = '';  /* '' is the all-lanes view */
 const lanes = {};
 const decided = id => !!(answers[id] && answers[id].choice && answers[id].reopened !== true);
@@ -279,13 +284,17 @@ function buildCards(){
   for (const [index,c] of cards.entries()){
     const pill = el('span',{class:'tag warn',text:'Da decidere'});
     const radios = c.options.map((o,i)=>el('input',{type:'radio',name:c.id,value:'abcd'[i],checked:i===c.rec?'':null}));
-    const note = el('textarea',{'aria-label':'Nota per '+c.id,placeholder:'Nota (facoltativa)'});
+    /* Every card ends with «Altro»: never in the data, never recommended, saved as 'altro' with a note. */
+    const other = el('input',{type:'radio',name:c.id,value:'altro'});
+    radios.push(other);
+    const note = el('textarea',{'aria-label':'Nota per '+c.id,placeholder:'Nota (facoltativa, obbligatoria con «Altro»)'});
     const save = el('button',{type:'button',class:'primary',text:'Salva decisione'});
     const reopen = el('button',{type:'button',text:'Riapri'}); reopen.hidden = true;
     const who = el('select',{id:'owner-'+c.id,'aria-label':'Chi decide '+c.id}, el('option',{value:'',text:NOBODY}), people.map(w=>el('option',{value:w,text:w})));
     const saved = el('span',{class:'cap'}), err = el('span',{class:'err',role:'alert'});
     const form = el('fieldset',{}, el('legend',{class:'cap',text:'Scegli'}),
-      el('div',{class:c.options.some(o=>o.image)?'renders':null}, c.options.map((o,i)=>el('label',{class:'opt'}, o.image?render(o):null, radios[i], el('span',{}, el('b',{text:o.label}), ' ', i===c.rec?el('span',{class:'tag',text:'consigliata'}):null, el('br'), el('span',{class:'cap',text:o.why}), o.ref?el('a',{class:'ref',href:o.ref,target:'_blank',rel:'noopener',text:'Riferimento'}):null)))));
+      el('div',{class:c.options.some(o=>o.image)?'renders':null}, c.options.map((o,i)=>el('label',{class:'opt'}, o.image?render(o):null, radios[i], el('span',{}, el('b',{text:o.label}), ' ', i===c.rec?el('span',{class:'tag',text:'consigliata'}):null, el('br'), el('span',{class:'cap',text:o.why}), o.ref?el('a',{class:'ref',href:o.ref,target:'_blank',rel:'noopener',text:'Riferimento'}):null)))),
+      el('label',{class:'opt'}, other, el('span',{}, el('b',{text:'Altro'}), el('br'), el('span',{class:'cap',text:'Scrivi nella nota che cosa vuoi.'}))));
     const art = el('article',{class:'card dec',id:'dec-'+c.id},
       el('header',{}, el('span',{class:'mono',text:c.id}), pill, c.area?el('span',{class:'cap',text:c.area}):null, el('label',{class:'owner'}, 'Decide', who)),
       el('h3',{text:c.title}), el('p',{text:c.context}),
@@ -319,6 +328,7 @@ async function write(n, doc){
   n.err.textContent = '';
   if (!db || !ready){ n.err.textContent = 'Database non disponibile: non salvata. Usa «Copia risposte».'; return; }
   if (!doc.choice){ n.err.textContent = 'Scegli un’opzione.'; return; }
+  if (doc.choice === 'altro' && !doc.reopened && !(doc.note||'').trim()){ n.err.textContent = 'Con «Altro» scrivi nella nota che cosa vuoi.'; n.note.focus(); return; }
   n.saved.textContent = 'salvo…';
   try { await db.doc('answers/'+n.c.id).set(doc); answers[n.c.id] = doc; n.dirty = false; update(); renderPlan(); }
   catch(e){ n.saved.textContent = ''; n.err.textContent = 'Non salvata: riprova.'; }
@@ -340,7 +350,7 @@ function update(){
       n.note.value = a.note || '';
       for (const r of n.radios) r.checked = r.value === a.choice;
     }
-    const vis = here && (sub === 'done') === isDone && (!$('who').value || (owner || NOBODY) === $('who').value);
+    const vis = here && (sub === 'done') === isDone && (!whoSel.size || deciders(owner).some(w=>whoSel.has(w)));
     n.art.hidden = !vis; if (vis) shown++;
   }
   $('n-open').textContent = open; $('n-done').textContent = done; $('badge').textContent = open;
@@ -354,13 +364,13 @@ function update(){
   updateLanes();
 }
 function setSub(v){ sub = v; $('sub-open').setAttribute('aria-pressed',v==='open'); $('sub-done').setAttribute('aria-pressed',v==='done'); update(); }
-function renderAll(){ $('who').textContent = ''; $('who').append(el('option',{value:'',text:'Chiunque decida'}), ...[...people, NOBODY].map(w=>el('option',{value:w,text:w}))); buildCards(); update(); renderPlan(); renderSpecs(); }
+function setWho(v){ if (!v) whoSel.clear(); else if (!whoSel.delete(v)) whoSel.add(v); for (const b of $('who').children) b.setAttribute('aria-pressed', b.dataset.who ? whoSel.has(b.dataset.who) : !whoSel.size); update(); }
+function renderAll(){ $('who').textContent = ''; $('who').append(...['', ...new Set(people.flatMap(deciders)), NOBODY].map(w=>{ const b = el('button',{type:'button','data-who':w,'aria-pressed':String(w ? whoSel.has(w) : !whoSel.size),text:w||'Chiunque decida'}); b.addEventListener('click',()=>setWho(w)); return b; })); buildCards(); update(); renderPlan(); renderSpecs(); }
 
 $('sub-open').addEventListener('click',()=>setSub('open'));
 $('sub-done').addEventListener('click',()=>setSub('done'));
-$('who').addEventListener('change',update);
 $('copy').addEventListener('click', async ()=>{
-  const lines = cards.filter(c=>decided(c.id)).map(c=>{ const a=answers[c.id]; return c.id+' ['+(c.issues||[]).join(', ')+'] '+a.choice+') '+(c.options['abcd'.indexOf(a.choice)]||{}).label+(a.note?' — nota: '+a.note:'')+(ownerOf(c)?' (decide: '+ownerOf(c)+')':''); });
+  const lines = cards.filter(c=>decided(c.id)).map(c=>{ const a=answers[c.id]; return c.id+' ['+(c.issues||[]).join(', ')+'] '+a.choice+') '+(a.choice === 'altro' ? 'Altro' : (c.options['abcd'.indexOf(a.choice)]||{}).label)+(a.note?' — nota: '+a.note:'')+(ownerOf(c)?' (decide: '+ownerOf(c)+')':''); });
   if ($('general').value.trim()) lines.push('Nota generale: '+$('general').value.trim());
   const text = lines.join('\n') || 'Nessuna risposta salvata.';
   try { await navigator.clipboard.writeText(text); $('dbstatus').textContent = 'Risposte copiate.'; }
@@ -393,7 +403,7 @@ function route(){
   }
   tab = card ? 'decisioni' : ['piano','specifiche','decisioni','note','versioni'].includes(h) ? h : 'piano';
   for (const a of document.querySelectorAll('.bar a')){ const on = a.dataset.tab === tab; a.setAttribute('aria-selected',on); $('tab-'+a.dataset.tab).hidden = !on; }
-  if (card){ $('who').value = ''; setSub(decided(card.c.id) ? 'done' : 'open'); card.art.scrollIntoView(); }
+  if (card){ setWho(''); setSub(decided(card.c.id) ? 'done' : 'open'); card.art.scrollIntoView(); }
 }
 try { const s = localStorage.getItem('group'); if (groups.some(g=>g.id===s)) lane = s; } catch(e){}
 addEventListener('hashchange',route); renderAll(); route();

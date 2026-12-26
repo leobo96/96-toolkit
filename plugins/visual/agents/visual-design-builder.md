@@ -7,7 +7,9 @@ can_spawn: false
 tools: Read, Grep, Glob, Write, Artifact, ArtifactData, ArtifactComments, ToolSearch, Skill
 skills:
   - designing-visual
+  - foundations-rules
   - browser-port
+disallowedTools: mcp__*
 ---
 
 ## Scope
@@ -15,5 +17,3 @@ skills:
 Agent persona for `visual-design-builder`. Full rules, preloaded skills (lane load), and report contract live in `skills/visual-design-builder-agent-soul/SKILL.md`.
 
 Soul: skills/visual-design-builder-agent-soul/SKILL.md
-
-disallowedTools: mcp__*

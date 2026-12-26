@@ -65,32 +65,13 @@ Follow the `model-designing` model: write `DESIGN.md` in it and nowhere else.
 - **Before designing:** run its gate. A missing or placeholder file (P0) is built in the model first; an off-model file (P1/P2) is fixed or recorded before new work.
 - **After designing:** run it again. Zero P0/P1 findings is a precondition for handing `DESIGN.md` to review.
 
-## Scoring system
+## Self-check before handoff
 
-Visual-design reviews of this skill's output produce one visual number, 0–100, built from six dimensions. Each dimension scores 0–4: 4 genuinely excellent, nothing to add; 3 good, minor gaps; 2 partial, real gaps; 1 mostly failing; 0 absent.
-
-| Dimension | Weight | What it covers |
-|---|---|---|
-| Surfaces | 18% | named surface types, elevation, background, border treatment |
-| Color | 22% | palette, roles (primary, surface, inverse, feedback), contrast ratios, dark-mode mapping |
-| Typography | 18% | type scale, font family, line height, wrapping, heading hierarchy |
-| Layout | 18% | grid, spacing scale, breakpoints, responsive behaviour |
-| Hierarchy | 9% | visual weight, reading order, emphasis per surface |
-| Edge cases | 5% | empty, error, loading, disabled states, overflow behavior |
-| Icons | 10% | icon tokens, defaults per component/state, sizing, spacing, alt text, dark-mode/print overrides, monochrome vs multi-color rule |
-
-Score = Σ weight × (dimension / 4 × 100), rounded. A dimension with nothing to judge scores 4, not n/a; a dimension that should exist and does not is a finding, not an exemption.
-
-Finding caps: a P0 or P1 finding caps its dimension at 2; a P2 caps at 3; P3 never caps.
-
-Caps and verdict:
-- Any P0: score capped at 59, verdict **Blocked**.
-- Approve with changes: no P0, but any P1, or score under 85.
-- Ship it: no P0 or P1 and score at least 85.
-
-Bands: 90–100 excellent, 75–89 good, 60–74 needs work, 0–59 poor or blocked. Never round up into a band.
-
-Independence: the reviewer never scores its own design or this session's design. The review runs in a spawned or fresh session, never the one that produced the document.
+Read `visual:foundations-rules` and check the
+work against every principle of the set that fits it: fix what is broken,
+or record it as a decision with its reason. Never score your own work;
+the score belongs to an independent reviewer in a fresh session, computed
+by `visual:reviewing-critique-visual`.
 
 ## References
 

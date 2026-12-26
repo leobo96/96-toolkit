@@ -252,9 +252,9 @@
       "type": "capability",
       "plugin": "ui-design",
       "module_kind": "role",
-      "target": "ui-design-builder",
+      "target": "mockup-builder",
       "target_kind": "agent",
-      "target_path": "plugins/ui-design/agents/ui-design-builder.md",
+      "target_path": "plugins/ui-design/agents/mockup-builder.md",
       "need": "optional"
     },
     {
@@ -292,9 +292,19 @@
       "type": "capability",
       "plugin": "ui-design",
       "module_kind": "role",
-      "target": "ui-design-reviewer",
+      "target": "mockup-reviewer",
       "target_kind": "agent",
-      "target_path": "plugins/ui-design/agents/ui-design-reviewer.md",
+      "target_path": "plugins/ui-design/agents/mockup-reviewer.md",
+      "need": "optional"
+    },
+    {
+      "alias": "prototype-review",
+      "type": "capability",
+      "plugin": "ui-design",
+      "module_kind": "role",
+      "target": "prototype-reviewer",
+      "target_kind": "agent",
+      "target_path": "plugins/ui-design/agents/prototype-reviewer.md",
       "need": "optional"
     },
     {
@@ -1969,6 +1979,13 @@
       "path": "plugins/qa/skills/test-architecture-rules/SKILL.md"
     },
     {
+      "name": "ui-done",
+      "description": "Use when a user-visible change is about to be called done or go into a PR - pages, drawers, components, emails and transactional texts.",
+      "plugin": "qa",
+      "kind": "skill",
+      "path": "plugins/qa/skills/ui-done/SKILL.md"
+    },
+    {
       "name": "verification-bug-fixing",
       "description": "Use when asked to fix or investigate a bug or failing test, to prove something exists, is still used or is gone (a repo-wide search, logs, data), or before claiming work is done, fixed or passing (typecheck, lint, tests, UI checks).",
       "plugin": "qa",
@@ -2200,6 +2217,20 @@
       "path": "plugins/ui-design/skills/harness-designing/SKILL.md"
     },
     {
+      "name": "mockup-builder-agent-soul",
+      "description": "Use when drawing a mockup, canvas boards of screens and flows with their states, motion notes and copy.",
+      "plugin": "ui-design",
+      "kind": "skill",
+      "path": "plugins/ui-design/skills/mockup-builder-agent-soul/SKILL.md"
+    },
+    {
+      "name": "mockup-reviewer-agent-soul",
+      "description": "Use when reviewing a mockup (canvas boards or static screens) with adversarial critique and scoring.",
+      "plugin": "ui-design",
+      "kind": "skill",
+      "path": "plugins/ui-design/skills/mockup-reviewer-agent-soul/SKILL.md"
+    },
+    {
       "name": "planning-prototype",
       "description": "Use when a task changes what a person sees or how information is organised (UI, redesign, site or wiki structure) at tier L: a reviewed prototype artifact and the person's pick come before the implementation plan.",
       "plugin": "ui-design",
@@ -2275,20 +2306,6 @@
       "plugin": "ui-design",
       "kind": "skill",
       "path": "plugins/ui-design/skills/ui-design/SKILL.md"
-    },
-    {
-      "name": "ui-design-builder-agent-soul",
-      "description": "Use when designing UIs — visual design, canvas specs, motion, prototypes, journeys, UX, copy.",
-      "plugin": "ui-design",
-      "kind": "skill",
-      "path": "plugins/ui-design/skills/ui-design-builder-agent-soul/SKILL.md"
-    },
-    {
-      "name": "ui-design-reviewer-agent-soul",
-      "description": "Use when reviewing UI designs — adversarial critique, scoring, design-system completeness.",
-      "plugin": "ui-design",
-      "kind": "skill",
-      "path": "plugins/ui-design/skills/ui-design-reviewer-agent-soul/SKILL.md"
     },
     {
       "name": "ui-motion-rules",
@@ -2517,6 +2534,20 @@
       "path": "plugins/ui-design/agents/design-flow.md"
     },
     {
+      "name": "mockup-builder",
+      "description": "Mockup builder, draws canvas boards of screens and flows from a brief and the project DESIGN.md, with their states, motion notes and copy. Never changes DESIGN.md, never writes production code.",
+      "plugin": "ui-design",
+      "kind": "agent",
+      "path": "plugins/ui-design/agents/mockup-builder.md"
+    },
+    {
+      "name": "mockup-reviewer",
+      "description": "Mockup reviewer, adversarial critique and scoring of canvas boards and static screens against the shared design principles; including screenshots of built pages and decks; never grades its own work, never exercises prototypes, never judges code.",
+      "plugin": "ui-design",
+      "kind": "agent",
+      "path": "plugins/ui-design/agents/mockup-reviewer.md"
+    },
+    {
       "name": "prototype-builder",
       "description": "Prototype-builder agent: builds interactive prototype artifacts from a canvas spec or requirements, scripted for heuristic review — the flows and states that make Nielsen's behavioural heuristics judgeable. Throwaway artifact code, never production code.",
       "plugin": "ui-design",
@@ -2529,20 +2560,6 @@
       "plugin": "ui-design",
       "kind": "agent",
       "path": "plugins/ui-design/agents/prototype-reviewer.md"
-    },
-    {
-      "name": "ui-design-builder",
-      "description": "UI designer builder — lean agent: canvas specs, UI motion, prototypes, journeys, UX rules, copy. Delegates to tool adapter (claude-code, open-code).",
-      "plugin": "ui-design",
-      "kind": "agent",
-      "path": "plugins/ui-design/agents/ui-design-builder.md"
-    },
-    {
-      "name": "ui-design-reviewer",
-      "description": "UI design reviewer — lean agent: adversarial critique, scoring, design-system completeness, CMP-01 to CMP-04, triage routing-doing. Delegates to tool adapter (claude-code, open-code).",
-      "plugin": "ui-design",
-      "kind": "agent",
-      "path": "plugins/ui-design/agents/ui-design-reviewer.md"
     },
     {
       "name": "ux-researcher",

@@ -772,3 +772,7 @@ skill	tracker-linear	linear-tracker	word
 skill	use-case-init-product-context	use-case-init-product	word
 skill	use-case-prod-error-triage	use-case-triage-sentry-prod	word
 skill	use-case-nonprod-error-triage	use-case-triage-sentry-nonprod	word
+agent	ui-design-builder	mockup-builder	word
+agent	ui-design-reviewer	mockup-reviewer	word
+skill	ui-design-builder-agent-soul	mockup-builder-agent-soul	word
+skill	ui-design-reviewer-agent-soul	mockup-reviewer-agent-soul	word
