@@ -5,7 +5,7 @@ argument-hint: "[topic or decision to ask about, or empty = the pending next ste
 disable-model-invocation: true
 ---
 
-Load the skill `session:question-asking`, passing it the argument given to this command: $ARGUMENTS
+Load the skill `session:use-case-auq`, passing it the argument given to this command: $ARGUMENTS
 
 Then run the `use-case-auq` workflow of the `session` plugin, as that skill says. It sits at `../../workflows/use-case-auq.yml` from the skill's base directory.
 

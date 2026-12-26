@@ -5,7 +5,7 @@ argument-hint: "<page source path (a URL alone is diagnosis only), and what shou
 disable-model-invocation: true
 ---
 
-Load the skill `visual:refresh-web-page`, passing it the argument given to this command: $ARGUMENTS
+Load the skill `visual:use-case-refresh-web-page`, passing it the argument given to this command: $ARGUMENTS
 
 Then run the `use-case-refresh-web-page` workflow of the `visual` plugin, as that skill says. It sits at `../../workflows/use-case-refresh-web-page.yml` from the skill's base directory.
 

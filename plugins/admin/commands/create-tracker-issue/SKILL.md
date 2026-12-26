@@ -4,7 +4,7 @@ description: Use when authoring a tracker issue in two parts (engineer view, the
 disable-model-invocation: true
 ---
 
-Load the skill `product-research:issue-tracker-creating`, passing it the argument given to this command: $ARGUMENTS
+Load the skill `product-research:use-case-create-tracker-issue`, passing it the argument given to this command: $ARGUMENTS
 
 Then run the `use-case-create-tracker-issue` workflow of the `product-research` plugin, as that skill says. It sits at `../../workflows/use-case-create-tracker-issue.yml` from the skill's base directory.
 

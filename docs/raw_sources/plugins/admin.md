@@ -5,7 +5,6 @@ Every command a person can type. Each loads the owning skill and runs its use-ca
 ## Commands
 
 - [`add-rule`](commands/add-rule/) — Use when adding one rule bullet to a skill, or turning PR review comments into rules — alias for the add-one-rule mode of the `skills-organization-adding` skill; see that skill for full rules, steps and output.
-- [`add-skills`](commands/add-skills/) — Use when new knowledge enters the organization — placing skills in their owning plugin and agents, folding a rule corpus into references, extracting from an external package, or adding one rule bullet to a skill (including PR review comments into rules).
 - [`auq`](commands/auq/) — Use when a pending decision or next step must be put to the user as a question instead of prose, before any write.
 - [`audit-prompts`](commands/audit-prompts/) — Use when auditing session logs for prompts the user always answers the same way, or making the orchestrator ask less: finds options accepted every time, manual approvals, one-word replies and hook denials, delivers an HTML report with the findings and proposed edits. Applies nothing.
 - [`backport`](commands/backport/) — Use when the base branch must be merged back into the integration branch — runs the use-case-backport workflow.
@@ -14,7 +13,6 @@ Every command a person can type. Each loads the owning skill and runs its use-ca
 - [`curate-wiki`](commands/curate-wiki/) — Use when asked to curate or refresh a repo's LLM wiki from its raw sources. Runs the use-case-curate-wiki workflow.
 - [`extract-components`](commands/extract-components/) — Use when extracting reusable components or ui-designer tokens from an app codebase, consolidating duplicated UI, or setting up or restructuring a component library or ui-designer system (tokens, variants, a11y, Storybook, packaging, adoption).
 - [`find-enforcement-opportunities`](commands/find-enforcement-opportunities/) — Use when looking for skill rules that a Grit lint rule or a post-edit hook could enforce, measuring existing hits and proposing the cheapest enforcement; report only, writes nothing.
-- [`hotfix`](commands/hotfix/) — Use when a fix must reach production without waiting for the next integration-to-base promotion — runs the use-case-hotfix workflow.
 - [`init-design`](commands/init-design/) — Use when initializing or updating a project's DESIGN.md visual identity layer - tokens and rules extracted from real code and assets. Not for designing or reviewing a page or deck, or inventing a brand.
 - [`init-product`](commands/init-product/) — Use when initializing or updating a project's PRODUCT.md context layer - audience and jobs, surfaces and modes, proof ledger, constraints, anti-goals, success signals. Runs the use-case-init-product workflow.
 - [`write-plan`](commands/write-plan/) — Use when a request needs a plan before implementation: one-line, 5-bullet or spec-first plan by task size, with go-ahead at medium and large.
@@ -28,4 +26,3 @@ Every command a person can type. Each loads the owning skill and runs its use-ca
 - [`triage-pr-comments`](commands/triage-pr-comments/) — Use when asked to triage the comments on your own PRs and tracker issues. Runs the use-case-triage-pr-comments workflow.
 - [`triage-sentry-nonprod`](commands/triage-sentry-nonprod/) — Use when listing and triaging unresolved NON-PROD error-monitoring issues. Runs the use-case-triage-sentry-nonprod workflow.
 - [`triage-sentry-prod`](commands/triage-sentry-prod/) — Use when triaging unresolved PROD error-monitoring issues. Runs the use-case-triage-sentry-prod workflow.
-- [`whats-next`](commands/whats-next/) — Use when asked what is next, where things stand, or for a progress bar ("pb"), reporting open PRs, runs, worktrees and open items and ranking at most five next actions, or printing a 20-cell progress bar with percent and one next action. Report-only.

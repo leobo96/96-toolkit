@@ -32,4 +32,3 @@ See `SKILL.md` frontmatter `capabilities` block for inputs, outputs, preconditio
 - [`main`](skills/main.md)
 - [`preferences-reading`](skills/preferences-reading.md)
 - [`progress-showing`](skills/progress-showing.md)
-- [`next-optimizing`](skills/next-optimizing.md)

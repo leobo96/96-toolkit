@@ -16,8 +16,8 @@ Source: `./plugins/visual`
 - [`visual-design-builder-agent-soul`](skills/visual-design-builder-agent-soul/) — Use when building visual designs from briefs — surfaces, color, typography
 - [`visual-design-reviewer-agent-soul`](skills/visual-design-reviewer-agent-soul/) — Use when reviewing visual designs — adversarial critique and scoring
 - [`web-design-rules`](skills/web-design-rules/) — Use when designing, redesigning or auditing a web surface a visitor reads or acts on - landing, pricing, docs, blog, portfolio, personal site. Not for app UI, dashboards or forms, which are product design.
-- [`refresh-web-page`](skills/refresh-web-page/) — Use when refreshing or redesigning an existing public web page or site - landing, marketing, pricing, docs, blog, portfolio. Not for a new page, app screens, or the leobo96 personal site, which has its own refresh rules.
-- [`create-web-page`](skills/create-web-page/) — Use when building a new landing, marketing, pricing, docs, blog or portfolio page from a brief, including one with immersive scroll. Not for changing a page that exists, app screens or decks.
+- [`use-case-refresh-web-page`](skills/use-case-refresh-web-page/) — Use when refreshing or redesigning an existing public web page or site - landing, marketing, pricing, docs, blog, portfolio. Not for a new page, app screens, or the leobo96 personal site, which has its own refresh rules.
+- [`use-case-create-web-page`](skills/use-case-create-web-page/) — Use when building a new landing, marketing, pricing, docs, blog or portfolio page from a brief, including one with immersive scroll. Not for changing a page that exists, app screens or decks.
 - [`use-case-refresh-site-ui`](skills/use-case-refresh-site-ui/) — Use when refreshing the UI of the leobo96.github.io personal site per DESIGN.md tokens.
 
 ## Agents (2)

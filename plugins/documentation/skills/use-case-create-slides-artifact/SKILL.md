@@ -20,8 +20,8 @@ capabilities:
     timeout: 60
 ---
 
-Asked to do this task itself (not loaded only for its rules): run `../../workflows/use-case-create-slides-artifact.yml` (from this skill's folder) in `depends_on` order. These rules govern its steps and win on a conflict; a step naming this skill, or an alias of it, means these rules, so do not load it again.
+Asked to do this task itself (not loaded only for its rules): run `../../workflows/use-case-create-slides-artifact.yml` (from this skill's folder) in `depends_on` order.
 
 # Create a slides artifact
 
-The rules live in the `slide-deck` dependency: load it and follow it. This skill only runs the job.
+The rules live in the `slide-deck` dependency: load it, pass it the argument this skill was given, and follow it. This skill only runs the job.

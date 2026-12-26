@@ -8,9 +8,6 @@ inputs:
 outputs:
   - name: report
     type: string
-depends_on:
-  - skill: init-design
-    reason: "Holds the rules for every step"
 steps:
   - id: inspect
     description: "Read CSS, tokens, assets and live surfaces."

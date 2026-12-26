@@ -20,8 +20,6 @@ capabilities:
     timeout: 60
 ---
 
-Asked to do this task itself (not loaded only for its rules): run `../../workflows/use-case-audit-prompts.yml` (from this skill's folder) in `depends_on` order. These rules govern its steps and win on a conflict; a step naming this skill, or an alias of it, means these rules, so do not load it again.
-
 # Audit prompts
 
 Goal: fewer prompts to the user, by deciding silently where the answer never changes, and by fixing what causes wasted turns. The expected result is an HTML report (an artifact page), not an action: the run ends when the report is created and its link is given. Read-only: never edit settings, playbooks or agents in this run, and do not ask which edits to apply. Edits happen only in a later, separate request where the user names the proposals to apply.

@@ -14,7 +14,7 @@ Agents (preloaded skills per agent are in each plugin's `agents/` folder): `mana
 | `init-product-context` | product-research | domain | ux-researcher |
 | `use-case-prd-to-tracker-work` | product-research | application | ux-researcher |
 | `issue-tracker-creating` | product-research | domain | ux-researcher |
-| `reviewing` | product-research | domain | ux-researcher |
+| `prd-reviewing` | product-research | domain | ux-researcher |
 | `practices-emailing` | product-research | domain | ui-designer |
 | `plg-generating` | product-research | domain | ux-researcher |
 | `use-case-refresh-site-ui` | visual | domain | ux-researcher |
@@ -45,7 +45,7 @@ Agents (preloaded skills per agent are in each plugin's `agents/` folder): `mana
 | `command-skill-aliasing` | dev-ex | domain | DevEx |
 | `text-cutting` | dev-ex | domain | DevEx |
 | `resume-e2e-audit` | dev-ex | domain | DevEx |
-| `extract-components` | engineering | domain | eng |
+| `use-case-extract-components` | engineering | domain | eng |
 | `satellite-app-linking` | platform | domain | eng |
 | `ci-failure-fixing` | qa | domain | eng |
 | `use-case-checks-preflight` | platform | domain | eng |
@@ -71,7 +71,7 @@ Agents (preloaded skills per agent are in each plugin's `agents/` folder): `mana
 | `use-case-plan-my-cycle` | product-research | application | Product Ops |
 | `use-case-triage-pr-comments` | triage | application | Product Ops |
 | `use-case-write-support-articles` | documentation | application | Product Ops |
-| `ship` | release | domain | platform |
+| `use-case-ship` | release | domain | platform |
 | `preferences-reading` | session | infra | Personal |
 | `handoff-giving` | documentation | domain | Communication |
 | `team-message-writing` | documentation | domain | Communication |
@@ -187,8 +187,8 @@ Every command in `plugins/admin/commands/` is a thin alias of a skill, except `q
 - **Frontend:** `react-component-rules`, `frontend-api-rules`, `storybook-rules`, `app-routing-rules`, `load-speed-reviewing` (eng-reviewer), `test-architecture-rules` (QA).
 - **Backend:** `ddd-cqrs-rules`, `serverless-rules`.
 - **Context and CI:** `agent-behavior-rules` (weigh per-session token cost; also scheduled, headless and cloud-run work), `ci-failure-fixing` (parallel CI diagnose-and-fix).
-- **Git flow by repo roles:** `use-case-checks-preflight` (report-only checks before a ticket), `hotfix`, `backport` (merges the base into the integration branch); they read the base, integration and release branches and the tool keys from the repo's vocabulary (concepts in `vocabulary-port`).
-- **Generalized:** `ship` (ship a PR end to end by repo roles), `use-case-prod-error-triage`, `use-case-nonprod-error-triage`, `use-case-triage-dependabot`, `analytics-tracking-auditing`, `use-case-idea-to-prd`, `use-case-prd-to-tracker-work`, `use-case-write-support-articles`, `test-suite-auditing`, `migration-schema-persisting` (also PR split and release sequencing), `sst-stage-operating` (CloudFormation export removal, secret fixes, full stage wipe); each reads its tools and paths from the repo's vocabulary keys.
+- **Git flow by repo roles:** `use-case-checks-preflight` (report-only checks before a ticket), `use-case-hotfix`, `use-case-backport` (merges the base into the integration branch); they read the base, integration and release branches and the tool keys from the repo's vocabulary (concepts in `vocabulary-port`).
+- **Generalized:** `use-case-ship` (ship a PR end to end by repo roles), `use-case-prod-error-triage`, `use-case-nonprod-error-triage`, `use-case-triage-dependabot`, `analytics-tracking-auditing`, `use-case-idea-to-prd`, `use-case-prd-to-tracker-work`, `use-case-write-support-articles`, `test-suite-auditing`, `migration-schema-persisting` (also PR split and release sequencing), `sst-stage-operating` (CloudFormation export removal, secret fixes, full stage wipe); each reads its tools and paths from the repo's vocabulary keys.
 - **New apps:** `satellite-app-linking`.
 - **Shell and environment:** `plugins/guard/hooks/guards/` (`guard-prod-curl-pkill.sh`, `guard-aws-stripe-destructive.sh`, `guard-lockfiles.sh`, `guard-worktree-rm.sh`, `guard-test-invocation.sh`).
 - **Working style:** `principles-coding`, `verification-bug-fixing` (QA), `agent-behavior-rules`, `monorepo-health-check` (dev-ex), `shared-engineer-roles`.
@@ -201,8 +201,8 @@ Every command in `plugins/admin/commands/` is a thin alias of a skill, except `q
 - **Coders:** `spec-driven-coding` (research, scope, test-first, verify and report rules shared by every coder agent).
 - **Craft rules:** `frontend-craft-rules` (performance, forms, touch and keyboard, mobile-web, AI-code cleanup, UI review standards), `foundations-rules` (hierarchy, spacing, states, surfaces, polish), `color-rules`, `typography-rules`, `sweep-pre-launch` (QA).
 - **Design references:** `agentic-manager-product-design-ui-prototype-design` carries the Mobbin and Refero reference search and the reference-first method in its references.
-- **Wiki curation:** `curate-wiki` (propose and approve wiki updates from raw sources, user-invoked) reads the repo's `Wiki ...` keys via its alias command `curate-wiki`; governed by `docs-rules` which enforces that all docs live in `docs/raw_sources/` first.
-- **Ported from `~/.claude`:** `extract-components` (extract, set up and audit a component library; long detail in references); the `manager-entry-manager-onboard` skill (in `management`) layers a personal entry shell on a repo's own one.
+- **Wiki curation:** `use-case-curate-wiki` (propose and approve wiki updates from raw sources, user-invoked) reads the repo's `Wiki ...` keys via its alias command `use-case-curate-wiki`; governed by `docs-rules` which enforces that all docs live in `docs/raw_sources/` first.
+- **Ported from `~/.claude`:** `use-case-extract-components` (extract, set up and audit a component library; long detail in references); the `manager-entry-manager-onboard` skill (in `management`) layers a personal entry shell on a repo's own one.
 - **Typed skills and utilities:** `handoff-giving` (note for a teammate taking over), `pr-hygiene-gating` (pre-PR hygiene gate and PR body lint), `migration-schema-persisting` (platform; when a change must split into separate PRs), `sst-stage-operating` (missing or unbound secret), `declutter-cleanup` (dev-ex; delete landed branches and worktrees); the long steps live in each skill's `references/`.
 - **Personal copy:** `copy-building` (drafts personal-site copy and work notes from a brief and claim ledger; only ledger claims may appear) and `copy-reviewing` (hard copy review; one engine, one reference per content type). Builder/reviewer split: the reviewer runs in a fresh context, max two rounds. The `copywriter` plugin is housed in this repo for now and is intended to move to its own repository later.
 - **Moved out:** the resume/cover-letter skills live in the separate `leo-personal-life-plugin` repository.
@@ -216,9 +216,9 @@ The skill folders are flat (`skills/<name>/`); each skill's spec-driven developm
 - **2-plan:** `issue-tracker-creating`, `principles-coding`, `use-case-prd-to-tracker-work`, `use-case-prod-error-triage`, `use-case-nonprod-error-triage`, `use-case-checks-preflight`, `migration-schema-persisting` (platform)
 - **3-implement:** `serverless-rules`, `spec-driven-coding`, `ddd-cqrs-rules`, `agentic-manager-product-design-ui-motion-rules`, `load-speed-reviewing`, `product-eng-scaffold-backend-module`, `react-component-rules`, `frontend-api-rules`, `app-routing-rules`, `storybook-rules`, `typescript-rules`, `zod-schema-rules`
 - **4-verify:** `convention-auditing` (eng-reviewer), `verification-bug-fixing` (QA), `agentic-manager-product-design-reviewer-critique-review` (ui-designer-reviewer), `pr-hygiene-gating`, `test-architecture-rules` (QA) `sweep-pre-launch` (QA; whole-app ship check before a launch), `frontend-craft-rules` (eng-reviewer; UI diff standards).
-- **5-ship:** `releases-releasing` (platform), `backport` (platform), `retarget-branch` (platform); `ship`, `promote` (platform — release manager); `sign-off-giving` (QA — independent sign-off before ship)
-- **6-maintain:** `curate-wiki`, `hotfix` (prod-ops); `ci-failure-fixing`, `sst-stage-operating` (platform)
-- **7-analysis:** `extract-components`, `declutter-cleanup` (dev-ex), `monorepo-health-check` (dev-ex), `test-suite-auditing`, `analytics-tracking-auditing`, `docs-rules` (librarian)
+- **5-ship:** `releases-releasing` (platform), `use-case-backport` (platform), `use-case-retarget-branch` (platform); `use-case-ship`, `use-case-promote` (platform — release manager); `sign-off-giving` (QA — independent sign-off before ship)
+- **6-maintain:** `use-case-curate-wiki`, `use-case-hotfix` (prod-ops); `ci-failure-fixing`, `sst-stage-operating` (platform)
+- **7-analysis:** `use-case-extract-components`, `declutter-cleanup` (dev-ex), `monorepo-health-check` (dev-ex), `test-suite-auditing`, `analytics-tracking-auditing`, `docs-rules` (librarian)
 - **8-agent-improvement:** `skills-organization-adding` (dev-ex), `agent-behavior-rules`, `prompt-auditing` (dev-ex), `enforcement-opportunities-finding` (dev-ex)
 
 ## Deleted plugins

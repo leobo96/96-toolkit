@@ -7,7 +7,6 @@ A module is a plugin, of one of three kinds, declared in its heading. A **role**
 Every command a person can type. Each loads the owning skill in another plugin and runs its use-case workflow.
 
 - command `add-rule`
-- command `add-skills`
 - command `auq`
 - command `audit-prompts`
 - command `backport`
@@ -16,7 +15,6 @@ Every command a person can type. Each loads the owning skill in another plugin a
 - command `curate-wiki`
 - command `extract-components`
 - command `find-enforcement-opportunities`
-- command `hotfix`
 - command `init-design`
 - command `init-product`
 - command `write-plan`
@@ -32,7 +30,6 @@ Every command a person can type. Each loads the owning skill in another plugin a
 - command `triage-pr-comments`
 - command `triage-sentry-nonprod`
 - command `triage-sentry-prod`
-- command `whats-next`
 - command `create-slides-artifact`
 - command `decision-artifact`
 - command `handoff`
@@ -69,6 +66,9 @@ Depends on: none
 
 DevEx skills: improve agent capabilities, set context, change model mix, codebase health (monorepo, declutter), enforcement discovery.
 
+- skill `use-case-add-skills`
+- skill `use-case-find-enforcement-opportunities`
+- skill `use-case-audit-prompts`
 - skill `skills-naming-rules`
 - skill `skills-organization-adding`
 - skill `analytics-tracking-auditing`
@@ -98,7 +98,7 @@ Engineering skills catalogue: product-engineering rules for backend (serverless,
 - skill `email-rules`
 - skill `eng-agent-soul`
 - skill `eng-reviewer-agent-soul`
-- skill `extract-components`
+- skill `use-case-extract-components`
 - skill `frontend-api-rules`
 - skill `frontend-craft-rules`
 - skill `react-component-rules`
@@ -128,7 +128,7 @@ Documentation skills: docs governance — every doc produced is saved in docs/ra
 - skill `use-case-decision-artifact`
 - skill `use-case-handoff`
 - skill `slide-artifact-creating`
-- workflow `use-case-curate-wiki`
+- skill `use-case-curate-wiki`
 - skill `decision-artifact-creating`
 - skill `docs-rules`
 - skill `handoff-giving`
@@ -192,7 +192,7 @@ Product platform and product-feature skills: code review conventions, frontend l
 - skill `principles-coding`
 - skill `ddd-cqrs-rules`
 - skill `email-rules`
-- skill `extract-components`
+- skill `use-case-extract-components`
 - skill `frontend-api-rules`
 - skill `frontend-craft-rules`
 - skill `react-component-rules`
@@ -219,13 +219,13 @@ Depends on: none
 
 ## `session` (library)
 
-Session habits for working with the person: ask-user decisions, the main working loop, what is next, the progress bar, agent conduct rules and the owner's personal preferences-reading. Includes the question-asking, main and next-optimizing commands.
+Session habits for working with the person: ask-user decisions, the main working loop, the progress bar, agent conduct rules and the owner's personal preferences-reading.
 
+- skill `use-case-auq`
 - skill `agent-behavior-rules`
 - skill `question-asking`
 - skill `preferences-reading`
 - skill `progress-showing`
-- skill `next-optimizing`
 
 Depends on: none
 
@@ -233,12 +233,12 @@ Depends on: none
 
 Triage slice: the unresolved prod and non-prod error-monitoring issues, Dependabot PRs, PR review comments and the combined inbox, each ending in a verdict or a tracker issue. Includes the user-invoked triage commands.
 
-- workflow `use-case-triage-sentry-nonprod`
+- skill `use-case-triage-sentry-nonprod`
 - workflow `use-case-run-prod-error-resolution`
-- workflow `use-case-triage-sentry-prod`
-- workflow `use-case-triage-dependabot`
-- workflow `use-case-triage-inbox`
-- workflow `use-case-triage-pr-comments`
+- skill `use-case-triage-sentry-prod`
+- skill `use-case-triage-dependabot`
+- skill `use-case-triage-inbox`
+- skill `use-case-triage-pr-comments`
 
 Depends on: integrations (tracker, support-inbox, error-monitor, library-docs)
 
@@ -284,16 +284,18 @@ Product research skills catalogue: idea to PRD, PRD to tracker work, tracker iss
 
 - agent `pm-reviewer`
 - agent `ux-researcher`
+- skill `use-case-write-plan`
+- skill `use-case-create-tracker-issue`
 - skill `issue-tracker-creating`
 - skill `practices-emailing`
 - skill `feature-evidence-gathering`
-- skill `init-product`
+- skill `use-case-init-product`
 - skill `plan-braining`
 - skill `plg-generating`
 - skill `pm-reviewer-agent-soul`
-- skill `reviewing`
-- workflow `use-case-run-idea-to-prd`
-- workflow `use-case-plan-my-cycle`
+- skill `prd-reviewing`
+- skill `use-case-run-idea-to-prd`
+- skill `use-case-plan-my-cycle`
 - skill `use-case-prd-to-tracker-work`
 - skill `use-case-product-discovery`
 - workflow `use-case-product-flow-coordination`
@@ -318,10 +320,10 @@ Visual design shared by every surface, as a library: visual foundations (hierarc
 - skill `visual-designing`
 - skill `visual-design-builder-agent-soul`
 - skill `visual-design-reviewer-agent-soul`
-- skill `init-design`
+- skill `use-case-init-design`
 - skill `web-design-rules`
-- skill `create-web-page`
-- skill `refresh-web-page`
+- skill `use-case-create-web-page`
+- skill `use-case-refresh-web-page`
 
 Depends on: none
 

@@ -173,7 +173,7 @@ const searchIndex = JSON.parse(readFileSync(join(dist, 'search-index.json'), 'ut
 console.log(`search index: ${searchIndex.length} entries`)
 const samples = [
   ['sign-off', 'sign-off-giving'],
-  ['dependabot', 'triage-dependabot'],
+  ['dependabot', 'use-case-triage-dependabot'],
   ['qa', 'qa'],
   ['release', null],
   ['design', null],

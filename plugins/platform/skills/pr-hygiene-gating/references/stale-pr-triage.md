@@ -1,6 +1,6 @@
 # Aging PR: modernize, rework or close
 
-Distilled from gstack (MIT) `modernize`; a rewrite, not a copy. Use for a stale branch, often someone else's. Merging the base into your own live branch is `ship`.
+Distilled from gstack (MIT) `modernize`; a rewrite, not a copy. Use for a stale branch, often someone else's. Merging the base into your own live branch is `use-case-ship`.
 
 ## Hard rules
 - The verdict comes first. No rebase is pushed and no PR closed until it is written and shown.

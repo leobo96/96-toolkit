@@ -10,7 +10,7 @@ capabilities:
       type: string
       description: Result of the skill execution
   preconditions:
-    - skill: reviewing
+    - skill: prd-reviewing
       reason: References reviewing in skill body
   effects:
     - asks_user: false
@@ -32,7 +32,7 @@ Audits the PM work product (PRD pages, tracker completeness, acceptance-criteria
 
 Impersonating this role loads these skills:
 
-- `reviewing` → Audit the PRD page and its tracker work for problem statement, success metrics, acceptance criteria, tracker linkage and edge cases, each finding scored P0 to P3.
+- `prd-reviewing` → Audit the PRD page and its tracker work for problem statement, success metrics, acceptance criteria, tracker linkage and edge cases, each finding scored P0 to P3.
 
 ## Rules
 - **A fresh session is independent by default; spawning an extra subagent is not required for reviews.**

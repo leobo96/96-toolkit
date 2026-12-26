@@ -4,7 +4,7 @@ description: "Use when auditing session logs for prompts the user always answers
 disable-model-invocation: true
 ---
 
-Load the skill `dev-ex:prompt-auditing`, passing it the argument given to this command: $ARGUMENTS
+Load the skill `dev-ex:use-case-audit-prompts`, passing it the argument given to this command: $ARGUMENTS
 
 Then run the `use-case-audit-prompts` workflow of the `dev-ex` plugin, as that skill says. It sits at `../../workflows/use-case-audit-prompts.yml` from the skill's base directory.
 

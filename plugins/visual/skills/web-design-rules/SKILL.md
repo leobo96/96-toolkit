@@ -43,8 +43,8 @@ expression. Applying dashboard criteria here produces timid pages; applying
 page criteria to a dashboard produces unusable ones. Classify first, design
 second.
 
-Building a whole new page is `create-web-page`; refreshing or redesigning an
-existing one is `refresh-web-page`. Both load these rules.
+Building a whole new page is `use-case-create-web-page`; refreshing or redesigning an
+existing one is `use-case-refresh-web-page`. Both load these rules.
 
 Foundations come from the `visual-foundations` dependency (hierarchy, spacing,
 surfaces), the `visual-color` dependency and the `visual-typography`

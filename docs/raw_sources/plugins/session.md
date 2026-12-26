@@ -1,6 +1,6 @@
 # session (1.0.0)
 
-Session habits for working with the person: ask-user decisions, the main working loop, what is next, the progress bar, agent conduct rules and the owner's personal preferences-reading. Includes the question-asking, main and next-optimizing commands.
+Session habits for working with the person: ask-user decisions, the main working loop, the progress bar, agent conduct rules and the owner's personal preferences-reading.
 
 Source: `./plugins/session`
 
@@ -11,7 +11,6 @@ Source: `./plugins/session`
 - [`main`](skills/main/) — Use when starting or resuming the main body of work in a session — confirm the base branch and the current main task, then name the single next action on it. Report-only.
 - [`preferences-reading`](skills/preferences-reading/) — Use when about to ask the user for a confirmation, approval, decision or next step, when ending a reply, or when choosing how much to check in before acting. Holds the plugin owner's personal working preferences-reading; they apply only where this plugin is installed.
 - [`progress-showing`](skills/progress-showing/) — Use when asked for a progress bar or "pb": prints a 20-cell bar with percent, the step list and one next action for where the current work stands. Report-only.
-- [`next-optimizing`](skills/next-optimizing/) — Use when asked what is next, where things stand, or for a progress bar ("pb"), reporting open PRs, runs, worktrees and open items and ranking at most five next actions, or printing a 20-cell progress bar with percent and one next action. Report-only.
 
 ## Commands (3)
 

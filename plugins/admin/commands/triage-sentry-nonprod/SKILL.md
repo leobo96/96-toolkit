@@ -5,7 +5,7 @@ argument-hint: "[window in days (default 7), or stage names to keep]"
 disable-model-invocation: true
 ---
 
-Load the skill `triage:triage-sentry-nonprod`, passing it the argument given to this command: $ARGUMENTS
+Load the skill `triage:use-case-triage-sentry-nonprod`, passing it the argument given to this command: $ARGUMENTS
 
 Then run the `use-case-triage-sentry-nonprod` workflow of the `triage` plugin, as that skill says. It sits at `../../workflows/use-case-triage-sentry-nonprod.yml` from the skill's base directory.
 

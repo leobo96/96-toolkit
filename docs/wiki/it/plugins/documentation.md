@@ -11,7 +11,7 @@ Source: `./plugins/documentation`
 ## Skills (13)
 
 - [`slide-artifact-creating`](skills/slide-artifact-creating.md) — Use when asked to make a slide deck, presentation or handoff deck as a Claude artifact, or to restyle or extend one, so the design system is resolved before any colour or typeface is chosen.
-- [`curate-wiki`](skills/curate-wiki.md) — Use when asked to curate or refresh a repo's LLM wiki from its raw sources.
+- [`use-case-curate-wiki`](skills/use-case-curate-wiki.md) — Use when asked to curate or refresh a repo's LLM wiki from its raw sources.
 - [`decision-artifact-creating`](skills/decision-artifact-creating.md) — Use when the user's decisions from a triage, audit or plan are collected on an artifact page (a decision sheet with options and notes), when asked to build, update or check one, or when told to "check the decision artifact" before acting.
 - [`docs-rules`](skills/docs-rules.md) — Use when auditing that every doc produced is saved in docs/raw_sources/ (committed) or .docs/ (gitignored working docs) as the source of truth, and that the curate-wiki process reads from raw_sources to keep the wiki updated.
 - [`handoff-giving`](skills/handoff-giving.md) — Use when writing a handoff note for a human teammate taking over this work - TL;DR, what is done, risks, open items with owners, how to verify and gotchas, with secrets redacted.
@@ -41,7 +41,7 @@ Source: `./plugins/documentation`
 **13 skill(s):**
 
 - [`slide-artifact-creating`](skills/slide-artifact-creating.md)
-- [`curate-wiki`](skills/curate-wiki.md)
+- [`use-case-curate-wiki`](skills/use-case-curate-wiki.md)
 - [`decision-artifact-creating`](skills/decision-artifact-creating.md)
 - [`docs-rules`](skills/docs-rules.md)
 - [`handoff-giving`](skills/handoff-giving.md)

@@ -18,7 +18,7 @@ Status: draft index, written 2026-12-10 from skill names, descriptions and a rea
 | Write one tracker issue (engineer view, then agent context) | `issue-tracker-creating` |
 | Plan product-led growth for a feature | `plg-generating` |
 | Decide email strategy before building templates | `practices-emailing` |
-| Review a PRD (checks, P0 to P3) | `reviewing` |
+| Review a PRD (checks, P0 to P3) | `prd-reviewing` |
 
 ## Design
 
@@ -45,7 +45,7 @@ Status: draft index, written 2026-12-10 from skill names, descriptions and a rea
 | Language and schema rules | `typescript-rules`, `-zod-schema-rules` |
 | Stories and i18n glossary | `storybook-rules` |
 | Auth, email, untrusted input | `auth-rules`, `-email`, `-security-rules` |
-| Extract components or design tokens from an app | `extract-components` |
+| Extract components or design tokens from an app | `use-case-extract-components` |
 
 ## Verify and review
 
@@ -72,14 +72,14 @@ Rough order: preflight, then PR hygiene, then ship, with merge-gating and promot
 | Commit, branch, rebase, open or merge a PR | `releases-releasing` |
 | Run the pre-PR hygiene gate | `pr-hygiene-gating` |
 | Get an auto-merge / ask / stop verdict | `merge-gating` |
-| Ship a PR (open, gate, merge, clean up) | `ship` |
-| Open or update a promotion PR | `promote` |
-| Back-port the base branch into integration | `backport` |
-| Rebase a conflicting PR onto a new target | `retarget-branch` |
+| Ship a PR (open, gate, merge, clean up) | `use-case-ship` |
+| Open or update a promotion PR | `use-case-promote` |
+| Back-port the base branch into integration | `use-case-backport` |
+| Rebase a conflicting PR onto a new target | `use-case-retarget-branch` |
 | Change a persisted row shape | `migration-schema-persisting` |
 | Remove a CloudFormation export, SST stage ops | `sst-stage-operating` |
 | Wire a new satellite app to the main app | `satellite-app-linking` |
-| Send a fix straight to production | `hotfix` |
+| Send a fix straight to production | `use-case-hotfix` |
 
 ## Operate and support (use-case skills in `application`)
 
@@ -97,7 +97,7 @@ Rough order: preflight, then PR hygiene, then ship, with merge-gating and promot
 | I want to... | Skill |
 |---|---|
 | Hand work to a human teammate | `handoff-giving` |
-| See where things stand / progress bar | `next-optimizing` |
+| See where things stand / progress bar | `progress-showing` |
 | Draft a team message or transactional email | `team-message-writing` |
 | Make a slide deck artifact | `slide-artifact-creating` |
 | Build, update or check a decision artifact (answers stored in the page) | `decision-artifact-creating` |
@@ -107,7 +107,7 @@ Rough order: preflight, then PR hygiene, then ship, with merge-gating and promot
 
 ## Docs and wiki
 
-`docs-rules` (every produced doc saved as a source of truth), `curate-wiki`.
+`docs-rules` (every produced doc saved as a source of truth), `use-case-curate-wiki`.
 
 ## Maintain the skills system itself (DevEx)
 

@@ -4,7 +4,7 @@ description: Use when a PR is CONFLICTING and must be rebased, or when a feature
 disable-model-invocation: true
 ---
 
-Load the skill `release:retarget-branch`, passing it the argument given to this command: $ARGUMENTS
+Load the skill `release:use-case-retarget-branch`, passing it the argument given to this command: $ARGUMENTS
 
 Then run the `use-case-retarget-branch` workflow of the `release` plugin, as that skill says. It sits at `../../workflows/use-case-retarget-branch.yml` from the skill's base directory.
 

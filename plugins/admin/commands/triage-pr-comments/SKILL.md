@@ -5,7 +5,7 @@ argument-hint: "[repo (default: current)] [--since 14d]"
 disable-model-invocation: true
 ---
 
-Load the skill `triage:triage-pr-comments`, passing it the argument given to this command: $ARGUMENTS
+Load the skill `triage:use-case-triage-pr-comments`, passing it the argument given to this command: $ARGUMENTS
 
 Then run the `use-case-triage-pr-comments` workflow of the `triage` plugin, as that skill says. It sits at `../../workflows/use-case-triage-pr-comments.yml` from the skill's base directory.
 

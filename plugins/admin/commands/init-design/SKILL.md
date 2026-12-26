@@ -5,7 +5,7 @@ argument-hint: <project path>
 disable-model-invocation: true
 ---
 
-Load the skill `visual:init-design`, passing it the argument given to this command: $ARGUMENTS
+Load the skill `visual:use-case-init-design`, passing it the argument given to this command: $ARGUMENTS
 
 Then run the `use-case-init-design` workflow of the `visual` plugin, as that skill says. It sits at `../../workflows/use-case-init-design.yml` from the skill's base directory.
 

@@ -46,9 +46,9 @@ Each entry is verified at its own commit. An entry whose paths changed since the
 
 ## Admin commands
 
-- **What:** 24 verb-first commands only the user can invoke (ship, promote, hotfix, backport, retarget, triage, add rule, add skills, init product, init design and more), each dispatching a use-case workflow of the same name.
+- **What:** 28 commands only the user can invoke (ship, promote, backport, retarget, triage, add rule, init product, init design and more), each dispatching a use-case workflow of the same name.
 - **Surfaces:** `/*` slash commands.
-- **Backend:** `plugins/<owner-plugin>/commands/<name>/SKILL.md`; each sets `disable-model-invocation: true` and mostly aliases a skill in another plugin (`ship` is `ship`).
+- **Backend:** `plugins/<owner-plugin>/commands/<name>/SKILL.md`; each sets `disable-model-invocation: true` and loads a `use-case-` skill in another plugin (`ship` loads `use-case-ship`).
 - **Specs:** `plugins/<owner-plugin>/commands/<name>/eval`, `tests/cases/14-add-rule.sh`, `tests/cases/20-docs-list-every-skill.sh`.
 - **Terms:** alias: a command that only points to the skill holding the rules.
 - **Entry points:** `plugins/release/commands/ship/SKILL.md`, `plugins/release/commands/hotfix/SKILL.md`.
@@ -77,7 +77,7 @@ Each entry is verified at its own commit. An entry whose paths changed since the
 - **What:** the release manager: ship PRs, promotion, git-flow release, backport, retarget, schema migration, SST stage ops.
 - **Backend:** `plugins/agentic-platform/agents/platform.md`, `plugins/agentic-platform/skills/*` (12 skills).
 - **Specs:** `plugins/agentic-platform/evals`.
-- **Entry points:** `plugins/agentic-platform/agents/platform.md`, `plugins/agentic-platform/skills/ship/SKILL.md`.
+- **Entry points:** `plugins/agentic-platform/agents/platform.md`, `plugins/agentic-platform/skills/use-case-ship/SKILL.md`.
 - **Verified:** 61ff795d · 2026-12-08 · confidence medium
 
 ## Product operations
@@ -86,7 +86,7 @@ Each entry is verified at its own commit. An entry whose paths changed since the
 - **Backend:** `plugins/delivery/skills/*` (6 skills).
 - **Integrations:** Sentry, Dependabot, the support inbox.
 - **Terms:** umbrella PR: one PR with one sub-PR per fix; hotfix: a fix branched from the Base branch, needs an `Integration branch` key.
-- **Entry points:** `plugins/triage/skills/use-case-triage-sentry-prod/SKILL.md`, `plugins/agentic-platform/skills/hotfix/SKILL.md`.
+- **Entry points:** `plugins/triage/skills/use-case-triage-sentry-prod/SKILL.md`, `plugins/agentic-platform/skills/use-case-hotfix/SKILL.md`.
 - **Verified:** 61ff795d · 2026-12-08 · confidence medium
 
 ## QA and security sign-off
@@ -109,16 +109,16 @@ Each entry is verified at its own commit. An entry whose paths changed since the
 
 - **What:** every produced doc is saved under `docs/raw_sources/` as the source of truth; the wiki in `docs/wiki/` is curated from it, one approved page at a time, with a browser viewer.
 - **Surfaces:** `docs/wiki/index.html`, opened straight from disk; generated with the pages embedded.
-- **Backend:** `plugins/agentic-librarian/skills/docs-rules`, `plugins/agentic-librarian/skills/curate-wiki` (viewer template `assets/wiki-spa.html`, build script `scripts/build-wiki-viewer.py` inside that skill, steps in `references/wiki-spa.md`).
+- **Backend:** `plugins/agentic-librarian/skills/docs-rules`, `plugins/agentic-librarian/skills/use-case-curate-wiki` (viewer template `assets/wiki-spa.html`, build script `scripts/build-wiki-viewer.py` inside that skill, steps in `references/wiki-spa.md`).
 - **Data:** `docs/raw_sources/*`, `docs/wiki/*`, the `Wiki ...` keys in `.claude/repo-values.json`.
-- **Specs:** `plugins/agentic-librarian/skills/curate-wiki/eval`.
+- **Specs:** `plugins/agentic-librarian/skills/use-case-curate-wiki/eval`.
 - **Terms:** raw source: an append-only human doc the wiki reads; curated page: a wiki article written only after approval.
-- **Entry points:** `plugins/agentic-librarian/skills/docs-rules/SKILL.md`, `plugins/agentic-librarian/skills/curate-wiki/SKILL.md`.
+- **Entry points:** `plugins/agentic-librarian/skills/docs-rules/SKILL.md`, `plugins/agentic-librarian/skills/use-case-curate-wiki/SKILL.md`.
 - **Verified:** 5103afb8 (uncommitted changes on top) · 2026-12-08 · confidence high
 
 ## Soft skills
 
-- **What:** helpers outside the role hierarchy: feature map, dev servers, what's next, impersonating a role. Handoff, team messages and slides artifacts live in `comms`.
+- **What:** helpers outside the role hierarchy: feature map, dev servers, impersonating a role. Handoff, team messages and slides artifacts live in `comms`.
 - **Backend:** `plugins/management/skills/*` (7 skills, including impersonating a role), `plugins/management/skills/*` (3 skills).
 - **Entry points:** `plugins/dev-ex/skills/feature-map/SKILL.md`, `plugins/documentation/skills/slide-artifact-creating/SKILL.md`.
 - **Verified:** 61ff795d · 2026-12-08 · confidence medium
@@ -134,9 +134,9 @@ Each entry is verified at its own commit. An entry whose paths changed since the
 ## Visual design (foundations, web, slides and review)
 
 - **What:** the visual foundations every surface shares (hierarchy, spacing, surfaces, color, typography) plus web design rules for landing, pricing, docs, blog and portfolio (surface modes, macrostructure, material inventory, tiered gates, anti-defaults; principles rewritten from Hallmark, Taste, Anthropic frontend-design and Impeccable with NOTICE attribution) and slide design rules for decks (sequence, action titles, diagrams, pacing, facts-only lint; baseline references moved from comms, mechanisms rewritten from huashu-design), as a library extracted from product; UI design stays in product and comms keeps audience, message and artifact mechanics. The parallel visual reviewer judges web and slide output in a fresh context (modes before scoring, concept veto, detector taxonomy, seven-dimension critique); web and slide output is never self-scored.
-- **Backend:** `plugins/visual/skills/*` (7 skills: `foundations-rules`, `color-rules`, `typography-rules`, `web-design-rules`, `slide-design-rules`, `visual-critiquing`, `init-design`).
+- **Backend:** `plugins/visual/skills/*` (7 skills: `foundations-rules`, `color-rules`, `typography-rules`, `web-design-rules`, `slide-design-rules`, `visual-critiquing`, `use-case-init-design`).
 - **Specs:** `plugins/visual/evals`.
-- **Entry points:** `plugins/visual/README.md`, `plugins/visual/skills/foundations-rules/SKILL.md`, `plugins/visual/skills/web-design-rules/SKILL.md`, `plugins/visual/skills/slide-design-rules/SKILL.md`, `plugins/visual/skills/visual-critiquing/SKILL.md`, `plugins/visual/skills/init-design/SKILL.md`.
+- **Entry points:** `plugins/visual/README.md`, `plugins/visual/skills/foundations-rules/SKILL.md`, `plugins/visual/skills/web-design-rules/SKILL.md`, `plugins/visual/skills/slide-design-rules/SKILL.md`, `plugins/visual/skills/visual-critiquing/SKILL.md`, `plugins/visual/skills/use-case-init-design/SKILL.md`.
 - **Verified:** 2026-12-12 · confidence medium
 
 ## Router, registry and personal preferences-reading

@@ -5,7 +5,7 @@ argument-hint: "<the page to build, its audience and action>"
 disable-model-invocation: true
 ---
 
-Load the skill `visual:create-web-page`, passing it the argument given to this command: $ARGUMENTS
+Load the skill `visual:use-case-create-web-page`, passing it the argument given to this command: $ARGUMENTS
 
 Then run the `use-case-create-web-page` workflow of the `visual` plugin, as that skill says. It sits at `../../workflows/use-case-create-web-page.yml` from the skill's base directory.
 

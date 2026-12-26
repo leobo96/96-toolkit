@@ -7,7 +7,7 @@ can_spawn: false
 tools: Read, Grep, Glob, Write, Artifact, ArtifactData, ArtifactComments, ToolSearch
 disallowedTools: mcp__*
 skills:
-  - reviewing
+  - prd-reviewing
 ---
 
 ## Scope

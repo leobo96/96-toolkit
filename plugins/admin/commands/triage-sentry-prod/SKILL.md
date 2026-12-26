@@ -5,7 +5,7 @@ argument-hint: "[error-monitoring issue ids, or empty = the findings in this con
 disable-model-invocation: true
 ---
 
-Load the skill `triage:triage-sentry-prod`, passing it the argument given to this command: $ARGUMENTS
+Load the skill `triage:use-case-triage-sentry-prod`, passing it the argument given to this command: $ARGUMENTS
 
 Then run the `use-case-triage-sentry-prod` workflow of the `triage` plugin, as that skill says. It sits at `../../workflows/use-case-triage-sentry-prod.yml` from the skill's base directory.
 

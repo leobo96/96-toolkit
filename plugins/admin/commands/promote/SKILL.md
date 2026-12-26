@@ -5,7 +5,7 @@ argument-hint: '[integration | merged]   (default: base to release)'
 disable-model-invocation: true
 ---
 
-Load the skill `release:promote`, passing it the argument given to this command: $ARGUMENTS
+Load the skill `release:use-case-promote`, passing it the argument given to this command: $ARGUMENTS
 
 Then run the `use-case-promote` workflow of the `release` plugin, as that skill says. It sits at `../../workflows/use-case-promote.yml` from the skill's base directory.
 

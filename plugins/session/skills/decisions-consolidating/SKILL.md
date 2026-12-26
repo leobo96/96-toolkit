@@ -38,7 +38,6 @@ All workflows use `use-case-*` naming:
 ## Kept small helpers where they are
 
 - `plan-braining` - kept in `plugins/product-research/commands/` (planning tool)
-- `next-optimizing` - kept in `plugins/session/commands/` (status reporter)
 
 ## Skills deleted (covered by workflows)
 

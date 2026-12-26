@@ -5,7 +5,7 @@ argument-hint: "[--team KEY] [--cycle active|next] [--lang it|en] [--week] [--pu
 disable-model-invocation: true
 ---
 
-Load the skill `product-research:plan-my-cycle`, passing it the argument given to this command: $ARGUMENTS
+Load the skill `product-research:use-case-plan-my-cycle`, passing it the argument given to this command: $ARGUMENTS
 
 Then run the `use-case-plan-my-cycle` workflow of the `product-research` plugin, as that skill says. It sits at `../../workflows/use-case-plan-my-cycle.yml` from the skill's base directory.
 

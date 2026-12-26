@@ -181,7 +181,6 @@ Role: commands. Lives at `plugins/admin-commands/commands/`
 | `branch-promotion-pr` | `branch-promotion-pr` | Open promotion draft PR between long-lived branches; changelog by tracker issue; verify release deploy. |
 | `ship-feature-pr-feature-pr` | `ship-feature-pr-feature-pr` | Ship feature PR end to end: open PR, local gates, squash-merge, cleanup, back-port, promotion PR, tracker docs. |
 | `sst-stage-operating` | `sst-stage-operating` | SST ops: remove CloudFormation export, fix missing/unbound secret, wipe SST stage. |
-|| `next-optimizing` | `next-optimizing` | Report what's next: open PRs, runs, worktrees, rank at most 5 next actions, or print progress bar. |
 
 ---
 
@@ -313,7 +312,7 @@ Role: maintainer. Lives at `plugins/maintainer-skills/skills/`
 - [`init-product-context`](skills/init-product-context.md)
 - [`plg-generating`](skills/plg-generating.md)
 - [`pm-reviewer-agent-soul`](skills/pm-reviewer-agent-soul.md)
-- [`reviewing`](skills/reviewing.md)
+- [`prd-reviewing`](skills/prd-reviewing.md)
 - [`use-case-refresh-site-ui`](skills/use-case-refresh-site-ui.md)
 - [`use-case-idea-to-prd`](skills/use-case-idea-to-prd.md)
 - [`use-case-plan-my-cycle`](skills/use-case-plan-my-cycle.md)
