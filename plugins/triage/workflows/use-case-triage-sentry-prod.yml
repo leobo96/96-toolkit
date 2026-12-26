@@ -2,12 +2,14 @@ name: use-case-triage-sentry-prod
 kind: workflow
 description: "Triage unresolved PROD error-monitoring issues. Ranked by user and revenue impact, root-caused and grouped, with specs drafted in the report. Investigation only, report-only."
 depends_on:
+  - skill: error-triaging
+    reason: "Holds the rules for every step"
   - skill: error-monitor-port
     reason: "Reads prod error monitoring issues"
 steps:
   - id: pull-errors
     inputs:
-      time_window: "{{ inputs.time_window or '24h' }}"
+      time_window: "{{ inputs.time_window or '30d' }}"
     outputs:
       - error_issues
       - total_count

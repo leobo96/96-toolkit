@@ -5,11 +5,11 @@ inputs:
   - name: base_branch
     type: string
 depends_on:
-  - skill: use-case-checks-preflight
+  - skill: preflight-checking
   - skill: releases-releasing
 steps:
   - id: preflight
-    skill: use-case-checks-preflight
+    skill: preflight-checking
     inputs:
       action: "hotfix-check"
     depends_on: []

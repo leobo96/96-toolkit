@@ -6,6 +6,13 @@ A module is a plugin, of one of three kinds, declared in its heading. A **role**
 
 Every command a person can type. Each loads the owning skill in another plugin and runs its use-case workflow.
 
+- command `wizard`
+- command `scaffold-exercises`
+- command `resume-e2e-audit`
+- command `declutter-cleanup`
+- command `dev-servers`
+- command `feature-map`
+- command `monorepo-health-check`
 - command `add-rule`
 - command `auq`
 - command `audit-prompts`
@@ -66,6 +73,18 @@ Depends on: none
 
 DevEx skills: improve agent capabilities, set context, change model mix, codebase health (monorepo, declutter), enforcement discovery.
 
+- skill `wizard-script-writing`
+- skill `exercise-scaffolding`
+- skill `repo-decluttering`
+- skill `dev-server-starting`
+- skill `feature-mapping`
+- skill `monorepo-health-checking`
+- skill `use-case-wizard`
+- skill `use-case-scaffold-exercises`
+- skill `use-case-declutter-cleanup`
+- skill `use-case-dev-servers`
+- skill `use-case-feature-map`
+- skill `use-case-monorepo-health-check`
 - skill `use-case-add-skills`
 - skill `use-case-find-enforcement-opportunities`
 - skill `use-case-audit-prompts`
@@ -99,6 +118,7 @@ Engineering skills catalogue: product-engineering rules for backend (serverless,
 - skill `eng-agent-soul`
 - skill `eng-reviewer-agent-soul`
 - skill `use-case-extract-components`
+- skill `component-extracting`
 - skill `frontend-api-rules`
 - skill `frontend-craft-rules`
 - skill `react-component-rules`
@@ -129,6 +149,7 @@ Documentation skills: docs governance — every doc produced is saved in docs/ra
 - skill `use-case-handoff`
 - skill `slide-artifact-creating`
 - skill `use-case-curate-wiki`
+- skill `wiki-curating`
 - skill `decision-artifact-creating`
 - skill `docs-rules`
 - skill `handoff-giving`
@@ -136,6 +157,7 @@ Documentation skills: docs governance — every doc produced is saved in docs/ra
 - skill `librarian-reviewer-agent-soul`
 - workflow `use-case-write-docs`
 - skill `use-case-write-support-articles`
+- skill `support-article-writing`
 - skill `wiki-rules`
 - skill `team-message-writing`
 
@@ -170,6 +192,8 @@ Depends on: none
 
 Platform and release skills: SST stage ops, cloud infrastructure management, ship PRs, promotion PRs, git flow release, back-port, retarget branch, persisted schema migration — platform/release manager for prod deployments.
 
+- skill `use-case-migrate-stored-shape`
+- skill `use-case-link-satellite-app`
 - agent `platform`
 - skill `releases-releasing`
 - skill `merge-gating`
@@ -177,6 +201,7 @@ Platform and release skills: SST stage ops, cloud infrastructure management, shi
 - skill `platform-agent-soul`
 - skill `pr-hygiene-gating`
 - skill `use-case-checks-preflight`
+- skill `preflight-checking`
 - skill `satellite-app-linking`
 - skill `sst-stage-operating`
 
@@ -193,6 +218,7 @@ Product platform and product-feature skills: code review conventions, frontend l
 - skill `ddd-cqrs-rules`
 - skill `email-rules`
 - skill `use-case-extract-components`
+- skill `component-extracting`
 - skill `frontend-api-rules`
 - skill `frontend-craft-rules`
 - skill `react-component-rules`
@@ -205,6 +231,7 @@ Product platform and product-feature skills: code review conventions, frontend l
 - skill `zod-schema-rules`
 - skill `use-case-ci-failure-fixing`
 - skill `use-case-checks-preflight`
+- skill `preflight-checking`
 - skill `pr-hygiene-gating`
 - skill `satellite-app-linking`
 
@@ -236,9 +263,13 @@ Triage slice: the unresolved prod and non-prod error-monitoring issues, Dependab
 - skill `use-case-triage-sentry-nonprod`
 - workflow `use-case-run-prod-error-resolution`
 - skill `use-case-triage-sentry-prod`
+- skill `error-triaging`
 - skill `use-case-triage-dependabot`
+- skill `dependabot-triaging`
 - skill `use-case-triage-inbox`
+- skill `inbox-triaging`
 - skill `use-case-triage-pr-comments`
+- skill `pr-comment-triaging`
 
 Depends on: integrations (tracker, support-inbox, error-monitor, library-docs)
 
@@ -246,6 +277,9 @@ Depends on: integrations (tracker, support-inbox, error-monitor, library-docs)
 
 UI design as a library: design-system rules, tokens, components and contracts, canvas specs, UI copy, motion, prototypes, user-journey flows, UX rules and the adversarial critique review for screens, flows and prototypes.
 
+- skill `use-case-plan-from-prototype`
+- skill `use-case-run-design-flow`
+- skill `use-case-build-component-library`
 - agent `prototype-builder`
 - agent `prototype-reviewer`
 - agent `mockup-builder`
@@ -290,6 +324,7 @@ Product research skills catalogue: idea to PRD, PRD to tracker work, tracker iss
 - skill `practices-emailing`
 - skill `feature-evidence-gathering`
 - skill `use-case-init-product`
+- skill `product-context-initializing`
 - skill `plan-braining`
 - skill `plg-generating`
 - skill `pm-reviewer-agent-soul`
@@ -297,9 +332,12 @@ Product research skills catalogue: idea to PRD, PRD to tracker work, tracker iss
 - skill `use-case-run-idea-to-prd`
 - skill `use-case-plan-my-cycle`
 - skill `use-case-prd-to-tracker-work`
+- skill `prd-work-planning`
 - skill `use-case-product-discovery`
+- skill `product-discovering`
 - workflow `use-case-product-flow-coordination`
 - skill `use-case-redesign-brief`
+- skill `redesign-briefing`
 - skill `ux-researcher-agent-soul`
 
 Depends on: none
@@ -311,6 +349,7 @@ Visual design shared by every surface, as a library: visual foundations (hierarc
 - agent `visual-design-builder`
 - agent `visual-design-reviewer`
 - skill `use-case-refresh-site-ui`
+- skill `site-ui-refreshing`
 - skill `color-rules`
 - skill `model-designing`
 - skill `foundations-rules`
@@ -321,8 +360,10 @@ Visual design shared by every surface, as a library: visual foundations (hierarc
 - skill `visual-design-builder-agent-soul`
 - skill `visual-design-reviewer-agent-soul`
 - skill `use-case-init-design`
+- skill `design-system-initializing`
 - skill `web-design-rules`
 - skill `use-case-create-web-page`
+- skill `web-page-building`
 - skill `use-case-refresh-web-page`
 
 Depends on: none
@@ -331,10 +372,13 @@ Depends on: none
 
 Quality assurance skills: independent verification before completion, test architecture and layers, test suite auditing, QA sign-off gate before shipping.
 
+- workflow `use-case-resume-e2e-audit`
+- skill `use-case-resume-e2e-audit`
 - agent `qa`
 - workflow `use-case-ci-failure-fixing`
 - skill `verification-bug-fixing`
 - skill `use-case-e2e-score-to-max`
+- skill `e2e-score-raising`
 - skill `journey-walking`
 - skill `ui-done-rules`
 - workflow `use-case-pre-launch-sweep`

@@ -11,6 +11,8 @@ inputs:
     description: "PR number or empty to infer from current branch"
     required: false
 depends_on:
+  - skill: feature-mapping
+    reason: "Holds the rules for every step"
   - skill: agent-conduct
     reason: "Requires agent-conduct dependency port"
 steps:

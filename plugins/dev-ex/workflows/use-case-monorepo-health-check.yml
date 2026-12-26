@@ -2,7 +2,9 @@ name: use-case-monorepo-health-check
 kind: workflow
 description: "Audit monorepo health — typechecking, dependency resolution, lockfile conflicts, workspace exports, Biome/Grit plugin cost."
 inputs: []
-depends_on: []
+depends_on:
+  - skill: monorepo-health-checking
+    reason: "Holds the rules for every step"
 steps:
   - id: typecheck-audit
     inputs:
@@ -22,7 +24,20 @@ steps:
     outputs:
       - plugin_result
     depends_on: []
+  - id: lint-audit
+    description: "Run the repo's lint check and capture the whole output; 'skipped: <reason>' when it has none."
+    depends_on: []
+  - id: test-audit
+    description: "Run the repo's tests check and capture the whole output; 'skipped: <reason>' when it has none."
+    depends_on: []
+  - id: dead-code-audit
+    description: "Run the repo's dead code check and capture the whole output; 'skipped: <reason>' when it has none."
+    depends_on: []
+  - id: shell-lint-audit
+    description: "Run the repo's shell lint check and capture the whole output; 'skipped: <reason>' when it has none."
+    depends_on: []
   - id: compute-score
+    description: "Score the categories of references/composite-score.md; report dependency and plugin findings unscored."
     inputs:
       typecheck: "{{ steps.typecheck-audit.outputs.typecheck_result }}"
       dependency: "{{ steps.dependency-audit.outputs.dependency_result }}"
@@ -33,6 +48,10 @@ steps:
       - typecheck-audit
       - dependency-audit
       - biome-grit-audit
+      - lint-audit
+      - test-audit
+      - dead-code-audit
+      - shell-lint-audit
 timeout: 600
 retries: 1
 on_failure: escalate_to_user

@@ -123,6 +123,11 @@
       "permanent": true
     },
     {
+      "source": "/skills/component-extracting{/}?",
+      "destination": "/en/docs/plugins/engineering/skills/component-extracting/",
+      "permanent": true
+    },
+    {
       "source": "/skills/components-designing{/}?",
       "destination": "/en/docs/plugins/ui-design/skills/components-designing/",
       "permanent": true
@@ -188,13 +193,28 @@
       "permanent": true
     },
     {
+      "source": "/skills/dependabot-triaging{/}?",
+      "destination": "/en/docs/plugins/triage/skills/dependabot-triaging/",
+      "permanent": true
+    },
+    {
       "source": "/skills/design-repository-port{/}?",
       "destination": "/en/docs/plugins/integrations/skills/design-repository-port/",
       "permanent": true
     },
     {
+      "source": "/skills/design-system-initializing{/}?",
+      "destination": "/en/docs/plugins/visual/skills/design-system-initializing/",
+      "permanent": true
+    },
+    {
       "source": "/skills/design-system-rules{/}?",
       "destination": "/en/docs/plugins/ui-design/skills/design-system-rules/",
+      "permanent": true
+    },
+    {
+      "source": "/skills/dev-server-starting{/}?",
+      "destination": "/en/docs/plugins/dev-ex/skills/dev-server-starting/",
       "permanent": true
     },
     {
@@ -205,6 +225,11 @@
     {
       "source": "/skills/docs-rules{/}?",
       "destination": "/en/docs/plugins/documentation/skills/docs-rules/",
+      "permanent": true
+    },
+    {
+      "source": "/skills/e2e-score-raising{/}?",
+      "destination": "/en/docs/plugins/qa/skills/e2e-score-raising/",
       "permanent": true
     },
     {
@@ -223,8 +248,23 @@
       "permanent": true
     },
     {
+      "source": "/skills/error-triaging{/}?",
+      "destination": "/en/docs/plugins/triage/skills/error-triaging/",
+      "permanent": true
+    },
+    {
+      "source": "/skills/exercise-scaffolding{/}?",
+      "destination": "/en/docs/plugins/dev-ex/skills/exercise-scaffolding/",
+      "permanent": true
+    },
+    {
       "source": "/skills/feature-evidence-gathering{/}?",
       "destination": "/en/docs/plugins/product-research/skills/feature-evidence-gathering/",
+      "permanent": true
+    },
+    {
+      "source": "/skills/feature-mapping{/}?",
+      "destination": "/en/docs/plugins/dev-ex/skills/feature-mapping/",
       "permanent": true
     },
     {
@@ -260,6 +300,11 @@
     {
       "source": "/skills/harness-designing{/}?",
       "destination": "/en/docs/plugins/ui-design/skills/harness-designing/",
+      "permanent": true
+    },
+    {
+      "source": "/skills/inbox-triaging{/}?",
+      "destination": "/en/docs/plugins/triage/skills/inbox-triaging/",
       "permanent": true
     },
     {
@@ -328,6 +373,11 @@
       "permanent": true
     },
     {
+      "source": "/skills/monorepo-health-checking{/}?",
+      "destination": "/en/docs/plugins/dev-ex/skills/monorepo-health-checking/",
+      "permanent": true
+    },
+    {
       "source": "/skills/opendesign-artifact{/}?",
       "destination": "/en/docs/plugins/integrations/skills/opendesign-artifact/",
       "permanent": true
@@ -353,6 +403,11 @@
       "permanent": true
     },
     {
+      "source": "/skills/pr-comment-triaging{/}?",
+      "destination": "/en/docs/plugins/triage/skills/pr-comment-triaging/",
+      "permanent": true
+    },
+    {
       "source": "/skills/pr-hygiene-gating{/}?",
       "destination": "/en/docs/plugins/platform/skills/pr-hygiene-gating/",
       "permanent": true
@@ -368,13 +423,33 @@
       "permanent": true
     },
     {
+      "source": "/skills/prd-work-planning{/}?",
+      "destination": "/en/docs/plugins/product-research/skills/prd-work-planning/",
+      "permanent": true
+    },
+    {
       "source": "/skills/preferences-reading{/}?",
       "destination": "/en/docs/plugins/session/skills/preferences-reading/",
       "permanent": true
     },
     {
+      "source": "/skills/preflight-checking{/}?",
+      "destination": "/en/docs/plugins/platform/skills/preflight-checking/",
+      "permanent": true
+    },
+    {
       "source": "/skills/principles-coding{/}?",
       "destination": "/en/docs/plugins/engineering/skills/principles-coding/",
+      "permanent": true
+    },
+    {
+      "source": "/skills/product-context-initializing{/}?",
+      "destination": "/en/docs/plugins/product-research/skills/product-context-initializing/",
+      "permanent": true
+    },
+    {
+      "source": "/skills/product-discovering{/}?",
+      "destination": "/en/docs/plugins/product-research/skills/product-discovering/",
       "permanent": true
     },
     {
@@ -413,6 +488,11 @@
       "permanent": true
     },
     {
+      "source": "/skills/redesign-briefing{/}?",
+      "destination": "/en/docs/plugins/product-research/skills/redesign-briefing/",
+      "permanent": true
+    },
+    {
       "source": "/skills/refero-design-repo{/}?",
       "destination": "/en/docs/plugins/integrations/skills/refero-design-repo/",
       "permanent": true
@@ -420,6 +500,11 @@
     {
       "source": "/skills/releases-releasing{/}?",
       "destination": "/en/docs/plugins/platform/skills/releases-releasing/",
+      "permanent": true
+    },
+    {
+      "source": "/skills/repo-decluttering{/}?",
+      "destination": "/en/docs/plugins/dev-ex/skills/repo-decluttering/",
       "permanent": true
     },
     {
@@ -465,6 +550,11 @@
     {
       "source": "/skills/sign-off-securing{/}?",
       "destination": "/en/docs/plugins/security/skills/sign-off-securing/",
+      "permanent": true
+    },
+    {
+      "source": "/skills/site-ui-refreshing{/}?",
+      "destination": "/en/docs/plugins/visual/skills/site-ui-refreshing/",
       "permanent": true
     },
     {
@@ -515,6 +605,11 @@
     {
       "source": "/skills/storybook-rules{/}?",
       "destination": "/en/docs/plugins/engineering/skills/storybook-rules/",
+      "permanent": true
+    },
+    {
+      "source": "/skills/support-article-writing{/}?",
+      "destination": "/en/docs/plugins/documentation/skills/support-article-writing/",
       "permanent": true
     },
     {
@@ -628,6 +723,11 @@
       "permanent": true
     },
     {
+      "source": "/skills/use-case-build-component-library{/}?",
+      "destination": "/en/docs/plugins/ui-design/skills/use-case-build-component-library/",
+      "permanent": true
+    },
+    {
       "source": "/skills/use-case-checks-preflight{/}?",
       "destination": "/en/docs/plugins/platform/skills/use-case-checks-preflight/",
       "permanent": true
@@ -658,6 +758,16 @@
       "permanent": true
     },
     {
+      "source": "/skills/use-case-declutter-cleanup{/}?",
+      "destination": "/en/docs/plugins/dev-ex/skills/use-case-declutter-cleanup/",
+      "permanent": true
+    },
+    {
+      "source": "/skills/use-case-dev-servers{/}?",
+      "destination": "/en/docs/plugins/dev-ex/skills/use-case-dev-servers/",
+      "permanent": true
+    },
+    {
       "source": "/skills/use-case-e2e-score-to-max{/}?",
       "destination": "/en/docs/plugins/qa/skills/use-case-e2e-score-to-max/",
       "permanent": true
@@ -665,6 +775,11 @@
     {
       "source": "/skills/use-case-extract-components{/}?",
       "destination": "/en/docs/plugins/engineering/skills/use-case-extract-components/",
+      "permanent": true
+    },
+    {
+      "source": "/skills/use-case-feature-map{/}?",
+      "destination": "/en/docs/plugins/dev-ex/skills/use-case-feature-map/",
       "permanent": true
     },
     {
@@ -690,6 +805,26 @@
     {
       "source": "/skills/use-case-init-product{/}?",
       "destination": "/en/docs/plugins/product-research/skills/use-case-init-product/",
+      "permanent": true
+    },
+    {
+      "source": "/skills/use-case-link-satellite-app{/}?",
+      "destination": "/en/docs/plugins/platform/skills/use-case-link-satellite-app/",
+      "permanent": true
+    },
+    {
+      "source": "/skills/use-case-migrate-stored-shape{/}?",
+      "destination": "/en/docs/plugins/platform/skills/use-case-migrate-stored-shape/",
+      "permanent": true
+    },
+    {
+      "source": "/skills/use-case-monorepo-health-check{/}?",
+      "destination": "/en/docs/plugins/dev-ex/skills/use-case-monorepo-health-check/",
+      "permanent": true
+    },
+    {
+      "source": "/skills/use-case-plan-from-prototype{/}?",
+      "destination": "/en/docs/plugins/ui-design/skills/use-case-plan-from-prototype/",
       "permanent": true
     },
     {
@@ -728,8 +863,23 @@
       "permanent": true
     },
     {
+      "source": "/skills/use-case-resume-e2e-audit{/}?",
+      "destination": "/en/docs/plugins/qa/skills/use-case-resume-e2e-audit/",
+      "permanent": true
+    },
+    {
       "source": "/skills/use-case-retarget-branch{/}?",
       "destination": "/en/docs/plugins/release/skills/use-case-retarget-branch/",
+      "permanent": true
+    },
+    {
+      "source": "/skills/use-case-run-design-flow{/}?",
+      "destination": "/en/docs/plugins/ui-design/skills/use-case-run-design-flow/",
+      "permanent": true
+    },
+    {
+      "source": "/skills/use-case-scaffold-exercises{/}?",
+      "destination": "/en/docs/plugins/dev-ex/skills/use-case-scaffold-exercises/",
       "permanent": true
     },
     {
@@ -760,6 +910,11 @@
     {
       "source": "/skills/use-case-triage-sentry-prod{/}?",
       "destination": "/en/docs/plugins/triage/skills/use-case-triage-sentry-prod/",
+      "permanent": true
+    },
+    {
+      "source": "/skills/use-case-wizard{/}?",
+      "destination": "/en/docs/plugins/dev-ex/skills/use-case-wizard/",
       "permanent": true
     },
     {
@@ -808,8 +963,23 @@
       "permanent": true
     },
     {
+      "source": "/skills/web-page-building{/}?",
+      "destination": "/en/docs/plugins/visual/skills/web-page-building/",
+      "permanent": true
+    },
+    {
+      "source": "/skills/wiki-curating{/}?",
+      "destination": "/en/docs/plugins/documentation/skills/wiki-curating/",
+      "permanent": true
+    },
+    {
       "source": "/skills/wiki-rules{/}?",
       "destination": "/en/docs/plugins/documentation/skills/wiki-rules/",
+      "permanent": true
+    },
+    {
+      "source": "/skills/wizard-script-writing{/}?",
+      "destination": "/en/docs/plugins/dev-ex/skills/wizard-script-writing/",
       "permanent": true
     },
     {

@@ -53,7 +53,7 @@ The only place an alias is bound to a plugin. A plugin's text says "the `<alias>
 | `prototype-gate` | capability | `ui-design` | `prototype-planning` | optional |
 | `product-manager` | capability | `product-research` | `product-researcher` | optional |
 | `product-flow` | knowledge | `product-research` | `issue-tracker-creating` | optional |
-| `product-context` | knowledge | `product-research` | `use-case-init-product` | optional |
+| `product-context` | knowledge | `product-research` | `product-context-initializing` | optional |
 | `maintainer` | capability | `management` | `manager-entry` | optional |
 | `promotion` | capability | `platform` | `platform` | optional |
 | `quality-assurance` | capability | `qa` | `qa` | optional |
@@ -94,12 +94,12 @@ The only place an alias is bound to a plugin. A plugin's text says "the `<alias>
 | `visual-review` | knowledge | `visual` | `visual-critiquing` | optional |
 | `visual-typography` | knowledge | `visual` | `typography-rules` | optional |
 | `web-design` | knowledge | `visual` | `web-design-rules` | optional |
-| `wiki-curation` | knowledge | `documentation` | `docs-rules` | optional |
+| `wiki-curation` | knowledge | `documentation` | `wiki-curating` | optional |
 | `wiki-rules` | knowledge | `documentation` | `wiki-rules` | optional |
 | `ux-patterns` | knowledge | `ui-design` | `ux-rules` | optional |
 | `motion-rules` | knowledge | `ui-design` | `ui-motion-rules` | optional |
 | `diagrams` | knowledge | `visual` | `diagram-designing` | optional |
-| `support-articles` | knowledge | `documentation` | `use-case-write-support-articles` | optional |
+| `support-articles` | knowledge | `documentation` | `support-article-writing` | optional |
 | `decision-page` | knowledge | `documentation` | `decision-artifact-creating` | optional |
 | `intercom-adapter` | knowledge | `integrations` | `intercom-support` | optional |
 
@@ -107,4 +107,4 @@ Names that stay literal because the harness needs them: an agent's `skills:` pre
 
 Commands, all in `admin`:
 
-- `admin`: `add-rule`, `auq`, `audit-prompts`, `backport`, `create-tracker-issue`, `create-web-page`, `curate-wiki`, `extract-components`, `find-enforcement-opportunities`, `init-design`, `init-product`, `write-plan`, `plan-my-cycle`, `product-discovery`, `promote`, `redesign-brief`, `refresh-web-page`, `retarget-branch`, `ship`, `triage-dependabot`, `triage-inbox`, `triage-pr-comments`, `triage-sentry-nonprod`, `triage-sentry-prod`, `create-slides-artifact`, `decision-artifact`, `handoff`, `refresh-site-ui`.
+- `admin`: `add-rule`, `auq`, `audit-prompts`, `backport`, `create-tracker-issue`, `create-web-page`, `curate-wiki`, `extract-components`, `find-enforcement-opportunities`, `init-design`, `init-product`, `write-plan`, `plan-my-cycle`, `product-discovery`, `promote`, `redesign-brief`, `refresh-web-page`, `retarget-branch`, `ship`, `triage-dependabot`, `triage-inbox`, `triage-pr-comments`, `triage-sentry-nonprod`, `triage-sentry-prod`, `create-slides-artifact`, `decision-artifact`, `handoff`, `refresh-site-ui`, `wizard`, `scaffold-exercises`, `resume-e2e-audit`, `declutter-cleanup`, `dev-servers`, `feature-map`, `monorepo-health-check`.

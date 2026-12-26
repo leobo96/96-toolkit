@@ -15,28 +15,30 @@ inputs:
     description: "Operation mode: 'refresh' to update existing, 'rebuild' to regenerate from scratch"
     default: "refresh"
 depends_on:
+  - skill: wiki-curating
+    reason: "Holds the rules for every step"
   - skill: wiki-rules
     reason: "Ensures wiki follows industry standards and governance rules"
 steps:
-  - id: read-guidelines
-    skill: wiki-rules
-    inputs:
-      action: "read"
-    outputs:
-      - guidelines
+  - id: standards
+    description: "Read the wiki standards; for a rebuild or a new structure, refresh them and prototype first."
     depends_on: []
-  - id: use-case-curate-wiki
-    inputs:
-      source_dir: "{{ inputs.source_dir }}"
-      target_langs: "{{ inputs.target_langs }}"
-      mode: "{{ inputs.mode }}"
-    outputs:
-      - pages_written
-      - structure_preserved
-      - checks_passed
-    depends_on:
-      - read-guidelines
-timeout: 600
+  - id: read_sources
+    description: "Read the raw source files that each page maps to."
+    depends_on: [standards]
+  - id: organize
+    description: "Write each page in both languages, with standfirst, sections and plugin navigation."
+    depends_on: [read_sources]
+  - id: build
+    description: "Run the wiki build script."
+    depends_on: [organize]
+  - id: check
+    description: "Keep the folders, index files and assets; judge the built pages against the wiki standards."
+    depends_on: [build]
+  - id: report
+    description: "Before and after per page: sections changed, pages added or removed."
+    depends_on: [check]
+timeout: 1800
 retries: 2
 on_failure: escalate_to_user
 idempotency_key: "{{ workflow_id }}:use-case-curate-wiki"

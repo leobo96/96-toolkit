@@ -28,14 +28,14 @@ plugins/delivery/skills/use-case-create-feature/SKILL.md|eng-reviewer
 plugins/delivery/skills/use-case-create-feature/SKILL.md|pm-reviewer
 plugins/delivery/skills/use-case-create-feature/SKILL.md|ux-researcher
 plugins/documentation/skills/use-case-docs-consistency-audit/SKILL.md|docs-rules
-plugins/product-research/skills/use-case-prd-to-tracker-work/SKILL.md|issue-tracker-creating
+plugins/product-research/skills/prd-work-planning/SKILL.md|issue-tracker-creating
 plugins/delivery/skills/use-case-refactor/SKILL.md|eng
 plugins/delivery/skills/use-case-refactor/SKILL.md|eng-reviewer
 plugins/delivery/skills/use-case-refresh-ui/SKILL.md|model-designing
 plugins/delivery/skills/use-case-refresh-ui/SKILL.md|eng
 plugins/delivery/skills/use-case-refresh-ui/SKILL.md|eng-reviewer
 plugins/delivery/skills/use-case-refresh-ui/SKILL.md|prototype-reviewer
-plugins/triage/skills/use-case-triage-inbox/references/triage-inbox-execution.md|main
+plugins/triage/skills/inbox-triaging/references/triage-inbox-execution.md|main
 plugins/documentation/skills/use-case-write-docs/SKILL.md|docs-rules
 plugins/session/skills/question-asking/SKILL.md|preferences-reading
 plugins/dev-ex/skills/skills-organization-adding/references/organization-map.md|agent-behavior-rules
@@ -59,8 +59,8 @@ plugins/platform/skills/pr-hygiene-gating/references/stale-pr-triage.md|use-case
 plugins/platform/skills/sst-stage-operating/references/fix-secret-issue.md|use-case-ship
 plugins/product-research/skills/practices-emailing/SKILL.md|email
 plugins/product-research/skills/prd-reviewing/references/scope-challenge.md|principles-coding
-plugins/visual/skills/use-case-refresh-site-ui/SKILL.md|model-designing
-plugins/qa/skills/use-case-e2e-score-to-max/SKILL.md|decision-artifact
+plugins/visual/skills/site-ui-refreshing/SKILL.md|model-designing
+plugins/qa/skills/e2e-score-raising/SKILL.md|decision-artifact
 plugins/qa/skills/test-architecture-rules/SKILL.md|main
 plugins/qa/skills/test-architecture-rules/references/layers-and-e2e.md|main
 plugins/qa/skills/test-suite-auditing/references/import-time-mode.md|main
@@ -87,16 +87,16 @@ plugins/visual/skills/model-designing/references/parts-map.md|prototype-designin
 # the owner preferences-reading name the release command `promote` as the human-only step.
 plugins/session/skills/preferences-reading/references/preferences-reading.md|use-case-promote
 # triage-inbox hands support-article work to the support-articles use case (cross-slice by design until that skill gets a home of its own).
-plugins/triage/skills/use-case-triage-inbox/SKILL.md|use-case-write-support-articles
+plugins/triage/skills/inbox-triaging/SKILL.md|use-case-write-support-articles
 # triage-inbox references the intercom-support adapter and decision-artifact skill by name (pre-existing cross-references; candidates for registry alias dependencies).
-plugins/triage/skills/use-case-triage-inbox/SKILL.md|intercom-support
-plugins/triage/skills/use-case-triage-inbox/references/triage-inbox-execution.md|decision-artifact
+plugins/triage/skills/inbox-triaging/SKILL.md|intercom-support
+plugins/triage/skills/inbox-triaging/references/triage-inbox-execution.md|decision-artifact
 plugins/designing-ui/skills/prototype-planning/SKILL.md|plan
 # resume-e2e-audit resumes the qa e2e audit; it names that skill on purpose.
 plugins/dev-ex/skills/resume-e2e-audit/SKILL.md|use-case-e2e-score-to-max
 
 # cross-plugin references from renamed skills (2026-12-21)
-plugins/visual/skills/use-case-refresh-site-ui/SKILL.md|opendesign-artifact
+plugins/visual/skills/site-ui-refreshing/SKILL.md|opendesign-artifact
 plugins/qa/skills/test-architecture-rules/SKILL.md|spec-driven-coding
 plugins/qa/skills/test-architecture-rules/references/test-traps.md|spec-driven-coding
 plugins/qa/skills/test-architecture-rules/references/where-tests-run.md|spec-driven-coding
@@ -123,3 +123,4 @@ plugins/ui-design/skills/prototype-planning/SKILL.md|plan
 plugins/dev-ex/skills/skills-naming-rules/SKILL.md|admin
 plugins/dev-ex/skills/skills-writing/references/skill-conventions.md|admin
 plugins/documentation/skills/use-case-handoff/SKILL.md|handoff
+plugins/dev-ex/skills/feature-mapping/NOTICE.md|feature-map

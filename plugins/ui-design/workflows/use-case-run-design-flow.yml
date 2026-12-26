@@ -1,0 +1,36 @@
+name: use-case-run-design-flow
+kind: workflow
+description: "Job: the whole design flow is asked: references, a decision page and a prototype from the recorded choices."
+inputs:
+  - name: argument
+    type: string
+    description: "The argument given to the job"
+outputs:
+  - name: report
+    type: string
+depends_on:
+  - skill: design-flow-agent-soul
+    reason: "Holds the rules for every step"
+steps:
+  - id: preconditions
+    description: "Check that the budget gate was answered and the visual-direction document is in the brief; stop if either is missing."
+    depends_on: []
+  - id: references
+    description: "Curate and tag the Mobbin and Refero results, one tag per design decision."
+    depends_on: [preconditions]
+  - id: decision_page
+    description: "One page with two or three options per decision; wait for the person's choices."
+    depends_on: [references]
+  - id: design_gate
+    description: "Check DESIGN.md and the component library; if missing, stop and propose the use-case-build-component-library job."
+    depends_on: [decision_page]
+  - id: prototype
+    description: "Build the throwaway prototype from the recorded decisions."
+    depends_on: [design_gate]
+  - id: report
+    description: "Report paths, decisions, checks and what was not verified."
+    depends_on: [prototype]
+timeout: 86400
+retries: 0
+on_failure: escalate_to_user
+idempotency_key: "{{ workflow_id }}:run-design-flow"

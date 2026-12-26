@@ -6,7 +6,9 @@ inputs:
     type: string
     required: true
     description: "The manual procedure to turn into an interactive wizard."
-depends_on: []
+depends_on:
+  - skill: wizard-script-writing
+    reason: "Holds the rules for every step"
 steps:
   - id: scope-procedure
     inputs:

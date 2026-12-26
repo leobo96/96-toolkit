@@ -11,7 +11,7 @@ capabilities:
   preconditions:
   effects:
     - asks_user: true
-      writes_outside: false
+      writes_outside: true
   eval:
     pass_criteria:
       - Skill completes without error

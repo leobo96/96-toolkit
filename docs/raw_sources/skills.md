@@ -6,6 +6,40 @@ Agents (preloaded skills per agent are in each plugin's `agents/` folder): `mana
 
 | Skill | Plugin | Layer | Role |
 |---|---|---|---|
+| `use-case-migrate-stored-shape` | platform | application | platform |
+| `use-case-link-satellite-app` | platform | application | platform |
+| `use-case-plan-from-prototype` | ui-design | application | ui-design |
+| `use-case-run-design-flow` | ui-design | application | ui-design |
+| `use-case-build-component-library` | ui-design | application | ui-design |
+| `wizard-script-writing` | dev-ex | domain | dev-ex |
+| `exercise-scaffolding` | dev-ex | domain | dev-ex |
+| `repo-decluttering` | dev-ex | domain | dev-ex |
+| `dev-server-starting` | dev-ex | domain | dev-ex |
+| `feature-mapping` | dev-ex | domain | dev-ex |
+| `monorepo-health-checking` | dev-ex | domain | dev-ex |
+| `use-case-wizard` | dev-ex | application | dev-ex |
+| `use-case-scaffold-exercises` | dev-ex | application | dev-ex |
+| `use-case-declutter-cleanup` | dev-ex | application | dev-ex |
+| `use-case-dev-servers` | dev-ex | application | dev-ex |
+| `use-case-feature-map` | dev-ex | application | dev-ex |
+| `use-case-monorepo-health-check` | dev-ex | application | dev-ex |
+| `use-case-resume-e2e-audit` | qa | application | qa |
+| `wiki-curating` | documentation | domain | librarian |
+| `support-article-writing` | documentation | domain | Product Ops |
+| `component-extracting` | engineering | domain | eng |
+| `preflight-checking` | platform | domain | platform |
+| `product-context-initializing` | product-research | domain | ux-researcher |
+| `design-system-initializing` | visual | domain | visual |
+| `prd-work-planning` | product-research | domain | ux-researcher |
+| `product-discovering` | product-research | domain | ux-researcher |
+| `redesign-briefing` | product-research | domain | ux-researcher |
+| `e2e-score-raising` | qa | domain | qa |
+| `inbox-triaging` | triage | domain | platform |
+| `dependabot-triaging` | triage | domain | platform |
+| `pr-comment-triaging` | triage | domain | platform |
+| `error-triaging` | triage | domain | platform |
+| `web-page-building` | visual | domain | visual |
+| `site-ui-refreshing` | visual | domain | visual |
 | `use-case-idea-to-prd` | product-research | domain | ux-researcher |
 | `init-product-context` | product-research | domain | ux-researcher |
 | `use-case-prd-to-tracker-work` | product-research | application | ux-researcher |

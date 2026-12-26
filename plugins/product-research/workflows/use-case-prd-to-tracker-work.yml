@@ -2,28 +2,30 @@ name: use-case-prd-to-tracker-work
 kind: workflow
 description: "Turn a decided PRD into tracker milestones and issues."
 depends_on:
+  - skill: prd-work-planning
+    reason: "Holds the rules for every step"
   - skill: tracker-port
     reason: "Creates tracker milestones and issues"
 steps:
-  - id: read-prd
-    inputs:
-      prd_page: "{{ inputs.prd_page }}"
-    outputs:
-      - features
-      - acceptance_criteria
-      - milestones
+  - id: find_state
+    description: "Locate the feature, read the PRD page, its decisions and the tracker project, and say which stages run."
     depends_on: []
-  - id: create-tracker-issues
-    inputs:
-      features: "{{ steps.read-prd.outputs.features }}"
-      acceptance_criteria: "{{ steps.read-prd.outputs.acceptance_criteria }}"
-      milestones: "{{ steps.read-prd.outputs.milestones }}"
-    outputs:
-      - tracker_issues
-      - tracker_links
-    depends_on:
-      - read-prd
-timeout: 1800
+  - id: milestones
+    description: "Propose the milestones, get the person's confirmation, then create them."
+    depends_on: [find_state]
+  - id: issues
+    description: "One macro issue per milestone and its sub-issues by package, each with a due date."
+    depends_on: [milestones]
+  - id: triage
+    description: "Check every project issue against the current page version."
+    depends_on: [issues]
+  - id: project
+    description: "Update the project description, milestone table and page link."
+    depends_on: [triage]
+  - id: build_handoff
+    description: "Hand each sized sub-issue to the orchestrator. Never implement here."
+    depends_on: [project]
+timeout: 3600
 retries: 2
 on_failure: escalate_to_user
 idempotency_key: "{{ workflow_id }}:prd-to-tracker-work"

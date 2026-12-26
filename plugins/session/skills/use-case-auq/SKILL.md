@@ -24,4 +24,4 @@ Asked to do this task itself (not loaded only for its rules): run `../../workflo
 
 # Ask the person
 
-The rules live in the `question-asking` skill: load it, pass it the argument this skill was given, and follow it. This skill only runs the job.
+The rules live in the `question-asking` skill: load it, pass it the argument this skill was given, and follow it. The rules skill wins when a workflow step disagrees with it. This skill only runs the job.

@@ -32,8 +32,8 @@ capabilities:
       reason: References backport in skill body
     - skill: pr-hygiene-gating
       reason: References pr-hygiene-gating in skill body
-    - skill: use-case-checks-preflight
-      reason: References use-case-checks-preflight in skill body
+    - skill: preflight-checking
+      reason: References preflight-checking in skill body
   effects:
     - asks_user: false
       writes_outside: false
@@ -63,7 +63,7 @@ Impersonating this role loads these skills:
 - `use-case-retarget-branch` — Rebase conflicting PRs and move feature branches to another base.
 - `migration-schema-persisting` — Multi-PR migration with deploy-safe gates when a persisted row's stored shape changes.
 - `sst-stage-operating` — CloudFormation export removal, secret fixes, full stage wipes.
-- `use-case-checks-preflight` — Before a branch or hotfix: overlapping work, stale base, cloud account, ownership.
+- `preflight-checking` — Before a branch or hotfix: overlapping work, stale base, cloud account, ownership.
 - `pr-hygiene-gating` — Pre-PR gate and PR body lint, report only.
 - `satellite-app-linking` — A new web app the main app sends users to: per-stage address, env, sign-in redirect, backend origin.
 

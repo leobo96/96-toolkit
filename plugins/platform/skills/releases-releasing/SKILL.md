@@ -15,8 +15,8 @@ capabilities:
       reason: References ship in skill body
     - skill: use-case-backport
       reason: References backport in skill body
-    - skill: use-case-checks-preflight
-      reason: References use-case-checks-preflight in skill body
+    - skill: preflight-checking
+      reason: References preflight-checking in skill body
     - skill: repo-vocabulary
       reason: Requires repo-vocabulary dependency port
     - skill: owner-preferences
@@ -40,7 +40,7 @@ This flow applies unless the repo's CLAUDE.md specifies its own flow, or the use
 - **Integration branch (optional):** a long-lived branch that must receive every base-branch merge.
 - **Release branch (optional):** where production ships from.
 
-The concepts and keys the git-flow skills read (`use-case-promote`, `use-case-backport`, the hotfix skill, `use-case-ship`, `use-case-checks-preflight`) are defined in the `repo-vocabulary` dependency.
+The concepts and keys the git-flow skills read (`use-case-promote`, `use-case-backport`, the hotfix skill, `use-case-ship`, `preflight-checking`) are defined in the `repo-vocabulary` dependency.
 
 If `Base branch` has no value, ask the user once via ask-user and suggest saving the answer under that key. Flows that need an Integration or Release branch (promotion PRs, back-port) apply only when the repo's vocabulary sets it, and are skipped otherwise.
 

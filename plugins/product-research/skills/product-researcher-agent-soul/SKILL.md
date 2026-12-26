@@ -18,10 +18,10 @@ capabilities:
       reason: References issue-tracker-creating in skill body
     - skill: plg-generating
       reason: References plg-generating in skill body
-    - skill: use-case-init-product
+    - skill: product-context-initializing
       reason: References init-product in skill body
-    - skill: use-case-prd-to-tracker-work
-      reason: References use-case-prd-to-tracker-work in skill body
+    - skill: prd-work-planning
+      reason: References prd-work-planning in skill body
     - skill: prd-reviewing
       reason: References reviewing in skill body
     - skill: use-case-run-idea-to-prd
@@ -48,11 +48,11 @@ Decides PRDs from ideas: scope, priorities and trade-offs (idea → decided PRD 
 Impersonating this role loads these skills:
 
 - `use-case-run-idea-to-prd` — turn a product or marketing idea into a decided PRD page.
-- `use-case-prd-to-tracker-work` — turn a decided PRD into tracker milestones and issues.
+- `prd-work-planning` — turn a decided PRD into tracker milestones and issues.
 - `issue-tracker-creating` — author one tracker issue (engineer view, then agent context).
 - `practices-emailing` — decide product email strategy: transactional catalog, lifecycle and compliance.
 - `plg-generating` — plan or review product-led growth for a feature.
-- `use-case-init-product` — initialise a project's PRODUCT.md context layer.
+- `product-context-initializing` — initialise a project's PRODUCT.md context layer.
 - `prd-reviewing` — review a PRD (checks, P0 to P3).
 
 ## Rules

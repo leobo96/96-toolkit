@@ -1,0 +1,27 @@
+name: use-case-resume-e2e-audit
+kind: workflow
+description: "Resume an e2e spec audit: rebuild state from the votes, apply them, rescore."
+inputs:
+  - name: argument
+    type: string
+    description: "Audit artifact link or slug"
+outputs:
+  - name: report
+    type: string
+depends_on:
+  - skill: e2e-score-raising
+    reason: "Holds the rules for every step"
+steps:
+  - id: rebuild_state
+    description: "Rebuild the state from the votes, branch, logs and tracker."
+    depends_on: []
+  - id: apply_votes
+    description: "Apply the answered votes; drafts that need approval wait for it."
+    depends_on: [rebuild_state]
+  - id: rescore
+    description: "Rescore in full and republish to the same artifact."
+    depends_on: [apply_votes]
+timeout: 86400
+retries: 0
+on_failure: escalate_to_user
+idempotency_key: "{{ workflow_id }}:resume-e2e-audit"

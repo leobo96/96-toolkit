@@ -1,0 +1,49 @@
+name: use-case-build-component-library
+kind: workflow
+description: "Job: a base component library has to be built because the design system gate found none."
+inputs:
+  - name: argument
+    type: string
+    description: "The argument given to the job"
+outputs:
+  - name: report
+    type: string
+depends_on:
+  - skill: component-library-agent-soul
+    reason: "Holds the rules for every step"
+steps:
+  - id: preconditions
+    description: "Check that the budget gate was answered and the visual-direction document is in the brief; stop if either is missing."
+    depends_on: []
+  - id: references
+    description: "Get Mobbin and Refero results for component, state and composition patterns."
+    depends_on: [preconditions]
+  - id: decision_page
+    description: "One library decision page; wait for the person's choices on scope and tokens."
+    depends_on: [references]
+  - id: tokens
+    description: "Define the semantic tokens."
+    skill: tokens-designing
+    depends_on: [decision_page]
+  - id: components
+    description: "Define the base components with every state."
+    skill: components-designing
+    depends_on: [tokens]
+  - id: contracts
+    description: "Write the use-for and instead lines per component."
+    skill: contracts-designing
+    depends_on: [components]
+  - id: harness
+    description: "Set up the isolated render and review harness."
+    skill: harness-designing
+    depends_on: [contracts]
+  - id: library_prototype
+    description: "Build the showcase of all components and states."
+    depends_on: [harness]
+  - id: hand_back
+    description: "Report and hand the library back to the design flow."
+    depends_on: [library_prototype]
+timeout: 86400
+retries: 0
+on_failure: escalate_to_user
+idempotency_key: "{{ workflow_id }}:build-component-library"

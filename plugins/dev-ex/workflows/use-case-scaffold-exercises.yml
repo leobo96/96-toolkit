@@ -6,7 +6,9 @@ inputs:
     type: string
     required: true
     description: "The exercise plan (sections, exercises, variants) to scaffold."
-depends_on: []
+depends_on:
+  - skill: exercise-scaffolding
+    reason: "Holds the rules for every step"
 steps:
   - id: parse-plan
     inputs:

@@ -2,6 +2,8 @@ name: use-case-triage-sentry-nonprod
 kind: workflow
 description: "Triage unresolved NON-PROD error-monitoring issues. Grouped by stage then category, to catch regressions before promotion; report-only."
 depends_on:
+  - skill: error-triaging
+    reason: "Holds the rules for every step"
   - skill: error-monitor-port
     reason: "Reads non-prod error monitoring issues"
 steps:

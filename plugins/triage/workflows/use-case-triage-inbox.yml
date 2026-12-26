@@ -2,6 +2,8 @@ name: use-case-triage-inbox
 kind: workflow
 description: "Triage CI, error monitoring, support inbox and Linear inbox together. Opens tracker umbrella issue with 3-line TL;DR plus one table per inbox, root-causes every item, specs rest as related issues, then stops. Never implements."
 depends_on:
+  - skill: inbox-triaging
+    reason: "Holds the rules for every step"
   - skill: tracker-port
     reason: "Reads Linear inbox and creates umbrella issue"
   - skill: error-monitor-port
@@ -11,48 +13,27 @@ depends_on:
   - skill: artifact-port
     reason: "Publishes the Decisions for you page (local file when the host is not connected)"
 steps:
-  - id: pull-ci
-    inputs:
-      since: "{{ inputs.since }}"
-    outputs:
-      - failing_ci
+  - id: collect
+    description: "Read-only: pull CI, error monitor, support inbox and tracker inbox in parallel and completely; a source that cannot be pulled whole is 'not collected: <why>'."
     depends_on: []
-  - id: pull-error-monitor
-    inputs:
-      time_window: "{{ inputs.since }}"
-    outputs:
-      - error_issues
-    depends_on: []
-  - id: pull-support
-    inputs:
-      since: "{{ inputs.since }}"
-    outputs:
-      - conversations
-      - feature_requests
-    depends_on: []
-  - id: pull-linear
-    inputs:
-      since: "{{ inputs.since }}"
-    outputs:
-      - linear_items
-    depends_on: []
-  - id: root-cause
-    depends_on:
-      - pull-ci
-      - pull-error-monitor
-      - pull-support
-      - pull-linear
-  - id: umbrella-issue
-    inputs:
-      ci_failures: "{{ steps.pull-ci.outputs.failing_ci }}"
-      error_issues: "{{ steps.pull-error-monitor.outputs.error_issues }}"
-      support_items: "{{ steps.pull-support.outputs.conversations }}"
-      linear_items: "{{ steps.pull-linear.outputs.linear_items }}"
-    outputs:
-      - umbrella_issue_url
-      - sub_issues
-    depends_on:
-      - root-cause
+  - id: umbrella
+    description: "First write: open the umbrella issue with the 3-line TL;DR and one table per inbox, then read it back."
+    depends_on: [collect]
+  - id: investigate
+    description: "Investigate every item to a verified cause and a fix-ready brief; one comment on the umbrella per item."
+    depends_on: [umbrella]
+  - id: rank
+    description: "Rank all items in one table by the order in the rules."
+    depends_on: [investigate]
+  - id: group_and_spec
+    description: "Group items sharing a root cause and create a related spec issue for each fix, quarantine or defer group."
+    depends_on: [rank]
+  - id: global_plan
+    description: "Write the global plan in the umbrella: one draft PR into the base branch."
+    depends_on: [group_and_spec]
+  - id: report
+    description: "Pass the completion gate, refresh the live rows, publish the decision page and end with its link. Never implement."
+    depends_on: [global_plan]
 timeout: 1800
 retries: 2
 on_failure: escalate_to_user
