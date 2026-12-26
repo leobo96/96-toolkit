@@ -1,6 +1,6 @@
 name: use-case-create-feature
 kind: workflow
-description: "Create a new feature end-to-end: spec, design, implement, review, ship."
+description: "Create a new feature end-to-end: spec, prototype, plan, implement, review, sign off, ship."
 inputs:
   - name: feature_description
     type: string
@@ -15,8 +15,6 @@ depends_on:
     reason: "Creates tracker issues for feature work"
   - skill: spec-driven-coding
     reason: "Implements feature code"
-  - skill: use-case-run-designer-quality-review
-    reason: "Reviews design quality before implementation"
   - skill: routing-doing
     reason: "Sizes the change; the tier decides which gates below run"
   - skill: prototype-gate
@@ -37,6 +35,7 @@ depends_on:
     reason: "Opens, gates and merges the pull request"
 steps:
   - id: spec-feature
+    description: "Research, scope, and write the spec (goals, non-goals, structure, acceptance) to the Plans folder; it is the design document the next steps read."
     skill: spec-driven-coding
     inputs:
       feature_description: "{{ inputs.feature_description }}"
@@ -45,23 +44,14 @@ steps:
       - spec_path
       - feature_scope
     depends_on: []
-  - id: design-feature
-    skill: use-case-run-designer-quality-review
-    inputs:
-      surface: "{{ steps.spec-feature.outputs.feature_scope }}"
-    outputs:
-      - final_verdict
-    depends_on:
-      - spec-feature
   - id: prototype-feature
     skill: prototype-gate
     inputs:
       design_doc: "{{ steps.spec-feature.outputs.spec_path }}"
-      design_verdict: "{{ steps.design-feature.outputs.final_verdict }}"
     outputs:
       - prototype_pick
     depends_on:
-      - design-feature
+      - spec-feature
   - id: plan-feature
     skill: plan-gate
     inputs:
@@ -75,7 +65,7 @@ steps:
     skill: spec-driven-coding
     inputs:
       spec_path: "{{ steps.spec-feature.outputs.spec_path }}"
-      design_verdict: "{{ steps.design-feature.outputs.final_verdict }}"
+      prototype_pick: "{{ steps.prototype-feature.outputs.prototype_pick }}"
       plan: "{{ steps.plan-feature.outputs.plan_result }}"
     outputs:
       - files_changed
