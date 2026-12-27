@@ -2,6 +2,13 @@
 // generator (Node) and the routes (browser).
 export const sectionOf = (skillName) => (skillName.startsWith('use-case-') ? 'guides' : 'reference')
 
+// The four types of the Skills page, decided by the name.
+export const kindOf = (skillName) =>
+  skillName.startsWith('use-case-') ? 'use-case' : skillName.endsWith('-rules') ? 'rule' : skillName.endsWith('-port') ? 'port' : 'skill'
+
+// The id of an icon's symbol in public/icons.svg.
+export const iconId = (ref) => ref.replace(/[:.]/g, '-')
+
 export const typeOf = (section) => (section === 'guides' ? 'how-to' : 'reference')
 
 // The page a newcomer opens first in a plugin: its first guide (alphabetical),

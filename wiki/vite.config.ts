@@ -44,6 +44,7 @@ const routes = rootRoute('__root.tsx', [
     ]),
     route('skills', [index(m('skills', 'index')), route('$skill', m('skills', '$skill'))]),
     route('agents', [index(m('agents', 'index')), route('$agent', m('agents', '$agent'))]),
+    route('commands', [index(m('commands', 'index'))]),
     route('concepts', [index(m('docs', 'index')), route('$concept', m('docs', '$concept'))]),
     route('resources', [
       route('changelog', m('resources', 'changelog')),

@@ -1,23 +1,16 @@
 /* The wiki's look is the shared Marginalia theme, unchanged. This file adds only
    a few composed pieces as named utilities. Everything else is theme utilities in the markup. */
 @import "@leobo96/design-system/theme.css";
-
-/* Tailwind skips node_modules: scan the library so the classes only its
-   components use (responsive nav among them) are generated. */
-@source "../node_modules/@leobo96/design-system/src";
+@import "@leobo96/design-system/rail.css";
 
 /* Kill the double-tap zoom delay on interactive controls (mobile-native rule). */
 button, a, input, [role="button"] {
   touch-action: manipulation;
 }
 
-@utility scroll-mt-header {
-  scroll-margin-top: calc(var(--size-header-height) + var(--spacing-16));
-}
-
-/* A jump to any heading or section on a page lands below the sticky header. */
+/* A jump keeps some air above its heading; rail.css already clears the header. */
 main :is(h2, h3, section)[id] {
-  scroll-margin-top: calc(var(--size-header-height) + var(--spacing-16));
+  scroll-margin-top: var(--spacing-16);
 }
 
 /* The banner is prerendered: an answered one must not flash. */
@@ -36,7 +29,7 @@ main :is(h2, h3, section)[id] {
   & h2,
   & h3,
   & h4 {
-    scroll-margin-top: calc(var(--size-header-height) + var(--spacing-16));
+    scroll-margin-top: var(--spacing-16);
     margin-top: var(--spacing-32);
     font-family: var(--font-serif);
     font-size: var(--text-body);
@@ -111,32 +104,16 @@ main :is(h2, h3, section)[id] {
   }
 }
 
-/* Markdown under its own section heading: its headings step down one size. */
-@utility prose-nested {
+/* FAQ and troubleshooting: a hairline opens each entry. */
+@utility prose-entries {
   & .prose-doc h2 {
-    font-size: var(--text-body);
+    padding-top: var(--spacing-24);
+    border-top: 1px solid var(--color-border-subtle);
   }
-  & .prose-doc h3,
-  & .prose-doc h4 {
-    font-family: var(--font-mono);
-    font-size: var(--text-regular);
-  }
-  & .prose-doc h4 {
-    color: var(--color-text-secondary);
-  }
-}
-
-/* The session panel: who did it, then what. */
-@utility grid-cols-session {
-  grid-template-columns: max-content max-content minmax(0, 1fr);
 }
 
 /* A category label beside its list. */
 @utility grid-cols-label {
-  grid-template-columns: 14rem minmax(0, 1fr);
+  grid-template-columns: 10rem minmax(0, 1fr);
 }
 
-
-@utility grid-cols-halves {
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-}

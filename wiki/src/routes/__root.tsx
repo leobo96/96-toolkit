@@ -4,13 +4,16 @@ import {
   Outlet,
   Scripts,
   useLocation,
+  useRouterState,
 } from '@tanstack/react-router'
 import { Typography } from '@leobo96/design-system/src/components/Typography'
 import { WikiLayout } from '@leobo96/design-system/src/layout/WikiLayout/WikiLayout'
 import { Ast } from '../modules/_shared/ui/ui'
 import { basePath } from '../modules/_shared/data/data'
 import { isLang, t } from '../modules/_shared/lib/i18n'
-import { searchEntries } from '../modules/_shared/lib/search.js'
+import { paletteSearch } from '../modules/_shared/lib/palette'
+import { docsSidebar } from '../modules/_shared/lib/model'
+import { ContentIcon } from '../modules/_shared/ui/ContentIcon'
 import { UmamiScript } from '../modules/_shared/lib/tracking'
 import { useCookieConsent } from '../modules/_shared/lib/cookie-consent'
 import { CookieBanner } from '../modules/_shared/ui/CookieBanner'
@@ -21,6 +24,8 @@ import '../styles.css'
 const Wiki = () => {
   const location = useLocation()
   const { consent } = useCookieConsent()
+  const lost = useRouterState({ select: (s) => s.matches.some((m) => m.status === 'notFound' || m.globalNotFound) })
+  const lang = location.pathname.split('/').includes('it') ? 'it' : 'en'
   return (
   <WikiLayout
     pathname={location.pathname}
@@ -28,13 +33,15 @@ const Wiki = () => {
     isLang={isLang}
     t={t}
     Ast={Ast}
-    searchEntries={searchEntries}
+    searchEntries={paletteSearch(lang)}
+    resultIcon={(hit: any) => <ContentIcon icon={hit.icon} />}
+    sidebar={docsSidebar(true)}
+    frame={lost ? 'landing' : undefined}
     shim={SHIM}
     themeScript={THEME}
     navItems={[['docs', 'navDocs']]}
     siteName="96 Toolkit"
     openEvent="wiki:open-palette"
-    suggestions={['qa', 'use-case-bugfix', 'sign-off']}
     sourceUrl="https://github.com/leobo96/96-toolkit/edit/main/"
     headExtra={
       <>
@@ -46,7 +53,7 @@ const Wiki = () => {
     bodyScripts={<Scripts />}
   >
     <Outlet />
-    <CookieBanner lang={location.pathname.split('/').includes('it') ? 'it' : 'en'} />
+    <CookieBanner lang={lang} />
   </WikiLayout>
   )
 }
@@ -60,7 +67,7 @@ const Wiki = () => {
 const SHIM = `(function(){var h=location.hash;if(!h||h.length<3||h[1]!=='/')return;var m=location.pathname.match(/^(.*?)\\/(en|it)\\/?$/);var base=m?m[1]:location.pathname.replace(/\\/$/,'');var lang=m?m[2]:'en';fetch(base+'/redirects.json').then(function(r){return r.json()}).then(function(map){var p=h.slice(2).replace(/\\.md$/,'');var parts=p.split('/');var target=null;if(parts[0]==='skills')target=map.skills[parts[1]];else if(parts[0]==='agents')target=map.agents[parts[1]];else if(parts[0]==='plugins')target=(parts[2]==='skills'&&parts[3])?map.skills[parts[3]]:map.plugins[parts[1]];else target=map.pages[p];if(target!==null&&target!==undefined)location.replace(base+'/'+lang+'/'+target)}).catch(function(){})})()`;
 // Light first (R-light-first): dark only when the visitor chose it. Applied before
 // first paint; the shared theme's dark: variant follows [data-theme="dark"].
-const THEME = `(function(){var v;try{v=localStorage.getItem('wiki-theme')}catch(e){}document.documentElement.dataset.theme=v==='dark'?'dark':'light';try{if(localStorage.getItem('cookie-consent'))document.documentElement.dataset.consent='set'}catch(e){}})()`;
+const THEME = `(function(){document.documentElement.classList.add('js');var v;try{v=localStorage.getItem('wiki-theme')}catch(e){}document.documentElement.dataset.theme=v==='dark'?'dark':'light';try{if(localStorage.getItem('cookie-consent'))document.documentElement.dataset.consent='set'}catch(e){}})()`;
 
 export const Route = createRootRoute({
   head: () => ({

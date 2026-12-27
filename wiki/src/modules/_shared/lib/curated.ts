@@ -16,7 +16,7 @@ const itCurated: Record<string, string> = {
   'Write documentation': 'Scrivi la documentazione',
   'Turn an idea into a PRD': 'Trasforma un’idea in un PRD',
   'Refresh a UI': 'Rinnova una UI',
-  'Connect an outside tool (tracker, error monitor, Slack)': 'Collega uno strumento esterno (tracker, error monitor, Slack)',
+  'Connect an outside tool': 'Collega uno strumento esterno',
 }
 export const curated = (lang: Lang, key: string, fallback: string) =>
   lang === 'it' ? itCurated[key] || fallback : fallback

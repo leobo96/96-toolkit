@@ -37,6 +37,6 @@ export const Route = createFileRoute('/$lang/docs/plugins/$plugin/')({
       )
     }
     const p = data.plugin
-    return <PluginDetailWidget lang={lang} p={p} s={s} />
+    return <PluginDetailWidget lang={lang} p={p} />
   },
 })

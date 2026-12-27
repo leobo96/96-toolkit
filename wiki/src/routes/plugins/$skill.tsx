@@ -1,7 +1,7 @@
 import { createFileRoute, notFound } from '@tanstack/react-router'
 import { SkillDetailWidget } from '../../modules/skills/widgets/SkillDetailWidget'
-import { agents, loadBody, pluginByName, skillByName } from '../../modules/_shared/data/data'
-import { isLang, t, type Lang } from '../../modules/_shared/lib/i18n'
+import { loadBody, pluginByName, skillByName } from '../../modules/_shared/data/data'
+import { isLang, type Lang } from '../../modules/_shared/lib/i18n'
 
 export const Route = createFileRoute('/$lang/docs/plugins/$plugin/skills/$skill')({
   loader: async ({ params }) => {
@@ -20,7 +20,6 @@ export const Route = createFileRoute('/$lang/docs/plugins/$plugin/skills/$skill'
   component: () => {
     const { lang, skill, html }: any = Route.useLoaderData()
     const plugin = pluginByName[skill.plugin]
-    const s = t(lang)
-    return <SkillDetailWidget lang={lang} skill={skill} html={html} plugin={plugin} s={s} />
+    return <SkillDetailWidget lang={lang} skill={skill} html={html} plugin={plugin} />
   },
 })

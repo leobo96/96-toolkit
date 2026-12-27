@@ -1,15 +1,14 @@
 import { createFileRoute, notFound } from '@tanstack/react-router'
 import { AgentDetailWidget } from '../../modules/agents/widgets/AgentDetailWidget'
-import { agentByName, loadBody, pluginByName } from '../../modules/_shared/data/data'
-import { isLang, t, type Lang } from '../../modules/_shared/lib/i18n'
+import { agentByName } from '../../modules/_shared/data/data'
+import { isLang, type Lang } from '../../modules/_shared/lib/i18n'
 
 export const Route = createFileRoute('/$lang/docs/agents/$agent')({
-  loader: async ({ params }) => {
+  loader: ({ params }) => {
     if (!isLang(params.lang)) throw notFound()
     const agent = agentByName[params.agent]
     if (!agent) throw notFound()
-    const body = await loadBody(`agent--${agent.name}`)
-    return { lang: params.lang as Lang, agent, soulHtml: body?.souls || [] }
+    return { lang: params.lang as Lang, agent }
   },
   head: ({ loaderData }: any) => ({
     meta: [
@@ -18,9 +17,7 @@ export const Route = createFileRoute('/$lang/docs/agents/$agent')({
     ],
   }),
   component: () => {
-    const { lang, agent, soulHtml }: any = Route.useLoaderData()
-    const plugin = pluginByName[agent.plugin]
-    const s = t(lang)
-    return <AgentDetailWidget lang={lang} agent={agent} soulHtml={soulHtml} plugin={plugin} s={s} />
+    const { lang, agent }: any = Route.useLoaderData()
+    return <AgentDetailWidget lang={lang} agent={agent} />
   },
 })

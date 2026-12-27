@@ -1,89 +1,81 @@
-import { DocsPageLayout } from '@leobo96/design-system/src/layout/DocsPageLayout/DocsPageLayout'
-import { GroupedLinkList } from '@leobo96/design-system/src/components/GroupedLinkList'
-import { InstallCommand } from '@leobo96/design-system/src/components/InstallCommand'
+import { Card } from '@leobo96/design-system/src/components/Card'
+import { CardGrid } from '@leobo96/design-system/src/components/CardGrid'
 import { FallbackNote } from '@leobo96/design-system/src/components/FallbackNote'
+import { InstallCommand } from '@leobo96/design-system/src/components/InstallCommand'
 import { Typography } from '@leobo96/design-system/src/components/Typography'
-import { basePath } from '../../_shared/data/data'
+import { basePath, data, skillByName } from '../../_shared/data/data'
 import { t, type Lang } from '../../_shared/lib/i18n'
-import { docsSidebar, installCommand } from '../../_shared/lib/model'
-import { prevNext } from '../../_shared/lib/sidebar.js'
+import { installCommand, shortName } from '../../_shared/lib/model'
+import { Block } from '../../_shared/ui/Heading'
+import { ContentIcon } from '../../_shared/ui/ContentIcon'
+import { DocsPage } from '../../_shared/ui/DocsPage'
+import { counted } from '../pluginMeta'
 
-export function PluginDetailWidget({ lang, p, s }: { lang: Lang; p: any; s: ReturnType<typeof t> }) {
+export function PluginDetailWidget({ lang, p }: { lang: Lang; p: any }) {
+  const s = t(lang)
   const sec = p.sections
-  const contents: Array<[string, string, number | null]> = []
-  if (sec.startHere) contents.push([s.groupGetStarted, `docs/plugins/${p.name}/get-started/`, null])
-  if (sec.guides.length) contents.push([s.groupGuides, `docs/plugins/${p.name}/skills/${sec.guides[0]}/`, sec.guides.length])
-  if (sec.concepts.length) contents.push([s.groupConcepts, `docs/concepts/${sec.concepts[0]}/`, sec.concepts.length])
-  if (sec.reference.length) contents.push([s.groupReference, `docs/plugins/${p.name}/skills/${[...sec.reference].sort()[0]}/`, sec.reference.length])
-  if (sec.agents.length) contents.push([s.groupAgents, `docs/agents/${sec.agents[0]}/`, sec.agents.length])
+  const skillPage = (name: string) => `docs/plugins/${p.name}/skills/${name}/`
+  const commands = p.name === 'admin' ? data.commands.length : 0
+  // [icon, title, href, count line]
+  const contents: Array<[string, string, string, string?]> = []
+  const add = (icon: string, title: string, href: string, meta?: string) => contents.push([icon, title, href, meta])
+  const icons = data.icons.contents
+  if (sec.startHere) add(icons['get-started'], s.groupGetStarted, `docs/plugins/${p.name}/get-started/`)
+  if (commands) add(icons.commands, s.allCommands, 'docs/commands/', counted(commands, s.commandCountOne, s.metaCommands))
+  if (sec.guides.length) add(icons.guides, s.useCases, skillPage(sec.guides[0]), counted(sec.guides.length, s.kindUseCase, s.useCasesCount))
+  if (sec.concepts.length) add(icons.concepts, s.groupConcepts, `docs/concepts/${sec.concepts[0]}/`, counted(sec.concepts.length, s.kindConcept, s.conceptsCount))
+  if (sec.reference.length) {
+    const first = sec.reference.map((n: string) => skillByName[n].name).sort()[0]
+    add(icons.reference, s.groupReference, skillPage(first), counted(sec.reference.length, s.skillCountOne, s.skillsCount))
+  }
+  if (sec.agents.length) add(icons.agents, s.groupAgents, `docs/agents/${sec.agents[0]}/`, counted(sec.agents.length, s.agentCountOne, s.agentsCount))
   const headings = [
     { id: 'install', title: s.install },
     { id: 'purpose', title: s.purpose },
     ...(contents.length ? [{ id: 'contents', title: s.contentsTitle }] : []),
-    ...(p.name === 'guard' ? [{ id: 'hooks', title: s.hooks }] : []),
+    ...(p.hooks ? [{ id: 'hooks', title: s.hooks }] : []),
   ]
   return (
-    <DocsPageLayout
+    <DocsPage
       lang={lang}
-      sidebar={docsSidebar(p)}
-      href={`docs/plugins/${p.name}/`}
-      crumbs={[{ title: s.navPlugins, href: 'docs/plugins/' }, { title: p.displayName }]}
-      type={s.typeOverview}
-      where={[[s.whereLabelPlugin, `${p.name}@96-toolkit`], [s.whereLabelType, p.ownerOnly ? 'owner' : p.kind]]}
+      row={`docs/plugins/${p.name}/`}
+      section={s.navPlugins}
+      crumbs={[{ title: s.navPlugins, href: 'docs/plugins/' }, { title: shortName(p) }]}
       title={p.displayName}
-      updated={null}
       edit=".claude-plugin/marketplace.json"
-      editBase="https://github.com/leobo96/96-toolkit/edit/main/"
-      tracked={false}
-      t={t}
-      basePath={basePath}
-      prevNext={prevNext}
       headings={headings}
     >
       {lang === 'it' ? <FallbackNote text={s.fallback} /> : null}
-      <section className="flex flex-col gap-24">
-        <Typography preset="jobTitle" weight="semibold" as="h2" id="install">{s.install}</Typography>
+      <Block id="install" title={s.install}>
         {p.ownerOnly ? (
-          <Typography preset="body" tone="secondary" as="p">{s.noInstallOwner} ({p.ownerPieceCount} {s.ownerPieces}.)</Typography>
+          <Typography preset="body" as="p">{s.noInstallOwner} ({p.ownerPieceCount} {s.ownerPieces}.)</Typography>
         ) : (
-          <InstallCommand command={installCommand(p.name)} copyLabel={s.copy} copiedLabel={s.copied} />
+          <InstallCommand command={installCommand(p.name)} copyLabel={s.copy} copiedLabel={s.copied} failedLabel={s.copyFailed} />
         )}
-      </section>
-      <section className="flex flex-col gap-24">
-        <Typography preset="jobTitle" weight="semibold" as="h2" id="purpose">{s.purpose}</Typography>
-        <Typography preset="body" tone="secondary" as="p">{p.description}</Typography>
-        {p.note ? <Typography preset="body" tone="secondary" as="p">{p.note}</Typography> : null}
-        <Typography preset="small" fontVariant="mono" tone="secondary" as="p">
-          {p.skillCount} {p.skillCount === 1 ? s.skillCountOne : s.skillsCount} · {sec.agents.length} {sec.agents.length === 1 ? s.agentCountOne : s.groupAgents.toLowerCase()} · {s.version} {p.version}
-        </Typography>
-      </section>
+      </Block>
+      <Block id="purpose" title={s.purpose}>
+        <Typography preset="body" as="p">{p.description}</Typography>
+        <Typography preset="body" as="p">{s.version} {p.version}</Typography>
+      </Block>
       {contents.length ? (
-        <section className="flex flex-col gap-24">
-          <Typography preset="jobTitle" weight="semibold" as="h2" id="contents">{s.contentsTitle}</Typography>
-          <GroupedLinkList
-            items={contents.map(([label, href, n]) => ({
-              href: `${basePath()}/${lang}/${href}`,
-              label: label,
-              meta: n,
-              titleClassName: "font-mono text-small text-text-secondary",
-              metaClassName: "font-mono text-small text-text-secondary",
-            }))}
-          />
-        </section>
-      ) : null}
-      {p.name === 'guard' ? (
-        <section className="flex flex-col gap-24">
-          <Typography preset="jobTitle" weight="semibold" as="h2" id="hooks">{s.hooks}</Typography>
-          <ul className="flex flex-col font-mono text-regular">
-            {p.hooks.map((h: string) => (
-              <li key={h} className="border-b border-border-subtle py-8">{h}</li>
+        <Block id="contents" title={s.contentsTitle}>
+          <CardGrid columns={2}>
+            {contents.map(([icon, title, href, meta]) => (
+              <Card key={href} title={title} href={`${basePath()}/${lang}/${href}`} icon={<ContentIcon icon={icon} />} meta={meta} />
             ))}
-          </ul>
+          </CardGrid>
+        </Block>
+      ) : null}
+      {p.hooks ? (
+        <Block id="hooks" title={s.hooks}>
+          <CardGrid columns={2}>
+            {p.hooks.map((h: string) => <Card key={h} title={h} titleStyle="mono" />)}
+          </CardGrid>
           <Typography preset="small" fontVariant="mono" tone="secondary" as="p">
             + {p.oxCount} {s.oxlintRules} (<code>plugins/guard/oxlint-plugins</code>).
           </Typography>
-        </section>
+        </Block>
       ) : null}
-    </DocsPageLayout>
+    </DocsPage>
   )
 }

@@ -4798,6 +4798,26 @@
       "permanent": true
     },
     {
+      "source": "/en/resources/changelog{/}?",
+      "destination": "/en/docs/",
+      "permanent": true
+    },
+    {
+      "source": "/en/docs/resources/changelog{/}?",
+      "destination": "/en/docs/",
+      "permanent": true
+    },
+    {
+      "source": "/it/resources/changelog{/}?",
+      "destination": "/it/docs/",
+      "permanent": true
+    },
+    {
+      "source": "/it/docs/resources/changelog{/}?",
+      "destination": "/it/docs/",
+      "permanent": true
+    },
+    {
       "source": "/en/start{/}?",
       "destination": "/en/docs/",
       "permanent": true

@@ -13,16 +13,11 @@ export const Route = createFileRoute('/$lang/docs/skills/')({
     const { lang } = Route.useLoaderData()
     // Data concern: build the searchable skill list in the container; the
     // widget only owns search UI state and rendering.
-    const entries = data.plugins.flatMap((p: any) =>
-      (data.skills || []).filter((sk: any) => sk.plugin === p.name).map((sk: any) => ({
-        ...sk,
-        type: 'skill',
-        title: sk.name,
-        text: `${sk.description} ${sk.intents.join(' ')}`,
-      }))
-    )
-    return (
-      <SkillsListWidget lang={lang} entries={entries} plugins={data.plugins} counts={data.counts} />
-    )
+    const entries = data.skills.map((sk: any) => ({
+      ...sk,
+      title: sk.name,
+      text: `${sk.description} ${sk.intents.join(' ')}`,
+    }))
+    return <SkillsListWidget lang={lang} entries={entries} counts={data.counts} />
   },
 })
