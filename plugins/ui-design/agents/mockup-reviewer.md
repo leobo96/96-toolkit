@@ -10,7 +10,7 @@ skills:
   - foundations-rules
   - visual-critiquing
   - ui-critiquing
-  - triage-designing
+  - design-system-authoring
   - canvas-spec-writing
   - prototype-designing
   - journey-flow-designing

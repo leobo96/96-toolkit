@@ -382,6 +382,16 @@ const skillTarget = (name) => {
 const shim = { skills: {}, agents: {}, plugins: {}, pages: {} }
 // Skills renamed to fit dev-ex:skills-naming-rules: their old addresses keep working.
 const movedSkills = {
+  'tokens-designing': 'design-system-authoring', // renames-skip
+  'components-designing': 'design-system-authoring', // renames-skip
+  'contracts-designing': 'design-system-authoring', // renames-skip
+  'templates-designing': 'design-system-authoring', // renames-skip
+  'design-system-rules': 'design-system-authoring', // renames-skip
+  'decision-map-deciding': 'design-system-authoring', // renames-skip
+  'agents-md-designing': 'design-system-authoring', // renames-skip
+  'harness-designing': 'design-system-authoring', // renames-skip
+  'checks-components-designing': 'design-system-authoring', // renames-skip
+  'triage-designing': 'design-system-authoring', // renames-skip
   'add-rule': 'use-case-add-rule', // renames-skip
   'curate-wiki': 'use-case-curate-wiki', // renames-skip
   'extract-components': 'use-case-extract-components', // renames-skip
@@ -420,9 +430,7 @@ const movedSkills = {
   'planning-prototype': 'prototype-planning', // renames-skip
   'designing-journey-flow': 'journey-flow-designing', // renames-skip
   'auditing-current-ux': 'current-ux-auditing', // renames-skip
-  'template-building-ui': 'ui-template-building', // renames-skip
   'auditing-test-suite': 'test-suite-auditing', // renames-skip
-  'browser-testing-with-devtools': 'browser-devtools-testing', // renames-skip
   'walking-journey': 'journey-walking', // renames-skip
   'gathering-feature-evidence': 'feature-evidence-gathering', // renames-skip
   'generating-plg': 'plg-generating', // renames-skip
@@ -437,7 +445,7 @@ const movedSkills = {
   'create-slides-artifact': 'slide-artifact-creating', // renames-skip
   'refresh-site-ui': 'use-case-refresh-site-ui', // renames-skip
 }
-const removedSkills = { teaching: 'dev-ex', 'next-optimizing': 'session' } // renames-skip
+const removedSkills = { 'teaching': 'dev-ex', 'next-optimizing': 'session', 'decisions-consolidating': 'session', 'context-engineering': 'session', 'ui-template-building': 'ui-design', 'template-building-ui': 'ui-design', 'frontend-engineering': 'engineering', 'accessibility-engineering': 'qa', 'browser-devtools-testing': 'qa', 'browser-testing-with-devtools': 'qa', 'code-simplifying': 'dev-ex', 'source-driven-developing': 'dev-ex', 'constraint-driven-developing': 'dev-ex', 'code-review-receiving': 'dev-ex', 'code-simplification': 'dev-ex', 'constraint-driven-development': 'dev-ex', 'receiving-code-review': 'dev-ex', 'source-driven-development': 'dev-ex', 'ui-design-builder-template': 'ui-design', 'session-consolidation-decisions': 'session' } // renames-skip
 const movedFromPlugin = { 'refresh-site-ui': 'product-research' } // renames-skip
 for (const [oldName, newName] of Object.entries(movedSkills)) shim.skills[oldName] = skillTarget(newName)
 for (const [name, plugin] of Object.entries(removedSkills)) shim.skills[name] = `plugins/${plugin}/`

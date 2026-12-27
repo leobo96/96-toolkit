@@ -11,24 +11,12 @@ capabilities:
   preconditions:
     - skill: design-repository
       reason: No design before Mobbin and Refero references
-    - skill: design-system-rules
-      reason: References design-system-rules in skill body
-    - skill: agents-md-designing
-      reason: References agents-md-designing in skill body
-    - skill: harness-designing
-      reason: References harness-designing in skill body
+    - skill: design-system-authoring
+      reason: References design-system-authoring in skill body
     - skill: ui-copy-rules
       reason: References ui-copy-rules in skill body
     - skill: prototype-designing
       reason: References prototype-designing in skill body
-    - skill: decision-map-deciding
-      reason: References decision-map-deciding in skill body
-    - skill: triage-designing
-      reason: References triage-designing in skill body
-    - skill: contracts-designing
-      reason: References contracts-designing in skill body
-    - skill: components-designing
-      reason: References components-designing in skill body
     - skill: ux-rules
       reason: References ux-rules in skill body
     - skill: ui-motion-rules
@@ -37,12 +25,6 @@ capabilities:
       reason: References canvas-spec-writing in skill body
     - skill: ui-critiquing
       reason: References ui-critiquing in skill body
-    - skill: tokens-designing
-      reason: References tokens-designing in skill body
-    - skill: templates-designing
-      reason: References templates-designing in skill body
-    - skill: checks-components-designing
-      reason: References checks-components-designing in skill body
     - skill: journey-flow-designing
       reason: References journey-flow-designing in skill body
   effects:
@@ -74,16 +56,7 @@ This skill is the shared knowledge base for both the builder and reviewer agents
 
 ## Design-system skills
 
-- `tokens-designing` — Semantic token file, one place for raw values.
-- `components-designing` — React/TS components built only from tokens, typed props limited to contract variants.
-- `templates-designing` — Whole-screen templates (list, detail, form), each with its own contract.
-- `contracts-designing` — Per-component contract: what it is, markup, variants, use for, never, where it lives, checked-by.
-- `design-system-rules` — Screen-level rules: surfaces, titles, type, geometry, spacing, colour, elevation, states, motion, layout.
-- `decision-map-deciding` — Contracts indexed by job ("Use | Instead"), regenerated from contracts.
-- `agents-md-designing` — AGENTS.md ordered read list for AI coding tools.
-- `harness-designing` — Headless browser checks at desktop and phone widths, scoring, failure output.
-- `checks-components-designing` — CMP-01 to CMP-04 enforcement.
-- `triage-designing` — Labelled new-part routing-doing to triage.
+- `design-system-authoring` — tokens, components, contracts, templates, screen rules, decision map, AGENTS.md, harness, component checks and new-part triage.
 - `model-designing` (in `visual`) — the DESIGN.md model and its compliance gate, shared by every skill here.
 
 ## Rules

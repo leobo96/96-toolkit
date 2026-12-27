@@ -1,5 +1,10 @@
 # Changelog
 
+## Unreleased: fewer skills (171 to 152)
+
+- Removed ten skills nothing pointed to or that repeated others: `decisions-consolidating`, `context-engineering`, `ui-template-building`, `frontend-engineering`, `accessibility-engineering`, `browser-devtools-testing`, `code-simplifying`, `source-driven-developing`, `constraint-driven-developing`, `code-review-receiving`. <!-- renames-skip -->
+- Ten small design-system skills of `ui-design` are now one, `design-system-authoring`, with a reference file per part.
+
 ## Unreleased: workflows for every job
 
 - No `use-case-` skills any more: `use-case-<name>` is a workflow. Each `/admin:` command runs its workflow directly, and the rules live in `-ing`, rules or soul skills that link back to it (16 new `-ing` skills, for example `web-page-building`, `error-triaging`, `inbox-triaging`).

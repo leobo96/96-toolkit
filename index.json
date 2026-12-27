@@ -1320,32 +1320,11 @@
       "path": "plugins/dev-ex/skills/analytics-tracking-auditing/SKILL.md"
     },
     {
-      "name": "code-review-receiving",
-      "description": "Use when receiving code review feedback, before implementing suggestions, especially if feedback seems unclear or technically questionable - requires technical rigor and verification, not performative agreement or blind implementation",
-      "plugin": "dev-ex",
-      "kind": "skill",
-      "path": "plugins/dev-ex/skills/code-review-receiving/SKILL.md"
-    },
-    {
-      "name": "code-simplifying",
-      "description": "Use when simplifying code for clarity without changing behavior.",
-      "plugin": "dev-ex",
-      "kind": "skill",
-      "path": "plugins/dev-ex/skills/code-simplifying/SKILL.md"
-    },
-    {
       "name": "command-skill-aliasing",
       "description": "Use when converting a user-invoked command into a skill with an alias command.",
       "plugin": "dev-ex",
       "kind": "skill",
       "path": "plugins/dev-ex/skills/command-skill-aliasing/SKILL.md"
-    },
-    {
-      "name": "constraint-driven-developing",
-      "description": "Use when establishing a written quality bar with numbers and enforcing it mechanically.",
-      "plugin": "dev-ex",
-      "kind": "skill",
-      "path": "plugins/dev-ex/skills/constraint-driven-developing/SKILL.md"
     },
     {
       "name": "dev-server-starting",
@@ -1430,13 +1409,6 @@
       "plugin": "dev-ex",
       "kind": "skill",
       "path": "plugins/dev-ex/skills/skills-writing/SKILL.md"
-    },
-    {
-      "name": "source-driven-developing",
-      "description": "Use when verifying framework-specific implementation decisions against official documentation before coding.",
-      "plugin": "dev-ex",
-      "kind": "skill",
-      "path": "plugins/dev-ex/skills/source-driven-developing/SKILL.md"
     },
     {
       "name": "text-cutting",
@@ -1605,13 +1577,6 @@
       "plugin": "engineering",
       "kind": "skill",
       "path": "plugins/engineering/skills/frontend-craft-rules/SKILL.md"
-    },
-    {
-      "name": "frontend-engineering",
-      "description": "Use when setting frontend component/data architecture rules.",
-      "plugin": "engineering",
-      "kind": "skill",
-      "path": "plugins/engineering/skills/frontend-engineering/SKILL.md"
     },
     {
       "name": "load-speed-reviewing",
@@ -2027,20 +1992,6 @@
       "path": "plugins/product-research/skills/redesign-briefing/SKILL.md"
     },
     {
-      "name": "accessibility-engineering",
-      "description": "Use when auditing an interface for WCAG 2.2 AA conformance and remediating the violations found.",
-      "plugin": "qa",
-      "kind": "skill",
-      "path": "plugins/qa/skills/accessibility-engineering/SKILL.md"
-    },
-    {
-      "name": "browser-devtools-testing",
-      "description": "Use when verifying UI behavior in a real browser using browser dev tools tooling.",
-      "plugin": "qa",
-      "kind": "skill",
-      "path": "plugins/qa/skills/browser-devtools-testing/SKILL.md"
-    },
-    {
       "name": "e2e-score-raising",
       "description": "Use when scoring or raising Playwright e2e specs on the five-criteria rubric: checking edits before a test run, what worked, and when agents pay off.",
       "plugin": "qa",
@@ -2118,20 +2069,6 @@
       "path": "plugins/session/skills/agent-behavior-rules/SKILL.md"
     },
     {
-      "name": "context-engineering",
-      "description": "Use when curating agent context — rules first, then spec, then relevant source files — and managing the context budget.",
-      "plugin": "session",
-      "kind": "skill",
-      "path": "plugins/session/skills/context-engineering/SKILL.md"
-    },
-    {
-      "name": "decisions-consolidating",
-      "description": "Use when recalling decisions made during a consolidation session.",
-      "plugin": "session",
-      "kind": "skill",
-      "path": "plugins/session/skills/decisions-consolidating/SKILL.md"
-    },
-    {
       "name": "preferences-reading",
       "description": "Use when about to ask the user for a confirmation, approval, decision or next step, when ending a reply, or when choosing how much to check in before acting. Holds the plugin owner's personal working preferences-reading; they apply only where this plugin is installed.",
       "plugin": "session",
@@ -2181,25 +2118,11 @@
       "path": "plugins/triage/skills/pr-comment-triaging/SKILL.md"
     },
     {
-      "name": "agents-md-designing",
-      "description": "Use when writing AGENTS.md — the ordered read list for AI coding tools: rules, decision map, then relevant contracts.",
-      "plugin": "ui-design",
-      "kind": "skill",
-      "path": "plugins/ui-design/skills/agents-md-designing/SKILL.md"
-    },
-    {
       "name": "canvas-spec-writing",
       "description": "Use when creating canvas component specs — slots, props, responsive behavior, variants and edge cases as a consumable document.",
       "plugin": "ui-design",
       "kind": "skill",
       "path": "plugins/ui-design/skills/canvas-spec-writing/SKILL.md"
-    },
-    {
-      "name": "checks-components-designing",
-      "description": "Use when enforcing CMP-01 to CMP-04 — build only from contracted components, no new variants, no restyling, labelled new parts only.",
-      "plugin": "ui-design",
-      "kind": "skill",
-      "path": "plugins/ui-design/skills/checks-components-designing/SKILL.md"
     },
     {
       "name": "component-library-agent-soul",
@@ -2209,32 +2132,11 @@
       "path": "plugins/ui-design/skills/component-library-agent-soul/SKILL.md"
     },
     {
-      "name": "components-designing",
-      "description": "Use when defining React/TypeScript components — each built only from tokens, typed props limited to contract variants, no className or style prop.",
-      "plugin": "ui-design",
-      "kind": "skill",
-      "path": "plugins/ui-design/skills/components-designing/SKILL.md"
-    },
-    {
-      "name": "contracts-designing",
-      "description": "Use when writing per-component contracts — what it is, markup, variants, use for, never, where it lives, checked-by.",
-      "plugin": "ui-design",
-      "kind": "skill",
-      "path": "plugins/ui-design/skills/contracts-designing/SKILL.md"
-    },
-    {
       "name": "current-ux-auditing",
       "description": "Use when the screens of an existing feature must be audited for where users struggle - a friction inventory before a redesign, or a \"why is this hard to use?\" question. Not for scoring a proposed design or a prototype.",
       "plugin": "ui-design",
       "kind": "skill",
       "path": "plugins/ui-design/skills/current-ux-auditing/SKILL.md"
-    },
-    {
-      "name": "decision-map-deciding",
-      "description": "Use when building the decision map — contracts indexed by job (\"Use | Instead\"), regenerated from contracts, never hand-edited.",
-      "plugin": "ui-design",
-      "kind": "skill",
-      "path": "plugins/ui-design/skills/decision-map-deciding/SKILL.md"
     },
     {
       "name": "design-flow-agent-soul",
@@ -2244,18 +2146,11 @@
       "path": "plugins/ui-design/skills/design-flow-agent-soul/SKILL.md"
     },
     {
-      "name": "design-system-rules",
-      "description": "Use when writing screen-level rules — surfaces, titles, type, geometry, spacing, colour, elevation, states, motion, layout.",
+      "name": "design-system-authoring",
+      "description": "Use when building, checking or changing a design system: tokens, components, contracts, templates, screen rules, decision map, AGENTS.md, harness, component checks or new-part triage.",
       "plugin": "ui-design",
       "kind": "skill",
-      "path": "plugins/ui-design/skills/design-system-rules/SKILL.md"
-    },
-    {
-      "name": "harness-designing",
-      "description": "Use when running the design-system harness — headless browser checks at desktop and phone widths, scoring, failure output naming rule and file.",
-      "plugin": "ui-design",
-      "kind": "skill",
-      "path": "plugins/ui-design/skills/harness-designing/SKILL.md"
+      "path": "plugins/ui-design/skills/design-system-authoring/SKILL.md"
     },
     {
       "name": "journey-flow-designing",
@@ -2307,27 +2202,6 @@
       "path": "plugins/ui-design/skills/prototype-reviewer-agent-soul/SKILL.md"
     },
     {
-      "name": "templates-designing",
-      "description": "Use when defining whole-screen templates — list, detail, form — each built from components and carrying its own contract.",
-      "plugin": "ui-design",
-      "kind": "skill",
-      "path": "plugins/ui-design/skills/templates-designing/SKILL.md"
-    },
-    {
-      "name": "tokens-designing",
-      "description": "Use when defining semantic design tokens — the only place raw values live. Each name says what the value is for, not how it looks.",
-      "plugin": "ui-design",
-      "kind": "skill",
-      "path": "plugins/ui-design/skills/tokens-designing/SKILL.md"
-    },
-    {
-      "name": "triage-designing",
-      "description": "Use when routing-doing labelled new parts to triage — each labelled part reaches the design-system owner, who decides whether a component changes.",
-      "plugin": "ui-design",
-      "kind": "skill",
-      "path": "plugins/ui-design/skills/triage-designing/SKILL.md"
-    },
-    {
       "name": "ui-copy-rules",
       "description": "Use when writing or reviewing user-facing copy, translation/glossary content, and Italian copy: voice, tone and language conventions.",
       "plugin": "ui-design",
@@ -2354,13 +2228,6 @@
       "plugin": "ui-design",
       "kind": "skill",
       "path": "plugins/ui-design/skills/ui-motion-rules/SKILL.md"
-    },
-    {
-      "name": "ui-template-building",
-      "description": "Use when designing canvas specs, UI motion, prototypes, journeys and UX rules (template entry). Designer hand: owns UI design work end to end. Designs in canvas first. Outputs template-agentic-design documents for the coder to implement; every output is audited by the design reviewer.",
-      "plugin": "ui-design",
-      "kind": "skill",
-      "path": "plugins/ui-design/skills/ui-template-building/SKILL.md"
     },
     {
       "name": "ux-researcher-agent-soul",

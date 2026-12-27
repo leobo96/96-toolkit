@@ -26,8 +26,8 @@ Machine-readable index of all agents in the repository. Each agent is defined by
 | `mockup-reviewer` | ui-design | mockup-reviewer-agent-soul | manager-entry | false | foundations-rules, visual-critiquing, ui-critiquing |
 | `prototype-builder` | ui-design | prototype-builder-agent-soul | manager-entry | false | prototype-designing |
 | `prototype-reviewer` | ui-design | prototype-reviewer-agent-soul | manager-entry | false | ui-critiquing |
-| `design-flow` | ui-design | design-flow-agent-soul | manager-entry | false | prototype-designing, tokens-designing, components-designing, contracts-designing, harness-designing, ux-rules |
-| `component-library` | ui-design | component-library-agent-soul | manager-entry | false | tokens-designing, components-designing, contracts-designing, harness-designing, prototype-designing, ux-rules |
+| `design-flow` | ui-design | design-flow-agent-soul | manager-entry | false | prototype-designing, design-system-authoring, ux-rules |
+| `component-library` | ui-design | component-library-agent-soul | manager-entry | false | design-system-authoring, prototype-designing, ux-rules |
 | `ux-researcher` | ui-design | ux-researcher-agent-soul | manager-entry | false | design-repository-port, prototype-designing, ux-rules |
 | `visual-direction` | visual | visual-direction-agent-soul | manager-entry | false | visual-designing, foundations-rules, color-rules, typography-rules, model-designing, visual-critiquing |
 

@@ -22,20 +22,20 @@ steps:
     description: "One library decision page; wait for the person's choices on scope and tokens."
     depends_on: [references]
   - id: tokens
-    description: "Define the semantic tokens."
-    skill: tokens-designing
+    description: "Define the semantic tokens (the skill's `references/tokens.md`)."
+    skill: design-system-authoring
     depends_on: [decision_page]
   - id: components
-    description: "Define the base components with every state."
-    skill: components-designing
+    description: "Define the base components with every state (the skill's `references/components.md`)."
+    skill: design-system-authoring
     depends_on: [tokens]
   - id: contracts
-    description: "Write the use-for and instead lines per component."
-    skill: contracts-designing
+    description: "Write the use-for and instead lines per component (the skill's `references/contracts.md`)."
+    skill: design-system-authoring
     depends_on: [components]
   - id: harness
-    description: "Set up the isolated render and review harness."
-    skill: harness-designing
+    description: "Set up the isolated render and review harness (the skill's `references/harness.md`)."
+    skill: design-system-authoring
     depends_on: [contracts]
   - id: library_prototype
     description: "Build the showcase of all components and states."
