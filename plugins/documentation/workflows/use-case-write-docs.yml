@@ -12,7 +12,7 @@ inputs:
     required: false
 depends_on:
   - skill: docs-rules
-    reason: "Ensures docs follow governance rules"
+    reason: "Holds the rules of this job and takes its argument. Ensures docs follow governance rules"
 steps:
   - id: gather-info
     inputs:

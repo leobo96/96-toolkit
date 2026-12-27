@@ -12,7 +12,7 @@ inputs:
     description: "What the restructure is for"
 depends_on:
   - skill: spec-driven-coding
-    reason: "Implements refactor following spec-driven rules"
+    reason: "Holds the rules of this job and takes its argument. Implements refactor following spec-driven rules"
   - skill: routing-doing
     reason: "Sizes the change; the tier decides which gates below run"
   - skill: plan-gate

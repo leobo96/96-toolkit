@@ -182,6 +182,12 @@ Every command is verb-first, lives in the `admin` plugin and runs the workflow o
 | `/admin:create-tracker-issue` | `use-case-create-tracker-issue` |
 | `/admin:init-product` | `use-case-init-product` |
 | `/admin:write-plan` | `use-case-write-plan` |
+| `/admin:bugfix` | `use-case-bugfix` |
+| `/admin:create-feature` | `use-case-create-feature` |
+| `/admin:refactor` | `use-case-refactor` |
+| `/admin:run-idea-to-prd` | `use-case-run-idea-to-prd` |
+| `/admin:write-docs` | `use-case-write-docs` |
+| `/admin:link-satellite-app` | `use-case-link-satellite-app` |
 | `/admin:plan-my-cycle` | `use-case-plan-my-cycle` |
 | `/admin:backport` | `use-case-backport` |
 | `/admin:promote` | `use-case-promote` |

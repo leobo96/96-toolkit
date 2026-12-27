@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased: six more commands
+
+- `/admin:` gained `bugfix`, `create-feature`, `refactor`, `run-idea-to-prd`, `write-docs` and `link-satellite-app`, each running the workflow of its name.
+
 ## Unreleased: fewer skills (171 to 152)
 
 - Removed ten skills nothing pointed to or that repeated others: `decisions-consolidating`, `context-engineering`, `ui-template-building`, `frontend-engineering`, `accessibility-engineering`, `browser-devtools-testing`, `code-simplifying`, `source-driven-developing`, `constraint-driven-developing`, `code-review-receiving`. <!-- renames-skip -->
