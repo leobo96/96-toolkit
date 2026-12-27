@@ -46,7 +46,7 @@ A diff a person can see. Not for code-only changes.
 Capture with `playwright-cli`, or the `browser` dependency when it is not installed. Commands: `references/capture.md`.
 
 1. **Scope.** List the changed surfaces, their states and who sees them.
-2. **Look.** Each surface at 1440 and 390 px (touch on), before and after, next to its sibling pages. Label every capture `local`, `story` or `stage`. At 390, a `scrollWidth` above 390 is a finding. Open every capture and look at it.
+2. **Look.** Each surface at 1440 and 390 px (touch on), before and after, next to its sibling pages. Label every capture `local`, `story` or `stage`. At 390, a `scrollWidth` above 390 is a finding. Open every capture and look at it. On a live page (`local` or `stage`) the console has no new error and no request of the surface fails.
 3. **Family.** Search for every other use of the changed component or pattern. Fix a shared cause in the shared component; list the uses left out and why.
 4. **Edge data.** Render each data surface with zero, one and 50+ items; huge, tiny, zero and negative amounts; a 60-character word; empty optional fields; 29 Feb, 31 Dec and a far-future date. Clipped text, «NaN», «undefined», «Invalid Date» or a wrong plural blocks done.
 5. **Motion and waiting.** When loading, a transition or an error state changed, capture frames and look at them in order, then once with the read delayed and once failing. A skeleton flash, content that jumps, a figure that changes, a doubled button or a failure that looks empty blocks done.
