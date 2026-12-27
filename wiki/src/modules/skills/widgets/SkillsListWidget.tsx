@@ -51,6 +51,7 @@ export function SkillsListWidget({ lang, entries, counts }: { lang: Lang; entrie
         {lang === 'it' ? <Typography preset="small" fontVariant="mono" tone="secondary" as="p">{s.dataInEnglish}</Typography> : null}
         <FilterField label={s.filterSkills} clearLabel={s.paletteClear} value={q} onChange={setQ} />
         <p className="sr-only" aria-live="polite">{q.trim() ? `${shown.length} ${s.results}` : ''}</p>
+        {types.length ? (
         <TypeNav
           label={s.jumpToType}
           // Only the types on screen, with the count their heading shows.
@@ -60,6 +61,7 @@ export function SkillsListWidget({ lang, entries, counts }: { lang: Lang; entrie
             count: of(type.kind).length,
           }))}
         />
+        ) : null}
       </div>
       {shown.length === 0 ? (
         <EmptyState message={`${s.paletteEmpty} “${q}”`} actionLabel={s.showAllSkills} onAction={() => setQ('')} />
