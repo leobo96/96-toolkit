@@ -20,7 +20,8 @@ export function mdToHtml(md, headingOffset = 1, idPrefix = '') {
     seenIds.add(id)
     return id
   }
-  const lines = md.replace(/\r/g, '').split('\n')
+  // Comments are notes for editors and tools (renames-skip), never page text.
+  const lines = md.replace(/\r/g, '').replace(/[ \t]*<!--[\s\S]*?-->/g, '').split('\n')
   const out = []
   let i = 0
   let firstHeadingSkipped = false

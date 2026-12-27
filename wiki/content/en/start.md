@@ -18,24 +18,14 @@ claude plugin install qa@96-toolkit --scope user
 
 `qa` is a good first install: independent verification, journey walks, the sign-off gate before ship. Repeat per plugin, or read the index and pick by problem.
 
-## 3. Companion: superpowers
-
-The `superpowers` plugin is a recommended companion, not a requirement. Install it for the full workflow:
-
-```
-claude plugin install superpowers@claude-plugins-official
-```
-
-With it, routing-doing, debugging and verification steps invoke its skills. Without it, the overlapping skills carry their own fallback process — debugging and spec-driven coding included — so nothing stops; the workflow is just less guided.
-
 ## Owner-only
 
-- `release` is owner — listed, not offered: the owner's commands and preferences-reading, in the public marketplace and in the index, with an `owner` note instead of an install command. This wiki hides the command, not the access.
+- `release` is owner — listed, not offered: the owner's release workflows, in the public marketplace and in the index, with an `owner` note instead of an install command. This wiki hides the command, not the access.
 - Everything else in the index installs as shown.
 
 ## Coming from the old names
 
-The marketplace and every plugin, skill and agent dropped the old `leo-` prefix (for example `qa` is now `qa@96-toolkit`). Existing installs do not migrate across the marketplace rename: remove the old marketplace, add this repo again, and reinstall the plugins you use. Old wiki links redirect to the new pages; `scripts/renames.tsv` in the repository records every old name.
+The marketplace and every plugin, skill and agent dropped the old `leo-` prefix (for example `leo-domain-qa` is now `qa@96-toolkit`), and the marketplace `leo-agent-plugins` is now `96-toolkit`. <!-- renames-skip --> Existing installs do not migrate across the marketplace rename: remove the old marketplace, add this repo again, and reinstall the plugins you use. Old wiki links redirect to the new pages; `scripts/renames.tsv` in the repository records every old name.
 
 ## Outside Claude Code
 

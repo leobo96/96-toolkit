@@ -3,9 +3,8 @@
 // view on load and auto-detects client-side navigation (History API) after
 // that, so no per-route hook is needed.
 //
-// Tracking is OFF until you fill in HOST and WEBSITE_ID from your Umami
-// dashboard (Settings → Websites → your site). The wiki is a separate Umami
-// website from leobo96.github.io, so use its own website ID here.
+// The wiki shares one Umami website with leobo96.github.io: one dashboard,
+// pages told apart by domain.
 
 export const UMAMI = {
   host: 'https://cloud.umami.is',
@@ -19,7 +18,7 @@ export function UmamiScript() {
       async
       defer
       data-website-id={UMAMI.websiteId}
-      src={`${UMAMI.host}/umami.js`}
+      src={`${UMAMI.host}/script.js`}
     />
   )
 }

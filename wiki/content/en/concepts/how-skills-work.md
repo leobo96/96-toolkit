@@ -10,7 +10,7 @@ A skill is one folder, one `SKILL.md`, one capability. Its name describes what i
 
 ## Who invokes what
 
-Most public skills are invoked by agents, not typed by hand: the description is written for the dispatcher deciding whether this skill fits the brief. User-invoked commands exist too, and they are the owner's, in the `admin` plugin. Soul skills are a third kind: composition layers that load catalogues into an agent persona. They are not listed in the Skills index; each one is read on its agent page.
+Most public skills are invoked by agents, not typed by hand: the description is written for the dispatcher deciding whether this skill fits the brief. User-invoked commands exist too, in the `admin` plugin; the release ones are the owner's. Soul skills are a third kind: composition layers that load catalogues into an agent persona. They are not listed in the Skills index.
 
 ## Finding one
 

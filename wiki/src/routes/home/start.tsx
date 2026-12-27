@@ -1,7 +1,7 @@
 import { createFileRoute, notFound } from '@tanstack/react-router'
 import { StartWidget } from '../../modules/home/widgets/StartWidget'
 import { loadBody } from '../../modules/_shared/data/data'
-import { isLang, t, type Lang } from '../../modules/_shared/lib/i18n'
+import { isLang, type Lang } from '../../modules/_shared/lib/i18n'
 
 export const Route = createFileRoute('/$lang/docs/')({
   loader: async ({ params }) => {
@@ -14,7 +14,6 @@ export const Route = createFileRoute('/$lang/docs/')({
   head: ({ loaderData }: any) => ({ meta: [{ title: `${loaderData?.lang === 'it' ? 'Inizia' : 'Start'} — 96 Toolkit*` }] }),
   component: () => {
     const { lang, html } = Route.useLoaderData()
-    const s = t(lang)
-    return <StartWidget lang={lang} html={html} s={s} />
+    return <StartWidget lang={lang} html={html} />
   },
 })

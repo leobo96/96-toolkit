@@ -4,7 +4,7 @@
 
 **Symptom.** A plugin you installed before the rename is missing, or `...@96-toolkit` cannot find the plugin you expect.
 
-**Cause.** Existing installs do not migrate across the marketplace rename. The marketplace was `96-toolkit`; it is now `96-toolkit`.
+**Cause.** Existing installs do not migrate across the marketplace rename. The marketplace was `leo-agent-plugins`; it is now `96-toolkit`. <!-- renames-skip -->
 
 **Fix.** Remove the old marketplace, add this repo again, and reinstall the plugins you use.
 
@@ -27,7 +27,7 @@ Source: CHANGELOG.md (renamed to 96 Toolkit; plugins reorganized into feature sl
 
 - Install the owning plugin (its Overview page has the command).
 - Phrase the request in the terms of the skill's "When to use" line, which starts with "Use when".
-- If a command id fails, check its plugin: every command is now in `admin` (`/admin:ship`, `/admin:plan`).
+- If a command id fails, check its plugin: every command is now in `admin` (`/admin:ship`, `/admin:write-plan`).
 
 Source: Concept: How skills work; CHANGELOG.md (commands moved)
 

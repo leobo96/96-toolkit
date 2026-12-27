@@ -5,14 +5,16 @@
 //   ../plugins/**/SKILL.md, agents/*.md frontmatter + body (brief/report)
 //   ../docs/wiki/en/concepts/skills-by-intent.md   intent phrases for search
 //   ../scripts/renames.tsv              old leo-* names -> redirect shim map
+//   ../plugins/admin/commands/*         the commands a person types
 //   content/                            curated judgement ONLY (concepts,
-//                                       start, one-line plugin notes)
+//                                       start, icons, one-line plugin notes)
 // Outputs (gitignored except vercel.json):
 //   src/generated/data.json     core data imported by routes
 //   src/generated/bodies/*.json skill/agent bodies, lazy-loaded per page
 //   src/generated/pages.json    explicit prerender page list (no base prefix)
 //   public/search-index.json    client-side search index (lazy fetch)
 //   public/redirects.json       hash-redirect shim map (lazy fetch)
+//   public/icons.svg            one sprite for every skill, agent and plugin icon
 //   vercel.json                 documented Vercel option, redirects generated
 //
 // Public-skill rule (fixed here, on the data): a skill is public iff its
@@ -25,9 +27,10 @@ import { existsSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync
 import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { frontmatter } from './lib/frontmatter.mjs'
+import { iconId } from '../src/modules/_shared/lib/sections.js'
 import { mdToHtml } from './lib/markdown.mjs'
 import { gitDate, isShallow } from './lib/gitdate.mjs'
-import { sectionOf, startHereFor, typeOf } from '../src/modules/_shared/lib/sections.js'
+import { kindOf, sectionOf, startHereFor, typeOf } from '../src/modules/_shared/lib/sections.js'
 
 const here = dirname(fileURLToPath(import.meta.url))
 const wiki = join(here, '..')
@@ -96,7 +99,7 @@ function realInputs(fm) {
 const plain = (text) => text.replace(/`/g, '')
 
 function skillRecord(s) {
-  const { fm, body } = frontmatter(read(join(repo, s.path)))
+  const { fm } = frontmatter(read(join(repo, s.path)))
   return {
     name: s.name,
     plugin: s.plugin,
@@ -109,7 +112,6 @@ function skillRecord(s) {
     updated: gitDate(repo, s.path),
     edit: s.path,
     intents: intents.get(s.name) || [],
-    _bodyHtml: mdToHtml(body, 1, `${s.name}--`),
   }
 }
 // Use cases are workflow files, not skills: each gets the same kind of page.
@@ -137,13 +139,13 @@ const workflowRecord = ({ plugin, file }) => {
     updated: gitDate(repo, path),
     edit: path,
     intents: intents.get(name) || [],
-    _bodyHtml: mdToHtml(`## Steps\n\n${steps.join('\n')}\n`, 1, `${name}--`),
+    _bodyHtml: mdToHtml(`${steps.join('\n')}\n`, 1, `${name}--`),
   }
 }
 const skills = [...publicSkills.map(skillRecord), ...workflows.map(workflowRecord)].sort((a, b) =>
   a.name.localeCompare(b.name),
 )
-for (const s of skills)
+for (const s of skills.filter((s) => s._bodyHtml))
   writeFileSync(join(bodiesDir, `skill--${s.plugin}--${s.name}.json`), JSON.stringify({ html: s._bodyHtml }))
 const skillByName = Object.fromEntries(skills.map((s) => [s.name, s]))
 
@@ -158,7 +160,7 @@ const agents = index.agents
     const preloaded = Array.isArray(fm.skills) ? fm.skills : []
     const souls = soulsForAgent(a.name).map((n) => {
       const rec = skillRecord(soulByName[n])
-      return { name: n, description: rec.description, source: rec.source, _bodyHtml: rec._bodyHtml }
+      return { name: n, description: rec.description, source: rec.source }
     })
     return {
       name: a.name,
@@ -170,16 +172,13 @@ const agents = index.agents
         name: n,
         plugin: skillByName[n]?.plugin || null,
       })),
-      souls: souls.map(({ _bodyHtml, ...rest }) => rest),
+      souls,
       source: a.path,
       updated: gitDate(repo, a.path),
       edit: a.path,
-      _soulHtml: souls.map((s) => ({ name: s.name, html: s._bodyHtml })),
     }
   })
   .sort((a, b) => a.name.localeCompare(b.name))
-for (const a of agents)
-  writeFileSync(join(bodiesDir, `agent--${a.name}.json`), JSON.stringify({ souls: a._soulHtml }))
 const agentNames = new Set(agents.map((a) => a.name))
 for (const a of agents) {
   const candidates = [
@@ -190,7 +189,6 @@ for (const a of agents) {
     `${a.name}-reviewer`,
   ]
   a.pair = candidates.find((c) => c !== a.name && agentNames.has(c)) || null
-  delete a._soulHtml
 }
 const claimedSouls = new Set(agents.flatMap((a) => a.souls.map((s) => s.name)))
 if (claimedSouls.size !== soulSkills.length)
@@ -201,7 +199,7 @@ const notes = readJson(join(wiki, 'content/en/plugin-notes.json'))
 const guardHooksDir = join(repo, 'plugins/guard/hooks')
 const guardHooks = existsSync(guardHooksDir)
   ? readdirSync(guardHooksDir, { recursive: true })
-      .filter((f) => String(f).endsWith('.sh'))
+      .filter((f) => String(f).endsWith('.sh') && String(f) !== 'lib.sh') // lib.sh is shared code, not a hook
       .map((f) => String(f).split('/').pop().replace(/\.sh$/, ''))
       .sort()
   : []
@@ -210,8 +208,6 @@ const oxCount = existsSync(oxDir)
   ? readdirSync(oxDir).filter((f) => f.endsWith('.mjs') && f !== 'index.mjs').length
   : 0
 
-const releaseSkillsDir = join(repo, 'plugins/release/skills')
-const ownerPieces = existsSync(releaseSkillsDir) ? readdirSync(releaseSkillsDir).length : 0
 const plugins = marketplace.plugins
   .map((p) => {
     const own = skills.filter((s) => s.plugin === p.name)
@@ -230,7 +226,6 @@ const plugins = marketplace.plugins
       source: `plugins/${p.name}`,
       icon: p.icon,
       ...(p.name === 'guard' ? { hooks: guardHooks, oxCount } : {}),
-      ...(p.name === 'release' ? { ownerPieceCount: ownerPieces } : {}),
       agentCount: agents.filter((a) => a.plugin === p.name).length,
     }
   })
@@ -265,7 +260,20 @@ for (const s of skills) {
   s.section = sectionOf(s.name)
   s.type = typeOf(s.section)
   s.startHere = plugins.find((p) => p.name === s.plugin).sections.startHere === s.name
+  s.kind = kindOf(s.name)
 }
+
+// ---------- commands: every one opens a use case ----------
+const commandsDir = join(repo, 'plugins/admin/commands')
+const commands = readdirSync(commandsDir)
+  .filter((name) => existsSync(join(commandsDir, name, 'SKILL.md')))
+  .sort()
+  .map((name) => {
+    const useCase = skillByName[`use-case-${name}`]
+    if (!useCase) throw new Error(`command ${name} opens no use case (use-case-${name})`)
+    useCase.command = name
+    return { name, plugin: useCase.plugin, useCase: useCase.name }
+  })
 
 // ---------- curated concepts + start ----------
 const conceptDefs = [
@@ -276,6 +284,7 @@ const conceptDefs = [
   { slug: 'visual-direction-agent', title: 'Visual direction agent', file: 'visual-direction-agent.md' },
   { slug: 'design-flow-agent', title: 'Design-flow agent', file: 'design-flow-agent.md' },
   { slug: 'component-library-agent', title: 'Component-library agent', file: 'component-library-agent.md' },
+  { slug: 'presentation-rules', title: 'Show, do not tell', file: 'presentation-rules.md' },
 ]
 const concepts = conceptDefs.map((c, i) => {
   const md = read(join(wiki, 'content/en/concepts', c.file))
@@ -286,19 +295,38 @@ const concepts = conceptDefs.map((c, i) => {
 const startEn = mdToHtml(read(join(wiki, 'content/en/start.md')), 0)
 const startIt = mdToHtml(read(join(wiki, 'content/it/start.md')), 0)
 
-// ---------- resources: FAQ, troubleshooting (curated), changelog (the repo's CHANGELOG.md) ----------
-const resources = {
-  faq: { html: mdToHtml(read(join(wiki, 'content/en/faq.md')), 0), edit: 'wiki/content/en/faq.md', updated: gitDate(repo, 'wiki/content/en/faq.md') },
-  troubleshooting: { html: mdToHtml(read(join(wiki, 'content/en/troubleshooting.md')), 0), edit: 'wiki/content/en/troubleshooting.md', updated: gitDate(repo, 'wiki/content/en/troubleshooting.md') },
-  // One entry per `## ` heading, file order (newest first). The source has no dates.
-  changelog: read(join(repo, 'CHANGELOG.md'))
-    .split(/^## /m)
-    .slice(1)
-    .map((chunk) => {
-      const [title, ...rest] = chunk.split('\n')
-      return { title: title.trim(), html: mdToHtml(rest.join('\n'), 2) }
-    }),
+// ---------- resources: FAQ, troubleshooting (curated) ----------
+const resource = (name) => {
+  const edit = `wiki/content/en/${name}.md`
+  return { html: mdToHtml(read(join(repo, edit)), 0), edit, updated: gitDate(repo, edit) }
 }
+const resources = { faq: resource('faq'), troubleshooting: resource('troubleshooting') }
+
+// ---------- icons: one per skill, agent, plugin, concept and job ----------
+const icons = readJson(join(wiki, 'content/icons.json'))
+const iconless = [
+  ...[['skills', skills.map((s) => s.name)], ['agents', agents.map((a) => a.name)], ['plugins', plugins.map((p) => p.name)],
+    ['concepts', concepts.map((c) => c.slug)], ['jobs', curated.jobs.map((j) => j[0])]]
+    .flatMap(([kind, names]) => names.filter((n) => !icons[kind][n]).map((n) => `${kind}: ${n}`)),
+  // a command shows the icon of the use case it opens
+  ...commands.filter((c) => !icons.skills[c.useCase]).map((c) => `commands: ${c.name}`),
+]
+if (iconless.length) throw new Error(`no icon in content/icons.json for ${iconless.join(', ')}`)
+const phosphor = join(wiki, 'node_modules/@phosphor-icons/core/assets/duotone')
+const MIME = { svg: 'image/svg+xml', png: 'image/png' }
+function symbol(ref) {
+  const id = iconId(ref)
+  if (ref.startsWith('logo:')) {
+    const file = ref.slice(5)
+    const data = readFileSync(join(wiki, 'content/logos', file)).toString('base64')
+    return `<symbol id="${id}" viewBox="0 0 24 24"><image x="1" y="1" width="22" height="22" style="filter:grayscale(1);opacity:.7" href="data:${MIME[file.split('.').pop()]};base64,${data}"/></symbol>`
+  }
+  const inner = read(join(phosphor, `${ref}-duotone.svg`)).replace(/^<svg[^>]*>|<\/svg>\s*$/g, '')
+  return `<symbol id="${id}" viewBox="0 0 256 256">${inner}</symbol>`
+}
+const refs = [...new Set(Object.values(icons).flatMap((map) => Object.values(map)))].sort()
+mkdirSync(join(wiki, 'public'), { recursive: true })
+writeFileSync(join(wiki, 'public/icons.svg'), `<svg xmlns="http://www.w3.org/2000/svg">${refs.map(symbol).join('')}</svg>\n`)
 
 const versions = [...new Set(plugins.map((p) => p.version))]
 // Identity entries in `renames` are not old ids: the page is the plugin itself.
@@ -314,17 +342,23 @@ const data = {
   counts: {
     plugins: plugins.length,
     publicSkills: skills.length,
+    ownerSkills: skills.filter((s) => plugins.find((p) => p.name === s.plugin).ownerOnly).length,
+    ...Object.fromEntries(['use-case', 'skill', 'rule', 'port'].map((k) => [k, skills.filter((s) => s.kind === k).length])),
+    commands: commands.length,
     agents: agents.length,
     concepts: concepts.length,
     indexSkills: allSkills.length,
     soulSkills: soulSkills.length,
   },
   groups: curated.groups,
+  agentLines: curated.agentLines,
   jobs: curated.jobs,
   plugins,
   skills: skills.map(({ _bodyHtml, ...rest }) => rest),
   agents,
+  commands,
   concepts,
+  icons,
   oldPluginRenames: renamed,
   // Page bodies live in lazy chunks (bodies/page--*.json), not in the shared bundle.
   resources: {
@@ -335,7 +369,6 @@ const data = {
 writeFileSync(join(wiki, 'src/generated/data.json'), JSON.stringify(data))
 writeFileSync(join(bodiesDir, 'page--faq.json'), JSON.stringify({ html: resources.faq.html }))
 writeFileSync(join(bodiesDir, 'page--troubleshooting.json'), JSON.stringify({ html: resources.troubleshooting.html }))
-writeFileSync(join(bodiesDir, 'page--changelog.json'), JSON.stringify({ entries: resources.changelog }))
 writeFileSync(join(bodiesDir, 'page--start.json'), JSON.stringify({ en: startEn, it: startIt }))
 
 // ---------- search index ----------
@@ -346,9 +379,14 @@ const searchIndex = [
     path: `plugins/${p.name}/`,
   })),
   ...skills.map((s) => ({
-    type: 'skill', name: s.name, title: s.name, plugin: s.plugin,
+    type: 'skill', kind: s.kind, name: s.name, title: s.name, plugin: s.plugin,
     text: `${s.description} ${s.intents.join(' ')}`,
     path: `plugins/${s.plugin}/skills/${s.name}/`,
+  })),
+  ...commands.map((c) => ({
+    type: 'command', name: c.name, title: c.name, plugin: c.plugin,
+    text: `/admin:${c.name} ${skillByName[c.useCase].description}`,
+    path: `plugins/${c.plugin}/skills/${c.useCase}/`,
   })),
   ...agents.map((a) => ({
     type: 'agent', name: a.name, title: a.name, plugin: a.plugin,
@@ -362,7 +400,6 @@ const searchIndex = [
 // Every page but the landing page lives under docs/; the start page is docs/ itself.
 const docsPath = (target) => (!target ? target : target === 'start/' ? 'docs/' : `docs/${target}`)
 for (const entry of searchIndex) entry.path = docsPath(entry.path)
-mkdirSync(join(wiki, 'public'), { recursive: true })
 writeFileSync(join(wiki, 'public/search-index.json'), JSON.stringify(searchIndex))
 
 // ---------- redirect shim map (old hash URLs) ----------
@@ -492,7 +529,7 @@ writeFileSync(join(wiki, 'public/404.html'), `<!doctype html><meta charset="utf-
 const oldPluginNames = Object.keys(renamed)
 const pages = ['/']
 for (const lang of ['en', 'it']) {
-  pages.push(`/${lang}`, `/${lang}/docs/plugins`, `/${lang}/docs/skills`, `/${lang}/docs/agents`, `/${lang}/docs/concepts`, `/${lang}/docs`, `/${lang}/docs/resources/faq`, `/${lang}/docs/resources/troubleshooting`, `/${lang}/docs/resources/changelog`)
+  pages.push(`/${lang}`, `/${lang}/docs/plugins`, `/${lang}/docs/skills`, `/${lang}/docs/agents`, `/${lang}/docs/concepts`, `/${lang}/docs/commands`, `/${lang}/docs`, `/${lang}/docs/resources/faq`, `/${lang}/docs/resources/troubleshooting`, `/${lang}/docs/resources/changelog`)
   for (const p of plugins) pages.push(`/${lang}/docs/plugins/${p.name}`)
   for (const p of plugins) if (p.sections.startHere) pages.push(`/${lang}/docs/plugins/${p.name}/get-started`)
   for (const old of oldPluginNames) pages.push(`/${lang}/docs/plugins/${old}`)
@@ -565,6 +602,12 @@ const vercel = {
         })),
       ),
     ]),
+    // The changelog page is gone. Before the rules below, which would keep its path.
+    ...['en', 'it'].flatMap((lang) => ['', '/docs'].map((base) => ({
+      source: `/${lang}${base}/resources/changelog{/}?`,
+      destination: `/${lang}/docs/`,
+      permanent: true,
+    }))),
     // Addresses from before docs/.
     ...['en', 'it'].flatMap((lang) => [
       { source: `/${lang}/start{/}?`, destination: `/${lang}/docs/`, permanent: true },
@@ -587,6 +630,6 @@ writeFileSync(join(wiki, 'vercel.json'), JSON.stringify(vercel, null, 2) + '\n')
 console.log(
   `generated: ${plugins.length} plugins, ${skills.length} public skills ` +
     `(${allSkills.length} index - ${soulSkills.length} souls), ` +
-    `${agents.length} agents, ${concepts.length} concepts, ${pages.length} prerender pages, ` +
+    `${agents.length} agents, ${commands.length} commands, ${concepts.length} concepts, ${pages.length} prerender pages, ` +
     `${searchIndex.length} search entries, ${vercel.redirects.length} vercel redirects`,
 )

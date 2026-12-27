@@ -14,6 +14,7 @@ import { Route as DotDotRoutesHomeIndexRouteImport } from './routes/home/index'
 import { Route as DotDotRoutesHomeStartRouteImport } from './routes/home/start'
 import { Route as DotDotRoutesAgentsIndexRouteImport } from './routes/agents/index'
 import { Route as DotDotRoutesAgentsAgentRouteImport } from './routes/agents/$agent'
+import { Route as DotDotRoutesCommandsIndexRouteImport } from './routes/commands/index'
 import { Route as DotDotRoutesDocsIndexRouteImport } from './routes/docs/index'
 import { Route as DotDotRoutesDocsConceptRouteImport } from './routes/docs/$concept'
 import { Route as DotDotRoutesPluginsListRouteImport } from './routes/plugins/list'
@@ -51,6 +52,12 @@ const DotDotRoutesAgentsAgentRoute = DotDotRoutesAgentsAgentRouteImport.update({
   path: '/$lang/docs/agents/$agent',
   getParentRoute: () => rootRouteImport,
 } as any)
+const DotDotRoutesCommandsIndexRoute =
+  DotDotRoutesCommandsIndexRouteImport.update({
+    id: '/$lang/docs/commands/',
+    path: '/$lang/docs/commands/',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 const DotDotRoutesDocsIndexRoute = DotDotRoutesDocsIndexRouteImport.update({
   id: '/$lang/docs/concepts/',
   path: '/$lang/docs/concepts/',
@@ -125,6 +132,7 @@ export interface FileRoutesByFullPath {
   '/$lang/docs/resources/troubleshooting': typeof DotDotRoutesResourcesTroubleshootingRoute
   '/$lang/docs/skills/$skill': typeof DotDotRoutesSkillsSkillRoute
   '/$lang/docs/agents/': typeof DotDotRoutesAgentsIndexRoute
+  '/$lang/docs/commands/': typeof DotDotRoutesCommandsIndexRoute
   '/$lang/docs/concepts/': typeof DotDotRoutesDocsIndexRoute
   '/$lang/docs/skills/': typeof DotDotRoutesSkillsIndexRoute
   '/$lang/docs/plugins/$plugin/get-started': typeof DotDotRoutesPluginsGetStartedRoute
@@ -143,6 +151,7 @@ export interface FileRoutesByTo {
   '/$lang/docs/resources/troubleshooting': typeof DotDotRoutesResourcesTroubleshootingRoute
   '/$lang/docs/skills/$skill': typeof DotDotRoutesSkillsSkillRoute
   '/$lang/docs/agents': typeof DotDotRoutesAgentsIndexRoute
+  '/$lang/docs/commands': typeof DotDotRoutesCommandsIndexRoute
   '/$lang/docs/concepts': typeof DotDotRoutesDocsIndexRoute
   '/$lang/docs/skills': typeof DotDotRoutesSkillsIndexRoute
   '/$lang/docs/plugins/$plugin/get-started': typeof DotDotRoutesPluginsGetStartedRoute
@@ -162,6 +171,7 @@ export interface FileRoutesById {
   '/$lang/docs/resources/troubleshooting': typeof DotDotRoutesResourcesTroubleshootingRoute
   '/$lang/docs/skills/$skill': typeof DotDotRoutesSkillsSkillRoute
   '/$lang/docs/agents/': typeof DotDotRoutesAgentsIndexRoute
+  '/$lang/docs/commands/': typeof DotDotRoutesCommandsIndexRoute
   '/$lang/docs/concepts/': typeof DotDotRoutesDocsIndexRoute
   '/$lang/docs/skills/': typeof DotDotRoutesSkillsIndexRoute
   '/$lang/docs/plugins/$plugin/get-started': typeof DotDotRoutesPluginsGetStartedRoute
@@ -182,6 +192,7 @@ export interface FileRouteTypes {
     | '/$lang/docs/resources/troubleshooting'
     | '/$lang/docs/skills/$skill'
     | '/$lang/docs/agents/'
+    | '/$lang/docs/commands/'
     | '/$lang/docs/concepts/'
     | '/$lang/docs/skills/'
     | '/$lang/docs/plugins/$plugin/get-started'
@@ -200,6 +211,7 @@ export interface FileRouteTypes {
     | '/$lang/docs/resources/troubleshooting'
     | '/$lang/docs/skills/$skill'
     | '/$lang/docs/agents'
+    | '/$lang/docs/commands'
     | '/$lang/docs/concepts'
     | '/$lang/docs/skills'
     | '/$lang/docs/plugins/$plugin/get-started'
@@ -218,6 +230,7 @@ export interface FileRouteTypes {
     | '/$lang/docs/resources/troubleshooting'
     | '/$lang/docs/skills/$skill'
     | '/$lang/docs/agents/'
+    | '/$lang/docs/commands/'
     | '/$lang/docs/concepts/'
     | '/$lang/docs/skills/'
     | '/$lang/docs/plugins/$plugin/get-started'
@@ -237,6 +250,7 @@ export interface RootRouteChildren {
   DotDotRoutesResourcesTroubleshootingRoute: typeof DotDotRoutesResourcesTroubleshootingRoute
   DotDotRoutesSkillsSkillRoute: typeof DotDotRoutesSkillsSkillRoute
   DotDotRoutesAgentsIndexRoute: typeof DotDotRoutesAgentsIndexRoute
+  DotDotRoutesCommandsIndexRoute: typeof DotDotRoutesCommandsIndexRoute
   DotDotRoutesDocsIndexRoute: typeof DotDotRoutesDocsIndexRoute
   DotDotRoutesSkillsIndexRoute: typeof DotDotRoutesSkillsIndexRoute
   DotDotRoutesPluginsGetStartedRoute: typeof DotDotRoutesPluginsGetStartedRoute
@@ -279,6 +293,13 @@ declare module '@tanstack/react-router' {
       path: '/$lang/docs/agents/$agent'
       fullPath: '/$lang/docs/agents/$agent'
       preLoaderRoute: typeof DotDotRoutesAgentsAgentRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/$lang/docs/commands/': {
+      id: '/$lang/docs/commands/'
+      path: '/$lang/docs/commands'
+      fullPath: '/$lang/docs/commands/'
+      preLoaderRoute: typeof DotDotRoutesCommandsIndexRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/$lang/docs/concepts/': {
@@ -374,6 +395,7 @@ const rootRouteChildren: RootRouteChildren = {
     DotDotRoutesResourcesTroubleshootingRoute,
   DotDotRoutesSkillsSkillRoute: DotDotRoutesSkillsSkillRoute,
   DotDotRoutesAgentsIndexRoute: DotDotRoutesAgentsIndexRoute,
+  DotDotRoutesCommandsIndexRoute: DotDotRoutesCommandsIndexRoute,
   DotDotRoutesDocsIndexRoute: DotDotRoutesDocsIndexRoute,
   DotDotRoutesSkillsIndexRoute: DotDotRoutesSkillsIndexRoute,
   DotDotRoutesPluginsGetStartedRoute: DotDotRoutesPluginsGetStartedRoute,

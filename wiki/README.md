@@ -1,17 +1,19 @@
 # 96 Toolkit wiki (TanStack Start, static prerender)
 
 The public reading/decision surface of 96 Toolkit: what to install, which
-piece does the thing you need, how the system reasons. Each plugin is its own
-part of one docs sidebar (Get started, Guides, Reference, Agents), with an
-on-this-page column and prev/next links. Two top-level places: the home page (a
-landing: install commands, a dark chapter with a real session, browse-by-job and
-the plugin index) and the docs.
+piece does the thing you need, how the system reasons. One docs sidebar lists
+every plugin, with an on-this-page column. Two top-level places: the home page
+(a landing: install commands, the four steps of a request, browse-by-job and the
+plugins by purpose) and the docs.
 
 ## Routes and content
 
 - `/{en,it}/` home; `/{en,it}/docs/` start page, and under it `plugins/<id>/`
   (+ `get-started/`, `skills/<skill>/`), `agents/`, `concepts/`, `skills/`,
-  `resources/{faq,troubleshooting,changelog}/`.
+  `commands/`, `resources/{faq,troubleshooting}/`.
+- `content/icons.json` gives every skill, command, agent, plugin, concept and
+  job its icon (Phosphor duotone or a file in `content/logos/`); the generator
+  builds the sprite `public/icons.svg` and fails on a missing one.
 - `content/en/sections.json` declares sections, groups and jobs; a plugin missing
   from a group fails the build. `faq.md` and `troubleshooting.md` feed Resources.
 - Data fields are derived by `scripts/generate.mjs` into `src/generated/*.json`.
@@ -20,8 +22,8 @@ the plugin index) and the docs.
 ## Styling
 
 Tailwind v4 with the shared theme from `@leobo96/design-system` (git dependency
-pinned to a version tag in `package.json`). Use theme utilities only; no
-arbitrary values. To bump: change the tag, `npm install`, run `npm test`.
+pinned to a commit in `package.json`). Use theme utilities only; no
+arbitrary values. To bump: change the commit, `pnpm install`, run `npm test`.
 
 This app is isolated: its own `package.json`/lockfile, no root
 `package.json`, no workspace. The marketplace, `index.json` and the Python
@@ -57,7 +59,7 @@ the registry:
 - `docs/wiki/en/concepts/skills-by-intent.md` — intent phrases for search.
 - `scripts/renames.tsv` — the old-name redirect map.
 
-Curated judgement lives only in `content/` (4 concepts, Start en/it,
+Curated judgement lives only in `content/` (concepts, Start en/it,
 one-line plugin notes). Generated files (`src/generated/`,
 `public/search-index.json`, `public/redirects.json`, `dist/`,
 `node_modules/`) are gitignored; `vercel.json` is generated too but
@@ -65,19 +67,15 @@ committed, as the documented Vercel option.
 
 ### Public-skill rule
 
-A skill is public iff its owning plugin is neither `souls` (composition
-layers, read on the agent page) nor `admin` (owner-only). Alias/symlink
-entries are not separate skills; the admin command aliases fall under the
-admin exclusion. Arithmetic: **173 index rows − 20 souls − 24 admin = 129
-public skills**, all names unique (the 5 duplicated names in `index.json`
-all involve an admin row), so the flat alias `/skills/<skill>/` is
-unambiguous. `scripts/verify.mjs` asserts this against the registry.
+Which skills are public is defined at the top of `scripts/generate.mjs`;
+names must stay unique so the flat alias `/skills/<skill>/` is unambiguous.
+`scripts/verify.mjs` asserts this against the registry.
 
 ## Information architecture
 
-The header holds the wordmark, Docs, search, theme and language. Skill pages
-are nested (`/en/docs/plugins/qa/skills/sign-off/`) with a flat alias redirect.
-Soul skills appear on the agent page. Search is client-side over the generated
+Navigation is described in `../DESIGN.md`. Skill pages
+are nested (`/en/docs/plugins/qa/skills/sign-off-giving/`) with a flat alias redirect.
+Search is client-side over the generated
 index, shortcut `/`.
 
 English is canonical and the default (`/` → `/en/`). Italian covers the
@@ -109,6 +107,6 @@ builds a copy under a sub-path.
 1. Default language: English (adopted).
 2. Italian coverage: chrome + home + Start, declared fallback elsewhere.
 3. Paid pieces: none promised or marked (decision A, 2026-12-17).
-4. `admin`: visible in the index, owner-only, no install command.
+4. `release`: visible in the index, owner-only, no install command.
 5. Plugin numbering: stable alphabetical by id.
-6. Concepts: 4, routing-doing excluded (explained on the management page).
+6. Concepts: curated in `content/`; routing-doing excluded (explained on the management page).

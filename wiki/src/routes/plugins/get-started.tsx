@@ -10,10 +10,9 @@ export const Route = createFileRoute('/$lang/docs/plugins/$plugin/get-started')(
     if (!plugin || !plugin.sections.startHere) throw notFound()
     return { lang: params.lang as Lang, plugin, skill: skillByName[plugin.sections.startHere] }
   },
-  head: ({ loaderData }: any) => ({ meta: [{ title: `Get started: ${loaderData?.plugin?.displayName ?? ''} — 96 Toolkit*` }] }),
+  head: ({ loaderData }: any) => ({ meta: [{ title: `${t(loaderData?.lang ?? 'en').groupGetStarted}: ${loaderData?.plugin?.displayName ?? ''} — 96 Toolkit*` }] }),
   component: () => {
     const { lang, plugin: p, skill }: any = Route.useLoaderData()
-    const s = t(lang)
-    return <GetStartedWidget lang={lang} p={p} skill={skill} s={s} />
+    return <GetStartedWidget lang={lang} p={p} skill={skill} />
   },
 })

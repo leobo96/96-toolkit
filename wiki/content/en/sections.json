@@ -18,7 +18,12 @@
     "how-skills-work": "management",
     "design-flow-agent": "ui-design",
     "component-library-agent": "ui-design",
-    "visual-direction-agent": "visual"
+    "visual-direction-agent": "visual",
+    "presentation-rules": "visual"
+  },
+  "agentLines": {
+    "manager-entry": "Session entry shell and tech lead",
+    "platform": "Platform / DevOps agent (release manager)"
   },
   "groups": [
     {
@@ -113,7 +118,7 @@
       null
     ],
     [
-      "Connect an outside tool (tracker, error monitor, Slack)",
+      "Connect an outside tool",
       "integrations",
       null
     ]
