@@ -18,7 +18,7 @@ depends_on:
   - skill: routing-doing
     reason: "Sizes the change; the tier decides which gates below run"
   - skill: bug-diagnosis
-    reason: "Reproduction, root cause, go-ahead and verification"
+    reason: "Holds the rules of this job and takes its argument. Reproduction, root cause, go-ahead and verification"
   - skill: code-reviewer
     reason: "Independent review of the diff"
 steps:

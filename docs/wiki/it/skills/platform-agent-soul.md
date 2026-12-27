@@ -6,19 +6,19 @@
 
 Use when releasing to prod — ship, promote, CI/CD, git flow
 
-Plugin: `souls`
-User-invocable: false
-Allowed tools: ''
+Plugin: `platform`
 
 ## Source
-Location: `plugins/souls/skills/platform-agent-soul`
+Location: `plugins/platform/skills/platform-agent-soul`
 
 ## Capabilities
 
 See `SKILL.md` frontmatter `capabilities` block for inputs, outputs, preconditions, effects, and eval.
 
 ## References
-- [SKILL.md](../../../plugins/souls/skills/platform-agent-soul/SKILL.md)
+- [SKILL.md](../../../plugins/platform/skills/platform-agent-soul/SKILL.md)
+- [deployment.md](../../../plugins/platform/skills/platform-agent-soul/references/deployment.md)
+
 
 ---
 
@@ -26,11 +26,11 @@ See `SKILL.md` frontmatter `capabilities` block for inputs, outputs, preconditio
 
 **8 skill(s):**
 
-- [`releases-releasing`](skills/releases-releasing.md)
 - [`merge-gating`](skills/merge-gating.md)
 - [`migration-schema-persisting`](skills/migration-schema-persisting.md)
 - [`platform-agent-soul`](skills/platform-agent-soul.md)
 - [`pr-hygiene-gating`](skills/pr-hygiene-gating.md)
-- [`use-case-checks-preflight`](skills/use-case-checks-preflight.md)
+- [`preflight-checking`](skills/preflight-checking.md)
+- [`releases-releasing`](skills/releases-releasing.md)
 - [`satellite-app-linking`](skills/satellite-app-linking.md)
 - [`sst-stage-operating`](skills/sst-stage-operating.md)

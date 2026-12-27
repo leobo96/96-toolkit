@@ -11,7 +11,7 @@ flowchart TB
         WRT["2. Rewrite<br/>chart prima, parole dopo"]:::step
         LNK["3. Links<br/>#/<path> route per pagina"]:::step
         TRN["4. Translations<br/>en/ copia speculare"]:::step
-        BLD["5. Rebuild viewer<br/>index.html da disk"]:::step
+        BLD["5. Rebuild viewer<br/>se il repo ne ha uno"]:::step
         RPT["6. Report<br/>before/after per pagina"]:::step
     end
 
@@ -33,7 +33,7 @@ flowchart TB
    - Content sections from raw sources (H2 headers per raw file)
    - A `## Plugin navigation` section at the end listing all skills from the page's plugin(s), linked to `skills/<name>/`
 
-3. **Keep wiki structure.** Preserve the existing folder layout (`concepts/`, `domains/`, `infrastructure/`), language folders (`en/`, `it/`), root `index.html`, and JS assets. Do not delete or restructure them.
+3. **Keep wiki structure.** Preserve the existing folder layout (`concepts/`, `domains/`, `infrastructure/`), language folders (`en/`, `it/`), and the viewer files where the repo has one. Do not delete or restructure them.
 
 4. **Run the build script.** `python3 scripts/build-wiki-organized.py` regenerates both language wikis from the mapping in `PAGE_MAP`.
 
@@ -42,7 +42,7 @@ flowchart TB
 ## Never
 
 - Mirror raw sources exactly — organize them instead
-- Delete wiki structure (folders, index.html, JS assets)
+- Delete wiki structure (folders, and viewer files where the repo has one)
 - Add pages not in the original wiki structure unless requested
 - Invent facts; every statement traces to a raw source
 - Leave a page in one language; every page has its `en/` and `it/` copy

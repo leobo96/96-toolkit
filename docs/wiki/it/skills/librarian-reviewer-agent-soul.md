@@ -6,36 +6,32 @@
 
 Use when auditing docs and wiki pages against docs governance
 
-Plugin: `souls`
-User-invocable: false
-Allowed tools: ''
+Plugin: `documentation`
 
 ## Source
-Location: `plugins/souls/skills/librarian-reviewer-agent-soul`
+Location: `plugins/documentation/skills/librarian-reviewer-agent-soul`
 
 ## Capabilities
 
 See `SKILL.md` frontmatter `capabilities` block for inputs, outputs, preconditions, effects, and eval.
 
 ## References
-- [SKILL.md](../../../plugins/souls/skills/librarian-reviewer-agent-soul/SKILL.md)
+- [SKILL.md](../../../plugins/documentation/skills/librarian-reviewer-agent-soul/SKILL.md)
+
 
 ---
 
 ## Plugin: `documentation`
 
-**13 skill(s):**
+**10 skill(s):**
 
-- [`slide-artifact-creating`](skills/slide-artifact-creating.md)
-- [`use-case-curate-wiki`](skills/use-case-curate-wiki.md)
 - [`decision-artifact-creating`](skills/decision-artifact-creating.md)
 - [`docs-rules`](skills/docs-rules.md)
 - [`handoff-giving`](skills/handoff-giving.md)
 - [`librarian-builder-agent-soul`](skills/librarian-builder-agent-soul.md)
 - [`librarian-reviewer-agent-soul`](skills/librarian-reviewer-agent-soul.md)
-- [`rebuild-wiki`](skills/rebuild-wiki.md)
-- [`use-case-docs-consistency-audit`](skills/use-case-docs-consistency-audit.md)
-- [`use-case-write-docs`](skills/use-case-write-docs.md)
-- [`use-case-write-support-articles`](skills/use-case-write-support-articles.md)
-- [`wiki-rules`](skills/wiki-rules.md)
+- [`slide-artifact-creating`](skills/slide-artifact-creating.md)
+- [`support-article-writing`](skills/support-article-writing.md)
 - [`team-message-writing`](skills/team-message-writing.md)
+- [`wiki-curating`](skills/wiki-curating.md)
+- [`wiki-rules`](skills/wiki-rules.md)

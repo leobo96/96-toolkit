@@ -58,22 +58,20 @@ Run `bash tests/run.sh` — only pre-existing failures allowed. No new failures.
 
 ## Plugin: `qa`
 
-**9 skill(s):**
+**8 skill(s):**
 
-- [`ci-failure-fixing`](skills/ci-failure-fixing.md)
-- [`verification-bug-fixing`](skills/verification-bug-fixing.md)
-- [`use-case-e2e-score-to-max`](skills/use-case-e2e-score-to-max.md)
+- [`e2e-score-raising`](skills/e2e-score-raising.md)
 - [`journey-walking`](skills/journey-walking.md)
-- [`sweep-pre-launch`](skills/sweep-pre-launch.md)
 - [`qa-agent-soul`](skills/qa-agent-soul.md)
 - [`sign-off-giving`](skills/sign-off-giving.md)
 - [`test-architecture-rules`](skills/test-architecture-rules.md)
 - [`test-suite-auditing`](skills/test-suite-auditing.md)
+- [`ui-done-rules`](skills/ui-done-rules.md)
+- [`verification-bug-fixing`](skills/verification-bug-fixing.md)
 
 ## Plugin: `security`
 
-**3 skill(s):**
+**2 skill(s):**
 
 - [`security-agent-soul`](skills/security-agent-soul.md)
-- [`security-pre-launch-sweep`](skills/security-pre-launch-sweep.md)
 - [`sign-off-securing`](skills/sign-off-securing.md)

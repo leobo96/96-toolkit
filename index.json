@@ -1068,6 +1068,20 @@
       "path": "plugins/admin/commands/backport/SKILL.md"
     },
     {
+      "name": "bugfix",
+      "description": "Use when something behaves wrong and must be fixed or investigated: reproduce, find the root cause, fix it there and verify. Runs the use-case-bugfix workflow.",
+      "plugin": "admin",
+      "kind": "command",
+      "path": "plugins/admin/commands/bugfix/SKILL.md"
+    },
+    {
+      "name": "create-feature",
+      "description": "Use when a new capability must be delivered end to end: spec, prototype, plan, implementation, review, sign-off and ship. Runs the use-case-create-feature workflow.",
+      "plugin": "admin",
+      "kind": "command",
+      "path": "plugins/admin/commands/create-feature/SKILL.md"
+    },
+    {
       "name": "create-slides-artifact",
       "description": "Use when a slide deck artifact is wanted \\u2014 runs the use-case-create-slides-artifact workflow. Runs the use-case-create-slides-artifact workflow.",
       "plugin": "admin",
@@ -1159,6 +1173,13 @@
       "path": "plugins/admin/commands/init-product/SKILL.md"
     },
     {
+      "name": "link-satellite-app",
+      "description": "Use when a new satellite app must be wired to the main app in every stage. Runs the use-case-link-satellite-app workflow.",
+      "plugin": "admin",
+      "kind": "command",
+      "path": "plugins/admin/commands/link-satellite-app/SKILL.md"
+    },
+    {
       "name": "monorepo-health-check",
       "description": "Use when asked to check monorepo health. Runs the use-case-monorepo-health-check workflow.",
       "plugin": "admin",
@@ -1194,6 +1215,13 @@
       "path": "plugins/admin/commands/redesign-brief/SKILL.md"
     },
     {
+      "name": "refactor",
+      "description": "Use when existing code must improve without adding capability: restructure, rename internals, clean up. Runs the use-case-refactor workflow.",
+      "plugin": "admin",
+      "kind": "command",
+      "path": "plugins/admin/commands/refactor/SKILL.md"
+    },
+    {
       "name": "refresh-site-ui",
       "description": "Use when the personal site UI is to be refreshed \\u2014 runs the use-case-refresh-site-ui workflow. Runs the use-case-refresh-site-ui workflow.",
       "plugin": "admin",
@@ -1220,6 +1248,13 @@
       "plugin": "admin",
       "kind": "command",
       "path": "plugins/admin/commands/retarget-branch/SKILL.md"
+    },
+    {
+      "name": "run-idea-to-prd",
+      "description": "Use when a marketing or product idea must become a spec and a PRD page with a decisions tab. Runs the use-case-run-idea-to-prd workflow.",
+      "plugin": "admin",
+      "kind": "command",
+      "path": "plugins/admin/commands/run-idea-to-prd/SKILL.md"
     },
     {
       "name": "scaffold-exercises",
@@ -1276,6 +1311,13 @@
       "plugin": "admin",
       "kind": "command",
       "path": "plugins/admin/commands/wizard/SKILL.md"
+    },
+    {
+      "name": "write-docs",
+      "description": "Use when a change, decision or feature must be documented and saved as source of truth. Runs the use-case-write-docs workflow.",
+      "plugin": "admin",
+      "kind": "command",
+      "path": "plugins/admin/commands/write-docs/SKILL.md"
     },
     {
       "name": "write-plan",

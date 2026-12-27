@@ -1,6 +1,6 @@
 name: use-case-link-satellite-app
 kind: workflow
-description: "Job: the whole job of wiring a new satellite app to the main app in every stage is asked."
+description: "Wire a new satellite app to the main app in every stage."
 inputs:
   - name: argument
     type: string

@@ -4,30 +4,28 @@
 
 # progress-showing
 
-Use when asked for a progress bar or "pb": prints a 20-cell bar with percent, the step list and one next action for where the current work stands. Report-only.
+Use when asked for a progress bar or \"pb\": prints a 20-cell bar with percent, the step list and one next action for where the current work stands. Report-only.
 
-Plugin: `common`
-User-invocable: false
-Allowed tools: 
+Plugin: `session`
 
 ## Source
-Location: `plugins/common/skills/progress-showing`
+Location: `plugins/session/skills/progress-showing`
 
 ## Capabilities
 
 See `SKILL.md` frontmatter `capabilities` block for inputs, outputs, preconditions, effects, and eval.
 
 ## References
-- [SKILL.md](../../../plugins/common/skills/progress-showing/SKILL.md)
+- [SKILL.md](../../../plugins/session/skills/progress-showing/SKILL.md)
+
 
 ---
 
 ## Plugin: `session`
 
-**6 skill(s):**
+**4 skill(s):**
 
 - [`agent-behavior-rules`](skills/agent-behavior-rules.md)
-- [`question-asking`](skills/question-asking.md)
-- [`main`](skills/main.md)
 - [`preferences-reading`](skills/preferences-reading.md)
 - [`progress-showing`](skills/progress-showing.md)
+- [`question-asking`](skills/question-asking.md)

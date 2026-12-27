@@ -4,11 +4,9 @@
 
 # releases-releasing
 
-Use when committing, branching, rebasing, force-pushing, opening or merging a PR, working with git worktrees, or running destructive git commands (promotion, back-port and CI triage have their own skills).
+Use when committing, branching, rebasing, force-pushing, shipping, merging, promoting, back-porting, retargeting or hotfixing a PR, working with git worktrees, or running destructive git commands.
 
 Plugin: `platform`
-User-invocable: false
-Allowed tools: 
 
 ## Source
 Location: `plugins/platform/skills/releases-releasing`
@@ -24,17 +22,18 @@ See `SKILL.md` frontmatter `capabilities` block for inputs, outputs, preconditio
 - [rebase-and-force-push.md](../../../plugins/platform/skills/releases-releasing/references/rebase-and-force-push.md)
 - [worktrees-and-ci.md](../../../plugins/platform/skills/releases-releasing/references/worktrees-and-ci.md)
 
+
 ---
 
 ## Plugin: `platform`
 
 **8 skill(s):**
 
-- [`releases-releasing`](skills/releases-releasing.md)
 - [`merge-gating`](skills/merge-gating.md)
 - [`migration-schema-persisting`](skills/migration-schema-persisting.md)
 - [`platform-agent-soul`](skills/platform-agent-soul.md)
 - [`pr-hygiene-gating`](skills/pr-hygiene-gating.md)
-- [`use-case-checks-preflight`](skills/use-case-checks-preflight.md)
+- [`preflight-checking`](skills/preflight-checking.md)
+- [`releases-releasing`](skills/releases-releasing.md)
 - [`satellite-app-linking`](skills/satellite-app-linking.md)
 - [`sst-stage-operating`](skills/sst-stage-operating.md)

@@ -7,8 +7,6 @@
 Use when changing a persisted row's stored shape or renaming persisted keys the web reads, or deciding whether two PRs ship separately (backfills, projections, schema). Deploy-safe multi-PR migration; needs `Release branch`, `Data store`, `Identity stores`.
 
 Plugin: `platform`
-User-invocable: false
-Allowed tools: 
 
 ## Source
 Location: `plugins/platform/skills/migration-schema-persisting`
@@ -22,17 +20,18 @@ See `SKILL.md` frontmatter `capabilities` block for inputs, outputs, preconditio
 - [release-sequencing.md](../../../plugins/platform/skills/migration-schema-persisting/references/release-sequencing.md)
 - [stored-shape-execution.md](../../../plugins/platform/skills/migration-schema-persisting/references/stored-shape-execution.md)
 
+
 ---
 
 ## Plugin: `platform`
 
 **8 skill(s):**
 
-- [`releases-releasing`](skills/releases-releasing.md)
 - [`merge-gating`](skills/merge-gating.md)
 - [`migration-schema-persisting`](skills/migration-schema-persisting.md)
 - [`platform-agent-soul`](skills/platform-agent-soul.md)
 - [`pr-hygiene-gating`](skills/pr-hygiene-gating.md)
-- [`use-case-checks-preflight`](skills/use-case-checks-preflight.md)
+- [`preflight-checking`](skills/preflight-checking.md)
+- [`releases-releasing`](skills/releases-releasing.md)
 - [`satellite-app-linking`](skills/satellite-app-linking.md)
 - [`sst-stage-operating`](skills/sst-stage-operating.md)

@@ -25,6 +25,12 @@ Every command a person can type. Each runs one use-case workflow of another plug
 - command `init-design`
 - command `init-product`
 - command `write-plan`
+- command `bugfix`
+- command `create-feature`
+- command `refactor`
+- command `run-idea-to-prd`
+- command `write-docs`
+- command `link-satellite-app`
 - command `plan-my-cycle`
 - command `product-discovery`
 - command `promote`

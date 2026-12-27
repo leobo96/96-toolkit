@@ -16,7 +16,7 @@ depends_on:
   - skill: team-messaging
     reason: "Requires team-messaging dependency port"
   - skill: decision-page
-    reason: "Builds the PRD page with its decisions tab; the document tab follows the PRD layout"
+    reason: "Holds the rules of this job and takes its argument. Builds the PRD page with its decisions tab; the document tab follows the PRD layout"
 steps:
   - id: find-state
     skill: repo-vocabulary

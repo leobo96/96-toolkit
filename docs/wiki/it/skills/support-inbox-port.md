@@ -6,9 +6,7 @@
 
 Use when a skill needs the repo's support inbox (conversations and help-center articles) and must not name a vendor: this is the support inbox port, it defines the operations and picks the adapter by the repo's `Support inbox` key.
 
-Plugin: `ports`
-User-invocable: false
-Allowed tools: 
+Plugin: `integrations`
 
 ## Source
 Location: `plugins/integrations/skills/support-inbox-port`
@@ -20,26 +18,34 @@ See `SKILL.md` frontmatter `capabilities` block for inputs, outputs, preconditio
 ## References
 - [SKILL.md](../../../plugins/integrations/skills/support-inbox-port/SKILL.md)
 
+
 ---
 
 ## Plugin: `integrations`
 
-**17 skill(s):**
+**24 skill(s):**
 
+- [`adapters-vocabulary`](skills/adapters-vocabulary.md)
+- [`airtable-tables`](skills/airtable-tables.md)
 - [`analytics-port`](skills/analytics-port.md)
-- [`posthog-analytics`](skills/posthog-analytics.md)
 - [`artifact-claude-generating`](skills/artifact-claude-generating.md)
 - [`artifact-local-serving`](skills/artifact-local-serving.md)
 - [`artifact-port`](skills/artifact-port.md)
-- [`slack-chatting`](skills/slack-chatting.md)
+- [`browser-port`](skills/browser-port.md)
+- [`chrome-browsing-claude`](skills/chrome-browsing-claude.md)
+- [`design-repository-port`](skills/design-repository-port.md)
 - [`error-monitor-port`](skills/error-monitor-port.md)
-- [`sentry-monitoring`](skills/sentry-monitoring.md)
+- [`intercom-support`](skills/intercom-support.md)
 - [`launchdarkly-flags`](skills/launchdarkly-flags.md)
 - [`library-docs-port`](skills/library-docs-port.md)
-- [`intercom-support`](skills/intercom-support.md)
-- [`support-inbox-port`](skills/support-inbox-port.md)
-- [`airtable-tables`](skills/airtable-tables.md)
 - [`linear-tracker`](skills/linear-tracker.md)
+- [`mobbin-design-repo`](skills/mobbin-design-repo.md)
+- [`opendesign-artifact`](skills/opendesign-artifact.md)
+- [`os-neo-browser`](skills/os-neo-browser.md)
+- [`posthog-analytics`](skills/posthog-analytics.md)
+- [`refero-design-repo`](skills/refero-design-repo.md)
+- [`sentry-monitoring`](skills/sentry-monitoring.md)
+- [`slack-chatting`](skills/slack-chatting.md)
+- [`support-inbox-port`](skills/support-inbox-port.md)
 - [`tracker-port`](skills/tracker-port.md)
-- [`adapters-vocabulary`](skills/adapters-vocabulary.md)
 - [`vocabulary-port`](skills/vocabulary-port.md)

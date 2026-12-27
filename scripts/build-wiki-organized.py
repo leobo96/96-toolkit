@@ -206,6 +206,10 @@ def skill_stub(plugin_name, skill_name):
         f"for inputs, outputs, preconditions, effects, and eval.\n\n"
         f"## References\n"
         f"- [SKILL.md](plugins/{plugin_name}/skills/{skill_name}/SKILL.md)\n"
+        + "".join(
+            f"- [{ref.name}](plugins/{plugin_name}/skills/{skill_name}/references/{ref.name})\n"
+            for ref in sorted((PLUGINS_DIR / plugin_name / "skills" / skill_name / "references").glob("*.md"))
+        )
     )
 
 SKILL_STUBS = {}
@@ -239,7 +243,7 @@ def main():
     expected = set(pages) | {"README.md"}
     for lang in ["en", "it"]:
         # Remove stale generated pages (e.g. pre-rename leo-*.md);
-        # index.html and JS assets are structure and stay.
+        # Only markdown pages are generated; other files stay.
         removed = 0
         for md_file in sorted((WIKI / lang).rglob("*.md")):
             if md_file.relative_to(WIKI / lang).as_posix() not in expected:

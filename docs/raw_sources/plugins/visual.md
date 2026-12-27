@@ -4,21 +4,23 @@ Visual design foundations shared by every surface, as a library: visual foundati
 
 Source: `./plugins/visual`
 
-## Skills (13)
+## Skills (15)
 
 - [`color-rules`](skills/color-rules/) — Use when picking, converting or auditing CSS colors in OKLCH - hex or HSL migration, tonal scales and palettes, dark mode, APCA and WCAG contrast, sRGB or Display P3 gamut, Tailwind v4 theme tokens.
-- [`model-designing`](skills/model-designing/) — Use when a design or UI task needs the DESIGN.md model - to check that DESIGN.md exists and follows the model, to write or restructure one, or to verify a surface or stylesheet against its tokens and rules.
+- [`design-system-initializing`](skills/design-system-initializing/) — Use when extracting a project's DESIGN.md visual identity layer from real code and assets. Not for designing or reviewing a page or deck, or inventing a brand.
+- [`diagram-designing`](skills/diagram-designing/) — Use when creating charts and diagrams (architecture flows, flowcharts, sequence diagrams, state machines, data models, timelines, bar/line/pie/scatter charts) as self-contained HTML/SVG artifacts with an editorial design system.
 - [`foundations-rules`](skills/foundations-rules/) — Use when designing or auditing how a surface looks - hierarchy, spacing, icons, shadows and borders, nested radii, dark-mode depth, finishing details - or when a screen or page looks off and needs a visual audit. The foundations shared by UI, web and slide design.
+- [`model-designing`](skills/model-designing/) — Use when a design or UI task needs the DESIGN.md model - to check that DESIGN.md exists and follows the model, to write or restructure one, or to verify a surface or stylesheet against its tokens and rules.
+- [`site-ui-refreshing`](skills/site-ui-refreshing/) — Use when changing the look of the leobo96.github.io personal site per its DESIGN.md tokens: preconditions, guard rails and consent boundary.
 - [`slide-design-rules`](skills/slide-design-rules/) — Use when designing, restyling or auditing a slide deck or presentation - cover, section dividers, action titles, diagrams, pacing, speaker notes. Not for a landing or web page, and not for app UI.
 - [`typography-rules`](skills/typography-rules/) — Use when choosing or fixing text on the web - typefaces and font files, variable-font axes, type scale, leading and tracking, line length, wrapping and truncation, underlines, selection, form text, WCAG floors, or a CSS-to-Tailwind lookup.
 - [`visual-critiquing`](skills/visual-critiquing/) — Use when reviewing or critiquing a visual layer — landing, docs, blog, portfolio, slide deck, app screen or form. Reports findings P0-P3 and score; never grades its own work.
-- [`visual-designing`](skills/visual-designing/) — Use when asked to do visual design before implementation, or DESIGN.md init from real code. Outputs DESIGN.md, never source code.
 - [`visual-design-builder-agent-soul`](skills/visual-design-builder-agent-soul/) — Use when building visual designs from briefs — surfaces, color, typography
 - [`visual-design-reviewer-agent-soul`](skills/visual-design-reviewer-agent-soul/) — Use when reviewing visual designs — adversarial critique and scoring
+- [`visual-designing`](skills/visual-designing/) — Use when asked to do visual design before implementation, or DESIGN.md init from real code. Outputs DESIGN.md, never source code.
+- [`visual-direction-agent-soul`](skills/visual-direction-agent-soul/) — Use when establishing visual foundations (color, typography, spacing, rounded, motion, borders, depth, rules) as a precondition gate for component-library and design-flow agents.
 - [`web-design-rules`](skills/web-design-rules/) — Use when designing, redesigning or auditing a web surface a visitor reads or acts on - landing, pricing, docs, blog, portfolio, personal site. Not for app UI, dashboards or forms, which are product design.
-- [`use-case-refresh-web-page`](skills/use-case-refresh-web-page/) — Use when refreshing or redesigning an existing public web page or site - landing, marketing, pricing, docs, blog, portfolio. Not for a new page, app screens, or the leobo96 personal site, which has its own refresh rules.
-- [`use-case-create-web-page`](skills/use-case-create-web-page/) — Use when building a new landing, marketing, pricing, docs, blog or portfolio page from a brief, including one with immersive scroll. Not for changing a page that exists, app screens or decks.
-- [`use-case-refresh-site-ui`](skills/use-case-refresh-site-ui/) — Use when refreshing the UI of the leobo96.github.io personal site per DESIGN.md tokens.
+- [`web-page-building`](skills/web-page-building/) — Use when building or changing a public web page - landing, marketing, pricing, docs, blog, portfolio. Not for app screens, decks or the leobo96 personal site, which has its own refresh rules.
 
 ## Agents (2)
 

@@ -4,37 +4,42 @@
 
 # ux-researcher-agent-soul
 
-Use when product scope or user-research insight is needed — decides scope, priorities and trade-offs, gathers user evidence, and hands implementation and design work to the lead that dispatched it.
+Use when gathering design inspiration through design repositories (Refero, Mobbin) via the design-repository port — returns curated references feeding the design-flow decision page.
 
-Plugin: `souls`
-User-invocable: false
-Allowed tools: ''
+Plugin: `ui-design`
 
 ## Source
-Location: `plugins/souls/skills/ux-researcher-agent-soul`
+Location: `plugins/ui-design/skills/ux-researcher-agent-soul`
 
 ## Capabilities
 
 See `SKILL.md` frontmatter `capabilities` block for inputs, outputs, preconditions, effects, and eval.
 
 ## References
-- [SKILL.md](../../../plugins/souls/skills/ux-researcher-agent-soul/SKILL.md)
+- [SKILL.md](../../../plugins/ui-design/skills/ux-researcher-agent-soul/SKILL.md)
+
 
 ---
 
-## Plugin: `product-research`
+## Plugin: `ui-design`
 
-**12 skill(s):**
+**18 skill(s):**
 
-- [`issue-tracker-creating`](skills/issue-tracker-creating.md)
-- [`practices-emailing`](skills/practices-emailing.md)
-- [`init-product-context`](skills/init-product-context.md)
-- [`plg-generating`](skills/plg-generating.md)
-- [`pm-reviewer-agent-soul`](skills/pm-reviewer-agent-soul.md)
-- [`prd-reviewing`](skills/prd-reviewing.md)
-- [`use-case-refresh-site-ui`](skills/use-case-refresh-site-ui.md)
-- [`use-case-idea-to-prd`](skills/use-case-idea-to-prd.md)
-- [`use-case-plan-my-cycle`](skills/use-case-plan-my-cycle.md)
-- [`use-case-prd-to-tracker-work`](skills/use-case-prd-to-tracker-work.md)
-- [`use-case-product-flow-coordination`](skills/use-case-product-flow-coordination.md)
+- [`canvas-spec-writing`](skills/canvas-spec-writing.md)
+- [`component-library-agent-soul`](skills/component-library-agent-soul.md)
+- [`current-ux-auditing`](skills/current-ux-auditing.md)
+- [`design-flow-agent-soul`](skills/design-flow-agent-soul.md)
+- [`design-system-authoring`](skills/design-system-authoring.md)
+- [`journey-flow-designing`](skills/journey-flow-designing.md)
+- [`mockup-builder-agent-soul`](skills/mockup-builder-agent-soul.md)
+- [`mockup-reviewer-agent-soul`](skills/mockup-reviewer-agent-soul.md)
+- [`prototype-builder-agent-soul`](skills/prototype-builder-agent-soul.md)
+- [`prototype-designing`](skills/prototype-designing.md)
+- [`prototype-planning`](skills/prototype-planning.md)
+- [`prototype-reviewer-agent-soul`](skills/prototype-reviewer-agent-soul.md)
+- [`ui-copy-rules`](skills/ui-copy-rules.md)
+- [`ui-critiquing`](skills/ui-critiquing.md)
+- [`ui-design-rules`](skills/ui-design-rules.md)
+- [`ui-motion-rules`](skills/ui-motion-rules.md)
 - [`ux-researcher-agent-soul`](skills/ux-researcher-agent-soul.md)
+- [`ux-rules`](skills/ux-rules.md)

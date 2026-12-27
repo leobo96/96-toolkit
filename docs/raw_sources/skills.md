@@ -1,6 +1,6 @@
 # Skills and agents
 
-Agents (preloaded skills per agent are in each plugin's `agents/` folder): `manager-entry` (org-wide Tech Lead / EM orchestrator); `ux-researcher`, `pm-reviewer`, `ui-designer`, `ui-designer-reviewer`, `eng`, `eng-reviewer`; `platform` (release manager / DevOps); `dev-ex` and `dev-ex-reviewer`.
+Agents (preloaded skills per agent are in each plugin's `agents/` folder): `component-library`, `copywriter-builder`, `copywriter-reviewer`, `design-flow`, `eng`, `eng-reviewer`, `librarian-builder`, `librarian-reviewer`, `manager-entry`, `mockup-builder`, `mockup-reviewer`, `platform`, `pm-reviewer`, `product-researcher`, `prototype-builder`, `prototype-reviewer`, `qa`, `security`, `ux-researcher`, `visual-design-builder`, `visual-design-reviewer`, `visual-direction`.
 
 ## Skill → plugin → layer mapping
 
@@ -182,6 +182,12 @@ Every command is verb-first, lives in the `admin` plugin and runs the workflow o
 | `/admin:create-tracker-issue` | `use-case-create-tracker-issue` |
 | `/admin:init-product` | `use-case-init-product` |
 | `/admin:write-plan` | `use-case-write-plan` |
+| `/admin:bugfix` | `use-case-bugfix` |
+| `/admin:create-feature` | `use-case-create-feature` |
+| `/admin:refactor` | `use-case-refactor` |
+| `/admin:run-idea-to-prd` | `use-case-run-idea-to-prd` |
+| `/admin:write-docs` | `use-case-write-docs` |
+| `/admin:link-satellite-app` | `use-case-link-satellite-app` |
 | `/admin:plan-my-cycle` | `use-case-plan-my-cycle` |
 | `/admin:backport` | `use-case-backport` |
 | `/admin:promote` | `use-case-promote` |
@@ -241,7 +247,7 @@ The skill folders are flat (`skills/<name>/`); each skill's spec-driven developm
 - **5-ship:** `releases-releasing` (platform), `use-case-backport` (platform), `use-case-retarget-branch` (platform); `use-case-ship`, `use-case-promote` (platform — release manager); `sign-off-giving` (QA — independent sign-off before ship)
 - **6-maintain:** `use-case-curate-wiki`, `use-case-hotfix` (prod-ops); `ci-failure-fixing`, `sst-stage-operating` (platform)
 - **7-analysis:** `use-case-extract-components`, `declutter-cleanup` (dev-ex), `monorepo-health-check` (dev-ex), `test-suite-auditing`, `analytics-tracking-auditing`, `docs-rules` (librarian)
-- **8-agent-improvement:** `skills-organization-adding` (dev-ex), `agent-behavior-rules`, `prompt-auditing` (dev-ex), `enforcement-opportunities-finding` (dev-ex), `scaffold-exercises` (dev-ex), `teaching` (dev-ex), `questionnaire-sending` (dev-ex), `wizard` (dev-ex)
+- **8-agent-improvement:** `skills-organization-adding` (dev-ex), `agent-behavior-rules`, `prompt-auditing` (dev-ex), `enforcement-opportunities-finding` (dev-ex), `exercise-scaffolding` (dev-ex), `questionnaire-sending` (dev-ex), `wizard` (dev-ex)
 
 ## Deleted plugins
 

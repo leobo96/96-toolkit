@@ -7,8 +7,6 @@
 Use when prototyping a page or feature from meeting notes or requirements as a decision aid.
 
 Plugin: `ui-design`
-User-invocable: false
-Allowed tools: 
 
 ## Source
 Location: `plugins/ui-design/skills/prototype-designing`
@@ -20,33 +18,28 @@ See `SKILL.md` frontmatter `capabilities` block for inputs, outputs, preconditio
 ## References
 - [SKILL.md](../../../plugins/ui-design/skills/prototype-designing/SKILL.md)
 
+
 ---
 
 ## Plugin: `ui-design`
 
-**24 skill(s):**
+**18 skill(s):**
 
 - [`canvas-spec-writing`](skills/canvas-spec-writing.md)
-- [`agents-md-designing`](skills/agents-md-designing.md)
-- [`checks-components-designing`](skills/checks-components-designing.md)
-- [`components-designing`](skills/components-designing.md)
-- [`contracts-designing`](skills/contracts-designing.md)
-- [`decision-map-deciding`](skills/decision-map-deciding.md)
-- [`harness-designing`](skills/harness-designing.md)
-- [`design-system-rules`](skills/design-system-rules.md)
-- [`templates-designing`](skills/templates-designing.md)
-- [`tokens-designing`](skills/tokens-designing.md)
-- [`triage-designing`](skills/triage-designing.md)
+- [`component-library-agent-soul`](skills/component-library-agent-soul.md)
+- [`current-ux-auditing`](skills/current-ux-auditing.md)
+- [`design-flow-agent-soul`](skills/design-flow-agent-soul.md)
+- [`design-system-authoring`](skills/design-system-authoring.md)
+- [`journey-flow-designing`](skills/journey-flow-designing.md)
+- [`mockup-builder-agent-soul`](skills/mockup-builder-agent-soul.md)
+- [`mockup-reviewer-agent-soul`](skills/mockup-reviewer-agent-soul.md)
 - [`prototype-builder-agent-soul`](skills/prototype-builder-agent-soul.md)
+- [`prototype-designing`](skills/prototype-designing.md)
+- [`prototype-planning`](skills/prototype-planning.md)
 - [`prototype-reviewer-agent-soul`](skills/prototype-reviewer-agent-soul.md)
 - [`ui-copy-rules`](skills/ui-copy-rules.md)
 - [`ui-critiquing`](skills/ui-critiquing.md)
 - [`ui-design-rules`](skills/ui-design-rules.md)
-- [`ui-design-builder-agent-soul`](skills/ui-design-builder-agent-soul.md)
-- [`ui-template-building`](skills/ui-template-building.md)
-- [`ui-design-reviewer-agent-soul`](skills/ui-design-reviewer-agent-soul.md)
-- [`ui-design-reviewer-template`](skills/ui-design-reviewer-template.md)
 - [`ui-motion-rules`](skills/ui-motion-rules.md)
-- [`prototype-designing`](skills/prototype-designing.md)
-- [`journey-flow-designing`](skills/journey-flow-designing.md)
+- [`ux-researcher-agent-soul`](skills/ux-researcher-agent-soul.md)
 - [`ux-rules`](skills/ux-rules.md)

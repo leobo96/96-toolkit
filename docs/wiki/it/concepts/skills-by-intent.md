@@ -14,6 +14,7 @@ Status: draft index, written 2026-12-10 from skill names, descriptions and a rea
 |---|---|
 | Turn a product or marketing idea into a PRD | `use-case-idea-to-prd` |
 | Initialise a project's PRODUCT.md context layer | `init-product-context` |
+| Write the design brief for a decided redesign | `use-case-redesign-brief` |
 | Turn a PRD into tracker work | `use-case-prd-to-tracker-work` |
 | Write one tracker issue (engineer view, then agent context) | `issue-tracker-creating` |
 | Plan product-led growth for a feature | `plg-generating` |
@@ -29,6 +30,8 @@ Status: draft index, written 2026-12-10 from skill names, descriptions and a rea
 | Prototype a page from notes or requirements | `agentic-manager-product-design-ui-prototype-design` |
 | Review or critique a screen, flow or prototype | `agentic-manager-product-design-reviewer-critique-review` |
 | Design a landing, pricing, docs, blog or portfolio page | `web-design-rules` |
+| Build a new web page from a brief | `use-case-create-web-page` |
+| Refresh or redesign an existing web page | `use-case-refresh-web-page` |
 | Design or restyle a slide deck or presentation | `slide-design-rules` |
 | Review or critique a landing page, slide deck, or the visual layer of an app screen | `visual-critiquing` |
 | Initialise a project's DESIGN.md from its real tokens | `domain-visual-init-design-context` |
@@ -86,7 +89,7 @@ Rough order: preflight, then PR hygiene, then ship, with merge-gating and promot
 | I want to... | Skill |
 |---|---|
 | Triage errors, inbox and CI in one pass | `use-case-triage-inbox` |
-| Triage prod or non-prod errors | `use-case-prod-error-triage`, `use-case-nonprod-error-triage` |
+| Triage prod or non-prod errors | `use-case-triage-sentry-prod`, `use-case-triage-sentry-nonprod` |
 | Fix triaged errors (umbrella PR) and resolve them in the monitor | `use-case-prod-error-resolution` |
 | Triage Dependabot PRs | `use-case-triage-dependabot` |
 | Triage comments on my PRs | `use-case-triage-pr-comments` |
@@ -127,7 +130,7 @@ Rough order: preflight, then PR hygiene, then ship, with merge-gating and promot
 
 ## Orchestration and plumbing (rarely invoked by a human)
 
-- Routing and ownership: `issue-assigning`, `manager-entry-manager-onboard`, `routing-doing`, `role-impersonating`, `shared-superpowers-stand-ins`, `agent-behavior-rules`, `preferences-reading`.
+- Routing and ownership: `issue-assigning`, `manager-entry-manager-onboard`, `routing-doing`, `role-impersonating`, `agent-behavior-rules`, `preferences-reading`.
 - Registry: `manager-entry`, `vocabulary-port` (in `ports`).
 - Adapters (tracker, error monitor, support inbox, library docs, and their Linear / Sentry / Intercom / LaunchDarkly / Slack / Airtable implementations): `tracker-port`, `-port-support-inbox`, `-port-error-monitor`, `-port-library-docs` in `ports`; `infra-adapters-linear`, `-intercom`, `-sentry`, `-launchdarkly`, `-slack`, `-airtable` in `adapters`.
 - One `-dependencies` skill per plugin (11): resolves "the `<alias>` dependency".
@@ -138,7 +141,7 @@ Rough order: preflight, then PR hygiene, then ship, with merge-gating and promot
 - The satellite-app skill is `satellite-app-linking`, so it no longer collides with `handoff-giving` (a note for a human teammate). Its capability alias `satellite-app-handoff` is unchanged.
 - `leo-hotfix` lives in `leo-platform` (it was `leo-application-hotfix`); the `urgent-fix` alias moved with it. <!-- renames-skip -->
 - The PRD checks are folded into `product-ux-research-reviewing` (the former `-prd-review` skill is gone).
-- Prod-ops skills moved to `application` as `use-case-*` (e.g. `use-case-prod-error-triage`, `use-case-triage-inbox`). The old `application-prod-ops` plugin was deleted; all its skills are now in `application`.
+- Prod-ops skills moved to `application` as `use-case-*` (e.g. `use-case-triage-sentry-prod`, `use-case-triage-inbox`). The old `application-prod-ops` plugin was deleted; all its skills are now in `application`.
 
 
 ---

@@ -86,8 +86,8 @@ Deleted or emptied: `orchestrator-review`, `orchestrator-plan` (replaced by `ctp
 | declutter-cleanup | declutter-cleanup |
 | analytics-tracking-auditing | analytics-tracking-auditing |
 | hotfix | hotfix |
-| use-case-prod-error-triage | use-case-prod-error-triage |
-| use-case-nonprod-error-triage | use-case-nonprod-error-triage |
+| use-case-triage-sentry-prod | use-case-triage-sentry-prod |
+| use-case-triage-sentry-nonprod | use-case-triage-sentry-nonprod |
 | triage-dependabot | use-case-triage-dependabot |
 | use-case-write-support-articles | use-case-write-support-articles |
 | orchestrator-playbook-steps | ctpo-manager-playbook |
@@ -181,6 +181,7 @@ Role: commands. Lives at `plugins/admin-commands/commands/`
 | `branch-promotion-pr` | `branch-promotion-pr` | Open promotion draft PR between long-lived branches; changelog by tracker issue; verify release deploy. |
 | `ship-feature-pr-feature-pr` | `ship-feature-pr-feature-pr` | Ship feature PR end to end: open PR, local gates, squash-merge, cleanup, back-port, promotion PR, tracker docs. |
 | `sst-stage-operating` | `sst-stage-operating` | SST ops: remove CloudFormation export, fix missing/unbound secret, wipe SST stage. |
+|| `next-optimizing` | `next-optimizing` | Report what's next: open PRs, runs, worktrees, rank at most 5 next actions, or print progress bar. |
 
 ---
 
@@ -280,8 +281,8 @@ Role: maintainer. Lives at `plugins/maintainer-skills/skills/`
 
 | SKILL.md name | Folder name | What it does |
 |--------------|-------------|--------------|
-| `use-case-prod-error-triage` | `use-case-prod-error-triage` | Triaging prod error-monitoring issues; root-cause findings, umbrella PR with sub-PRs per fix. |
-| `use-case-nonprod-error-triage` | `use-case-nonprod-error-triage` | Triaging non-prod error-monitoring issues (staging, dev, personal); grouped by stage then category. |
+| `use-case-triage-sentry-prod` | `use-case-triage-sentry-prod` | Triaging prod error-monitoring issues; root-cause findings, umbrella PR with sub-PRs per fix. |
+| `use-case-triage-sentry-nonprod` | `use-case-triage-sentry-nonprod` | Triaging non-prod error-monitoring issues (staging, dev, personal); grouped by stage then category. |
 
 ---
 
@@ -305,17 +306,18 @@ Role: maintainer. Lives at `plugins/maintainer-skills/skills/`
 
 ## Plugin: `product-research`
 
-**12 skill(s):**
+**13 skill(s):**
 
+- [`cycle-planning`](skills/cycle-planning.md)
+- [`feature-evidence-gathering`](skills/feature-evidence-gathering.md)
 - [`issue-tracker-creating`](skills/issue-tracker-creating.md)
-- [`practices-emailing`](skills/practices-emailing.md)
-- [`init-product-context`](skills/init-product-context.md)
+- [`plan-braining`](skills/plan-braining.md)
 - [`plg-generating`](skills/plg-generating.md)
 - [`pm-reviewer-agent-soul`](skills/pm-reviewer-agent-soul.md)
+- [`practices-emailing`](skills/practices-emailing.md)
 - [`prd-reviewing`](skills/prd-reviewing.md)
-- [`use-case-refresh-site-ui`](skills/use-case-refresh-site-ui.md)
-- [`use-case-idea-to-prd`](skills/use-case-idea-to-prd.md)
-- [`use-case-plan-my-cycle`](skills/use-case-plan-my-cycle.md)
-- [`use-case-prd-to-tracker-work`](skills/use-case-prd-to-tracker-work.md)
-- [`use-case-product-flow-coordination`](skills/use-case-product-flow-coordination.md)
-- [`ux-researcher-agent-soul`](skills/ux-researcher-agent-soul.md)
+- [`prd-work-planning`](skills/prd-work-planning.md)
+- [`product-context-initializing`](skills/product-context-initializing.md)
+- [`product-discovering`](skills/product-discovering.md)
+- [`product-researcher-agent-soul`](skills/product-researcher-agent-soul.md)
+- [`redesign-briefing`](skills/redesign-briefing.md)
