@@ -8,31 +8,50 @@ This file only adds what is the wiki's own (`wiki/`).
 
 ## Extensions
 
-| Token or utility | Value | Use |
-|---|---|---|
-| `--size-sidebar-width` | 4 × `space-64` | Docs sidebar |
-| `--size-toc-width` | 3 × `space-64` | "On this page" column |
-| `--size-header-height` | `space-56` | Sticky header and anchor offset |
-| `--size-page-width` | 18 × `space-64` | Page frame |
-| `prose-doc` | `wiki/src/styles.css` | Generated markdown |
+| Utility (`wiki/src/styles.css`) | Use |
+|---|---|
+| `prose-doc` | Generated markdown |
+| `prose-entries` | FAQ and troubleshooting: a hairline opens each entry |
+| `grid-cols-label` | A category label beside its list |
 
 ## Layout rules
 
-- The dark chapter heading uses `type-statement` (40-72px), above the section heading step: it opens a chapter, not a section.
 - Section must breathe: generous space between sections, and between a heading and its content; when in doubt, add space.
 - Soft corners: every box, control and framed item has an 8px radius; no sharp corners. Hairline dividers stay straight.
-- The home is a landing page: an opening on the drafting field (title, italic
-  lede, the two install commands), a `Slab` with the four steps of a request and
-  one real session in a framed panel, then paper with browse by
-  job and the plugin index.
-- Two top-level places: the landing page and the docs (`/<lang>/docs/...`). The
-  header is the name (home), "Docs", search, theme and language; no section
-  navbar.
-- Every docs page has three columns: the same sidebar everywhere (only the
-  current plugin is expanded), the article, and a right column that is always
-  reserved, with "On this page" and "Edit this page". Paper throughout; dark
-  appears only for code.
+- The wiki home is a landing page: a 760px column with a 180px rail on the
+  right (no collapse toggle). Opening on the drafting field (title, italic lede,
+  the two install commands, the install guide as a link), a `Slab` (the inverse
+  of the page theme) with a description and the four steps of a request, then
+  browse by job and the plugins by purpose.
+- Two top-level places: the landing page and the docs (`/<lang>/docs/...`).
+- Widths: up to 1023px a header with the name, theme, search, language and one
+  menu button (below 390px theme and language move into the menu; the menu keeps
+  every group and link). From 1024px the side rail. From 1280px the docs right
+  column ("On this page", "Edit this page"); below it, a closed "On this page"
+  row under the title.
+- The docs sidebar lists every plugin, none expanded, and one link for all
+  concepts. Paper throughout; dark appears only for code.
+- No changelog page: its old URL redirects to the docs.
 - The brand asterisk is magenta; the home adds no second magenta rule.
+
+## Cards
+
+Long lists are card grids (two columns on a phone): a name, plus a tag only
+where it says something. A section keeps a title and at most one short sentence.
+
+- A link card has a 1px `border-subtle` outline and no fill. A tile that is not
+  a link has a flat `surface-card` fill and no border. 8px radius.
+- Every skill, command, agent, plugin, concept and job card has a picture: an
+  official logo (grayscale) or a Phosphor duotone icon (MIT), one per skill,
+  declared in `wiki/content/icons.json`, `aria-hidden`. A missing one fails the
+  build.
+- The Skills page is split into **Use cases** (`use-case-*`, wider cards),
+  **Skills** (grouped by plugin), **Rules** (`-rules`) and **Ports** (`-port`),
+  with one jump link per type. Use cases, rules, ports and admin commands may
+  skip the noun-verb-ing name; every other skill follows it.
+- A command card shows its name and plugin only and opens its use case. A
+  use-case page lists its short numbered steps.
+- Presentation rules ("show, don't tell", diagrams first) apply to text pages too.
 
 ## References
 
@@ -48,3 +67,8 @@ Checked in Mobbin and Refero before design (23 Dec 2026).
 | Docs shell: persistent grouped sidebar, centred article, right rail with page tools | [Cursor](https://refero.design/pages/134dcccc-fcc7-4511-b832-acdfe484b91a), [Factory](https://refero.design/pages/454fe1f9-6fde-4bc7-a0d1-da61ad7553fe), [Cofounder](https://refero.design/pages/f874fba2-9681-444d-89a3-d6869fde43d6) (Refero); Mobbin returned app screens only, none used | Three columns, groups always open | Top tabs, Ask AI, brand |
 | Plugin list: category label beside a two-column list | [Webflow](https://mobbin.com/sites/sections/6dd0bd4d-d294-475c-b51c-68061435aadf) (Mobbin) | Structure | Type, colour |
 | Compact two-line search rows; full screen with Close on a phone | [Ferndesk](https://mobbin.com/screens/59f05a71-36d4-4f70-b956-cd5bc8d0f98d) (Mobbin) | Row anatomy | Chrome |
+| Two-column name tiles on a phone | [GoPay help](https://mobbin.com/screens/36e0db54-ed62-4561-a3fe-2829fde4db6b), [Qantas help](https://mobbin.com/screens/4e657fc5-fdad-4895-8c37-ccb58c2105f8) (Mobbin) | Tile anatomy | Colour fills |
+| Card grid on wide screens | [Midday apps](https://mobbin.com/screens/03313f42-04ef-4481-80db-96429e4a63c7), [Figma connectors](https://mobbin.com/screens/fec3834d-94e6-403e-9bb7-7fb9e1125ddb) (Mobbin) | Grid, one line per card | Buttons on cards |
+| Menu button sheet | [Beli menu](https://mobbin.com/screens/85d854a7-ef37-4aca-9850-413f7959edde), [ChatGPT settings](https://mobbin.com/screens/296ac65c-067a-4f7c-87c5-baf37c447495) (Mobbin), [Notion mobile menu](https://refero.design/screens/eac689a9-d8c8-4374-b295-eb904a279a9e) (Refero) | One column of 44px rows, close button | Row icons, side drawer |
+| Icon on a card | [xAI Build feature grid](https://x.ai/build) (Refero section 93e03048-cd90-4ad7-8304-4ea3c1820212) | Small monochrome icon with a short name | Its borderless three-column layout |
+| Typed sections of cards | [Enode docs](https://refero.design/pages/a6941ca4-29a0-41d8-81ad-d7017e360055), [Base44 docs](https://refero.design/pages/8b84d47e-19a7-4fdc-90a1-4d4bb2d9ad52) (Refero) | Grouped headings | Imagery |
