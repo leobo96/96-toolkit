@@ -69,7 +69,7 @@ export function PluginDetailWidget({ lang, p }: { lang: Lang; p: any }) {
       {p.hooks ? (
         <Block id="hooks" title={s.hooks}>
           <CardGrid columns={2}>
-            {p.hooks.map((h: string) => <Card key={h} title={h} titleStyle="mono" />)}
+            {p.hooks.map((h: string) => <Card key={h} title={h} titleStyle="mono" variant="filled" />)}
           </CardGrid>
           <Typography preset="small" fontVariant="mono" tone="secondary" as="p">
             + {p.oxCount} {s.oxlintRules} (<code>plugins/guard/oxlint-plugins</code>).

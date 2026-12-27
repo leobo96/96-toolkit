@@ -45,7 +45,7 @@ export function AgentDetailWidget({ lang, agent }: { lang: Lang; agent: any }) {
       <Block id="contract" title={s.contractTitle}>
         <CardGrid columns={2}>
           {contract.map((c) => (
-            <Card key={c.title} title={c.title} titleStyle="mono" href={c.href} icon={<ContentIcon icon={c.icon} />} meta={c.value} />
+            <Card key={c.title} title={c.title} titleStyle="mono" variant={c.href ? 'outlined' : 'filled'} href={c.href} icon={<ContentIcon icon={c.icon} />} meta={c.value} />
           ))}
         </CardGrid>
       </Block>
@@ -56,6 +56,7 @@ export function AgentDetailWidget({ lang, agent }: { lang: Lang; agent: any }) {
               key={x.name}
               title={x.name}
               titleStyle="mono"
+              variant={x.plugin ? 'outlined' : 'filled'}
               href={x.plugin ? skillHref(lang, x) : undefined}
               icon={x.plugin ? <ContentIcon icon={data.icons.skills[skillByName[x.name].name]} /> : undefined}
               meta={x.plugin ?? undefined}
