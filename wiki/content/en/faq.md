@@ -15,7 +15,7 @@ A skill is one capability. An agent is a role that loads skills and works from a
 
 ## What does owner-only mean?
 
-Listed, but with no install command: it holds the owner's release workflows; the typed commands are in `admin`. Today that is [release](/plugins/release/).
+Listed, but with no install command: it holds the owner's release workflows; the typed commands are in `admin`. Today the only owner-only plugin is [release](/plugins/release/).
 
 ## Where did the old leo- names go?
 

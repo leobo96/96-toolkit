@@ -19,7 +19,7 @@ export function UmamiScript() {
       async
       defer
       data-website-id={UMAMI.websiteId}
-      src={`${UMAMI.host}/umami.js`}
+      src={`${UMAMI.host}/script.js`}
     />
   )
 }

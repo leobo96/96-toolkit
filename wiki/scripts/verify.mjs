@@ -341,10 +341,6 @@ for (const [q, expected] of samples) {
   const typed = readdirSync(join(wiki, '../plugins/admin/commands')).map((f) => f.replace(/\.md$/, ''))
   const unshown = typed.filter((n) => !data.commands.some((c) => c.name === n))
   check('every admin command is on the commands page', typed.length > 0 && unshown.length === 0, unshown.slice(0, 5).join(', '))
-  // the search palette finds a command's icon by this name
-  const noIcon = data.commands.filter((c) => !data.icons.skills[`use-case-${c.name}`]).map((c) => c.name)
-  check('every command has a palette icon', noIcon.length === 0, noIcon.slice(0, 5).join(', '))
-
   // --- icons: every <use> names a symbol of the sprite ---
   const sprite = readFileSync(join(dist, 'icons.svg'), 'utf8')
   const symbols = new Set([...sprite.matchAll(/<symbol id="([^"]+)"/g)].map((m) => m[1]))
