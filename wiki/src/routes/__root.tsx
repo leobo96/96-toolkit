@@ -24,7 +24,7 @@ import '../styles.css'
 const Wiki = () => {
   const location = useLocation()
   const { consent } = useCookieConsent()
-  const lost = useRouterState({ select: (s) => s.matches.some((m) => m.status === 'notFound' || m.globalNotFound) })
+  const lost = useRouterState({ select: (s) => s.matches.some((m) => m.status === 'notFound' || m._notFound || m.globalNotFound) })
   const lang = location.pathname.split('/').includes('it') ? 'it' : 'en'
   return (
   <WikiLayout

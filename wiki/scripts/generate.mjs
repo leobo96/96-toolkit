@@ -199,7 +199,7 @@ const notes = readJson(join(wiki, 'content/en/plugin-notes.json'))
 const guardHooksDir = join(repo, 'plugins/guard/hooks')
 const guardHooks = existsSync(guardHooksDir)
   ? readdirSync(guardHooksDir, { recursive: true })
-      .filter((f) => String(f).endsWith('.sh'))
+      .filter((f) => String(f).endsWith('.sh') && String(f) !== 'lib.sh') // lib.sh is shared code, not a hook
       .map((f) => String(f).split('/').pop().replace(/\.sh$/, ''))
       .sort()
   : []

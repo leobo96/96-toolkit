@@ -25,7 +25,7 @@ export function HomeHero({ lang }: { lang: Lang }) {
         <h1 id="page-title" tabIndex={-1} className="m-0 type-display">
           96 Toolkit<Ast />
         </h1>
-        <p className="m-0 mt-24 type-aside">{s.lede}</p>
+        <p className="m-0 mt-24 type-aside text-text-primary">{s.lede}</p>
         <div className="mt-32 flex max-w-measure flex-col items-start gap-12">
           <div className="w-full min-w-0">{install(MARKETPLACE_COMMAND)}</div>
           <Typography preset="small" fontVariant="mono" tone="secondary" as="p">{s.installNext}</Typography>
