@@ -9,8 +9,8 @@ importers:
   .:
     dependencies:
       '@leobo96/design-system':
-        specifier: github:leobo96/design-system#32d672e37a911018eb2ff78276acebc9ba5a7b73
-        version: https://codeload.github.com/leobo96/design-system/tar.gz/32d672e37a911018eb2ff78276acebc9ba5a7b73(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(tailwind-variants@4.1.0)(tailwindcss@4.3.5)
+        specifier: github:leobo96/design-system#3a6b0f6e9acef98eca240e5ccbb4497da33e4ffc
+        version: https://codeload.github.com/leobo96/design-system/tar.gz/3a6b0f6e9acef98eca240e5ccbb4497da33e4ffc(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(tailwind-variants@4.1.0)(tailwindcss@4.3.5)
       '@tanstack/react-router':
         specifier: ^1.171.0
         version: 1.171.0(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
@@ -172,8 +172,8 @@ packages:
   '@jridgewell/trace-mapping@0.3.31':
     resolution: {integrity: sha512-zzNR+SdQSDJzc8joaeP8QQoCQr8NuYx2dIIytl1QeBEZHJ9uW6hebsrYgbz8hJwUQao3TWCMtmfV8Nu1twOLAw==}
 
-  '@leobo96/design-system@https://codeload.github.com/leobo96/design-system/tar.gz/32d672e37a911018eb2ff78276acebc9ba5a7b73':
-    resolution: {gitHosted: true, integrity: sha512-Z/MRe/xaiH1WLd/I75CK8igGo7hw0ckPouqXyuourzVWDEcEWi5bG9Y8r4QnWqKgxgBmbiCeRCdS45Z5mjefvg==, tarball: https://codeload.github.com/leobo96/design-system/tar.gz/32d672e37a911018eb2ff78276acebc9ba5a7b73}
+  '@leobo96/design-system@https://codeload.github.com/leobo96/design-system/tar.gz/3a6b0f6e9acef98eca240e5ccbb4497da33e4ffc':
+    resolution: {gitHosted: true, integrity: sha512-ro09t3U3ASEr+DYraowXp+lJagFI7PWa/TV1TXZ7q7sw1WYIh46/en4RV8RtreLAEskHnga3PKam5vhcQZU7QQ==, tarball: https://codeload.github.com/leobo96/design-system/tar.gz/3a6b0f6e9acef98eca240e5ccbb4497da33e4ffc}
     version: 0.5.0
     engines: {pnpm: 10.9.0}
     hasBin: true
@@ -1478,7 +1478,7 @@ snapshots:
       '@jridgewell/resolve-uri': 3.1.3
       '@jridgewell/sourcemap-codec': 1.6.0
 
-  '@leobo96/design-system@https://codeload.github.com/leobo96/design-system/tar.gz/32d672e37a911018eb2ff78276acebc9ba5a7b73(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(tailwind-variants@4.1.0)(tailwindcss@4.3.5)':
+  '@leobo96/design-system@https://codeload.github.com/leobo96/design-system/tar.gz/3a6b0f6e9acef98eca240e5ccbb4497da33e4ffc(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(tailwind-variants@4.1.0)(tailwindcss@4.3.5)':
     dependencies:
       motion: 15.0.3(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       react: 19.3.1
