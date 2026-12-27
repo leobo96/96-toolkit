@@ -141,7 +141,7 @@ const allowed = (rel) =>
   rel === 'redirects.json' ||
   /^(en|it)\/docs\/plugins\/leo-[a-z-]+\/index\.html$/.test(rel) ||
   /^(en|it)\/(index\.html|docs\/index\.html)$/.test(rel) ||
-  /^(en|it)\/docs\/resources\/(faq|troubleshooting|changelog)\/index\.html$/.test(rel) || // rename history is the content
+  /^(en|it)\/docs\/resources\/(faq|troubleshooting)\/index\.html$/.test(rel) || // rename history is the content
   /^assets\/.*\.js$/.test(rel) // bundle carries oldPluginRenames + shim + migration copy
 const leoBad = leoFiles.map((f) => f.replace(dist + '/', '')).filter((r) => !allowed(r))
 check('leo- only in motivated exceptions', leoBad.length === 0,
@@ -150,18 +150,16 @@ check('leo- only in motivated exceptions', leoBad.length === 0,
 // --- no paid promise / owner grammar (decision A, 2026-12-17) ---
 const home = readFileSync(join(dist, 'en/index.html'), 'utf8')
 check('descriptor without paid clause',
-  home.includes('A dev toolkit of AI plugins by Leonardo Bonaventura. Install what you need.') &&
+  home.includes('A dev toolkit of AI plugins by Leonardo Bonaventura.') &&
     !home.includes('some pieces are paid'))
 check('signature on home', home.includes('by Leonardo Bonaventura'))
-check('container line on home', home.includes('The toolkit is the container'))
+check('no container line on home', !home.includes('The toolkit is the container'))
 const paidDeclared = marketplace.plugins.filter((p) => p.paid === true)
 check('no piece marked paid (none declared)', paidDeclared.length === 0,
   `${paidDeclared.length} paid in marketplace`)
 const startEn = readFileSync(join(dist, 'en/docs/index.html'), 'utf8')
-check('start: superpowers companion + official install, no paid section',
-  startEn.includes('recommended companion, not a requirement') &&
-    startEn.includes('superpowers@claude-plugins-official') &&
-    !startEn.includes('some pieces are paid'))
+check('start: no superpowers companion, no paid section',
+  !/superpowers/i.test(startEn) && !startEn.includes('some pieces are paid'))
 // Commands render word by word (they only wrap between words): read them as text.
 const commandText = (html) => html.replace(/<code[^>]*>[\s\S]*?<\/code>/g, (m) => m.replace(/<[^>]+>/g, ''))
 const adminPage = readFileSync(join(dist, 'en/docs/plugins/release/index.html'), 'utf8')
@@ -169,7 +167,7 @@ check('release owner listed-not-offered, no install command',
   adminPage.includes('listed, not offered') && !commandText(adminPage).includes('claude plugin install release'))
 const qaPage = readFileSync(join(dist, 'en/docs/plugins/qa/index.html'), 'utf8')
 check('qa page has install + sign-off skill',
-  commandText(qaPage).includes('claude plugin install qa@96-toolkit') && qaPage.includes('sign-off-giving'))
+  commandText(qaPage).includes('claude plugin install qa@96-toolkit') && qaPage.includes('/skills/'))
 const itConcept = readFileSync(join(dist, 'it/docs/concepts/policy-and-mechanism/index.html'), 'utf8')
 check('it fallback declared in Italian', itConcept.includes('non ancora tradotto'))
 
@@ -260,31 +258,20 @@ for (const [q, expected] of samples) {
   check('every docs page has the right column', noRail.length === 0, `${noRail.length}: ${noRail.slice(0, 3).join(', ')}`)
   check('the landing page has no docs sidebar', sidebarGroups(read('en')) === '')
 
-  const CORE = ['get-started', 'guides', 'reference', 'agents']
-  const badOrder = []
-  for (const p of data.plugins) {
-    const html = read(`en/docs/plugins/${p.name}`)
-    const at = html.indexOf('aria-label="Sections"')
-    const nav = at < 0 ? '' : html.slice(at).split('</nav>')[0]
-    const parts = [...nav.matchAll(/data-group-part="([^"]+)"/g)].map((m) => CORE.indexOf(m[1]))
-    if (parts.some((v, i) => v < 0 || (i && v <= parts[i - 1]))) badOrder.push(p.name)
-    if (p.name === 'qa' && parts.length < 2) badOrder.push('qa shows no parts')
-  }
-  check('plugin pages: parts follow Get started, Guides, Reference, Agents', badOrder.length === 0, badOrder.slice(0, 3).join(', '))
+  const expanded = docsPages.filter(([, html]) => html.includes('data-group-part')).map(([p]) => p)
+  check('no plugin row is expanded in the sidebar', expanded.length === 0, expanded.slice(0, 3).join(', '))
 
   const badSkill = []
   const refInstall = []
   for (const sk of data.skills) {
     const html = read(`en/docs/plugins/${sk.plugin}/skills/${sk.name}`)
-    const how = html.includes('id="how-to-invoke"')
-    const ident = html.includes('id="identifier"')
-    if (!/class="text-accent-text-small"><span[^>]*>(How-to guide|Reference|Concept)</.test(html) || how === ident || how !== (sk.type === 'how-to')) badSkill.push(sk.name)
-    if (sk.type === 'reference' && commandText(html).includes('claude plugin install')) refInstall.push(sk.name)
+    const steps = html.includes('id="steps"')
+    if (!html.includes('id="identifier"') || steps !== (sk.kind === 'use-case') || html.includes('id="details"')) badSkill.push(sk.name)
+    if (commandText(html).includes('claude plugin install')) refInstall.push(sk.name)
   }
-  check('skill pages: a type chip and exactly one of how-to-invoke / identifier', badSkill.length === 0, badSkill.slice(0, 5).join(', '))
-  check('no Reference skill page carries an install command', refInstall.length === 0, refInstall.slice(0, 5).join(', '))
+  check('skill pages: an identifier, steps on use cases only, no details', badSkill.length === 0, badSkill.slice(0, 5).join(', '))
+  check('no skill page carries an install command', refInstall.length === 0, refInstall.slice(0, 5).join(', '))
 
-  check('the guard page has no parts under its row', !read('en/docs/plugins/guard').includes('data-group-part'))
   check('en/docs/plugins/release has no install command', !commandText(read(`en/docs/plugins/release`)).includes('claude plugin install'))
   check('agent prototype-reviewer page shows its manager', read(`en/docs/agents/prototype-reviewer`).includes('manager-entry'))
   const skillDirs = data.skills.filter((sk) => existsSync(join(dist, 'en/docs/plugins', sk.plugin, 'skills', sk.name, 'index.html'))).length
@@ -305,6 +292,8 @@ for (const [q, expected] of samples) {
   const missingJobs = data.jobs.filter(([label]) => !jobs.includes(label.replace(/&/g, '&amp;'))).map((j) => j[0])
   check('home lists every job', jobs !== '' && missingJobs.length === 0, missingJobs.join(', '))
   const mainOf = (html) => html.slice(html.indexOf('<main'), html.indexOf('</main>'))
+  check('home shows how a request runs in four steps, and no session panel',
+    (region('jobs') !== '' && (homeHtml.split('aria-labelledby="scene-title"')[1] ?? '').split('</section>')[0].split('<li').length === 5) && !homeHtml.includes('<figure'))
   check('home leads to the docs and to browse by job', ['/en/docs', '#jobs'].every((x) => [x, `${x}/`].some((h) => mainOf(homeHtml).includes(`href="${base}${h}"`) || mainOf(homeHtml).includes(`href="${h}"`))))
   const startHtml = readFileSync(join(dist, 'en/docs/index.html'), 'utf8')
   const article = startHtml.slice(startHtml.indexOf('<article'), startHtml.indexOf('</article>'))
@@ -317,20 +306,38 @@ for (const [q, expected] of samples) {
   const page = (rel) => (existsSync(join(root, rel, 'index.html')) ? readFileSync(join(root, rel, 'index.html'), 'utf8') : '')
   const missingRes = []
   for (const lang of ['en', 'it'])
-    for (const r of ['faq', 'troubleshooting', 'changelog']) {
+    for (const r of ['faq', 'troubleshooting']) {
       const html = page(`${lang}/docs/resources/${r}`)
-      if (!html.includes('id="page-title"') || html.includes('>' + r + '</h1>')) missingRes.push(`${lang}/${r}`)
+      if (!html.includes('id="page-title"') || !html.includes('leo-agent-plugins') || html.includes('renames-skip')) missingRes.push(`${lang}/${r}`) // renames-skip
     }
-  check('resources pages exist for en and it (real content, not placeholders)', missingRes.length === 0, missingRes.join(', '))
-  const itBad = ['faq', 'troubleshooting', 'changelog'].filter((r) => !page(`it/docs/resources/${r}`).includes('non ancora tradotto'))
+  check('resources pages exist in en and it and name the old marketplace', missingRes.length === 0, missingRes.join(', '))
+  const itBad = ['faq', 'troubleshooting'].filter((r) => !page(`it/docs/resources/${r}`).includes('non ancora tradotto'))
   check('it resources pages carry the Italian fallback note', itBad.length === 0, itBad.join(', '))
+  const vercel = JSON.parse(readFileSync(join(wiki, 'vercel.json'), 'utf8')).redirects
+  const gone = ['en', 'it'].filter((lang) => !/http-equiv="refresh"/.test(page(`${lang}/docs/resources/changelog`)) ||
+    !vercel.some((r) => r.source.startsWith(`/${lang}/docs/resources/changelog`) && r.destination === `/${lang}/docs/`))
+  check('the changelog address redirects', gone.length === 0, gone.join(', '))
   const withMarginalia = files.filter((f) => f.endsWith('.html') && readFileSync(f, 'utf8').includes('Marginalia')).map((f) => f.replace(dist, ''))
   check('no built page contains "Marginalia"', withMarginalia.length === 0, withMarginalia.slice(0, 3).join(', '))
-  const noChip = data.concepts.filter((c) => !page(`en/docs/concepts/${c.slug}`).includes('>Concept</span>')).map((c) => c.slug)
-  check('every concept page has the Concept chip', noChip.length === 0, noChip.join(', '))
+  const noEyebrow = data.concepts.filter((c) => !page(`en/docs/concepts/${c.slug}`).includes('>Concepts</span>')).map((c) => c.slug)
+  check('every concept page has the Concepts eyebrow', noEyebrow.length === 0, noEyebrow.join(', '))
   const faq = page('en/docs/resources/faq')
   check('FAQ page keeps its six questions', (faq.match(/<h2 id="/g) || []).length >= 6)
-  check('changelog page shows no last-updated line', !page('en/docs/resources/changelog').includes('Last updated:'))
+
+  // --- commands: one card per command, each opening its use case ---
+  for (const lang of ['en', 'it']) {
+    const html = page(`${lang}/docs/commands`)
+    const lost = data.commands.filter((c) => !html.includes(`/${lang}/docs/plugins/${c.plugin}/skills/${c.useCase}/"`)).map((c) => c.name)
+    check(`${lang} commands page opens every use case`, data.commands.length > 0 && lost.length === 0, lost.slice(0, 5).join(', '))
+  }
+
+  // --- icons: every <use> names a symbol of the sprite ---
+  const sprite = readFileSync(join(dist, 'icons.svg'), 'utf8')
+  const symbols = new Set([...sprite.matchAll(/<symbol id="([^"]+)"/g)].map((m) => m[1]))
+  const unknownIcons = new Set()
+  for (const f of files.filter((x) => x.endsWith('.html')))
+    for (const m of readFileSync(f, 'utf8').matchAll(/icons\.svg#([^"]*)"/g)) if (!symbols.has(m[1])) unknownIcons.add(m[1])
+  check('every icon on a page is in the sprite', symbols.size > 0 && unknownIcons.size === 0, [...unknownIcons].slice(0, 5).join(', '))
 }
 
 // --- every class used in src exists in the built CSS (no silent unstyled elements) ---
@@ -357,7 +364,7 @@ for (const [q, expected] of samples) {
     if (!it.includes(`href="${base}/en/${rel}/"`)) bad.push(`${label}: language switch does not point to en/${rel}/`)
   }
   const home = page('it')
-  if (!home.includes('Cerca per lavoro')) bad.push('home: not in Italian')
+  if (!home.includes('Cerca per lavoro') || !home.includes('Plugin per scopo')) bad.push('home: not in Italian')
   if (!home.includes(`href="${base}/en/"`)) bad.push('home: language switch')
   check('it chrome: Sezioni on docs pages, Italian home, language switch to the same en path', bad.length === 0, bad.join('; '))
 }
@@ -391,7 +398,7 @@ for (const [q, expected] of samples) {
     .filter((f) => f.endsWith('.css'))
     .map((f) => readFileSync(join(dist, 'assets', f), 'utf8'))
     .join('')
-  const missing = ['.max-phone\\:hidden', '.wide\\:block', '.h-header'].filter((c) => !css.includes(c))
+  const missing = ['.max-phone\\:hidden', '.wide\\:block', '.h-header', '.rail\\:block'].filter((c) => !css.includes(c))
   check('library component classes are in the built CSS', missing.length === 0, missing.join(', '))
   // A theme without its base layer renders white with bulleted lists, and a
   // library class with no CSS renders unstyled: neither shows up in src.
@@ -405,8 +412,7 @@ for (const [q, expected] of samples) {
   const unstyled = [...rendered].filter((c) => !defined.has(c) && !markers.has(c)).sort()
   check('every class in the built pages has CSS', unstyled.length === 0, unstyled.slice(0, 10).join(' '))
   // An undefined variable without a fallback silently drops its declaration.
-  // rail.css is for the site layout: the wiki does not import it, but scanning the
-  // library still emits its components' utilities, so its names are not dangling here.
+  // rail.css is imported by the wiki; its own names count as declared.
   const rail = readFileSync(join(wiki, 'node_modules/@leobo96/design-system/rail.css'), 'utf8')
   const declared = new Set([...(css + rail).matchAll(/(--[\w-]+)\s*:/g)].map((m) => m[1]))
   const dangling = [...new Set([...css.matchAll(/var\((--[\w-]+)\)/g)].map((m) => m[1]))].filter((v) => !declared.has(v) && !v.startsWith('--tw-'))
