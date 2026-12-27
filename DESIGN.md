@@ -32,13 +32,18 @@ This file only adds what is the wiki's own (`wiki/`).
 - The docs sidebar lists every plugin, none expanded, and one link for all
   concepts. Paper throughout; dark appears only for code.
 - No changelog page: its old URL redirects to the docs.
-- The brand asterisk is magenta; the home adds no second magenta rule.
+- The brand asterisk is magenta (the desaturated `vivid-once` in the dark
+  theme); the home adds no second magenta rule.
 
 ## Cards
 
 Long lists are card grids (two columns on a phone): a name, plus a tag only
 where it says something. A section keeps a title and at most one short sentence.
 
+- Card sizing is the shared `Card`'s: 12px padding on a phone, 16px from 641px,
+  at least 64px high. Its flat variant (no border, fill or hover) is for
+  supporting lists. Card grids stay two columns on a phone, with no exception
+  in the wiki.
 - A link card has a 1px `border-subtle` outline and no fill. A tile that is not
   a link has a flat `surface-card` fill and no border. 8px radius.
 - Every skill, command, agent, plugin, concept and job card has a picture: an

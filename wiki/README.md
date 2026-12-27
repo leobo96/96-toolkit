@@ -59,7 +59,7 @@ the registry:
 - `docs/wiki/en/concepts/skills-by-intent.md` — intent phrases for search.
 - `scripts/renames.tsv` — the old-name redirect map.
 
-Curated judgement lives only in `content/` (4 concepts, Start en/it,
+Curated judgement lives only in `content/` (concepts, Start en/it,
 one-line plugin notes). Generated files (`src/generated/`,
 `public/search-index.json`, `public/redirects.json`, `dist/`,
 `node_modules/`) are gitignored; `vercel.json` is generated too but
@@ -67,17 +67,13 @@ committed, as the documented Vercel option.
 
 ### Public-skill rule
 
-A skill is public iff its owning plugin is neither `souls` (composition
-layers, read on the agent page) nor `admin` (owner-only). Alias/symlink
-entries are not separate skills; the admin command aliases fall under the
-admin exclusion. Arithmetic: **173 index rows − 20 souls − 24 admin = 129
-public skills**, all names unique (the 5 duplicated names in `index.json`
-all involve an admin row), so the flat alias `/skills/<skill>/` is
-unambiguous. `scripts/verify.mjs` asserts this against the registry.
+Which skills are public is defined at the top of `scripts/generate.mjs`;
+names must stay unique so the flat alias `/skills/<skill>/` is unambiguous.
+`scripts/verify.mjs` asserts this against the registry.
 
 ## Information architecture
 
-The header holds the wordmark, Docs, search, theme and language. Skill pages
+Navigation is described in `../DESIGN.md`. Skill pages
 are nested (`/en/docs/plugins/qa/skills/sign-off/`) with a flat alias redirect.
 Search is client-side over the generated
 index, shortcut `/`.
@@ -113,4 +109,4 @@ builds a copy under a sub-path.
 3. Paid pieces: none promised or marked (decision A, 2026-12-17).
 4. `admin`: visible in the index, owner-only, no install command.
 5. Plugin numbering: stable alphabetical by id.
-6. Concepts: 4, routing-doing excluded (explained on the management page).
+6. Concepts: curated in `content/`; routing-doing excluded (explained on the management page).
