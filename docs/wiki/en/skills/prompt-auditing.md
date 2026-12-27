@@ -4,11 +4,9 @@
 
 # prompt-auditing
 
-Use when auditing session logs for prompts the user always answers the same way, or making the orchestrator ask less: finds options accepted every time, manual approvals, one-word replies and hook denials, proposes silent defaults and applies the approved ones.
+Use when auditing session logs for prompts the user always answers the same way, or making the orchestrator ask less: finds options accepted every time, manual approvals, one-word replies and hook denials, delivers an HTML report with the findings and proposed edits. Applies nothing.
 
 Plugin: `dev-ex`
-User-invocable: false
-Allowed tools: ''
 
 ## Source
 Location: `plugins/dev-ex/skills/prompt-auditing`
@@ -20,22 +18,28 @@ See `SKILL.md` frontmatter `capabilities` block for inputs, outputs, preconditio
 ## References
 - [SKILL.md](../../../plugins/dev-ex/skills/prompt-auditing/SKILL.md)
 - [audit-prompts-execution.md](../../../plugins/dev-ex/skills/prompt-auditing/references/audit-prompts-execution.md)
-- [audit-prompts.py](../../../plugins/dev-ex/skills/prompt-auditing/scripts/audit-prompts.py)
+
 
 ---
 
 ## Plugin: `dev-ex`
 
-**11 skill(s):**
+**17 skill(s):**
 
-- [`skills-organization-adding`](skills/skills-organization-adding.md)
 - [`analytics-tracking-auditing`](skills/analytics-tracking-auditing.md)
 - [`command-skill-aliasing`](skills/command-skill-aliasing.md)
-- [`text-cutting`](skills/text-cutting.md)
-- [`declutter-cleanup`](skills/declutter-cleanup.md)
-- [`dev-servers`](skills/dev-servers.md)
-- [`feature-map`](skills/feature-map.md)
+- [`dev-server-starting`](skills/dev-server-starting.md)
 - [`enforcement-opportunities-finding`](skills/enforcement-opportunities-finding.md)
-- [`monorepo-health-check`](skills/monorepo-health-check.md)
-- [`resume-e2e-audit`](skills/resume-e2e-audit.md)
+- [`exercise-scaffolding`](skills/exercise-scaffolding.md)
+- [`feature-mapping`](skills/feature-mapping.md)
+- [`git-worktrees-using`](skills/git-worktrees-using.md)
+- [`monorepo-health-checking`](skills/monorepo-health-checking.md)
 - [`prompt-auditing`](skills/prompt-auditing.md)
+- [`questionnaire-sending`](skills/questionnaire-sending.md)
+- [`repo-decluttering`](skills/repo-decluttering.md)
+- [`skills-naming-rules`](skills/skills-naming-rules.md)
+- [`skills-organization-adding`](skills/skills-organization-adding.md)
+- [`skills-writing`](skills/skills-writing.md)
+- [`text-cutting`](skills/text-cutting.md)
+- [`verification-before-completing`](skills/verification-before-completing.md)
+- [`wizard-script-writing`](skills/wizard-script-writing.md)

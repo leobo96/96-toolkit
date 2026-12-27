@@ -35,11 +35,11 @@ About 1 hour per sub-PR; items 1 to 3 are tier S/M, item 4 depends on what the g
 
 **8 skill(s):**
 
-- [`releases-releasing`](skills/releases-releasing.md)
 - [`merge-gating`](skills/merge-gating.md)
 - [`migration-schema-persisting`](skills/migration-schema-persisting.md)
 - [`platform-agent-soul`](skills/platform-agent-soul.md)
 - [`pr-hygiene-gating`](skills/pr-hygiene-gating.md)
-- [`use-case-checks-preflight`](skills/use-case-checks-preflight.md)
+- [`preflight-checking`](skills/preflight-checking.md)
+- [`releases-releasing`](skills/releases-releasing.md)
 - [`satellite-app-linking`](skills/satellite-app-linking.md)
 - [`sst-stage-operating`](skills/sst-stage-operating.md)

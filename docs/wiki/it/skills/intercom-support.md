@@ -6,9 +6,7 @@
 
 Use when the repo's `Support inbox` is Intercom and a support-inbox operation is needed: which Intercom CLI (`fin`) command serves each port operation, signing in with an access token, and the permissions.
 
-Plugin: `adapters`
-User-invocable: false
-Allowed tools: 'Bash(fin conversations list:*), Bash(fin conversations get:*), Bash(fin conversations search:*), Bash(fin tickets search:*), Bash(fin tickets get:*), Bash(fin ticket-types list:*), Bash(fin articles list:*), Bash(fin articles get:*), Bash(fin articles search:*), Bash(fin me:*), Bash(npx --yes @intercom/cli conversations list:*), Bash(npx --yes @intercom/cli conversations get:*), Bash(npx --yes @intercom/cli conversations search:*), Bash(npx --yes @intercom/cli articles list:*), Bash(npx --yes @intercom/cli articles get:*), Bash(npx --yes @intercom/cli articles search:*), Bash(npx --yes @intercom/cli me:*)'
+Plugin: `integrations`
 
 ## Source
 Location: `plugins/integrations/skills/intercom-support`
@@ -21,26 +19,34 @@ See `SKILL.md` frontmatter `capabilities` block for inputs, outputs, preconditio
 - [SKILL.md](../../../plugins/integrations/skills/intercom-support/SKILL.md)
 - [mechanics.md](../../../plugins/integrations/skills/intercom-support/references/mechanics.md)
 
+
 ---
 
 ## Plugin: `integrations`
 
-**17 skill(s):**
+**24 skill(s):**
 
+- [`adapters-vocabulary`](skills/adapters-vocabulary.md)
+- [`airtable-tables`](skills/airtable-tables.md)
 - [`analytics-port`](skills/analytics-port.md)
-- [`posthog-analytics`](skills/posthog-analytics.md)
 - [`artifact-claude-generating`](skills/artifact-claude-generating.md)
 - [`artifact-local-serving`](skills/artifact-local-serving.md)
 - [`artifact-port`](skills/artifact-port.md)
-- [`slack-chatting`](skills/slack-chatting.md)
+- [`browser-port`](skills/browser-port.md)
+- [`chrome-browsing-claude`](skills/chrome-browsing-claude.md)
+- [`design-repository-port`](skills/design-repository-port.md)
 - [`error-monitor-port`](skills/error-monitor-port.md)
-- [`sentry-monitoring`](skills/sentry-monitoring.md)
+- [`intercom-support`](skills/intercom-support.md)
 - [`launchdarkly-flags`](skills/launchdarkly-flags.md)
 - [`library-docs-port`](skills/library-docs-port.md)
-- [`intercom-support`](skills/intercom-support.md)
-- [`support-inbox-port`](skills/support-inbox-port.md)
-- [`airtable-tables`](skills/airtable-tables.md)
 - [`linear-tracker`](skills/linear-tracker.md)
+- [`mobbin-design-repo`](skills/mobbin-design-repo.md)
+- [`opendesign-artifact`](skills/opendesign-artifact.md)
+- [`os-neo-browser`](skills/os-neo-browser.md)
+- [`posthog-analytics`](skills/posthog-analytics.md)
+- [`refero-design-repo`](skills/refero-design-repo.md)
+- [`sentry-monitoring`](skills/sentry-monitoring.md)
+- [`slack-chatting`](skills/slack-chatting.md)
+- [`support-inbox-port`](skills/support-inbox-port.md)
 - [`tracker-port`](skills/tracker-port.md)
-- [`adapters-vocabulary`](skills/adapters-vocabulary.md)
 - [`vocabulary-port`](skills/vocabulary-port.md)

@@ -7,8 +7,6 @@
 Use when a change removes a CloudFormation export (two-wave plan), when an error-monitoring issue is a missing or unbound secret, or when fully wiping a personal or throwaway SST stage to zero resources. SST and CDK repos; wipe is irreversible.
 
 Plugin: `platform`
-User-invocable: false
-Allowed tools: 
 
 ## Source
 Location: `plugins/platform/skills/sst-stage-operating`
@@ -26,17 +24,18 @@ See `SKILL.md` frontmatter `capabilities` block for inputs, outputs, preconditio
 - [non-stack-sweep.md](../../../plugins/platform/skills/sst-stage-operating/references/non-stack-sweep.md)
 - [remove-cfn-export.md](../../../plugins/platform/skills/sst-stage-operating/references/remove-cfn-export.md)
 
+
 ---
 
 ## Plugin: `platform`
 
 **8 skill(s):**
 
-- [`releases-releasing`](skills/releases-releasing.md)
 - [`merge-gating`](skills/merge-gating.md)
 - [`migration-schema-persisting`](skills/migration-schema-persisting.md)
 - [`platform-agent-soul`](skills/platform-agent-soul.md)
 - [`pr-hygiene-gating`](skills/pr-hygiene-gating.md)
-- [`use-case-checks-preflight`](skills/use-case-checks-preflight.md)
+- [`preflight-checking`](skills/preflight-checking.md)
+- [`releases-releasing`](skills/releases-releasing.md)
 - [`satellite-app-linking`](skills/satellite-app-linking.md)
 - [`sst-stage-operating`](skills/sst-stage-operating.md)

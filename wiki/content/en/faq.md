@@ -25,9 +25,9 @@ Source: Concept: How skills work
 
 ## What does owner-only mean?
 
-An owner-only plugin holds commands for the toolkit owner. It sits in the public marketplace and is listed here, but this wiki offers no install command for it.
+An owner-only plugin holds jobs for the toolkit owner. It sits in the public marketplace and is listed here, but this wiki offers no install command for it.
 
-Today that is [release](/plugins/release/): ship, promote, backport, hotfix and retarget a branch, user-invoked only.
+Today that is [release](/plugins/release/): the workflows that ship, promote, backport, hotfix and retarget a branch. Their commands live in the admin plugin (hotfix has none).
 
 Source: Registry: plugin release
 

@@ -7,8 +7,6 @@
 Use when writing, reviewing or restructuring tests - vitest, Playwright UI/e2e specs, spies and mocks, choosing the test layer, or converting a file from interaction assertions (toHaveBeenCalledWith) to result assertions. Result-over-interaction and layer rules.
 
 Plugin: `qa`
-User-invocable: false
-Allowed tools: ''
 
 ## Source
 Location: `plugins/qa/skills/test-architecture-rules`
@@ -36,18 +34,18 @@ See `SKILL.md` frontmatter `capabilities` block for inputs, outputs, preconditio
 - [vitest-node-browser-split.md](../../../plugins/qa/skills/test-architecture-rules/references/vitest-node-browser-split.md)
 - [where-tests-run.md](../../../plugins/qa/skills/test-architecture-rules/references/where-tests-run.md)
 
+
 ---
 
 ## Plugin: `qa`
 
-**9 skill(s):**
+**8 skill(s):**
 
-- [`ci-failure-fixing`](skills/ci-failure-fixing.md)
-- [`verification-bug-fixing`](skills/verification-bug-fixing.md)
-- [`use-case-e2e-score-to-max`](skills/use-case-e2e-score-to-max.md)
+- [`e2e-score-raising`](skills/e2e-score-raising.md)
 - [`journey-walking`](skills/journey-walking.md)
-- [`sweep-pre-launch`](skills/sweep-pre-launch.md)
 - [`qa-agent-soul`](skills/qa-agent-soul.md)
 - [`sign-off-giving`](skills/sign-off-giving.md)
 - [`test-architecture-rules`](skills/test-architecture-rules.md)
 - [`test-suite-auditing`](skills/test-suite-auditing.md)
+- [`ui-done-rules`](skills/ui-done-rules.md)
+- [`verification-bug-fixing`](skills/verification-bug-fixing.md)

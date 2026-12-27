@@ -206,6 +206,10 @@ def skill_stub(plugin_name, skill_name):
         f"for inputs, outputs, preconditions, effects, and eval.\n\n"
         f"## References\n"
         f"- [SKILL.md](plugins/{plugin_name}/skills/{skill_name}/SKILL.md)\n"
+        + "".join(
+            f"- [{ref.name}](plugins/{plugin_name}/skills/{skill_name}/references/{ref.name})\n"
+            for ref in sorted((PLUGINS_DIR / plugin_name / "skills" / skill_name / "references").glob("*.md"))
+        )
     )
 
 SKILL_STUBS = {}

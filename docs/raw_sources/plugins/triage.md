@@ -4,14 +4,12 @@ Triage slice: the unresolved prod and non-prod error-monitoring issues, Dependab
 
 Source: `./plugins/triage`
 
-## Skills (6)
+## Skills (4)
 
-- [`use-case-triage-sentry-nonprod`](skills/use-case-triage-sentry-nonprod/) — Use when listing and triaging unresolved NON-PROD error-monitoring issues (staging, dev, personal stages), grouped by stage then category, to catch regressions before promotion; report-only. Prod is `use-case-triage-sentry-prod`.
-- [`use-case-prod-error-resolution`](skills/use-case-prod-error-resolution/) — Use when findings from a prod error triage, audit or review need fixing (one umbrella PR with one sub-PR per fix, planning first and building only after the user says yes) or when error-monitoring issues must be resolved after a fix merged. Investigation is `use-case-triage-sentry-prod`.
-- [`use-case-triage-sentry-prod`](skills/use-case-triage-sentry-prod/) — Use when triaging unresolved PROD error-monitoring issues (ranked by user and revenue impact) and root-causing each one; investigation only, report-only. Fixing and resolving the issues is `use-case-prod-error-resolution`.
-- [`use-case-triage-dependabot`](skills/use-case-triage-dependabot/) — Use when asked to triage open Dependabot PRs, giving one verdict per PR (READY, NEEDS-WORK or BLOCK) from the manifest diff, pin leaks, hazard packages and CI by head SHA. Report-only; needs `Base branch` and `Package manager`.
-- [`use-case-triage-inbox`](skills/use-case-triage-inbox/) — Use when asked to triage CI, error monitoring, support inbox and Linear inbox together. Opens tracker umbrella issue with 3-line TL;DR plus one table per inbox, root-causes every item, specs rest as related issues, then stops. Never implements.
-- [`use-case-triage-pr-comments`](skills/use-case-triage-pr-comments/) — Use when asked to triage the human comments on the user's own PRs (open and merged) and on the linked tracker issues, fix what they raise in one umbrella PR, and reply on the PR and the tracker.
+- [`dependabot-triaging`](skills/dependabot-triaging/) — Use when giving a verdict on an open Dependabot PR: the checks, the script and the output format.
+- [`error-triaging`](skills/error-triaging/) — Use when ranking, root-causing or classing unresolved error-monitoring issues, PROD or NON-PROD.
+- [`inbox-triaging`](skills/inbox-triaging/) — Use when judging items from CI, error monitoring, the support inbox and the tracker inbox together: collection rules, umbrella issue format, ranking and specs.
+- [`pr-comment-triaging`](skills/pr-comment-triaging/) — Use when classifying comments on your own PRs and tracker issues and deciding what to fix and what to reply.
 
 ## Commands (5)
 

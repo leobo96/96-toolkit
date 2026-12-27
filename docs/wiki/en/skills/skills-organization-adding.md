@@ -7,8 +7,6 @@
 Use when new knowledge enters the organization — placing skills in their owning plugin and agents, folding a rule corpus into references, extracting from an external package, or adding one rule bullet to a skill (including PR review comments into rules).
 
 Plugin: `dev-ex`
-User-invocable: false
-Allowed tools: ''
 
 ## Source
 Location: `plugins/dev-ex/skills/skills-organization-adding`
@@ -21,6 +19,7 @@ See `SKILL.md` frontmatter `capabilities` block for inputs, outputs, preconditio
 - [SKILL.md](../../../plugins/dev-ex/skills/skills-organization-adding/SKILL.md)
 - [add-rule-execution.md](../../../plugins/dev-ex/skills/skills-organization-adding/references/add-rule-execution.md)
 - [add-rule.md](../../../plugins/dev-ex/skills/skills-organization-adding/references/add-rule.md)
+- [applied-renames.md](../../../plugins/dev-ex/skills/skills-organization-adding/references/applied-renames.md)
 - [apply-placement.md](../../../plugins/dev-ex/skills/skills-organization-adding/references/apply-placement.md)
 - [apply-pr-comments.md](../../../plugins/dev-ex/skills/skills-organization-adding/references/apply-pr-comments.md)
 - [eval-preregistration.md](../../../plugins/dev-ex/skills/skills-organization-adding/references/eval-preregistration.md)
@@ -28,25 +27,34 @@ See `SKILL.md` frontmatter `capabilities` block for inputs, outputs, preconditio
 - [fold-corpus-execution.md](../../../plugins/dev-ex/skills/skills-organization-adding/references/fold-corpus-execution.md)
 - [fold-corpus.md](../../../plugins/dev-ex/skills/skills-organization-adding/references/fold-corpus.md)
 - [generic-check.md](../../../plugins/dev-ex/skills/skills-organization-adding/references/generic-check.md)
+- [historical-refactor.md](../../../plugins/dev-ex/skills/skills-organization-adding/references/historical-refactor.md)
 - [lean-skill-writing.md](../../../plugins/dev-ex/skills/skills-organization-adding/references/lean-skill-writing.md)
 - [organization-map.md](../../../plugins/dev-ex/skills/skills-organization-adding/references/organization-map.md)
 - [placement-criteria.md](../../../plugins/dev-ex/skills/skills-organization-adding/references/placement-criteria.md)
-- [add-rule.py](../../../plugins/dev-ex/skills/skills-organization-adding/scripts/add-rule.py)
+- [plugin-structure.md](../../../plugins/dev-ex/skills/skills-organization-adding/references/plugin-structure.md)
+- [repo-organization.md](../../../plugins/dev-ex/skills/skills-organization-adding/references/repo-organization.md)
+
 
 ---
 
 ## Plugin: `dev-ex`
 
-**11 skill(s):**
+**17 skill(s):**
 
-- [`skills-organization-adding`](skills/skills-organization-adding.md)
 - [`analytics-tracking-auditing`](skills/analytics-tracking-auditing.md)
 - [`command-skill-aliasing`](skills/command-skill-aliasing.md)
-- [`text-cutting`](skills/text-cutting.md)
-- [`declutter-cleanup`](skills/declutter-cleanup.md)
-- [`dev-servers`](skills/dev-servers.md)
-- [`feature-map`](skills/feature-map.md)
+- [`dev-server-starting`](skills/dev-server-starting.md)
 - [`enforcement-opportunities-finding`](skills/enforcement-opportunities-finding.md)
-- [`monorepo-health-check`](skills/monorepo-health-check.md)
-- [`resume-e2e-audit`](skills/resume-e2e-audit.md)
+- [`exercise-scaffolding`](skills/exercise-scaffolding.md)
+- [`feature-mapping`](skills/feature-mapping.md)
+- [`git-worktrees-using`](skills/git-worktrees-using.md)
+- [`monorepo-health-checking`](skills/monorepo-health-checking.md)
 - [`prompt-auditing`](skills/prompt-auditing.md)
+- [`questionnaire-sending`](skills/questionnaire-sending.md)
+- [`repo-decluttering`](skills/repo-decluttering.md)
+- [`skills-naming-rules`](skills/skills-naming-rules.md)
+- [`skills-organization-adding`](skills/skills-organization-adding.md)
+- [`skills-writing`](skills/skills-writing.md)
+- [`text-cutting`](skills/text-cutting.md)
+- [`verification-before-completing`](skills/verification-before-completing.md)
+- [`wizard-script-writing`](skills/wizard-script-writing.md)
