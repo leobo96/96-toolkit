@@ -18,16 +18,6 @@ claude plugin install qa@96-toolkit --scope user
 
 `qa` è un buon primo install: verifica indipendente, journey walk, il gate di sign-off prima dello ship. Ripeti per plugin, o leggi l'indice e scegli per problema.
 
-## 3. Compagno: superpowers
-
-Il plugin `superpowers` è un compagno consigliato, non un requisito. Installalo per il workflow completo:
-
-```
-claude plugin install superpowers@claude-plugins-official
-```
-
-Con lui, routing-doing, debugging e verifica invocano le sue skill. Senza, le skill che si sovrappongono hanno il proprio processo di fallback — debugging e coding spec-driven inclusi — quindi niente si ferma; il workflow è solo meno guidato.
-
 ## Owner-only
 
 - `release` è owner — in indice, non offerto: i comandi e le preferenze dell'owner, nel marketplace pubblico e nell'indice, con la nota `owner` al posto del comando di install. Questa wiki nasconde il comando, non l'accesso.
@@ -35,7 +25,7 @@ Con lui, routing-doing, debugging e verifica invocano le sue skill. Senza, le sk
 
 ## Dai vecchi nomi
 
-Marketplace, plugin, skill e agenti hanno perso il vecchio prefisso `leo-` (per esempio `qa` ora è `qa@96-toolkit`). Gli install esistenti non migrano attraverso il rename del marketplace: rimuovi il vecchio marketplace, aggiungi di nuovo questo repo e reinstalla i plugin che usi. I vecchi link della wiki redirigono alle nuove pagine; `scripts/renames.tsv` nel repository registra ogni vecchio nome.
+Marketplace, plugin, skill e agenti hanno perso il vecchio prefisso `leo-` (per esempio `leo-domain-qa` ora è `qa@96-toolkit`) e il marketplace `leo-agent-plugins` ora è `96-toolkit`. <!-- renames-skip --> Gli install esistenti non migrano attraverso il rename del marketplace: rimuovi il vecchio marketplace, aggiungi di nuovo questo repo e reinstalla i plugin che usi. I vecchi link della wiki redirigono alle nuove pagine; `scripts/renames.tsv` nel repository registra ogni vecchio nome.
 
 ## Fuori da Claude Code
 
