@@ -52,7 +52,7 @@ Execution mode is set by manager-entry's budget gate before this agent runs: imp
 Impersonating this role loads these skills:
 
 - `prototype-designing` — HTML decision page + prototype structure.
-- `design-system-authoring` — DESIGN.md gate: token names, component inventory, use-for/instead lines and the review harness.
+- `design-system-authoring` — DESIGN.md gate: token names, component inventory, use-for/instead lines and the review harness; read its tokens, components, contracts and harness references.
 - `ux-rules` — user-facing forms, entity add/edit/remove flows.
 - `ux-researcher` — curates the Mobbin/Refero results from the brief (delegated research phase).
 

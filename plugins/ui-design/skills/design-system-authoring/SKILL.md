@@ -27,23 +27,23 @@ capabilities:
 
 # Design system
 
-**References first.** Do not design until the gate of the `design-repository` dependency has passed: references from Mobbin and from Refero, searched and recorded.
+**References first** (parts marked R). Do not design until the gate of the `design-repository` dependency has passed: references from Mobbin and from Refero, searched and recorded.
 
-**DESIGN.md gate.** Before work, run the `model-designing` gate: P0 means stop, never design on a guess. A deviation from a token or rule is a finding or a recorded decision, never a quiet change.
+**DESIGN.md gate** (parts marked D). Before work, run the `model-designing` gate: P0 means stop, never design on a guess. A deviation from a token or rule is a finding or a recorded decision, never a quiet change.
 
 ## Parts
 
 Read the reference of each part the work touches, before doing it.
 
-| The work | Read |
-|---|---|
-| Semantic design tokens, the only place raw values live | `references/tokens.md` |
-| React/TypeScript components built only from tokens | `references/components.md` |
-| Per-component contracts | `references/contracts.md` |
-| Whole-screen templates: list, detail, form | `references/templates.md` |
-| Screen-level rules: surfaces, type, spacing, states, layout | `references/screen-rules.md` |
-| The decision map: contracts indexed by job | `references/decision-map.md` |
-| `AGENTS.md`, the read list for AI coding tools | `references/agents-md.md` |
-| The harness: headless checks at desktop and phone widths | `references/harness.md` |
-| CMP-01 to CMP-04: which components a screen may use | `references/component-checks.md` |
-| Triage of labelled new parts | `references/triage.md` |
+| The work | Read | Gates |
+|---|---|---|
+| Semantic design tokens, the only place raw values live | `references/tokens.md` | R, D |
+| React/TypeScript components built only from tokens | `references/components.md` | R, D |
+| Per-component contracts | `references/contracts.md` | D |
+| Whole-screen templates: list, detail, form | `references/templates.md` | R |
+| Screen-level rules: surfaces, type, spacing, states, layout | `references/screen-rules.md` | D |
+| The decision map: contracts indexed by job | `references/decision-map.md` | - |
+| `AGENTS.md`, the read list for AI coding tools | `references/agents-md.md` | - |
+| The harness: headless checks at desktop and phone widths | `references/harness.md` | D |
+| CMP-01 to CMP-04: which components a screen may use | `references/component-checks.md` | D |
+| Triage of labelled new parts | `references/triage.md` | - |

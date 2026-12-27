@@ -59,7 +59,7 @@ Impersonating this role loads these skills:
 - `foundations-rules`
 - `visual-critiquing`
 - `ui-critiquing`
-- `design-system-authoring`
+- `design-system-authoring` — read its triage reference.
 
 The design rules the builder works from, so both judge by one set:
 

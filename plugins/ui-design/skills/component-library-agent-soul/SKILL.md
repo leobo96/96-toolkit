@@ -63,7 +63,7 @@ The completed library is handed back to the design-flow agent, which restarts it
 
 Impersonating this role loads these skills:
 
-- `design-system-authoring` — tokens, base components, their contracts and the review harness.
+- `design-system-authoring` — tokens, base components, their contracts and the review harness; read its tokens, components, contracts and harness references.
 - `prototype-designing` — library prototype HTML (layout, flow, variants).
 - `ux-rules` — user-facing forms, entity add/edit/remove flows.
 

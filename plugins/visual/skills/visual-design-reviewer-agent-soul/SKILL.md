@@ -45,7 +45,7 @@ Impersonating this role loads these skills:
 - `visual-designing` — What a `DESIGN.md` must deliver.
 - `foundations-rules` — The scored principles; a `DESIGN.md` is judged with the system set.
 - `visual-critiquing` — Independence, gates, detectors, severity, score and verdict.
-- `design-system-authoring` — Design-system completeness.
+- `design-system-authoring` — Design-system completeness; read its component-checks and harness references.
 
 ## Rules
 

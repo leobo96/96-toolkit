@@ -1088,6 +1088,456 @@
       "permanent": true
     },
     {
+      "source": "/skills/tokens-designing{/}?",
+      "destination": "/en/docs/plugins/ui-design/skills/design-system-authoring/",
+      "permanent": true
+    },
+    {
+      "source": "/en/skills/tokens-designing{/}?",
+      "destination": "/en/docs/plugins/ui-design/skills/design-system-authoring/",
+      "permanent": true
+    },
+    {
+      "source": "/en/docs/skills/tokens-designing{/}?",
+      "destination": "/en/docs/plugins/ui-design/skills/design-system-authoring/",
+      "permanent": true
+    },
+    {
+      "source": "/en/plugins/ui-design/skills/tokens-designing{/}?",
+      "destination": "/en/docs/plugins/ui-design/skills/design-system-authoring/",
+      "permanent": true
+    },
+    {
+      "source": "/en/docs/plugins/ui-design/skills/tokens-designing{/}?",
+      "destination": "/en/docs/plugins/ui-design/skills/design-system-authoring/",
+      "permanent": true
+    },
+    {
+      "source": "/it/skills/tokens-designing{/}?",
+      "destination": "/it/docs/plugins/ui-design/skills/design-system-authoring/",
+      "permanent": true
+    },
+    {
+      "source": "/it/docs/skills/tokens-designing{/}?",
+      "destination": "/it/docs/plugins/ui-design/skills/design-system-authoring/",
+      "permanent": true
+    },
+    {
+      "source": "/it/plugins/ui-design/skills/tokens-designing{/}?",
+      "destination": "/it/docs/plugins/ui-design/skills/design-system-authoring/",
+      "permanent": true
+    },
+    {
+      "source": "/it/docs/plugins/ui-design/skills/tokens-designing{/}?",
+      "destination": "/it/docs/plugins/ui-design/skills/design-system-authoring/",
+      "permanent": true
+    },
+    {
+      "source": "/skills/components-designing{/}?",
+      "destination": "/en/docs/plugins/ui-design/skills/design-system-authoring/",
+      "permanent": true
+    },
+    {
+      "source": "/en/skills/components-designing{/}?",
+      "destination": "/en/docs/plugins/ui-design/skills/design-system-authoring/",
+      "permanent": true
+    },
+    {
+      "source": "/en/docs/skills/components-designing{/}?",
+      "destination": "/en/docs/plugins/ui-design/skills/design-system-authoring/",
+      "permanent": true
+    },
+    {
+      "source": "/en/plugins/ui-design/skills/components-designing{/}?",
+      "destination": "/en/docs/plugins/ui-design/skills/design-system-authoring/",
+      "permanent": true
+    },
+    {
+      "source": "/en/docs/plugins/ui-design/skills/components-designing{/}?",
+      "destination": "/en/docs/plugins/ui-design/skills/design-system-authoring/",
+      "permanent": true
+    },
+    {
+      "source": "/it/skills/components-designing{/}?",
+      "destination": "/it/docs/plugins/ui-design/skills/design-system-authoring/",
+      "permanent": true
+    },
+    {
+      "source": "/it/docs/skills/components-designing{/}?",
+      "destination": "/it/docs/plugins/ui-design/skills/design-system-authoring/",
+      "permanent": true
+    },
+    {
+      "source": "/it/plugins/ui-design/skills/components-designing{/}?",
+      "destination": "/it/docs/plugins/ui-design/skills/design-system-authoring/",
+      "permanent": true
+    },
+    {
+      "source": "/it/docs/plugins/ui-design/skills/components-designing{/}?",
+      "destination": "/it/docs/plugins/ui-design/skills/design-system-authoring/",
+      "permanent": true
+    },
+    {
+      "source": "/skills/contracts-designing{/}?",
+      "destination": "/en/docs/plugins/ui-design/skills/design-system-authoring/",
+      "permanent": true
+    },
+    {
+      "source": "/en/skills/contracts-designing{/}?",
+      "destination": "/en/docs/plugins/ui-design/skills/design-system-authoring/",
+      "permanent": true
+    },
+    {
+      "source": "/en/docs/skills/contracts-designing{/}?",
+      "destination": "/en/docs/plugins/ui-design/skills/design-system-authoring/",
+      "permanent": true
+    },
+    {
+      "source": "/en/plugins/ui-design/skills/contracts-designing{/}?",
+      "destination": "/en/docs/plugins/ui-design/skills/design-system-authoring/",
+      "permanent": true
+    },
+    {
+      "source": "/en/docs/plugins/ui-design/skills/contracts-designing{/}?",
+      "destination": "/en/docs/plugins/ui-design/skills/design-system-authoring/",
+      "permanent": true
+    },
+    {
+      "source": "/it/skills/contracts-designing{/}?",
+      "destination": "/it/docs/plugins/ui-design/skills/design-system-authoring/",
+      "permanent": true
+    },
+    {
+      "source": "/it/docs/skills/contracts-designing{/}?",
+      "destination": "/it/docs/plugins/ui-design/skills/design-system-authoring/",
+      "permanent": true
+    },
+    {
+      "source": "/it/plugins/ui-design/skills/contracts-designing{/}?",
+      "destination": "/it/docs/plugins/ui-design/skills/design-system-authoring/",
+      "permanent": true
+    },
+    {
+      "source": "/it/docs/plugins/ui-design/skills/contracts-designing{/}?",
+      "destination": "/it/docs/plugins/ui-design/skills/design-system-authoring/",
+      "permanent": true
+    },
+    {
+      "source": "/skills/templates-designing{/}?",
+      "destination": "/en/docs/plugins/ui-design/skills/design-system-authoring/",
+      "permanent": true
+    },
+    {
+      "source": "/en/skills/templates-designing{/}?",
+      "destination": "/en/docs/plugins/ui-design/skills/design-system-authoring/",
+      "permanent": true
+    },
+    {
+      "source": "/en/docs/skills/templates-designing{/}?",
+      "destination": "/en/docs/plugins/ui-design/skills/design-system-authoring/",
+      "permanent": true
+    },
+    {
+      "source": "/en/plugins/ui-design/skills/templates-designing{/}?",
+      "destination": "/en/docs/plugins/ui-design/skills/design-system-authoring/",
+      "permanent": true
+    },
+    {
+      "source": "/en/docs/plugins/ui-design/skills/templates-designing{/}?",
+      "destination": "/en/docs/plugins/ui-design/skills/design-system-authoring/",
+      "permanent": true
+    },
+    {
+      "source": "/it/skills/templates-designing{/}?",
+      "destination": "/it/docs/plugins/ui-design/skills/design-system-authoring/",
+      "permanent": true
+    },
+    {
+      "source": "/it/docs/skills/templates-designing{/}?",
+      "destination": "/it/docs/plugins/ui-design/skills/design-system-authoring/",
+      "permanent": true
+    },
+    {
+      "source": "/it/plugins/ui-design/skills/templates-designing{/}?",
+      "destination": "/it/docs/plugins/ui-design/skills/design-system-authoring/",
+      "permanent": true
+    },
+    {
+      "source": "/it/docs/plugins/ui-design/skills/templates-designing{/}?",
+      "destination": "/it/docs/plugins/ui-design/skills/design-system-authoring/",
+      "permanent": true
+    },
+    {
+      "source": "/skills/design-system-rules{/}?",
+      "destination": "/en/docs/plugins/ui-design/skills/design-system-authoring/",
+      "permanent": true
+    },
+    {
+      "source": "/en/skills/design-system-rules{/}?",
+      "destination": "/en/docs/plugins/ui-design/skills/design-system-authoring/",
+      "permanent": true
+    },
+    {
+      "source": "/en/docs/skills/design-system-rules{/}?",
+      "destination": "/en/docs/plugins/ui-design/skills/design-system-authoring/",
+      "permanent": true
+    },
+    {
+      "source": "/en/plugins/ui-design/skills/design-system-rules{/}?",
+      "destination": "/en/docs/plugins/ui-design/skills/design-system-authoring/",
+      "permanent": true
+    },
+    {
+      "source": "/en/docs/plugins/ui-design/skills/design-system-rules{/}?",
+      "destination": "/en/docs/plugins/ui-design/skills/design-system-authoring/",
+      "permanent": true
+    },
+    {
+      "source": "/it/skills/design-system-rules{/}?",
+      "destination": "/it/docs/plugins/ui-design/skills/design-system-authoring/",
+      "permanent": true
+    },
+    {
+      "source": "/it/docs/skills/design-system-rules{/}?",
+      "destination": "/it/docs/plugins/ui-design/skills/design-system-authoring/",
+      "permanent": true
+    },
+    {
+      "source": "/it/plugins/ui-design/skills/design-system-rules{/}?",
+      "destination": "/it/docs/plugins/ui-design/skills/design-system-authoring/",
+      "permanent": true
+    },
+    {
+      "source": "/it/docs/plugins/ui-design/skills/design-system-rules{/}?",
+      "destination": "/it/docs/plugins/ui-design/skills/design-system-authoring/",
+      "permanent": true
+    },
+    {
+      "source": "/skills/decision-map-deciding{/}?",
+      "destination": "/en/docs/plugins/ui-design/skills/design-system-authoring/",
+      "permanent": true
+    },
+    {
+      "source": "/en/skills/decision-map-deciding{/}?",
+      "destination": "/en/docs/plugins/ui-design/skills/design-system-authoring/",
+      "permanent": true
+    },
+    {
+      "source": "/en/docs/skills/decision-map-deciding{/}?",
+      "destination": "/en/docs/plugins/ui-design/skills/design-system-authoring/",
+      "permanent": true
+    },
+    {
+      "source": "/en/plugins/ui-design/skills/decision-map-deciding{/}?",
+      "destination": "/en/docs/plugins/ui-design/skills/design-system-authoring/",
+      "permanent": true
+    },
+    {
+      "source": "/en/docs/plugins/ui-design/skills/decision-map-deciding{/}?",
+      "destination": "/en/docs/plugins/ui-design/skills/design-system-authoring/",
+      "permanent": true
+    },
+    {
+      "source": "/it/skills/decision-map-deciding{/}?",
+      "destination": "/it/docs/plugins/ui-design/skills/design-system-authoring/",
+      "permanent": true
+    },
+    {
+      "source": "/it/docs/skills/decision-map-deciding{/}?",
+      "destination": "/it/docs/plugins/ui-design/skills/design-system-authoring/",
+      "permanent": true
+    },
+    {
+      "source": "/it/plugins/ui-design/skills/decision-map-deciding{/}?",
+      "destination": "/it/docs/plugins/ui-design/skills/design-system-authoring/",
+      "permanent": true
+    },
+    {
+      "source": "/it/docs/plugins/ui-design/skills/decision-map-deciding{/}?",
+      "destination": "/it/docs/plugins/ui-design/skills/design-system-authoring/",
+      "permanent": true
+    },
+    {
+      "source": "/skills/agents-md-designing{/}?",
+      "destination": "/en/docs/plugins/ui-design/skills/design-system-authoring/",
+      "permanent": true
+    },
+    {
+      "source": "/en/skills/agents-md-designing{/}?",
+      "destination": "/en/docs/plugins/ui-design/skills/design-system-authoring/",
+      "permanent": true
+    },
+    {
+      "source": "/en/docs/skills/agents-md-designing{/}?",
+      "destination": "/en/docs/plugins/ui-design/skills/design-system-authoring/",
+      "permanent": true
+    },
+    {
+      "source": "/en/plugins/ui-design/skills/agents-md-designing{/}?",
+      "destination": "/en/docs/plugins/ui-design/skills/design-system-authoring/",
+      "permanent": true
+    },
+    {
+      "source": "/en/docs/plugins/ui-design/skills/agents-md-designing{/}?",
+      "destination": "/en/docs/plugins/ui-design/skills/design-system-authoring/",
+      "permanent": true
+    },
+    {
+      "source": "/it/skills/agents-md-designing{/}?",
+      "destination": "/it/docs/plugins/ui-design/skills/design-system-authoring/",
+      "permanent": true
+    },
+    {
+      "source": "/it/docs/skills/agents-md-designing{/}?",
+      "destination": "/it/docs/plugins/ui-design/skills/design-system-authoring/",
+      "permanent": true
+    },
+    {
+      "source": "/it/plugins/ui-design/skills/agents-md-designing{/}?",
+      "destination": "/it/docs/plugins/ui-design/skills/design-system-authoring/",
+      "permanent": true
+    },
+    {
+      "source": "/it/docs/plugins/ui-design/skills/agents-md-designing{/}?",
+      "destination": "/it/docs/plugins/ui-design/skills/design-system-authoring/",
+      "permanent": true
+    },
+    {
+      "source": "/skills/harness-designing{/}?",
+      "destination": "/en/docs/plugins/ui-design/skills/design-system-authoring/",
+      "permanent": true
+    },
+    {
+      "source": "/en/skills/harness-designing{/}?",
+      "destination": "/en/docs/plugins/ui-design/skills/design-system-authoring/",
+      "permanent": true
+    },
+    {
+      "source": "/en/docs/skills/harness-designing{/}?",
+      "destination": "/en/docs/plugins/ui-design/skills/design-system-authoring/",
+      "permanent": true
+    },
+    {
+      "source": "/en/plugins/ui-design/skills/harness-designing{/}?",
+      "destination": "/en/docs/plugins/ui-design/skills/design-system-authoring/",
+      "permanent": true
+    },
+    {
+      "source": "/en/docs/plugins/ui-design/skills/harness-designing{/}?",
+      "destination": "/en/docs/plugins/ui-design/skills/design-system-authoring/",
+      "permanent": true
+    },
+    {
+      "source": "/it/skills/harness-designing{/}?",
+      "destination": "/it/docs/plugins/ui-design/skills/design-system-authoring/",
+      "permanent": true
+    },
+    {
+      "source": "/it/docs/skills/harness-designing{/}?",
+      "destination": "/it/docs/plugins/ui-design/skills/design-system-authoring/",
+      "permanent": true
+    },
+    {
+      "source": "/it/plugins/ui-design/skills/harness-designing{/}?",
+      "destination": "/it/docs/plugins/ui-design/skills/design-system-authoring/",
+      "permanent": true
+    },
+    {
+      "source": "/it/docs/plugins/ui-design/skills/harness-designing{/}?",
+      "destination": "/it/docs/plugins/ui-design/skills/design-system-authoring/",
+      "permanent": true
+    },
+    {
+      "source": "/skills/checks-components-designing{/}?",
+      "destination": "/en/docs/plugins/ui-design/skills/design-system-authoring/",
+      "permanent": true
+    },
+    {
+      "source": "/en/skills/checks-components-designing{/}?",
+      "destination": "/en/docs/plugins/ui-design/skills/design-system-authoring/",
+      "permanent": true
+    },
+    {
+      "source": "/en/docs/skills/checks-components-designing{/}?",
+      "destination": "/en/docs/plugins/ui-design/skills/design-system-authoring/",
+      "permanent": true
+    },
+    {
+      "source": "/en/plugins/ui-design/skills/checks-components-designing{/}?",
+      "destination": "/en/docs/plugins/ui-design/skills/design-system-authoring/",
+      "permanent": true
+    },
+    {
+      "source": "/en/docs/plugins/ui-design/skills/checks-components-designing{/}?",
+      "destination": "/en/docs/plugins/ui-design/skills/design-system-authoring/",
+      "permanent": true
+    },
+    {
+      "source": "/it/skills/checks-components-designing{/}?",
+      "destination": "/it/docs/plugins/ui-design/skills/design-system-authoring/",
+      "permanent": true
+    },
+    {
+      "source": "/it/docs/skills/checks-components-designing{/}?",
+      "destination": "/it/docs/plugins/ui-design/skills/design-system-authoring/",
+      "permanent": true
+    },
+    {
+      "source": "/it/plugins/ui-design/skills/checks-components-designing{/}?",
+      "destination": "/it/docs/plugins/ui-design/skills/design-system-authoring/",
+      "permanent": true
+    },
+    {
+      "source": "/it/docs/plugins/ui-design/skills/checks-components-designing{/}?",
+      "destination": "/it/docs/plugins/ui-design/skills/design-system-authoring/",
+      "permanent": true
+    },
+    {
+      "source": "/skills/triage-designing{/}?",
+      "destination": "/en/docs/plugins/ui-design/skills/design-system-authoring/",
+      "permanent": true
+    },
+    {
+      "source": "/en/skills/triage-designing{/}?",
+      "destination": "/en/docs/plugins/ui-design/skills/design-system-authoring/",
+      "permanent": true
+    },
+    {
+      "source": "/en/docs/skills/triage-designing{/}?",
+      "destination": "/en/docs/plugins/ui-design/skills/design-system-authoring/",
+      "permanent": true
+    },
+    {
+      "source": "/en/plugins/ui-design/skills/triage-designing{/}?",
+      "destination": "/en/docs/plugins/ui-design/skills/design-system-authoring/",
+      "permanent": true
+    },
+    {
+      "source": "/en/docs/plugins/ui-design/skills/triage-designing{/}?",
+      "destination": "/en/docs/plugins/ui-design/skills/design-system-authoring/",
+      "permanent": true
+    },
+    {
+      "source": "/it/skills/triage-designing{/}?",
+      "destination": "/it/docs/plugins/ui-design/skills/design-system-authoring/",
+      "permanent": true
+    },
+    {
+      "source": "/it/docs/skills/triage-designing{/}?",
+      "destination": "/it/docs/plugins/ui-design/skills/design-system-authoring/",
+      "permanent": true
+    },
+    {
+      "source": "/it/plugins/ui-design/skills/triage-designing{/}?",
+      "destination": "/it/docs/plugins/ui-design/skills/design-system-authoring/",
+      "permanent": true
+    },
+    {
+      "source": "/it/docs/plugins/ui-design/skills/triage-designing{/}?",
+      "destination": "/it/docs/plugins/ui-design/skills/design-system-authoring/",
+      "permanent": true
+    },
+    {
       "source": "/skills/add-rule{/}?",
       "destination": "/en/docs/plugins/dev-ex/skills/use-case-add-rule/",
       "permanent": true
@@ -4075,6 +4525,276 @@
     {
       "source": "/it/docs/plugins/dev-ex/skills/code-review-receiving{/}?",
       "destination": "/it/docs/plugins/dev-ex/",
+      "permanent": true
+    },
+    {
+      "source": "/skills/code-simplification{/}?",
+      "destination": "/en/docs/plugins/dev-ex/",
+      "permanent": true
+    },
+    {
+      "source": "/en/skills/code-simplification{/}?",
+      "destination": "/en/docs/plugins/dev-ex/",
+      "permanent": true
+    },
+    {
+      "source": "/en/docs/skills/code-simplification{/}?",
+      "destination": "/en/docs/plugins/dev-ex/",
+      "permanent": true
+    },
+    {
+      "source": "/en/plugins/dev-ex/skills/code-simplification{/}?",
+      "destination": "/en/docs/plugins/dev-ex/",
+      "permanent": true
+    },
+    {
+      "source": "/en/docs/plugins/dev-ex/skills/code-simplification{/}?",
+      "destination": "/en/docs/plugins/dev-ex/",
+      "permanent": true
+    },
+    {
+      "source": "/it/skills/code-simplification{/}?",
+      "destination": "/it/docs/plugins/dev-ex/",
+      "permanent": true
+    },
+    {
+      "source": "/it/docs/skills/code-simplification{/}?",
+      "destination": "/it/docs/plugins/dev-ex/",
+      "permanent": true
+    },
+    {
+      "source": "/it/plugins/dev-ex/skills/code-simplification{/}?",
+      "destination": "/it/docs/plugins/dev-ex/",
+      "permanent": true
+    },
+    {
+      "source": "/it/docs/plugins/dev-ex/skills/code-simplification{/}?",
+      "destination": "/it/docs/plugins/dev-ex/",
+      "permanent": true
+    },
+    {
+      "source": "/skills/constraint-driven-development{/}?",
+      "destination": "/en/docs/plugins/dev-ex/",
+      "permanent": true
+    },
+    {
+      "source": "/en/skills/constraint-driven-development{/}?",
+      "destination": "/en/docs/plugins/dev-ex/",
+      "permanent": true
+    },
+    {
+      "source": "/en/docs/skills/constraint-driven-development{/}?",
+      "destination": "/en/docs/plugins/dev-ex/",
+      "permanent": true
+    },
+    {
+      "source": "/en/plugins/dev-ex/skills/constraint-driven-development{/}?",
+      "destination": "/en/docs/plugins/dev-ex/",
+      "permanent": true
+    },
+    {
+      "source": "/en/docs/plugins/dev-ex/skills/constraint-driven-development{/}?",
+      "destination": "/en/docs/plugins/dev-ex/",
+      "permanent": true
+    },
+    {
+      "source": "/it/skills/constraint-driven-development{/}?",
+      "destination": "/it/docs/plugins/dev-ex/",
+      "permanent": true
+    },
+    {
+      "source": "/it/docs/skills/constraint-driven-development{/}?",
+      "destination": "/it/docs/plugins/dev-ex/",
+      "permanent": true
+    },
+    {
+      "source": "/it/plugins/dev-ex/skills/constraint-driven-development{/}?",
+      "destination": "/it/docs/plugins/dev-ex/",
+      "permanent": true
+    },
+    {
+      "source": "/it/docs/plugins/dev-ex/skills/constraint-driven-development{/}?",
+      "destination": "/it/docs/plugins/dev-ex/",
+      "permanent": true
+    },
+    {
+      "source": "/skills/receiving-code-review{/}?",
+      "destination": "/en/docs/plugins/dev-ex/",
+      "permanent": true
+    },
+    {
+      "source": "/en/skills/receiving-code-review{/}?",
+      "destination": "/en/docs/plugins/dev-ex/",
+      "permanent": true
+    },
+    {
+      "source": "/en/docs/skills/receiving-code-review{/}?",
+      "destination": "/en/docs/plugins/dev-ex/",
+      "permanent": true
+    },
+    {
+      "source": "/en/plugins/dev-ex/skills/receiving-code-review{/}?",
+      "destination": "/en/docs/plugins/dev-ex/",
+      "permanent": true
+    },
+    {
+      "source": "/en/docs/plugins/dev-ex/skills/receiving-code-review{/}?",
+      "destination": "/en/docs/plugins/dev-ex/",
+      "permanent": true
+    },
+    {
+      "source": "/it/skills/receiving-code-review{/}?",
+      "destination": "/it/docs/plugins/dev-ex/",
+      "permanent": true
+    },
+    {
+      "source": "/it/docs/skills/receiving-code-review{/}?",
+      "destination": "/it/docs/plugins/dev-ex/",
+      "permanent": true
+    },
+    {
+      "source": "/it/plugins/dev-ex/skills/receiving-code-review{/}?",
+      "destination": "/it/docs/plugins/dev-ex/",
+      "permanent": true
+    },
+    {
+      "source": "/it/docs/plugins/dev-ex/skills/receiving-code-review{/}?",
+      "destination": "/it/docs/plugins/dev-ex/",
+      "permanent": true
+    },
+    {
+      "source": "/skills/source-driven-development{/}?",
+      "destination": "/en/docs/plugins/dev-ex/",
+      "permanent": true
+    },
+    {
+      "source": "/en/skills/source-driven-development{/}?",
+      "destination": "/en/docs/plugins/dev-ex/",
+      "permanent": true
+    },
+    {
+      "source": "/en/docs/skills/source-driven-development{/}?",
+      "destination": "/en/docs/plugins/dev-ex/",
+      "permanent": true
+    },
+    {
+      "source": "/en/plugins/dev-ex/skills/source-driven-development{/}?",
+      "destination": "/en/docs/plugins/dev-ex/",
+      "permanent": true
+    },
+    {
+      "source": "/en/docs/plugins/dev-ex/skills/source-driven-development{/}?",
+      "destination": "/en/docs/plugins/dev-ex/",
+      "permanent": true
+    },
+    {
+      "source": "/it/skills/source-driven-development{/}?",
+      "destination": "/it/docs/plugins/dev-ex/",
+      "permanent": true
+    },
+    {
+      "source": "/it/docs/skills/source-driven-development{/}?",
+      "destination": "/it/docs/plugins/dev-ex/",
+      "permanent": true
+    },
+    {
+      "source": "/it/plugins/dev-ex/skills/source-driven-development{/}?",
+      "destination": "/it/docs/plugins/dev-ex/",
+      "permanent": true
+    },
+    {
+      "source": "/it/docs/plugins/dev-ex/skills/source-driven-development{/}?",
+      "destination": "/it/docs/plugins/dev-ex/",
+      "permanent": true
+    },
+    {
+      "source": "/skills/ui-design-builder-template{/}?",
+      "destination": "/en/docs/plugins/ui-design/",
+      "permanent": true
+    },
+    {
+      "source": "/en/skills/ui-design-builder-template{/}?",
+      "destination": "/en/docs/plugins/ui-design/",
+      "permanent": true
+    },
+    {
+      "source": "/en/docs/skills/ui-design-builder-template{/}?",
+      "destination": "/en/docs/plugins/ui-design/",
+      "permanent": true
+    },
+    {
+      "source": "/en/plugins/ui-design/skills/ui-design-builder-template{/}?",
+      "destination": "/en/docs/plugins/ui-design/",
+      "permanent": true
+    },
+    {
+      "source": "/en/docs/plugins/ui-design/skills/ui-design-builder-template{/}?",
+      "destination": "/en/docs/plugins/ui-design/",
+      "permanent": true
+    },
+    {
+      "source": "/it/skills/ui-design-builder-template{/}?",
+      "destination": "/it/docs/plugins/ui-design/",
+      "permanent": true
+    },
+    {
+      "source": "/it/docs/skills/ui-design-builder-template{/}?",
+      "destination": "/it/docs/plugins/ui-design/",
+      "permanent": true
+    },
+    {
+      "source": "/it/plugins/ui-design/skills/ui-design-builder-template{/}?",
+      "destination": "/it/docs/plugins/ui-design/",
+      "permanent": true
+    },
+    {
+      "source": "/it/docs/plugins/ui-design/skills/ui-design-builder-template{/}?",
+      "destination": "/it/docs/plugins/ui-design/",
+      "permanent": true
+    },
+    {
+      "source": "/skills/session-consolidation-decisions{/}?",
+      "destination": "/en/docs/plugins/session/",
+      "permanent": true
+    },
+    {
+      "source": "/en/skills/session-consolidation-decisions{/}?",
+      "destination": "/en/docs/plugins/session/",
+      "permanent": true
+    },
+    {
+      "source": "/en/docs/skills/session-consolidation-decisions{/}?",
+      "destination": "/en/docs/plugins/session/",
+      "permanent": true
+    },
+    {
+      "source": "/en/plugins/session/skills/session-consolidation-decisions{/}?",
+      "destination": "/en/docs/plugins/session/",
+      "permanent": true
+    },
+    {
+      "source": "/en/docs/plugins/session/skills/session-consolidation-decisions{/}?",
+      "destination": "/en/docs/plugins/session/",
+      "permanent": true
+    },
+    {
+      "source": "/it/skills/session-consolidation-decisions{/}?",
+      "destination": "/it/docs/plugins/session/",
+      "permanent": true
+    },
+    {
+      "source": "/it/docs/skills/session-consolidation-decisions{/}?",
+      "destination": "/it/docs/plugins/session/",
+      "permanent": true
+    },
+    {
+      "source": "/it/plugins/session/skills/session-consolidation-decisions{/}?",
+      "destination": "/it/docs/plugins/session/",
+      "permanent": true
+    },
+    {
+      "source": "/it/docs/plugins/session/skills/session-consolidation-decisions{/}?",
+      "destination": "/it/docs/plugins/session/",
       "permanent": true
     },
     {
