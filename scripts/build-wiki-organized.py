@@ -243,7 +243,7 @@ def main():
     expected = set(pages) | {"README.md"}
     for lang in ["en", "it"]:
         # Remove stale generated pages (e.g. pre-rename leo-*.md);
-        # index.html and JS assets are structure and stay.
+        # Only markdown pages are generated; other files stay.
         removed = 0
         for md_file in sorted((WIKI / lang).rglob("*.md")):
             if md_file.relative_to(WIKI / lang).as_posix() not in expected:
