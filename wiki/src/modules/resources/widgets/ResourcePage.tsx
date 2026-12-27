@@ -22,7 +22,7 @@ export function ResourcePage({
     >
       {lang === 'it' ? <FallbackNote text={s.fallback} /> : null}
       <div className="prose-entries">
-        <Prose html={localize(html, lang, basePath())} copy={s.copy} copied={s.copied} />
+        <Prose html={localize(html, lang, basePath())} copy={s.copy} copied={s.copied} failed={s.copyFailed} />
       </div>
     </DocsPage>
   )

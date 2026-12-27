@@ -20,7 +20,7 @@ claude plugin install qa@96-toolkit --scope user
 
 ## Owner-only
 
-- `release` is owner — listed, not offered: the owner's commands and preferences-reading, in the public marketplace and in the index, with an `owner` note instead of an install command. This wiki hides the command, not the access.
+- `release` is owner — listed, not offered: the owner's release workflows, in the public marketplace and in the index, with an `owner` note instead of an install command. This wiki hides the command, not the access.
 - Everything else in the index installs as shown.
 
 ## Coming from the old names

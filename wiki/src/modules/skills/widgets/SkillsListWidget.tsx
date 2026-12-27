@@ -38,7 +38,7 @@ export function SkillsListWidget({ lang, entries, counts }: { lang: Lang; entrie
       section={s.navReference}
       crumbs={[{ title: s.navReference }, { title: s.allSkills }]}
       title={s.allSkills}
-      edit="index.json"
+      edit="wiki/content/en/sections.json"
       headings={types.flatMap((type) => [
         { id: type.id, title: type.title },
         ...(type.kind === 'skill' ? byPlugin.map((g) => ({ id: `by-${g.plugin.name}`, title: g.plugin.displayName, level: 3 })) : []),
@@ -53,12 +53,12 @@ export function SkillsListWidget({ lang, entries, counts }: { lang: Lang; entrie
         <p className="sr-only" aria-live="polite">{q.trim() ? `${shown.length} ${s.results}` : ''}</p>
         <TypeNav
           label={s.jumpToType}
-          items={[
-            { label: s.useCases, href: '#use-cases', count: counts['use-case'] },
-            { label: s.allSkills, href: '#skills', count: counts.skill },
-            { label: s.rules, href: '#rules', count: counts.rule },
-            { label: s.ports, href: '#ports', count: counts.port },
-          ]}
+          // Only the types on screen, with the count their heading shows.
+          items={types.map((type) => ({
+            label: type.kind === 'skill' ? s.allSkills : type.title,
+            href: `#${type.id}`,
+            count: of(type.kind).length,
+          }))}
         />
       </div>
       {shown.length === 0 ? (

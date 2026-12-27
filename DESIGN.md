@@ -21,7 +21,7 @@ This file only adds what is the wiki's own (`wiki/`).
 - The wiki home is a landing page: a 760px column with a 180px rail on the
   right (no collapse toggle). Opening on the drafting field (title, italic lede,
   the two install commands, the install guide as a link), a `Slab` (the inverse
-  of the page theme) with a description and the four steps of a request, then
+  of the page theme) with the four steps of a request, then
   browse by job and the plugins by purpose.
 - Two top-level places: the landing page and the docs (`/<lang>/docs/...`).
 - Widths: up to 1023px a header with the name, theme, search, language and one

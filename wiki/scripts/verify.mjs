@@ -79,6 +79,9 @@ for (const p of pages) {
   else if (seg[1] === 'agents') type = 'agent'
   else if (seg[1] === 'concepts' && seg.length === 2) type = 'concepts-index'
   else if (seg[1] === 'concepts') type = 'concept'
+  else if (seg[1] === 'commands') type = 'commands'
+  else if (seg[1] === 'resources') type = 'resource'
+  if (seg.at(-1) === 'get-started') type = 'get-started'
   byType[type] = (byType[type] || 0) + 1
 }
 console.log('pages by type:', JSON.stringify(byType))
@@ -86,6 +89,8 @@ check('plugin pages = registry x2 langs', byType.plugin === marketplace.plugins.
 check('skill pages = public skills x2 langs', byType.skill === publicSkills * 2)
 check('agent pages = registry x2 langs', byType.agent === index.agents.length * 2)
 check('concept pages = generated concepts x2 langs', byType.concept === data.concepts.length * 2)
+check('one commands page per language', byType.commands === 2)
+check('get-started pages = plugins with a first page x2 langs', byType['get-started'] === data.plugins.filter((p) => p.sections.startHere).length * 2)
 
 // --- walk output ---
 const files = []
@@ -238,7 +243,7 @@ for (const [q, expected] of samples) {
   }
   const docsPages = pages.filter((p) => /^\/(en|it)\/docs(\/|$)/.test(p)).map((p) => [p, readFileSync(fileFor(p), 'utf8')])
     .filter(([, html]) => !/http-equiv="refresh"/i.test(html))
-  const drifted = docsPages.filter(([p, html]) => p.startsWith('/en/') && sidebarGroups(html) !== GROUPS).map(([p]) => p)
+  const drifted = docsPages.filter(([p, html]) => sidebarGroups(p.startsWith('/it/') ? html.replace('aria-label="Sezioni"', 'aria-label="Sections"') : html) !== GROUPS).map(([p]) => p)
   check('every docs page has the same sidebar', docsPages.length > 0 && drifted.length === 0, `${drifted.length}: ${drifted.slice(0, 3).join(', ')}`)
   const lost = docsPages.filter(([, html]) => {
     const at = html.search(/aria-label="(Sections|Sezioni)"/)
@@ -261,6 +266,8 @@ for (const [q, expected] of samples) {
   const expanded = docsPages.filter(([, html]) => html.includes('data-group-part')).map(([p]) => p)
   check('no plugin row is expanded in the sidebar', expanded.length === 0, expanded.slice(0, 3).join(', '))
 
+  const unlisted = data.skills.filter((sk) => !read(`en/docs/plugins/${sk.plugin}`).includes(`/docs/plugins/${sk.plugin}/skills/${sk.name}/"`)).map((sk) => sk.name)
+  check('every plugin page links each of its skills', unlisted.length === 0, `${unlisted.length}: ${unlisted.slice(0, 4).join(', ')}`)
   const badSkill = []
   const refInstall = []
   for (const sk of data.skills) {
@@ -331,12 +338,21 @@ for (const [q, expected] of samples) {
     check(`${lang} commands page opens every use case`, data.commands.length > 0 && lost.length === 0, lost.slice(0, 5).join(', '))
   }
 
+  const typed = readdirSync(join(wiki, '../plugins/admin/commands')).map((f) => f.replace(/\.md$/, ''))
+  const unshown = typed.filter((n) => !data.commands.some((c) => c.name === n))
+  check('every admin command is on the commands page', typed.length > 0 && unshown.length === 0, unshown.slice(0, 5).join(', '))
+  // the search palette finds a command's icon by this name
+  const noIcon = data.commands.filter((c) => !data.icons.skills[`use-case-${c.name}`]).map((c) => c.name)
+  check('every command has a palette icon', noIcon.length === 0, noIcon.slice(0, 5).join(', '))
+
   // --- icons: every <use> names a symbol of the sprite ---
   const sprite = readFileSync(join(dist, 'icons.svg'), 'utf8')
   const symbols = new Set([...sprite.matchAll(/<symbol id="([^"]+)"/g)].map((m) => m[1]))
   const unknownIcons = new Set()
   for (const f of files.filter((x) => x.endsWith('.html')))
     for (const m of readFileSync(f, 'utf8').matchAll(/icons\.svg#([^"]*)"/g)) if (!symbols.has(m[1])) unknownIcons.add(m[1])
+  const drawn = (page('en/docs/skills').match(/icons\.svg#/g) || []).length
+  check('the skills page draws an icon per skill', drawn >= data.skills.length, `${drawn}/${data.skills.length}`)
   check('every icon on a page is in the sprite', symbols.size > 0 && unknownIcons.size === 0, [...unknownIcons].slice(0, 5).join(', '))
 }
 

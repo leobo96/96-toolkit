@@ -208,8 +208,6 @@ const oxCount = existsSync(oxDir)
   ? readdirSync(oxDir).filter((f) => f.endsWith('.mjs') && f !== 'index.mjs').length
   : 0
 
-const releaseSkillsDir = join(repo, 'plugins/release/skills')
-const ownerPieces = existsSync(releaseSkillsDir) ? readdirSync(releaseSkillsDir).length : 0
 const plugins = marketplace.plugins
   .map((p) => {
     const own = skills.filter((s) => s.plugin === p.name)
@@ -228,7 +226,6 @@ const plugins = marketplace.plugins
       source: `plugins/${p.name}`,
       icon: p.icon,
       ...(p.name === 'guard' ? { hooks: guardHooks, oxCount } : {}),
-      ...(p.name === 'release' ? { ownerPieceCount: ownerPieces } : {}),
       agentCount: agents.filter((a) => a.plugin === p.name).length,
     }
   })

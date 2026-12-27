@@ -15,7 +15,7 @@ export function StartWidget({ lang, html }: { lang: Lang; html: string }) {
       edit={`wiki/content/${lang}/start.md`}
       headings={headingsOf(html)}
     >
-      <Prose html={html} copy={s.copy} copied={s.copied} />
+      <Prose html={html} copy={s.copy} copied={s.copied} failed={s.copyFailed} />
     </DocsPage>
   )
 }

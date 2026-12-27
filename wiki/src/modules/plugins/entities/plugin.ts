@@ -12,7 +12,6 @@ export type Plugin = {
   description: string
   version: string
   ownerOnly: boolean
-  ownerPieceCount: number
   skillCount: number
   kind: string
   plugin: string

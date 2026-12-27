@@ -74,7 +74,7 @@ names must stay unique so the flat alias `/skills/<skill>/` is unambiguous.
 ## Information architecture
 
 Navigation is described in `../DESIGN.md`. Skill pages
-are nested (`/en/docs/plugins/qa/skills/sign-off/`) with a flat alias redirect.
+are nested (`/en/docs/plugins/qa/skills/sign-off-giving/`) with a flat alias redirect.
 Search is client-side over the generated
 index, shortcut `/`.
 
@@ -107,6 +107,6 @@ builds a copy under a sub-path.
 1. Default language: English (adopted).
 2. Italian coverage: chrome + home + Start, declared fallback elsewhere.
 3. Paid pieces: none promised or marked (decision A, 2026-12-17).
-4. `admin`: visible in the index, owner-only, no install command.
+4. `release`: visible in the index, owner-only, no install command.
 5. Plugin numbering: stable alphabetical by id.
 6. Concepts: curated in `content/`; routing-doing excluded (explained on the management page).

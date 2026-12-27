@@ -69,7 +69,7 @@ export function SkillDetailWidget({ lang, skill, html, plugin }: { lang: Lang; s
       {skill.outputs.length ? <Block id="outputs" title={s.outputsTitle}>{fields(skill.outputs)}</Block> : null}
       {html ? (
         <Block id="steps" title={s.stepsTitle}>
-          <Prose html={html} copy={s.copy} copied={s.copied} />
+          <Prose html={html} copy={s.copy} copied={s.copied} failed={s.copyFailed} />
         </Block>
       ) : null}
       {related.length ? (

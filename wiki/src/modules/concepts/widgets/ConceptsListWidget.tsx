@@ -22,7 +22,7 @@ export function ConceptsListWidget({ lang, concepts }: { lang: Lang; concepts: a
     >
       <div className="flex flex-col gap-32">
         <Typography preset="body">{s.conceptsLede}</Typography>
-        <CardGrid columns={2} phone={1}>
+        <CardGrid columns={2}>
           {concepts.map((c) => (
             <Card
               key={c.slug}

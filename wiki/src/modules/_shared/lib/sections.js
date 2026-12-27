@@ -11,14 +11,12 @@ export const iconId = (ref) => ref.replace(/[:.]/g, '-')
 
 export const typeOf = (section) => (section === 'guides' ? 'how-to' : 'reference')
 
-// The page a newcomer opens first in a plugin: its first guide (alphabetical),
-// else the curated pick, else nothing. A pick that is not one of the plugin's
+// The page a newcomer opens first in a plugin: the curated pick, else its first
+// guide (alphabetical), else nothing. A pick that is not one of the plugin's
 // skills is a data error, never silently ignored.
 export function startHereFor(plugin, skillNames, picks) {
-  const guides = skillNames.filter((n) => sectionOf(n) === 'guides').sort()
-  if (guides.length) return guides[0]
   const pick = picks[plugin]
-  if (!pick) return null
+  if (!pick) return skillNames.filter((n) => sectionOf(n) === 'guides').sort()[0] ?? null
   if (!skillNames.includes(pick)) throw new Error(`startHere pick ${pick} is not a skill of ${plugin}`)
   return pick
 }
